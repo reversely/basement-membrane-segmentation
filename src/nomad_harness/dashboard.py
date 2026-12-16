@@ -13,7 +13,7 @@ from urllib.parse import parse_qs, urlparse
 
 import numpy as np
 
-from .data import fixture_field
+from .data import fixture_field, study_field
 
 PROJECT = Path(__file__).resolve().parents[2]
 
@@ -62,9 +62,12 @@ def image_bytes(study_id, key, field, layer):
         raise PermissionError('This image result is unavailable or sealed')
     root = PROJECT / '.nomad' / study_id
     config = json.loads((root / 'config.json').read_text())
-    if config['profile'] != 'fixture':
+    if config['profile'] == 'fixture':
+        clean, truth, _ = fixture_field(field, tuple(config['fixture_shape']), config['seed'])
+    elif config['profile'] == 'native-benchmark':
+        clean, truth, _ = study_field(field, Path(config['data_root']))
+    else:
         raise ValueError('Study image viewer is not implemented')
-    clean, truth, _ = fixture_field(field, tuple(config['fixture_shape']), config['seed'])
     rgb = np.repeat(clean[..., None], 3, axis=-1).astype(float)
     if layer != 'image':
         path = root / 'objects' / (job['artifact_hash'] + '.npz')
@@ -81,7 +84,9 @@ def image_bytes(study_id, key, field, layer):
             rgb[predicted & truth] = .45 * rgb[predicted & truth] + .55 * np.array([44, 213, 179])
         else:
             raise ValueError('Unknown image layer')
-    return png(rgb)
+    # Preview downsampling never changes native-grid scores or masks.
+    stride = max(1, int(np.ceil(rgb.shape[0] / 512)))
+    return png(rgb[::stride, ::stride])
 
 
 class Handler(BaseHTTPRequestHandler):

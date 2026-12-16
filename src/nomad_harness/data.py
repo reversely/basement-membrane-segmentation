@@ -42,7 +42,12 @@ def _read_array(root: Path, spec: dict, shape: tuple[int, int]):
             prefix = spec["dataset"].rsplit("/", 1)[0]
             for axis, expected in (("axis_i", spec["axis_i_step_nm"]),
                                    ("axis_j", spec["axis_j_step_nm"])):
-                values = np.asarray(handle[f"{prefix}/{axis}"])
+                axis_dataset = handle[f"{prefix}/{axis}"]
+                units = axis_dataset.attrs.get("units", "")
+                if isinstance(units, bytes): units = units.decode()
+                if units != "nm":
+                    raise ValueError(f"{path}: {axis} units must be nm")
+                values = np.asarray(axis_dataset)
                 if values.ndim != 1 or len(values) != shape[0]:
                     raise ValueError(f"{path}: invalid {axis}")
                 if not np.allclose(np.diff(values), expected, rtol=1e-5, atol=1e-5):

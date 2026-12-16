@@ -32,3 +32,16 @@ def test_runtime_identity_detects_changed_source():
     identity['files']['src/nomad_harness/worker.py'] = 'changed'
     with pytest.raises(ValueError, match='runtime changed'):
         verify_runtime(identity)
+
+
+@pytest.mark.parametrize('fault', ['zero_scale', 'nan_coefficient', 'wrong_dimension'])
+def test_reject_malformed_numeric_state(tmp_path, fault):
+    path = tmp_path / 'invalid.npz'
+    arrays = dict(method=np.array('W'), mean=np.zeros(9), scale=np.ones(9),
+                  coefficients=np.zeros((1, 9)), intercept=np.zeros(1), iterations=np.ones(1, dtype=int))
+    if fault == 'zero_scale': arrays['scale'][0] = 0
+    if fault == 'nan_coefficient': arrays['coefficients'][0, 0] = np.nan
+    if fault == 'wrong_dimension': arrays['mean'] = np.zeros(8)
+    np.savez(path, **arrays)
+    with pytest.raises(ValueError):
+        load_fitted(path, 'fixture')

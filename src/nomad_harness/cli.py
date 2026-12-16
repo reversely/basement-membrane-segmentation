@@ -122,9 +122,18 @@ def main():
         p.add_argument("--id", required=True)
         if name == "status":
             p.add_argument("--json", action="store_true")
+    native = sub.add_parser("benchmark")
+    native.add_argument("--id", required=True)
+    native.add_argument("--data-root")
+    native.add_argument("--foreground", action="store_true")
     args = parser.parse_args()
     if args.id and not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", args.id):
         parser.error("ID must contain only letters, digits, _ or -")
+    if args.command == "benchmark":
+        command = [sys.executable, "-m", "nomad_harness.native_benchmark", "--id", args.id]
+        if args.data_root: command += ["--data-root", args.data_root]
+        if args.foreground: command += ["--foreground"]
+        return subprocess.call(command)
     if args.command == "_supervise":
         return run(args.id, json.loads((root_for(args.id) / "config.json").read_text()))
     if args.command in ("start", "preflight", "plan"):

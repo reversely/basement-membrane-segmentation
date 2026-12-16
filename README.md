@@ -36,3 +36,14 @@ PYTHONPATH=src uv run --locked --python 3.13 pytest -q
 Run `PYTHONPATH=src uv run --locked --python 3.13 python -m nomad_harness.dashboard --port 8765`, then open http://127.0.0.1:8765/. The image monitor reads the current ledger and refreshes every three seconds.
 
 A portable synthetic run is included. See [laptop setup and current work](docs/progress/laptop-handoff.md). Restore it with `python3 scripts/restore_checkpoint.py`; no existing local study is overwritten.
+
+## Audited real TEM baseline
+
+The public NOMAD files are available online. Download and validate them, then run the fixed native L/W benchmark:
+
+```sh
+PYTHONPATH=src uv run --locked --python 3.13 python scripts/fetch_nomad_inputs.py
+./nomad benchmark --id native01 --data-root .nomad/inputs/nomad
+```
+
+This measures real held-out-image quality for the two native baselines. It does not implement the encoder/adaptive study. See [scope and data provenance](docs/progress/real-inputs-and-native-benchmark.md).

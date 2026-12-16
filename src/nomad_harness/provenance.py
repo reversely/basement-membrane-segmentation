@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SCIENTIFIC = ('data.py', 'engine.py', 'ledger.py', 'methods.py', 'metrics.py',
-              'worker.py', 'geometry.py', 'model_state.py', 'provenance.py')
+              'worker.py', 'native_benchmark.py', 'geometry.py', 'model_state.py', 'provenance.py')
 
 
 def runtime_identity():
