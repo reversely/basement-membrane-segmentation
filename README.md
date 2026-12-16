@@ -22,7 +22,7 @@ The launcher uses a detached subprocess on machines without tmux. `--foreground`
 ./nomad plan --profile study --data-root "$NOMAD_DATA_ROOT"
 ```
 
-Study launch is intentionally blocked. The export and pinned DINOv2 ViT-S/14 weights are absent here; secure fit and inference isolation and the real encoder extractor have not been built. Fixture maps are never substituted for study maps. See [`docs/HARNESS_STATUS.md`](docs/HARNESS_STATUS.md) for the implemented scope and remaining Phase 6 work.
+Study launch is intentionally blocked. The audited export is now downloaded and verified; pinned DINOv2 ViT-S/14 weights, secure fit and inference isolation, and the real encoder extractor remain unfinished. Fixture maps are never substituted for study maps. See [`docs/HARNESS_STATUS.md`](docs/HARNESS_STATUS.md) for the implemented scope and remaining Phase 6 work.
 
 ## Verify
 

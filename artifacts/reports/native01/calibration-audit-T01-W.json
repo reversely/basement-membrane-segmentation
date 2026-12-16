@@ -1,0 +1,10 @@
+{
+  "group": "T01",
+  "method": "W",
+  "threshold": 1.2312198877334595,
+  "independent_training_dice": 0.19163041932867883,
+  "best_checked_dice": 0.19163041932867883,
+  "checked_cutoffs": 776,
+  "status": "passed",
+  "scope": "Independent counts at stored cutoff and 129 quantiles per training field; not an exhaustive second sweep"
+}

@@ -1,0 +1,118 @@
+{
+  "source": "https://nomad.physik.hu-berlin.de/backend/api/v1/uploads/NE1mfyAZTMGXYMzBg_bhCQ/raw/",
+  "files": [
+    {
+      "path": "TEM_nxs_files/Os80_IIb_05.nxs",
+      "bytes": 3634395,
+      "array_sha256": "79add3c74679b9c391161ae226c3ad1022a2b4b055a5f0aa92bdb01ca0ba19dd"
+    },
+    {
+      "path": "TEM_nxs_files/Os80_IIb_05_Basallamina.nxs",
+      "bytes": 3726892,
+      "array_sha256": "d6db84c5e46900d22a88a8ccda508c5452ea93bf0bc1d2be120d951558e31f59"
+    },
+    {
+      "path": "TEM_nxs_files/Os80_IIb_11.nxs",
+      "bytes": 3928715,
+      "array_sha256": "3f45278efdd73edf4f12c36eda934e30c54f3b46647ed6ac2c3cba5197a10bd6"
+    },
+    {
+      "path": "TEM_nxs_files/Os80_IIb_11_Basallamina.nxs",
+      "bytes": 4017902,
+      "array_sha256": "876e0f745c9411018e5dd787ff561c43dfd2d908eceb58aaa8aef750416b7d5b"
+    },
+    {
+      "path": "TEM_nxs_files/Os80_IIb_13.nxs",
+      "bytes": 3841575,
+      "array_sha256": "439a5f8d883009f4d56225fb29e0fb94e80bc5eb144e4d4979020650f6f95720"
+    },
+    {
+      "path": "TEM_nxs_files/Os80_IIb_17.nxs",
+      "bytes": 3820661,
+      "array_sha256": "cdd886eb2e73bc8c86b4cef11a8f458e862defe108f765b1345f66236b988cb9"
+    },
+    {
+      "path": "TEM_nxs_files/Os80_IIb_17_Basallamina.nxs",
+      "bytes": 3905812,
+      "array_sha256": "e322d4bfea2074c2f3ec26489ebf8b90ef174ff4524264c01824a4dca1277946"
+    },
+    {
+      "path": "TEM_nxs_files/Os80_IIb_18.nxs",
+      "bytes": 3799924,
+      "array_sha256": "ae43db194797f657517d75632e272560a78fdce6f9de8eafd3183bb8abac1afe"
+    },
+    {
+      "path": "TEM_nxs_files/Os80_IIb_25.nxs",
+      "bytes": 3998568,
+      "array_sha256": "e9049b53e456f9b463b2b203334fb0072903e0b99cb561ca7ef38705191db977"
+    },
+    {
+      "path": "TEM_nxs_files/Os80_IIb_26.nxs",
+      "bytes": 3805678,
+      "array_sha256": "90ca33623347c55e5f9d890bc68de67842954c96cdaee9edbda30868c96a70a2"
+    },
+    {
+      "path": "TEM_nxs_files/Os80_IIb_26_Basallamina.nxs",
+      "bytes": 3901241,
+      "array_sha256": "b1ab243d1500b358620731d0ffea93d444ad9ebd9f72347fa55f4add5bb4ebe2"
+    },
+    {
+      "path": "TEM_nxs_files/Os80_IIb_28.nxs",
+      "bytes": 3898124,
+      "array_sha256": "e9f7ee9e122196677ec9a278b41e32989074b5c878b413ebe74283fa6769a03e"
+    },
+    {
+      "path": "TEM_nxs_files/Os80_IIb_28_Basallmina.nxs",
+      "bytes": 4008242,
+      "array_sha256": "5df60ee7c372ec1e71749e52fa68bf21afa9ef6249ed36c4b22b548a6f51c5ac"
+    },
+    {
+      "path": "TEM_nxs_files/Os80_IIb_38.nxs",
+      "bytes": 3701934,
+      "array_sha256": "f7be7115872e246005d1221416244863b625ee4087bb4d07b9a6e1d30b3cf4f2"
+    },
+    {
+      "path": "TEM_nxs_files/Os80_IIb_38_Basallamina.nxs",
+      "bytes": 3785552,
+      "array_sha256": "ecb7b1989bd1ca24277d8d7abd78d736e90f7ba6af1a0fe580af373946064124"
+    },
+    {
+      "path": "TEM_nxs_files/Os80_IIb_39.nxs",
+      "bytes": 3571225,
+      "array_sha256": "4ebb41024e0935cf43883178af5ce645459a49390ac5a33e524c567c365813f3"
+    },
+    {
+      "path": "TEM_nxs_files/Os80_IIb_39_Basallamina.nxs",
+      "bytes": 3648878,
+      "array_sha256": "900312aecac96e03cc2526859612acb32a6e8c508f02bdaabeea4672a0ead573"
+    },
+    {
+      "path": "TEM_nxs_files/Os80_IIb_44.nxs",
+      "bytes": 3703411,
+      "array_sha256": "f3ad9e2b7c94e63eeadf0cdffe32da32a82d8f9dc106d6b9f9fb0da08cea94f1"
+    },
+    {
+      "path": "TEM_nxs_files/Os80_IIb_44_Basallamina.nxs",
+      "bytes": 3794732,
+      "array_sha256": "113c774b21b4b112cf66e93ad84e6747e185ae692a404c46d056164a596b35f2"
+    },
+    {
+      "path": "TEM_nxs_files/Os80_IIb_45.nxs",
+      "bytes": 3786901,
+      "array_sha256": "584e8e2b3f204cbb04042b64f1c95d0c6d00a375e71ceb1e9fa78902dc40771c"
+    },
+    {
+      "path": "TEM_nxs_files/Os80_IIb_46.nxs",
+      "bytes": 3587331,
+      "array_sha256": "a3754c33a4856b2dd58d8abb39e0170b21f467acb46561c3a942ae4d18be3c94"
+    },
+    {
+      "path": "TEM_nxs_files/Os80_IIb_46_Basallamina.nxs",
+      "bytes": 3663730,
+      "array_sha256": "5f24daee705e78a0718f5fd4d2f1036adc1843dc72c3b9ff3031663b2dbeac7e"
+    }
+  ],
+  "fields_verified": 13,
+  "drawing_fields": 9,
+  "array_and_calibration_checks": "passed"
+}

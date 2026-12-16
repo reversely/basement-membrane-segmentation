@@ -1,0 +1,206 @@
+{
+  "profile": "native-benchmark",
+  "synthetic": false,
+  "state": {
+    "state": "complete",
+    "reason": "Fixed native L/W benchmark finished"
+  },
+  "scope": "Fixed L/W group-held-out benchmark; no encoder or adaptive selection",
+  "per_field": {
+    "native/T01/T01/L/0": {
+      "T05": {
+        "dice": 0.046473377700108606,
+        "intersection": 36393,
+        "painted": 61658,
+        "precision": 0.02418896545031701,
+        "predicted": 1504529,
+        "recall": 0.5902397093645594
+      },
+      "T11": {
+        "dice": 0.04382643483842557,
+        "intersection": 58718,
+        "painted": 63571,
+        "precision": 0.022445727234605212,
+        "predicted": 2615999,
+        "recall": 0.9236601595066933
+      },
+      "T17": {
+        "dice": 0.03275897051981263,
+        "intersection": 37457,
+        "painted": 45318,
+        "precision": 0.01671064007859002,
+        "predicted": 2241506,
+        "recall": 0.8265369168983627
+      }
+    },
+    "native/T01/T01/W/0": {
+      "T05": {
+        "dice": 0.016977510491850516,
+        "intersection": 3653,
+        "painted": 61658,
+        "precision": 0.009908429081361412,
+        "predicted": 368676,
+        "recall": 0.059246164325797136
+      },
+      "T11": {
+        "dice": 0.06871867313156876,
+        "intersection": 25199,
+        "painted": 63571,
+        "precision": 0.03762027395215168,
+        "predicted": 669825,
+        "recall": 0.3963914363467619
+      },
+      "T17": {
+        "dice": 0.05602570549237359,
+        "intersection": 15710,
+        "painted": 45318,
+        "precision": 0.03047550320468054,
+        "predicted": 515496,
+        "recall": 0.3466613707577563
+      }
+    },
+    "native/T24/T24/L/0": {
+      "T26": {
+        "dice": 0.12480575282342543,
+        "intersection": 130550,
+        "painted": 136871,
+        "precision": 0.06677134586073917,
+        "predicted": 1955180,
+        "recall": 0.95381782846622
+      }
+    },
+    "native/T24/T24/W/0": {
+      "T26": {
+        "dice": 0.2908139349017312,
+        "intersection": 80961,
+        "painted": 136871,
+        "precision": 0.19280192799546578,
+        "predicted": 419918,
+        "recall": 0.5915131766407785
+      }
+    },
+    "native/T28/T28/L/0": {
+      "T28": {
+        "dice": 0.12979815476897671,
+        "intersection": 130007,
+        "painted": 168338,
+        "precision": 0.07085313480990582,
+        "predicted": 1834880,
+        "recall": 0.7722974016561918
+      }
+    },
+    "native/T28/T28/W/0": {
+      "T28": {
+        "dice": 0.17397844556433495,
+        "intersection": 62918,
+        "painted": 168338,
+        "precision": 0.11337659271966512,
+        "predicted": 554947,
+        "recall": 0.3737599353681284
+      }
+    },
+    "native/T32/T32/L/0": {
+      "T38": {
+        "dice": 0.027732268974006175,
+        "intersection": 32128,
+        "painted": 36682,
+        "precision": 0.01408918884547412,
+        "predicted": 2280330,
+        "recall": 0.8758519164712938
+      },
+      "T39": {
+        "dice": 0.05120945075195065,
+        "intersection": 50605,
+        "painted": 55943,
+        "precision": 0.026350594912650682,
+        "predicted": 1920450,
+        "recall": 0.9045814489748494
+      }
+    },
+    "native/T32/T32/W/0": {
+      "T38": {
+        "dice": 0.027611180264795747,
+        "intersection": 3660,
+        "painted": 36682,
+        "precision": 0.01602255415273084,
+        "predicted": 228428,
+        "recall": 0.0997764571179325
+      },
+      "T39": {
+        "dice": 0.13086329622193832,
+        "intersection": 21510,
+        "painted": 55943,
+        "precision": 0.07884984072405489,
+        "predicted": 272797,
+        "recall": 0.38449850740932734
+      }
+    },
+    "native/T40/T40/L/0": {
+      "T44": {
+        "dice": 0.11682887727658241,
+        "intersection": 90983,
+        "painted": 174224,
+        "precision": 0.0657715248615829,
+        "predicted": 1383319,
+        "recall": 0.5222185232803747
+      },
+      "T46": {
+        "dice": 0.12309247154573044,
+        "intersection": 103526,
+        "painted": 103547,
+        "precision": 0.06558347027439314,
+        "predicted": 1578538,
+        "recall": 0.9997971935449602
+      }
+    },
+    "native/T40/T40/W/0": {
+      "T44": {
+        "dice": 0.13567960471371276,
+        "intersection": 42727,
+        "painted": 174224,
+        "precision": 0.09378223785003446,
+        "predicted": 455598,
+        "recall": 0.24524175773716594
+      },
+      "T46": {
+        "dice": 0.3179696778503563,
+        "intersection": 68539,
+        "painted": 103547,
+        "precision": 0.20924297145229684,
+        "predicted": 327557,
+        "recall": 0.6619119819985128
+      }
+    }
+  },
+  "region_dice": {
+    "T01": {
+      "L": 0.04101959435278227,
+      "W": 0.04724062970526429
+    },
+    "T24": {
+      "L": 0.12480575282342543,
+      "W": 0.2908139349017312
+    },
+    "T28": {
+      "L": 0.12979815476897671,
+      "W": 0.17397844556433495
+    },
+    "T32": {
+      "L": 0.039470859862978415,
+      "W": 0.07923723824336704
+    },
+    "T40": {
+      "L": 0.11996067441115643,
+      "W": 0.22682464128203453
+    }
+  },
+  "paired_W_minus_L": {
+    "T01": 0.0062210353524820225,
+    "T24": 0.16600818207830575,
+    "T28": 0.044180290795358235,
+    "T32": 0.03976637838038862,
+    "T40": 0.1068639668708781
+  },
+  "equal_region_mean_change": 0.07260797069548255,
+  "complete_paired_regions": 5
+}

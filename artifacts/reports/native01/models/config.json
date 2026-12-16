@@ -1,0 +1,44 @@
+{
+  "data_root": ".nomad/inputs/nomad",
+  "groups": [
+    "T01",
+    "T24",
+    "T28",
+    "T32",
+    "T40"
+  ],
+  "max_fits": 10,
+  "methods": [
+    "L",
+    "W"
+  ],
+  "profile": "native-benchmark",
+  "runtime": {
+    "architecture": "arm64",
+    "files": {
+      "docs/reference/nomad_inputs.json": "36ef0ae1ce671881c91b77c83cebdcbda0dd10b83b88085c983708c18ff2555f",
+      "src/nomad_harness/data.py": "1818d15ec998007c1a8f12386e4bcedb2fe52b1f7288c05b807451cbe52092f4",
+      "src/nomad_harness/engine.py": "4ac9bfa09dd676151f7d49963a6df0a3f7ee6d6c505e68c1942ff59542796330",
+      "src/nomad_harness/geometry.py": "5f6bdd76ef545e3fdafb681e904d437e5181287908af738cdec66629ff7d919b",
+      "src/nomad_harness/ledger.py": "e0bbbfc20f4a2ac43e25d07a79f675a851b610e59658c3d4bc33740e0678b5a9",
+      "src/nomad_harness/methods.py": "c479deaab4bc85c3314250b11fd29dff4cb44e97a12ec67499f7f34e9a9b7786",
+      "src/nomad_harness/metrics.py": "0a54b4c38d69c106044f16eed873c124ee27efb187fe6b25ff15ca4d0406d7c7",
+      "src/nomad_harness/model_state.py": "811007cf51254ff1aa3347d478d4920f6090f9734e424a23d18b9bb425e2c8eb",
+      "src/nomad_harness/native_benchmark.py": "42527977b0f3cf83276b9417ebaecdac16f69f32e722756170d18093afbb1a47",
+      "src/nomad_harness/provenance.py": "2c19092b16bad992a6a3ef21feaced91740febcd27023a92499d0c53ace232ed",
+      "src/nomad_harness/worker.py": "0e2e32708e5dd053013ebe64824dc82e9c47e5d2f3679a1b573fcc0caf566b84",
+      "uv.lock": "203051fc2363e5392ab80706bdab67d214c93aef018c3337ccc5142f923bd2c9"
+    },
+    "packages": {
+      "h5py": "3.14.0",
+      "numpy": "2.3.1",
+      "scikit-learn": "1.6.1",
+      "scipy": "1.15.3"
+    },
+    "python": "3.13.9",
+    "system": "Darwin"
+  },
+  "sample_per_class": 4096,
+  "seed_schedule": "numeric field ID",
+  "worker_timeout_seconds": 1800
+}
