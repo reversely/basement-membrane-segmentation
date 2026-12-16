@@ -24,32 +24,34 @@ def calibrate(scores: dict[str, np.ndarray], masks: dict[str, np.ndarray],
     """Sweep distinct tied scores exactly, maximizing equal-region mean Dice."""
     if set(scores) != set(masks) or set(scores) != set(groups):
         raise ValueError("Calibration field sets differ")
-    # Each field contributes cumulative selected and hit counts at a cutoff.
-    cutoffs = set()
-    grouped = {}
+    if not scores:
+        raise ValueError("Calibration requires training fields")
+    region_counts = {g: sum(v == g for v in groups.values()) for g in set(groups.values())}
+    cutoffs, increments = [], []
     for field, score in scores.items():
-        if score.shape != masks[field].shape or not np.isfinite(score).all():
-            raise ValueError(f"Invalid training score in {field}")
+        mask = masks[field]
+        if score.shape != mask.shape or mask.dtype != bool or not np.isfinite(score).all():
+            raise ValueError(f"Invalid training score or mask in {field}")
         values, inverse = np.unique(score.ravel(), return_inverse=True)
-        counts = np.bincount(inverse, minlength=len(values))
-        hits = np.bincount(inverse, weights=masks[field].ravel(), minlength=len(values))
-        grouped[field] = (values, np.cumsum(counts[::-1])[::-1],
-                          np.cumsum(hits[::-1])[::-1], int(masks[field].sum()))
-        cutoffs.update(float(x) for x in values)
-    best = (-1.0, float("inf"))
-    # inf represents empty prediction and wins a tie as the higher cutoff.
-    for cutoff in [float("inf")] + sorted(cutoffs, reverse=True):
-        region_values = {}
-        for field, (values, counts, hits, painted) in grouped.items():
-            index = int(np.searchsorted(values, cutoff, side="left"))
-            selected = int(counts[index]) if index < len(values) else 0
-            hit = float(hits[index]) if index < len(values) else 0.0
-            dice = 2 * hit / (selected + painted) if selected + painted else 0.0
-            region_values.setdefault(groups[field], []).append(dice)
-        result = float(np.mean([np.mean(v) for v in region_values.values()]))
-        if result > best[0] + 1e-12:
-            best = (result, cutoff)
-    return best[1]
+        counts = np.bincount(inverse, minlength=len(values))[::-1]
+        hits = np.bincount(inverse, weights=mask.ravel(), minlength=len(values))[::-1]
+        selected = np.cumsum(counts)
+        overlap = np.cumsum(hits)
+        dice = 2 * overlap / (selected + int(mask.sum()))
+        weight = 1 / (len(region_counts) * region_counts[groups[field]])
+        cutoffs.append(values[::-1])
+        increments.append(np.diff(np.r_[0., dice]) * weight)
+    values = np.concatenate(cutoffs)
+    deltas = np.concatenate(increments)
+    order = np.argsort(-values, kind="stable")
+    values, deltas = values[order], deltas[order]
+    starts = np.r_[0, np.flatnonzero(values[1:] != values[:-1]) + 1]
+    means = np.r_[0., np.cumsum(np.add.reduceat(deltas, starts))]
+    thresholds = np.r_[float("inf"), values[starts]]
+    # Roundoff tolerance only resolves numerically equal maxima; prefer higher cutoff.
+    best = np.flatnonzero(means >= means.max() - 1e-12)[0]
+    return float(thresholds[best])
+
 
 
 def paired_region_effect(candidate: dict, parent: dict, groups: dict[str, str]):

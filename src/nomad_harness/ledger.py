@@ -109,13 +109,13 @@ class Ledger:
             self.db.execute("UPDATE jobs SET state='committed',artifact_hash=?,receipt=? WHERE key=?",
                             (artifact_hash, canonical(receipt), key))
             self.db.execute("INSERT INTO events(at,kind,detail) VALUES(?,?,?)",
-                            (time.time(), "committed", canonical({"key": key, "hash": artifact_hash})))
+                            (time.time(), "committed", canonical({"key": key, "hash": artifact_hash, "receipt_hash": digest_bytes(canonical(receipt).encode())})))
         return True
 
     def fail(self, key: str, token: str, reason: str, max_attempts: int):
         with self.db:
-            row = self.db.execute("SELECT attempt,token FROM jobs WHERE key=?", (key,)).fetchone()
-            if not row or row["token"] != token:
+            row = self.db.execute("SELECT attempt,token,state FROM jobs WHERE key=?", (key,)).fetchone()
+            if not row or row["token"] != token or row["state"] != "leased":
                 return
             state = "queued" if row["attempt"] < max_attempts else "blocked"
             self.db.execute("UPDATE jobs SET state=?,token=NULL,leased_at=NULL WHERE key=?", (state, key))
@@ -142,7 +142,12 @@ class Ledger:
 
     def lock_decision(self, search: str, selected: str, reason: str, receipt: dict):
         with self.db:
-            self.db.execute("INSERT OR IGNORE INTO decisions VALUES(?,?,?,?,?)",
+            existing = self.db.execute("SELECT selected,reason,receipt FROM decisions WHERE search=?", (search,)).fetchone()
+            if existing:
+                if tuple(existing) != (selected, reason, canonical(receipt)):
+                    raise ValueError("Cannot change a locked decision")
+                return
+            self.db.execute("INSERT INTO decisions VALUES(?,?,?,?,?)",
                             (search, selected, reason, canonical(receipt), time.time()))
             self.db.execute("INSERT INTO events(at,kind,detail) VALUES(?,?,?)",
                             (time.time(), "decision", canonical({"search": search, "selected": selected,

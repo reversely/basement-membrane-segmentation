@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .data import MARKED, fixture_field
+from .data import GROUPS, MARKED, fixture_field
 from .methods import fit, predict, sample_rows
 
 
@@ -14,12 +14,17 @@ def run(payload: dict, output: Path):
     if payload["profile"] != "fixture":
         raise RuntimeError("Study worker isolation and DINOv2 extraction are unavailable")
     shape = tuple(payload["shape"])
-    fields = {field: fixture_field(field, shape, payload["seed"])
-              for field in MARKED}
-    train_fields = [field for field, item in MARKED.items()
-                    if item["group"] in payload["train_groups"]]
-    validation_fields = [field for field, item in MARKED.items()
-                         if item["group"] == payload["validation_group"]]
+    training = payload["train_groups"]
+    validation = payload["validation_group"]
+    sealed = payload.get("sealed_group")
+    if (len(training) != len(set(training)) or not set(training) <= set(GROUPS)
+            or validation not in GROUPS or validation in training
+            or sealed in training or (sealed is not None and sealed == validation)
+            or len(training) != (3 if sealed else 4)):
+        raise ValueError("Invalid or leaking training partition")
+    train_fields = [f for f, item in MARKED.items() if item["group"] in training]
+    validation_fields = [f for f, item in MARKED.items() if item["group"] == validation]
+    fields = {f: fixture_field(f, shape, payload["seed"]) for f in train_fields + validation_fields}
     rows = []
     coordinates = {}
     for field in train_fields:

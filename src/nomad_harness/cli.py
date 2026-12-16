@@ -36,6 +36,8 @@ def readiness(config):
     issues = preflight(config["profile"], Path(config["data_root"]) if config.get("data_root") else None,
                        Path(config["encoder_checkpoint"]) if config.get("encoder_checkpoint") else None,
                        config.get("encoder_sha256"))
+    if config.get("agent_backend") != "builtin":
+        issues.append("Requested agent backend is unavailable; only builtin is implemented.")
     if config["profile"] == "study":
         issues.append("Study isolation and DINOv2 extraction are not implemented; use fixture profile only until those are installed and verified.")
     if config["max_successful_fits"] < 100:
@@ -153,8 +155,9 @@ def main():
         raise SystemExit(f"Unknown study ID: {args.id}")
     ledger = Ledger(root / "ledger.sqlite")
     if args.command == "pause":
-        ledger.set_state("pausing", "operator pause")
-    elif args.command == "stop":
+        if ledger.state()["state"] == "running":
+            ledger.set_state("pausing", "operator pause")
+    elif args.command == "stop" and ledger.state()["state"] not in ("complete", "stopped", "blocked"):
         ledger.set_state("stopped" if ledger.state()["state"] == "paused" else "stopping", "operator stop")
     elif args.command == "resume":
         config = json.loads((root / "config.json").read_text())
