@@ -4,6 +4,7 @@ import fcntl
 import hashlib
 import json
 import os
+import signal
 import subprocess
 import sys
 import time
@@ -156,6 +157,34 @@ def _report(ledger, root, config):
     (root / "report.md").write_text("\n".join(lines) + "\n")
 
 
+def replay_decisions(ledger: Ledger):
+    """Rebuild fixture choice from stored numeric receipts, with no worker call."""
+    result = []
+    briefs = [json.loads(r[0]) for r in ledger.db.execute(
+        "SELECT detail FROM events WHERE kind='adaptive_brief' ORDER BY seq")]
+    for search in GROUPS:
+        brief = next((b for b in briefs if b["search"] == search), None)
+        if not brief:
+            continue
+        change = brief["method"]
+        candidate, parent, mapping = {}, {}, {}
+        for fold in GROUPS:
+            if fold == search:
+                continue
+            ca = _receipt(ledger, f"adaptive/{search}/{fold}/{change}/0")
+            pa = _receipt(ledger, f"inner/{search}/{fold}/W/0")
+            if ca is None or pa is None:
+                break
+            candidate.update(ca["fields"])
+            parent.update(pa["fields"])
+            mapping.update({f: fold for f in ca["fields"]})
+        if len(mapping) == 9 - len([f for f in MARKED if MARKED[f]["group"] == search]):
+            effect = paired_region_effect(candidate, parent, mapping)
+            result.append({"search": search, "candidate": change, "effect": effect,
+                           "selected": change if effect["mean"] > 0 else "W"})
+    return result
+
+
 def run(study_id: str, config: dict):
     root = root_for(study_id)
     root.mkdir(parents=True, exist_ok=True)
@@ -165,6 +194,27 @@ def run(study_id: str, config: dict):
         except BlockingIOError:
             return 0
         ledger = Ledger(root / "ledger.sqlite")
+        # A prior controller is gone: fence its lease and stop its study-scoped worker.
+        stale_pid = root / "worker.pid"
+        if stale_pid.exists():
+            try:
+                pid = int(stale_pid.read_text())
+                command = subprocess.run(["ps", "-p", str(pid), "-o", "command="],
+                                         capture_output=True, text=True).stdout
+                if "nomad_harness.worker" in command and str(root) in command:
+                    os.kill(pid, signal.SIGTERM)
+                    for _ in range(50):
+                        try:
+                            os.kill(pid, 0)
+                        except ProcessLookupError:
+                            break
+                        time.sleep(0.1)
+            except (ValueError, ProcessLookupError):
+                pass
+            stale_pid.unlink(missing_ok=True)
+        for old in ledger.db.execute("SELECT key,token FROM jobs WHERE state='leased'").fetchall():
+            ledger.fail(old["key"], old["token"], "controller restart fenced prior lease",
+                        config["max_attempts_per_job"])
         (root / "controller.pid").write_text(str(os.getpid()))
         with (root / "supervisor.log").open("a", buffering=1) as log:
             try:
@@ -182,9 +232,14 @@ def run(study_id: str, config: dict):
                     return 1
                 # Fixture decision probe: a paired, four-fold native change selected from W/L evidence.
                 for search in GROUPS:
-                    change = "B-local" if _effects(ledger, search, "W", "L")["mean"] > 0 else "W-no500"
-                    ledger.event("adaptive_brief", {"search": search, "method": change, "parent": "W",
-                                                    "rule": "fixture W versus L Dice sign"})
+                    prior = [json.loads(r[0]) for r in ledger.db.execute(
+                        "SELECT detail FROM events WHERE kind='adaptive_brief'")]
+                    existing = next((b for b in prior if b["search"] == search), None)
+                    change = existing["method"] if existing else (
+                        "B-local" if _effects(ledger, search, "W", "L")["mean"] > 0 else "W-no500")
+                    if existing is None:
+                        ledger.event("adaptive_brief", {"search": search, "method": change, "parent": "W",
+                                                        "rule": "fixture W versus L Dice sign"})
                     for fold in GROUPS:
                         if fold != search:
                             ledger.enqueue("adaptive", search, fold, change)

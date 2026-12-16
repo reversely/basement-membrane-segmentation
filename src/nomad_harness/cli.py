@@ -10,7 +10,7 @@ import time
 from pathlib import Path
 
 from .data import preflight
-from .engine import root_for, run
+from .engine import replay_decisions, root_for, run
 from .ledger import Ledger
 
 
@@ -155,15 +155,17 @@ def main():
     if args.command == "pause":
         ledger.set_state("pausing", "operator pause")
     elif args.command == "stop":
-        ledger.set_state("stopping", "operator stop")
+        ledger.set_state("stopped" if ledger.state()["state"] == "paused" else "stopping", "operator stop")
     elif args.command == "resume":
         config = json.loads((root / "config.json").read_text())
         ledger.close()
         return launch(args.id, config, False)
     elif args.command == "replay":
-        events = [dict(r) for r in ledger.db.execute("SELECT kind,detail FROM events WHERE kind IN ('adaptive_brief','decision') ORDER BY seq")]
-        print(json.dumps({"id": args.id, "events": len(events),
-                          "trace": events}, sort_keys=True))
+        rebuilt = replay_decisions(ledger)
+        locked = {r["search"]: r["selected"] for r in ledger.decisions()}
+        print(json.dumps({"id": args.id, "decisions_rebuilt": rebuilt,
+                          "matches_locked": all(locked.get(r["search"]) == r["selected"] for r in rebuilt),
+                          "complete": len(rebuilt) == len(locked) == 5}, sort_keys=True))
     ledger.close()
     return 0
 

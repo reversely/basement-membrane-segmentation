@@ -1,0 +1,32 @@
+# NOMAD basal lamina research harness
+
+The first commit contains the six unzipped handoff phases in [`docs/`](docs/README.md), with their audited input manifest and geometry reference. The source export and pretrained weights are separate inputs. The supplied ZIP and paper are kept outside Git.
+
+## Run the generated fixture
+
+```sh
+./nomad preflight --profile fixture
+./nomad plan --profile fixture
+./nomad start --profile fixture --id smoke
+./nomad status --id smoke --json
+./nomad logs --id smoke
+./nomad replay --id smoke
+```
+
+The launcher uses a detached subprocess on machines without tmux. `--foreground` runs the same supervisor for CI. `pause`, `resume` and `stop` use the study ID. The ledger, immutable score artifacts, JSON result and Markdown report are under `.nomad/<id>/` and are excluded from Git.
+
+## Study profile
+
+```sh
+./nomad preflight --profile study --data-root "$NOMAD_DATA_ROOT"
+./nomad plan --profile study --data-root "$NOMAD_DATA_ROOT"
+```
+
+Study launch is intentionally blocked. The export and pinned DINOv2 ViT-S/14 weights are absent here; secure fit and inference isolation and the real encoder extractor have not been built. Fixture maps are never substituted for study maps. See [`docs/HARNESS_STATUS.md`](docs/HARNESS_STATUS.md) for the implemented scope and remaining Phase 6 work.
+
+## Verify
+
+```sh
+python3 scripts/check_docs.py
+PYTHONPATH=src uv run --locked --python 3.13 pytest -q
+```
