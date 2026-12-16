@@ -1,0 +1,172 @@
+"""Repository-root NOMAD operator command."""
+
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+from .data import preflight
+from .engine import root_for, run
+from .ledger import Ledger
+
+
+PROJECT = Path(__file__).resolve().parents[2]
+
+
+def profile_config(args):
+    path = Path(args.config) if getattr(args, "config", None) else PROJECT / "config" / f"{args.profile}.json"
+    config = json.loads(path.read_text())
+    for name in ("max_successful_fits", "max_wall_seconds", "max_cpu_hours", "max_accelerator_hours",
+                 "max_storage_gb", "max_agent_tokens", "max_concurrency", "worker_timeout_seconds",
+                 "agent_backend", "encoder_checkpoint", "encoder_sha256"):
+        value = getattr(args, name, None)
+        if value is not None:
+            config[name] = value
+    root = getattr(args, "data_root", None) or os.environ.get("NOMAD_DATA_ROOT")
+    if root:
+        config["data_root"] = str(Path(root).resolve())
+    return config
+
+
+def readiness(config):
+    issues = preflight(config["profile"], Path(config["data_root"]) if config.get("data_root") else None,
+                       Path(config["encoder_checkpoint"]) if config.get("encoder_checkpoint") else None,
+                       config.get("encoder_sha256"))
+    if config["profile"] == "study":
+        issues.append("Study isolation and DINOv2 extraction are not implemented; use fixture profile only until those are installed and verified.")
+    if config["max_successful_fits"] < 100:
+        issues.append("Set max_successful_fits to at least 100 for 80 inner and 20 fixed outer benchmark fits.")
+    if config["max_concurrency"] != 1:
+        issues.append("This controller supports max_concurrency=1; set it to 1.")
+    return issues
+
+
+def show_status(study_id, as_json=False):
+    root = root_for(study_id)
+    if not (root / "ledger.sqlite").exists():
+        raise SystemExit(f"Unknown study ID: {study_id}")
+    ledger = Ledger(root / "ledger.sqlite")
+    result = {"id": study_id, **ledger.state(), "jobs": ledger.counts(),
+              "decisions": len(ledger.decisions()), "state_path": str(root)}
+    ledger.close()
+    print(json.dumps(result, sort_keys=True) if as_json else
+          f"{study_id}: {result['state']} ({result['reason'] or 'running'}); jobs={result['jobs']}; decisions={result['decisions']}")
+
+
+def launch(study_id, config, foreground):
+    root = root_for(study_id)
+    root.mkdir(parents=True, exist_ok=True)
+    ledger = Ledger(root / "ledger.sqlite")
+    ledger.init(study_id, config)
+    current = ledger.state()["state"]
+    ledger.close()
+    if current == "complete":
+        return show_status(study_id)
+    if (root / "controller.pid").exists():
+        try:
+            os.kill(int((root / "controller.pid").read_text()), 0)
+            return show_status(study_id)
+        except (ProcessLookupError, ValueError):
+            pass
+    (root / "config.json").write_text(json.dumps(config, sort_keys=True, indent=2))
+    if foreground:
+        return run(study_id, config)
+    with (root / "launcher.log").open("a") as log:
+        process = subprocess.Popen([sys.executable, "-m", "nomad_harness.cli", "_supervise", "--id", study_id],
+                                   cwd=PROJECT, stdin=subprocess.DEVNULL, stdout=log, stderr=log,
+                                   start_new_session=True)
+    for _ in range(60):
+        if process.poll() is not None:
+            raise SystemExit(f"Supervisor exited {process.returncode}; see {root / 'supervisor.log'}")
+        if (root / "controller.pid").exists():
+            ledger = Ledger(root / "ledger.sqlite")
+            state = ledger.state()["state"]
+            ledger.close()
+            if state == "running":
+                print(f"Study: {study_id}\nLauncher: detached subprocess (tmux unavailable)\n"
+                      f"State: {root}\nLogs: ./nomad logs --id {study_id}\n"
+                      f"Next: ./nomad status --id {study_id} --json")
+                return 0
+        time.sleep(0.1)
+    raise SystemExit(f"Supervisor did not become ready; see {root / 'launcher.log'}")
+
+
+def main():
+    parser = argparse.ArgumentParser(prog="nomad")
+    sub = parser.add_subparsers(dest="command", required=True)
+    for name in ("start", "preflight", "plan"):
+        p = sub.add_parser(name)
+        p.add_argument("--profile", choices=("fixture", "study"), required=True)
+        p.add_argument("--data-root")
+        p.add_argument("--config")
+        p.add_argument("--id")
+        p.add_argument("--foreground", action="store_true")
+        for option, kind in (("max-successful-fits", int), ("max-wall-seconds", int),
+                             ("max-cpu-hours", float), ("max-accelerator-hours", float),
+                             ("max-storage-gb", float), ("max-agent-tokens", int),
+                             ("max-concurrency", int), ("worker-timeout-seconds", int),
+                             ("agent-backend", str), ("encoder-checkpoint", str),
+                             ("encoder-sha256", str)):
+            p.add_argument("--" + option, type=kind)
+    for name in ("status", "logs", "pause", "resume", "stop", "replay", "_supervise"):
+        p = sub.add_parser(name)
+        p.add_argument("--id", required=True)
+        if name == "status":
+            p.add_argument("--json", action="store_true")
+    args = parser.parse_args()
+    if args.id and not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", args.id):
+        parser.error("ID must contain only letters, digits, _ or -")
+    if args.command == "_supervise":
+        return run(args.id, json.loads((root_for(args.id) / "config.json").read_text()))
+    if args.command in ("start", "preflight", "plan"):
+        config = profile_config(args)
+        problems = readiness(config)
+        if args.command == "plan":
+            print(json.dumps({"profile": args.profile, "inner_benchmark_fits": 80,
+                              "outer_benchmark_fits": 20, "adaptive_cap": 120,
+                              "confirmation_cap": 40, "locked_refit_cap": 5,
+                              "successful_fit_ceiling": config["max_successful_fits"],
+                              "outer_release_barrier": "five immutable decisions",
+                              "limits": {k: config[k] for k in config if k.startswith("max_")},
+                              "prerequisites": problems}, indent=2))
+            return 0 if not problems else 2
+        if args.command == "preflight":
+            print("Preflight passed" if not problems else "Preflight blocked:\n- " + "\n- ".join(problems))
+            return 0 if not problems else 2
+        if not args.id:
+            parser.error("start requires --id")
+        if problems:
+            raise SystemExit("Launch blocked:\n- " + "\n- ".join(problems))
+        return launch(args.id, config, args.foreground)
+    root = root_for(args.id)
+    if args.command == "status":
+        return show_status(args.id, args.json)
+    if args.command == "logs":
+        path = root / "supervisor.log"
+        print("".join(path.read_text().splitlines(keepends=True)[-50:]) if path.exists() else "No supervisor log")
+        return 0
+    if not (root / "ledger.sqlite").exists():
+        raise SystemExit(f"Unknown study ID: {args.id}")
+    ledger = Ledger(root / "ledger.sqlite")
+    if args.command == "pause":
+        ledger.set_state("pausing", "operator pause")
+    elif args.command == "stop":
+        ledger.set_state("stopping", "operator stop")
+    elif args.command == "resume":
+        config = json.loads((root / "config.json").read_text())
+        ledger.close()
+        return launch(args.id, config, False)
+    elif args.command == "replay":
+        events = [dict(r) for r in ledger.db.execute("SELECT kind,detail FROM events WHERE kind IN ('adaptive_brief','decision') ORDER BY seq")]
+        print(json.dumps({"id": args.id, "events": len(events),
+                          "trace": events}, sort_keys=True))
+    ledger.close()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
