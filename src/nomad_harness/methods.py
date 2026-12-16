@@ -75,8 +75,9 @@ def sample_rows(image: np.ndarray, mask: np.ndarray, pitch: float,
     negative = np.flatnonzero(~flat)
     if not len(positive) or not len(negative):
         raise ValueError("Training drawing must contain both classes")
-    indices = np.concatenate((rng.choice(positive, min(4096, len(positive)), replace=False),
-                              rng.choice(negative, min(4096, len(negative)), replace=False)))
+    sample_count = 64 if profile == "fixture" else 4096
+    indices = np.concatenate((rng.choice(positive, min(sample_count, len(positive)), replace=False),
+                              rng.choice(negative, min(sample_count, len(negative)), replace=False)))
     values = features(image, pitch, method, profile).reshape(-1, features_dim(method, profile))[indices]
     return values, flat[indices].astype(int), indices
 

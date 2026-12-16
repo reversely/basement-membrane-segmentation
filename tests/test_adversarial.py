@@ -164,3 +164,13 @@ def test_budget_reservation_fallback_is_explicit(ledger):
     choice, = fixture_choices(ledger)
     assert choice['selected'] == 'W'
     assert choice['reason'] == 'protected work reservation'
+
+
+def test_fixture_confirmation_uses_different_coordinates():
+    from nomad_harness.data import fixture_field
+    from nomad_harness.methods import sample_rows
+    image, mask, pitch = fixture_field('T05', (48, 48), 42)
+    first = sample_rows(image, mask, pitch, 'W', 'fixture', 5)[2]
+    second = sample_rows(image, mask, pitch, 'W', 'fixture', 10005)[2]
+    assert set(first) != set(second)
+    assert len(first) == len(second) == 128
