@@ -1,0 +1,27 @@
+{
+  "profile": "fixture",
+  "groups": [
+    "T01",
+    "T24",
+    "T28",
+    "T32",
+    "T40"
+  ],
+  "fixture_shape": [
+    48,
+    48
+  ],
+  "seed": 43,
+  "max_successful_fits": 265,
+  "max_attempts_per_job": 2,
+  "max_wall_seconds": 3600,
+  "max_cpu_hours": 2,
+  "max_accelerator_hours": 0,
+  "max_storage_gb": 1,
+  "max_agent_tokens": 0,
+  "max_concurrency": 1,
+  "worker_timeout_seconds": 300,
+  "heartbeat_seconds": 5,
+  "agent_backend": "builtin",
+  "encoder_checkpoint": null
+}

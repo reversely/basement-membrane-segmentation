@@ -17,6 +17,7 @@ import numpy as np
 from .data import GROUPS, MARKED, fixture_field
 from .ledger import Ledger, canonical, digest_bytes
 from .metrics import binary_metrics, calibrate, paired_region_effect
+from .provenance import verify_runtime
 
 
 def root_for(study_id: str):
@@ -90,6 +91,11 @@ def verify_committed_artifacts(ledger):
         path = ledger.path.parent / "objects" / (row["artifact_hash"] + ".npz")
         if not path.is_file() or digest_bytes(path.read_bytes()) != row["artifact_hash"]:
             raise ValueError(f"Corrupt or missing artifact: {row['key']}")
+        receipt = json.loads(row["receipt"])
+        if receipt.get("fitted_state_hash"):
+            state_path = ledger.path.parent / "objects" / (receipt["fitted_state_hash"] + ".npz")
+            if not state_path.is_file() or digest_bytes(state_path.read_bytes()) != receipt["fitted_state_hash"]:
+                raise ValueError(f"Corrupt fitted state: {row['key']}")
         event = events.get(row["key"], {})
         if event.get("receipt_hash") != digest_bytes(row["receipt"].encode()):
             raise ValueError(f"Unverified or altered receipt: {row['key']}; use a new study ID for legacy runs")
@@ -104,7 +110,8 @@ def _run_job(ledger: Ledger, row, root: Path, config: dict, log):
     payload = {"profile": "fixture", "shape": config["fixture_shape"], "seed": config["seed"],
                "train_groups": train_groups, "validation_group": row["fold"],
                "sealed_group": row["search"] if row["phase"] != "outer" else None,
-               "method": row["method"], "seed_offset": row["seed_offset"]}
+               "method": row["method"], "seed_offset": row["seed_offset"],
+               "runtime": config["runtime"]}
     attempt = root / "staging" / (token + ".npz")
     request = root / "staging" / (token + ".json")
     request.parent.mkdir(parents=True, exist_ok=True)
@@ -129,6 +136,15 @@ def _run_job(ledger: Ledger, row, root: Path, config: dict, log):
             raise ValueError("Corrupt pre-existing artifact")
         if not object_path.exists():
             os.replace(attempt, object_path)
+        state_path = Path(str(attempt) + ".state.npz")
+        state_hash = digest_bytes(state_path.read_bytes())
+        state_object = root / "objects" / (state_hash + ".npz")
+        if state_object.exists() and digest_bytes(state_object.read_bytes()) != state_hash:
+            raise ValueError("Corrupt pre-existing fitted state")
+        if not state_object.exists():
+            os.replace(state_path, state_object)
+        receipt["fitted_state_hash"] = state_hash
+        receipt["runtime_digest"] = digest_bytes(canonical(config["runtime"]).encode())
         if not ledger.commit(row["key"], token, object_path, receipt):
             raise RuntimeError("stale lease rejected")
         print(f"committed {row['key']}", file=log, flush=True)
@@ -142,6 +158,7 @@ def _run_job(ledger: Ledger, row, root: Path, config: dict, log):
         request.unlink(missing_ok=True)
         attempt.unlink(missing_ok=True)
         Path(str(attempt) + ".json").unlink(missing_ok=True)
+        Path(str(attempt) + ".state.npz").unlink(missing_ok=True)
 
 
 def _phase(ledger, phase, root, config, log):
@@ -169,6 +186,7 @@ def _phase(ledger, phase, root, config, log):
         if shutil.disk_usage(root).free < 64 * 1024 * 1024:
             ledger.set_state("blocked", "Less than 64 MiB free disk space; free space and resume")
             return False
+        verify_runtime(config.get("runtime"))
         _run_job(ledger, row, root, config, log)
 
 
@@ -308,6 +326,7 @@ def replay_decisions(ledger: Ledger):
 def run(study_id: str, config: dict):
     if config.get("profile") != "fixture":
         raise ValueError("Study execution is not implemented; fixture worker substitution forbidden")
+    verify_runtime(config.get("runtime"))
     root = root_for(study_id)
     root.mkdir(parents=True, exist_ok=True)
     with (root / "controller.lock").open("w") as lock:

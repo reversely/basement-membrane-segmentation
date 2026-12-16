@@ -12,6 +12,7 @@ from pathlib import Path
 from .data import preflight
 from .engine import replay_decisions, root_for, run
 from .ledger import Ledger
+from .provenance import runtime_identity, verify_runtime
 
 
 PROJECT = Path(__file__).resolve().parents[2]
@@ -29,6 +30,7 @@ def profile_config(args):
     root = getattr(args, "data_root", None) or os.environ.get("NOMAD_DATA_ROOT")
     if root:
         config["data_root"] = str(Path(root).resolve())
+    config["runtime"] = runtime_identity()
     return config
 
 
@@ -74,6 +76,7 @@ def launch(study_id, config, foreground):
             return show_status(study_id)
         except (ProcessLookupError, ValueError):
             pass
+    verify_runtime(config.get("runtime"))
     (root / "config.json").write_text(json.dumps(config, sort_keys=True, indent=2))
     if foreground:
         return run(study_id, config)
