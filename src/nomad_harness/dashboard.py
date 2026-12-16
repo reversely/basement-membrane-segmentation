@@ -1,0 +1,137 @@
+"""Loopback, read-only run monitor. Outer evidence is sealed until release."""
+
+import argparse
+import hashlib
+import json
+import re
+import sqlite3
+import struct
+import zlib
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import parse_qs, urlparse
+
+import numpy as np
+
+from .data import fixture_field
+
+PROJECT = Path(__file__).resolve().parents[2]
+
+
+def read_run(study_id):
+    if not re.fullmatch(r'[A-Za-z0-9_-]{1,64}', study_id):
+        raise ValueError('Invalid study ID')
+    root = PROJECT / '.nomad' / study_id
+    db = sqlite3.connect(f'file:{root / "ledger.sqlite"}?mode=ro', uri=True)
+    db.row_factory = sqlite3.Row
+    try:
+        study = dict(db.execute('SELECT * FROM study').fetchone())
+        jobs = [dict(r) for r in db.execute('SELECT * FROM jobs ORDER BY key')]
+        decisions = [dict(r) for r in db.execute('SELECT * FROM decisions ORDER BY search')]
+        outer = [r for r in jobs if r['phase'] == 'outer']
+        released = (study['state'] == 'complete' and len(decisions) == 5 and bool(outer)
+                    and all(r['state'] == 'committed' for r in outer))
+        for job in jobs:
+            job['sealed'] = job['phase'] == 'outer' and not released
+            job['receipt'] = json.loads(job['receipt']) if job['receipt'] and not job['sealed'] else None
+            job.pop('token', None)
+            if job['sealed']:
+                job['artifact_hash'] = None
+        events = [dict(r) for r in db.execute(
+            "SELECT seq,at,kind,detail FROM events WHERE kind IN ('job_failure','stale_result') ORDER BY seq DESC LIMIT 30")]
+        return {'id': study_id, 'state': study['state'], 'reason': study['reason'],
+                'profile': json.loads(study['manifest'])['profile'], 'started': study['started'],
+                'jobs': jobs, 'decisions': decisions, 'released': released, 'events': events}
+    finally:
+        db.close()
+
+
+def png(rgb):
+    height, width, _ = rgb.shape
+    def chunk(kind, data):
+        return struct.pack('!I', len(data)) + kind + data + struct.pack('!I', zlib.crc32(kind + data))
+    scan = b''.join(b'\0' + row.tobytes() for row in rgb.astype(np.uint8))
+    return (b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('!2I5B', width, height, 8, 2, 0, 0, 0))
+            + chunk(b'IDAT', zlib.compress(scan)) + chunk(b'IEND', b''))
+
+
+def image_bytes(study_id, key, field, layer):
+    run = read_run(study_id)
+    job = next((j for j in run['jobs'] if j['key'] == key), None)
+    if job is None or job['sealed'] or not job['receipt'] or field not in job['receipt']['fields']:
+        raise PermissionError('This image result is unavailable or sealed')
+    root = PROJECT / '.nomad' / study_id
+    config = json.loads((root / 'config.json').read_text())
+    if config['profile'] != 'fixture':
+        raise ValueError('Study image viewer is not implemented')
+    clean, truth, _ = fixture_field(field, tuple(config['fixture_shape']), config['seed'])
+    rgb = np.repeat(clean[..., None], 3, axis=-1).astype(float)
+    if layer != 'image':
+        path = root / 'objects' / (job['artifact_hash'] + '.npz')
+        if hashlib.sha256(path.read_bytes()).hexdigest() != job['artifact_hash']:
+            raise ValueError('Corrupt score artifact')
+        with np.load(path, allow_pickle=False) as maps:
+            score = maps[field]
+        predicted = score >= job['receipt']['threshold']
+        if layer == 'prediction':
+            rgb[predicted] = .45 * rgb[predicted] + .55 * np.array([44, 213, 179])
+        elif layer == 'errors':
+            rgb[truth & ~predicted] = [237, 151, 77]
+            rgb[predicted & ~truth] = [210, 84, 125]
+            rgb[predicted & truth] = .45 * rgb[predicted & truth] + .55 * np.array([44, 213, 179])
+        else:
+            raise ValueError('Unknown image layer')
+    return png(rgb)
+
+
+class Handler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        request = urlparse(self.path)
+        try:
+            if request.path == '/api/runs':
+                runs = []
+                for path in sorted((PROJECT / '.nomad').glob('*/ledger.sqlite')):
+                    try:
+                        run = read_run(path.parent.name)
+                        runs.append({k: run[k] for k in ('id', 'state', 'profile', 'started')})
+                    except (ValueError, sqlite3.Error, TypeError):
+                        continue
+                self.respond(json.dumps(runs).encode(), 'application/json')
+            elif request.path.startswith('/api/runs/'):
+                self.respond(json.dumps(read_run(request.path.rsplit('/', 1)[-1])).encode(), 'application/json')
+            elif request.path == '/api/image':
+                q = parse_qs(request.query)
+                self.respond(image_bytes(*(q[k][0] for k in ('run', 'job', 'field', 'layer'))), 'image/png')
+            else:
+                files = {'/': 'index.html', '/app.js': 'app.js', '/style.css': 'style.css'}
+                if request.path not in files:
+                    self.send_error(404)
+                    return
+                name = files[request.path]
+                mime = {'html': 'text/html', 'js': 'text/javascript', 'css': 'text/css'}[name.rsplit('.', 1)[-1]]
+                self.respond((PROJECT / 'web' / name).read_bytes(), mime)
+        except PermissionError as exc:
+            self.respond(json.dumps({'error': str(exc)}).encode(), 'application/json', 403)
+        except (ValueError, KeyError, StopIteration, sqlite3.Error, OSError, TypeError) as exc:
+            self.respond(json.dumps({'error': str(exc)}).encode(), 'application/json', 400)
+
+    def respond(self, body, content_type, status=200):
+        self.send_response(status)
+        self.send_header('Content-Type', content_type)
+        self.send_header('Cache-Control', 'no-store')
+        self.send_header('X-Content-Type-Options', 'nosniff')
+        self.end_headers()
+        self.wfile.write(body)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--port', type=int, default=8765)
+    args = parser.parse_args()
+    server = ThreadingHTTPServer(('127.0.0.1', args.port), Handler)
+    print(f'NOMAD monitor: http://127.0.0.1:{args.port}', flush=True)
+    server.serve_forever()
+
+
+if __name__ == '__main__':
+    main()

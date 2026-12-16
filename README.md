@@ -30,3 +30,9 @@ Study launch is intentionally blocked. The export and pinned DINOv2 ViT-S/14 wei
 python3 scripts/check_docs.py
 PYTHONPATH=src uv run --locked --python 3.13 pytest -q
 ```
+
+## Dashboard and moving machines
+
+Run `PYTHONPATH=src uv run --locked --python 3.13 python -m nomad_harness.dashboard --port 8765`, then open http://127.0.0.1:8765/. The image monitor reads the current ledger and refreshes every three seconds.
+
+A portable synthetic run is included. See [laptop setup and current work](docs/progress/laptop-handoff.md). Restore it with `python3 scripts/restore_checkpoint.py`; no existing local study is overwritten.

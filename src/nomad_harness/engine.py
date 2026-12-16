@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 import signal
+import shutil
 import subprocess
 import sys
 import time
@@ -164,6 +165,9 @@ def _phase(ledger, phase, root, config, log):
             return False
         if time.time() - ledger.db.execute("SELECT started FROM study").fetchone()[0] > config["max_wall_seconds"]:
             ledger.set_state("blocked", "wall time exhausted")
+            return False
+        if shutil.disk_usage(root).free < 64 * 1024 * 1024:
+            ledger.set_state("blocked", "Less than 64 MiB free disk space; free space and resume")
             return False
         _run_job(ledger, row, root, config, log)
 
