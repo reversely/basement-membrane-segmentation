@@ -13,7 +13,7 @@ from urllib.parse import parse_qs, urlparse
 
 import numpy as np
 
-from .data import fixture_field, study_field
+from .data import MARKED, study_field
 
 PROJECT = Path(__file__).resolve().parents[2]
 
@@ -45,7 +45,7 @@ def read_agents():
             continue
         finally:
             db.close()
-    return sorted(agents, key=lambda r: (r['state'] != 'leased', -(r['started'] or 0)))
+    return sorted(agents, key=lambda r: r['started'] or 0)
 
 
 def read_run(study_id):
@@ -57,6 +57,8 @@ def read_run(study_id):
     try:
         study = dict(db.execute('SELECT * FROM study').fetchone())
         manifest = json.loads(study['manifest'])
+        if manifest['profile'] not in ('study', 'native-benchmark'):
+            raise ValueError('Only real study runs are available')
         jobs = [dict(r) for r in db.execute('SELECT * FROM jobs ORDER BY key')]
         decisions = [dict(r) for r in db.execute('SELECT * FROM decisions ORDER BY search')]
         outer = [r for r in jobs if r['phase'] == 'outer']
@@ -69,9 +71,9 @@ def read_run(study_id):
             if job['sealed']:
                 job['artifact_hash'] = None
         events = [dict(r) for r in db.execute(
-            "SELECT seq,at,kind,detail FROM events WHERE kind IN ('job_failure','stale_result') ORDER BY seq DESC LIMIT 30")]
+            "SELECT seq,at,kind,detail FROM events WHERE kind IN ('job_failure','stale_result') ORDER BY seq")]
         return {'id': study_id, 'state': study['state'], 'reason': study['reason'],
-                'profile': manifest['profile'], 'methods': manifest.get('methods', []), 'started': study['started'],
+                'profile': manifest['profile'], 'reproduction': manifest.get('reproduction'), 'methods': manifest.get('methods', []), 'started': study['started'],
                 'jobs': jobs, 'decisions': decisions, 'released': released, 'events': events}
     finally:
         db.close()
@@ -93,12 +95,7 @@ def image_bytes(study_id, key, field, layer):
         raise PermissionError('This image result is unavailable or sealed')
     root = PROJECT / '.nomad' / study_id
     config = json.loads((root / 'config.json').read_text())
-    if config['profile'] == 'fixture':
-        clean, truth, _ = fixture_field(field, tuple(config['fixture_shape']), config['seed'])
-    elif config['profile'] == 'native-benchmark':
-        clean, truth, _ = study_field(field, Path(config['data_root']))
-    else:
-        raise ValueError('Study image viewer is not implemented')
+    clean, truth, _ = study_field(field, Path(config['data_root']))
     rgb = np.repeat(clean[..., None], 3, axis=-1).astype(float)
     if layer != 'image':
         path = root / 'objects' / (job['artifact_hash'] + '.npz')
@@ -120,11 +117,34 @@ def image_bytes(study_id, key, field, layer):
     return png(rgb[::stride, ::stride])
 
 
+def journey():
+    archives = []
+    for path in sorted((PROJECT/'artifacts/reports').glob('native*/results.json')):
+        result = json.loads(path.read_text())
+        if result.get('synthetic') is False and result['state']['state'] == 'complete':
+            archives.append(dict(id=path.parent.name, scope=result['scope'],
+                                 regions=result['region_dice'], fields=result['per_field']))
+    progress = PROJECT/'.nomad/features/progress.json'
+    return dict(archives=archives, progress=json.loads(progress.read_text()) if progress.exists() else None,
+                figure=(PROJECT/'.nomad/figure1_lung_basal_lamina.jpg').is_file(),
+                pitch={k: v['image']['axis_i_step_nm'] for k,v in MARKED.items()})
+
+
 class Handler(BaseHTTPRequestHandler):
+    def handle(self):
+        try:
+            super().handle()
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+            return
+
     def do_GET(self):
         request = urlparse(self.path)
         try:
-            if request.path == '/api/agents':
+            if request.path == '/api/journey':
+                self.respond(json.dumps(journey()).encode(), 'application/json')
+            elif request.path == '/figure.jpg':
+                self.respond((PROJECT/'.nomad/figure1_lung_basal_lamina.jpg').read_bytes(), 'image/jpeg')
+            elif request.path == '/api/agents':
                 self.respond(json.dumps(read_agents()).encode(), 'application/json')
             elif request.path == '/api/runs':
                 runs = []
@@ -134,7 +154,7 @@ class Handler(BaseHTTPRequestHandler):
                         runs.append({k: run[k] for k in ('id', 'state', 'profile', 'started')})
                     except (ValueError, sqlite3.Error, TypeError):
                         continue
-                self.respond(json.dumps(runs).encode(), 'application/json')
+                self.respond(json.dumps(sorted(runs, key=lambda r: r['started'])).encode(), 'application/json')
             elif request.path.startswith('/api/runs/'):
                 self.respond(json.dumps(read_run(request.path.rsplit('/', 1)[-1])).encode(), 'application/json')
             elif request.path == '/api/image':
@@ -165,9 +185,13 @@ class Handler(BaseHTTPRequestHandler):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--port', type=int, default=8765)
+    parser.add_argument('--open', action='store_true', help='Open the monitor in the default browser')
     args = parser.parse_args()
     server = ThreadingHTTPServer(('127.0.0.1', args.port), Handler)
     print(f'NOMAD monitor: http://127.0.0.1:{args.port}', flush=True)
+    if args.open:
+        import webbrowser
+        webbrowser.open(f'http://127.0.0.1:{server.server_port}/')
     server.serve_forever()
 
 

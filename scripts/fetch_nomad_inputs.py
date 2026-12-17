@@ -55,3 +55,13 @@ report = {'source': BASE, 'files': records, 'fields_verified': len(MANIFEST['fie
           'drawing_fields': len(MANIFEST['annotated_targets']), 'array_and_calibration_checks': 'passed'}
 (args.data_root / 'verified-inventory.json').write_text(json.dumps(report, indent=2))
 print(f'All {len(records)} files verified; inventory: {args.data_root / "verified-inventory.json"}')
+
+# Keep the organizers' reference figure separate from all model inputs.
+figure = Path(__file__).resolve().parents[1]/'.nomad/figure1_lung_basal_lamina.jpg'
+figure.parent.mkdir(exist_ok=True)
+if not figure.exists():
+    pending = figure.with_suffix('.download')
+    download(BASE + figure.name, pending)
+    if hashlib.sha256(pending.read_bytes()).hexdigest() != '7ca97f4af2a731ac42b6c1defc8446c99bd8d8145d5bab328c53f4c4505724ba':
+        raise ValueError('Challenge reference image changed')
+    pending.replace(figure)

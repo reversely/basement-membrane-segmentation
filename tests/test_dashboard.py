@@ -10,7 +10,7 @@ from nomad_harness.ledger import Ledger
 def test_dashboard_hides_outer_receipt_and_denies_image(tmp_path, monkeypatch):
     root = tmp_path / '.nomad' / 'sealed'
     ledger = Ledger(root / 'ledger.sqlite')
-    ledger.init('sealed', {'profile': 'fixture'})
+    ledger.init('sealed', {'profile': 'study'})
     ledger.set_state('running')
     for group in GROUPS:
         ledger.lock_decision(group, 'W', 'fallback', {})

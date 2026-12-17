@@ -3,3 +3,10 @@
 #quality{margin-bottom:24px}#quality h2{margin-bottom:12px}#quality p{font-size:12px}#quality tbody tr:last-child{font-weight:700;background:#edf5ef}
 
 .phases:has(>div:only-child){grid-template-columns:1fr}@media(max-width:700px){#quality th,#quality td{padding:8px;font-size:12px}#quality th:first-child{min-width:88px;width:28%}#matrix th:first-child{min-width:88px}}
+
+#challenge h1{font-size:clamp(27px,3vw,42px);line-height:1.14;max-width:830px;margin:12px 0 24px;letter-spacing:-.035em}
+#challenge small,#extraction{font-weight:600;color:var(--green)}
+#reference{margin:22px 0}#reference img{width:100%;display:block;border-radius:10px}
+#challenge a{color:var(--green)}.guide details{padding:10px 0;border-bottom:1px solid var(--line)}
+.guide summary{cursor:pointer;font-weight:600}.guide>a{display:block;margin-top:14px}
+#history article{margin:16px 0;overflow:auto}#history h3{margin:0}#extraction{padding:15px;background:#def3eb;border-radius:8px}#extraction:empty{display:none}
