@@ -284,6 +284,11 @@ def main():
             from .model_trial import run as controlled
         else:
             raise ValueError('Unsupported trial operator')
+        if args.action=='execute':
+            from .attempt_usage import observe
+            from .trial_control import PRIVATE
+            with observe(PRIVATE/slug(args.id)):
+                return controlled(args.id,args.action)
         return controlled(args.id,args.action)
     if args.id and not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", args.id):
         parser.error("ID must contain only letters, digits, _ or -")

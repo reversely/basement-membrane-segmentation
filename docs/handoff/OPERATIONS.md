@@ -30,6 +30,31 @@ work remains. Review `errors`, `five.errors`, `matrix.errors`, `transfer.errors`
 Compare with the [published table](../progress/five-region.md) after
 the next publication event.
 
+### Returning after an interrupted Windows session
+
+If `psmux list-sessions` has no server and localhost is down, use
+`.\nomad.cmd desk --open` first. Check Jobs for the cycle process. An old
+state file can say “running” after the process exited. When the controller
+is absent, use the cycle resume command above. It reacquires the writer
+lock, checks committed products and dispatches outstanding trials under
+their original attempt limits. Never launch a replacement fit by hand.
+
+The Trials pane and `/api/research` expose `cost_coverage`. A final event
+includes the attempt's measured time. A partial event reports only time
+observed through its last sample. A missing event identifies an attempt
+that ended before a final event or a usable sample was recorded. Treat
+totals with partial or missing attempts as lower bounds. The observer
+samples process and child CPU every two seconds on newly launched trials.
+Final timings supersede samples. The observer keeps its records outside
+the sealed products and leaves the registered scientific results intact.
+
+The 17 December recovery found expired leases on CoFi's T32 fit, the
+T40 foreground fit and the second fusion draw's T32 gate for T44. The
+ledger retained three prior coarse fits and four foreground fits, plus
+completed fusion features and gates. Each interrupted job used its second
+attempt. There was no pre-interruption timing sample for those three
+attempts. The lost CPU time cannot be reconstructed from elapsed downtime.
+
 The [site comparison](../progress/cycles/model-investigations/specificity.md)
 uses the same controller and investigator slot. Its allowance is two Valency
 queries, six turns including retries and five fits. The `sample` stage records

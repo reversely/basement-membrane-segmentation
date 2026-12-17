@@ -17,6 +17,7 @@ import webbrowser
 import psutil
 
 from .data import ROOT
+from .attempt_usage import totals
 from .supervision import lock_controller
 from .smoothing import write_record
 
@@ -41,10 +42,7 @@ def trial_status(root=STATE.parent/'trials'):
                 stages = db.execute("""SELECT phase,count(*),sum(state='committed'),
                     sum(state='blocked'),sum(attempt) FROM jobs GROUP BY phase ORDER BY min(rowid)""").fetchall()
                 current = db.execute("SELECT phase,fold,method,leased_at FROM jobs WHERE state='leased'").fetchone()
-                costs = [json.loads(r[0]) for r in db.execute("SELECT detail FROM events WHERE kind='cost'")]
-                # A numeric child reports CPU separately. Its wall time is already in the parent's lease.
-                isolated = db.execute("SELECT detail FROM events WHERE kind='isolated_cpu'")
-                child_cpu = sum(json.loads(r[0])['cpu'] for r in isolated)
+                usage = totals(db,path.parent,study[-1])
             finally:
                 db.close()
         except sqlite3.OperationalError:
@@ -54,7 +52,7 @@ def trial_status(root=STATE.parent/'trials'):
         records.append(dict(id=name,status=status,started=started,updated=updated,registration=identity,
             stages=[dict(phase=s,total=t,done=d,blocked=b,attempts=a) for s,t,d,b,a in stages],
             current=dict(phase=current[0],fold=current[1],method=current[2],since=current[3]) if current else None,
-            cpu_seconds=sum(c['cpu'] for c in costs)+child_cpu,elapsed_seconds=sum(c['elapsed'] for c in costs)))
+            **usage))
     return sorted(records,key=lambda r:r['started'])
 
 
@@ -222,7 +220,8 @@ class Workspace:
                            if line.endswith(' 1')), None)
             if not windows.intersection(VIEWS):
                 raise RuntimeError(f'The session {SESSION} has no recognized harness windows')
-            self.theme()
+            if create or refresh:
+                self.theme()
             for name in VIEWS:
                 if name not in windows:
                     self.window(name, pane(name, self.port))

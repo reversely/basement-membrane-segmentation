@@ -158,6 +158,11 @@ def screen(view, data, width, height, port, online):
         row('Open proposals require an experiment decision before training.', MUTED)
     elif view == 'Trials':
         trials = data['trials']
+        def cost(t):
+            coverage = t.get('cost_coverage',{})
+            lost = coverage.get('missing',0)+coverage.get('partial',0)
+            note = f"  ·  {lost} incomplete timing" if lost else ''
+            return f"{t['cpu_seconds']/60:.1f} CPU min"+note
         label('Controlled comparisons',f"{len(trials)} registered ledgers")
         for cycle in data.get('cycles',[]):
             budget,used,who = cycle['limits'],cycle['used'],cycle['investigator']
@@ -177,7 +182,7 @@ def screen(view, data, width, height, port, online):
                             key=lambda t:(t['status']!='running',-t['started']))
         for trial in unfinished:
             state = trial['status']
-            label(trial['id'].replace('-',' '),state+'    ·    '+f"{trial['cpu_seconds']/60:.1f} CPU min")
+            label(trial['id'].replace('-',' '),state+'    ·    '+cost(trial))
             for phase in trial['stages'][-1:]:
                 done,total = phase['done'],phase['total']
                 length = min(36,max(4,body-60))
@@ -192,7 +197,7 @@ def screen(view, data, width, height, port, online):
         completed = [t for t in trials if t['status']=='complete']
         label('Released results',url+'/research')
         for t in sorted(completed,key=lambda x:-x['updated'])[:max(0,height-len(lines)-1)]:
-            row(t['id'].replace('-',' ').title(),MUTED,right=f"{t['cpu_seconds']/60:.1f} CPU min")
+            row(t['id'].replace('-',' ').title(),MUTED,right=cost(t))
     elif view == 'Jobs':
         label('Command history', f'{len(active)} active    {len(jobs)} total')
         row('Started     Job        Status         Command', MUTED,right='Duration')
