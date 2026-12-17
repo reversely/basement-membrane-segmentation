@@ -6,6 +6,33 @@ The [microscopy workspace](http://127.0.0.1:8765/microscopy) opens the
 acquisitions, profiles and virtual sections. A completed profile search
 does not qualify as a withheld prediction.
 
+## Visual presentation
+
+Choose **Play visual story** on the dashboard or open
+[Tracing the basement membrane](http://127.0.0.1:8765/presentation).
+The Three.js viewer uses WebGL 2. Press Space to play or pause, use the arrow
+buttons to change chapters and press F for full screen. Drag to rotate.
+Under **Serial imaging**, use **Single face** to compare the contours with the
+acquired pixels. **Virtual section** updates the projected profile as you tilt
+the plane. The source panel explains the evidence limits.
+
+The page ships with local assets. To present away from the dashboard, run
+`python scripts/package_presentation.py` and open
+`.nomad/Tracing-the-basement-membrane.html` in a WebGL 2 browser.
+The browser check runs against the desk by default and accepts a file URL.
+
+```powershell
+uv run --project microscopy --locked python scripts/check_presentation.py
+```
+
+To reproduce the lossless crops and display geometry from the verified
+NeXus sources, run
+`uv run --project microscopy --locked python -m scripts.export_presentation`.
+TEM crop origins and pitches are in `web/presentation/data/study.json`.
+The SBF-SEM crop begins at column 2160, row 0 on each face. The exporter tracks
+the 0031 drawing centre back through 0025 with iterative Lucas–Kanade optical
+flow. This demonstration is separate from model training and scoring.
+
 ## Microscopy workspace
 
 Run `.\interplane.cmd paths` to see the absolute storage locations for this checkout.
