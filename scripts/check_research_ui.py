@@ -43,9 +43,11 @@ def inspect(url, output):
             page.get_by_label('Field', exact=True).select_option('T17')
             assert page.locator('.field-matrix tbody tr').count() == 2
             assert page.locator('.field-matrix tbody tr').first.get_attribute('data-field') == 'T17'
-            if page.locator('.field-matrix img').count():
+            images = page.locator('.field-matrix img')
+            if images.count():
+                images.last.scroll_into_view_if_needed()
                 page.wait_for_function("""Array.from(document.querySelectorAll('.field-matrix img'))
-                    .filter(i=>i.naturalWidth>0).length===10""")
+                    .every(image=>image.complete && image.naturalWidth>0)""")
                 assert page.locator('a[download]').first.get_attribute('href').endswith('layer=mask')
             snapshot('masks')
             page.goto(url+'/research?area=robustness&thread=interaction')
@@ -53,6 +55,13 @@ def inspect(url, output):
             assert page.locator('.factorLine').count() == 4
             page.locator('.factorCard').first.scroll_into_view_if_needed()
             snapshot('interaction')
+            page.goto(url+'/research?area=prompting&thread=cofi')
+            page.wait_for_selector('.reading .resultCard')
+            assert page.locator('.reading').get_by_text(re.compile('CoFi',re.IGNORECASE)).count()
+            snapshot('cofi')
+            page.goto(url+'/research?area=prompting&view=papers')
+            page.wait_for_selector('.paper')
+            snapshot('prompting-papers')
             for area in ('context', 'robustness', 'morphology'):
                 page.goto(url+'/research?area='+area+'&view=papers')
                 page.wait_for_selector('.paper')

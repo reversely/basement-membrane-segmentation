@@ -95,6 +95,27 @@ def test_fixed_combination_preview_uses_recorded_non_primary_arm():
     pytest.skip('Needs a published five-region combination with a non-primary arm')
 
 
+@pytest.mark.parametrize('name, field, arms', [
+    ('loss-five-nonlinear-head','T46',('overlap-penalty',)),
+    ('cofi-lung','T46',('coarse','area','extent','unpruned','source','protected')),
+])
+def test_preview_tracks_new_published_arms(name, field, arms):
+    from nomad_harness import image_progress
+
+    project = dashboard.PROJECT
+    try:
+        _, _, record, _ = image_progress.release(project,name)
+    except PermissionError:
+        pytest.skip('Needs the released result and its real local ledger')
+    for arm in arms:
+        rgb = image_progress.trial_overlay(project,name,field,preview=True,arm=arm)
+        assert rgb.shape == (512,512,3)
+        if arm==record['results']['candidate']:
+            assert (image_progress.trial_overlay(project,name,field,preview=True)==rgb).all()
+    with pytest.raises(PermissionError,match='Arm is outside the published comparison'):
+        image_progress.trial_overlay(project,name,field,preview=True,arm='overlap-archive')
+
+
 def test_real_frozen_comparisons_include_only_unsealed_development_images():
     if not (dashboard.PROJECT/'.nomad/inner01/grid-actions/T28/overlap/results.json').is_file():
         pytest.skip('Needs a completed real map comparison')

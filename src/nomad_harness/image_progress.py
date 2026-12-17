@@ -53,6 +53,8 @@ def released_case(design, record, arm=None):
                 or not case or case['candidate']!=candidate):
             raise PermissionError('Arm is outside the published comparison')
         return candidate,case
+    if design.get('operator')=='prompt-transfer' and candidate in design['arms']:
+        return candidate,result
     if candidate!=result.get('candidate'):
         raise PermissionError('Arm is outside the published comparison')
     return candidate,result
@@ -60,7 +62,9 @@ def released_case(design, record, arm=None):
 
 def candidate_format(design, record, arm=None):
     candidate,_ = released_case(design,record,arm)
-    if design.get('operator') in ('five-region','five-combinations') and design.get('search')=='all':
+    if design.get('operator')=='prompt-transfer' and design.get('search')=='all':
+        return candidate,candidate+'.npy'
+    if design.get('operator') in ('five-region','five-combinations','fixed-loss') and design.get('search')=='all':
         arm = candidate.removeprefix('overlap-')
         if arm and candidate.startswith('overlap-') and arm in design['arms']:
             return arm,'overlap.npy'
@@ -78,9 +82,14 @@ def candidate_fields(design, record, arm=None):
             and candidate in summary.get('metrics',{})}
 
 
-def local_candidate_fields(root, identity, fields, arm):
+def prediction_method(design, arm, field):
+    return field if design.get('operator')=='prompt-transfer' else arm+'-'+field
+
+
+def local_candidate_fields(root, identity, design, fields, arm):
     keys = {(fold,method) for _,fold,method,_,_,_ in score_rows(root,identity)}
-    return {field: metrics for field,metrics in fields.items() if (MARKED[field]['group'],arm+'-'+field) in keys}
+    return {field: metrics for field,metrics in fields.items()
+            if (MARKED[field]['group'],prediction_method(design,arm,field)) in keys}
 
 
 def fixed_preview_fields(project, best):
@@ -99,7 +108,7 @@ def fixed_preview_fields(project, best):
         arm, filename = candidate_format(design,record,candidate)
         if filename!='overlap.npy':
             return {}
-        fields = local_candidate_fields(root,identity,candidate_fields(design,record,candidate),arm)
+        fields = local_candidate_fields(root,identity,design,candidate_fields(design,record,candidate),arm)
         return {field: {metric: row[metric] for metric in ('dice','precision','recall')}
                 for field,row in fields.items()}
     except (OSError, ValueError, KeyError, sqlite3.Error):
@@ -120,10 +129,11 @@ def trial_previews(project):
                 continue
             candidate, filename = candidate_format(design,record)
             completed = record['completed']
-            for field,metrics in local_candidate_fields(root,identity,fields,candidate).items():
+            grid = {'overlap.npy':'overlap','score.npy':None}.get(filename,'native')
+            for field,metrics in local_candidate_fields(root,identity,design,fields,candidate).items():
                 if field not in previews or completed > previews[field]['completed']:
                     previews[field] = dict(trial=name,candidate=candidate,completed=completed,dice=metrics['dice'],
-                                           grid='overlap' if filename=='overlap.npy' else None)
+                                           grid=grid)
         except (OSError, ValueError, KeyError, sqlite3.Error):
             continue
     return previews
@@ -137,13 +147,14 @@ def trial_overlay(project, name, field, preview, arm=None):
         raise PermissionError('Field is outside the published comparison')
     candidate, filename = candidate_format(design,record,label)
     fold = MARKED[field]['group']
-    matches = [row for row in score_rows(root,identity) if row[1:3]==(fold,candidate+'-'+field)]
+    method = prediction_method(design,candidate,field)
+    matches = [row for row in score_rows(root,identity) if row[1:3]==(fold,method)]
     if len(matches)!=1:
         raise ValueError('Missing or ambiguous published prediction')
     key,_,_,attempt,receipt_hash,payload = matches[0]
     # Job identifiers come from the ledger. Check their components before resolving paths.
     parts = key.split('/')
-    if (parts!=['predict',design['search'],fold,candidate+'-'+field,str(design['seed_offset'])]
+    if (parts!=['predict',design['search'],fold,method,str(design['seed_offset'])]
             or not isinstance(attempt,int) or attempt<1):
         raise ValueError('Invalid prediction identity')
     attempt_dir = root/'work'/Path(*parts)/str(attempt)

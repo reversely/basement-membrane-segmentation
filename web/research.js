@@ -425,7 +425,8 @@ async function start(){
   if(!response.ok)throw Error(data.error||'The research record is unavailable.');
   area=data.areas.find(a=>a.id===params.get('area'))||data.areas[0];
   topics=Object.fromEntries(data.areas.flatMap(a=>a.threads.map(t=>[t.id,t])));
-  thread=area.threads.find(t=>t.id===params.get('thread'))||topics[area.lead];
+  thread=area.threads.find(t=>t.id===params.get('thread'))||
+    area.threads.find(t=>t.id===area.lead)||area.threads[0];
   const tabs=area.literature?[['findings','Findings',findings],['papers','Literature',literature],
     ['proposals','Proposals',proposals]]:[['findings','Findings',findings],['loop','Research loop',loop]];
   const current=tabs.find(t=>t[0]===params.get('view'))||tabs[0];
