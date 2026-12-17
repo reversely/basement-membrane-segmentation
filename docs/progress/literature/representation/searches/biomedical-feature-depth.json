@@ -1,0 +1,138 @@
+{
+  "query": {
+    "id": "biomedical-feature-depth",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Ablation of intermediate versus final DINOv2 patch embeddings for microscopy or medical image segmentation with few annotated images and a frozen backbone",
+      "limit": 8,
+      "sources": [
+        "arxiv",
+        "pubmed",
+        "biorxiv",
+        "medrxiv"
+      ]
+    }
+  },
+  "started": "2026-12-17T04:55:01.205438+00:00",
+  "protocol_digest": "96ba5d8adc826abfc1df8afeca347f35d59ac76d5357b3e08db0fa90e0b9a641",
+  "server": "valency",
+  "version": "0.12.6",
+  "response_digest": "708250c94b804c4b44c6fa51857b41ba306dde939fb9265d6fac2847b8677a4a",
+  "warnings": [
+    "62% of results lack DOI. Use filter_papers_with_doi to restrict to papers with DOI identifiers."
+  ],
+  "papers": [
+    {
+      "id": "2403.03273v1",
+      "title": "DINOv2 based Self Supervised Learning For Few Shot Medical Image Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2403.03273",
+      "first_author": "Lev Ayzenberg",
+      "author_count": 3,
+      "first_available": {
+        "value": "2024-03-05",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2605.07221v1",
+      "title": "DINO-MVR: Multi-View Readout of Frozen DINOv3 for Annotation-Efficient Medical Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2605.07221",
+      "first_author": "Wei Jiang",
+      "author_count": 4,
+      "first_available": {
+        "value": "2026-05-08",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "42952137",
+      "title": "DINOSim: Training-Free Semantic Segmentation on Microscopy Images.",
+      "doi": "10.1002/jemt.70194",
+      "source": "pubmed",
+      "base_id": "42952137",
+      "first_author": "González-Marfil, Aitor",
+      "author_count": 3,
+      "first_available": {
+        "value": "2026-10-28",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "41335638",
+      "title": "Mind the Gap: Evaluating Patch Embeddings from General-Purpose and Histopathology Foundation Models for Cell Segmentation and Classification.",
+      "doi": "10.1109/EMBC58623.2025.11253185",
+      "source": "pubmed",
+      "base_id": "41335638",
+      "first_author": "Vadori, Valentina",
+      "author_count": 5,
+      "first_available": {
+        "value": "2025-07",
+        "precision": "month",
+        "basis": "journal_issue"
+      }
+    },
+    {
+      "id": "2509.00833v1",
+      "title": "SegDINO: An Efficient Design for Medical and Natural Image Segmentation with DINO-V3",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2509.00833",
+      "first_author": "Sicheng Yang",
+      "author_count": 5,
+      "first_available": {
+        "value": "2025-08-31",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2601.08078v1",
+      "title": "Exploiting DINOv3-Based Self-Supervised Features for Robust Few-Shot Medical Image Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2601.08078",
+      "first_author": "Guoping Xu",
+      "author_count": 4,
+      "first_available": {
+        "value": "2026-01-12",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2611.09133v1",
+      "title": "DINO-Nucleus: Multi-Level Self-Supervised Features for Nucleus Instance Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2611.09133",
+      "first_author": "Mohammad Sarhangzadeh",
+      "author_count": 3,
+      "first_available": {
+        "value": "2026-11-06",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "10.1101/2025.03.09.642092v2",
+      "title": "DINOSim: Zero-Shot Object Detection and Semantic Segmentation on Microscopy Images",
+      "doi": "10.1101/2025.03.09.642092",
+      "source": "biorxiv",
+      "base_id": "10.1101/2025.03.09.642092",
+      "first_author": "Gonzalez-Marfil, A.",
+      "author_count": 3,
+      "first_available": {
+        "value": "2025-03-13",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    }
+  ]
+}

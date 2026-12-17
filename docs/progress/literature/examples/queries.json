@@ -1,0 +1,30 @@
+[
+  {
+    "id": "hard-mining",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Hard negative mining microscopy histopathology segmentation false positives compare random sampling difficult examples classifier precision recall",
+      "limit": 8,
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "enrich_citations": false
+    }
+  },
+  {
+    "id": "incomplete-labels",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Incomplete annotations unlabelled pixels negative examples microscopy vessel segmentation false negatives treating unlabeled background positive unlabelled learning",
+      "limit": 8,
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "enrich_citations": false
+    }
+  }
+]

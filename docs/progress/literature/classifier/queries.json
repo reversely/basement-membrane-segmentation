@@ -1,0 +1,29 @@
+[
+  {
+    "id": "frozen-dense-probes",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Semantic segmentation on frozen DINOv2 image patch features comparing pixelwise linear probes versus nonlinear shallow MLP segmentation heads",
+      "limit": 8,
+      "sources": ["pubmed", "arxiv", "biorxiv"]
+    }
+  },
+  {
+    "id": "microscopy-pixel-classifiers",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Electron microscopy and biological microscopy segmentation pixel classifiers trained on frozen pretrained neural network features sparse annotations multilayer perceptron logistic regression",
+      "limit": 8,
+      "sources": ["pubmed", "arxiv", "biorxiv"]
+    }
+  },
+  {
+    "id": "nonlinear-probe-controls",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Comparing linear and nonlinear MLP probes on frozen vision representations controlled classifier evaluation transfer generalization few labels",
+      "limit": 8,
+      "sources": ["pubmed", "arxiv", "biorxiv"]
+    }
+  }
+]

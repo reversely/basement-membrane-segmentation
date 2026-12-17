@@ -1,0 +1,17 @@
+{
+  "proposal": "example-selection",
+  "area": "examples",
+  "operator": "examples",
+  "study": "inner01",
+  "search": "T28",
+  "parent": "W+E",
+  "seed_offset": 0,
+  "arms": ["permuted", "hard"],
+  "limits": {
+    "max_fits": 8,
+    "max_cpu_hours": 4,
+    "max_seconds": 7200,
+    "max_gb": 8,
+    "max_attempts": 2
+  }
+}

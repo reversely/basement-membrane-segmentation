@@ -1,0 +1,133 @@
+{
+  "query": {
+    "id": "frozen-dense-probes",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Semantic segmentation on frozen DINOv2 image patch features comparing pixelwise linear probes versus nonlinear shallow MLP segmentation heads",
+      "limit": 8,
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ]
+    }
+  },
+  "started": "2026-12-17T04:54:59.038686+00:00",
+  "protocol_digest": "9eda9663deb56f77b793ec859b6ff50932dbb001c748d9583a2bc165e630b60c",
+  "server": "valency",
+  "version": "0.12.6",
+  "response_digest": "bc328ad32016b8e09dbf15b005e28c93a4ec60d4cabfbf655cd7400c83ca8825",
+  "warnings": [
+    "Multiple similar results - top match may not be definitive",
+    "88% of results lack DOI. Use filter_papers_with_doi to restrict to papers with DOI identifiers."
+  ],
+  "papers": [
+    {
+      "id": "2509.00833v1",
+      "title": "SegDINO: An Efficient Design for Medical and Natural Image Segmentation with DINO-V3",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2509.00833",
+      "first_author": "Sicheng Yang",
+      "author_count": 5,
+      "first_available": {
+        "value": "2025-08-31",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2408.14957v1",
+      "title": "Applying ViT in Generalized Few-shot Semantic Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2408.14957",
+      "first_author": "Liyuan Geng",
+      "author_count": 3,
+      "first_available": {
+        "value": "2024-08-27",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2605.07221v1",
+      "title": "DINO-MVR: Multi-View Readout of Frozen DINOv3 for Annotation-Efficient Medical Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2605.07221",
+      "first_author": "Wei Jiang",
+      "author_count": 4,
+      "first_available": {
+        "value": "2026-05-08",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2401.11311v3",
+      "title": "A Novel Benchmark for Few-Shot Semantic Segmentation in the Era of Foundation Models",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2401.11311",
+      "first_author": "Reda Bensaid",
+      "author_count": 6,
+      "first_available": {
+        "value": "2024-01-20",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2602.07550v1",
+      "title": "Revealing the Semantic Selection Gap in DINOv3 through Training-Free Few-Shot Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2602.07550",
+      "first_author": "Hussni Mohd Zakir",
+      "author_count": 2,
+      "first_available": {
+        "value": "2026-02-07",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2404.12172v2",
+      "title": "How to Benchmark Vision Foundation Models for Semantic Segmentation?",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2404.12172",
+      "first_author": "Tommie Kerssies",
+      "author_count": 3,
+      "first_available": {
+        "value": "2024-04-18",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2312.12359v2",
+      "title": "CLIP-DINOiser: Teaching CLIP a few DINO tricks for open-vocabulary semantic segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2312.12359",
+      "first_author": "Monika Wysocza'nska",
+      "author_count": 6,
+      "first_available": {
+        "value": "2023-12-19",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "42853754",
+      "title": "Local Feature Enhancement of dino.txt for Training-Free Open-Vocabulary Semantic Segmentation.",
+      "doi": "10.1109/TIP.2026.3740308",
+      "source": "pubmed",
+      "base_id": "42853754",
+      "first_author": "He, Cheng",
+      "author_count": 3
+    }
+  ]
+}

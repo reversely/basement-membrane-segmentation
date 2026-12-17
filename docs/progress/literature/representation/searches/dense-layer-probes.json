@@ -1,0 +1,139 @@
+{
+  "query": {
+    "id": "dense-layer-probes",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Which intermediate layers of frozen vision transformers transfer best to pixelwise semantic segmentation compared with the last layer under linear probing across network depth?",
+      "limit": 8,
+      "sources": [
+        "arxiv",
+        "pubmed",
+        "biorxiv",
+        "medrxiv"
+      ]
+    }
+  },
+  "started": "2026-12-17T04:55:00.360714+00:00",
+  "protocol_digest": "96ba5d8adc826abfc1df8afeca347f35d59ac76d5357b3e08db0fa90e0b9a641",
+  "server": "valency",
+  "version": "0.12.6",
+  "response_digest": "fdb10643e92ac26c07b1fe13d4f35ced87eb8fbaa7ac6d2cc616d1c024ac4717",
+  "warnings": [
+    "Multiple similar results - top match may not be definitive",
+    "88% of results lack DOI. Use filter_papers_with_doi to restrict to papers with DOI identifiers."
+  ],
+  "papers": [
+    {
+      "id": "2603.05280v1",
+      "title": "Layer by layer, module by module: Choose both for optimal OOD probing of ViT",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2603.05280",
+      "first_author": "Ambroise Odonnat",
+      "author_count": 5,
+      "first_available": {
+        "value": "2026-03-05",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2604.23452v1",
+      "title": "From Edges to Depth: Probing the Spatial Hierarchy in Vision Transformers",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2604.23452",
+      "first_author": "Jainum Sanghavi",
+      "author_count": 1,
+      "first_available": {
+        "value": "2026-04-25",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2305.01279v1",
+      "title": "Exploring vision transformer layer choosing for semantic segmentation",
+      "doi": "10.1109/ICASSP49357.2023.10096645",
+      "source": "arxiv",
+      "base_id": "2305.01279",
+      "first_author": "Fangjian Lin",
+      "author_count": 3,
+      "first_available": {
+        "value": "2023-05-02",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2611.11531v1",
+      "title": "Probing Transformer Representations Layer by Layer, Module by Module",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2611.11531",
+      "first_author": "Ambroise Odonnat",
+      "author_count": 5,
+      "first_available": {
+        "value": "2026-11-08",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2601.09322v2",
+      "title": "Attentive multilayer fusion for vision transformers",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2601.09322",
+      "first_author": "Laure Ciernik",
+      "author_count": 7,
+      "first_available": {
+        "value": "2026-01-14",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2602.07550v1",
+      "title": "Revealing the Semantic Selection Gap in DINOv3 through Training-Free Few-Shot Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2602.07550",
+      "first_author": "Hussni Mohd Zakir",
+      "author_count": 2,
+      "first_available": {
+        "value": "2026-02-07",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2103.13413v1",
+      "title": "Vision Transformers for Dense Prediction",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2103.13413",
+      "first_author": "Ren'e Ranftl",
+      "author_count": 3,
+      "first_available": {
+        "value": "2021-03-24",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2105.05633v3",
+      "title": "Segmenter: Transformer for Semantic Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2105.05633",
+      "first_author": "Robin Strudel",
+      "author_count": 4,
+      "first_available": {
+        "value": "2021-05-12",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    }
+  ]
+}

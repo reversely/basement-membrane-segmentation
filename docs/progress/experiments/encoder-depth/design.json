@@ -1,0 +1,17 @@
+{
+  "proposal": "encoder-depth",
+  "area": "representation",
+  "operator": "depth",
+  "study": "inner01",
+  "search": "T28",
+  "parent": "W+E",
+  "seed_offset": 0,
+  "arms": ["late", "middle"],
+  "limits": {
+    "max_fits": 8,
+    "max_cpu_hours": 4,
+    "max_seconds": 7200,
+    "max_gb": 6,
+    "max_attempts": 2
+  }
+}

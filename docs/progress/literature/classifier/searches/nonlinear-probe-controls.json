@@ -1,0 +1,138 @@
+{
+  "query": {
+    "id": "nonlinear-probe-controls",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Comparing linear and nonlinear MLP probes on frozen vision representations controlled classifier evaluation transfer generalization few labels",
+      "limit": 8,
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ]
+    }
+  },
+  "started": "2026-12-17T04:55:00.861582+00:00",
+  "protocol_digest": "9eda9663deb56f77b793ec859b6ff50932dbb001c748d9583a2bc165e630b60c",
+  "server": "valency",
+  "version": "0.12.6",
+  "response_digest": "31c8bd6159975cc67a32e6f3ee8b8a1aa5345ab41023509b5cbcbf1e24b71f0a",
+  "warnings": [
+    "Multiple similar results - top match may not be definitive",
+    "100% of results lack DOI. Use filter_papers_with_doi to restrict to papers with DOI identifiers."
+  ],
+  "papers": [
+    {
+      "id": "2610.22655v1",
+      "title": "Is a Linear Probe Evidence of a Linear Representation?",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2610.22655",
+      "first_author": "Nadir Kutluozen",
+      "author_count": 3,
+      "first_available": {
+        "value": "2026-10-15",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2612.07756v1",
+      "title": "Crossover Diagnostics for Frozen and Fine-Tuned Transfer Recognition",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2612.07756",
+      "first_author": "Rajdeep Naha",
+      "author_count": 3,
+      "first_available": {
+        "value": "2026-12-04",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2112.00496v3",
+      "title": "Revisiting the Transferability of Supervised Pretraining: an MLP Perspective",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2112.00496",
+      "first_author": "Yizhou Wang",
+      "author_count": 7,
+      "first_available": {
+        "value": "2021-12-01",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2307.05610v1",
+      "title": "Substance or Style: What Does Your Image Embedding Know?",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2307.05610",
+      "first_author": "Cyrus Rashtchian",
+      "author_count": 8,
+      "first_available": {
+        "value": "2023-07-10",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2611.11531v1",
+      "title": "Probing Transformer Representations Layer by Layer, Module by Module",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2611.11531",
+      "first_author": "Ambroise Odonnat",
+      "author_count": 5,
+      "first_available": {
+        "value": "2026-11-08",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2603.02293v3",
+      "title": "Spectral Overfitting in Noisy Linear Probing of Pretrained Representations",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2603.02293",
+      "first_author": "Zice Wang",
+      "author_count": 2,
+      "first_available": {
+        "value": "2026-03-02",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2603.05280v1",
+      "title": "Layer by layer, module by module: Choose both for optimal OOD probing of ViT",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2603.05280",
+      "first_author": "Ambroise Odonnat",
+      "author_count": 5,
+      "first_available": {
+        "value": "2026-03-05",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2605.00915v3",
+      "title": "Learning Dynamic Evidence Routes for Vision Transformer Probing",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2605.00915",
+      "first_author": "Zice Wang",
+      "author_count": 2,
+      "first_available": {
+        "value": "2026-04-29",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    }
+  ]
+}

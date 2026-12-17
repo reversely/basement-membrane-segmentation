@@ -1,0 +1,60 @@
+{
+  "question":"Does reading a middle transformer block help the same classifier follow membrane bends better than reading late or final tokens?",
+  "conclusion":"A frozen layer probe found local edges decodable earlier than depth. The matched comparison changes only the block supplying the 384 learned channels. Transfer to this membrane task is unresolved.",
+  "limitations":"The evidence comes from Valency abstracts. No source measured the proposed single-layer comparison on lung TEM under the present folds and head.",
+  "papers":[
+    {
+      "query":"dense-layer-probes",
+      "id":"2604.23452v1",
+      "url":"https://arxiv.org/abs/2604.23452v1",
+      "evidence":"abstract",
+      "method":"Sanghavi probed a frozen ViT-B/16 for local boundaries and depth at successive layers, including random-weight controls.",
+      "finding":"The preprint reports boundary decoding at blocks 5–6 and a later peak for depth at block 8. Both weakened at the final classification layer.",
+      "limits":"Classification pretraining, a different ViT and natural images. The timing motivates sampling separated depths, without predicting a numerical gain here."
+    },
+    {
+      "query":"dense-layer-probes",
+      "id":"2305.01279v1",
+      "url":"https://arxiv.org/abs/2305.01279v1",
+      "evidence":"abstract",
+      "method":"Lin and colleagues selected and fused transformer features for semantic segmentation through a learned module.",
+      "finding":"They report improvements from adaptive selection and motivate it with variation in the useful layer across images.",
+      "limits":"The decoder acquires extra parameters. An advantage of one block under fixed capacity remains unknown."
+    },
+    {
+      "query":"biomedical-feature-depth",
+      "id":"2611.09133v1",
+      "url":"https://arxiv.org/abs/2611.09133v1",
+      "evidence":"abstract",
+      "method":"Sarhangzadeh and colleagues used multilevel DINOv2 features for microscopy nuclei, adapting the model with low-rank updates.",
+      "finding":"They report successful segmentation and counting with several output targets.",
+      "limits":"Nucleus labels, fine-tuning and predictions of centers and flows prevent isolation of block choice."
+    },
+    {
+      "query":"late-layer-locality",
+      "id":"2401.00463v2",
+      "url":"https://arxiv.org/abs/2401.00463v2",
+      "evidence":"abstract",
+      "method":"Vanyan and colleagues compared patch representations for few-shot segmentation, retrieval, identification and tracking.",
+      "finding":"They found a retrieval setting where DINO surpassed DINOv2. Task choice mattered even for strong local descriptors.",
+      "limits":"A different encoder and retrieval task cannot determine layer choice for the shared mask objective."
+    }
+  ],
+  "proposals":[
+    {
+      "id":"encoder-depth",
+      "threads":["encoder-depth"],
+      "stage":"conditional",
+      "depends_on":[],
+      "title":"Compare frozen blocks 6, 9 and 12 with a matched linear head",
+      "reason":"The final representation improved coverage, yet some route decisions worsened. Local structure may become readable earlier than larger-scale cues.",
+      "requires":"Lock the same checkpoint, token crop, original grid, paired first-draw coordinates and four development folds before extraction.",
+      "prediction":"Block 6 improves whole-field Dice and marked-route preference against both block 9 and the original final block.",
+      "control":"Use the original W+E arm and an equally wide block 9 arm. Pass all three blocks through the same final normalization. Reuse the original native channels and estimator recipe.",
+      "measure":"Equal-region Dice, precision, recall and route preference, with recovery, faint reach and review results on the same fields.",
+      "reject":"If block 6 fails to beat either comparator on either primary Dice or the route check, withhold the joint explanation. Keep every regional effect and any mask-only gain.",
+      "cost":"Eight clean development images, 800 original-grid tiles in one shared pass, eight new fits and sixteen predictions. Reuse four original heads and reserve evaluation for the trusted controller.",
+      "sources":["2604.23452v1","2305.01279v1","2611.09133v1","2401.00463v2"]
+    }
+  ]
+}

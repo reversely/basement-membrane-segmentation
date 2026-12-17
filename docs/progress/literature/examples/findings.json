@@ -1,0 +1,77 @@
+{
+  "question": "Can high-scoring unmarked training rows reduce predictions outside paint without reducing Dice?",
+  "conclusion": "Compare one fixed, bounded reweighting of existing unmarked rows with uniform and permuted weights. The literature also supports the competing risk of emphasizing annotation errors.",
+  "limitations": "Two Valency searches returned 16 IDs. Five abstracts informed this comparison. None tests this exact weighting rule on a fixed lung TEM classifier. The drawing cannot verify negative tissue identity.",
+  "papers": [
+    {
+      "query": "hard-mining",
+      "id": "38116763",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38116763/",
+      "evidence": "abstract",
+      "method": "Lee and colleagues trained a first classifier, identified false positives and trained a stronger histopathology classifier with hard negatives.",
+      "finding": "They report improved classification in weakly labelled data, including small and imbalanced training settings.",
+      "limits": "This is a staged classification study. It cannot quantify gains from reweighting pixels in an unchanged representation."
+    },
+    {
+      "query": "hard-mining",
+      "id": "2305.08462v1",
+      "url": "https://arxiv.org/abs/2305.08462",
+      "evidence": "abstract",
+      "method": "Xiao and colleagues learned spatial difficulty weights from global and historical loss in a separate segmentation branch.",
+      "finding": "The preprint reports a 1.37% average mIoU improvement and notes that loss changes during fitting.",
+      "limits": "Our scores are fixed after one existing fit. They indicate residual disagreement and may fail to locate stable hard examples."
+    },
+    {
+      "query": "hard-mining",
+      "id": "2206.06665v3",
+      "url": "https://arxiv.org/abs/2206.06665",
+      "evidence": "abstract",
+      "method": "Li and colleagues emphasized credible examples in gland segmentation from weak supervision.",
+      "finding": "The preprint reports gains with a method that reduces the contribution of unreliable pseudo-mask regions in low-contrast histology.",
+      "limits": "This is a competing explanation. Emphasizing difficult disagreements may amplify annotation errors. Many framework components changed."
+    },
+    {
+      "query": "incomplete-labels",
+      "id": "2302.08050v1",
+      "url": "https://arxiv.org/abs/2302.08050",
+      "evidence": "abstract",
+      "method": "Zhao and colleagues treated unannotated cells as unknown when estimating the classification loss for binary and multiclass detection.",
+      "finding": "Their preprint reports improved detection under incomplete annotations on four public datasets.",
+      "limits": "The amount of missing membrane paint is unknown. A high logit outside a drawing cannot establish that the tissue is clear background."
+    },
+    {
+      "query": "incomplete-labels",
+      "id": "41868213",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41868213/",
+      "evidence": "abstract",
+      "method": "Li and colleagues studied annotation displacement in retinal vessel segmentation on DRIVE.",
+      "finding": "Performance deteriorated with increasing positional label noise.",
+      "limits": "Vessels and lung drawings differ. A model predicting a shifted thin feature can receive a high penalty at a biologically uncertain location."
+    }
+  ],
+  "proposals": [
+    {
+      "id": "example-selection",
+      "title": "Emphasize high-scoring unmarked training pixels",
+      "threads": [
+        "example-selection"
+      ],
+      "stage": "conditional",
+      "reason": "On eight development fields the original W+E grid predicted 645,714 pixels outside paint. Incomplete supervision could make the hardest examples misleading.",
+      "requires": "Verify each original-grid W+E parent state, coordinates and unweighted scaler on its own training fields.",
+      "depends_on": [],
+      "prediction": "Higher mean Dice and precision than uniform and permuted weights on the same original grid.",
+      "control": "Assign expected weights for retaining the higher scoring of two sampled unmarked rows. Compare their within-field permutation and the saved uniform parent, keeping class mass and all coordinates fixed.",
+      "measure": "Compare equal-region Dice, precision and recall. Audit unmarked predictions, missed paint and faint-site reach separately.",
+      "reject": "If Dice does not exceed both controls the method cannot advance. A precision loss against either leaves the precision prediction unsupported.",
+      "cost": "Eight refits across four folds. Reuse the original features and four archived heads.",
+      "sources": [
+        "38116763",
+        "2305.08462v1",
+        "2206.06665v3",
+        "2302.08050v1",
+        "41868213"
+      ]
+    }
+  ]
+}

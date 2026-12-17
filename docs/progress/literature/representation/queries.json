@@ -1,0 +1,29 @@
+[
+  {
+    "id": "dense-layer-probes",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Which intermediate layers of frozen vision transformers transfer best to pixelwise semantic segmentation compared with the last layer under linear probing across network depth?",
+      "limit": 8,
+      "sources": ["arxiv","pubmed","biorxiv","medrxiv"]
+    }
+  },
+  {
+    "id": "biomedical-feature-depth",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Ablation of intermediate versus final DINOv2 patch embeddings for microscopy or medical image segmentation with few annotated images and a frozen backbone",
+      "limit": 8,
+      "sources": ["arxiv","pubmed","biorxiv","medrxiv"]
+    }
+  },
+  {
+    "id": "late-layer-locality",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Layerwise changes in spatial locality, fine-grained correspondences and boundary detail of self-supervised vision transformer representations, including limitations of late layers for dense predictions",
+      "limit": 8,
+      "sources": ["arxiv","pubmed","biorxiv","medrxiv"]
+    }
+  }
+]

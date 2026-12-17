@@ -1,0 +1,77 @@
+{
+  "question": "Does nonlinear mixing of frozen encoder and native features improve segmentation?",
+  "conclusion": "Test one shallow tanh head and a matched linear activation on the same pixels. Existing reports motivate a compact decoder but leave its incremental value unresolved.",
+  "limitations": "Abstract-level review only. No retrieved study isolates this activation on lung TEM. Fixed features, optimization and task differ across sources.",
+  "papers": [
+    {
+      "query": "frozen-dense-probes",
+      "id": "2605.07221v1",
+      "url": "https://arxiv.org/abs/2605.07221v1",
+      "evidence": "abstract",
+      "method": "Jiang and colleagues fitted lightweight MLP probes on three frozen DINOv3 blocks, with multiple resolutions, augmentations, fusion and smoothing.",
+      "finding": "The preprint reports strong results on endoscopy, dermoscopy and MRI with limited annotations.",
+      "limits": "The abstract bundles readout and inference changes. It gives no isolated nonlinear benefit in TEM."
+    },
+    {
+      "query": "frozen-dense-probes",
+      "id": "2404.12172v2",
+      "url": "https://arxiv.org/abs/2404.12172v2",
+      "evidence": "abstract",
+      "method": "Kerssies and colleagues benchmarked semantic segmentation under varying decoder, backbone and training choices.",
+      "finding": "They found a linear decoder representative of more expensive settings in their fine-tuning benchmark. Frozen linear probing gave a different picture.",
+      "limits": "Fine-tuning changes the representation. The fixed-encoder trial has a narrower interpretation."
+    },
+    {
+      "query": "microscopy-pixel-classifiers",
+      "id": "32863491",
+      "url": "https://doi.org/10.1016/j.patrec.2019.10.031",
+      "evidence": "abstract",
+      "method": "Dietlmeier and colleagues interpolated VGG features for each FIB-SEM pixel, selected features using L1 logistic regression and applied gradient boosting.",
+      "finding": "The method segmented mitochondria with few annotated examples.",
+      "limits": "Feature selection and boosting changed together. The classifiers, organelles and image formation differ from this trial."
+    },
+    {
+      "query": "microscopy-pixel-classifiers",
+      "id": "2611.27796v1",
+      "url": "https://arxiv.org/abs/2611.27796v1",
+      "evidence": "abstract",
+      "method": "Amidi and colleagues compared readouts in a multiresolution transformer trained on sparse organelle labels in FIB-SEM.",
+      "finding": "The preprint reports its compact head on local tokens performed best.",
+      "limits": "The encoder learned its context from multiple views, with a cell mask at evaluation. This supports a bounded head comparison only."
+    },
+    {
+      "query": "nonlinear-probe-controls",
+      "id": "2603.02293v3",
+      "url": "https://arxiv.org/abs/2603.02293v3",
+      "evidence": "abstract",
+      "method": "Wang and colleagues varied feature rank for linear classifiers with noisy labels on fixed pretrained representations.",
+      "finding": "Intermediate ranks could help, but tuned full-rank classifiers beat selected PCA probes.",
+      "limits": "This classification preprint motivates a matched fitting control. It cannot establish annotation noise or segmentation effects in these images."
+    }
+  ],
+  "proposals": [
+    {
+      "id": "nonlinear-head",
+      "title": "Can a shallow nonlinear classifier recover more membrane from the same features?",
+      "threads": [
+        "nonlinear-head"
+      ],
+      "stage": "conditional",
+      "reason": "The original joint classifier combines W and E additively. A nonlinear classifier could change how a local edge is interpreted in its surrounding context.",
+      "requires": "Verify all original first-draw W+E training coordinates, cached features and parent predictions with T28 excluded. Register both activations before fitting.",
+      "depends_on": [],
+      "prediction": "A tanh classifier will improve mean whole-field Dice over both the matched identity head and original logistic regression.",
+      "control": "Use identical 393 input features, linear layers of width 16, initialization, batch order, AdamW updates and calibration recipe. Only the hidden activation differs. Compare both to the original W+E head.",
+      "measure": "Equal-region Dice, precision and recall on eight fields. Report paired percentage points, relative Dice, faint reach, route preference, profile error and retrieval.",
+      "reject": "Reject a nonlinear advantage if tanh ties or loses mean Dice against either control. Treat a gain with lower recall or poorer anatomy as a trade-off.",
+      "cost": "Eight fits, 48 training calibration maps and 16 validation maps. Reuse the original cached encoder and four verified parent fits. No new labels or encoder passes.",
+      "sources": [
+        "2605.07221v1",
+        "2404.12172v2",
+        "32863491",
+        "2611.27796v1",
+        "2603.02293v3"
+      ]
+    }
+  ]
+}

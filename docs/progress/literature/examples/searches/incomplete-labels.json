@@ -1,0 +1,133 @@
+{
+  "query": {
+    "id": "incomplete-labels",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Incomplete annotations unlabelled pixels negative examples microscopy vessel segmentation false negatives treating unlabeled background positive unlabelled learning",
+      "limit": 8,
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "enrich_citations": false
+    }
+  },
+  "started": "2026-12-17T04:55:32.757001+00:00",
+  "protocol_digest": "da52fd99d527bee4f07b71c900ae7a33bc15daccc0d93dd0271e39c65672644f",
+  "server": "valency",
+  "version": "0.12.6",
+  "response_digest": "a5f3eeebafc254e2cbf5609e62d6fd86603f8d36fbf7e8c8f19bbf284d03618a",
+  "warnings": [
+    "Multiple similar results - top match may not be definitive"
+  ],
+  "papers": [
+    {
+      "id": "2302.08050v1",
+      "title": "Positive-unlabeled learning for binary and multi-class cell detection in histopathology images with incomplete annotations",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2302.08050",
+      "first_author": "Zipei Zhao",
+      "author_count": 5,
+      "first_available": {
+        "value": "2023-02-16",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2106.15918v1",
+      "title": "Positive-unlabeled Learning for Cell Detection in Histopathology Images with Incomplete Annotations",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2106.15918",
+      "first_author": "Zipei Zhao",
+      "author_count": 4,
+      "first_available": {
+        "value": "2021-06-30",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2005.13366v1",
+      "title": "Weakly Supervised Vessel Segmentation in X-ray Angiograms by Self-Paced Learning from Noisy Labels with Suggestive Annotation",
+      "doi": "10.1016/j.neucom.2020.06.122",
+      "source": "arxiv",
+      "base_id": "2005.13366",
+      "first_author": "Jingyang Zhang",
+      "author_count": 7,
+      "first_available": {
+        "value": "2020-05-27",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "41868213",
+      "title": "Few-shot annotation correction for lightweight retinal vessel image segmentation.",
+      "doi": "10.3389/fmed.2026.1682878",
+      "source": "pubmed",
+      "base_id": "41868213",
+      "first_author": "Li, Huazhang",
+      "author_count": 6,
+      "first_available": {
+        "value": "2026-03-06",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "10.1101/2022.07.03.498609v1",
+      "title": "Efficient End-to-end Learning for Cell Segmentation with Machine Generated Incomplete Annotations",
+      "doi": "10.1101/2022.07.03.498609",
+      "source": "biorxiv",
+      "base_id": "10.1101/2022.07.03.498609",
+      "first_author": "Shrestha, P.",
+      "author_count": 3,
+      "first_available": {
+        "value": "2022-07-03",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "39705890",
+      "title": "Guidelines for cerebrovascular segmentation: Managing imperfect annotations in the context of semi-supervised learning.",
+      "doi": "10.1016/j.compmedimag.2024.102474",
+      "source": "pubmed",
+      "base_id": "39705890",
+      "first_author": "Rougé, Pierre",
+      "author_count": 4,
+      "first_available": {
+        "value": "2024-12-11",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "2404.01765v1",
+      "title": "Guidelines for Cerebrovascular Segmentation: Managing Imperfect Annotations in the context of Semi-Supervised Learning",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2404.01765",
+      "first_author": "Pierre Roug'e",
+      "author_count": 4,
+      "first_available": {
+        "value": "2024-04-02",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "35895645",
+      "title": "SemiCurv: Semi-Supervised Curvilinear Structure Segmentation.",
+      "doi": "10.1109/TIP.2022.3189823",
+      "source": "pubmed",
+      "base_id": "35895645",
+      "first_author": "Xu, Xun",
+      "author_count": 6
+    }
+  ]
+}

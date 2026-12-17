@@ -1,0 +1,137 @@
+{
+  "query": {
+    "id": "microscopy-pixel-classifiers",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Electron microscopy and biological microscopy segmentation pixel classifiers trained on frozen pretrained neural network features sparse annotations multilayer perceptron logistic regression",
+      "limit": 8,
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ]
+    }
+  },
+  "started": "2026-12-17T04:55:00.104910+00:00",
+  "protocol_digest": "9eda9663deb56f77b793ec859b6ff50932dbb001c748d9583a2bc165e630b60c",
+  "server": "valency",
+  "version": "0.12.6",
+  "response_digest": "cbfeb3594505974a98eeda3a5b8a7d76ce74e97fba5357fbac1f3e88d19dc2b3",
+  "warnings": [
+    "Multiple similar results - top match may not be definitive"
+  ],
+  "papers": [
+    {
+      "id": "32863491",
+      "title": "Few-shot hypercolumn-based mitochondria segmentation in cardiac and outer hair cells in focused ion beam-scanning electron microscopy (FIB-SEM) data.",
+      "doi": "10.1016/j.patrec.2019.10.031",
+      "source": "pubmed",
+      "base_id": "32863491",
+      "first_author": "Dietlmeier, Julia",
+      "author_count": 6,
+      "first_available": {
+        "value": "2019-10-31",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "2510.18637v2",
+      "title": "{\\epsilon}-Seg: Sparsely Supervised Semantic Segmentation of Microscopy Data",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2510.18637",
+      "first_author": "Sheida Rahnamai Kordasiabi",
+      "author_count": 3,
+      "first_available": {
+        "value": "2025-10-21",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "10.1101/2024.06.14.599135v4",
+      "title": "A general method for bootstrapping dense 3D segmentations from sparse 2D annotations",
+      "doi": "10.1101/2024.06.14.599135",
+      "source": "biorxiv",
+      "base_id": "10.1101/2024.06.14.599135",
+      "first_author": "Thiyagarajan, V. V.",
+      "author_count": 4,
+      "first_available": {
+        "value": "2024-06-15",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "10.1101/2020.02.03.933127v1",
+      "title": "EM-net: Deep learning for electron microscopy image segmentation",
+      "doi": "10.1101/2020.02.03.933127",
+      "source": "biorxiv",
+      "base_id": "10.1101/2020.02.03.933127",
+      "first_author": "Khadangi, A.",
+      "author_count": 3,
+      "first_available": {
+        "value": "2020-02-04",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2206.07171v3",
+      "title": "Segmentation in large-scale cellular electron microscopy with deep learning: A literature survey",
+      "doi": "10.1016/j.media.2023.102920",
+      "source": "arxiv",
+      "base_id": "2206.07171",
+      "first_author": "Anusha Aswath",
+      "author_count": 4,
+      "first_available": {
+        "value": "2022-06-14",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2611.27796v1",
+      "title": "$\\varepsilon$-SegFormer: Multi-Resolution Vision Transformers for Sparsely Supervised Segmentation in Electron Microscopy",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2611.27796",
+      "first_author": "Erfan Amidi",
+      "author_count": 4,
+      "first_available": {
+        "value": "2026-11-20",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "38915491",
+      "title": "Sparse Annotation is Sufficient for Bootstrapping Dense Segmentation.",
+      "doi": "10.1101/2024.06.14.599135",
+      "source": "pubmed",
+      "base_id": "38915491",
+      "first_author": "Thiyagarajan, Vijay Venu",
+      "author_count": 4,
+      "first_available": {
+        "value": "2024-10-26",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "39606484",
+      "title": "Sparse Annotation is Sufficient for Bootstrapping Dense Segmentation.",
+      "doi": "10.21203/rs.3.rs-5339143/v1",
+      "source": "pubmed",
+      "base_id": "39606484",
+      "first_author": "Thiyagarajan, Vijay Venu",
+      "author_count": 4,
+      "first_available": {
+        "value": "2024-11-14",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    }
+  ]
+}

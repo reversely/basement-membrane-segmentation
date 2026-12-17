@@ -1,0 +1,134 @@
+{
+  "query": {
+    "id": "hard-mining",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Hard negative mining microscopy histopathology segmentation false positives compare random sampling difficult examples classifier precision recall",
+      "limit": 8,
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "enrich_citations": false
+    }
+  },
+  "started": "2026-12-17T04:55:31.503822+00:00",
+  "protocol_digest": "da52fd99d527bee4f07b71c900ae7a33bc15daccc0d93dd0271e39c65672644f",
+  "server": "valency",
+  "version": "0.12.6",
+  "response_digest": "4cefcdbc6300e4a53d23cf63d242c9e547327980b6e215cfd6f88d54387f89fe",
+  "warnings": [
+    "Multiple similar results - top match may not be definitive",
+    "75% of results lack DOI. Use filter_papers_with_doi to restrict to papers with DOI identifiers."
+  ],
+  "papers": [
+    {
+      "id": "40556770",
+      "title": "Hard Negative Sample Mining for Whole Slide Image Classification.",
+      "doi": "10.1007/978-3-031-72083-3_14",
+      "source": "pubmed",
+      "base_id": "40556770",
+      "first_author": "Huang, Wentao",
+      "author_count": 5
+    },
+    {
+      "id": "2410.02212v1",
+      "title": "Hard Negative Sample Mining for Whole Slide Image Classification",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2410.02212",
+      "first_author": "Wentao Huang",
+      "author_count": 5,
+      "first_available": {
+        "value": "2024-10-03",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2301.01079v1",
+      "title": "Fine-Grained Hard Negative Mining: Generalizing Mitosis Detection with a Fifth of the MIDOG 2022 Dataset",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2301.01079",
+      "first_author": "Maxime W. Lafarge",
+      "author_count": 2,
+      "first_available": {
+        "value": "2023-01-03",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "1906.09681v3",
+      "title": "Deep Instance-Level Hard Negative Mining Model for Histopathology Images",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "1906.09681",
+      "first_author": "Meng Li",
+      "author_count": 6,
+      "first_available": {
+        "value": "2019-06-24",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2206.06665v3",
+      "title": "Online Easy Example Mining for Weakly-supervised Gland Segmentation from Histology Images",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2206.06665",
+      "first_author": "Yi Li",
+      "author_count": 5,
+      "first_available": {
+        "value": "2022-06-14",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2509.02588v1",
+      "title": "Sequential Hard Mining: a data-centric approach for Mitosis Detection",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2509.02588",
+      "first_author": "Maxime W. Lafarge",
+      "author_count": 2,
+      "first_available": {
+        "value": "2025-08-28",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "38116763",
+      "title": "A robust model training strategy using hard negative mining in a weakly labeled dataset for lymphatic invasion in gastric cancer.",
+      "doi": "10.1002/cjp2.355",
+      "source": "pubmed",
+      "base_id": "38116763",
+      "first_author": "Lee, Jonghyun",
+      "author_count": 5,
+      "first_available": {
+        "value": "2023-12-20",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "2305.08462v1",
+      "title": "Not All Pixels Are Equal: Learning Pixel Hardness for Semantic Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2305.08462",
+      "first_author": "Xin Xiao",
+      "author_count": 5,
+      "first_available": {
+        "value": "2023-05-15",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    }
+  ]
+}

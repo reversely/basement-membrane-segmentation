@@ -1,0 +1,82 @@
+[
+  {
+    "id": "40556770",
+    "status": "background",
+    "reason": "Fine-tuning and a ranking loss change together in whole-slide classification."
+  },
+  {
+    "id": "2410.02212v1",
+    "status": "duplicate",
+    "reason": "Preprint of PMID 40556770 with matching authors, design and reported comparison."
+  },
+  {
+    "id": "2301.01079v1",
+    "status": "background",
+    "reason": "Mitosis detection used a restricted patch subset. The reported ensemble score cannot isolate weighting."
+  },
+  {
+    "id": "1906.09681v3",
+    "status": "excluded",
+    "reason": "Bag construction and attention differ in an image classifier. No pixel contrast."
+  },
+  {
+    "id": "2206.06665v3",
+    "status": "included",
+    "reason": "Easy examples can protect against incorrect supervision in low-contrast histology."
+  },
+  {
+    "id": "2509.02588v1",
+    "status": "excluded",
+    "reason": "Describes a sequential training procedure without a measured comparison in the abstract."
+  },
+  {
+    "id": "38116763",
+    "status": "included",
+    "reason": "Uses an initial classifier to locate mistakes before training the next classifier."
+  },
+  {
+    "id": "2305.08462v1",
+    "status": "included",
+    "reason": "Weights pixels by difficulty and distinguishes learned difficulty from changing instantaneous loss."
+  },
+  {
+    "id": "2302.08050v1",
+    "status": "included",
+    "reason": "Direct warning that missing positive labels distort the negative term in training."
+  },
+  {
+    "id": "2106.15918v1",
+    "status": "background",
+    "reason": "Earlier binary mitosis detection result from the same research line as 2302.08050v1."
+  },
+  {
+    "id": "2005.13366v1",
+    "status": "excluded",
+    "reason": "Interactive reannotation and self-paced training change the available supervision."
+  },
+  {
+    "id": "41868213",
+    "status": "included",
+    "reason": "Shows the effect of positional noise on thin vessel segmentation."
+  },
+  {
+    "id": "10.1101/2022.07.03.498609v1",
+    "status": "background",
+    "reason": "Incomplete machine annotations concern microscopy, but no comparison of hard examples."
+  },
+  {
+    "id": "39705890",
+    "status": "background",
+    "reason": "Compares semi-supervised methods across imperfect vascular labels without isolating sample selection."
+  },
+  {
+    "id": "2404.01765v1",
+    "status": "duplicate",
+    "reason": "Preprint of PMID 39705890 with matching title, framework and experiments."
+  },
+  {
+    "id": "35895645",
+    "status": "excluded",
+    "reason": "A consistency loss across unlabelled images addresses a different source of uncertainty."
+  }
+]

@@ -1,0 +1,122 @@
+[
+  {
+    "id": "2509.00833v1",
+    "status": "background",
+    "reason": "Lightweight segmentation architecture bundles multiple changes."
+  },
+  {
+    "id": "2408.14957v1",
+    "status": "background",
+    "reason": "Decoder size and backbone choice vary together in generalized few-shot segmentation."
+  },
+  {
+    "id": "2605.07221v1",
+    "status": "included",
+    "reason": "Frozen medical dense features with a lightweight MLP. Multi-view fusion limits attribution."
+  },
+  {
+    "id": "2401.11311v3",
+    "status": "background",
+    "reason": "Feature extractor comparisons do not isolate the head."
+  },
+  {
+    "id": "2602.07550v1",
+    "status": "background",
+    "reason": "Training-free selection changes semantic matching."
+  },
+  {
+    "id": "2404.12172v2",
+    "status": "included",
+    "reason": "Benchmark explicitly examines decoder choice and the limited reach of linear probing."
+  },
+  {
+    "id": "2312.12359v2",
+    "status": "excluded",
+    "reason": "Open-vocabulary alignment with CLIP changes the representation."
+  },
+  {
+    "id": "42853754",
+    "status": "excluded",
+    "reason": "Training-free text alignment lacks a matched pixel classifier."
+  },
+  {
+    "id": "32863491",
+    "status": "included",
+    "reason": "Nonlinear classifier on interpolated pretrained pixel features in biological EM."
+  },
+  {
+    "id": "2510.18637v2",
+    "status": "background",
+    "reason": "Sparse annotation protocol and EM training change together."
+  },
+  {
+    "id": "10.1101/2024.06.14.599135v4",
+    "status": "background",
+    "reason": "Volumetric label bootstrapping changes supervision and target."
+  },
+  {
+    "id": "10.1101/2020.02.03.933127v1",
+    "status": "background",
+    "reason": "End-to-end EM segmentation and ensemble change the classifier and features."
+  },
+  {
+    "id": "2206.07171v3",
+    "status": "background",
+    "reason": "Survey of EM segmentation. No controlled activation contrast."
+  },
+  {
+    "id": "2611.27796v1",
+    "status": "included",
+    "reason": "Reports a head ablation in electron microscopy and supports testing a compact readout."
+  },
+  {
+    "id": "38915491",
+    "status": "duplicate",
+    "reason": "Same DOI as 10.1101/2024.06.14.599135v4."
+  },
+  {
+    "id": "39606484",
+    "status": "duplicate",
+    "reason": "Overlapping author, title and sparse bootstrapping study with 38915491. Count once."
+  },
+  {
+    "id": "2610.22655v1",
+    "status": "background",
+    "reason": "Probe interpretation and latent geometry, without dense segmentation."
+  },
+  {
+    "id": "2612.07756v1",
+    "status": "background",
+    "reason": "Fine-tuning and freezing contrast changes to the backbone."
+  },
+  {
+    "id": "2112.00496v3",
+    "status": "excluded",
+    "reason": "MLP at pretraining differs from a replacement downstream classifier."
+  },
+  {
+    "id": "2307.05610v1",
+    "status": "excluded",
+    "reason": "Image-level transformation recognition has a different endpoint."
+  },
+  {
+    "id": "2611.11531v1",
+    "status": "background",
+    "reason": "Layer and module selection changes the input representation."
+  },
+  {
+    "id": "2603.02293v3",
+    "status": "included",
+    "reason": "Counterevidence on overfitting with fixed features. Clean accuracy depends on the fitting strategy."
+  },
+  {
+    "id": "2603.05280v1",
+    "status": "background",
+    "reason": "Layer selection and domain shift, outside the fixed feature contract."
+  },
+  {
+    "id": "2605.00915v3",
+    "status": "excluded",
+    "reason": "Dynamic routing changes token aggregation for global recognition."
+  }
+]

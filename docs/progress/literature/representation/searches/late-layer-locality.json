@@ -1,0 +1,138 @@
+{
+  "query": {
+    "id": "late-layer-locality",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Layerwise changes in spatial locality, fine-grained correspondences and boundary detail of self-supervised vision transformer representations, including limitations of late layers for dense predictions",
+      "limit": 8,
+      "sources": [
+        "arxiv",
+        "pubmed",
+        "biorxiv",
+        "medrxiv"
+      ]
+    }
+  },
+  "started": "2026-12-17T04:55:01.945595+00:00",
+  "protocol_digest": "96ba5d8adc826abfc1df8afeca347f35d59ac76d5357b3e08db0fa90e0b9a641",
+  "server": "valency",
+  "version": "0.12.6",
+  "response_digest": "b6c3285fad87fe525d5afb5e1c109f900f1079b08f03b79c7d1eab31cc070afc",
+  "warnings": [
+    "100% of results lack DOI. Use filter_papers_with_doi to restrict to papers with DOI identifiers."
+  ],
+  "papers": [
+    {
+      "id": "2604.23452v1",
+      "title": "From Edges to Depth: Probing the Spatial Hierarchy in Vision Transformers",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2604.23452",
+      "first_author": "Jainum Sanghavi",
+      "author_count": 1,
+      "first_available": {
+        "value": "2026-04-25",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2610.00006v1",
+      "title": "Emergent Object Binding Has a Finite Spatial Horizon",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2610.00006",
+      "first_author": "Mayank Singal",
+      "author_count": 1,
+      "first_available": {
+        "value": "2026-07-09",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2603.26127v1",
+      "title": "Finding Distributed Object-Centric Properties in Self-Supervised Transformers",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2603.26127",
+      "first_author": "Samyak Rawlekar",
+      "author_count": 6,
+      "first_available": {
+        "value": "2026-03-27",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2112.05814v3",
+      "title": "Deep ViT Features as Dense Visual Descriptors",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2112.05814",
+      "first_author": "Shir Amir",
+      "author_count": 4,
+      "first_available": {
+        "value": "2021-12-10",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2205.15173v2",
+      "title": "Self-Supervised Pre-training of Vision Transformers for Dense Prediction Tasks",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2205.15173",
+      "first_author": "Jaonary Rabarisoa",
+      "author_count": 4,
+      "first_available": {
+        "value": "2022-05-30",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2401.00463v2",
+      "title": "Analyzing Local Representations of Self-supervised Vision Transformers",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2401.00463",
+      "first_author": "Ani Vanyan",
+      "author_count": 6,
+      "first_available": {
+        "value": "2023-12-31",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2610.33223v1",
+      "title": "The Locality Trade-off in Masked Patch Self-Distillation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2610.33223",
+      "first_author": "Xi Weng",
+      "author_count": 4,
+      "first_available": {
+        "value": "2026-10-23",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2212.02400v2",
+      "title": "Location-Aware Self-Supervised Transformers for Semantic Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2212.02400",
+      "first_author": "Mathilde Caron",
+      "author_count": 3,
+      "first_available": {
+        "value": "2022-12-05",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    }
+  ]
+}
