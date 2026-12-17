@@ -78,6 +78,37 @@ is a prerequisite check. Reaching a missing mark with one candidate
 leaves the question of which candidate to choose open. Its measurement
 cannot promote a model.
 
+## How do I inspect a prediction?
+
+The [alignment reader](http://127.0.0.1:8765/research?area=representation&thread=visible-flank-alignment#flankEvidence)
+joins the released visible strips to the window study by registration
+and result digest. Select a field, offset and window. The address
+records all three choices. The table compares the aligned and shifted
+slots with the original final-layer ranking. The two plots use the same
+pixel columns. A field without a drawing still has profiles and ranks.
+It has no hit rate. The displayed mean averages all nonzero shifts for
+the selected field.
+
+`GET /api/trial-image` takes `trial`, `field`, a complete `arm` such as
+`overlap-spatial`, and `policy`. Add `preview=1` for the dashboard size.
+The full-resolution PNG and its preview use the same recorded cutoff.
+Green indicates a selected marked pixel, orange a missed mark and pink
+a selection outside the drawing. None of these classes measures true
+physical thickness.
+
+| Comparison | Cutoff policies | Interpretation |
+| --- | --- | --- |
+| `five-axis-exchange` | `deployed`, `shared` | Each view's training cutoff or the acquired orientation's cutoff for every arm |
+| `five-spatial-head` | `deployed`, `matched` | Best training Dice or a match to late averaging's training recall |
+| `five-field-centering` | `deployed` | Best training Dice on each transformed score scale |
+
+Each study requires its own published local ledger. Requests before
+publication, for a foreign arm or for an incompatible policy return
+HTTP 403. The spatial reader checks the original timed fold separately.
+It verifies calibration and learned state against that fold's receipts.
+The server recomputes marked, selected and intersecting counts from the
+verified map and the drawing before rendering.
+
 ## How does the common score change?
 
 The controller screens each first draw against both controls. A positive

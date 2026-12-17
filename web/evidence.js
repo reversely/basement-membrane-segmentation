@@ -604,5 +604,97 @@ const evidenceViews=(()=>{
     };
     render();return root;
   }
-  return {profiles,references,serial,gaps,orientation};
+  function readout(t){
+    const d=t.registration.design,r=t.outcome?.results,spatial=d.operator==='spatial-head';
+    const {root,tools,notice}=panel('readoutEvidence',
+      spatial?'What did the neighboring responses contribute?':'Did the cutoff travel between fields?',
+      spatial?'Compare the learned spatial correction against the same two center scores, fixed filters or the original average. A second cutoff matches training recall to the original average.':
+        'The three transformations keep the score ordering within a field, apart from ties at storage precision. Inspect the selected area and the marked pixels that change at the new cutoff.');
+    if(!r){
+      notice.textContent='The harness will release these comparisons after all nine fields are sealed and evaluated.';
+      return root;
+    }
+    const names={late:'Frozen average',pointwise:'Center only',spatial:'Learned spatial',uniform:'Five-point average',
+      gaussian50:'Gaussian · 50 nm',gaussian100:'Gaussian · 100 nm',centered:'Subtract median',
+      opposite:'Add median',midrank:'Within-field rank'};
+    const fields=Object.keys(r.fields).sort();
+    const field=menu(tools,'Field',fields.map(f=>[f,f]),params.get('field')||fields[0]);
+    const grid=menu(tools,'Grid',d.grids.map(g=>[g,g==='overlap'?'Overlap':'Original']),params.get('grid')||'overlap');
+    const compare=menu(tools,'Compare with',d.controls.map(a=>[a,names[a]]),params.get('control')||d.controls[0]);
+    const policy=spatial?menu(tools,'Cutoff',[['deployed','Training Dice'],['matched','Matched training recall']],
+      params.get('policy')||'deployed'):null;
+    const totals=el('div',null,'metricRow'),images=el('div',null,'profile-images'),wrap=el('div',null,'scroll');
+    const legend=key([['Agreement','#25e6a9'],['Missed drawing','#ffa22c'],['Outside drawing','#ea558a']]);
+    const note=el('p'),info=el('p');
+    root.append(totals,images,legend,note,wrap,info);
+    function render(){
+      const f=field.value,g=grid.value,c=compare.value,a=d.primary,p=policy?.value||'deployed';
+      const row=r.fields[f],evaluation=r.evaluations[f][g];
+      const moves=spatial?row.transitions[g][p]:row.transitions[g];
+      const change=moves.vs_controls[c];
+      const read=arm=>{
+        if(p==='matched')return row.matched[g][arm];
+        const label=g+'-'+arm;
+        return {whole:row.metrics[label].whole,threshold:row.thresholds[label],omission_nm:row.extra[label]};
+      };
+      const primary=read(a),before=read(c);
+      const dice=primary.whole.dice-before.whole.dice,missed=primary.omission_nm-before.omission_nm;
+      totals.replaceChildren(metric('Field Dice change',delta(dice),tone(dice)),
+        metric('Longest miss change',(missed>0?'+':'')+nm(missed),tone(-missed)),
+        metric('Marks recovered',change.recovered.toLocaleString()),metric('Marks lost',change.lost.toLocaleString()));
+      notice.textContent='Region '+evaluation.fold+' excluded · '+(p==='matched'?'Cutoffs matched on training fields':'Cutoffs set by training Dice');
+      images.replaceChildren();
+      if(data.images)for(const arm of [c,a]){
+        const v=read(arm),fig=el('figure'),caption=el('figcaption');
+        const url='/api/trial-image?'+new URLSearchParams({trial:t.trial,field:f,arm:g+'-'+arm,policy:p});
+        const link=ref('',url),img=el('img');
+        img.alt=f+' · '+names[arm]+' · '+grid.selectedOptions[0].text+' · '+p;
+        img.dataset.arm=g+'-'+arm;
+        img.onerror=()=>link.replaceWith(el('small','This local prediction could not be verified.'));
+        img.src=url+'&preview=1';
+        link.append(img);
+        caption.append(el('strong',names[arm]+' · '+pct(v.whole.dice)+' Dice'),
+          el('small','Precision '+pct(v.whole.precision)+' · Recall '+pct(v.whole.recall)),
+          el('small','Longest miss '+nm(v.omission_nm)+' · Cutoff '+v.threshold.toFixed(5)));
+        fig.append(link,caption);images.append(fig);
+      }
+      legend.hidden=!data.images;
+      note.textContent='Compared with '+names[c].toLowerCase()+', the candidate selected '+
+        change.new_unmarked.toLocaleString()+' new unmarked pixels and removed '+
+        change.removed_unmarked.toLocaleString()+'. The drawings have variable brush widths.';
+      const table=el('table'),head=el('tr');
+      const labels=['Method','Training recall','Held recall','Dice','Longest miss','Selected / marked'];
+      if(!spatial)labels.push('Rounding changes','Merged levels');
+      head.append(...labels.map(k=>el('th',k)));table.append(head);
+      for(const arm of d.arms){
+        const v=read(arm),tr=el('tr'),cut=row.policies[g][arm];
+        const training=p==='matched'?cut.matched.actual:cut.training;
+        const values=[pct(training.recall),pct(v.whole.recall),pct(v.whole.dice),nm(v.omission_nm),
+          (v.whole.predicted/v.whole.painted).toFixed(3)+'×'];
+        if(!spatial){
+          const audit=row.audit[g][arm];
+          values.push(audit.rounding.changed.toLocaleString(),audit.ties.merged_levels.toLocaleString());
+        }
+        tr.append(el('th',names[arm]),...values.map(x=>el('td',x)));table.append(tr);
+      }
+      wrap.replaceChildren(table);
+      if(spatial){
+        const radius=r.predictions[f].spacing;
+        const source=evaluation.fold===d.fold?'the timed training fold':'the four remaining folds';
+        info.textContent='Neighbor distance '+nm(radius.actual_nm)+' · '+radius.radius+' native pixels. This calibration comes from '+source+
+          '. Matching training recall does not force equal recall on the held field.';
+      }else{
+        const audit=row.audit[g][a];
+        const areas=Object.entries(audit.areas).map(([level,x])=>pct(Number(level))+' area · '+delta(x.delta_R));
+        info.textContent='Median '+audit.median.toFixed(5)+' · Effective raw cutoff '+audit.rounding.effective_raw.toFixed(5)+
+          '. Change in skeleton recovery after centering at fixed area compared with the frozen average. '+areas.join(' / ')+'.';
+      }
+    }
+    for(const item of [field,grid,compare,policy].filter(Boolean))item.onchange=()=>{
+      persist({field:field.value,grid:grid.value,control:compare.value,policy:policy?.value||'deployed'},root.id);
+      render();
+    };
+    render();return root;
+  }
+  return {profiles,references,serial,gaps,orientation,readout};
 })();

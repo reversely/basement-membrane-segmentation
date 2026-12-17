@@ -725,7 +725,7 @@ class Handler(BaseHTTPRequestHandler):
                          '/interplane.svg':'interplane.svg',
                          '/research': 'research.html', '/research.js': 'research.js','/evidence.js':'evidence.js',
                          '/research.css': 'research.css','/selection.js':'selection.js','/selection.css':'selection.css',
-                         '/routes.js':'routes.js','/routes.css':'routes.css',
+                         '/routes.js':'routes.js','/routes.css':'routes.css','/flank.js':'flank.js',
                          '/overview.js': 'overview.js', '/overview.css': 'overview.css',
                          '/app.js': 'app.js', '/style.css': 'style.css',
                          '/instrument-sans.woff2': 'instrument-sans.woff2'}

@@ -16,12 +16,15 @@ from .valency import digest
 
 REFERENCE = 'reference-recognition'
 ORIENTATION = 'axis-exchange'
+SPATIAL = 'spatial-head'
+CENTERING = 'field-centering'
+READOUTS = (SPATIAL,CENTERING)
 OVERLAP_OPERATORS = ('five-region','five-combinations','fixed-loss','refinement-transfer','site-control',
-                     'objective-matrix','paired-draw','joint-readouts',REFERENCE,ORIENTATION)
+                     'objective-matrix','paired-draw','joint-readouts',REFERENCE,ORIENTATION,*READOUTS)
 DIRECTIONAL = 'directional-continuity'
 DIRECTIONAL_GAPS = 'directional-gaps'
 FIELD_PREDICTION_OPERATORS = ('prompt-transfer','refinement','refinement-transfer','secondary-fusion',
-                              DIRECTIONAL,DIRECTIONAL_GAPS,REFERENCE,ORIENTATION)
+                              DIRECTIONAL,DIRECTIONAL_GAPS,REFERENCE,ORIENTATION,*READOUTS)
 
 
 def read(path):
@@ -116,6 +119,9 @@ def released_case(design, record, arm=None):
     candidate = result.get('candidate','') if arm is None else arm
     if not isinstance(candidate,str) or not re.fullmatch(r'[a-z0-9-]+',candidate):
         raise ValueError('Invalid published prediction arm')
+    if design.get('operator') in READOUTS:
+        from interplane import readout_preview
+        return readout_preview.case(design,result,candidate)
     if design.get('operator')==ORIENTATION:
         from interplane.orientation_design import ARMS, BRANCH, GRIDS, PRIMARY
         if (design['branch']!=BRANCH or design['search']!='all' or design['arms']!=list(ARMS)
@@ -153,7 +159,7 @@ def released_case(design, record, arm=None):
 def candidate_format(design, record, arm=None):
     candidate,_ = released_case(design,record,arm)
     operator, search = design.get('operator'), design.get('search')
-    if operator==ORIENTATION:
+    if operator in (ORIENTATION,*READOUTS):
         return candidate.split('-')[1],candidate+'.npy'
     if operator==DIRECTIONAL_GAPS:
         _,method = _gap_arms(design)[candidate]
@@ -183,6 +189,9 @@ def candidate_format(design, record, arm=None):
 def candidate_fields(design, record, arm=None):
     result = record['results']
     candidate,case = released_case(design,record,arm)
+    if design.get('operator') in READOUTS:
+        from interplane import readout_preview
+        return readout_preview.fields(design,result,candidate)
     if design.get('operator')==ORIENTATION:
         grid,method = candidate.split('-')
         for field,summary in result['fields'].items():
@@ -247,7 +256,7 @@ def fixed_preview_fields(project, best):
     try:
         root, design, record, identity = release(project,best['trial'])
         candidate,case = released_case(design,record,best['arm'])
-        if design.get('operator') in (REFERENCE,ORIENTATION) and candidate!=case['candidate']:
+        if design.get('operator') in (REFERENCE,ORIENTATION,*READOUTS) and candidate!=case['candidate']:
             return {}
         if case.get('reference')!='overlap-archive':
             return {}
@@ -292,7 +301,7 @@ def trial_previews(project):
                 if field not in previews or completed > previews[field]['completed']:
                     previews[field] = dict(trial=name,candidate=candidate,completed=completed,dice=metrics['dice'],
                                            grid=grid)
-                    if design.get('operator')==ORIENTATION:
+                    if design.get('operator') in (ORIENTATION,*READOUTS):
                         previews[field]['arm']=record['results']['candidate']
                     if design.get('operator')==REFERENCE:
                         row = record['results']['fields'][field]
@@ -579,6 +588,9 @@ def _directional_prediction(project, root, registration, record, identity, field
 def _prediction_path(project, name, root, design, record, identity, field, label):
     candidate, filename = candidate_format(design,record,label)
     receipt,_,directory = prediction_receipt(root,design,identity,field,candidate)
+    if design['operator'] in READOUTS:
+        from interplane import readout_preview
+        readout_preview.verify(project,name,root,design,record['results'],identity,field,label,receipt,directory)
     if design['operator']==ORIENTATION:
         grid,method = label.split('-')
         results,fold = record['results'],MARKED[field]['group']
@@ -649,7 +661,7 @@ def trial_overlay(project, name, field, preview, arm=None, policy='deployed'):
     root, registration, record, identity = _release(project,name)
     design = registration['design']
     label,_ = released_case(design,record,arm)
-    if policy!='deployed' and (design['operator']!=ORIENTATION or policy!='shared'):
+    if policy!='deployed' and (design['operator'],policy) not in ((ORIENTATION,'shared'),(SPATIAL,'matched')):
         raise PermissionError('Cutoff policy outside this published comparison')
     metrics = candidate_fields(design,record,label)
     if field not in metrics:
@@ -665,11 +677,11 @@ def trial_overlay(project, name, field, preview, arm=None, policy='deployed'):
         path = _prediction_path(project,name,root,design,record,identity,field,label)
         score = np.load(path,allow_pickle=False)
         threshold = record['results']['fields'][field]['thresholds'][label]
-        if design['operator'] in (REFERENCE,ORIENTATION) and (score.dtype!=np.float32 or not np.isfinite(score).all()):
+        if design['operator'] in (REFERENCE,ORIENTATION,*READOUTS) and (score.dtype!=np.float32 or not np.isfinite(score).all()):
             raise ValueError('Expected a finite native prediction')
-        if policy=='shared':
+        if policy in ('shared','matched'):
             grid,method = label.split('-')
-            entry = record['results']['fields'][field]['shared'][grid][method]
+            entry = record['results']['fields'][field][policy][grid][method]
             threshold = entry['threshold']
             metrics = {field:entry['whole']}
     if not re.fullmatch(r'[A-Za-z0-9_-]{1,64}',design['study']):

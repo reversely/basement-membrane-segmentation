@@ -278,6 +278,76 @@ def inspect(url, output):
                     return bar?.value===step.done&&bar.max===step.total&&panel.innerText.includes(record.current.fold);
                 }""")
                 snapshot('evidence-'+name)
+                if page.evaluate("thread.registration?.design?.operator==='flank-alignment'"):
+                    panel=page.locator('#flankEvidence')
+                    panel.locator('#flankStatus').wait_for()
+                    if not page.evaluate('!!thread.outcome'):
+                        assert not panel.locator('select,svg').count() and 'Locked' in panel.inner_text()
+                    else:
+                        field,undrawn=page.evaluate("""() => {
+                          const r=thread.outcome.results;
+                          return [Object.keys(r.evaluations).sort()[0],
+                            Object.keys(r.predictions).find(f=>!r.evaluations[f])];
+                        }""")
+                        panel.locator('#flankField').select_option(field)
+                        for select in ('#flankOffset','#flankWindow'):
+                            element=panel.locator(select)
+                            element.select_option(index=element.locator('option').count()-1)
+                        assert panel.evaluate("""p=>{
+                          const r=thread.outcome.results,f=p.dataset.field;
+                          const v=r.predictions[f],s=r.summary.fields[f].shifted_hits;
+                          const last=r.evaluations[f].shifts.at(-1);
+                          const params=new URL(location.href).searchParams;
+                          return p.dataset.scored==='true' && p.dataset.offset===String(last.offset)
+                            && p.dataset.window===v.aligned.order.at(-1)
+                            && ['field','offset','window'].every(k=>params.get(k)===p.dataset[k])
+                            && p.querySelectorAll('#flankSlots button').length===3*v.geometry.slots
+                            && p.querySelectorAll('#flankProfiles svg').length===2
+                            && p.querySelector('#flankMean').title===s.numerator+' / '+s.denominator+' hits'
+                            && p.querySelector('#flankPaired').innerText.includes('Retained · '+last.retained_count+'.');
+                        }""")
+                        panel.scroll_into_view_if_needed()
+                        snapshot('flank-aligned')
+                        panel.locator('#flankField').select_option(undrawn)
+                        assert panel.get_attribute('data-scored')=='false' and not panel.locator('#flankMean').count()
+                        assert 'No drawing for '+undrawn in panel.inner_text()
+                        assert panel.locator('#flankProfiles svg').count()==2
+                        snapshot('flank-unscored')
+                if page.evaluate("['spatial-head','field-centering'].includes(thread.registration?.design?.operator)"):
+                    panel=page.locator('#readoutEvidence')
+                    panel.wait_for()
+                    design=page.evaluate('thread.registration.design')
+                    spatial=design['operator']=='spatial-head'
+                    if not page.evaluate('!!thread.outcome'):
+                        assert 'after all nine fields' in panel.inner_text() and not panel.locator('select,img').count()
+                        response=page.request.get(url+'/api/trial-image',params={
+                            'trial':name,'field':'T28','arm':'overlap-'+design['primary']})
+                        assert response.status==403
+                    else:
+                        for field,grid in zip(('T28','T38'),design['grids'],strict=True):
+                            panel.get_by_label('Field',exact=True).select_option(field)
+                            panel.get_by_label('Grid',exact=True).select_option(grid)
+                            for control in design['controls']:
+                                panel.get_by_label('Compare with',exact=True).select_option(control)
+                                for policy in (('deployed','matched') if spatial else ('deployed',)):
+                                    if spatial:
+                                        panel.get_by_label('Cutoff',exact=True).select_option(policy)
+                                    page.wait_for_function("""([f,g,c,p])=>{
+                                      const panel=document.getElementById('readoutEvidence');
+                                      const d=thread.registration.design,row=thread.outcome.results.fields[f];
+                                      if(panel.querySelectorAll('table tr').length!==1+d.arms.length)return false;
+                                      return !data.images || [c,d.primary].every((a,i)=>{
+                                        const img=panel.querySelectorAll('.profile-images img')[i],label=g+'-'+a;
+                                        if(!img?.complete||img.naturalWidth!==512||img.dataset.arm!==label)return false;
+                                        const params=new URL(img.src).searchParams;
+                                        const value=p==='matched'?row.matched[g][a]:row.metrics[label];
+                                        return params.get('field')===f && params.get('arm')===label &&
+                                          params.get('policy')===p && img.closest('figure').innerText.includes(
+                                          pct(value.whole.dice));
+                                      });
+                                    }""",arg=[field,grid,control,policy])
+                            panel.scroll_into_view_if_needed()
+                            snapshot(design['operator']+'-'+grid)
                 if page.evaluate("thread.registration?.design?.operator==='censored-ranking' && data.images"):
                     panel=page.locator('#selectionEvidence')
                     panel.wait_for()

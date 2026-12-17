@@ -626,6 +626,10 @@ function findings(){
   main.append(summary);
   if(thread.registration?.design?.operator==='censored-ranking'&&data.images)
     main.append(window.selectionEvidence(thread));
+  if(thread.registration?.design?.operator==='flank-alignment')
+    main.append(window.flankEvidence(thread));
+  if(['spatial-head','field-centering'].includes(thread.registration?.design?.operator))
+    main.append(evidenceViews.readout(thread));
   if(thread.registration?.design?.operator==='route-census'&&data.images)
     main.append(window.routeEvidence(thread));
   if(thread.outcome){

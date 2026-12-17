@@ -69,6 +69,12 @@ The shifted count is a mean across all offsets in one field. Positions
 are more densely sampled in high-resolution fields. Pooling the shifts
 across fields would give those fields extra votes.
 
+Use the [profile comparison](http://127.0.0.1:8765/research?area=representation&thread=visible-flank-alignment#flankEvidence)
+to inspect the two visible strips and compare a specific offset with
+the mean over all shifts. Select a window in any ranking to save the
+selection in the link. Unmarked acquisitions have no entry in the hit
+summary.
+
 ## Inspect the frozen-depth training decision
 
 Open the [timed training fold](http://127.0.0.1:8765/research?area=representation&thread=spatial-head-cost).
@@ -84,6 +90,13 @@ first fold's two learned states and their original cutoffs. It then
 seals all nine field predictions and runs 18 assessments. Read the
 matched and deployed results separately. Replays require the actual
 published results and local ledgers.
+
+The [spatial comparison](http://127.0.0.1:8765/research?area=representation&thread=five-spatial-head#readoutEvidence)
+and [field calibration comparison](http://127.0.0.1:8765/research?area=robustness&thread=five-field-centering#readoutEvidence)
+activate after the respective admissions and releases. Compare T28 and
+T38 at the same grid and read the selected-to-marked ratio along with
+precision and recall. The [reader contract](../RESEARCH_API.md#how-do-i-inspect-a-prediction)
+lists valid cutoff policies and image provenance.
 
 ```powershell
 .\interplane.cmd submit test -q -rs tests/test_spatial_design.py tests/test_spatial_fit.py tests/test_spatial_assessment.py
