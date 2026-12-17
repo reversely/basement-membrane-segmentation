@@ -17,6 +17,21 @@ to averaging and increased the mean longest omission by 131.43 nm. The
 parent retains the highest score among candidates that passed every
 registered control. All three scores measure localization on the same
 nine drawings. Physical edge accuracy remains unknown.
+The [training audit](../progress/maps/depth-readouts-result.md) confirmed
+the original weights and routing for all 15 fits. An empty assignment
+list records that there was no weight reassignment. The signed review
+remains intact. The aggregate omission score includes missed chain ends
+and cannot establish the frequency of internal gaps.
+
+The [recognition study](../progress/maps/reference-recognition.md) follows
+precision gains accompanied by losses in recall and route preference in
+T01, T28 and T32. A calibration rehearsal on T01 used six training fields,
+227.12 seconds elapsed, 206.72 CPU seconds and 806,907,342 bytes on disk.
+The [boundary study](../progress/maps/native-boundary-evidence.md) follows
+the loss of profile fidelity in both directional draws. The current
+gradient operator reproduced the 104 recorded flank decisions, including
+abstentions. These checks establish feasibility only.
+
 The [first masked comparison](../progress/microscopy-interplane.md) found
 42.42% pooled Dice for the acquired image mask and 42.39% after geometric
 guidance across 36 selected windows. Only five contained marks. **Zero of

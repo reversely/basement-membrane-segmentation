@@ -6,7 +6,8 @@ import sys
 from pathlib import Path
 
 
-BROWSER_CHECKS = {
+MICROSCOPY_TOOLS = {
+    "test-microscopy": "pytest",
     "check-ui": "scripts.check_research_ui",
     "check-figures": "scripts.check_figures",
     "check-presentation": "scripts.check_presentation",
@@ -33,14 +34,14 @@ if __name__ == '__main__':
     elif headed(sys.argv[1:]):
         from .desk import dispatch
         raise SystemExit(dispatch(sys.argv[1:]))
-    elif len(sys.argv)>1 and sys.argv[1] in BROWSER_CHECKS:
+    elif len(sys.argv)>1 and sys.argv[1] in MICROSCOPY_TOOLS:
         project = Path(__file__).resolve().parents[2]
         # uv selects the microscopy environment from its lock. The current
         # interpreter belongs to the separate numeric study project.
         env = os.environ.copy()
         env.pop('VIRTUAL_ENV',None)
         raise SystemExit(subprocess.call(['uv','run','--project',str(project/'microscopy'),'--locked',
-            'python','-X','utf8','-m',BROWSER_CHECKS[sys.argv[1]],*sys.argv[2:]],cwd=project,env=env))
+            'python','-X','utf8','-m',MICROSCOPY_TOOLS[sys.argv[1]],*sys.argv[2:]],cwd=project,env=env))
     elif sys.argv[1:2] == ['test']:
         raise SystemExit(subprocess.call([sys.executable,'-X','utf8','-m','pytest',*sys.argv[2:]]))
     elif sys.argv[1:2] == ['cofi']:

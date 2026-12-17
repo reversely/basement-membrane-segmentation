@@ -19,6 +19,16 @@ The [directional comparison](directional-continuity.md) connects the
 [frozen sources](directional-sources.md) and [operator](directional-filter.md)
 to the shuffled-control failure and field inspector.
 
+Three investigations follow the results on 17 December.
+
+- [Encoder depths and longer omissions](depth-readouts-result.md) checks
+  the 15 training records, explains why averaging reached 52.30% and
+  identifies the evidence still needed for a gap experiment.
+- [Reference recognition](reference-recognition.md) tests whether matching
+  annotated training examples can recover lost recall and route preference.
+- [Native boundary evidence](native-boundary-evidence.md) separates
+  predicting the acquired intensity profile from agreeing with a drawing.
+
 The [private selection and confirmation map](finalist.md) covers the
 separate question of which procedure to carry into a sealed region.
 It traces the two training draws, paired evidence, ties, replay and

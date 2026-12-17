@@ -6,6 +6,26 @@ The [microscopy workspace](http://127.0.0.1:8765/microscopy) opens the
 acquisitions, profiles and virtual sections. A completed profile search
 does not qualify as a withheld prediction.
 
+## Validate reference and profile inputs
+
+Use the attached desk. The first command checks training exclusions,
+projection and rank fusion. The second selects the locked microscopy
+environment for the original gradient operator.
+
+```powershell
+.\interplane.cmd submit test -q -rs tests/test_reference_projection.py tests/test_reference_maps.py
+.\interplane.cmd submit test-microscopy -q -rs -s tests/test_interplane_boundary.py
+```
+
+The [boundary check](../../tests/test_interplane_boundary.py) reads the
+released station inventory and original calibrated TEM rows. It prints
+the archived and current operator digests and checks both decisions at
+all 52 sites. Different source digests require behavioral verification.
+The numerical replay requires a released trial and compares every
+prediction and outcome. An unavailable local input is reported as a
+skip. See [the study design](../progress/maps/native-boundary-evidence.md)
+for the limitations of this cohort.
+
 ## Visual presentation
 
 Choose **Open presentation** on the dashboard or open
