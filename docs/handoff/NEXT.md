@@ -89,6 +89,9 @@ do not turn faintness or a review ranking into the sole research objective.
 
 ## 3. Connect supervision, budgets, replay and GUI
 
+- Bind the [private scheduler](../progress/maps/study-policy.md) to verified
+  phase costs. Persist a complete reservation, its attempts and decisions
+  with successor jobs before handing a lease to a worker.
 - Integrate the [private confirmation policy](../progress/maps/finalist.md)
   with the signed candidate, timed prediction, matched second draw and
   saved-build replay. Keep a failed build separate from a negative result.

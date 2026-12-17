@@ -31,6 +31,10 @@ Including the measured global brightness arm changes the T40-excluded
 leader. Its second-draw evidence is missing, so the older confirmation
 cannot lock that choice. The new policy has yet to select a prospective
 method.
+The [scheduling replay](../progress/maps/study-policy.md) reserved all
+eight brightness fits together. It withheld the complete comparison
+when the private allowance fell one fit short. The replay used measured
+development costs. The launch forecast must still cover each phase.
 
 **[Five-region score table](../progress/five-region.md)** · The best
 [four-way combination](../progress/threads/five-joint-t28-0.md) reached
