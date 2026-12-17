@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "source": "matrix",
+  "admit": "all-accepted",
+  "primary": "largest-minimum-gain",
+  "controls": ["archive", "linear", "all-singles", "immediate-subsets"],
+  "evaluation": "overlap",
+  "max_fits": 55,
+  "max_turns": 4,
+  "limits": {
+    "max_cpu_hours": 48,
+    "max_seconds": 32400,
+    "max_gb": 64,
+    "max_attempts": 2
+  }
+}
