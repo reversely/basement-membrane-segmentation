@@ -1,0 +1,28 @@
+[
+  {
+    "id": "search-1",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Can spatially adaptive fusion of shallow and deep visual features improve continuity of low-contrast filament segmentation in microscopy?",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  {
+    "id": "search-2",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "How do probability averaging and threshold calibration affect precision, recall and missing branch length in sparsely annotated biomedical images?",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  }
+]

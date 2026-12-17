@@ -2310,3 +2310,99 @@ Freeze every decision across 7 serial planes before opening the drawing.
 Hold every source cutoff fixed. Cross both encoder readouts with both tile layouts. Open the single drawing only after all clean predictions are sealed.
 
 Source training cutoffs remain fixed. Each fold votes once. Vote fractions are not calibrated probabilities.
+
+<a id="five-split-depth-measured"></a>
+
+## 2026-12-17 · 17:45 UTC | Can one head use two depths without losing T40?
+
+Measured result · [five-split-depth](../threads/five-split-depth.md) · [centerline-joint-t28-0](../threads/centerline-joint-t28-0.md) · [Source](../experiments/five-split-depth/results.json)
+
+The primary did not beat overlap-late. Recovery passed the field and region checks. Reversing the initialized columns changed Dice by +3.077 pp.
+
+Original Dice 48.12% → 50.11% (+1.996 pp, +4.15% relative). Precision +2.506 pp and recall +0.978 pp. Mean longest omission changed by +113.49 nm.
+
+Original regional Dice changes. T01 +3.252 pp · T24 +2.142 pp · T28 -3.067 pp · T32 +3.308 pp · T40 +4.342 pp.
+
+Overlap Dice 48.81% → 51.77% (+2.966 pp, +6.08% relative). Precision +2.724 pp and recall +1.600 pp. Mean longest omission changed by +131.43 nm.
+
+Overlap regional Dice changes. T01 +3.211 pp · T24 +2.867 pp · T28 +0.143 pp · T32 +3.288 pp · T40 +5.322 pp.
+
+68.6 elapsed minutes across 94 job attempts.
+
+<a id="five-split-depth-interpret"></a>
+
+## 2026-12-17 · 17:45 UTC | Review the representation result
+
+Interpretation · [five-split-depth](../threads/five-split-depth.md) · [centerline-joint-t28-0](../threads/centerline-joint-t28-0.md) · [Source](../cycles/shared-readouts/representation/interpretation.json)
+
+Retain the signed mask decision. The split is unsupported on both grids. On nine reused drawings, overlap Dice, precision and recall were 0.51773, 0.57331 and 0.54828. Candidate-minus-incumbent effects were +0.02966, +0.02724 and +0.01600, with relative Dice +0.06077. Against the archive they were +0.08187, +0.12689 and +0.04087, with relative Dice +0.18784. All five regions gained overlap Dice, and the minimum leave-one-region-out gain was +0.02377. However, the frozen late ensemble won. Split-minus-late effects were −0.00531 Dice, −0.03230 precision and +0.00653 recall. Its greater fitted capacity complicates attribution but does not waive the registered comparison. No efficacy claim follows.
+
+T28 gained only +0.00143 overlap Dice despite +0.01304 precision, with recall −0.00361 and omission +308.82 nm, the worst regional omission increase. Matching training recall exposed Dice −0.03168 and recall −0.05550. On the original grid, Dice fell −0.03067 and omission increased 408.13 nm. Aggregate agreement conceals substantial missing extent.
+
+The recovery prediction passed. T38 and T46 gained recall under both calibrations, T46 gained Dice, and T32 and T40 gained regional Dice. Overlap recovery rose +0.02295 and route preference +0.05250, while faint reach fell −0.00499, review retrieval fell −0.09040, grey-level error increased +0.11341 and omission increased 131.43 nm. This is consistent with selective recovery alongside missed faint structure. Matching training recall within 0.000001 left evaluation Dice +0.01668, precision +0.06214 and recall −0.03737. Calibration materially changes the interpretation.
+
+Original-grid incumbent effects were +0.01996 Dice, +0.02506 precision and +0.00978 recall, with four regional wins. Matched recall fell −0.04842. Grey-level error and review retrieval reversed direction across grids. Reversal retained +0.03077 overlap Dice against the incumbent and exceeded the registered split by 0.00111. The assignment record is empty, preventing independent verification. Do not substitute the reversal. Incomplete markings and panel reuse limit inference.
+
+Can local contrast guide depth selection where fixed mixing misses faint continuations? Test a single contrast-dependent gate between frozen depth predictions, calibrated exclusively on training drawings. Compare against constant late averaging on both grids using the existing drawings and signed masks. Require lower regional omission without sacrificing Dice or matched recall, especially in T28. Close this hypothesis if constant averaging matches or exceeds it.
+
+<a id="five-split-depth-followup"></a>
+
+## 2026-12-17 · 17:46 UTC | Follow the representation evidence
+
+Valency review · [five-split-depth](../threads/five-split-depth.md) · [centerline-joint-t28-0](../threads/centerline-joint-t28-0.md) · [Source](../cycles/shared-readouts/representation/followup/review.json)
+
+Test whether directional agreement across short gaps identifies missing drawn filament extent beyond what local contrast alone predicts. Orientation-based extraction motivates this mechanism (33859868), and topology-sensitive proofreading motivates measuring individual interruptions (1612.08036v2). The strongest counterevidence is that constant late averaging already beat the split by 0.00531 Dice and 0.03230 precision. T28 lost 308.82 nm of extent despite improved precision, while matched-recall evaluation exposed a 0.03168 Dice loss. Reversing the earlier assignment also slightly improved Dice. These observations undermine any presumed advantage from depth specialization.
+
+The abstracts establish neither contrast-dependent depth selection nor transfer of fluorescence filament geometry to lung TEM. Clean images cannot establish noise robustness. Incomplete drawings make unmarked continuations ambiguous (2611.06624v1). The nine reused drawings support an exploratory paired test of marked extent only. They cannot establish true connectivity, false-bridge rates across unmarked tissue, or independent efficacy.
+
+Keep the signed masks and frozen constant late ensemble. Identify short interruptions between predicted endpoints. Within each gap, increase foreground scores only where opposing endpoint tangents agree with the connecting direction and the clean image supports a continuous intensity profile. Fit one correction strength on training drawings. Freeze gap length, tangent window and intensity criterion using training data before evaluation. Do not refit depth mixing or repeat the split.
+
+Directional correction will reduce mean regional drawn omission and T28 omission on both grids while preserving overlap Dice and evaluation recall at matched training recall. Gains should concentrate in marked gaps with aligned endpoints.
+
+Compare paired results against unchanged late averaging and an otherwise identical intensity-only correction with the same training-selected pixel budget. Use identical frozen predictions, masks and physical distances on both grids. Calibrate each arm exclusively on training drawings under the registered operating rule and separately match training recall within 0.000001. Report all five regions and leave-one-region-out omission differences.
+
+Close if, against either control on either grid, candidate-minus-control mean regional omission or T28 omission is ≥0 nm, overlap Dice is <0 difference, or matched-training-recall evaluation recall is <0 difference. Also close if any leave-one-region-out mean omission difference is ≥0 nm. No post hoc reversal or threshold rescue.
+
+Verify frozen prediction provenance, training/evaluation separation, drawing registration, physical pixel scales and signed masks. Reconstruct the missing assignment record wherever needed to reproduce the frozen inputs. Confirm that marked internal gaps exist in training and evaluation, including T28, before fitting. Defer if these checks fail. Independent complete tracing with adjudicated junctions is required for subsequent connectivity or efficacy claims.
+
+<a id="five-local-ranking-screening"></a>
+
+## 2026-12-17 · 17:46 UTC | Can local ranks recover recall without losing the T40 gain?
+
+Evidence review · [five-local-ranking](../threads/five-local-ranking.md) · [centerline-joint-t28-0](../threads/centerline-joint-t28-0.md) · [Source](../cycles/shared-readouts/sampling/screening.json)
+
+The active model reached 48.81% Dice on nine reused drawings in five regions. Precision was 54.61% and recall 53.23%.
+
+Including the tested factor changed Dice by +0.731 pp with centerline supervision and +0.312 pp without it.
+
+Recall fell in both comparisons in T01, T28, T32.
+
+Paired regional recall changes with and without centerline supervision. T01 -2.739 pp / -1.725 pp · T24 -1.763 pp / +0.311 pp · T28 -1.532 pp / -2.255 pp · T32 -1.704 pp / -1.241 pp · T40 +2.854 pp / +1.905 pp.
+
+<a id="five-local-ranking-admit"></a>
+
+## 2026-12-17 · 17:46 UTC | Review the sampling comparison
+
+Investigator · [five-local-ranking](../threads/five-local-ranking.md) · [centerline-joint-t28-0](../threads/centerline-joint-t28-0.md) · [Source](../cycles/shared-readouts/sampling/assignment.json)
+
+The matched examples contrasts satisfy admission. Hard weighting gains 0.731 pp Dice with centerline supervision and 0.312 pp without it, while recall falls in T01, T28 and T32 under both objectives. The registered spatial and ordered assignments use the available rows, preserve weight distributions and marked supervision, and isolate the assignment change at ten paired fits across five folds. All five training checks show substantially lower real-core concentration under spatial ranking than under either comparator. The ordered control makes this an informative test of whether spatial grouping adds value beyond regrouping alone. The bounded cost is justified for this exploratory question.
+
+Spatial ranking will improve equal-region overlap Dice over every registered control, including the active parent, ordered ranking and removal of hard weighting. Mean recall will exceed both active and ordered controls, with recovery against the parent in at least two of T01, T28 and T32.
+
+T40 strongly favors existing hard weighting, gaining 3.231 pp Dice and 2.854 pp recall with centerline supervision. Both fields benefit, including the weakest field T46. Excluding T40 leaves only a 0.106 pp Dice gain with centerline supervision and reverses the untreated gain to −0.041 pp. Redistribution could sacrifice the principal benefit.
+
+Any tie or loss in primary overlap Dice against any required control defeats the Dice prediction. Failure to exceed both recall comparators or recover at least two recurring-loss regions defeats the recall prediction. Report T40 Dice or recall losses, reduced route preference and longer mean omissions as trade-offs. Invalid manipulations or missing evidence leave the comparison unresolved.
+
+The ordered control preserves group sizes and weight distributions but uses one sample-order partition and barely reduces spatial concentration. Spatial weighting lowers weighted teacher logits by 1.512–1.925 versus ordered across folds. Easier negatives, incidental grouping or calibration shifts could explain recovery. Examine matched-training-recall and both-grid diagnostics separately. The reused drawings cannot establish a spatial mechanism, biological negative status or independent transfer.
+
+<a id="five-local-ranking-registered"></a>
+
+## 2026-12-17 · 17:46 UTC | Local teacher ranks · 10 fits
+
+Registration · [five-local-ranking](../threads/five-local-ranking.md) · [centerline-joint-t28-0](../threads/centerline-joint-t28-0.md) · [Source](../cycles/shared-readouts/sampling/registration.json)
+
+Locked primary spatial. Newly scored arms include spatial, ordered.
+
+Active comparator centerline-course-depth-examples-head. The unchanged model, archived overlap and registered removals keep their original fitted states and training cutoffs.
+
+Any tie or loss in primary overlap Dice against any required control defeats the Dice prediction. Failure to exceed both recall comparators or recover at least two recurring-loss regions defeats the recall prediction. Report T40 Dice or recall losses, reduced route preference and longer mean omissions as trade-offs. Invalid manipulations or missing evidence leave the comparison unresolved.

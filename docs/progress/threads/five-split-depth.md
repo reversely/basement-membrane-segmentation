@@ -2,7 +2,7 @@
 
 [Research map](../research-map.md) · Encoder and learned features · [Open in the dashboard](http://127.0.0.1:8765/research?area=representation&thread=five-split-depth)
 
-**Registered** · Admit the registered 15-fit comparison. Block 6 raises mean Dice by 1.417 points with centerline supervision and 2.054 without it, while recall falls in T24, T32 and T40 under both objectives. T46 particularly motivates preserving separate projections because block 12 improves both precision and recall there. The two frozen depths, matched training evidence and released heads support the exact intervention. Five fits each for split, reversed assignment and early averaging distinguish routing, initialization sensitivity and premature mixing. The frozen late ensemble adds no fits. This is an informative use of the budget on the reused panel.
+**Mixed** · Overlap Dice 48.81% → 51.77% (+2.966 pp, +6.08% relative). Precision +2.724 pp and recall +1.600 pp. Mean longest omission changed by +131.43 nm. The primary did not beat overlap-late. Recovery passed the field and region checks. Reversing the initialized columns changed Dice by +3.077 pp.
 
 ## What would distinguish the explanations?
 
@@ -10,13 +10,104 @@ The fixed 8+8 split will beat the parent and every required comparator on unroun
 
 Keep 16 hidden units. Compare the split against both single depths, averaging before the head and averaging two trained outputs. Reverse the split to check initialization.
 
-[Trial protocol](../experiments/five-split-depth/protocol.md) · [Matched inputs](../experiments/five-split-depth/registration.json)
+## Paired results
+
+Fields are averaged within regions. Each region then has equal weight. Relative change divides the Dice difference by the parent mean. Wins count positive regional Dice differences. The repeated training draws use the same fields.
+
+| Comparison | Scope | Parent Dice | New Dice | Change | Relative | Precision Δ | Recall Δ | Wins |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| original-split vs original-archive | Five regions · Original | 41.04% | 50.11% | +9.07 pp | +22.10% | +15.69 pp | +3.76 pp | 5/5 |
+| original-split vs original-linear | Five regions · Original | 41.07% | 50.11% | +9.04 pp | +22.00% | +15.64 pp | +3.73 pp | 5/5 |
+| original-split vs original-head | Five regions · Original | 44.10% | 50.11% | +6.01 pp | +13.63% | +8.72 pp | +4.82 pp | 5/5 |
+| original-split vs original-centerline | Five regions · Original | 44.98% | 50.11% | +5.13 pp | +11.40% | +8.23 pp | +2.32 pp | 5/5 |
+| original-split vs original-course-depth-examples-head | Five regions · Original | 47.55% | 50.11% | +2.56 pp | +5.38% | +3.08 pp | +1.34 pp | 4/5 |
+| original-split vs original-centerline-depth-examples-head | Five regions · Original | 48.02% | 50.11% | +2.09 pp | +4.36% | +2.78 pp | +0.92 pp | 4/5 |
+| original-split vs original-centerline-course-examples-head | Five regions · Original | 45.76% | 50.11% | +4.35 pp | +9.51% | +6.72 pp | +3.56 pp | 5/5 |
+| original-split vs original-centerline-course-depth-head | Five regions · Original | 47.28% | 50.11% | +2.83 pp | +5.99% | +3.59 pp | +0.56 pp | 4/5 |
+| original-split vs original-reversed | Five regions · Original | 49.85% | 50.11% | +0.26 pp | +0.52% | +0.37 pp | +0.10 pp | 3/5 |
+| original-split vs original-early | Five regions · Original | 49.56% | 50.11% | +0.56 pp | +1.12% | +2.71 pp | -1.63 pp | 3/5 |
+| original-split vs original-late | Five regions · Original | 50.69% | 50.11% | -0.58 pp | -1.15% | -4.05 pp | +1.76 pp | 1/5 |
+| original-split vs original-centerline-course-depth-examples-head | Five regions · Original | 48.12% | 50.11% | +2.00 pp | +4.15% | +2.51 pp | +0.98 pp | 4/5 |
+| overlap-split vs overlap-archive | Five regions · Overlap | 43.59% | 51.77% | +8.19 pp | +18.78% | +12.69 pp | +4.09 pp | 5/5 |
+| overlap-split vs overlap-linear | Five regions · Overlap | 43.60% | 51.77% | +8.17 pp | +18.73% | +12.62 pp | +4.12 pp | 5/5 |
+| overlap-split vs overlap-head | Five regions · Overlap | 45.79% | 51.77% | +5.98 pp | +13.06% | +7.15 pp | +4.59 pp | 5/5 |
+| overlap-split vs overlap-centerline | Five regions · Overlap | 46.78% | 51.77% | +5.00 pp | +10.68% | +6.74 pp | +2.54 pp | 5/5 |
+| overlap-split vs overlap-course-depth-examples-head | Five regions · Overlap | 48.40% | 51.77% | +3.37 pp | +6.97% | +3.50 pp | +1.77 pp | 5/5 |
+| overlap-split vs overlap-centerline-depth-examples-head | Five regions · Overlap | 48.64% | 51.77% | +3.13 pp | +6.43% | +2.86 pp | +1.78 pp | 4/5 |
+| overlap-split vs overlap-centerline-course-examples-head | Five regions · Overlap | 47.39% | 51.77% | +4.38 pp | +9.25% | +5.57 pp | +3.19 pp | 5/5 |
+| overlap-split vs overlap-centerline-course-depth-head | Five regions · Overlap | 48.08% | 51.77% | +3.70 pp | +7.69% | +4.20 pp | +0.62 pp | 4/5 |
+| overlap-split vs overlap-reversed | Five regions · Overlap | 51.88% | 51.77% | -0.11 pp | -0.21% | +0.54 pp | -0.68 pp | 3/5 |
+| overlap-split vs overlap-early | Five regions · Overlap | 51.34% | 51.77% | +0.43 pp | +0.83% | +2.35 pp | -1.28 pp | 3/5 |
+| overlap-split vs overlap-late | Five regions · Overlap | 52.30% | 51.77% | -0.53 pp | -1.02% | -3.23 pp | +0.65 pp | 2/5 |
+| overlap-split vs overlap-centerline-course-depth-examples-head | Five regions · Overlap | 48.81% | 51.77% | +2.97 pp | +6.08% | +2.72 pp | +1.60 pp | 5/5 |
+
+### Did the same change help review?
+
+| Comparison | Scope | Recovery Δ | Faint reach Δ | Route preference Δ | Ten-slot retrieval Δ |
+| --- | --- | --- | --- | --- | --- |
+| original-split vs original-archive | Five regions · Original | +14.70 pp | +12.93 pp | +3.97 pp | +11.67 pp |
+| original-split vs original-linear | Five regions · Original | +14.66 pp | +12.95 pp | +3.90 pp | +8.81 pp |
+| original-split vs original-head | Five regions · Original | +9.93 pp | +10.02 pp | +3.15 pp | -1.21 pp |
+| original-split vs original-centerline | Five regions · Original | +7.70 pp | +7.62 pp | +0.053 pp | +9.64 pp |
+| original-split vs original-course-depth-examples-head | Five regions · Original | +2.61 pp | -1.46 pp | +4.91 pp | +18.33 pp |
+| original-split vs original-centerline-depth-examples-head | Five regions · Original | +1.52 pp | -0.67 pp | +4.82 pp | +4.87 pp |
+| original-split vs original-centerline-course-examples-head | Five regions · Original | +6.62 pp | +6.33 pp | +0.95 pp | +3.81 pp |
+| original-split vs original-centerline-course-depth-head | Five regions · Original | +1.89 pp | +0.34 pp | +3.84 pp | +6.97 pp |
+| original-split vs original-reversed | Five regions · Original | +0.34 pp | +0.52 pp | +1.39 pp | +12.38 pp |
+| original-split vs original-early | Five regions · Original | +0.74 pp | -2.15 pp | +1.09 pp | +7.48 pp |
+| original-split vs original-late | Five regions · Original | -2.76 pp | -3.00 pp | +0.97 pp | +10.33 pp |
+| original-split vs original-centerline-course-depth-examples-head | Five regions · Original | +1.18 pp | -1.09 pp | +4.55 pp | +15.86 pp |
+| overlap-split vs overlap-archive | Five regions · Overlap | +13.07 pp | +7.76 pp | +5.59 pp | +4.67 pp |
+| overlap-split vs overlap-linear | Five regions · Overlap | +12.94 pp | +7.81 pp | +5.59 pp | +2.17 pp |
+| overlap-split vs overlap-head | Five regions · Overlap | +9.52 pp | +6.30 pp | +4.15 pp | -12.24 pp |
+| overlap-split vs overlap-centerline | Five regions · Overlap | +7.53 pp | +5.09 pp | +2.93 pp | -10.02 pp |
+| overlap-split vs overlap-course-depth-examples-head | Five regions · Overlap | +3.61 pp | -0.15 pp | +7.45 pp | +5.29 pp |
+| overlap-split vs overlap-centerline-depth-examples-head | Five regions · Overlap | +2.29 pp | -0.018 pp | +5.11 pp | +2.43 pp |
+| overlap-split vs overlap-centerline-course-examples-head | Five regions · Overlap | +6.40 pp | +4.50 pp | +2.36 pp | +0.70 pp |
+| overlap-split vs overlap-centerline-course-depth-head | Five regions · Overlap | +2.54 pp | +0.27 pp | +4.07 pp | +5.10 pp |
+| overlap-split vs overlap-reversed | Five regions · Overlap | +0.088 pp | -0.35 pp | +1.91 pp | -9.38 pp |
+| overlap-split vs overlap-early | Five regions · Overlap | +0.74 pp | -1.94 pp | +2.62 pp | +5.34 pp |
+| overlap-split vs overlap-late | Five regions · Overlap | -2.02 pp | -3.71 pp | +0.41 pp | -1.05 pp |
+| overlap-split vs overlap-centerline-course-depth-examples-head | Five regions · Overlap | +2.29 pp | -0.50 pp | +5.25 pp | -9.04 pp |
+
+[Trial protocol](../experiments/five-split-depth/protocol.md) · [Matched inputs](../experiments/five-split-depth/registration.json) · [Measurements](../experiments/five-split-depth/results.json)
+
+## Observed outcomes
+
+Changes use the active joint classifier as control. Matched recall uses a second training-only cutoff. Negative gap changes indicate shorter omissions. Fields are reused.
+
+| Grid | Region | Field | Dice Δ | Precision Δ | Recall Δ | Matched recall Δ | Gap Δ nm |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Original | T01 | T05 | -2.470 pp | -1.953 pp | -2.897 pp | -10.044 pp | -5.79 |
+| Original | T01 | T11 | +6.449 pp | +10.199 pp | -1.166 pp | -8.244 pp | +81.39 |
+| Original | T01 | T17 | +5.778 pp | +14.746 pp | -13.251 pp | -23.410 pp | +128.89 |
+| Original | T24 | T26 | +2.142 pp | -5.793 pp | +10.642 pp | +5.395 pp | -20.50 |
+| Original | T28 | T28 | -3.067 pp | +0.590 pp | -4.331 pp | -8.351 pp | +408.13 |
+| Original | T32 | T38 | +1.871 pp | +0.947 pp | +7.003 pp | +0.818 pp | +58.36 |
+| Original | T32 | T39 | +4.746 pp | +7.976 pp | -5.767 pp | -13.281 pp | +123.73 |
+| Original | T40 | T44 | -0.175 pp | -4.126 pp | +1.396 pp | -4.024 pp | +91.14 |
+| Original | T40 | T46 | +8.858 pp | +15.338 pp | +6.062 pp | +1.779 pp | -49.95 |
+| Overlap | T01 | T05 | -1.789 pp | -1.099 pp | -3.977 pp | -11.497 pp | -117.81 |
+| Overlap | T01 | T11 | +7.008 pp | +9.819 pp | +1.258 pp | -5.473 pp | +57.88 |
+| Overlap | T01 | T17 | +4.413 pp | +15.739 pp | -16.230 pp | -24.778 pp | +175.58 |
+| Overlap | T24 | T26 | +2.867 pp | -3.231 pp | +8.903 pp | +4.704 pp | -7.25 |
+| Overlap | T28 | T28 | +0.143 pp | +1.304 pp | -0.361 pp | -5.550 pp | +308.82 |
+| Overlap | T32 | T38 | +2.052 pp | +0.934 pp | +8.595 pp | +4.217 pp | -20.19 |
+| Overlap | T32 | T39 | +4.524 pp | +8.525 pp | -7.173 pp | -13.385 pp | +478.89 |
+| Overlap | T40 | T44 | +0.127 pp | -5.550 pp | +2.329 pp | -2.146 pp | +75.02 |
+| Overlap | T40 | T46 | +10.517 pp | +10.875 pp | +7.801 pp | +3.466 pp | +100.31 |
+
+[Source records](../../../artifacts/reports/five-split-depth/results.json)
 
 ## Next decision
 
-Complete every fit and seal both prediction grids before measuring agreement.
+Propose · Keep the signed masks and frozen constant late ensemble. Identify short interruptions between predicted endpoints. Within each gap, increase foreground scores only where opposing endpoint tangents agree with the connecting direction and the clean image supports a continuous intensity profile. Fit one correction strength on training drawings. Freeze gap length, tangent window and intensity criterion using training data before evaluation. Do not refit depth mixing or repeat the split.
 
 [Screened literature and proposals](../literature/representation/README.md) · [Screening decisions](../literature/representation/screening.json)
+
+**Future protocol** · [Can local contrast guide depth selection where fixed mixing misses faint continuations? Test a single contrast-dependent gate between frozen depth predictions, calibrated exclusively on training drawings. Compare against constant late averaging on both grids using the existing drawings and signed masks. Require lower regional omission without sacrificing Dice or matched recall, especially in T28. Close this hypothesis if constant averaging matches or exceeds it.](../literature/agenda.md#after-five-split-depth)
+
+Verify frozen prediction provenance, training/evaluation separation, drawing registration, physical pixel scales and signed masks. Reconstruct the missing assignment record wherever needed to reproduce the frozen inputs. Confirm that marked internal gaps exist in training and evaluation, including T28, before fitting. Defer if these checks fail. Independent complete tracing with adjudicated junctions is required for subsequent connectivity or efficacy claims.
 
 ## Worklog
 
@@ -37,6 +128,24 @@ Admit the registered 15-fit comparison. Block 6 raises mean Dice by 1.417 points
 2026-12-17 · 16:35 UTC · Registration · [Full entry](../cycles/journal.md#five-split-depth-registered)
 
 Locked primary split. Newly scored arms include split, reversed, early, late.
+
+### Can one head use two depths without losing T40?
+
+2026-12-17 · 17:45 UTC · Measured result · [Full entry](../cycles/journal.md#five-split-depth-measured)
+
+The primary did not beat overlap-late. Recovery passed the field and region checks. Reversing the initialized columns changed Dice by +3.077 pp.
+
+### Review the representation result
+
+2026-12-17 · 17:45 UTC · Interpretation · [Full entry](../cycles/journal.md#five-split-depth-interpret)
+
+Retain the signed mask decision. The split is unsupported on both grids. On nine reused drawings, overlap Dice, precision and recall were 0.51773, 0.57331 and 0.54828. Candidate-minus-incumbent effects were +0.02966, +0.02724 and +0.01600, with relative Dice +0.06077. Against the archive they were +0.08187, +0.12689 and +0.04087, with relative Dice +0.18784. All five regions gained overlap Dice, and the minimum leave-one-region-out gain was +0.02377. However, the frozen late ensemble won. Split-minus-late effects were −0.00531 Dice, −0.03230 precision and +0.00653 recall. Its greater fitted capacity complicates attribution but does not waive the registered comparison. No efficacy claim follows.
+
+### Follow the representation evidence
+
+2026-12-17 · 17:46 UTC · Valency review · [Full entry](../cycles/journal.md#five-split-depth-followup)
+
+Test whether directional agreement across short gaps identifies missing drawn filament extent beyond what local contrast alone predicts. Orientation-based extraction motivates this mechanism (33859868), and topology-sensitive proofreading motivates measuring individual interruptions (1612.08036v2). The strongest counterevidence is that constant late averaging already beat the split by 0.00531 Dice and 0.03230 precision. T28 lost 308.82 nm of extent despite improved precision, while matched-recall evaluation exposed a 0.03168 Dice loss. Reversing the earlier assignment also slightly improved Dice. These observations undermine any presumed advantage from depth specialization.
 
 ## Related questions
 

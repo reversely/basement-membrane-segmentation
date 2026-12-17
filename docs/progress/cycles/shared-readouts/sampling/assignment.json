@@ -1,0 +1,23 @@
+{
+  "response_digest": "364bf2f689a37e1e91c66f183dc9c445b3bbb7551fa54d149a29d76ea3f21209",
+  "turn": "12a07ebc0dfe65a01078d5968f99112c133400c617fd56f069428c21b07f8999",
+  "usage": {
+    "input_tokens": 19925,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 440,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T17:46:53.195692+00:00",
+  "screening": "def97fe5adcaa77a6b552dd4bf394c3e5e706cf8bb1241a824c14fdc2af592e0",
+  "review": {
+    "action": "compare",
+    "fit": "exact",
+    "data": "available",
+    "reason": "The matched examples contrasts satisfy admission. Hard weighting gains 0.731 pp Dice with centerline supervision and 0.312 pp without it, while recall falls in T01, T28 and T32 under both objectives. The registered spatial and ordered assignments use the available rows, preserve weight distributions and marked supervision, and isolate the assignment change at ten paired fits across five folds. All five training checks show substantially lower real-core concentration under spatial ranking than under either comparator. The ordered control makes this an informative test of whether spatial grouping adds value beyond regrouping alone. The bounded cost is justified for this exploratory question.",
+    "prediction": "Spatial ranking will improve equal-region overlap Dice over every registered control, including the active parent, ordered ranking and removal of hard weighting. Mean recall will exceed both active and ordered controls, with recovery against the parent in at least two of T01, T28 and T32.",
+    "counterexample": "T40 strongly favors existing hard weighting, gaining 3.231 pp Dice and 2.854 pp recall with centerline supervision. Both fields benefit, including the weakest field T46. Excluding T40 leaves only a 0.106 pp Dice gain with centerline supervision and reverses the untreated gain to −0.041 pp. Redistribution could sacrifice the principal benefit.",
+    "falsifier": "Any tie or loss in primary overlap Dice against any required control defeats the Dice prediction. Failure to exceed both recall comparators or recover at least two recurring-loss regions defeats the recall prediction. Report T40 Dice or recall losses, reduced route preference and longer mean omissions as trade-offs. Invalid manipulations or missing evidence leave the comparison unresolved.",
+    "limitation": "The ordered control preserves group sizes and weight distributions but uses one sample-order partition and barely reduces spatial concentration. Spatial weighting lowers weighted teacher logits by 1.512–1.925 versus ordered across folds. Easier negatives, incidental grouping or calibration shifts could explain recovery. Examine matched-training-recall and both-grid diagnostics separately. The reused drawings cannot establish a spatial mechanism, biological negative status or independent transfer."
+  }
+}

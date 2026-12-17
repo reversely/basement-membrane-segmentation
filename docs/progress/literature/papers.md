@@ -1,6 +1,6 @@
 # Reviewed papers by area
 
-69 Valency searches returned 585 records and 422 distinct source IDs. The workers retained 124 distinct IDs for 142 readings across areas. These counts use source IDs, so two versions of a study need separate screening.
+71 Valency searches returned 597 records and 432 distinct source IDs. The workers retained 127 distinct IDs for 145 readings across areas. These counts use source IDs, so two versions of a study need separate screening.
 
 Dates refer to the first availability reported by Valency. Month and year precision are preserved. These readings cover the abstracts. Follow the linked titles for the primary sources.
 
@@ -10,7 +10,7 @@ Dates refer to the first availability reported by Valency. Month and year precis
 
 Does reading a middle transformer block help the same classifier follow membrane bends better than reading late or final tokens?
 
-The included abstracts concern predominantly three-dimensional EM or tomography. Their acquisition geometry, profile assumptions and validation targets differ from two-dimensional lung TEM. No reported effect size transfers. Existing clean images support controlled perturbations with known reference intensities and displacements. Incomplete drawings support sampling annotated stretches only. They cannot establish whole-field specificity, independent anatomical accuracy or performance at unmarked boundaries.
+The abstracts establish neither contrast-dependent depth selection nor transfer of fluorescence filament geometry to lung TEM. Clean images cannot establish noise robustness. Incomplete drawings make unmarked continuations ambiguous (2611.06624v1). The nine reused drawings support an exploratory paired test of marked extent only. They cannot establish true connectivity, false-bridge rates across unmarked tissue, or independent efficacy.
 
 [Review](representation/README.md) · [Queries](representation/queries.json) · [All screening decisions](representation/screening.json)
 
@@ -74,6 +74,18 @@ Screened for the aligned follow-up. Provides an alternative boundary-localizatio
 
 [pubmed 25863868](../cycles/profile-localization/followup/search-1.json)
 
+<a id="representation-1612-08036v2"></a>
+
+### Agata Mosinska et al. · 2016-12-23 · preprint posted
+
+[Active Learning and Proofreading for Delineation of Curvilinear Structures](https://arxiv.org/abs/1612.08036v2)
+
+Screened for the split follow-up. Demonstrates that local classification mistakes can disproportionately affect curvilinear topology and motivates targeted gap assessment.
+
+**Transfer limit** · The abstracts establish neither contrast-dependent depth selection nor transfer of fluorescence filament geometry to lung TEM. Clean images cannot establish noise robustness. Incomplete drawings make unmarked continuations ambiguous (2611.06624v1). The nine reused drawings support an exploratory paired test of marked extent only. They cannot establish true connectivity, false-bridge rates across unmarked tissue, or independent efficacy.
+
+[arxiv 1612.08036v2](../cycles/shared-readouts/representation/followup/search-2.json) · [Can local contrast guide depth selection where fixed mixing misses faint continuations? Test a single contrast-dependent gate between frozen depth predictions, calibrated exclusively on training drawings. Compare against constant late averaging on both grids using the existing drawings and signed masks. Require lower regional omission without sacrificing Dice or matched recall, especially in T28. Close this hypothesis if constant averaging matches or exceeds it.](agenda.md#after-five-split-depth)
+
 <a id="representation-30483069"></a>
 
 ### Plaza, Stephen M et al. · 2018-11-13 · electronic publication
@@ -85,6 +97,18 @@ Screened for the gate follow-up. Identifies structural failures concealed by agg
 **Transfer limit** · The strongest counterevidence is that shuffled gating consistently beat contrast gating, uniform fusion nearly tied it, and adjacent-depth fusion won Dice while losing profile fidelity. T44 consistently favored adjacent depth on Dice and T46 reversed. Increased recall also accompanied worse profile error against the middle block. Geometry could reinforce coherent unrelated texture or bridge genuine gaps. Neural EM results cannot establish lung-specific scales, acceptable displacement or effect sizes. Incomplete drawings cannot distinguish unmarked anatomy from false positives.
 
 [pubmed 30483069](../cycles/model-investigations/refinements/encoder-depth-repeat/followup/search-2.json) · [After two draws · Would membrane orientation and continuity cues improve profile fidelity at comparable recall? The next experiment should compare geometry-guided weighting with contrast, uniform and shuffled controls, retain adjacent-depth fusion, and measure profile error and field-level reversals alongside Dice. Independent adjudication of additional predictions would distinguish misplaced boundaries from incomplete annotation and determine whether to prioritize spatial selection or annotation coverage.](agenda.md#method-fusion-encoder-depth) · [Also reviewed in morphology](#morphology-30483069)
+
+<a id="representation-33859868"></a>
+
+### Liu, Yi et al. · 2019 · journal issue
+
+[Intersection To Overpass: Instance Segmentation On Filamentous Structures With An Orientation-Aware Neural Network And Terminus Pairing Algorithm.](https://pubmed.ncbi.nlm.nih.gov/33859868/)
+
+Screened for the split follow-up. Orientation-specific filament detection and terminus pairing provide a concrete mechanism for testing continuation across gaps.
+
+**Transfer limit** · The abstracts establish neither contrast-dependent depth selection nor transfer of fluorescence filament geometry to lung TEM. Clean images cannot establish noise robustness. Incomplete drawings make unmarked continuations ambiguous (2611.06624v1). The nine reused drawings support an exploratory paired test of marked extent only. They cannot establish true connectivity, false-bridge rates across unmarked tissue, or independent efficacy.
+
+[pubmed 33859868](../cycles/shared-readouts/representation/followup/search-1.json) · [Can local contrast guide depth selection where fixed mixing misses faint continuations? Test a single contrast-dependent gate between frozen depth predictions, calibrated exclusively on training drawings. Compare against constant late averaging on both grids using the existing drawings and signed masks. Require lower regional omission without sacrificing Dice or matched recall, especially in T28. Close this hypothesis if constant averaging matches or exceeds it.](agenda.md#after-five-split-depth)
 
 <a id="representation-10-1101-2020-02-03-933127v1"></a>
 
@@ -313,6 +337,18 @@ Screened for the block 6 and 9 follow-up. Dynamic fusion across adjacent encoder
 **Transfer limit** · At T32, gated 6 + 9 loses 0.0220 and 0.0413 Dice against gated 6 + 12 despite increased recall. T46 reverses direction between draws. The prior gate also retained structural advantages. Training-recall matching leaves validation recall differences. Reused images and uncertain unmarked anatomy limit generalization.
 
 [pubmed 41880259](../cycles/model-investigations/fusion-controls/encoder-depth-repeat/search-2.json)
+
+<a id="representation-2611-06624v1"></a>
+
+### Yusuke Uchida · 2026-11-04 · preprint posted
+
+[Learning to Track Cells from Sparse Annotations in 3D Time-Lapse Microscopy](https://arxiv.org/abs/2611.06624v1)
+
+Screened for the split follow-up. Explicitly identifies erroneous background supervision under sparse annotation. Its tracking results cannot establish TEM segmentation performance.
+
+**Transfer limit** · The abstracts establish neither contrast-dependent depth selection nor transfer of fluorescence filament geometry to lung TEM. Clean images cannot establish noise robustness. Incomplete drawings make unmarked continuations ambiguous (2611.06624v1). The nine reused drawings support an exploratory paired test of marked extent only. They cannot establish true connectivity, false-bridge rates across unmarked tissue, or independent efficacy.
+
+[arxiv 2611.06624v1](../cycles/shared-readouts/representation/followup/search-2.json) · [Can local contrast guide depth selection where fixed mixing misses faint continuations? Test a single contrast-dependent gate between frozen depth predictions, calibrated exclusively on training drawings. Compare against constant late averaging on both grids using the existing drawings and signed masks. Require lower regional omission without sacrificing Dice or matched recall, especially in T28. Close this hypothesis if constant averaging matches or exceeds it.](agenda.md#after-five-split-depth)
 
 <a id="representation-2611-09133v1"></a>
 

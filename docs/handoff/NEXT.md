@@ -101,8 +101,11 @@ isolates the precision and recall trade-off between two depths. The
 where emphasis on hard examples costs recall. Both give article screening,
 matched controls, rejection rules and cost estimates. Follow the
 [scheduled comparisons](../progress/cycles/shared-readouts/protocol.md)
-from depth to sampling. Keep the combination conditional on both signed
-primary changes beating their controls. A new specimen
+through the sampling release. The split missed its matched late-average
+control. Keep its interaction with sampling closed. The new
+[gap proposal](../progress/cycles/shared-readouts/representation/followup/review.json)
+requires evidence of eligible gaps and paired training controls before fitting.
+Retain the 52.30% average as a measured control in further tests. A new specimen
 comparison still needs independent material.
 
 Keep those results separate from prospective adaptive decisions.

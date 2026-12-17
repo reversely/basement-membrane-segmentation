@@ -1,0 +1,94 @@
+{
+  "response_digest": "aaed465ea193e65d71ff6b1ebf2f2594162632778ab0b70640095ef8c701a845",
+  "turn": "84359ba961cf06e09d79e1046314e867e0db5bf0ca7cd3846341b976af4a8120",
+  "usage": {
+    "input_tokens": 13875,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 988,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T17:46:26.367541+00:00",
+  "review": {
+    "action": "propose",
+    "screening": [
+      {
+        "id": "2507.07800v3",
+        "status": "background",
+        "reason": "Truncated account of noise-adaptive attention. Synthetic ablations motivate adaptation but do not isolate local contrast or depth selection."
+      },
+      {
+        "id": "10.1101/2025.10.23.684152v3",
+        "status": "excluded",
+        "reason": "Duplicate study with truncated results. No independent evidence."
+      },
+      {
+        "id": "42436373",
+        "status": "excluded",
+        "reason": "Duplicate publication record with truncated ablation results."
+      },
+      {
+        "id": "33859868",
+        "status": "included",
+        "reason": "Orientation-specific filament detection and terminus pairing provide a concrete mechanism for testing continuation across gaps."
+      },
+      {
+        "id": "32898132",
+        "status": "excluded",
+        "reason": "Fusion relies on complementary nucleus and cell signals unavailable in the lung TEM panel."
+      },
+      {
+        "id": "2606.21608v1",
+        "status": "background",
+        "reason": "Reports continuity improvements from iterative refinement, but architecture and loss changes confound attribution. Abstract is truncated."
+      },
+      {
+        "id": "1612.08036v2",
+        "status": "included",
+        "reason": "Demonstrates that local classification mistakes can disproportionately affect curvilinear topology and motivates targeted gap assessment."
+      },
+      {
+        "id": "2601.23007v1",
+        "status": "excluded",
+        "reason": "Rater-specific object detection requires independent expert annotations unavailable here."
+      },
+      {
+        "id": "2605.02437v1",
+        "status": "excluded",
+        "reason": "Ordinal calibration requires voxel-wise rater agreement. Incomplete drawings cannot supply it."
+      },
+      {
+        "id": "35667329",
+        "status": "excluded",
+        "reason": "Counting with redundant rater labels does not establish filament continuity or threshold behavior."
+      },
+      {
+        "id": "2609.12892v2",
+        "status": "background",
+        "reason": "Selective boundary correction offers a methodological analogy, but the abstract reports no comparative outcomes."
+      },
+      {
+        "id": "2611.06624v1",
+        "status": "included",
+        "reason": "Explicitly identifies erroneous background supervision under sparse annotation. Its tracking results cannot establish TEM segmentation performance."
+      }
+    ],
+    "sources": [
+      "33859868",
+      "1612.08036v2",
+      "2611.06624v1"
+    ],
+    "finding": "Test whether directional agreement across short gaps identifies missing drawn filament extent beyond what local contrast alone predicts. Orientation-based extraction motivates this mechanism (33859868), and topology-sensitive proofreading motivates measuring individual interruptions (1612.08036v2). The strongest counterevidence is that constant late averaging already beat the split by 0.00531 Dice and 0.03230 precision. T28 lost 308.82 nm of extent despite improved precision, while matched-recall evaluation exposed a 0.03168 Dice loss. Reversing the earlier assignment also slightly improved Dice. These observations undermine any presumed advantage from depth specialization.",
+    "limitation": "The abstracts establish neither contrast-dependent depth selection nor transfer of fluorescence filament geometry to lung TEM. Clean images cannot establish noise robustness. Incomplete drawings make unmarked continuations ambiguous (2611.06624v1). The nine reused drawings support an exploratory paired test of marked extent only. They cannot establish true connectivity, false-bridge rates across unmarked tissue, or independent efficacy.",
+    "change": "Keep the signed masks and frozen constant late ensemble. Identify short interruptions between predicted endpoints. Within each gap, increase foreground scores only where opposing endpoint tangents agree with the connecting direction and the clean image supports a continuous intensity profile. Fit one correction strength on training drawings. Freeze gap length, tangent window and intensity criterion using training data before evaluation. Do not refit depth mixing or repeat the split.",
+    "prediction": "Directional correction will reduce mean regional drawn omission and T28 omission on both grids while preserving overlap Dice and evaluation recall at matched training recall. Gains should concentrate in marked gaps with aligned endpoints.",
+    "control": "Compare paired results against unchanged late averaging and an otherwise identical intensity-only correction with the same training-selected pixel budget. Use identical frozen predictions, masks and physical distances on both grids. Calibrate each arm exclusively on training drawings under the registered operating rule and separately match training recall within 0.000001. Report all five regions and leave-one-region-out omission differences.",
+    "reject_if": "Close if, against either control on either grid, candidate-minus-control mean regional omission or T28 omission is ≥0 nm, overlap Dice is <0 difference, or matched-training-recall evaluation recall is <0 difference. Also close if any leave-one-region-out mean omission difference is ≥0 nm. No post hoc reversal or threshold rescue.",
+    "prerequisites": "Verify frozen prediction provenance, training/evaluation separation, drawing registration, physical pixel scales and signed masks. Reconstruct the missing assignment record wherever needed to reproduce the frozen inputs. Confirm that marked internal gaps exist in training and evaluation, including T28, before fitting. Defer if these checks fail. Independent complete tracing with adjudicated junctions is required for subsequent connectivity or efficacy claims."
+  },
+  "interpretation": "ea43f65f677adcb647702a56d473df5fed4f398e425b37d7bf50ca00717c25ae",
+  "searches": [
+    "7f7d47bfb335081ddcc019dd5de208cda325c73ce7b35c2bbf0d4821ff274566",
+    "fe2ac9da4a250c0429d2f35ac1e7bca1a97d7791aadeef84c0287074db0dfad6"
+  ]
+}

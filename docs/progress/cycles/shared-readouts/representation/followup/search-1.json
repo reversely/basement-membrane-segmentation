@@ -1,0 +1,105 @@
+{
+  "server": "valency",
+  "started": "2026-12-17T17:45:54.415372+00:00",
+  "query": {
+    "id": "search-1",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Can spatially adaptive fusion of shallow and deep visual features improve continuity of low-contrast filament segmentation in microscopy?",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  "plan": "ea43f65f677adcb647702a56d473df5fed4f398e425b37d7bf50ca00717c25ae",
+  "response_digest": "82985823205c9a0591106f5142692012f1162dd9a9401716d54f3931933b2a4e",
+  "papers": [
+    {
+      "id": "2507.07800v3",
+      "title": "A novel attention mechanism for noise-adaptive and robust segmentation of microtubules in microscopy images",
+      "doi": "10.1186/s12859-026-06514-z",
+      "source": "arxiv",
+      "base_id": "2507.07800",
+      "first_author": "Achraf Ait Laydi",
+      "author_count": 5,
+      "first_available": {
+        "value": "2025-07-10",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "10.1101/2025.10.23.684152v3",
+      "title": "A novel attention mechanism for noise-adaptive and robust segmentation of microtubules in microscopy images",
+      "doi": "10.1101/2025.10.23.684152",
+      "source": "biorxiv",
+      "base_id": "10.1101/2025.10.23.684152",
+      "first_author": "Ait Laydi, A.",
+      "author_count": 5,
+      "first_available": {
+        "value": "2025-10-24",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "42436373",
+      "title": "A novel attention mechanism for noise-adaptive and robust segmentation of microtubules in microscopy images.",
+      "doi": "10.1186/s12859-026-06514-z",
+      "source": "pubmed",
+      "base_id": "42436373",
+      "first_author": "Ait Laydi, Achraf",
+      "author_count": 5,
+      "first_available": {
+        "value": "2026-07-11",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "33859868",
+      "title": "Intersection To Overpass: Instance Segmentation On Filamentous Structures With An Orientation-Aware Neural Network And Terminus Pairing Algorithm.",
+      "doi": "10.1109/cvprw.2019.00021",
+      "source": "pubmed",
+      "base_id": "33859868",
+      "first_author": "Liu, Yi",
+      "author_count": 6,
+      "first_available": {
+        "value": "2019",
+        "precision": "year",
+        "basis": "journal_issue"
+      }
+    },
+    {
+      "id": "32898132",
+      "title": "Detection and segmentation of morphologically complex eukaryotic cells in fluorescence microscopy images via feature pyramid fusion.",
+      "doi": "10.1371/journal.pcbi.1008179",
+      "source": "pubmed",
+      "base_id": "32898132",
+      "first_author": "Korfhage, Nikolaus",
+      "author_count": 6,
+      "first_available": {
+        "value": "2020-09-08",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "2606.21608v1",
+      "title": "CurvSegFlow: Time-Conditioned Flow Matching for Robust Segmentation of Curvilinear Structures in Noisy Biomedical Images",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2606.21608",
+      "first_author": "Sidi Mohamed Sid'El Moctar",
+      "author_count": 7,
+      "first_available": {
+        "value": "2026-06-19",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    }
+  ]
+}

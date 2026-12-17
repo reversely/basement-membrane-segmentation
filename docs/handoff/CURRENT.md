@@ -9,8 +9,14 @@ controls. The [eight source studies](../progress/maps/interplane-literature.md)
 support individual steps. Predicting unseen TEM morphology from unpaired
 serial data remains an open question.
 
-The current fixed result is **48.81% five-region Dice** against drawings.
-It measures localization. Physical edge accuracy remains unknown.
+The highest measured comparison so far is **52.30% five-region Dice**
+from averaging the two frozen heads. This was a control. The
+[registered split](../progress/threads/five-split-depth.md) reached
+**51.77%**, beating the **48.81%** parent in all five regions. It lost
+to averaging and increased the mean longest omission by 131.43 nm. The
+parent retains the highest score among candidates that passed every
+registered control. All three scores measure localization on the same
+nine drawings. Physical edge accuracy remains unknown.
 The [first masked comparison](../progress/microscopy-interplane.md) found
 42.42% pooled Dice for the acquired image mask and 42.39% after geometric
 guidance across 36 selected windows. Only five contained marks. **Zero of
@@ -25,7 +31,8 @@ The supervisor [registered](../progress/experiments/serial-frozen-depth/registra
 and dispatched the [four-arm comparison](../progress/threads/serial-frozen-depth.md).
 All ten fitted heads retain the original cutoffs. The evaluator must wait
 for all seven planes and beat three controls on 0031, including the
-9.26% prior. Serial scores stay outside the TEM ranking.
+9.26% prior. Plane 0025 was sealed at 17:54 UTC. Serial scores stay outside
+the TEM ranking.
 
 The [prospective study](../progress/maps/live-study.md) began in the
 attached workspace at 15:22 UTC with the built-in backend. The controller
@@ -73,8 +80,13 @@ The [joint classifier follow-ups](../progress/cycles/shared-readouts/protocol.md
 opened from paired removal effects. The [investigator decision](../progress/cycles/shared-readouts/representation/assignment.json)
 authorized the 15-fit split-depth comparison on the nine reused drawings.
 The controller dispatched [five-split-depth](../progress/experiments/five-split-depth/registration.json)
-at 16:35 UTC. All 15 fits and 20 calibrations completed. Prediction began
-at 17:35 UTC. Its primary and controls are fixed. No score has been released.
+at 16:35 UTC. It released at 17:45 UTC. Replay verified all 94 jobs.
+The [two-query review](../progress/cycles/shared-readouts/representation/followup/review.json)
+proposes testing direction and image evidence around short gaps.
+The [sampling investigator](../progress/cycles/shared-readouts/sampling/assignment.json)
+admitted the separate [local ranking study](../progress/threads/five-local-ranking.md).
+The supervisor dispatched it at 17:47 UTC. The ten fits are complete.
+The split-plus-ranking crossing cannot proceed after the split loss.
 
 The [activity view](http://127.0.0.1:8765/) tracks active sessions
 independently of numeric trials and the [adaptive study](http://127.0.0.1:8765/monitor?run=lung01).

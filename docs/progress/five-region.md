@@ -12,6 +12,7 @@ The leading candidate must improve on archived overlap and every registered matc
 
 | Candidate | Dice | vs archive | Relative | Precision | Recall | Regions improved | All controls beaten |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| [overlap-split](threads/five-split-depth.md) | 51.77% | +8.19 pp | +18.78% | 57.33% | 54.83% | 5/5 | No |
 | [overlap-centerline-course-depth-examples-head](threads/centerline-joint-t28-0.md) | 48.81% | +5.22 pp | +11.98% | 54.61% | 53.23% | 4/5 | Yes |
 | [overlap-centerline-depth-examples-head](threads/centerline-joint-t28-0.md) | 48.64% | +5.06 pp | +11.61% | 54.47% | 53.05% | 4/5 | Yes |
 | [overlap-course-depth-examples-head](threads/five-joint-t28-0.md) | 48.40% | +4.81 pp | +11.04% | 53.83% | 53.06% | 4/5 | Yes |
@@ -40,6 +41,7 @@ Changes below use archived overlap on the same fields. Recovery measures coverag
 
 | Arm | Recovery | Faint reach | Route preference | Ten-slot retrieval | Placement error (nm) |
 | --- | --- | --- | --- | --- | --- |
+| overlap-split | +13.07 pp | +7.76 pp | +5.59 pp | +4.67 pp | -4.81 |
 | overlap-centerline-course-depth-examples-head | +10.77 pp | +8.26 pp | +0.34 pp | +13.71 pp | -3.71 |
 | overlap-centerline-depth-examples-head | +10.78 pp | +7.78 pp | +0.48 pp | +2.24 pp | -4.08 |
 | overlap-course-depth-examples-head | +9.46 pp | +7.91 pp | -1.86 pp | -0.62 pp | -4.08 |
@@ -882,3 +884,47 @@ Predict positive complementarity for the full primary. Dice should exceed the ad
 Positive omission changes mean longer missed stretches along the drawing. The microscope scale converts lengths to nanometres. These values do not measure membrane thickness.
 
 **Next question** · Propose · Run one paired, multi-seed objective comparison across all six combinations on independent drawings, preregistering the full primary and regional recall safeguards.
+
+## overlap-split
+
+2026-12-17 17:45:20 UTC · Primary candidate · [Protocol](experiments/five-split-depth/protocol.md) · [All scores](experiments/five-split-depth/results.json)
+
+The fixed 8+8 split will beat the parent and every required comparator on unrounded equal-region overlap Dice. Against the parent, T38 and T46 recall will increase under both calibration rules, T46 Dice will improve, and neither T32 nor T40 will lose regional Dice. Reversed assignment will retain a positive gain over the parent.
+
+| Control | Control Dice | Dice gain | Relative | Precision change | Recall change | Wins |
+| --- | --- | --- | --- | --- | --- | --- |
+| overlap-centerline-course-depth-examples-head | 48.81% | +2.97 pp | +6.08% | +2.72 pp | +1.60 pp | 5 |
+| overlap-archive | 43.59% | +8.19 pp | +18.78% | +12.69 pp | +4.09 pp | 5 |
+| overlap-linear | 43.60% | +8.17 pp | +18.73% | +12.62 pp | +4.12 pp | 5 |
+| overlap-head | 45.79% | +5.98 pp | +13.06% | +7.15 pp | +4.59 pp | 5 |
+| overlap-centerline | 46.78% | +5.00 pp | +10.68% | +6.74 pp | +2.54 pp | 5 |
+| overlap-course-depth-examples-head | 48.40% | +3.37 pp | +6.97% | +3.50 pp | +1.77 pp | 5 |
+| overlap-centerline-depth-examples-head | 48.64% | +3.13 pp | +6.43% | +2.86 pp | +1.78 pp | 4 |
+| overlap-centerline-course-examples-head | 47.39% | +4.38 pp | +9.25% | +5.57 pp | +3.19 pp | 5 |
+| overlap-centerline-course-depth-head | 48.08% | +3.70 pp | +7.69% | +4.20 pp | +0.62 pp | 4 |
+| overlap-early | 51.34% | +0.43 pp | +0.83% | +2.35 pp | -1.28 pp | 3 |
+| overlap-late | 52.30% | -0.53 pp | -1.02% | -3.23 pp | +0.65 pp | 2 |
+
+| Region | Archive | Candidate | Dice change | Precision change | Recall change |
+| --- | --- | --- | --- | --- | --- |
+| T01 | 31.31% | 42.68% | +11.37 pp | +12.81 pp | +7.09 pp |
+| T24 | 57.92% | 66.94% | +9.02 pp | +4.05 pp | +14.08 pp |
+| T28 | 49.66% | 59.17% | +9.51 pp | +7.83 pp | +9.44 pp |
+| T32 | 33.29% | 41.76% | +8.47 pp | +9.17 pp | -2.02 pp |
+| T40 | 45.75% | 48.31% | +2.56 pp | +29.59 pp | -8.15 pp |
+
+| Field | Region | Archive | Candidate | Dice change | Precision | Recall | Longest omission change (nm) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| T05 | T01 | 19.10% | 27.57% | +8.46 pp | 19.71% | 45.84% | -70.7 |
+| T11 | T01 | 48.27% | 53.02% | +4.74 pp | 47.91% | 59.35% | -19.3 |
+| T17 | T01 | 26.55% | 47.47% | +20.91 pp | 48.53% | 46.45% | -726.7 |
+| T26 | T24 | 57.92% | 66.94% | +9.02 pp | 64.16% | 69.97% | -206.1 |
+| T28 | T28 | 49.66% | 59.17% | +9.51 pp | 75.45% | 48.67% | -788.8 |
+| T38 | T32 | 30.65% | 37.67% | +7.03 pp | 24.48% | 81.77% | +80.8 |
+| T39 | T32 | 35.93% | 45.85% | +9.91 pp | 39.62% | 54.39% | -504.9 |
+| T44 | T40 | 47.49% | 58.62% | +11.13 pp | 73.51% | 48.75% | -82.6 |
+| T46 | T40 | 44.01% | 38.00% | -6.01 pp | 79.04% | 25.01% | +47.4 |
+
+Positive omission changes mean longer missed stretches along the drawing. The microscope scale converts lengths to nanometres. These values do not measure membrane thickness.
+
+**Next question** · Propose · Keep the signed masks and frozen constant late ensemble. Identify short interruptions between predicted endpoints. Within each gap, increase foreground scores only where opposing endpoint tangents agree with the connecting direction and the clean image supports a continuous intensity profile. Fit one correction strength on training drawings. Freeze gap length, tangent window and intensity criterion using training data before evaluation. Do not refit depth mixing or repeat the split.

@@ -291,6 +291,42 @@ The registered frozen comparison is eligible. Exploratory five-region TEM Dice i
 
 Freeze every decision across 7 serial planes before opening the drawing.
 
+### Can one head use two depths without losing T40?
+
+2026-12-17 · 17:45 UTC · Measured result · [Full entry](../cycles/journal.md#five-split-depth-measured)
+
+The primary did not beat overlap-late. Recovery passed the field and region checks. Reversing the initialized columns changed Dice by +3.077 pp.
+
+### Review the representation result
+
+2026-12-17 · 17:45 UTC · Interpretation · [Full entry](../cycles/journal.md#five-split-depth-interpret)
+
+Retain the signed mask decision. The split is unsupported on both grids. On nine reused drawings, overlap Dice, precision and recall were 0.51773, 0.57331 and 0.54828. Candidate-minus-incumbent effects were +0.02966, +0.02724 and +0.01600, with relative Dice +0.06077. Against the archive they were +0.08187, +0.12689 and +0.04087, with relative Dice +0.18784. All five regions gained overlap Dice, and the minimum leave-one-region-out gain was +0.02377. However, the frozen late ensemble won. Split-minus-late effects were −0.00531 Dice, −0.03230 precision and +0.00653 recall. Its greater fitted capacity complicates attribution but does not waive the registered comparison. No efficacy claim follows.
+
+### Follow the representation evidence
+
+2026-12-17 · 17:46 UTC · Valency review · [Full entry](../cycles/journal.md#five-split-depth-followup)
+
+Test whether directional agreement across short gaps identifies missing drawn filament extent beyond what local contrast alone predicts. Orientation-based extraction motivates this mechanism (33859868), and topology-sensitive proofreading motivates measuring individual interruptions (1612.08036v2). The strongest counterevidence is that constant late averaging already beat the split by 0.00531 Dice and 0.03230 precision. T28 lost 308.82 nm of extent despite improved precision, while matched-recall evaluation exposed a 0.03168 Dice loss. Reversing the earlier assignment also slightly improved Dice. These observations undermine any presumed advantage from depth specialization.
+
+### Can local ranks recover recall without losing the T40 gain?
+
+2026-12-17 · 17:46 UTC · Evidence review · [Full entry](../cycles/journal.md#five-local-ranking-screening)
+
+The active model reached 48.81% Dice on nine reused drawings in five regions. Precision was 54.61% and recall 53.23%.
+
+### Review the sampling comparison
+
+2026-12-17 · 17:46 UTC · Investigator · [Full entry](../cycles/journal.md#five-local-ranking-admit)
+
+The matched examples contrasts satisfy admission. Hard weighting gains 0.731 pp Dice with centerline supervision and 0.312 pp without it, while recall falls in T01, T28 and T32 under both objectives. The registered spatial and ordered assignments use the available rows, preserve weight distributions and marked supervision, and isolate the assignment change at ten paired fits across five folds. All five training checks show substantially lower real-core concentration under spatial ranking than under either comparator. The ordered control makes this an informative test of whether spatial grouping adds value beyond regrouping alone. The bounded cost is justified for this exploratory question.
+
+### Local teacher ranks · 10 fits
+
+2026-12-17 · 17:46 UTC · Registration · [Full entry](../cycles/journal.md#five-local-ranking-registered)
+
+Locked primary spatial. Newly scored arms include spatial, ordered.
+
 ## Related questions
 
 - [Five regions · Which combinations transfer?](five-joint-t28-0.md)
@@ -298,3 +334,4 @@ Freeze every decision across 7 serial planes before opening the drawing.
 - [Five regions · Does nonlinear feature mixing help?](five-nonlinear-head.md)
 - [Do the TEM localization gains transfer to the marked serial face?](serial-frozen-depth.md)
 - [Can one head use two depths without losing T40?](five-split-depth.md)
+- [Can local ranks recover recall without losing the T40 gain?](five-local-ranking.md)

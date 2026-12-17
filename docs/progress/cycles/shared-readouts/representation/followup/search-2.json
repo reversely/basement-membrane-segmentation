@@ -1,0 +1,105 @@
+{
+  "server": "valency",
+  "started": "2026-12-17T17:45:57.806835+00:00",
+  "query": {
+    "id": "search-2",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "How do probability averaging and threshold calibration affect precision, recall and missing branch length in sparsely annotated biomedical images?",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  "plan": "ea43f65f677adcb647702a56d473df5fed4f398e425b37d7bf50ca00717c25ae",
+  "response_digest": "83b2b1c71f3b7b946e9ca2d005b84536926a816dfd30b46ae2ccdb417b997410",
+  "papers": [
+    {
+      "id": "1612.08036v2",
+      "title": "Active Learning and Proofreading for Delineation of Curvilinear Structures",
+      "doi": "10.1007/978-3-319-66185-8_19",
+      "source": "arxiv",
+      "base_id": "1612.08036",
+      "first_author": "Agata Mosinska",
+      "author_count": 3,
+      "first_available": {
+        "value": "2016-12-23",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2601.23007v1",
+      "title": "Leveraging Multi-Rater Annotations to Calibrate Object Detectors in Microscopy Imaging",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2601.23007",
+      "first_author": "Francesco Campi",
+      "author_count": 5,
+      "first_available": {
+        "value": "2026-01-30",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2605.02437v1",
+      "title": "Multi-Rater Calibrated Segmentation Models",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2605.02437",
+      "first_author": "Meritxell Riera-Mar'in",
+      "author_count": 5,
+      "first_available": {
+        "value": "2026-05-04",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "35667329",
+      "title": "Learning to count biological structures with raters' uncertainty.",
+      "doi": "10.1016/j.media.2022.102500",
+      "source": "pubmed",
+      "base_id": "35667329",
+      "first_author": "Ciampi, Luca",
+      "author_count": 9,
+      "first_available": {
+        "value": "2022-05-27",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "2609.12892v2",
+      "title": "Beyond Accuracy: Uncertainty-Guided Boundary Refinement for Reliable Biomedical Image Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2609.12892",
+      "first_author": "Anima Kujur",
+      "author_count": 1,
+      "first_available": {
+        "value": "2026-09-11",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2611.06624v1",
+      "title": "Learning to Track Cells from Sparse Annotations in 3D Time-Lapse Microscopy",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2611.06624",
+      "first_author": "Yusuke Uchida",
+      "author_count": 1,
+      "first_available": {
+        "value": "2026-11-04",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    }
+  ]
+}

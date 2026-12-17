@@ -1,0 +1,380 @@
+{
+  "question": {
+    "authority": "c1c2ba77aa6d0de19efe20b1c5236c84a947bad7a22ff65793e9ab7756ef043a",
+    "branch": "sampling",
+    "source_trial": "centerline-joint-t28-0",
+    "revision": "e92bd0b376a2f0d775ed00f9efc4daab63c7d31e880dd3203c45dea1605cf0a2",
+    "registration": "cb148aa59fa36a3dcdd3f2652013a05c1df12e58810a0a29447623734731195f",
+    "outcome": "f5440f38564e3c14f6674cad3deb1b9eb772867e6490b082643bbdbcb514d164",
+    "report": "b2994c6c4735ee2fdbaad048c0191d468e08b4f52329474692a8bcd8808d7886",
+    "prior": {},
+    "baseline": "centerline-course-depth-examples-head",
+    "alternate": "centerline-course-examples-head",
+    "signals": {
+      "depth": {
+        "contrasts": {
+          "centerline": {
+            "primary": "overlap-centerline-course-depth-examples-head",
+            "removed": "overlap-centerline-course-examples-head",
+            "delta": {
+              "dice": 0.014167557000548836,
+              "precision": 0.028472622458729724,
+              "recall": 0.01586293665836702
+            },
+            "relative": 0.02989561358052296,
+            "regions": {
+              "T01": {
+                "dice": 0.03649695687364635,
+                "precision": -0.02110170942947781,
+                "recall": 0.1514200998659222
+              },
+              "T24": {
+                "dice": -0.00046202322028054965,
+                "precision": 0.051727536442668476,
+                "recall": -0.05072659657633838
+              },
+              "T28": {
+                "dice": 0.04467172750451254,
+                "precision": -0.01203716950754452,
+                "recall": 0.06267747032755527
+              },
+              "T32": {
+                "dice": 0.019912913898450957,
+                "precision": 0.013885801752699212,
+                "recall": -0.0280111466105204
+              },
+              "T40": {
+                "dice": -0.029781790053585167,
+                "precision": 0.10988865303530315,
+                "recall": -0.05604514371478392
+              }
+            }
+          },
+          "untreated": {
+            "primary": "overlap-course-depth-examples-head",
+            "removed": "overlap-course-examples-head",
+            "delta": {
+              "dice": 0.02053638872939967,
+              "precision": 0.037733832475319806,
+              "recall": 0.022631333224066963
+            },
+            "relative": 0.04431211655937537,
+            "regions": {
+              "T01": {
+                "dice": 0.051965051708450116,
+                "precision": -0.00455853144977586,
+                "recall": 0.16610611653365898
+              },
+              "T24": {
+                "dice": 0.010228962233474692,
+                "precision": 0.028729656837789275,
+                "recall": -0.009271503824769267
+              },
+              "T28": {
+                "dice": 0.07240842948919474,
+                "precision": -0.0022670676298147674,
+                "recall": 0.08945692594660742
+              },
+              "T32": {
+                "dice": 0.028305829691260942,
+                "precision": 0.02348032851655052,
+                "recall": -0.02469424818199728
+              },
+              "T40": {
+                "dice": -0.060226329475382034,
+                "precision": 0.14328477610184998,
+                "recall": -0.1084406243531647
+              }
+            }
+          }
+        },
+        "regional_losses": [
+          "T24",
+          "T32",
+          "T40"
+        ],
+        "benefit": true
+      },
+      "examples": {
+        "contrasts": {
+          "centerline": {
+            "primary": "overlap-centerline-course-depth-examples-head",
+            "removed": "overlap-centerline-course-depth-head",
+            "delta": {
+              "dice": 0.007309280802077489,
+              "precision": 0.014756562147166363,
+              "recall": -0.009768402313974245
+            },
+            "relative": 0.015203623278997177,
+            "regions": {
+              "T01": {
+                "dice": 0.004521548896704253,
+                "precision": 0.01190715659183822,
+                "recall": -0.02738756675889631
+              },
+              "T24": {
+                "dice": 0.0021596444388990443,
+                "precision": 0.024724925501167894,
+                "recall": -0.017629738951275287
+              },
+              "T28": {
+                "dice": -0.0030660664512258684,
+                "precision": 0.023578728058979537,
+                "recall": -0.015320367356152553
+              },
+              "T32": {
+                "dice": 0.0006217509893268747,
+                "precision": 0.002514346569727155,
+                "recall": -0.017041599732546486
+              },
+              "T40": {
+                "dice": 0.03230952613668309,
+                "precision": 0.011057654014118956,
+                "recall": 0.02853726122899941
+              }
+            }
+          },
+          "untreated": {
+            "primary": "overlap-course-depth-examples-head",
+            "removed": "overlap-course-depth-head",
+            "delta": {
+              "dice": 0.003124644030113144,
+              "precision": 0.004666952734651342,
+              "recall": -0.006009579855518088
+            },
+            "relative": 0.00649802799021411,
+            "regions": {
+              "T01": {
+                "dice": 0.005328817090384408,
+                "precision": 0.010507031217049156,
+                "recall": -0.017251529154527767
+              },
+              "T24": {
+                "dice": 0.010456288820813397,
+                "precision": 0.017683432466667037,
+                "recall": 0.003112419723681481
+              },
+              "T28": {
+                "dice": -0.013027531558365557,
+                "precision": 0.011564642590171204,
+                "recall": -0.022549869904596676
+              },
+              "T32": {
+                "dice": -0.004386187240858153,
+                "precision": -0.003670627245570268,
+                "recall": -0.012408539314840872
+              },
+              "T40": {
+                "dice": 0.01725183303859179,
+                "precision": -0.012749715355059976,
+                "recall": 0.01904961937269367
+              }
+            }
+          }
+        },
+        "regional_losses": [
+          "T01",
+          "T28",
+          "T32"
+        ],
+        "benefit": true
+      }
+    },
+    "fields": {
+      "T05": {
+        "centerline-course-depth-examples-head": {
+          "dice": 0.2935428224646511,
+          "precision": 0.2080778793195721,
+          "recall": 0.498151091504752
+        },
+        "centerline-course-examples-head": {
+          "dice": 0.23827224657658064,
+          "precision": 0.1828135023145339,
+          "recall": 0.3420318531253041
+        },
+        "centerline-course-depth-head": {
+          "dice": 0.2879248089311794,
+          "precision": 0.19890443179004705,
+          "recall": 0.52118135521749
+        }
+      },
+      "T11": {
+        "centerline-course-depth-examples-head": {
+          "dice": 0.46009793294209994,
+          "precision": 0.3808988416351202,
+          "recall": 0.5808780733353258
+        },
+        "centerline-course-examples-head": {
+          "dice": 0.510574276159754,
+          "precision": 0.43837857352377085,
+          "recall": 0.6112378285696308
+        },
+        "centerline-course-depth-head": {
+          "dice": 0.4622680114580074,
+          "precision": 0.3743433299870372,
+          "recall": 0.6041748596057951
+        }
+      },
+      "T17": {
+        "centerline-course-depth-examples-head": {
+          "dice": 0.43053418916768343,
+          "precision": 0.32786620344186795,
+          "recall": 0.6268149521161569
+        },
+        "centerline-course-examples-head": {
+          "dice": 0.32583755121716074,
+          "precision": 0.35895597684668895,
+          "recall": 0.29831413566353326
+        },
+        "centerline-course-depth-head": {
+          "dice": 0.42041747749513503,
+          "precision": 0.30787369284396143,
+          "recall": 0.6626506024096386
+        }
+      },
+      "T26": {
+        "centerline-course-depth-examples-head": {
+          "dice": 0.6407166348520044,
+          "precision": 0.6739265411442165,
+          "recall": 0.6106260639580334
+        },
+        "centerline-course-examples-head": {
+          "dice": 0.6411786580722849,
+          "precision": 0.622199004701548,
+          "recall": 0.6613526605343718
+        },
+        "centerline-course-depth-head": {
+          "dice": 0.6385569904131053,
+          "precision": 0.6492016156430486,
+          "recall": 0.6282558029093087
+        }
+      },
+      "T28": {
+        "centerline-course-depth-examples-head": {
+          "dice": 0.5902819993849366,
+          "precision": 0.7415010601214648,
+          "recall": 0.4902933384024997
+        },
+        "centerline-course-examples-head": {
+          "dice": 0.5456102718804241,
+          "precision": 0.7535382296290093,
+          "recall": 0.42761586807494445
+        },
+        "centerline-course-depth-head": {
+          "dice": 0.5933480658361625,
+          "precision": 0.7179223320624852,
+          "recall": 0.5056137057586523
+        }
+      },
+      "T38": {
+        "centerline-course-depth-examples-head": {
+          "dice": 0.35622947012176914,
+          "precision": 0.23542052222115023,
+          "recall": 0.7317212801919197
+        },
+        "centerline-course-examples-head": {
+          "dice": 0.3336274908714285,
+          "precision": 0.2069232231464548,
+          "recall": 0.8605855733057085
+        },
+        "centerline-course-depth-head": {
+          "dice": 0.35067461801220584,
+          "precision": 0.22844332884709068,
+          "recall": 0.754239136361158
+        }
+      },
+      "T39": {
+        "centerline-course-depth-examples-head": {
+          "dice": 0.4132200664722892,
+          "precision": 0.31098128098389966,
+          "recall": 0.6156087446150547
+        },
+        "centerline-course-examples-head": {
+          "dice": 0.39599621792572787,
+          "precision": 0.31170697655319674,
+          "recall": 0.5427667447223067
+        },
+        "centerline-course-depth-head": {
+          "dice": 0.41753141660319876,
+          "precision": 0.312929781218505,
+          "recall": 0.6271740879109093
+        }
+      },
+      "T44": {
+        "centerline-course-depth-examples-head": {
+          "dice": 0.5849558802256618,
+          "precision": 0.790607648392899,
+          "recall": 0.46420699788777664
+        },
+        "centerline-course-examples-head": {
+          "dice": 0.4940751593666461,
+          "precision": 0.5611789092607731,
+          "recall": 0.4413054458627973
+        },
+        "centerline-course-depth-head": {
+          "dice": 0.5543444707404195,
+          "precision": 0.770471540064561,
+          "recall": 0.4329082101203049
+        }
+      },
+      "T46": {
+        "centerline-course-depth-examples-head": {
+          "dice": 0.27483152651626136,
+          "precision": 0.6816078326385436,
+          "recall": 0.1721150781770597
+        },
+        "centerline-course-examples-head": {
+          "dice": 0.42527582748244735,
+          "precision": 0.691259265700063,
+          "recall": 0.3071069176316069
+        },
+        "centerline-course-depth-head": {
+          "dice": 0.24082388372813743,
+          "precision": 0.6796286329386437,
+          "recall": 0.14633934348653269
+        }
+      }
+    },
+    "score": {
+      "dice": 0.48806841748594865,
+      "precision": 0.5460701103032228,
+      "recall": 0.5322720316897034
+    },
+    "archive": {
+      "dice": 0.4358563835809488,
+      "precision": 0.44641560358464144,
+      "recall": 0.5074072805216951
+    },
+    "eligible": true,
+    "primary": "spatial",
+    "models": {
+      "spatial": {
+        "routing": "single",
+        "assignment": "spatial"
+      },
+      "ordered": {
+        "routing": "single",
+        "assignment": "ordered"
+      }
+    },
+    "arms": [
+      "spatial",
+      "ordered"
+    ],
+    "controls": [
+      "centerline-course-depth-examples-head",
+      "archive",
+      "linear",
+      "head",
+      "centerline",
+      "course-depth-examples-head",
+      "centerline-depth-examples-head",
+      "centerline-course-examples-head",
+      "centerline-course-depth-head",
+      "ordered"
+    ],
+    "diagnostics": [],
+    "fits": 10
+  },
+  "completed": "2026-12-17T17:46:39.475229+00:00"
+}

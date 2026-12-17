@@ -1,0 +1,25 @@
+{
+  "response_digest": "8d71bffd3baa7fad03f9ea55c001c5633a0e789ad250ac4571b64b70c89dc1c5",
+  "turn": "a8b5fa5fd8b2bca0549ba6f72243b3d76fea2e5f1b9912bab4a2cc8a5c35aada",
+  "usage": {
+    "input_tokens": 20302,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 660,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T17:45:50.247982+00:00",
+  "packet": "4c26a1623826daccced35c6824fe0444c05c660c043ae62560aec15167f50a04",
+  "outcome": "7673fe15641eb3a4642fa50713bb462ce75c0367db303a73a1bc4976cc5900cb",
+  "hypotheses": {
+    "finding": "Retain the signed mask decision. The split is unsupported on both grids. On nine reused drawings, overlap Dice, precision and recall were 0.51773, 0.57331 and 0.54828. Candidate-minus-incumbent effects were +0.02966, +0.02724 and +0.01600, with relative Dice +0.06077. Against the archive they were +0.08187, +0.12689 and +0.04087, with relative Dice +0.18784. All five regions gained overlap Dice, and the minimum leave-one-region-out gain was +0.02377. However, the frozen late ensemble won. Split-minus-late effects were −0.00531 Dice, −0.03230 precision and +0.00653 recall. Its greater fitted capacity complicates attribution but does not waive the registered comparison. No efficacy claim follows.",
+    "counterexample": "T28 gained only +0.00143 overlap Dice despite +0.01304 precision, with recall −0.00361 and omission +308.82 nm, the worst regional omission increase. Matching training recall exposed Dice −0.03168 and recall −0.05550. On the original grid, Dice fell −0.03067 and omission increased 408.13 nm. Aggregate agreement conceals substantial missing extent.",
+    "mechanism": "The recovery prediction passed. T38 and T46 gained recall under both calibrations, T46 gained Dice, and T32 and T40 gained regional Dice. Overlap recovery rose +0.02295 and route preference +0.05250, while faint reach fell −0.00499, review retrieval fell −0.09040, grey-level error increased +0.11341 and omission increased 131.43 nm. This is consistent with selective recovery alongside missed faint structure. Matching training recall within 0.000001 left evaluation Dice +0.01668, precision +0.06214 and recall −0.03737. Calibration materially changes the interpretation.",
+    "limitation": "Original-grid incumbent effects were +0.01996 Dice, +0.02506 precision and +0.00978 recall, with four regional wins. Matched recall fell −0.04842. Grey-level error and review retrieval reversed direction across grids. Reversal retained +0.03077 overlap Dice against the incumbent and exceeded the registered split by 0.00111. The assignment record is empty, preventing independent verification. Do not substitute the reversal. Incomplete markings and panel reuse limit inference.",
+    "question": "Can local contrast guide depth selection where fixed mixing misses faint continuations? Test a single contrast-dependent gate between frozen depth predictions, calibrated exclusively on training drawings. Compare against constant late averaging on both grids using the existing drawings and signed masks. Require lower regional omission without sacrificing Dice or matched recall, especially in T28. Close this hypothesis if constant averaging matches or exceeds it.",
+    "queries": [
+      "Can spatially adaptive fusion of shallow and deep visual features improve continuity of low-contrast filament segmentation in microscopy?",
+      "How do probability averaging and threshold calibration affect precision, recall and missing branch length in sparsely annotated biomedical images?"
+    ]
+  }
+}

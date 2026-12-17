@@ -56,10 +56,14 @@ the penalty's contribution changed across six combinations. The
 [five-draw replication](docs/progress/maps/replication-fit.md) measured
 the simpler classifier separately. Against equal-count painted support,
 the mean longest gap shortened by 59.18 nm and Dice rose 0.87 points.
-The [current investigation](http://127.0.0.1:8765/research?area=representation&thread=five-split-depth#scoredQuestion)
-tests two depths in the same 16-unit head. The
-[decision protocol](docs/progress/cycles/shared-readouts/protocol.md)
-also specifies a separate training-weight test and a conditional combination.
+The [two-depth study](docs/progress/threads/five-split-depth.md) improved
+all five regions with a split 16-unit head, reaching **51.77% Dice**.
+The split lost to its strongest control, an equal average of two existing
+heads at **52.30%**. Against the 48.81% parent, the split gained 2.97
+points (+6.08% relative) and increased the longest missed length by
+131 nm on average. The [next comparison](docs/progress/threads/five-local-ranking.md)
+tests where difficult unmarked examples receive weight. The split and
+sampling changes cannot be combined under the [registered rule](docs/progress/cycles/shared-readouts/protocol.md).
 All these scores are exploratory. An external ranking and the adaptive
 procedure's final score are both unknown.
 
