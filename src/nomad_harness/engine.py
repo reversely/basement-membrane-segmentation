@@ -1,4 +1,4 @@
-"""Fixture controller: durable fits, paired decisions, and an outer release barrier."""
+"""Development controller: durable fits, paired decisions, and an outer release barrier."""
 
 from .supervision import lock_controller, stop_tree, stop_stale_worker
 import psutil
@@ -15,7 +15,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .data import GROUPS, MARKED, fixture_field
+from .data import GROUPS, MARKED, MANIFEST, study_field
 from .ledger import Ledger, canonical, digest_bytes
 from .metrics import binary_metrics, calibrate, paired_region_effect
 from .provenance import verify_runtime
@@ -41,28 +41,25 @@ def _scores(ledger: Ledger, row, root: Path):
 def _evaluate(ledger: Ledger, row, staged: Path, config: dict):
     with np.load(staged, allow_pickle=False) as archive:
         maps = {field: archive[field].copy() for field in archive.files}
-    expected = {f for f, entry in MARKED.items()
-                if row["phase"] == "outer" or entry["group"] != row["search"]}
-    shape = tuple(config["fixture_shape"])
-    if set(maps) != expected:
+    expected = {f for f, entry in MARKED.items() if entry["group"] == row["fold"]}
+    if set(maps) != expected or row["fold"] == row["search"]:
         raise ValueError("Missing, foreign, or sealed score fields")
     for field, score in maps.items():
-        if score.shape != shape or score.dtype != np.float32 or not np.isfinite(score).all():
+        if score.shape != tuple(MANIFEST["shape_yx"]) or score.dtype != np.float32 or not np.isfinite(score).all():
             raise ValueError(f"Invalid native float32 score array: {field}")
-    training = {f: maps[f] for f, entry in MARKED.items()
-                if entry["group"] != row["fold"] and entry["group"] != row["search"]}
-    # Outer jobs train on all four development groups.
-    if row["phase"] == "outer":
-        training = {f: maps[f] for f, entry in MARKED.items() if entry["group"] != row["search"]}
-    shape = tuple(config["fixture_shape"])
-    masks = {f: fixture_field(f, shape, config["seed"])[1] for f in maps}
-    groups = {f: MARKED[f]["group"] for f in training}
-    threshold = calibrate(training, {f: masks[f] for f in training}, groups)
-    fields = {f: binary_metrics(maps[f] >= threshold, masks[f])
-              for f in maps if MARKED[f]["group"] == row["fold"]}
-    return {"threshold": threshold, "fields": fields, "train_fields": sorted(training),
-            "fold": row["fold"], "method": row["method"], "seed_offset": row["seed_offset"]}
-
+    receipt = json.loads(Path(str(staged) + ".json").read_text())
+    training = {f for f, entry in MARKED.items() if entry['group'] not in (row['search'], row['fold'])}
+    if (set(receipt['train_fields']) != training or set(receipt['validation_fields']) != expected
+            or receipt['method'] != row['method'] or receipt['fold'] != row['fold']
+            or not np.isfinite(receipt['threshold'])):
+        raise ValueError('Invalid worker partition, method or threshold')
+    fields = {}
+    for field, score in maps.items():
+        _, truth, _ = study_field(field, Path(config['data_root']))
+        fields[field] = binary_metrics(score >= receipt['threshold'], truth)
+    receipt['fields'] = fields
+    receipt['seed_offset'] = row['seed_offset']
+    return receipt
 
 
 def terminate_worker(process):
@@ -115,7 +112,7 @@ def _run_job(ledger: Ledger, row, root: Path, config: dict, log):
         return
     train_groups = [g for g in GROUPS if g not in
                     ({row["search"]} if row["phase"] == "outer" else {row["search"], row["fold"]})]
-    payload = {"profile": "fixture", "shape": config["fixture_shape"], "seed": config["seed"],
+    payload = {**config,
                "train_groups": train_groups, "validation_group": row["fold"],
                "sealed_group": row["search"] if row["phase"] != "outer" else None,
                "method": row["method"], "seed_offset": row["seed_offset"],
@@ -136,7 +133,6 @@ def _run_job(ledger: Ledger, row, root: Path, config: dict, log):
         fresh = ledger.db.execute("SELECT * FROM jobs WHERE key=?", (row["key"],)).fetchone()
         receipt = _evaluate(ledger, fresh, attempt, config)
         receipt["seconds"] = time.monotonic() - started
-        receipt["worker"] = json.loads(Path(str(attempt) + ".json").read_text())
         artifact_hash = digest_bytes(attempt.read_bytes())
         object_path = root / "objects" / (artifact_hash + ".npz")
         object_path.parent.mkdir(exist_ok=True)
@@ -155,6 +151,7 @@ def _run_job(ledger: Ledger, row, root: Path, config: dict, log):
         receipt["runtime_digest"] = digest_bytes(canonical(config["runtime"]).encode())
         if not ledger.commit(row["key"], token, object_path, receipt):
             raise RuntimeError("stale lease rejected")
+        print(f"Committed {row['key']}", flush=True)
         print(f"committed {row['key']}", file=log, flush=True)
     except Exception as exc:
         ledger.fail(row["key"], token, str(exc), config["max_attempts_per_job"])
@@ -224,14 +221,14 @@ def _report(ledger, root, config):
             selected = next(d["selected"] for d in decisions if d["search"] == search)
             outer[search] = _effects(ledger, search, selected, "W", "outer") if selected != "W" else {
                 "mean": 0.0, "regions": {search: 0.0}}
-    result = {"profile": "fixture", "synthetic": True, "state": ledger.state(),
+    result = {"profile": "study", "state": ledger.state(),
               "jobs": ledger.counts(), "decisions": decisions,
               "fixed_benchmark_fits": sum(r["phase"] == "outer" and r["method"] in ("L", "W", "E", "W+E")
                                           and r["state"] == "committed" for r in ledger.rows()),
               "inner_benchmark_fits": sum(r["phase"] == "inner" and r["state"] == "committed"
                                           for r in ledger.rows()), "outer_effects": outer}
     (root / "results.json").write_text(json.dumps(result, indent=2, sort_keys=True))
-    lines = ["# NOMAD generated fixture report", "", "Synthetic images and fixture encoder substitute. No study result.",
+    lines = ["# NOMAD development results", "", "Human lung TEM. Development evidence only.",
              "", f"State: {result['state']['state']}", f"Reason: {result['state']['reason']}",
              f"Inner benchmark fits: {result['inner_benchmark_fits']}",
              f"Fixed outer benchmark fits: {result['fixed_benchmark_fits']}", "", "## Locked choices", ""]
@@ -258,7 +255,7 @@ def development_effect(ledger, search, candidate, phase="adaptive", seed_offset=
     return paired_region_effect(candidate_fields, parent_fields, mapping)
 
 
-def fixture_choices(ledger):
+def confirmed_choices(ledger):
     """Pure receipt-based selection; no incomplete arm may enter the ranking."""
     choices = []
     briefs = {json.loads(r[0])["search"]: json.loads(r[0]) for r in ledger.db.execute(
@@ -276,7 +273,7 @@ def fixture_choices(ledger):
         if effect is None:
             continue
         confirmation = None
-        selected, reason = "W", "no positive fixture gain"
+        selected, reason = "W", "no positive development gain"
         if effect["mean"] > 0:
             confirmation = development_effect(ledger, search, change, "confirmation", 10000)
             if confirmation is None:
@@ -290,50 +287,14 @@ def fixture_choices(ledger):
     return choices
 
 
-def develop(ledger, root, config, log):
-    # Worst case: 80 initial + 20 adaptive + 40 confirmation + 20 outer + 5 refits.
-    affordable = config["max_successful_fits"] >= 165
-    for search in GROUPS:
-        prior = [json.loads(r[0]) for r in ledger.db.execute(
-            "SELECT detail FROM events WHERE kind='adaptive_brief'")]
-        existing = next((b for b in prior if b["search"] == search), None)
-        change = existing["method"] if existing else (
-            ("B-local" if _effects(ledger, search, "W", "L")["mean"] > 0 else "W-no500")
-            if affordable else None)
-        if existing is None:
-            ledger.event("adaptive_brief", {"search": search, "method": change, "parent": "W",
-                                            "rule": "fixture W versus L Dice sign"})
-        if change:
-            for fold in GROUPS:
-                if fold != search:
-                    ledger.enqueue("adaptive", search, fold, change)
-    if not _phase(ledger, "adaptive", root, config, log):
-        return False
-    briefs = [json.loads(r[0]) for r in ledger.db.execute(
-        "SELECT detail FROM events WHERE kind='adaptive_brief'")]
-    for brief in briefs:
-        search, change = brief["search"], brief["method"]
-        effect = development_effect(ledger, search, change) if change else None
-        if effect and effect["mean"] > 0:
-            for fold in GROUPS:
-                if fold != search:
-                    for method in (change, "W"):
-                        ledger.enqueue("confirmation", search, fold, method, 10000)
-    if not _phase(ledger, "confirmation", root, config, log):
-        return False
-    for choice in fixture_choices(ledger):
-        ledger.lock_decision(**choice)
-    return True
-
-
 def replay_decisions(ledger: Ledger):
     verify_committed_artifacts(ledger)
-    return fixture_choices(ledger)
+    return confirmed_choices(ledger)
 
 
 def run(study_id: str, config: dict):
-    if config.get("profile") != "fixture":
-        raise ValueError("Study execution is not implemented; fixture worker substitution forbidden")
+    if config.get("profile") != "study" or config.get("scope") != "development":
+        raise ValueError("Only scoped development runs are supported")
     verify_runtime(config.get("runtime"))
     root = root_for(study_id)
     root.mkdir(parents=True, exist_ok=True)
@@ -371,22 +332,8 @@ def run(study_id: str, config: dict):
                 if any(r["state"] != "committed" for r in ledger.rows("inner")):
                     ledger.set_state("blocked", "incomplete inner benchmark")
                     return 1
-                if not develop(ledger, root, config, log):
-                    return 0
-                if len(ledger.decisions()) != 5:
-                    ledger.set_state("blocked", "outer barrier: missing locked decision")
-                    return 1
-                for search in GROUPS:
-                    for method in ("L", "W", "E", "W+E"):
-                        ledger.enqueue("outer", search, search, method)
-                    selected = next(d["selected"] for d in ledger.decisions() if d["search"] == search)
-                    if selected not in ("L", "W", "E", "W+E"):
-                        ledger.enqueue("outer", search, search, selected)
-                if not _phase(ledger, "outer", root, config, log):
-                    return 0
                 verify_committed_artifacts(ledger)
-                ledger.set_state("complete", "fixture queue exhausted")
-                _report(ledger, root, config)
+                ledger.set_state("complete", "Inner comparisons complete. Outer results remain sealed.")
                 return 0
             except Exception as exc:
                 ledger.set_state("blocked", str(exc))

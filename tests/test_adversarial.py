@@ -18,7 +18,7 @@ from nomad_harness.worker import run as worker_run
 @pytest.fixture
 def ledger(tmp_path):
     db = Ledger(tmp_path / 'ledger.sqlite')
-    db.init('audit', {'profile': 'fixture'})
+    db.init('audit', {'profile': 'study'})
     db.set_state('running')
     yield db
     db.close()
@@ -93,17 +93,17 @@ def test_reject_invalid_inference_maps(ledger, tmp_path, fault):
     path = tmp_path / 'maps.npz'
     np.savez(path, **maps)
     with pytest.raises(ValueError):
-        _evaluate(ledger, row, path, {'fixture_shape': [8, 8], 'seed': 42})
+        _evaluate(ledger, row, path, {})
 
 
-def test_study_cannot_enter_fixture_supervisor():
-    with pytest.raises(ValueError, match='substitution forbidden'):
+def test_study_cannot_enter_development_supervisor():
+    with pytest.raises(ValueError, match='scoped development'):
         run('must-not-exist', {'profile': 'study'})
 
 
 def test_training_partition_rejects_sealed_group(tmp_path):
     with pytest.raises(ValueError, match='leaking'):
-        worker_run({'profile': 'fixture', 'shape': [8, 8], 'train_groups': ['T01', 'T28', 'T32'],
+        worker_run({'profile': 'study', 'shape': [8, 8], 'train_groups': ['T01', 'T28', 'T32'],
                     'validation_group': 'T24', 'sealed_group': 'T01'}, tmp_path / 'out.npz')
 
 
@@ -133,7 +133,7 @@ def test_grouped_sweep_matches_unequal_region_brute_force():
 
 
 def test_confirmation_required_and_reversal_retains_w(ledger):
-    from nomad_harness.engine import fixture_choices
+    from nomad_harness.engine import confirmed_choices
     search, candidate = 'T01', 'W-no500'
     ledger.event('adaptive_brief', {'search': search, 'method': candidate})
     def evidence(phase, fold, method, offset, dice):
@@ -146,31 +146,30 @@ def test_confirmation_required_and_reversal_retains_w(ledger):
     for fold in folds:
         evidence('inner', fold, 'W', 0, .5)
         evidence('adaptive', fold, candidate, 0, .6)
-    assert fixture_choices(ledger) == []
+    assert confirmed_choices(ledger) == []
     for fold in folds[:-1]:
         evidence('confirmation', fold, 'W', 10000, .5)
         evidence('confirmation', fold, candidate, 10000, .4)
-    assert fixture_choices(ledger) == []
+    assert confirmed_choices(ledger) == []
     evidence('confirmation', folds[-1], 'W', 10000, .5)
     evidence('confirmation', folds[-1], candidate, 10000, .4)
-    choice, = fixture_choices(ledger)
+    choice, = confirmed_choices(ledger)
     assert choice['selected'] == 'W'
     assert 'sampling sensitivity' in choice['reason']
 
 
 def test_budget_reservation_fallback_is_explicit(ledger):
-    from nomad_harness.engine import fixture_choices
+    from nomad_harness.engine import confirmed_choices
     ledger.event('adaptive_brief', {'search': 'T01', 'method': None})
-    choice, = fixture_choices(ledger)
+    choice, = confirmed_choices(ledger)
     assert choice['selected'] == 'W'
     assert choice['reason'] == 'protected work reservation'
 
 
-def test_fixture_confirmation_uses_different_coordinates():
-    from nomad_harness.data import fixture_field
-    from nomad_harness.methods import sample_rows
-    image, mask, pitch = fixture_field('T05', (48, 48), 42)
-    first = sample_rows(image, mask, pitch, 'W', 'fixture', 5)[2]
-    second = sample_rows(image, mask, pitch, 'W', 'fixture', 10005)[2]
+def test_confirmation_uses_different_coordinates():
+    from nomad_harness.methods import sample_indices
+    mask = np.indices((128, 128))[0] < 64
+    first = sample_indices(mask, 'study', 5)
+    second = sample_indices(mask, 'study', 10005)
     assert set(first) != set(second)
-    assert len(first) == len(second) == 128
+    assert len(first) == len(second) == 8192

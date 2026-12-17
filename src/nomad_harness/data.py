@@ -1,5 +1,4 @@
-"""Audited study input and deliberately synthetic fixture input."""
-
+"""Audited native study inputs."""
 import hashlib
 import json
 from pathlib import Path
@@ -12,21 +11,6 @@ ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = json.loads((ROOT / "docs/reference/nomad_inputs.json").read_text())
 GROUPS = tuple(MANIFEST["exclusion_groups"])
 MARKED = {key: val for key, val in MANIFEST["fields"].items() if val["role"] == "marked"}
-
-
-def fixture_field(field: str, shape: tuple[int, int], seed: int):
-    """Return one repeatable synthetic image, mask, and arbitrary fixture pitch."""
-    number = int(field[1:])
-    rng = np.random.default_rng(seed + number)
-    rows, cols = np.indices(shape)
-    centre = shape[0] * (0.34 + 0.06 * (number % 4))
-    curve = centre + 3.5 * np.sin(cols / 7 + number * 0.3)
-    distance = np.abs(rows - curve)
-    mask = distance <= 1.35
-    contrast = np.where((cols > shape[1] // 3) & (cols < shape[1] // 2), 12, 65)
-    image = 145 - contrast * np.exp(-distance**2 / 3.0)
-    image += 9 * np.sin(rows / 4 + number) + rng.normal(0, 7, shape)
-    return np.clip(image, 0, 255).astype(np.uint8), mask, 5.51
 
 
 def _read_array(root: Path, spec: dict, shape: tuple[int, int]):
@@ -72,8 +56,6 @@ def study_field(field: str, root: Path):
 
 def preflight(profile: str, data_root: Path | None, encoder: Path | None, encoder_sha: str | None):
     """Return all actionable missing or invalid prerequisites."""
-    if profile == "fixture":
-        return []
     errors = []
     if data_root is None:
         errors.append("Set --data-root to the extracted NOMAD project root (or NOMAD_DATA_ROOT).")

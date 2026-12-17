@@ -1,5 +1,4 @@
-"""Built-in native operators and fixture-only encoder stand-in."""
-
+"""Native physical feature operators and calibrated linear heads."""
 from dataclasses import dataclass
 
 import numpy as np
@@ -40,24 +39,11 @@ def _native(image: np.ndarray, pitch: float, method: str):
     return np.stack(columns, axis=-1)
 
 
-def _fixture_encoder(image: np.ndarray):
-    """Small deterministic image transform, never used in a study profile."""
-    x = image.astype(np.float32) / 255
-    return np.stack((ndi.gaussian_filter(x, 2), ndi.gaussian_filter(x, 5),
-                     ndi.gaussian_gradient_magnitude(x, 2), x**2), axis=-1)
-
-
 def features(image: np.ndarray, pitch: float, method: str, profile: str):
     base = method.replace("-smooth50", "").replace("-smooth100", "")
-    if base == "E":
-        if profile != "fixture":
-            raise RuntimeError("DINOv2 extraction is not installed; study E is blocked")
-        return _fixture_encoder(image)
-    native = _native(image, pitch, "L" if base == "L" else base)
-    if base == "W+E":
-        if profile != "fixture":
-            raise RuntimeError("DINOv2 extraction is not installed; study W+E is blocked")
-        return np.concatenate((native, _fixture_encoder(image)), axis=-1)
+    if base in ('E', 'W+E'):
+        raise ValueError('Use the frozen token cache for encoder features')
+    native = _native(image, pitch, base)
     if base == "N-random":
         rng = np.random.default_rng(1905)
         matrix = rng.normal(size=(native.shape[-1], 4)).astype(np.float32) / np.sqrt(native.shape[-1])
@@ -81,7 +67,7 @@ def sample_indices(mask: np.ndarray, profile: str, seed: int):
     negative = np.flatnonzero(~flat)
     if not len(positive) or not len(negative):
         raise ValueError("Training drawing must contain both classes")
-    sample_count = 64 if profile == "fixture" else 4096
+    sample_count = 4096
     indices = np.concatenate((rng.choice(positive, min(sample_count, len(positive)), replace=False),
                               rng.choice(negative, min(sample_count, len(negative)), replace=False)))
     return indices
@@ -91,13 +77,13 @@ def features_dim(method: str, profile: str):
     if method == "L":
         return 5
     if method == "E":
-        return 4 if profile == 'fixture' else 384
+        return 384
     if method == "W-no500":
         return 7
     if method in ("B-local", "B-global"):
         return 10
     if method == 'W+E':
-        return 13 if profile == 'fixture' else 393
+        return 393
     if method == "N-random":
         return 13
     return 9

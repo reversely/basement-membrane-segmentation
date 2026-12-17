@@ -23,10 +23,10 @@ from .model_state import save_fitted, load_fitted
 from .provenance import runtime_identity, verify_runtime
 
 
-def fit_fold(config, fold, method, output):
+def fit_fold(config, fold, method, output, *, sealed=None, seed_offset=0):
     verify_runtime(config['runtime'])
     root = Path(config['data_root'])
-    training = [f for f, entry in MARKED.items() if entry['group'] != fold]
+    training = [f for f, entry in MARKED.items() if entry['group'] not in (fold, sealed)]
     validation = [f for f, entry in MARKED.items() if entry['group'] == fold]
     sampled, coordinates = [], {}
     started = time.monotonic()
@@ -46,13 +46,13 @@ def fit_fold(config, fold, method, output):
         image, mask, pitch = study_field(field, root)
         print(f'Sampling {method} {field}', flush=True)
         if uses_encoder:
-            indices = sample_indices(mask, 'study', int(field[1:]))
+            indices = sample_indices(mask, 'study', int(field[1:]) + seed_offset)
             x = sample_features(frozen_tokens(image, field), image.shape, indices)
             if method == 'W+E':
                 x = np.column_stack((_native(image, pitch, 'W').reshape(-1, 9)[indices], x))
             y = mask.ravel()[indices].astype(int)
         else:
-            x, y, indices = sample_rows(image, mask, pitch, method, 'study', int(field[1:]))
+            x, y, indices = sample_rows(image, mask, pitch, method, 'study', int(field[1:]) + seed_offset)
         if len(indices) != 8192:
             raise ValueError('Study sample count differs from fixed 4096 per class')
         sampled.append((x, y))

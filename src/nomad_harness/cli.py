@@ -113,7 +113,7 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
     for name in ("start", "preflight", "plan"):
         p = sub.add_parser(name)
-        p.add_argument("--profile", choices=("fixture", "study"), required=True)
+        p.add_argument("--profile", choices=("study",), required=True)
         p.add_argument("--data-root")
         p.add_argument("--config")
         p.add_argument("--id")
@@ -137,6 +137,12 @@ def main():
     restore.add_argument("--encoder-cache", type=Path, default=PROJECT/".nomad/features")
     restore.add_argument("--encoder-checkpoint", type=Path,
                          default=PROJECT/".nomad/weights/dinov2_vits14_pretrain.pth")
+    development = sub.add_parser("develop", help="Run the real inner comparisons with sealed outer groups")
+    development.add_argument("--id", required=True)
+    development.add_argument("--data-root", type=Path, default=PROJECT/".nomad/inputs/nomad")
+    development.add_argument("--encoder-cache", type=Path, default=PROJECT/".nomad/features")
+    development.add_argument("--encoder-checkpoint", type=Path,
+                             default=PROJECT/".nomad/weights/dinov2_vits14_pretrain.pth")
     native = sub.add_parser("benchmark")
     native.add_argument("--id", required=True)
     native.add_argument("--data-root")
@@ -147,6 +153,24 @@ def main():
     args = parser.parse_args()
     if args.id and not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", args.id):
         parser.error("ID must contain only letters, digits, _ or -")
+    if args.command == "develop":
+        from .data import MARKED, study_field
+        from .encoder import identity, open_cache
+        spec = json.loads((PROJECT/'config/encoder.json').read_text())
+        issues = preflight("study", args.data_root, args.encoder_checkpoint, spec['sha256'])
+        if issues:
+            raise SystemExit("\n".join(issues))
+        encoder = identity(args.encoder_checkpoint, spec['sha256'])
+        for field in MARKED:
+            image, _, _ = study_field(field, args.data_root)
+            open_cache(args.encoder_cache, image, encoder)
+        config = json.loads((PROJECT/'config/study.json').read_text())
+        config.update(scope='development', methods=['L','W','E','W+E'],
+                      data_root=str(args.data_root.resolve()), runtime=runtime_identity(),
+                      encoder_identity=encoder, encoder_cache=str(args.encoder_cache.resolve()),
+                      encoder_checkpoint=str(args.encoder_checkpoint.resolve()))
+        print('Starting native development comparisons. Outer regions remain sealed.', flush=True)
+        return launch(args.id, config, True)
     if args.command == "reproduce":
         from .reproduce import reproduce
         return reproduce(args.id, args.archive, args.data_root, args.encoder_cache, args.encoder_checkpoint)
@@ -202,7 +226,7 @@ def main():
             raise SystemExit('Run reproduce again with the original archive and ID to continue regeneration.')
         if config['profile'] == 'native-benchmark':
             return subprocess.call([sys.executable, '-m', 'nomad_harness.native_benchmark', '--id', args.id])
-        return launch(args.id, config, False)
+        return launch(args.id, config, True)
     elif args.command == "replay":
         rebuilt = replay_decisions(ledger)
         locked = {r["search"]: r["selected"] for r in ledger.decisions()}
