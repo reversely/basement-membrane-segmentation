@@ -130,3 +130,27 @@ zero. Both its coordinate digest and update schedule serve as an
 independent check that these inputs remain distinct. These are
 historical receipt checks. New replication effects require separately
 authorized and completed draws.
+
+## Published draws on 17 December 2026
+
+Read the rows in release order. Each draw trains the complete five-fold
+block before releasing either grid. Values below are changes on the
+overlap grid. Positive Dice changes and negative length changes favor
+centerline supervision. The length comparator is equal-count painted
+support. Relative Dice divides by that control's equal-region mean.
+
+| UTC | Draw | Centerline Dice | vs painted | Relative | vs unchanged | Longest gap | T40 gap |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 15:04:10 | [2](../experiments/paired-draws-2/results.json) | 46.26% | +0.87 pp | +1.91% | +0.43 pp | −59.93 nm | −29.95 nm |
+| 15:04:15 | [1](../experiments/paired-draws-1/results.json) | 45.77% | +0.53 pp | +1.18% | +0.41 pp | −88.17 nm | +60.14 nm |
+| 15:56:10 | [4](../experiments/paired-draws-4/results.json) | 46.81% | +0.79 pp | +1.72% | +0.02 pp | −54.67 nm | +4.85 nm |
+| 15:56:13 | [3](../experiments/paired-draws-3/results.json) | 45.93% | +1.12 pp | +2.49% | −0.02 pp | −32.86 nm | +16.09 nm |
+
+The controls address different questions. On draws 3 and 4, centerline
+support improved Dice against painted support while nearly tying the
+unchanged fit. Both draws shortened omissions in T32 and lengthened
+them in T40. Training on the same images with new coordinate draws
+cannot resolve whether that trade-off persists on another specimen.
+The [registered decision](../cycles/paired-draws/protocol.md) waits for
+the entire five-draw block. The separate combined model retains its own
+[comparison](../threads/centerline-joint-t28-0.md).

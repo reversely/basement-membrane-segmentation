@@ -1,0 +1,2508 @@
+{
+  "design": {
+    "proposal": "directional-continuity",
+    "area": "representation",
+    "cycle": "profile-localization",
+    "operator": "directional-continuity",
+    "study": "inner01",
+    "search": "T28",
+    "seed_offset": 0,
+    "source_trial": "fusion-encoder-depth",
+    "draws": [
+      {
+        "trial": "fusion-encoder-depth",
+        "draw": 0,
+        "registration": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+        "outcome": "623cd2d2788b0d6f5cd1e93039b7fb1c2d61d6f4c9c089343ce2fb37871f253c"
+      },
+      {
+        "trial": "fusion-encoder-depth-repeat",
+        "draw": 10000,
+        "registration": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30",
+        "outcome": "2879ed5e984c5157bee66e63c8bc35f72656f173b3749fea2c59e8c15f4308b9"
+      }
+    ],
+    "assignment": "b80ca706fd0c61b27f04c3c63db269b67326b7203eec91f1bc8480d796ab3a63",
+    "policy": {
+      "kind": "directional-continuity",
+      "scope": "development",
+      "predecessor": "model-investigations",
+      "request": "encoder-depth-repeat",
+      "trial": "directional-continuity",
+      "reference": "middle",
+      "secondary": "adjacent",
+      "primary": "aligned",
+      "controls": [
+        "perpendicular",
+        "shuffled",
+        "isotropic",
+        "contrast"
+      ],
+      "target": 0.5,
+      "radii_nm": [
+        50,
+        100
+      ],
+      "strengths": [
+        0.5,
+        1
+      ],
+      "guard_region": "T40",
+      "threshold": "frozen-middle",
+      "admit": "signed-proposal-after-failed-fusion-controls"
+    },
+    "arms": [
+      "middle",
+      "adjacent",
+      "aligned",
+      "perpendicular",
+      "shuffled",
+      "isotropic",
+      "contrast"
+    ],
+    "primary": "aligned",
+    "reference": "middle",
+    "guard": [
+      "T44",
+      "T46"
+    ],
+    "limits": {
+      "max_fits": 0,
+      "max_cpu_hours": 8,
+      "max_seconds": 14400,
+      "max_gb": 4,
+      "max_attempts": 2
+    }
+  },
+  "inputs": {
+    "fusion-encoder-depth": {
+      "trial": "fusion-encoder-depth",
+      "registration": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+      "outcome": "623cd2d2788b0d6f5cd1e93039b7fb1c2d61d6f4c9c089343ce2fb37871f253c",
+      "search": "T28",
+      "seed_offset": 0,
+      "depth": {
+        "trial": "encoder-depth",
+        "registration": "a5a44d1c8f69f6b9e59f5d60d40f2fd17444f8e10a8ffc1d50a3782f04aeb4d2",
+        "outcome": "538c0a8553696aa9949a450c6015563ba7f1e6699b2a609ef8f4d11dac80951e"
+      },
+      "controls": {
+        "trial": "controls-fusion-encoder-depth",
+        "registration": "d2a0dde31bbc4b2291752f1c5bc49f3efc1fa7545075c69a0b0504d6263762ba",
+        "outcome": "912e9a2762c817af1d11b696183ff0eacc26b80448d4470c1e6cc179cb77dc34"
+      },
+      "sources": {
+        "secondary_fusion.py": "98c731a5f1819a9c15ee8669fbad9a5badf9ed7a5dbfe36518d25571f830357e",
+        "fusion_trial.py": "19daa7b8e0e6410f5b9c30b7cb6c0cd27e756d61e91803066ff0d083e0b5aabe",
+        "refinement_trial.py": "eb403750a102f5f85bf2bcad0c50453467f9796a2b2a92387cf913e200cce080",
+        "fusion_features.py": "c7cb973ada60bc5b17214d41b00517982a839683d661d5fdce7800a17fb7de04",
+        "comparisons.py": "a44582429f9400b3429b0a021da63bcfb668107d681a87586d3ee9e1e4eefc77",
+        "contour_decisions.py": "cbb68c5bc477b7af6637689191db02c1db5b0be58caa187890f148993966d482",
+        "grid_features.py": "eb99b5a4e1a0d6af85d69e1f1c0997f9bddc70a631269406319d1239d3fd6d3f",
+        "grid_evaluation.py": "e52ba2b95f530c1ad0a8fc580881d1336c8cda11f5ad72a6236e45e36cb383b2",
+        "depth_features.py": "d0dc962863012feee8a74f094207c8fcc7ff5d8986e2e71aef4c54fd1c6f80b0",
+        "encoder.py": "b42f1c7c539562121bfa006b21eeafc46c5e0df6af2be2b406814e97640fc703",
+        "map_evidence.py": "1c82f00d8ac09955e850fa279094e4bca6c16e9cd6a5fea23bd77cc42b77120f",
+        "matrix_trial.py": "9883fbe2c2aaa793fde3f4c6806273dedbe17c40064bd654bc1dc529202e3b7f",
+        "methods.py": "644907c94d7834c3bb2ac6d33bf6dc7f69207f9b7e5be5bc087fdbc760881557",
+        "metrics.py": "a75e10f447c83a379b88b7ecf8fe2d887efd5e3e1e77b012221d376aaf486553",
+        "model_state.py": "9246ca58a610a375ecd3acb7542b1d0fc7b8a6ea44128905fb867ce11e015e98",
+        "proposals.py": "bee6f6e7bf8f3db4338486eab3ff79d4457cc48c1e4a657e83600192c3328ff1",
+        "refinement_design.py": "e79a4b410912eac16f9719871d789d913c9f98e799149bcb0fd1732358d2ffaa",
+        "score_review.py": "e7ef120c69b2c92873a57f7bb7b01cb758260a3284b6662422a13730924e42a7",
+        "trial_measure.py": "92423e3f4f2960c336740b8f015ee3e9b11e55f1a2bb6a4a4034cff45f641436"
+      },
+      "runtime": "7f5987aa53e4459218b63528412862c759d1586b4ff8ae6ce63a10dcb9adde7c",
+      "encoder": "af2348d52df19383212be389fcd00605a898d947914f6f134fc67948102d35e2",
+      "folds": {
+        "T01": [
+          "T05",
+          "T11",
+          "T17"
+        ],
+        "T24": [
+          "T26"
+        ],
+        "T32": [
+          "T38",
+          "T39"
+        ],
+        "T40": [
+          "T44",
+          "T46"
+        ]
+      },
+      "training": {
+        "T01": [
+          "T26",
+          "T38",
+          "T39",
+          "T44",
+          "T46"
+        ],
+        "T24": [
+          "T05",
+          "T11",
+          "T17",
+          "T38",
+          "T39",
+          "T44",
+          "T46"
+        ],
+        "T32": [
+          "T05",
+          "T11",
+          "T17",
+          "T26",
+          "T44",
+          "T46"
+        ],
+        "T40": [
+          "T05",
+          "T11",
+          "T17",
+          "T26",
+          "T38",
+          "T39"
+        ]
+      },
+      "fields": {
+        "T05": {
+          "fold": "T01",
+          "sources": {
+            "middle": {
+              "trial": "fusion-encoder-depth",
+              "registration": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+              "fold": "T01",
+              "method": "T05",
+              "product": "middle.npy",
+              "receipt_digest": "7f7f3927e75d7831a45a97a617844e32f7e1ed27ef11f6819f02d9aa60b0852b",
+              "receipt_sha256": "3e65c4037a47b570f4ecdd9499a3e1bbefc929d7b7e6cc3f3f963116690288d3",
+              "fitted_state_hash": "65e61d4f67521d402af8e08ae2dd888e2386b3ad8bd4f40d2af3cf5b9ddf47d9",
+              "sha256": "5e8ae80bb4aa337fc81ef5369ec159b7c17865beec99bd5c108205734a08a693"
+            },
+            "adjacent": {
+              "trial": "fusion-encoder-depth",
+              "registration": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+              "fold": "T01",
+              "method": "T05",
+              "product": "adjacent.npy",
+              "receipt_digest": "7f7f3927e75d7831a45a97a617844e32f7e1ed27ef11f6819f02d9aa60b0852b",
+              "receipt_sha256": "3e65c4037a47b570f4ecdd9499a3e1bbefc929d7b7e6cc3f3f963116690288d3",
+              "fitted_state_hash": "eca28503b2d6e24dee216880ba24987d79a469a685b514189b15b8bb9c8ed7b6",
+              "sha256": "c8e621e136ae243d95e71a10925692018a3887e92d628cbdadf1da24a8ecc14f"
+            }
+          },
+          "single": {
+            "trial": "encoder-depth",
+            "registration": "a5a44d1c8f69f6b9e59f5d60d40f2fd17444f8e10a8ffc1d50a3782f04aeb4d2",
+            "fold": "T01",
+            "method": "middle-T05",
+            "product": "score.npy",
+            "receipt_digest": "a4193fab09ed4e3623d0b7e2d0e5b68becccac873d7ca720ee1717f9e267ea9c",
+            "receipt_sha256": "c1cabc2884ea19ef371d06dfc2cc6fcdf3f0e1e8c8e382caa2992ff2c5c7850b",
+            "fitted_state_hash": "65e61d4f67521d402af8e08ae2dd888e2386b3ad8bd4f40d2af3cf5b9ddf47d9",
+            "sha256": "5e8ae80bb4aa337fc81ef5369ec159b7c17865beec99bd5c108205734a08a693"
+          },
+          "feature": {
+            "trial": "encoder-depth",
+            "registration": "a5a44d1c8f69f6b9e59f5d60d40f2fd17444f8e10a8ffc1d50a3782f04aeb4d2",
+            "key": "feature/T28/T01/T05/0",
+            "receipt_sha256": "b83ff022e803588a0ac243f3673ef82ae7d3434ba707c9e34c9cd365376007b2",
+            "receipt_digest": "0fc5024a30f2c182ad41d6d85dbf16698c1b50066d480c1265441eaef2b6b8c6",
+            "image": "79add3c74679b9c391161ae226c3ad1022a2b4b055a5f0aa92bdb01ca0ba19dd",
+            "pitch_nm": 15.6100340973353,
+            "extraction": {
+              "search": "T28",
+              "field": "T05",
+              "image_cache": "8e7b29774eaad80158dcdee820f18f115733590ddec103c560244c953da91c1f",
+              "encoder": "af2348d52df19383212be389fcd00605a898d947914f6f134fc67948102d35e2",
+              "blocks": {
+                "middle": 6,
+                "late": 9
+              },
+              "reference": 12,
+              "normalization": "final LayerNorm on each block"
+            },
+            "hashes": {
+              "middle": "05c0354865560bc93066bfc9e37df8c85b18c14817b79d9d77a03c8a848c95ca",
+              "late": "798feab1679ed4bafd69bc3bba7487da97b27f21cd969d08bb73d300ab67ab51",
+              "final": "ab02c09b38eb194237a6748e70ef083780196406610b053e1b8521a3f5ed4f44"
+            }
+          },
+          "contrast": {
+            "trial": "fusion-encoder-depth",
+            "registration": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+            "key": "contrast/T28/T01/T05/0",
+            "receipt_sha256": "b188631ce7fda3350365ef175a4e2306c3272684614860504b814b56202aef3b",
+            "receipt_digest": "629421fc56c24b31e5fb32c220d65cd881bbbf405e69a0c438ed98f97bd75733"
+          },
+          "gate": {
+            "trial": "fusion-encoder-depth",
+            "registration": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+            "key": "gate/T28/T01/T05/0",
+            "receipt_sha256": "1405d468de88bd0ee025b88409ef203d1c59bb1e28d6feb982ffd79641222411",
+            "receipt_digest": "e6d235d170da6e6aa6ccb779d920b7c47f1f3ec343f3c7bfb7a0dfb526a01f24",
+            "sha256": "f2eee85061e544aa93fe405401dfde3a036010ebc350a49a9dae1ee0fc9a7faf"
+          },
+          "confirmation": {
+            "trial": "controls-fusion-encoder-depth",
+            "registration": "d2a0dde31bbc4b2291752f1c5bc49f3efc1fa7545075c69a0b0504d6263762ba",
+            "key": "predict/T28/T01/T05/0",
+            "receipt_sha256": "8cd6c57cb1e99915b7efaaff945e69ebf86ae5927180a0be9ed9e30b460e59b7",
+            "receipt_digest": "3b21b093b75730be32be78b9cd2e33d58078251c08e79263db4c98718bc8b94e"
+          }
+        },
+        "T11": {
+          "fold": "T01",
+          "sources": {
+            "middle": {
+              "trial": "fusion-encoder-depth",
+              "registration": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+              "fold": "T01",
+              "method": "T11",
+              "product": "middle.npy",
+              "receipt_digest": "ee9ccc4d134f82c2617de78ed109369bd7579a3c4befe950716085b7e69d8788",
+              "receipt_sha256": "e2d2cc6875975f681997b2db77fe17423c862fd2494c613d29dc309f3388db23",
+              "fitted_state_hash": "65e61d4f67521d402af8e08ae2dd888e2386b3ad8bd4f40d2af3cf5b9ddf47d9",
+              "sha256": "683c502f4956414c9e84df6ddbf87a593c5df6d58a6c3c59e66ee92b3b0d1def"
+            },
+            "adjacent": {
+              "trial": "fusion-encoder-depth",
+              "registration": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+              "fold": "T01",
+              "method": "T11",
+              "product": "adjacent.npy",
+              "receipt_digest": "ee9ccc4d134f82c2617de78ed109369bd7579a3c4befe950716085b7e69d8788",
+              "receipt_sha256": "e2d2cc6875975f681997b2db77fe17423c862fd2494c613d29dc309f3388db23",
+              "fitted_state_hash": "eca28503b2d6e24dee216880ba24987d79a469a685b514189b15b8bb9c8ed7b6",
+              "sha256": "2ac95afbd3493a8040487f5fa78c40992d95ae234750e53f7ecbad4c10c62b06"
+            }
+          },
+          "single": {
+            "trial": "encoder-depth",
+            "registration": "a5a44d1c8f69f6b9e59f5d60d40f2fd17444f8e10a8ffc1d50a3782f04aeb4d2",
+            "fold": "T01",
+            "method": "middle-T11",
+            "product": "score.npy",
+            "receipt_digest": "f9cf8574f268d9ab6a5852969b0ea5bea00ca6a8dd3beb3b3470ff3b01a2753e",
+            "receipt_sha256": "aa804992de62ad96fc9250c8b1d779d6275b3cc325ca8e0109b130f83896add9",
+            "fitted_state_hash": "65e61d4f67521d402af8e08ae2dd888e2386b3ad8bd4f40d2af3cf5b9ddf47d9",
+            "sha256": "683c502f4956414c9e84df6ddbf87a593c5df6d58a6c3c59e66ee92b3b0d1def"
+          },
+          "feature": {
+            "trial": "encoder-depth",
+            "registration": "a5a44d1c8f69f6b9e59f5d60d40f2fd17444f8e10a8ffc1d50a3782f04aeb4d2",
+            "key": "feature/T28/T01/T11/0",
+            "receipt_sha256": "5833924de29a5746cb4fb48fcfd94d89f43678c17b11fb5ec76a33d5414b5ff4",
+            "receipt_digest": "5e51033013070f48b5d1693651ebad5e48404d4324c274f80f0a7a06b4be7f93",
+            "image": "3f45278efdd73edf4f12c36eda934e30c54f3b46647ed6ac2c3cba5197a10bd6",
+            "pitch_nm": 5.51034327145317,
+            "extraction": {
+              "search": "T28",
+              "field": "T11",
+              "image_cache": "a2400cee7967f227e3558d1c3982c33596c4882941e8ad818a3e62fd31b77bf0",
+              "encoder": "af2348d52df19383212be389fcd00605a898d947914f6f134fc67948102d35e2",
+              "blocks": {
+                "middle": 6,
+                "late": 9
+              },
+              "reference": 12,
+              "normalization": "final LayerNorm on each block"
+            },
+            "hashes": {
+              "middle": "a0951cc6f1a0518d0c216c253023a87429c61903cb66bc1447973e82d66d1f97",
+              "late": "3fbec8e8e5c9bbdba3685ae55974a5216e5b3d8f79efaa61f2f0d52820ea8f79",
+              "final": "bb01f5ecf32c022d5a9ecdb946902d042c1ab371befa5a7c3f6ccc71afe5a809"
+            }
+          },
+          "contrast": {
+            "trial": "fusion-encoder-depth",
+            "registration": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+            "key": "contrast/T28/T01/T11/0",
+            "receipt_sha256": "f420608492c6984a26b18c0838ae5605e47f9e55e1ea2a493b6ae9894ba7b64b",
+            "receipt_digest": "9cb8c4d1f9f50905667e2b425c43fe4e5fd3dcdfe29d251a38c0582e11b61e70"
+          },
+          "gate": {
+            "trial": "fusion-encoder-depth",
+            "registration": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+            "key": "gate/T28/T01/T11/0",
+            "receipt_sha256": "21457efbe2362b822c964e680603c8bdeeba1adf8eec583b43fbad8f4e3ac523",
+            "receipt_digest": "ea35d4b9f2a197ac1d44b3722c41dfe917789d55b2387cfb3f7f8cbbe746b7ed",
+            "sha256": "ac60e5bc65c006887ac5fd733da68c0751cb4cca1edd20ca256769b0a65fb511"
+          },
+          "confirmation": {
+            "trial": "controls-fusion-encoder-depth",
+            "registration": "d2a0dde31bbc4b2291752f1c5bc49f3efc1fa7545075c69a0b0504d6263762ba",
+            "key": "predict/T28/T01/T11/0",
+            "receipt_sha256": "4770c3308ad81c0774798d0536e7ace56e303fea8d90dac897ffb294c63ff774",
+            "receipt_digest": "1624cdb01aeea45de1568fed9c32752e162413d5cce0734aa60bfbd881fe31f4"
+          }
+        },
+        "T17": {
+          "fold": "T01",
+          "sources": {
+            "middle": {
+              "trial": "fusion-encoder-depth",
+              "registration": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+              "fold": "T01",
+              "method": "T17",
+              "product": "middle.npy",
+              "receipt_digest": "206b4fe5497229914a2428a84b150c3283a85cc24a9459a75e5b94743110c6fa",
+              "receipt_sha256": "c95a8d7d4b4e877bb896ffc9b2aba212b24d6653de73e569ccb3ed8771da3fba",
+              "fitted_state_hash": "65e61d4f67521d402af8e08ae2dd888e2386b3ad8bd4f40d2af3cf5b9ddf47d9",
+              "sha256": "4e1f190a94a27c8c397b52ee49e1be4470a0a93695e303211f4d86eaa5012326"
+            },
+            "adjacent": {
+              "trial": "fusion-encoder-depth",
+              "registration": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+              "fold": "T01",
+              "method": "T17",
+              "product": "adjacent.npy",
+              "receipt_digest": "206b4fe5497229914a2428a84b150c3283a85cc24a9459a75e5b94743110c6fa",
+              "receipt_sha256": "c95a8d7d4b4e877bb896ffc9b2aba212b24d6653de73e569ccb3ed8771da3fba",
+              "fitted_state_hash": "eca28503b2d6e24dee216880ba24987d79a469a685b514189b15b8bb9c8ed7b6",
+              "sha256": "629fbcd76dbd485bd37b0b900bb1bf4ecc49c4034113402c5877e319ed2b2d5d"
+            }
+          },
+          "single": {
+            "trial": "encoder-depth",
+            "registration": "a5a44d1c8f69f6b9e59f5d60d40f2fd17444f8e10a8ffc1d50a3782f04aeb4d2",
+            "fold": "T01",
+            "method": "middle-T17",
+            "product": "score.npy",
+            "receipt_digest": "7a01ed5a4ba54b550097b09d000fbba98ff977667fc634d52a93140227068389",
+            "receipt_sha256": "f3f2a924587f392280fc38ac226362a8a46c185f5bbd806933d1dc7f14beb744",
+            "fitted_state_hash": "65e61d4f67521d402af8e08ae2dd888e2386b3ad8bd4f40d2af3cf5b9ddf47d9",
+            "sha256": "4e1f190a94a27c8c397b52ee49e1be4470a0a93695e303211f4d86eaa5012326"
+          },
+          "feature": {
+            "trial": "encoder-depth",
+            "registration": "a5a44d1c8f69f6b9e59f5d60d40f2fd17444f8e10a8ffc1d50a3782f04aeb4d2",
+            "key": "feature/T28/T01/T17/0",
+            "receipt_sha256": "13358580af1120b3837f28759a14c79c8b8b536d1261eaa42f882821f064e852",
+            "receipt_digest": "d1e40d1edb47a32af18fcaf91ae4af219e33cf6b0846d9aa121c8b96bd96a2e7",
+            "image": "cdd886eb2e73bc8c86b4cef11a8f458e862defe108f765b1345f66236b988cb9",
+            "pitch_nm": 3.37704955200024,
+            "extraction": {
+              "search": "T28",
+              "field": "T17",
+              "image_cache": "7bf36f83320497de1171cd3a098c498a256fe1dbcbeaaae3f4cc36abf8b50a43",
+              "encoder": "af2348d52df19383212be389fcd00605a898d947914f6f134fc67948102d35e2",
+              "blocks": {
+                "middle": 6,
+                "late": 9
+              },
+              "reference": 12,
+              "normalization": "final LayerNorm on each block"
+            },
+            "hashes": {
+              "middle": "f09a1d4ccaf7e3060990ab4b8b1da7b6dd002d573d5541fd7184107cb9e0cd40",
+              "late": "60bf7676d710039ec5ddaf461622f3aace507250791c7d1fc4db845752235d96",
+              "final": "264b68ad58c8a901bd23685040dc098a7295bee8b1475ac79e1804fecfeb39c2"
+            }
+          },
+          "contrast": {
+            "trial": "fusion-encoder-depth",
+            "registration": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+            "key": "contrast/T28/T01/T17/0",
+            "receipt_sha256": "8674d4c98c725b9ef08eefcbfe20c943da43ac4bbb1ddb44096c24c96816bef4",
+            "receipt_digest": "303eff14aa1e292c058c9fba3f6ecd0e5842ebe9efacb8f58079207660a6d6ac"
+          },
+          "gate": {
+            "trial": "fusion-encoder-depth",
+            "registration": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+            "key": "gate/T28/T01/T17/0",
+            "receipt_sha256": "67570438d1d105e9874605e9a6279f260476972106f1883425609a7a8886c63d",
+            "receipt_digest": "5a8469136c7395159e1fb07d309efa26d63e19af5cd3c4f7124ffb9488460c68",
+            "sha256": "d969578bc5771b1e2bae4e529569878bf2730366227a364ef5592d96552e3faa"
+          },
+          "confirmation": {
+            "trial": "controls-fusion-encoder-depth",
+            "registration": "d2a0dde31bbc4b2291752f1c5bc49f3efc1fa7545075c69a0b0504d6263762ba",
+            "key": "predict/T28/T01/T17/0",
+            "receipt_sha256": "9e45a5cb82093475acb3723407fb2f19f88a671a8a703f3e6fb5a54b4a13338b",
+            "receipt_digest": "4292356da06961cbaae0ba7d9485bc26671873ed404ffcf6f37842e376ff1021"
+          }
+        },
+        "T26": {
+          "fold": "T24",
+          "sources": {
+            "middle": {
+              "trial": "fusion-encoder-depth",
+              "registration": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+              "fold": "T24",
+              "method": "T26",
+              "product": "middle.npy",
+              "receipt_digest": "b73f9988554da724e1a0c503d9d520031c2d553ed1b5045601db8787af032d77",
+              "receipt_sha256": "5a50db7f1f1e8395266f460b4219a914fa8c0cc878ea3cc5a5885fba965750ca",
+              "fitted_state_hash": "b438aed77b374286af07bdecd663170a641c5bf155b59239ba8e24c1c26c372b",
+              "sha256": "92eddbb0539f903088feb7937e5a73b4449a056e5335143075f6c37d151b5274"
+            },
+            "adjacent": {
+              "trial": "fusion-encoder-depth",
+              "registration": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+              "fold": "T24",
+              "method": "T26",
+              "product": "adjacent.npy",
+              "receipt_digest": "b73f9988554da724e1a0c503d9d520031c2d553ed1b5045601db8787af032d77",
+              "receipt_sha256": "5a50db7f1f1e8395266f460b4219a914fa8c0cc878ea3cc5a5885fba965750ca",
+              "fitted_state_hash": "8180ee19d1993ae0bb28e676da73299ff8dc0ab076c077094930ef5bc6a9b64d",
+              "sha256": "a41a70888c191dd7b86ac5323966c73cbe521132300e11b9e6d9f88eda31bd03"
+            }
+          },
+          "single": {
+            "trial": "encoder-depth",
+            "registration": "a5a44d1c8f69f6b9e59f5d60d40f2fd17444f8e10a8ffc1d50a3782f04aeb4d2",
+            "fold": "T24",
+            "method": "middle-T26",
+            "product": "score.npy",
+            "receipt_digest": "73ca267c50d20dff0f8b93196414bac8dca2c764ba4e18eba797449799959025",
+            "receipt_sha256": "c3811d38501b85fa6d212178aa62af5dd0af884f21dcaab3ca7ba2cdf6699937",
+            "fitted_state_hash": "b438aed77b374286af07bdecd663170a641c5bf155b59239ba8e24c1c26c372b",
+            "sha256": "92eddbb0539f903088feb7937e5a73b4449a056e5335143075f6c37d151b5274"
+          },
+          "feature": {
+            "trial": "encoder-depth",
+            "registration": "a5a44d1c8f69f6b9e59f5d60d40f2fd17444f8e10a8ffc1d50a3782f04aeb4d2",
+            "key": "feature/T28/T24/T26/0",
+            "receipt_sha256": "c1a08efc4c66e2f7ad9ded485f031d1122c3a556dd81ca5dd852bd4462d8c954",
+            "receipt_digest": "056b9635d57cf2aac8975073a4b28461e796395c6e13b4bfbe0dd01a1ca12079",
+            "image": "90ca33623347c55e5f9d890bc68de67842954c96cdaee9edbda30868c96a70a2",
+            "pitch_nm": 3.37704955200024,
+            "extraction": {
+              "search": "T28",
+              "field": "T26",
+              "image_cache": "eaee8d563f84d28b0459d2a1da1275496091572ba751c4dc4a4d26587e7f57cf",
+              "encoder": "af2348d52df19383212be389fcd00605a898d947914f6f134fc67948102d35e2",
+              "blocks": {
+                "middle": 6,
+                "late": 9
+              },
+              "reference": 12,
+              "normalization": "final LayerNorm on each block"
+            },
+            "hashes": {
+              "middle": "76f79cc7c900e49d3273b5f024c0b83346861c962c0f39d01b447da97d1b59db",
+              "late": "618ad65d145487db8af9a78385a7430a9555f49e7aaa912492159d0dc468dce5",
+              "final": "d451ef053b0a854a251dac8a6c29d9356df88ff49b720a26b1fdf9a6070f294c"
+            }
+          },
+          "contrast": {
+            "trial": "fusion-encoder-depth",
+            "registration": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+            "key": "contrast/T28/T24/T26/0",
+            "receipt_sha256": "baf2008b3cc6daa76d1d6ada0d96d5a28f67c756e0a00a20e23d435eaee91105",
+            "receipt_digest": "ffd542d580fbea18a580300511b3bce1629870e77f2a317fda2e87af73d1c2b7"
+          },
+          "gate": {
+            "trial": "fusion-encoder-depth",
+            "registration": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+            "key": "gate/T28/T24/T26/0",
+            "receipt_sha256": "9351208dd1c4a62af1af9af0b6ddbc629f4d051280dfc9b5188b9afe30afcc71",
+            "receipt_digest": "91920b0e7049fe92252a7dc4febecec5f84ef90f2836fad401a57a574a05671c",
+            "sha256": "3d76a77782cd496395d38e1de54fbe1ddb2be50348cb3ea926fc75f2a83f6207"
+          },
+          "confirmation": {
+            "trial": "controls-fusion-encoder-depth",
+            "registration": "d2a0dde31bbc4b2291752f1c5bc49f3efc1fa7545075c69a0b0504d6263762ba",
+            "key": "predict/T28/T24/T26/0",
+            "receipt_sha256": "0c3b5a24891a7b757f418d49313a99f4f4fa5c7f8d15c15648c993821b06f4e4",
+            "receipt_digest": "73dd80defcf5d9347b27580fe63129fef0fba4c70494290855f0e4be9ba02297"
+          }
+        },
+        "T38": {
+          "fold": "T32",
+          "sources": {
+            "middle": {
+              "trial": "fusion-encoder-depth",
+              "registration": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+              "fold": "T32",
+              "method": "T38",
+              "product": "middle.npy",
+              "receipt_digest": "e8b35cdfcbc09ba9344d978b8c508a1917fcbf0ee2fd03cfb4d2c8b05984743c",
+              "receipt_sha256": "da522a727f1c552453bd2213140d3bee0e278234ca16751ae423d7584fd75f84",
+              "fitted_state_hash": "9d3211651d28a3e3f2476540c5e8bf91e53c7ddaedc8e82cb5e63606149f373d",
+              "sha256": "884c72947c12657b3f9db8ee26ef4d9376d19162965c1f518fd7a2848247b6a3"
+            },
+            "adjacent": {
+              "trial": "fusion-encoder-depth",
+              "registration": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+              "fold": "T32",
+              "method": "T38",
+              "product": "adjacent.npy",
+              "receipt_digest": "e8b35cdfcbc09ba9344d978b8c508a1917fcbf0ee2fd03cfb4d2c8b05984743c",
+              "receipt_sha256": "da522a727f1c552453bd2213140d3bee0e278234ca16751ae423d7584fd75f84",
+              "fitted_state_hash": "b00394042a674d9c7eff4538d3296ff7df9f234aba0ac8652957295d942b8755",
+              "sha256": "f961a1b281e1fa5b815d924bc93b9ede0694ef38085a8faf0f1c27cf1f72fa49"
+            }
+          },
+          "single": {
+            "trial": "encoder-depth",
+            "registration": "a5a44d1c8f69f6b9e59f5d60d40f2fd17444f8e10a8ffc1d50a3782f04aeb4d2",
+            "fold": "T32",
+            "method": "middle-T38",
+            "product": "score.npy",
+            "receipt_digest": "8ca7cf665d743ed45ed14935b9b7f2102ffb68448025def561b63b55d0b015ad",
+            "receipt_sha256": "ada0c0cace36f26b4c6de3a64ff6c498c669676a430533c6e25cf80ef809b591",
+            "fitted_state_hash": "9d3211651d28a3e3f2476540c5e8bf91e53c7ddaedc8e82cb5e63606149f373d",
+            "sha256": "884c72947c12657b3f9db8ee26ef4d9376d19162965c1f518fd7a2848247b6a3"
+          },
+          "feature": {
+            "trial": "encoder-depth",
+            "registration": "a5a44d1c8f69f6b9e59f5d60d40f2fd17444f8e10a8ffc1d50a3782f04aeb4d2",
+            "key": "feature/T28/T32/T38/0",
+            "receipt_sha256": "de5f3644849addc1cbf27d49b3812a07b9126ba55d08ca73f389c7c0f09d5610",
+            "receipt_digest": "5166669acec0f3b50b139c103c7c502aa5e2a16aaed01ea1558cf184228c31ca",
+            "image": "f7be7115872e246005d1221416244863b625ee4087bb4d07b9a6e1d30b3cf4f2",
+            "pitch_nm": 5.51034327145317,
+            "extraction": {
+              "search": "T28",
+              "field": "T38",
+              "image_cache": "415686f1c7b04355e89319c0de7c839c5c226ba0d9d95d693fc215af559e2dd9",
+              "encoder": "af2348d52df19383212be389fcd00605a898d947914f6f134fc67948102d35e2",
+              "blocks": {
+                "middle": 6,
+                "late": 9
+              },
+              "reference": 12,
+              "normalization": "final LayerNorm on each block"
+            },
+            "hashes": {
+              "middle": "93d3cafc59769f33522da45fa99af1072adf6bec744b5c95ad3b17e8def23709",
+              "late": "675626a040f264151fff098c00f0b2033bf909377b12827b4cd625c4e756230b",
+              "final": "ff951893be73812e4b71501b0ea8b0e2865ba1b2396bddb41f20c98926552ff5"
+            }
+          },
+          "contrast": {
+            "trial": "fusion-encoder-depth",
+            "registration": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+            "key": "contrast/T28/T32/T38/0",
+            "receipt_sha256": "f02f74552c44b7f9def0502b28e4b7788096e1e267bfe4219a7e1b0a352bd21e",
+            "receipt_digest": "250ecc0f2e7d9acf427d95941b6a61b363bd82429ebc6e0723cf78ccaaa36b05"
+          },
+          "gate": {
+            "trial": "fusion-encoder-depth",
+            "registration": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+            "key": "gate/T28/T32/T38/0",
+            "receipt_sha256": "8cbb947bcc6db6b8a6043d2fdaabdac4742655901e35fe88753f397a9603c973",
+            "receipt_digest": "14c69402d68de841c281dd32c1cbcb78470658bf720b02e2e01dc787eaa9cf07",
+            "sha256": "581662adb649807a0a026933e997c6da6587cf8109e4cff9fa0122bfd3ead823"
+          },
+          "confirmation": {
+            "trial": "controls-fusion-encoder-depth",
+            "registration": "d2a0dde31bbc4b2291752f1c5bc49f3efc1fa7545075c69a0b0504d6263762ba",
+            "key": "predict/T28/T32/T38/0",
+            "receipt_sha256": "72d916b09943c5aadeef959508db95e834cf25817c714c20e03e098c2c3bae7f",
+            "receipt_digest": "6cf43e06323a17397cef7e54c42f772e1837def83fb8c9b3b91a3f69e84bc861"
+          }
+        },
+        "T39": {
+          "fold": "T32",
+          "sources": {
+            "middle": {
+              "trial": "fusion-encoder-depth",
+              "registration": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+              "fold": "T32",
+              "method": "T39",
+              "product": "middle.npy",
+              "receipt_digest": "9cdbf8ba58f98acdef53501f3f4b7392b101acf48eafe74594a4eb7dc9f871be",
+              "receipt_sha256": "483771738bd37c55d1b7e2c7a12a3c98cdcd9bcad8a0c61272954fec1426ea3d",
+              "fitted_state_hash": "9d3211651d28a3e3f2476540c5e8bf91e53c7ddaedc8e82cb5e63606149f373d",
+              "sha256": "d9479891ed76451375326549fa4822bc88b40399edcb2ee55e8e7200d137484a"
+            },
+            "adjacent": {
+              "trial": "fusion-encoder-depth",
+              "registration": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+              "fold": "T32",
+              "method": "T39",
+              "product": "adjacent.npy",
+              "receipt_digest": "9cdbf8ba58f98acdef53501f3f4b7392b101acf48eafe74594a4eb7dc9f871be",
+              "receipt_sha256": "483771738bd37c55d1b7e2c7a12a3c98cdcd9bcad8a0c61272954fec1426ea3d",
+              "fitted_state_hash": "b00394042a674d9c7eff4538d3296ff7df9f234aba0ac8652957295d942b8755",
+              "sha256": "f33a126e8c644238057a2e5c960b6c59cee0b7cf320d3cc0832be8051d186afd"
+            }
+          },
+          "single": {
+            "trial": "encoder-depth",
+            "registration": "a5a44d1c8f69f6b9e59f5d60d40f2fd17444f8e10a8ffc1d50a3782f04aeb4d2",
+            "fold": "T32",
+            "method": "middle-T39",
+            "product": "score.npy",
+            "receipt_digest": "11b5e52c10acaefd98121ab26f86e6476119eb7b4103b09af96a7554add62668",
+            "receipt_sha256": "c9b2c7f56a8871702e6757e5a68ff8b646db54fceca1218966f43e8ca4aa4eca",
+            "fitted_state_hash": "9d3211651d28a3e3f2476540c5e8bf91e53c7ddaedc8e82cb5e63606149f373d",
+            "sha256": "d9479891ed76451375326549fa4822bc88b40399edcb2ee55e8e7200d137484a"
+          },
+          "feature": {
+            "trial": "encoder-depth",
+            "registration": "a5a44d1c8f69f6b9e59f5d60d40f2fd17444f8e10a8ffc1d50a3782f04aeb4d2",
+            "key": "feature/T28/T32/T39/0",
+            "receipt_sha256": "4bb8285bbb2543cc5afaae0195ae70579e80e7f3383e6eb79c4cff663e8baf5b",
+            "receipt_digest": "984f8be4a0e99347cab459414f8b2dd4b44ec6cbd01b3635677aee22cb6ef02b",
+            "image": "4ebb41024e0935cf43883178af5ce645459a49390ac5a33e524c567c365813f3",
+            "pitch_nm": 5.51034327145317,
+            "extraction": {
+              "search": "T28",
+              "field": "T39",
+              "image_cache": "2ad7614c01b852091c2d4e005732d87ebeee04cb3d978334bfce435fb591607e",
+              "encoder": "af2348d52df19383212be389fcd00605a898d947914f6f134fc67948102d35e2",
+              "blocks": {
+                "middle": 6,
+                "late": 9
+              },
+              "reference": 12,
+              "normalization": "final LayerNorm on each block"
+            },
+            "hashes": {
+              "middle": "3d162feded22792ac8c8b955411404caeaf1599bd5763aa010e7bd0a0d192141",
+              "late": "814f661b1353a048196a8d9e94e3a86eea780f22b77c03a742d5e7eed34b3f11",
+              "final": "21ca029ece984470ff3325409eee13514256c639b3a5984efa839928488f4f17"
+            }
+          },
+          "contrast": {
+            "trial": "fusion-encoder-depth",
+            "registration": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+            "key": "contrast/T28/T32/T39/0",
+            "receipt_sha256": "ce87bd92f69113b6c83b4a4c3f524b07becc8cf15e438c462eb82ca99438e85b",
+            "receipt_digest": "d6523084ea36eec843a47f4de49e2be2558b305fe12fb5e04a9b5a02dc9e9543"
+          },
+          "gate": {
+            "trial": "fusion-encoder-depth",
+            "registration": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+            "key": "gate/T28/T32/T39/0",
+            "receipt_sha256": "01a0f08bc081d49b2239ea28dfd3386d46ccae19ba639b6571888cd4b8b8871c",
+            "receipt_digest": "eb7fa42886b2b8bea19df808f929a49263c54e53867dc1cf65b661bade0015b8",
+            "sha256": "165de20ea23dc08fc4a51a33dbf89a3391aa52eb6cc16dbc80ee697ed7ed786c"
+          },
+          "confirmation": {
+            "trial": "controls-fusion-encoder-depth",
+            "registration": "d2a0dde31bbc4b2291752f1c5bc49f3efc1fa7545075c69a0b0504d6263762ba",
+            "key": "predict/T28/T32/T39/0",
+            "receipt_sha256": "e33cec5ec251b73d21193962953411f8d03725bd416ae96dfaae1c9e6ec02518",
+            "receipt_digest": "65dd8382f664073323b405d239d6b59f3e7d5f9182d23ecfad846e42d42be37a"
+          }
+        },
+        "T44": {
+          "fold": "T40",
+          "sources": {
+            "middle": {
+              "trial": "fusion-encoder-depth",
+              "registration": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+              "fold": "T40",
+              "method": "T44",
+              "product": "middle.npy",
+              "receipt_digest": "c378d8e9cf1eaad3654393282d8cfb3ec8f8a9bb28673d83021fcf53b18dc2cf",
+              "receipt_sha256": "6cd4cf220e77d4ac0e97ac530ce3f4dbb8b5ec037d404fc9b96c39a62df08f2b",
+              "fitted_state_hash": "d7b43378055d33c76f18903ee04fd2096f7087fd249ad3feadb9c19186d16437",
+              "sha256": "110748988f30b40151b028bac43100b77c7e10482c5ac1489b4536f6e0fad70d"
+            },
+            "adjacent": {
+              "trial": "fusion-encoder-depth",
+              "registration": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+              "fold": "T40",
+              "method": "T44",
+              "product": "adjacent.npy",
+              "receipt_digest": "c378d8e9cf1eaad3654393282d8cfb3ec8f8a9bb28673d83021fcf53b18dc2cf",
+              "receipt_sha256": "6cd4cf220e77d4ac0e97ac530ce3f4dbb8b5ec037d404fc9b96c39a62df08f2b",
+              "fitted_state_hash": "2d93d85219bd036207cfae1c86d4f2ae5cdb677aa88f9673a656074ab71bc66b",
+              "sha256": "63677babfdc007018bffe61f21b1e485c316b48090ca71e508b3ce8e23ce575c"
+            }
+          },
+          "single": {
+            "trial": "encoder-depth",
+            "registration": "a5a44d1c8f69f6b9e59f5d60d40f2fd17444f8e10a8ffc1d50a3782f04aeb4d2",
+            "fold": "T40",
+            "method": "middle-T44",
+            "product": "score.npy",
+            "receipt_digest": "66264cd0be1d5180cce488cf540bda16965db68fba94988eee028641f951d286",
+            "receipt_sha256": "e4200b4b90eddafcff381523dca505a2d773cde223ad63515cb91e646263638f",
+            "fitted_state_hash": "d7b43378055d33c76f18903ee04fd2096f7087fd249ad3feadb9c19186d16437",
+            "sha256": "110748988f30b40151b028bac43100b77c7e10482c5ac1489b4536f6e0fad70d"
+          },
+          "feature": {
+            "trial": "encoder-depth",
+            "registration": "a5a44d1c8f69f6b9e59f5d60d40f2fd17444f8e10a8ffc1d50a3782f04aeb4d2",
+            "key": "feature/T28/T40/T44/0",
+            "receipt_sha256": "3333c0e5459253fb8b90d430e226d15e69a0cec6cc9451850b4da0838c0962e3",
+            "receipt_digest": "14605438ab977d564808e0b03a6647e295c331db77944c1adc482d271c57324f",
+            "image": "f3ad9e2b7c94e63eeadf0cdffe32da32a82d8f9dc106d6b9f9fb0da08cea94f1",
+            "pitch_nm": 3.37704955200024,
+            "extraction": {
+              "search": "T28",
+              "field": "T44",
+              "image_cache": "99cc9cd8da3e5d2d45464cf864ca41e681ec3c2d000dfe183a1f78887635e550",
+              "encoder": "af2348d52df19383212be389fcd00605a898d947914f6f134fc67948102d35e2",
+              "blocks": {
+                "middle": 6,
+                "late": 9
+              },
+              "reference": 12,
+              "normalization": "final LayerNorm on each block"
+            },
+            "hashes": {
+              "middle": "fe6fe542457d40ed652a19782225a6d7669c897dab3d894b475e08ab0f8e0772",
+              "late": "14b65f997d37330255d14deeb7a36dde45e3c8e5f88f2d944e840d7a7e8c8819",
+              "final": "88f02a26fb36c73d520adb34ad19186e645ded965978248f06ebfcc8cf1913ca"
+            }
+          },
+          "contrast": {
+            "trial": "fusion-encoder-depth",
+            "registration": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+            "key": "contrast/T28/T40/T44/0",
+            "receipt_sha256": "2a73063752a328f582509c3bc54247edd2c3475faeda2c3e8632d49fee510e5d",
+            "receipt_digest": "42f7a84a9385c037fc80bf407f002ee2316c6f9206f1de569e0b682921d1e9b1"
+          },
+          "gate": {
+            "trial": "fusion-encoder-depth",
+            "registration": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+            "key": "gate/T28/T40/T44/0",
+            "receipt_sha256": "4c63c8fced7ff721300b32b49f0731126032e666c38e973ed247a13e9e647e36",
+            "receipt_digest": "2efda12707c5bfa295f1597a442680530f1a5e0876eb2957df0e23886b090fad",
+            "sha256": "1c77f746f500934bc8802eb82297ca72b6082ade3d67a603491ba2ae85b5e72f"
+          },
+          "confirmation": {
+            "trial": "controls-fusion-encoder-depth",
+            "registration": "d2a0dde31bbc4b2291752f1c5bc49f3efc1fa7545075c69a0b0504d6263762ba",
+            "key": "predict/T28/T40/T44/0",
+            "receipt_sha256": "a68556267a1c986def7fac8a15583c3dc51f5902e9a6224889db43aa5a9c17c8",
+            "receipt_digest": "7825d2cf1d4970fbc71d236904874ad7c8bbfbae9290202bb9b99104338db99d"
+          }
+        },
+        "T46": {
+          "fold": "T40",
+          "sources": {
+            "middle": {
+              "trial": "fusion-encoder-depth",
+              "registration": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+              "fold": "T40",
+              "method": "T46",
+              "product": "middle.npy",
+              "receipt_digest": "7d711e6cac55276641db578f0ab0409e96645f9615ea88b815dafecca677bc92",
+              "receipt_sha256": "ce495dded4f5e34df23f33a38c3c495c437c68675814a1b98ef4eb209c1fa29d",
+              "fitted_state_hash": "d7b43378055d33c76f18903ee04fd2096f7087fd249ad3feadb9c19186d16437",
+              "sha256": "5715cdf5e48af208de342539f35e6c38b339897e631e3055ef5b11d64ecbd830"
+            },
+            "adjacent": {
+              "trial": "fusion-encoder-depth",
+              "registration": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+              "fold": "T40",
+              "method": "T46",
+              "product": "adjacent.npy",
+              "receipt_digest": "7d711e6cac55276641db578f0ab0409e96645f9615ea88b815dafecca677bc92",
+              "receipt_sha256": "ce495dded4f5e34df23f33a38c3c495c437c68675814a1b98ef4eb209c1fa29d",
+              "fitted_state_hash": "2d93d85219bd036207cfae1c86d4f2ae5cdb677aa88f9673a656074ab71bc66b",
+              "sha256": "10786a9e5451ce8dacc7208971962ecb2762e9bca430181b63189f39bfa06ec0"
+            }
+          },
+          "single": {
+            "trial": "encoder-depth",
+            "registration": "a5a44d1c8f69f6b9e59f5d60d40f2fd17444f8e10a8ffc1d50a3782f04aeb4d2",
+            "fold": "T40",
+            "method": "middle-T46",
+            "product": "score.npy",
+            "receipt_digest": "c16bcf22b87d856bf4442bd97e2bc59b0bd7b114af06d7f9178e8c1613b5c930",
+            "receipt_sha256": "2dfb17858d48c88bbef01645411cab809b4c13a256a3a87ac91b537cb9e8057e",
+            "fitted_state_hash": "d7b43378055d33c76f18903ee04fd2096f7087fd249ad3feadb9c19186d16437",
+            "sha256": "5715cdf5e48af208de342539f35e6c38b339897e631e3055ef5b11d64ecbd830"
+          },
+          "feature": {
+            "trial": "encoder-depth",
+            "registration": "a5a44d1c8f69f6b9e59f5d60d40f2fd17444f8e10a8ffc1d50a3782f04aeb4d2",
+            "key": "feature/T28/T40/T46/0",
+            "receipt_sha256": "09c7b463c7969f0581edd4fbf616920ad5b7fb4600bde3f9c3f6bf9b922e5723",
+            "receipt_digest": "94045710e58d21868f1421cb22c53e2bc5c420b13fabeb560701ee16aa600028",
+            "image": "a3754c33a4856b2dd58d8abb39e0170b21f467acb46561c3a942ae4d18be3c94",
+            "pitch_nm": 3.37704955200024,
+            "extraction": {
+              "search": "T28",
+              "field": "T46",
+              "image_cache": "ed71eb329cdef7a9d0b0f2276bfe316e1a96a490d4d3cb2a7eee18f8bcce869b",
+              "encoder": "af2348d52df19383212be389fcd00605a898d947914f6f134fc67948102d35e2",
+              "blocks": {
+                "middle": 6,
+                "late": 9
+              },
+              "reference": 12,
+              "normalization": "final LayerNorm on each block"
+            },
+            "hashes": {
+              "middle": "6b6bf8b9f5cb0e088fdd3a92ac92b535a31b359b0322618056c7490680b3dfe4",
+              "late": "c76576bbcd64eca7027b8bdcec783ad305e8a5c4c7188c447d16f42e195430fd",
+              "final": "074c9ea70b5bed4547bc47d77e82cf2d1aee2a4d43ae7714b8b39e527b349f7d"
+            }
+          },
+          "contrast": {
+            "trial": "fusion-encoder-depth",
+            "registration": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+            "key": "contrast/T28/T40/T46/0",
+            "receipt_sha256": "d4c3c79c91b8caceceb663fc568f2a53574990a7e95b469294488217ea8f7ef2",
+            "receipt_digest": "07b4bd9c0193118e7ac8c83f41ff4b5dfe23f7a4da705fc882435837e4fb016f"
+          },
+          "gate": {
+            "trial": "fusion-encoder-depth",
+            "registration": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+            "key": "gate/T28/T40/T46/0",
+            "receipt_sha256": "ce092dc10695f531c0471249f3eceb51134a08a0a8bf01371d97ae3e9a08eb00",
+            "receipt_digest": "e0630242dbaab13b2d7517d49f09df182fd39845a8f4c317d86d69a8e0267457",
+            "sha256": "9c674e34550b81993667d3a6792f3bf49b54c75c145d98e8e1a724eaa856b77d"
+          },
+          "confirmation": {
+            "trial": "controls-fusion-encoder-depth",
+            "registration": "d2a0dde31bbc4b2291752f1c5bc49f3efc1fa7545075c69a0b0504d6263762ba",
+            "key": "predict/T28/T40/T46/0",
+            "receipt_sha256": "78ad205f949428542618787fdeba90dddd12cfb3af6a25e0ccf4492967a8afbd",
+            "receipt_digest": "4e7e26bb6566f4f682784aef08a8d74f87990df8435cdb9194d6ffdf24e81380"
+          }
+        }
+      },
+      "fits": {
+        "T01": {
+          "middle": {
+            "original": {
+              "threshold": 3.1793599128723145,
+              "recall": 0.7401101015183742,
+              "dice": 0.632543861352823
+            },
+            "matched": {
+              "threshold": 3.1793599128723145,
+              "recall": 0.7401101015183742,
+              "dice": 0.632543861352823
+            },
+            "target": 0.7401101015183742,
+            "residual": 0.0,
+            "training": [
+              "T26",
+              "T38",
+              "T39",
+              "T44",
+              "T46"
+            ],
+            "cutoffs": 494897,
+            "fitted_state_hash": "65e61d4f67521d402af8e08ae2dd888e2386b3ad8bd4f40d2af3cf5b9ddf47d9",
+            "projection_max_error": {},
+            "coordinate_digest": "62b5899af8e7c90d277f2a2287cfafae8bb67c3ea05c662daf828d97af59c0ec",
+            "fit_receipt": {
+              "trial": "encoder-depth",
+              "registration": "a5a44d1c8f69f6b9e59f5d60d40f2fd17444f8e10a8ffc1d50a3782f04aeb4d2",
+              "key": "fit/T28/T01/middle/0",
+              "receipt_sha256": "3b0f6e9ea9e520b3000ab4899183f52bea9a0138cd5abd544f6031faada89b2c",
+              "receipt_digest": "8ec5f947ff7a0b56d846fe97874e3b177984b08c24202a0edf550202a0cb821c"
+            },
+            "calibration_receipt": {
+              "trial": "fusion-encoder-depth",
+              "registration": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+              "key": "anchor/T28/T01/middle/0",
+              "receipt_sha256": "5d4a83c1a39a7116bc504356e6a992304cbb5203ffca28c2ac1ea12836e3e835",
+              "receipt_digest": "f61db662e7d9744a6740e03280a4305145538c7dc9cce96bbc0bd4bf62a35ec8"
+            },
+            "ranks_receipt": {
+              "trial": "fusion-encoder-depth",
+              "registration": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+              "key": "percentiles/T28/T01/training/0",
+              "receipt_sha256": "63c6183b9c39757fd25a4f5450fff41b41ec377c2cba16591a480626b9175001",
+              "receipt_digest": "0ae5d1fde45d9dda3507f0f929ecb3d99eaf8bc382d215c2c65b7a11cb6d8c99"
+            }
+          },
+          "adjacent": {
+            "original": {
+              "threshold": 3.081292152404785,
+              "recall": 0.7667273993365495,
+              "dice": 0.6468740886915493
+            },
+            "matched": {
+              "threshold": 3.3009300231933594,
+              "recall": 0.7401096800503358,
+              "dice": 0.6464439122351237
+            },
+            "target": 0.7401101015183742,
+            "residual": -4.21468038358519e-07,
+            "training": [
+              "T26",
+              "T38",
+              "T39",
+              "T44",
+              "T46"
+            ],
+            "cutoffs": 494539,
+            "fitted_state_hash": "eca28503b2d6e24dee216880ba24987d79a469a685b514189b15b8bb9c8ed7b6",
+            "projection_max_error": {
+              "T26": 2.6740412213399622e-06,
+              "T38": 3.4911203279364145e-06,
+              "T39": 3.4702752991222496e-06,
+              "T44": 2.5984393197120426e-06,
+              "T46": 3.2369625664330215e-06
+            },
+            "coordinate_digest": "62b5899af8e7c90d277f2a2287cfafae8bb67c3ea05c662daf828d97af59c0ec",
+            "fit_receipt": {
+              "trial": "fusion-encoder-depth",
+              "registration": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+              "key": "fit/T28/T01/adjacent/0",
+              "receipt_sha256": "2c115edeb954c397ff6640fa0c2bd9b4d8e637bd65d582b58530ba8a97eb3709",
+              "receipt_digest": "13b69abcfa338d3e8d004839c0fe42b04544fd17c30dd7ff8b063cb2a4e1d7c0"
+            },
+            "calibration_receipt": {
+              "trial": "fusion-encoder-depth",
+              "registration": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+              "key": "calibrate/T28/T01/adjacent/0",
+              "receipt_sha256": "819e33ffdc9f55b283a26e5dcb0e4d875a06e372a21c52cda4421729ddb04eb9",
+              "receipt_digest": "5fe331dcd9936ad1dcc40c37bfd55a164a9a98be30de538f8470a59ff973d9e9"
+            },
+            "ranks_receipt": {
+              "trial": "fusion-encoder-depth",
+              "registration": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+              "key": "percentiles/T28/T01/training/0",
+              "receipt_sha256": "63c6183b9c39757fd25a4f5450fff41b41ec377c2cba16591a480626b9175001",
+              "receipt_digest": "0ae5d1fde45d9dda3507f0f929ecb3d99eaf8bc382d215c2c65b7a11cb6d8c99"
+            }
+          }
+        },
+        "T24": {
+          "middle": {
+            "original": {
+              "threshold": 3.032586097717285,
+              "recall": 0.6679288789414911,
+              "dice": 0.521747690322425
+            },
+            "matched": {
+              "threshold": 3.032586097717285,
+              "recall": 0.6679288789414911,
+              "dice": 0.521747690322425
+            },
+            "target": 0.6679288789414911,
+            "residual": 0.0,
+            "training": [
+              "T05",
+              "T11",
+              "T17",
+              "T38",
+              "T39",
+              "T44",
+              "T46"
+            ],
+            "cutoffs": 525051,
+            "fitted_state_hash": "b438aed77b374286af07bdecd663170a641c5bf155b59239ba8e24c1c26c372b",
+            "projection_max_error": {},
+            "coordinate_digest": "a1aa5a90cacf3052ee2fc7535e7b0871f546852fadec6fe2c7b9dcb484266441",
+            "fit_receipt": {
+              "trial": "encoder-depth",
+              "registration": "a5a44d1c8f69f6b9e59f5d60d40f2fd17444f8e10a8ffc1d50a3782f04aeb4d2",
+              "key": "fit/T28/T24/middle/0",
+              "receipt_sha256": "0762b919c22fe9fe8be28b5b021b1dd1d471d70a6c477624bd6592a1383b474a",
+              "receipt_digest": "a1caeba743ece69bc6fe8284e166445cb47a0ed920bcd397931941c156dba39f"
+            },
+            "calibration_receipt": {
+              "trial": "fusion-encoder-depth",
+              "registration": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+              "key": "anchor/T28/T24/middle/0",
+              "receipt_sha256": "0b46aa00bb594e3928ebee33e3ed80b5012c6faad1ff84711ba839b55ed2235d",
+              "receipt_digest": "5aabcfd133afa800a9780c561734ee19a9969646e5e2981835dcf569f0614b16"
+            },
+            "ranks_receipt": {
+              "trial": "fusion-encoder-depth",
+              "registration": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+              "key": "percentiles/T28/T24/training/0",
+              "receipt_sha256": "ea6b2202399d6755b5664c9422d23b4a741c65253f07b82be59b0f0976207f21",
+              "receipt_digest": "cbd66b55a31f6683315066b6865d04dfbab1917de3498fb456becca00c219d07"
+            }
+          },
+          "adjacent": {
+            "original": {
+              "threshold": 3.0835189819335938,
+              "recall": 0.6967760469910945,
+              "dice": 0.5480926965872923
+            },
+            "matched": {
+              "threshold": 3.267536163330078,
+              "recall": 0.6679293086003062,
+              "dice": 0.5475807491823506
+            },
+            "target": 0.6679288789414911,
+            "residual": 4.2965881508205683e-07,
+            "training": [
+              "T05",
+              "T11",
+              "T17",
+              "T38",
+              "T39",
+              "T44",
+              "T46"
+            ],
+            "cutoffs": 525957,
+            "fitted_state_hash": "8180ee19d1993ae0bb28e676da73299ff8dc0ab076c077094930ef5bc6a9b64d",
+            "projection_max_error": {
+              "T05": 2.0958522455316597e-06,
+              "T11": 2.973609616319095e-06,
+              "T17": 2.003158511953984e-06,
+              "T38": 2.092182864288361e-06,
+              "T39": 1.9684070604597537e-06,
+              "T44": 1.887640895148479e-06,
+              "T46": 1.8750293713232224e-06
+            },
+            "coordinate_digest": "a1aa5a90cacf3052ee2fc7535e7b0871f546852fadec6fe2c7b9dcb484266441",
+            "fit_receipt": {
+              "trial": "fusion-encoder-depth",
+              "registration": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+              "key": "fit/T28/T24/adjacent/0",
+              "receipt_sha256": "729ccb30799c61d4fadf22955eec6decb999fc3254bb69beeb0743aa2ea994c9",
+              "receipt_digest": "d2e87fa271a709b55bf81d25557fc2793383caeedb3aafed4e9892ee8cc6dcf0"
+            },
+            "calibration_receipt": {
+              "trial": "fusion-encoder-depth",
+              "registration": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+              "key": "calibrate/T28/T24/adjacent/0",
+              "receipt_sha256": "ff6b5e2ca93c518b968889bb7e245bef7794184907b3e5e65692dd5b6b696208",
+              "receipt_digest": "7d375ea048c5e2c4ec7861fcc23f3c33c13f8d19aa7637fa3b4f50f1057a9ab0"
+            },
+            "ranks_receipt": {
+              "trial": "fusion-encoder-depth",
+              "registration": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+              "key": "percentiles/T28/T24/training/0",
+              "receipt_sha256": "ea6b2202399d6755b5664c9422d23b4a741c65253f07b82be59b0f0976207f21",
+              "receipt_digest": "cbd66b55a31f6683315066b6865d04dfbab1917de3498fb456becca00c219d07"
+            }
+          }
+        },
+        "T32": {
+          "middle": {
+            "original": {
+              "threshold": 2.956864356994629,
+              "recall": 0.6909493747707431,
+              "dice": 0.606884269441757
+            },
+            "matched": {
+              "threshold": 2.956864356994629,
+              "recall": 0.6909493747707431,
+              "dice": 0.606884269441757
+            },
+            "target": 0.6909493747707431,
+            "residual": 0.0,
+            "training": [
+              "T05",
+              "T11",
+              "T17",
+              "T26",
+              "T44",
+              "T46"
+            ],
+            "cutoffs": 569825,
+            "fitted_state_hash": "9d3211651d28a3e3f2476540c5e8bf91e53c7ddaedc8e82cb5e63606149f373d",
+            "projection_max_error": {},
+            "coordinate_digest": "d59b49f48ebe9c84df9f95a9e3caa9618ace0c71fc82869606e893af4e3ed12f",
+            "fit_receipt": {
+              "trial": "encoder-depth",
+              "registration": "a5a44d1c8f69f6b9e59f5d60d40f2fd17444f8e10a8ffc1d50a3782f04aeb4d2",
+              "key": "fit/T28/T32/middle/0",
+              "receipt_sha256": "fbf5966ee4675f296d6e082d1a9a08edc619e8c5af3498bbd0ccf2b95c70e392",
+              "receipt_digest": "a81295cefac65130fa9e672f85adeecc7535b8632d7b3e9f29a71fc361e84cda"
+            },
+            "calibration_receipt": {
+              "trial": "fusion-encoder-depth",
+              "registration": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+              "key": "anchor/T28/T32/middle/0",
+              "receipt_sha256": "7054319010fc227e709971c26ccf14e96c2a1eb28459a011e936b6c9d9d11523",
+              "receipt_digest": "654446f1567ad56a4272e2f572b14f44bc694ff3e5d8c9b80bede6ffe4f4443f"
+            },
+            "ranks_receipt": {
+              "trial": "fusion-encoder-depth",
+              "registration": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+              "key": "percentiles/T28/T32/training/0",
+              "receipt_sha256": "91c81a515fa56f9c52027cae78e9ba3a39828dec15517e83e39bdeabda76bd7d",
+              "receipt_digest": "2055376917d07ad1f0c421743c739edf342f8c71383e4dbda4ecdf7820267512"
+            }
+          },
+          "adjacent": {
+            "original": {
+              "threshold": 2.9451892375946045,
+              "recall": 0.7196241931264262,
+              "dice": 0.6274099155707064
+            },
+            "matched": {
+              "threshold": 3.1432464122772217,
+              "recall": 0.6909491538211767,
+              "dice": 0.6263973310634374
+            },
+            "target": 0.6909493747707431,
+            "residual": -2.2094956642071395e-07,
+            "training": [
+              "T05",
+              "T11",
+              "T17",
+              "T26",
+              "T44",
+              "T46"
+            ],
+            "cutoffs": 569898,
+            "fitted_state_hash": "b00394042a674d9c7eff4538d3296ff7df9f234aba0ac8652957295d942b8755",
+            "projection_max_error": {
+              "T05": 2.1170655175595243e-06,
+              "T11": 2.5690466323169403e-06,
+              "T17": 2.4728155558761955e-06,
+              "T26": 2.410968207300357e-06,
+              "T44": 2.3981519419180586e-06,
+              "T46": 2.11769129165873e-06
+            },
+            "coordinate_digest": "d59b49f48ebe9c84df9f95a9e3caa9618ace0c71fc82869606e893af4e3ed12f",
+            "fit_receipt": {
+              "trial": "fusion-encoder-depth",
+              "registration": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+              "key": "fit/T28/T32/adjacent/0",
+              "receipt_sha256": "ac3eecc0c64f8c11f5a6931b9516a0e09cfb9513e4453ff2f25af190a4672f18",
+              "receipt_digest": "7a275a8bbadfcaf4ff93df04933a69ace32fe951c3d997e8a8635153fe470044"
+            },
+            "calibration_receipt": {
+              "trial": "fusion-encoder-depth",
+              "registration": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+              "key": "calibrate/T28/T32/adjacent/0",
+              "receipt_sha256": "0132dbdd6e038eb1bfa08c5437f6397e8d4ccf67158c2a916646ae58f723985f",
+              "receipt_digest": "64697bf7486fc622db0aa8ae0d51324c6885b8366d1f1dd131fc0a9f77d1550e"
+            },
+            "ranks_receipt": {
+              "trial": "fusion-encoder-depth",
+              "registration": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+              "key": "percentiles/T28/T32/training/0",
+              "receipt_sha256": "91c81a515fa56f9c52027cae78e9ba3a39828dec15517e83e39bdeabda76bd7d",
+              "receipt_digest": "2055376917d07ad1f0c421743c739edf342f8c71383e4dbda4ecdf7820267512"
+            }
+          }
+        },
+        "T40": {
+          "middle": {
+            "original": {
+              "threshold": 3.3052432537078857,
+              "recall": 0.6803381007784093,
+              "dice": 0.5558976642650088
+            },
+            "matched": {
+              "threshold": 3.3052432537078857,
+              "recall": 0.6803381007784093,
+              "dice": 0.5558976642650088
+            },
+            "target": 0.6803381007784093,
+            "residual": 0.0,
+            "training": [
+              "T05",
+              "T11",
+              "T17",
+              "T26",
+              "T38",
+              "T39"
+            ],
+            "cutoffs": 393513,
+            "fitted_state_hash": "d7b43378055d33c76f18903ee04fd2096f7087fd249ad3feadb9c19186d16437",
+            "projection_max_error": {},
+            "coordinate_digest": "2972f8cc4ac0fac4e4c153bda22bec180b9d0f9908c7e77a6d2a3a039efcd104",
+            "fit_receipt": {
+              "trial": "encoder-depth",
+              "registration": "a5a44d1c8f69f6b9e59f5d60d40f2fd17444f8e10a8ffc1d50a3782f04aeb4d2",
+              "key": "fit/T28/T40/middle/0",
+              "receipt_sha256": "4f98003e1eea8f01461e830f20691506b0d9ea5e2ad60924c74dff96fc6300b3",
+              "receipt_digest": "df50865c37bd928294314eb7180673347af66fdf389bcc32184458b52e0a84b2"
+            },
+            "calibration_receipt": {
+              "trial": "fusion-encoder-depth",
+              "registration": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+              "key": "anchor/T28/T40/middle/0",
+              "receipt_sha256": "6267940bed7a5684d100a83bf0412b31486eb0112d35b2c98977d2c3f2f83bdf",
+              "receipt_digest": "aa13f2ab1a77fdfd8c75f7e878edb4f2af89fd8621d82241727515daf728ee7a"
+            },
+            "ranks_receipt": {
+              "trial": "fusion-encoder-depth",
+              "registration": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+              "key": "percentiles/T28/T40/training/0",
+              "receipt_sha256": "b31e704b4b7b2ceb5e530a7076cf136734193cb2fba879ae312cb2963965c80b",
+              "receipt_digest": "c3ea59a5dd5cd23547654d1533624136f20d43df0b0255573e3019b35243f2e7"
+            }
+          },
+          "adjacent": {
+            "original": {
+              "threshold": 3.2309939861297607,
+              "recall": 0.7047207038907423,
+              "dice": 0.5676986113399887
+            },
+            "matched": {
+              "threshold": 3.3885016441345215,
+              "recall": 0.6803389209233216,
+              "dice": 0.5669306417224582
+            },
+            "target": 0.6803381007784093,
+            "residual": 8.201449123168558e-07,
+            "training": [
+              "T05",
+              "T11",
+              "T17",
+              "T26",
+              "T38",
+              "T39"
+            ],
+            "cutoffs": 394333,
+            "fitted_state_hash": "2d93d85219bd036207cfae1c86d4f2ae5cdb677aa88f9673a656074ab71bc66b",
+            "projection_max_error": {
+              "T05": 3.3799337089135406e-06,
+              "T11": 3.3532702445882023e-06,
+              "T17": 2.530416754353837e-06,
+              "T26": 2.6984991876588538e-06,
+              "T38": 3.24785487393342e-06,
+              "T39": 2.9385674018556074e-06
+            },
+            "coordinate_digest": "2972f8cc4ac0fac4e4c153bda22bec180b9d0f9908c7e77a6d2a3a039efcd104",
+            "fit_receipt": {
+              "trial": "fusion-encoder-depth",
+              "registration": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+              "key": "fit/T28/T40/adjacent/0",
+              "receipt_sha256": "322e0c0e550ab71dbbfa229108d24307bab375eebeb1198a703b54966e5169d1",
+              "receipt_digest": "074dea56eb6fcab5f7f8b893ead1c0bcb85550e9ce4939c700fa1a2c9d3d6943"
+            },
+            "calibration_receipt": {
+              "trial": "fusion-encoder-depth",
+              "registration": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+              "key": "calibrate/T28/T40/adjacent/0",
+              "receipt_sha256": "1a1dd3b31ca12a8db2aed18077296cabbf42f1c3d973571e9479f30862591d35",
+              "receipt_digest": "c5af54feb60aa78384e69e8e3c9a68b71397a2705d26a582bdd751e35562ef51"
+            },
+            "ranks_receipt": {
+              "trial": "fusion-encoder-depth",
+              "registration": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+              "key": "percentiles/T28/T40/training/0",
+              "receipt_sha256": "b31e704b4b7b2ceb5e530a7076cf136734193cb2fba879ae312cb2963965c80b",
+              "receipt_digest": "c3ea59a5dd5cd23547654d1533624136f20d43df0b0255573e3019b35243f2e7"
+            }
+          }
+        }
+      },
+      "receipt_digest": "1b9881366ce4ecbb764a30df9ec56b970ab99ea65a87ff9dc9a8b3d8f5101976"
+    },
+    "fusion-encoder-depth-repeat": {
+      "trial": "fusion-encoder-depth-repeat",
+      "registration": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30",
+      "outcome": "2879ed5e984c5157bee66e63c8bc35f72656f173b3749fea2c59e8c15f4308b9",
+      "search": "T28",
+      "seed_offset": 10000,
+      "depth": {
+        "trial": "encoder-depth-repeat",
+        "registration": "76c2b44788386103836137a3c233d631ff21387b94bb233d8a1764957f93c838",
+        "outcome": "d269b9aed286c7d42956905cdb1fa7308ad06ec5c7d9160d157a44f7f7180332"
+      },
+      "controls": {
+        "trial": "controls-fusion-encoder-depth-repeat",
+        "registration": "35702d9614e84846f9b3abda42240a5d979b456beaf19a153fcb417fe376ca6b",
+        "outcome": "a569f7bb5f66683050169ed6fa8a202a5bcd1c59979d2bab3158e9e0b1530260"
+      },
+      "sources": {
+        "secondary_fusion.py": "98c731a5f1819a9c15ee8669fbad9a5badf9ed7a5dbfe36518d25571f830357e",
+        "fusion_trial.py": "19daa7b8e0e6410f5b9c30b7cb6c0cd27e756d61e91803066ff0d083e0b5aabe",
+        "refinement_trial.py": "eb403750a102f5f85bf2bcad0c50453467f9796a2b2a92387cf913e200cce080",
+        "fusion_features.py": "c7cb973ada60bc5b17214d41b00517982a839683d661d5fdce7800a17fb7de04",
+        "comparisons.py": "a44582429f9400b3429b0a021da63bcfb668107d681a87586d3ee9e1e4eefc77",
+        "contour_decisions.py": "cbb68c5bc477b7af6637689191db02c1db5b0be58caa187890f148993966d482",
+        "grid_features.py": "eb99b5a4e1a0d6af85d69e1f1c0997f9bddc70a631269406319d1239d3fd6d3f",
+        "grid_evaluation.py": "e52ba2b95f530c1ad0a8fc580881d1336c8cda11f5ad72a6236e45e36cb383b2",
+        "depth_features.py": "d0dc962863012feee8a74f094207c8fcc7ff5d8986e2e71aef4c54fd1c6f80b0",
+        "encoder.py": "b42f1c7c539562121bfa006b21eeafc46c5e0df6af2be2b406814e97640fc703",
+        "map_evidence.py": "1c82f00d8ac09955e850fa279094e4bca6c16e9cd6a5fea23bd77cc42b77120f",
+        "matrix_trial.py": "9883fbe2c2aaa793fde3f4c6806273dedbe17c40064bd654bc1dc529202e3b7f",
+        "methods.py": "644907c94d7834c3bb2ac6d33bf6dc7f69207f9b7e5be5bc087fdbc760881557",
+        "metrics.py": "a75e10f447c83a379b88b7ecf8fe2d887efd5e3e1e77b012221d376aaf486553",
+        "model_state.py": "9246ca58a610a375ecd3acb7542b1d0fc7b8a6ea44128905fb867ce11e015e98",
+        "proposals.py": "bee6f6e7bf8f3db4338486eab3ff79d4457cc48c1e4a657e83600192c3328ff1",
+        "refinement_design.py": "e79a4b410912eac16f9719871d789d913c9f98e799149bcb0fd1732358d2ffaa",
+        "score_review.py": "e7ef120c69b2c92873a57f7bb7b01cb758260a3284b6662422a13730924e42a7",
+        "trial_measure.py": "92423e3f4f2960c336740b8f015ee3e9b11e55f1a2bb6a4a4034cff45f641436"
+      },
+      "runtime": "7f5987aa53e4459218b63528412862c759d1586b4ff8ae6ce63a10dcb9adde7c",
+      "encoder": "af2348d52df19383212be389fcd00605a898d947914f6f134fc67948102d35e2",
+      "folds": {
+        "T01": [
+          "T05",
+          "T11",
+          "T17"
+        ],
+        "T24": [
+          "T26"
+        ],
+        "T32": [
+          "T38",
+          "T39"
+        ],
+        "T40": [
+          "T44",
+          "T46"
+        ]
+      },
+      "training": {
+        "T01": [
+          "T26",
+          "T38",
+          "T39",
+          "T44",
+          "T46"
+        ],
+        "T24": [
+          "T05",
+          "T11",
+          "T17",
+          "T38",
+          "T39",
+          "T44",
+          "T46"
+        ],
+        "T32": [
+          "T05",
+          "T11",
+          "T17",
+          "T26",
+          "T44",
+          "T46"
+        ],
+        "T40": [
+          "T05",
+          "T11",
+          "T17",
+          "T26",
+          "T38",
+          "T39"
+        ]
+      },
+      "fields": {
+        "T05": {
+          "fold": "T01",
+          "sources": {
+            "middle": {
+              "trial": "fusion-encoder-depth-repeat",
+              "registration": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30",
+              "fold": "T01",
+              "method": "T05",
+              "product": "middle.npy",
+              "receipt_digest": "b37950536a2dbef749f65dd544fc7e0ed1355eb0729a811927ff359f87629d51",
+              "receipt_sha256": "1ef082e5a0504d462528ac44d44bb6359b8adddb75ec12479a46be57709852b3",
+              "fitted_state_hash": "166eaca42786a3a08eab71639ee0bdfe2118d7b7333539c0ebe823a80e6cfa49",
+              "sha256": "d4296886653264f350cbc650fea483b09876ac32aaa2ff46e7ab6f31fec7d272"
+            },
+            "adjacent": {
+              "trial": "fusion-encoder-depth-repeat",
+              "registration": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30",
+              "fold": "T01",
+              "method": "T05",
+              "product": "adjacent.npy",
+              "receipt_digest": "b37950536a2dbef749f65dd544fc7e0ed1355eb0729a811927ff359f87629d51",
+              "receipt_sha256": "1ef082e5a0504d462528ac44d44bb6359b8adddb75ec12479a46be57709852b3",
+              "fitted_state_hash": "a318cd0f059b019080aa0ad7d69ba5167aaa97c4b00f87a1cc007bf1aff10f3f",
+              "sha256": "bb7429d6917b3981934039eeacd1807b2e4c0314be4ad8bc6afb17978e3dadf8"
+            }
+          },
+          "single": {
+            "trial": "encoder-depth-repeat",
+            "registration": "76c2b44788386103836137a3c233d631ff21387b94bb233d8a1764957f93c838",
+            "fold": "T01",
+            "method": "middle-T05",
+            "product": "score.npy",
+            "receipt_digest": "0dc9a7ed6bdf3543fee650d0f521e3d52eef6fc813e92df95ad2c9abfe9a0593",
+            "receipt_sha256": "70d37b473c2c55f07a64fe3830b5dc4a296f6ca4d4dcf2c7e4c8de1b8627c2f4",
+            "fitted_state_hash": "166eaca42786a3a08eab71639ee0bdfe2118d7b7333539c0ebe823a80e6cfa49",
+            "sha256": "d4296886653264f350cbc650fea483b09876ac32aaa2ff46e7ab6f31fec7d272"
+          },
+          "feature": {
+            "trial": "encoder-depth",
+            "registration": "a5a44d1c8f69f6b9e59f5d60d40f2fd17444f8e10a8ffc1d50a3782f04aeb4d2",
+            "key": "feature/T28/T01/T05/0",
+            "receipt_sha256": "b83ff022e803588a0ac243f3673ef82ae7d3434ba707c9e34c9cd365376007b2",
+            "receipt_digest": "0fc5024a30f2c182ad41d6d85dbf16698c1b50066d480c1265441eaef2b6b8c6",
+            "image": "79add3c74679b9c391161ae226c3ad1022a2b4b055a5f0aa92bdb01ca0ba19dd",
+            "pitch_nm": 15.6100340973353,
+            "extraction": {
+              "search": "T28",
+              "field": "T05",
+              "image_cache": "8e7b29774eaad80158dcdee820f18f115733590ddec103c560244c953da91c1f",
+              "encoder": "af2348d52df19383212be389fcd00605a898d947914f6f134fc67948102d35e2",
+              "blocks": {
+                "middle": 6,
+                "late": 9
+              },
+              "reference": 12,
+              "normalization": "final LayerNorm on each block"
+            },
+            "hashes": {
+              "middle": "05c0354865560bc93066bfc9e37df8c85b18c14817b79d9d77a03c8a848c95ca",
+              "late": "798feab1679ed4bafd69bc3bba7487da97b27f21cd969d08bb73d300ab67ab51",
+              "final": "ab02c09b38eb194237a6748e70ef083780196406610b053e1b8521a3f5ed4f44"
+            }
+          },
+          "contrast": {
+            "trial": "fusion-encoder-depth-repeat",
+            "registration": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30",
+            "key": "contrast/T28/T01/T05/10000",
+            "receipt_sha256": "4f5ddf7d6b44afbe6dffaef3dacbbba3a421f1ce7af0a33f878813dcffdb7943",
+            "receipt_digest": "dff3c053211bc4c4e8635a64bc2812ffa09aedf7cfe904daf21dc241de661050"
+          },
+          "gate": {
+            "trial": "fusion-encoder-depth-repeat",
+            "registration": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30",
+            "key": "gate/T28/T01/T05/10000",
+            "receipt_sha256": "020d82dd382f197f9d070f52c7b309fc3a46f94f1633f6fd9c8bed9aa1e929f1",
+            "receipt_digest": "95400b3ec60ebaca4f4e265e341962690b030ba20e591f107dcab04d27fefb5b",
+            "sha256": "37995fbcea79ffb156c6dfa169316157c56321cf210c8479f39264acb2c95652"
+          },
+          "confirmation": {
+            "trial": "controls-fusion-encoder-depth-repeat",
+            "registration": "35702d9614e84846f9b3abda42240a5d979b456beaf19a153fcb417fe376ca6b",
+            "key": "predict/T28/T01/T05/10000",
+            "receipt_sha256": "6391d649fb19df056e710a5f03eb19aa2dae5c76ceb8c024b77100b4a1c6353f",
+            "receipt_digest": "ae879d87b72426bacdc66be5d3fed7e69ccbbc1e5f52ab52cb0f4ed5794ce234"
+          }
+        },
+        "T11": {
+          "fold": "T01",
+          "sources": {
+            "middle": {
+              "trial": "fusion-encoder-depth-repeat",
+              "registration": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30",
+              "fold": "T01",
+              "method": "T11",
+              "product": "middle.npy",
+              "receipt_digest": "f629b06f2a21f54fc7fa0ae479afd52caaace0c6503c6e76e6ee78c03f051fda",
+              "receipt_sha256": "e1f542a63699bd9653858f9cf7e889197f55fe4cabe7e1cfc534068391bc7ee4",
+              "fitted_state_hash": "166eaca42786a3a08eab71639ee0bdfe2118d7b7333539c0ebe823a80e6cfa49",
+              "sha256": "fbbaa19d57a811a7c3ccdb3caea69cf040cf28b153f38b027210692a26e1f231"
+            },
+            "adjacent": {
+              "trial": "fusion-encoder-depth-repeat",
+              "registration": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30",
+              "fold": "T01",
+              "method": "T11",
+              "product": "adjacent.npy",
+              "receipt_digest": "f629b06f2a21f54fc7fa0ae479afd52caaace0c6503c6e76e6ee78c03f051fda",
+              "receipt_sha256": "e1f542a63699bd9653858f9cf7e889197f55fe4cabe7e1cfc534068391bc7ee4",
+              "fitted_state_hash": "a318cd0f059b019080aa0ad7d69ba5167aaa97c4b00f87a1cc007bf1aff10f3f",
+              "sha256": "036d798621eede511f166e6a160b82d670dd4008f126b42fdb0b5a83cc4f12ea"
+            }
+          },
+          "single": {
+            "trial": "encoder-depth-repeat",
+            "registration": "76c2b44788386103836137a3c233d631ff21387b94bb233d8a1764957f93c838",
+            "fold": "T01",
+            "method": "middle-T11",
+            "product": "score.npy",
+            "receipt_digest": "8cd85fb59ef51881e9a1502c7e7c0e7406063751eff6be26350eadf5d8b31f5f",
+            "receipt_sha256": "066d7029ef8e4e5ce56433d0eea81260636181f87fa0f2d90f7974e8296a21ad",
+            "fitted_state_hash": "166eaca42786a3a08eab71639ee0bdfe2118d7b7333539c0ebe823a80e6cfa49",
+            "sha256": "fbbaa19d57a811a7c3ccdb3caea69cf040cf28b153f38b027210692a26e1f231"
+          },
+          "feature": {
+            "trial": "encoder-depth",
+            "registration": "a5a44d1c8f69f6b9e59f5d60d40f2fd17444f8e10a8ffc1d50a3782f04aeb4d2",
+            "key": "feature/T28/T01/T11/0",
+            "receipt_sha256": "5833924de29a5746cb4fb48fcfd94d89f43678c17b11fb5ec76a33d5414b5ff4",
+            "receipt_digest": "5e51033013070f48b5d1693651ebad5e48404d4324c274f80f0a7a06b4be7f93",
+            "image": "3f45278efdd73edf4f12c36eda934e30c54f3b46647ed6ac2c3cba5197a10bd6",
+            "pitch_nm": 5.51034327145317,
+            "extraction": {
+              "search": "T28",
+              "field": "T11",
+              "image_cache": "a2400cee7967f227e3558d1c3982c33596c4882941e8ad818a3e62fd31b77bf0",
+              "encoder": "af2348d52df19383212be389fcd00605a898d947914f6f134fc67948102d35e2",
+              "blocks": {
+                "middle": 6,
+                "late": 9
+              },
+              "reference": 12,
+              "normalization": "final LayerNorm on each block"
+            },
+            "hashes": {
+              "middle": "a0951cc6f1a0518d0c216c253023a87429c61903cb66bc1447973e82d66d1f97",
+              "late": "3fbec8e8e5c9bbdba3685ae55974a5216e5b3d8f79efaa61f2f0d52820ea8f79",
+              "final": "bb01f5ecf32c022d5a9ecdb946902d042c1ab371befa5a7c3f6ccc71afe5a809"
+            }
+          },
+          "contrast": {
+            "trial": "fusion-encoder-depth-repeat",
+            "registration": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30",
+            "key": "contrast/T28/T01/T11/10000",
+            "receipt_sha256": "f3ee37d15b181990565604000c61f522b5dbd5b532f5e75d3fce4f84dc9ffc92",
+            "receipt_digest": "bc9b02431333c8f43a0d2ad14a56d92c21f48c7899d1730400b71dd64c5af259"
+          },
+          "gate": {
+            "trial": "fusion-encoder-depth-repeat",
+            "registration": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30",
+            "key": "gate/T28/T01/T11/10000",
+            "receipt_sha256": "620f3c18482c9489f9a2acd93e0dd128dd3722c799574c244fbae6495f49f8ec",
+            "receipt_digest": "1a8f3ea922fb43e4296048644ead927049dd2a28e7a1016bc2fb02f3a3ae8cdc",
+            "sha256": "a6830ce85da3cb470cbda8b202240b6319a70a631912403680f20a1be7c328c8"
+          },
+          "confirmation": {
+            "trial": "controls-fusion-encoder-depth-repeat",
+            "registration": "35702d9614e84846f9b3abda42240a5d979b456beaf19a153fcb417fe376ca6b",
+            "key": "predict/T28/T01/T11/10000",
+            "receipt_sha256": "68960b284bde19757ec5879bff6cde399abb9afafa0a6e63fcf482d772f38b5d",
+            "receipt_digest": "f4b66623f9b7d94218a9d1e0d6f5d60cb0fb73cd173795a58f9ac401e0d67b81"
+          }
+        },
+        "T17": {
+          "fold": "T01",
+          "sources": {
+            "middle": {
+              "trial": "fusion-encoder-depth-repeat",
+              "registration": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30",
+              "fold": "T01",
+              "method": "T17",
+              "product": "middle.npy",
+              "receipt_digest": "4eb833a2b9fd5236fd7e9cbd1aa737558ded41699bfc1e9556c83d0e31fbde07",
+              "receipt_sha256": "95440c3e4b135598fb064e8d5aa8f4e490d7a1c66d52ad29a6ebf4e22516aff7",
+              "fitted_state_hash": "166eaca42786a3a08eab71639ee0bdfe2118d7b7333539c0ebe823a80e6cfa49",
+              "sha256": "fc47dc8117886f7f38585e048cea4e596c69dd36194be0966eae168586b18851"
+            },
+            "adjacent": {
+              "trial": "fusion-encoder-depth-repeat",
+              "registration": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30",
+              "fold": "T01",
+              "method": "T17",
+              "product": "adjacent.npy",
+              "receipt_digest": "4eb833a2b9fd5236fd7e9cbd1aa737558ded41699bfc1e9556c83d0e31fbde07",
+              "receipt_sha256": "95440c3e4b135598fb064e8d5aa8f4e490d7a1c66d52ad29a6ebf4e22516aff7",
+              "fitted_state_hash": "a318cd0f059b019080aa0ad7d69ba5167aaa97c4b00f87a1cc007bf1aff10f3f",
+              "sha256": "bf3211e437d59135df674e7aada05f0688a0283ff6076e1d453169c6aa0bffd4"
+            }
+          },
+          "single": {
+            "trial": "encoder-depth-repeat",
+            "registration": "76c2b44788386103836137a3c233d631ff21387b94bb233d8a1764957f93c838",
+            "fold": "T01",
+            "method": "middle-T17",
+            "product": "score.npy",
+            "receipt_digest": "3b6f29d5a9319b4e9288cdfcbe412327e6c6f88649f12509ea0448e18c56f6c5",
+            "receipt_sha256": "d55394323729a26eefab5897c35ebad005bc4877b394b27a94b8db8520f0469c",
+            "fitted_state_hash": "166eaca42786a3a08eab71639ee0bdfe2118d7b7333539c0ebe823a80e6cfa49",
+            "sha256": "fc47dc8117886f7f38585e048cea4e596c69dd36194be0966eae168586b18851"
+          },
+          "feature": {
+            "trial": "encoder-depth",
+            "registration": "a5a44d1c8f69f6b9e59f5d60d40f2fd17444f8e10a8ffc1d50a3782f04aeb4d2",
+            "key": "feature/T28/T01/T17/0",
+            "receipt_sha256": "13358580af1120b3837f28759a14c79c8b8b536d1261eaa42f882821f064e852",
+            "receipt_digest": "d1e40d1edb47a32af18fcaf91ae4af219e33cf6b0846d9aa121c8b96bd96a2e7",
+            "image": "cdd886eb2e73bc8c86b4cef11a8f458e862defe108f765b1345f66236b988cb9",
+            "pitch_nm": 3.37704955200024,
+            "extraction": {
+              "search": "T28",
+              "field": "T17",
+              "image_cache": "7bf36f83320497de1171cd3a098c498a256fe1dbcbeaaae3f4cc36abf8b50a43",
+              "encoder": "af2348d52df19383212be389fcd00605a898d947914f6f134fc67948102d35e2",
+              "blocks": {
+                "middle": 6,
+                "late": 9
+              },
+              "reference": 12,
+              "normalization": "final LayerNorm on each block"
+            },
+            "hashes": {
+              "middle": "f09a1d4ccaf7e3060990ab4b8b1da7b6dd002d573d5541fd7184107cb9e0cd40",
+              "late": "60bf7676d710039ec5ddaf461622f3aace507250791c7d1fc4db845752235d96",
+              "final": "264b68ad58c8a901bd23685040dc098a7295bee8b1475ac79e1804fecfeb39c2"
+            }
+          },
+          "contrast": {
+            "trial": "fusion-encoder-depth-repeat",
+            "registration": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30",
+            "key": "contrast/T28/T01/T17/10000",
+            "receipt_sha256": "1efbf93be796c8a702609a3fdc05796494db1716b8a26fc6bfc2c4a5be9e4f80",
+            "receipt_digest": "c1f3379bd2cbaaeb4fe562682ca0c0cb3a8ae6a444267e5d4666afe770253861"
+          },
+          "gate": {
+            "trial": "fusion-encoder-depth-repeat",
+            "registration": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30",
+            "key": "gate/T28/T01/T17/10000",
+            "receipt_sha256": "7ffb122d14a7f941d5c5e61e0aa9fe2915d1b60200d35bc50d6d3e8bf651a176",
+            "receipt_digest": "ff58d024cf40768718d0bf0c116011b6d6f5da1241643753b43e3483a74108f9",
+            "sha256": "546e305dfcfaa0231e8393c7fef8d552c8cde4a2cbf5b7a4cd0a55d6d67fede7"
+          },
+          "confirmation": {
+            "trial": "controls-fusion-encoder-depth-repeat",
+            "registration": "35702d9614e84846f9b3abda42240a5d979b456beaf19a153fcb417fe376ca6b",
+            "key": "predict/T28/T01/T17/10000",
+            "receipt_sha256": "5db3a6a50f900a17795dfa02e4cd6261e8a0c11a59538c2483aa214771950e3f",
+            "receipt_digest": "86283150fc52b5fc7f32920dff0548ccf240c5050f2973a43aad9fb651f3ab04"
+          }
+        },
+        "T26": {
+          "fold": "T24",
+          "sources": {
+            "middle": {
+              "trial": "fusion-encoder-depth-repeat",
+              "registration": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30",
+              "fold": "T24",
+              "method": "T26",
+              "product": "middle.npy",
+              "receipt_digest": "63ad1a3faa1bb1d219c8bb960ec9033af54f6df3b383f95734c6b255d791de97",
+              "receipt_sha256": "6861ec163cc3ee026edbc3a41194716251068130c66a61f2d163fed9cec755cc",
+              "fitted_state_hash": "00bca5d0190a49cb5a917961c76c01fa273a4c80e7f1c97402dba95fc194f882",
+              "sha256": "3ca5bf0656c7555a60c2bed736413a99119d6496762643a5b08572cb6839877f"
+            },
+            "adjacent": {
+              "trial": "fusion-encoder-depth-repeat",
+              "registration": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30",
+              "fold": "T24",
+              "method": "T26",
+              "product": "adjacent.npy",
+              "receipt_digest": "63ad1a3faa1bb1d219c8bb960ec9033af54f6df3b383f95734c6b255d791de97",
+              "receipt_sha256": "6861ec163cc3ee026edbc3a41194716251068130c66a61f2d163fed9cec755cc",
+              "fitted_state_hash": "eb6f85f622f8167360b71d597d9b4af62da168939f956745546178835710f044",
+              "sha256": "6ccc9443aa259275c0b769910e2192c052ad29c7f450f06596ef024024df2f4e"
+            }
+          },
+          "single": {
+            "trial": "encoder-depth-repeat",
+            "registration": "76c2b44788386103836137a3c233d631ff21387b94bb233d8a1764957f93c838",
+            "fold": "T24",
+            "method": "middle-T26",
+            "product": "score.npy",
+            "receipt_digest": "e507655a1c65edd202c7b6532e4fc5a0baa29d786f50e4b7769dc5913d91a1ac",
+            "receipt_sha256": "2abd4099808585f1c943cc54e4f50840a6b12baeb7c98824a569205791aaf94d",
+            "fitted_state_hash": "00bca5d0190a49cb5a917961c76c01fa273a4c80e7f1c97402dba95fc194f882",
+            "sha256": "3ca5bf0656c7555a60c2bed736413a99119d6496762643a5b08572cb6839877f"
+          },
+          "feature": {
+            "trial": "encoder-depth",
+            "registration": "a5a44d1c8f69f6b9e59f5d60d40f2fd17444f8e10a8ffc1d50a3782f04aeb4d2",
+            "key": "feature/T28/T24/T26/0",
+            "receipt_sha256": "c1a08efc4c66e2f7ad9ded485f031d1122c3a556dd81ca5dd852bd4462d8c954",
+            "receipt_digest": "056b9635d57cf2aac8975073a4b28461e796395c6e13b4bfbe0dd01a1ca12079",
+            "image": "90ca33623347c55e5f9d890bc68de67842954c96cdaee9edbda30868c96a70a2",
+            "pitch_nm": 3.37704955200024,
+            "extraction": {
+              "search": "T28",
+              "field": "T26",
+              "image_cache": "eaee8d563f84d28b0459d2a1da1275496091572ba751c4dc4a4d26587e7f57cf",
+              "encoder": "af2348d52df19383212be389fcd00605a898d947914f6f134fc67948102d35e2",
+              "blocks": {
+                "middle": 6,
+                "late": 9
+              },
+              "reference": 12,
+              "normalization": "final LayerNorm on each block"
+            },
+            "hashes": {
+              "middle": "76f79cc7c900e49d3273b5f024c0b83346861c962c0f39d01b447da97d1b59db",
+              "late": "618ad65d145487db8af9a78385a7430a9555f49e7aaa912492159d0dc468dce5",
+              "final": "d451ef053b0a854a251dac8a6c29d9356df88ff49b720a26b1fdf9a6070f294c"
+            }
+          },
+          "contrast": {
+            "trial": "fusion-encoder-depth-repeat",
+            "registration": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30",
+            "key": "contrast/T28/T24/T26/10000",
+            "receipt_sha256": "459af8b30073b93298fdde9b81e6a618509fbbc0241bb5ca9334b453b2aeed8e",
+            "receipt_digest": "1f28f738fb1b2a9ddf61f55fd26f0d093ed3c865672dea3831b782166ee7b7d4"
+          },
+          "gate": {
+            "trial": "fusion-encoder-depth-repeat",
+            "registration": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30",
+            "key": "gate/T28/T24/T26/10000",
+            "receipt_sha256": "73ae3153a204a64dc4705846ac93770218b06be4977914d9d2688af71f6f6ec2",
+            "receipt_digest": "0f58ed005a7b07b5fdb48aa2183bc96bc577bf548bf33cea0d8166716b303e16",
+            "sha256": "c9f7e8f71c384b2b4409eaac0502a7f7c6db9545bcac450efaa84e0da36c433a"
+          },
+          "confirmation": {
+            "trial": "controls-fusion-encoder-depth-repeat",
+            "registration": "35702d9614e84846f9b3abda42240a5d979b456beaf19a153fcb417fe376ca6b",
+            "key": "predict/T28/T24/T26/10000",
+            "receipt_sha256": "4886eb6a6b44f75ed3f684712cce40739f28fbdbc20b0f68a1ddfe01dec061da",
+            "receipt_digest": "8617044634d6a6d387616f36fcecab6b9e72a65762763c4611c4c40ff5819946"
+          }
+        },
+        "T38": {
+          "fold": "T32",
+          "sources": {
+            "middle": {
+              "trial": "fusion-encoder-depth-repeat",
+              "registration": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30",
+              "fold": "T32",
+              "method": "T38",
+              "product": "middle.npy",
+              "receipt_digest": "c4feededb7028584d3c679b69ceeb94ec0d72fc12818670927b25c588cf62fe9",
+              "receipt_sha256": "46dcc80208b7710f9db53014433cb5cd617752a2943d7a86dd66bf6629e1ae28",
+              "fitted_state_hash": "7f442590e7a1769e799f1c5ba480d3e4e834e9099b4c4fff4af4f9c888e1b4a1",
+              "sha256": "70c21b85ca4cef8fdc04a7004dd0f114edf112a13999544d4877a4a8f31940fa"
+            },
+            "adjacent": {
+              "trial": "fusion-encoder-depth-repeat",
+              "registration": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30",
+              "fold": "T32",
+              "method": "T38",
+              "product": "adjacent.npy",
+              "receipt_digest": "c4feededb7028584d3c679b69ceeb94ec0d72fc12818670927b25c588cf62fe9",
+              "receipt_sha256": "46dcc80208b7710f9db53014433cb5cd617752a2943d7a86dd66bf6629e1ae28",
+              "fitted_state_hash": "1a4d6761c0ce00a9ed5a158b61b510e14a3c6635164a1e84aa4aa0a7f3f29fb7",
+              "sha256": "efe32d1405fdbd99f1b557ba00f528bc2a2576c61b12215659bb0f70282b7a86"
+            }
+          },
+          "single": {
+            "trial": "encoder-depth-repeat",
+            "registration": "76c2b44788386103836137a3c233d631ff21387b94bb233d8a1764957f93c838",
+            "fold": "T32",
+            "method": "middle-T38",
+            "product": "score.npy",
+            "receipt_digest": "5b675fcd4cdb036290d3fca48f3bed07d2a3de4f148ddaad8b4f96031176cfd6",
+            "receipt_sha256": "685e837ead9582af725dc35dc331776b6a2f0cf6dcc675dd00b776be39ec55b7",
+            "fitted_state_hash": "7f442590e7a1769e799f1c5ba480d3e4e834e9099b4c4fff4af4f9c888e1b4a1",
+            "sha256": "70c21b85ca4cef8fdc04a7004dd0f114edf112a13999544d4877a4a8f31940fa"
+          },
+          "feature": {
+            "trial": "encoder-depth",
+            "registration": "a5a44d1c8f69f6b9e59f5d60d40f2fd17444f8e10a8ffc1d50a3782f04aeb4d2",
+            "key": "feature/T28/T32/T38/0",
+            "receipt_sha256": "de5f3644849addc1cbf27d49b3812a07b9126ba55d08ca73f389c7c0f09d5610",
+            "receipt_digest": "5166669acec0f3b50b139c103c7c502aa5e2a16aaed01ea1558cf184228c31ca",
+            "image": "f7be7115872e246005d1221416244863b625ee4087bb4d07b9a6e1d30b3cf4f2",
+            "pitch_nm": 5.51034327145317,
+            "extraction": {
+              "search": "T28",
+              "field": "T38",
+              "image_cache": "415686f1c7b04355e89319c0de7c839c5c226ba0d9d95d693fc215af559e2dd9",
+              "encoder": "af2348d52df19383212be389fcd00605a898d947914f6f134fc67948102d35e2",
+              "blocks": {
+                "middle": 6,
+                "late": 9
+              },
+              "reference": 12,
+              "normalization": "final LayerNorm on each block"
+            },
+            "hashes": {
+              "middle": "93d3cafc59769f33522da45fa99af1072adf6bec744b5c95ad3b17e8def23709",
+              "late": "675626a040f264151fff098c00f0b2033bf909377b12827b4cd625c4e756230b",
+              "final": "ff951893be73812e4b71501b0ea8b0e2865ba1b2396bddb41f20c98926552ff5"
+            }
+          },
+          "contrast": {
+            "trial": "fusion-encoder-depth-repeat",
+            "registration": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30",
+            "key": "contrast/T28/T32/T38/10000",
+            "receipt_sha256": "18a9bde68e74cf85651a6f208f85d5bcab7a3f74f06a4a3a4a2dff91a27f2b7e",
+            "receipt_digest": "a5f70d3cca87bf6a7548dad2341147a6bdd93bde41cb630e327e3758c3b58ae7"
+          },
+          "gate": {
+            "trial": "fusion-encoder-depth-repeat",
+            "registration": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30",
+            "key": "gate/T28/T32/T38/10000",
+            "receipt_sha256": "9e59e981aa51d8b99a40438ac04b259ca777b399edd2201425e5acf7d4daca9c",
+            "receipt_digest": "33097800966705abfb83e241172ba745a50d3f580daed64c5812e4afa858093d",
+            "sha256": "909c140577826aaf4156f135f939a39c6bcb13f49086cd373da963275d2f0328"
+          },
+          "confirmation": {
+            "trial": "controls-fusion-encoder-depth-repeat",
+            "registration": "35702d9614e84846f9b3abda42240a5d979b456beaf19a153fcb417fe376ca6b",
+            "key": "predict/T28/T32/T38/10000",
+            "receipt_sha256": "4990dadff17e12c883e2717f24fb852a7a1d01d5b5bdfa1b26cf044d519ae329",
+            "receipt_digest": "0680f766f1b1b6bb24ea7c961dad6db8ac0077c461321823531147f4abc6bf37"
+          }
+        },
+        "T39": {
+          "fold": "T32",
+          "sources": {
+            "middle": {
+              "trial": "fusion-encoder-depth-repeat",
+              "registration": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30",
+              "fold": "T32",
+              "method": "T39",
+              "product": "middle.npy",
+              "receipt_digest": "f13b6cf7619a2cf331d71df32df87b43ede6f70ab8041de1c763569a6efec483",
+              "receipt_sha256": "951550c7b2c0347df1179f8970274e85a9626b74923d894f473e59b87344663b",
+              "fitted_state_hash": "7f442590e7a1769e799f1c5ba480d3e4e834e9099b4c4fff4af4f9c888e1b4a1",
+              "sha256": "808fedec62111534cfe8611bb3e44e4a5e468d6f4feacf14ab0f7dfeb5b3c3fa"
+            },
+            "adjacent": {
+              "trial": "fusion-encoder-depth-repeat",
+              "registration": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30",
+              "fold": "T32",
+              "method": "T39",
+              "product": "adjacent.npy",
+              "receipt_digest": "f13b6cf7619a2cf331d71df32df87b43ede6f70ab8041de1c763569a6efec483",
+              "receipt_sha256": "951550c7b2c0347df1179f8970274e85a9626b74923d894f473e59b87344663b",
+              "fitted_state_hash": "1a4d6761c0ce00a9ed5a158b61b510e14a3c6635164a1e84aa4aa0a7f3f29fb7",
+              "sha256": "5a1a9e68d93971cc16fdc3d0df10cf4cdc6fc1d886071dd029472f265ea5f212"
+            }
+          },
+          "single": {
+            "trial": "encoder-depth-repeat",
+            "registration": "76c2b44788386103836137a3c233d631ff21387b94bb233d8a1764957f93c838",
+            "fold": "T32",
+            "method": "middle-T39",
+            "product": "score.npy",
+            "receipt_digest": "93b399911ab007852478defbdca0a8cf4f445327a93cf5637f2847e30e147f62",
+            "receipt_sha256": "b85f6416b33a9984582497ba89213cea5fa068311d582948fd929ead1a724a43",
+            "fitted_state_hash": "7f442590e7a1769e799f1c5ba480d3e4e834e9099b4c4fff4af4f9c888e1b4a1",
+            "sha256": "808fedec62111534cfe8611bb3e44e4a5e468d6f4feacf14ab0f7dfeb5b3c3fa"
+          },
+          "feature": {
+            "trial": "encoder-depth",
+            "registration": "a5a44d1c8f69f6b9e59f5d60d40f2fd17444f8e10a8ffc1d50a3782f04aeb4d2",
+            "key": "feature/T28/T32/T39/0",
+            "receipt_sha256": "4bb8285bbb2543cc5afaae0195ae70579e80e7f3383e6eb79c4cff663e8baf5b",
+            "receipt_digest": "984f8be4a0e99347cab459414f8b2dd4b44ec6cbd01b3635677aee22cb6ef02b",
+            "image": "4ebb41024e0935cf43883178af5ce645459a49390ac5a33e524c567c365813f3",
+            "pitch_nm": 5.51034327145317,
+            "extraction": {
+              "search": "T28",
+              "field": "T39",
+              "image_cache": "2ad7614c01b852091c2d4e005732d87ebeee04cb3d978334bfce435fb591607e",
+              "encoder": "af2348d52df19383212be389fcd00605a898d947914f6f134fc67948102d35e2",
+              "blocks": {
+                "middle": 6,
+                "late": 9
+              },
+              "reference": 12,
+              "normalization": "final LayerNorm on each block"
+            },
+            "hashes": {
+              "middle": "3d162feded22792ac8c8b955411404caeaf1599bd5763aa010e7bd0a0d192141",
+              "late": "814f661b1353a048196a8d9e94e3a86eea780f22b77c03a742d5e7eed34b3f11",
+              "final": "21ca029ece984470ff3325409eee13514256c639b3a5984efa839928488f4f17"
+            }
+          },
+          "contrast": {
+            "trial": "fusion-encoder-depth-repeat",
+            "registration": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30",
+            "key": "contrast/T28/T32/T39/10000",
+            "receipt_sha256": "1611208aa592fec991374e6af755e2f29d0befd4f314cad89404e6598922eb6c",
+            "receipt_digest": "05504dc531fbe0572ea85f67d39fc85cfde3e0630bfcd48aac6791e0fe46b7ec"
+          },
+          "gate": {
+            "trial": "fusion-encoder-depth-repeat",
+            "registration": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30",
+            "key": "gate/T28/T32/T39/10000",
+            "receipt_sha256": "983d586fdd60d41b2d60d50a4beb8826ba388e6b45a600b0fb26120656a03d62",
+            "receipt_digest": "8aa412e3605f3400c7f76eac88f47ca55ffa910a930a3a8863c9c21f15ca9720",
+            "sha256": "882e5129fa4c32304d34b3bd2f91e53be2a0621cbd9e9caa3057a6a33c354a9d"
+          },
+          "confirmation": {
+            "trial": "controls-fusion-encoder-depth-repeat",
+            "registration": "35702d9614e84846f9b3abda42240a5d979b456beaf19a153fcb417fe376ca6b",
+            "key": "predict/T28/T32/T39/10000",
+            "receipt_sha256": "717bf66ef8e4d06d2c883d4a0d2e03bec5618fe3d9590bbbf81f9d6ec9eecca7",
+            "receipt_digest": "320afa0dd980a0d8218c294fcf778e20847ee2fdbb7f86846a40cd0bafb0f918"
+          }
+        },
+        "T44": {
+          "fold": "T40",
+          "sources": {
+            "middle": {
+              "trial": "fusion-encoder-depth-repeat",
+              "registration": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30",
+              "fold": "T40",
+              "method": "T44",
+              "product": "middle.npy",
+              "receipt_digest": "b0fde7a6d038f5ed6be78af073811d64dc6864b4d78b3e7a6424925608e9e98c",
+              "receipt_sha256": "146e22c3f16f121bbbcaa2073cb851807c44b913642e5cf45853dfc3f55e4ceb",
+              "fitted_state_hash": "7b0e309e44bf7d309c73d6c41d49f27e9c6af895e815f6a18496e84a204f4ae2",
+              "sha256": "734dc0b326e340906e53b0f82335e75244828b64ece1b1ce0154caf912290d5f"
+            },
+            "adjacent": {
+              "trial": "fusion-encoder-depth-repeat",
+              "registration": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30",
+              "fold": "T40",
+              "method": "T44",
+              "product": "adjacent.npy",
+              "receipt_digest": "b0fde7a6d038f5ed6be78af073811d64dc6864b4d78b3e7a6424925608e9e98c",
+              "receipt_sha256": "146e22c3f16f121bbbcaa2073cb851807c44b913642e5cf45853dfc3f55e4ceb",
+              "fitted_state_hash": "9b78ce74b8aa357b420e4055aef583c4d250a65e49f6013c34316b30683e3544",
+              "sha256": "0834b4091ac1d5b91076416f268702e59b00e58fe745c1192c236abad7faff8d"
+            }
+          },
+          "single": {
+            "trial": "encoder-depth-repeat",
+            "registration": "76c2b44788386103836137a3c233d631ff21387b94bb233d8a1764957f93c838",
+            "fold": "T40",
+            "method": "middle-T44",
+            "product": "score.npy",
+            "receipt_digest": "c9910908e92b7e5a0b1ad9fc40405c3e81385e74c26cb80941f907bf9e329d61",
+            "receipt_sha256": "72e71ca9898fc5b3b340b947b093300885a3520d34b4236b8b9f181c5b84f344",
+            "fitted_state_hash": "7b0e309e44bf7d309c73d6c41d49f27e9c6af895e815f6a18496e84a204f4ae2",
+            "sha256": "734dc0b326e340906e53b0f82335e75244828b64ece1b1ce0154caf912290d5f"
+          },
+          "feature": {
+            "trial": "encoder-depth",
+            "registration": "a5a44d1c8f69f6b9e59f5d60d40f2fd17444f8e10a8ffc1d50a3782f04aeb4d2",
+            "key": "feature/T28/T40/T44/0",
+            "receipt_sha256": "3333c0e5459253fb8b90d430e226d15e69a0cec6cc9451850b4da0838c0962e3",
+            "receipt_digest": "14605438ab977d564808e0b03a6647e295c331db77944c1adc482d271c57324f",
+            "image": "f3ad9e2b7c94e63eeadf0cdffe32da32a82d8f9dc106d6b9f9fb0da08cea94f1",
+            "pitch_nm": 3.37704955200024,
+            "extraction": {
+              "search": "T28",
+              "field": "T44",
+              "image_cache": "99cc9cd8da3e5d2d45464cf864ca41e681ec3c2d000dfe183a1f78887635e550",
+              "encoder": "af2348d52df19383212be389fcd00605a898d947914f6f134fc67948102d35e2",
+              "blocks": {
+                "middle": 6,
+                "late": 9
+              },
+              "reference": 12,
+              "normalization": "final LayerNorm on each block"
+            },
+            "hashes": {
+              "middle": "fe6fe542457d40ed652a19782225a6d7669c897dab3d894b475e08ab0f8e0772",
+              "late": "14b65f997d37330255d14deeb7a36dde45e3c8e5f88f2d944e840d7a7e8c8819",
+              "final": "88f02a26fb36c73d520adb34ad19186e645ded965978248f06ebfcc8cf1913ca"
+            }
+          },
+          "contrast": {
+            "trial": "fusion-encoder-depth-repeat",
+            "registration": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30",
+            "key": "contrast/T28/T40/T44/10000",
+            "receipt_sha256": "4d0adcc1317190a886a599d7a1235c8a12469f64fc212675f977550c3f5bafd7",
+            "receipt_digest": "47332c6a99b6e0d2810b6255b10622dfeb47762630c6d6611b5d5e08a571fddd"
+          },
+          "gate": {
+            "trial": "fusion-encoder-depth-repeat",
+            "registration": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30",
+            "key": "gate/T28/T40/T44/10000",
+            "receipt_sha256": "efbd28b643eb1150553848cde4f7519689dae21d47d86de3f685eb62178e5f5c",
+            "receipt_digest": "58e08860ed001519995de216c25c004d59838d2fd9e01a243e435e7f1b12a4f9",
+            "sha256": "152033dfe22deb1c58d1175421814f11fb4164c8947a48fd63beb063e3a7a0ca"
+          },
+          "confirmation": {
+            "trial": "controls-fusion-encoder-depth-repeat",
+            "registration": "35702d9614e84846f9b3abda42240a5d979b456beaf19a153fcb417fe376ca6b",
+            "key": "predict/T28/T40/T44/10000",
+            "receipt_sha256": "99fb8d30247802972101c52ec64176abdaa61d132758c1dbb743cba75fc6c14f",
+            "receipt_digest": "8eb290ade70a271e1e847fa12794fa752bd5721b9ec74985676034f04b0215ea"
+          }
+        },
+        "T46": {
+          "fold": "T40",
+          "sources": {
+            "middle": {
+              "trial": "fusion-encoder-depth-repeat",
+              "registration": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30",
+              "fold": "T40",
+              "method": "T46",
+              "product": "middle.npy",
+              "receipt_digest": "3865a54b362c67c9eb7c452b517626bc7a4f5a58b83018f220fd4dbad6baf3c7",
+              "receipt_sha256": "070f701cd633370d2b9414a91477341289308c0aa54709457e27ab140d51f64d",
+              "fitted_state_hash": "7b0e309e44bf7d309c73d6c41d49f27e9c6af895e815f6a18496e84a204f4ae2",
+              "sha256": "554c226c64220ca60cc973a67ae6f68943d2ba38bf72d0ff5de405a138fa98bc"
+            },
+            "adjacent": {
+              "trial": "fusion-encoder-depth-repeat",
+              "registration": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30",
+              "fold": "T40",
+              "method": "T46",
+              "product": "adjacent.npy",
+              "receipt_digest": "3865a54b362c67c9eb7c452b517626bc7a4f5a58b83018f220fd4dbad6baf3c7",
+              "receipt_sha256": "070f701cd633370d2b9414a91477341289308c0aa54709457e27ab140d51f64d",
+              "fitted_state_hash": "9b78ce74b8aa357b420e4055aef583c4d250a65e49f6013c34316b30683e3544",
+              "sha256": "c07735a9e368e23068137c79cb2e8c155b65e99b90fdb53dafc3c2175c16ccef"
+            }
+          },
+          "single": {
+            "trial": "encoder-depth-repeat",
+            "registration": "76c2b44788386103836137a3c233d631ff21387b94bb233d8a1764957f93c838",
+            "fold": "T40",
+            "method": "middle-T46",
+            "product": "score.npy",
+            "receipt_digest": "2daab67eb606792fc960f47877f0471ad3c3e450d4491e05cd02dba4b61d82e5",
+            "receipt_sha256": "55cd12a0b11009b205ac1d9f250f171f605578a47730828f743a2abe4bd28b28",
+            "fitted_state_hash": "7b0e309e44bf7d309c73d6c41d49f27e9c6af895e815f6a18496e84a204f4ae2",
+            "sha256": "554c226c64220ca60cc973a67ae6f68943d2ba38bf72d0ff5de405a138fa98bc"
+          },
+          "feature": {
+            "trial": "encoder-depth",
+            "registration": "a5a44d1c8f69f6b9e59f5d60d40f2fd17444f8e10a8ffc1d50a3782f04aeb4d2",
+            "key": "feature/T28/T40/T46/0",
+            "receipt_sha256": "09c7b463c7969f0581edd4fbf616920ad5b7fb4600bde3f9c3f6bf9b922e5723",
+            "receipt_digest": "94045710e58d21868f1421cb22c53e2bc5c420b13fabeb560701ee16aa600028",
+            "image": "a3754c33a4856b2dd58d8abb39e0170b21f467acb46561c3a942ae4d18be3c94",
+            "pitch_nm": 3.37704955200024,
+            "extraction": {
+              "search": "T28",
+              "field": "T46",
+              "image_cache": "ed71eb329cdef7a9d0b0f2276bfe316e1a96a490d4d3cb2a7eee18f8bcce869b",
+              "encoder": "af2348d52df19383212be389fcd00605a898d947914f6f134fc67948102d35e2",
+              "blocks": {
+                "middle": 6,
+                "late": 9
+              },
+              "reference": 12,
+              "normalization": "final LayerNorm on each block"
+            },
+            "hashes": {
+              "middle": "6b6bf8b9f5cb0e088fdd3a92ac92b535a31b359b0322618056c7490680b3dfe4",
+              "late": "c76576bbcd64eca7027b8bdcec783ad305e8a5c4c7188c447d16f42e195430fd",
+              "final": "074c9ea70b5bed4547bc47d77e82cf2d1aee2a4d43ae7714b8b39e527b349f7d"
+            }
+          },
+          "contrast": {
+            "trial": "fusion-encoder-depth-repeat",
+            "registration": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30",
+            "key": "contrast/T28/T40/T46/10000",
+            "receipt_sha256": "e85a0b475241f3f8112295f5f01aa5472988b17f0ff70de686b3450eb587508a",
+            "receipt_digest": "69f7b08997632aa7ce843ccebdd57a01a899a04fe962203ce56c738b6b1db2e2"
+          },
+          "gate": {
+            "trial": "fusion-encoder-depth-repeat",
+            "registration": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30",
+            "key": "gate/T28/T40/T46/10000",
+            "receipt_sha256": "03dced1ea3f7d5c8984b7e56c69e25b2ccc6b0cb6d138b34c1fc22837977d03e",
+            "receipt_digest": "d1c087cd231708a683011e20fbd1666e3685d90a9d8d29037292184f1a0f9f0c",
+            "sha256": "30c51bc171f5d977ad1099f29705a6a2bee76f002eee8fd78aafec46dd8581a2"
+          },
+          "confirmation": {
+            "trial": "controls-fusion-encoder-depth-repeat",
+            "registration": "35702d9614e84846f9b3abda42240a5d979b456beaf19a153fcb417fe376ca6b",
+            "key": "predict/T28/T40/T46/10000",
+            "receipt_sha256": "7bfbda4992dd0f34208ee0c646a2d37f06afec0b42738c48043f9ebbdcefe97a",
+            "receipt_digest": "b501e1b790e82fcd5a000407f1cb69cc0a67ba6454902c2842c1c68ec606adbe"
+          }
+        }
+      },
+      "fits": {
+        "T01": {
+          "middle": {
+            "original": {
+              "threshold": 3.2014689445495605,
+              "recall": 0.7375750461359618,
+              "dice": 0.6373043783642762
+            },
+            "matched": {
+              "threshold": 3.2014689445495605,
+              "recall": 0.7375750461359618,
+              "dice": 0.6373043783642762
+            },
+            "target": 0.7375750461359618,
+            "residual": 0.0,
+            "training": [
+              "T26",
+              "T38",
+              "T39",
+              "T44",
+              "T46"
+            ],
+            "cutoffs": 494328,
+            "fitted_state_hash": "166eaca42786a3a08eab71639ee0bdfe2118d7b7333539c0ebe823a80e6cfa49",
+            "projection_max_error": {},
+            "coordinate_digest": "e8d12df23605e1043bde7606498b07de63eaebc7a3aa66cc8530b300ddd80c1c",
+            "fit_receipt": {
+              "trial": "encoder-depth-repeat",
+              "registration": "76c2b44788386103836137a3c233d631ff21387b94bb233d8a1764957f93c838",
+              "key": "fit/T28/T01/middle/10000",
+              "receipt_sha256": "15ec07405982ffd3222328c86dd2c3243b3fbacb52ab6a29f655a2301462b374",
+              "receipt_digest": "c23e32ab55bda77538f129be9f013abe2eee46653b7f98d7cc5b5e12fa3550c7"
+            },
+            "calibration_receipt": {
+              "trial": "fusion-encoder-depth-repeat",
+              "registration": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30",
+              "key": "anchor/T28/T01/middle/10000",
+              "receipt_sha256": "81bbd4b7b455881366410f3d811f28456ff406db7aad96dfb6483d3635479838",
+              "receipt_digest": "18b9f9f7ceccbe00e204ef5ad0ed1f99bddbb6449153beebb7d0c3272565c233"
+            },
+            "ranks_receipt": {
+              "trial": "fusion-encoder-depth-repeat",
+              "registration": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30",
+              "key": "percentiles/T28/T01/training/10000",
+              "receipt_sha256": "640a6c24c1ebebcd5e9410d2a043c7fb28fd511cd295e52733b005682f08a8a7",
+              "receipt_digest": "babb459e1216c8f9064fa2378ae78f54f4ca97c5ca6d403f7b3f6d201588745e"
+            }
+          },
+          "adjacent": {
+            "original": {
+              "threshold": 3.117250442504883,
+              "recall": 0.7622983677094481,
+              "dice": 0.6500024533311153
+            },
+            "matched": {
+              "threshold": 3.320000648498535,
+              "recall": 0.7375756759941947,
+              "dice": 0.6494664393167091
+            },
+            "target": 0.7375750461359618,
+            "residual": 6.298582329034019e-07,
+            "training": [
+              "T26",
+              "T38",
+              "T39",
+              "T44",
+              "T46"
+            ],
+            "cutoffs": 494650,
+            "fitted_state_hash": "a318cd0f059b019080aa0ad7d69ba5167aaa97c4b00f87a1cc007bf1aff10f3f",
+            "projection_max_error": {
+              "T26": 2.847528556060297e-06,
+              "T38": 3.1030071454551944e-06,
+              "T39": 2.777082535487807e-06,
+              "T44": 3.041893677391272e-06,
+              "T46": 2.7657037087180925e-06
+            },
+            "coordinate_digest": "e8d12df23605e1043bde7606498b07de63eaebc7a3aa66cc8530b300ddd80c1c",
+            "fit_receipt": {
+              "trial": "fusion-encoder-depth-repeat",
+              "registration": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30",
+              "key": "fit/T28/T01/adjacent/10000",
+              "receipt_sha256": "b6c9f8fbf7cedeceaebe340cb9f03bfc14566b87d047e8a12675814714f3163d",
+              "receipt_digest": "3323de5506cf2ebcb5ed31bcec020f6090c6ad3c8a0bc2f2d0f9bbc640bf0e38"
+            },
+            "calibration_receipt": {
+              "trial": "fusion-encoder-depth-repeat",
+              "registration": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30",
+              "key": "calibrate/T28/T01/adjacent/10000",
+              "receipt_sha256": "a5fc3ada3d99a4eab44c13662d93605414f7c1d61daef6e1ac32b2643c5392b1",
+              "receipt_digest": "2d88b219cf4dda164d2d1625d88450cc4edbb03b3a669b72765dad55030f73c1"
+            },
+            "ranks_receipt": {
+              "trial": "fusion-encoder-depth-repeat",
+              "registration": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30",
+              "key": "percentiles/T28/T01/training/10000",
+              "receipt_sha256": "640a6c24c1ebebcd5e9410d2a043c7fb28fd511cd295e52733b005682f08a8a7",
+              "receipt_digest": "babb459e1216c8f9064fa2378ae78f54f4ca97c5ca6d403f7b3f6d201588745e"
+            }
+          }
+        },
+        "T24": {
+          "middle": {
+            "original": {
+              "threshold": 3.0044398307800293,
+              "recall": 0.6749645174655786,
+              "dice": 0.5234735642777983
+            },
+            "matched": {
+              "threshold": 3.0044398307800293,
+              "recall": 0.6749645174655786,
+              "dice": 0.5234735642777983
+            },
+            "target": 0.6749645174655786,
+            "residual": 0.0,
+            "training": [
+              "T05",
+              "T11",
+              "T17",
+              "T38",
+              "T39",
+              "T44",
+              "T46"
+            ],
+            "cutoffs": 527841,
+            "fitted_state_hash": "00bca5d0190a49cb5a917961c76c01fa273a4c80e7f1c97402dba95fc194f882",
+            "projection_max_error": {},
+            "coordinate_digest": "3c7436d271c1f3feda3dd2dd5b512b0014973347b8b6ddd9f64150451d529f2d",
+            "fit_receipt": {
+              "trial": "encoder-depth-repeat",
+              "registration": "76c2b44788386103836137a3c233d631ff21387b94bb233d8a1764957f93c838",
+              "key": "fit/T28/T24/middle/10000",
+              "receipt_sha256": "20ff27aa60f8464e7d856717576be80ea4a34a55a6c5ad3bae4b0ed12baab88a",
+              "receipt_digest": "7900b879981511311437223d729e276d942b0fbfc22ff55a5aacdb0da414db0a"
+            },
+            "calibration_receipt": {
+              "trial": "fusion-encoder-depth-repeat",
+              "registration": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30",
+              "key": "anchor/T28/T24/middle/10000",
+              "receipt_sha256": "ff87f218e4a39f63db65b0d1203b3ec415f75e2b29b186f39b52142f7c1603b6",
+              "receipt_digest": "557e26b584c252c4681475d519b5710305a34c740059e75503b7e2beb75fd0e2"
+            },
+            "ranks_receipt": {
+              "trial": "fusion-encoder-depth-repeat",
+              "registration": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30",
+              "key": "percentiles/T28/T24/training/10000",
+              "receipt_sha256": "4d4be85ca210cccf1b0b7fb2e7bd7193d95cf71ddc00a59a6c285b43da8fb1d3",
+              "receipt_digest": "6aac4eaac0d2bc2ffa385643617322f9f52e9c3b5ceee6474131d5eb7d37246d"
+            }
+          },
+          "adjacent": {
+            "original": {
+              "threshold": 3.1779861450195312,
+              "recall": 0.6915008056233204,
+              "dice": 0.550067855017691
+            },
+            "matched": {
+              "threshold": 3.284799575805664,
+              "recall": 0.6749654475940389,
+              "dice": 0.5496893107678498
+            },
+            "target": 0.6749645174655786,
+            "residual": 9.301284602525328e-07,
+            "training": [
+              "T05",
+              "T11",
+              "T17",
+              "T38",
+              "T39",
+              "T44",
+              "T46"
+            ],
+            "cutoffs": 527739,
+            "fitted_state_hash": "eb6f85f622f8167360b71d597d9b4af62da168939f956745546178835710f044",
+            "projection_max_error": {
+              "T05": 2.297844561738316e-06,
+              "T11": 2.3571255560739246e-06,
+              "T17": 2.392090150848958e-06,
+              "T38": 2.1860715033739098e-06,
+              "T39": 2.0324240441738084e-06,
+              "T44": 1.8392553240431653e-06,
+              "T46": 1.951980046044355e-06
+            },
+            "coordinate_digest": "3c7436d271c1f3feda3dd2dd5b512b0014973347b8b6ddd9f64150451d529f2d",
+            "fit_receipt": {
+              "trial": "fusion-encoder-depth-repeat",
+              "registration": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30",
+              "key": "fit/T28/T24/adjacent/10000",
+              "receipt_sha256": "e23f1fa0eb5d398393449064874c52be4a030ef4279f902c585aa0bebb103073",
+              "receipt_digest": "fbad20ae29977d01a981f33ce402e80de7ba4f52788a43b72036c349e7088fb6"
+            },
+            "calibration_receipt": {
+              "trial": "fusion-encoder-depth-repeat",
+              "registration": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30",
+              "key": "calibrate/T28/T24/adjacent/10000",
+              "receipt_sha256": "bcb441941155c6efdf1af37d9c994a3b4c682c955c430138ab7632b11a1e09e1",
+              "receipt_digest": "281cdb21804278e79822137546dcb331f96a3adc0e1102dbccdeb86403250546"
+            },
+            "ranks_receipt": {
+              "trial": "fusion-encoder-depth-repeat",
+              "registration": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30",
+              "key": "percentiles/T28/T24/training/10000",
+              "receipt_sha256": "4d4be85ca210cccf1b0b7fb2e7bd7193d95cf71ddc00a59a6c285b43da8fb1d3",
+              "receipt_digest": "6aac4eaac0d2bc2ffa385643617322f9f52e9c3b5ceee6474131d5eb7d37246d"
+            }
+          }
+        },
+        "T32": {
+          "middle": {
+            "original": {
+              "threshold": 2.974541425704956,
+              "recall": 0.6898235809744446,
+              "dice": 0.6069481973346178
+            },
+            "matched": {
+              "threshold": 2.974541425704956,
+              "recall": 0.6898235809744446,
+              "dice": 0.6069481973346178
+            },
+            "target": 0.6898235809744446,
+            "residual": 0.0,
+            "training": [
+              "T05",
+              "T11",
+              "T17",
+              "T26",
+              "T44",
+              "T46"
+            ],
+            "cutoffs": 571460,
+            "fitted_state_hash": "7f442590e7a1769e799f1c5ba480d3e4e834e9099b4c4fff4af4f9c888e1b4a1",
+            "projection_max_error": {},
+            "coordinate_digest": "57ace20a3244568e09fd70762b6040352ea56dc86d2c8015cffc966eadf424a9",
+            "fit_receipt": {
+              "trial": "encoder-depth-repeat",
+              "registration": "76c2b44788386103836137a3c233d631ff21387b94bb233d8a1764957f93c838",
+              "key": "fit/T28/T32/middle/10000",
+              "receipt_sha256": "7805744b21128a9cb27d40b85c72c833a29753d46207d573dbdab84c0c84f193",
+              "receipt_digest": "72e9c84295d1ebecec079f88b4d2f32ddd1e81b65456e7d42b24206c2e84b65b"
+            },
+            "calibration_receipt": {
+              "trial": "fusion-encoder-depth-repeat",
+              "registration": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30",
+              "key": "anchor/T28/T32/middle/10000",
+              "receipt_sha256": "d32cbaff063ed496d780f81cb529719fa4056dcc369d326a442b37dd69f7002b",
+              "receipt_digest": "515ac81464f163974522a36050b3612bf2b9993730699940ab06f91c5af7b3fe"
+            },
+            "ranks_receipt": {
+              "trial": "fusion-encoder-depth-repeat",
+              "registration": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30",
+              "key": "percentiles/T28/T32/training/10000",
+              "receipt_sha256": "765337360ac88db11ee078305638eb6d0f30e6c8c91ed8538ab40169a0b00135",
+              "receipt_digest": "5dcd4a985d3d280b22f225ab0a1abfe3c94117e1c3c30ec5c8bd272a1b30a525"
+            }
+          },
+          "adjacent": {
+            "original": {
+              "threshold": 2.87691593170166,
+              "recall": 0.7381538609873738,
+              "dice": 0.6278914733947588
+            },
+            "matched": {
+              "threshold": 3.2163968086242676,
+              "recall": 0.6898236831769975,
+              "dice": 0.625811999859592
+            },
+            "target": 0.6898235809744446,
+            "residual": 1.0220255286519375e-07,
+            "training": [
+              "T05",
+              "T11",
+              "T17",
+              "T26",
+              "T44",
+              "T46"
+            ],
+            "cutoffs": 575492,
+            "fitted_state_hash": "1a4d6761c0ce00a9ed5a158b61b510e14a3c6635164a1e84aa4aa0a7f3f29fb7",
+            "projection_max_error": {
+              "T05": 2.140171462272633e-06,
+              "T11": 2.6598842506331266e-06,
+              "T17": 2.2363058800323188e-06,
+              "T26": 2.497692637604132e-06,
+              "T44": 2.4115254060319558e-06,
+              "T46": 2.818847326224727e-06
+            },
+            "coordinate_digest": "57ace20a3244568e09fd70762b6040352ea56dc86d2c8015cffc966eadf424a9",
+            "fit_receipt": {
+              "trial": "fusion-encoder-depth-repeat",
+              "registration": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30",
+              "key": "fit/T28/T32/adjacent/10000",
+              "receipt_sha256": "dcb5e73968a1753b61e4c4d6613330016862289e23d11054089f06b855e754f8",
+              "receipt_digest": "53dff483095a0ad8635b59a7fceaf1f80cec2b5b5e292935edd68e1f71f709ab"
+            },
+            "calibration_receipt": {
+              "trial": "fusion-encoder-depth-repeat",
+              "registration": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30",
+              "key": "calibrate/T28/T32/adjacent/10000",
+              "receipt_sha256": "88c1e01b4f5304ee13ae2d7f98117abea41a8c23d1dfc8b15866575b09b7a368",
+              "receipt_digest": "49a3eff824f953a4e586f22ac1fb89b9385479ac732c7a54ffd496ff15996cfe"
+            },
+            "ranks_receipt": {
+              "trial": "fusion-encoder-depth-repeat",
+              "registration": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30",
+              "key": "percentiles/T28/T32/training/10000",
+              "receipt_sha256": "765337360ac88db11ee078305638eb6d0f30e6c8c91ed8538ab40169a0b00135",
+              "receipt_digest": "5dcd4a985d3d280b22f225ab0a1abfe3c94117e1c3c30ec5c8bd272a1b30a525"
+            }
+          }
+        },
+        "T40": {
+          "middle": {
+            "original": {
+              "threshold": 3.412935256958008,
+              "recall": 0.6593953312463533,
+              "dice": 0.5560402396895946
+            },
+            "matched": {
+              "threshold": 3.412935256958008,
+              "recall": 0.6593953312463533,
+              "dice": 0.5560402396895946
+            },
+            "target": 0.6593953312463533,
+            "residual": 0.0,
+            "training": [
+              "T05",
+              "T11",
+              "T17",
+              "T26",
+              "T38",
+              "T39"
+            ],
+            "cutoffs": 396599,
+            "fitted_state_hash": "7b0e309e44bf7d309c73d6c41d49f27e9c6af895e815f6a18496e84a204f4ae2",
+            "projection_max_error": {},
+            "coordinate_digest": "3f9095e0f04eaacf25df2f9e1487402e8b2e1eb1891b59cec38268cf3d92ba38",
+            "fit_receipt": {
+              "trial": "encoder-depth-repeat",
+              "registration": "76c2b44788386103836137a3c233d631ff21387b94bb233d8a1764957f93c838",
+              "key": "fit/T28/T40/middle/10000",
+              "receipt_sha256": "eedd213137c6b4927b1c19170f1d41ad215242f8a7c1aa42ecc9209bd1d8fc2b",
+              "receipt_digest": "7361bb7a0dbacc2d8a5dc3c3a8374f9327ef903bd9e2c0a2048be07c0a08c3eb"
+            },
+            "calibration_receipt": {
+              "trial": "fusion-encoder-depth-repeat",
+              "registration": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30",
+              "key": "anchor/T28/T40/middle/10000",
+              "receipt_sha256": "fb449ab947f3b243fda76bb41d6633efb31a365f66d021cd8eacba36e81a7a59",
+              "receipt_digest": "914eba39877a131aa921698261df6d7f379bdc5c15861fd55e0cbd8f07c56d1d"
+            },
+            "ranks_receipt": {
+              "trial": "fusion-encoder-depth-repeat",
+              "registration": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30",
+              "key": "percentiles/T28/T40/training/10000",
+              "receipt_sha256": "b59efeb9e3629cf4ff68b3b522afb321ad149ad787ffaf0dbe4c1dfe5c9a1451",
+              "receipt_digest": "644cec79acd80c37e9198243af00e6f85de85085a5de8e1cb90dfa36495f7749"
+            }
+          },
+          "adjacent": {
+            "original": {
+              "threshold": 3.23351788520813,
+              "recall": 0.7072818613344203,
+              "dice": 0.5626983776298448
+            },
+            "matched": {
+              "threshold": 3.538355827331543,
+              "recall": 0.6593943046081843,
+              "dice": 0.5605456804585393
+            },
+            "target": 0.6593953312463533,
+            "residual": -1.0266381690327009e-06,
+            "training": [
+              "T05",
+              "T11",
+              "T17",
+              "T26",
+              "T38",
+              "T39"
+            ],
+            "cutoffs": 396531,
+            "fitted_state_hash": "9b78ce74b8aa357b420e4055aef583c4d250a65e49f6013c34316b30683e3544",
+            "projection_max_error": {
+              "T05": 2.3580650356791466e-06,
+              "T11": 2.4925212986914858e-06,
+              "T17": 2.298989581817068e-06,
+              "T26": 3.0126922858642047e-06,
+              "T38": 2.437514837083654e-06,
+              "T39": 2.413541881907122e-06
+            },
+            "coordinate_digest": "3f9095e0f04eaacf25df2f9e1487402e8b2e1eb1891b59cec38268cf3d92ba38",
+            "fit_receipt": {
+              "trial": "fusion-encoder-depth-repeat",
+              "registration": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30",
+              "key": "fit/T28/T40/adjacent/10000",
+              "receipt_sha256": "d926c5200ef0c0b9381be4be29fdb414e143362df01c9b22766e4e67c19476ff",
+              "receipt_digest": "6b0bf54c1801c8a5c97f6f052b5212a26afda4721fe82b053eb474e34a7158c2"
+            },
+            "calibration_receipt": {
+              "trial": "fusion-encoder-depth-repeat",
+              "registration": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30",
+              "key": "calibrate/T28/T40/adjacent/10000",
+              "receipt_sha256": "e4e802094577909aa385f9a1e231306c8daa6b2ff8ff4693805bb99f3a449115",
+              "receipt_digest": "b47faa374e01a33f9c83da73b412e2bb64e558d8336096b534bdda4cee421022"
+            },
+            "ranks_receipt": {
+              "trial": "fusion-encoder-depth-repeat",
+              "registration": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30",
+              "key": "percentiles/T28/T40/training/10000",
+              "receipt_sha256": "b59efeb9e3629cf4ff68b3b522afb321ad149ad787ffaf0dbe4c1dfe5c9a1451",
+              "receipt_digest": "644cec79acd80c37e9198243af00e6f85de85085a5de8e1cb90dfa36495f7749"
+            }
+          }
+        }
+      },
+      "receipt_digest": "bff35ba1158c62e0ff0c763a3fe99cc0bd236e87c9138ba5b5411b7372913cd9"
+    }
+  },
+  "controller": "e1f7905487c7a60373ddd962699d7fd8b2f3544084339c8ebca26a1650f24148",
+  "protocol": "2855de81761d0202aa9d132c6fdb99146ad6395f241227d90814d774c5584c03",
+  "sources": {
+    "refinement_design.py": "e79a4b410912eac16f9719871d789d913c9f98e799149bcb0fd1732358d2ffaa",
+    "score_review.py": "e7ef120c69b2c92873a57f7bb7b01cb758260a3284b6662422a13730924e42a7",
+    "trial_measure.py": "92423e3f4f2960c336740b8f015ee3e9b11e55f1a2bb6a4a4034cff45f641436",
+    "grid_evaluation.py": "e52ba2b95f530c1ad0a8fc580881d1336c8cda11f5ad72a6236e45e36cb383b2",
+    "map_evidence.py": "1c82f00d8ac09955e850fa279094e4bca6c16e9cd6a5fea23bd77cc42b77120f",
+    "matrix_trial.py": "9883fbe2c2aaa793fde3f4c6806273dedbe17c40064bd654bc1dc529202e3b7f",
+    "contour_decisions.py": "cbb68c5bc477b7af6637689191db02c1db5b0be58caa187890f148993966d482",
+    "head_models.py": "1268cdfccb8a92c7df47158bf2f7eb33363acb848bb706093a906be9a74c307d",
+    "head_trial.py": "9954876a9a0aa848527c15ccd34ba58ce566b20683e277345ee724667f0e5a5f",
+    "metrics.py": "a75e10f447c83a379b88b7ecf8fe2d887efd5e3e1e77b012221d376aaf486553",
+    "proposals.py": "bee6f6e7bf8f3db4338486eab3ff79d4457cc48c1e4a657e83600192c3328ff1",
+    "fusion_trial.py": "19daa7b8e0e6410f5b9c30b7cb6c0cd27e756d61e91803066ff0d083e0b5aabe",
+    "fusion_features.py": "c7cb973ada60bc5b17214d41b00517982a839683d661d5fdce7800a17fb7de04",
+    "depth_features.py": "d0dc962863012feee8a74f094207c8fcc7ff5d8986e2e71aef4c54fd1c6f80b0",
+    "refinement_trial.py": "eb403750a102f5f85bf2bcad0c50453467f9796a2b2a92387cf913e200cce080",
+    "directional_design.py": "66895656c60d7b4f9db7885c148a726b83b05f625480b65971696020f44170b2",
+    "directional_sources.py": "ba224a74d2acd2a4e67342947c3cb31bbf449c923347b88978cf087bed7c6162",
+    "directional_filter.py": "520ea7043f9d74305417863d1ef6598aab102902ed6e708554220b5a83d4c953",
+    "directional_maps.py": "c8e42594447b95f685b52f5be3a6462c6cddf621adc6327e4103d5b6b30faa7a",
+    "directional_measure.py": "74bdb0ca8d8bd13b47e7dd0dd07f1f625616986355cf1f3c2c63022ae88390f9",
+    "directional_scores.py": "bae17471581fce3d3cf578dda448b0373f5189a0dd50e77c583d902ec174b56f",
+    "directional_trial.py": "fa07af8dc7773ab513b9def52336c093d848df9e2996320fbc45a83bdb3fa25c",
+    "secondary_fusion.py": "98c731a5f1819a9c15ee8669fbad9a5badf9ed7a5dbfe36518d25571f830357e",
+    "depth_trial.py": "ff351784ad5d437834361d563f9f3a4d9420071d9876b4c97114ff999e64c1f2",
+    "data.py": "37a198085fe80e8f9161c5898b0a9cd4795f94f3ea2acaea212dfe32c2eb29e8",
+    "encoder.py": "b42f1c7c539562121bfa006b21eeafc46c5e0df6af2be2b406814e97640fc703",
+    "methods.py": "644907c94d7834c3bb2ac6d33bf6dc7f69207f9b7e5be5bc087fdbc760881557",
+    "evidence.py": "376a3753f9fa34021419d244397d966c6b7465dc8e532417dc91045f10be83de",
+    "geometry.py": "829b6af9c1620123015fd9f3c6f139aee267666e36782d2d85b19cad9d75259c",
+    "comparisons.py": "a44582429f9400b3429b0a021da63bcfb668107d681a87586d3ee9e1e4eefc77",
+    "model_state.py": "9246ca58a610a375ecd3acb7542b1d0fc7b8a6ea44128905fb867ce11e015e98"
+  }
+}

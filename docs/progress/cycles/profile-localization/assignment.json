@@ -1,0 +1,26 @@
+{
+  "response_digest": "53e0ba03a826fc6e66a4fa72055e62cff671543b38c82b5933a1e3afbfdb4d43",
+  "turn": "a12be1f4255c60dc1eb0b87315c9d8200e1a10093cb6e9cf0c1b30135dc36a57",
+  "usage": {
+    "input_tokens": 13385,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 387,
+    "reasoning_output_tokens": 10
+  },
+  "completed": "2026-12-17T15:55:58.529067+00:00",
+  "screening": "c7683365daeee5c81427b69c664a47e94e153798d22212d1e015d4646f574514",
+  "sources": {
+    "fusion-encoder-depth": "1b9881366ce4ecbb764a30df9ec56b970ab99ea65a87ff9dc9a8b3d8f5101976",
+    "fusion-encoder-depth-repeat": "bff35ba1158c62e0ff0c763a3fe99cc0bd236e87c9138ba5b5411b7372913cd9"
+  },
+  "review": {
+    "action": "compare",
+    "fit": "exact",
+    "data": "available",
+    "reason": "Spend the comparison. The registered test isolates directional propagation on frozen block 6 and addresses the signed localization question. Perpendicular, confidence-preserving shuffled, isotropic and contrast-only controls share support, confidence, mixing weight and border handling. Both frozen references remain. Verified sources support the required measurements. Each draw and held region uses only its original training fields for calibration and selection among four settings. All eight selections freeze before validation prediction. The prespecified 50% marked recall diagnostic directly addresses the realized recall mismatch that weakened the fusion evidence. Exact or interpolated endpoint measurements preserve ties and prohibit extrapolation. Frozen-cutoff results remain separate.",
+    "prediction": "Aligned propagation should strictly reduce mean paired field profile error against all six comparators on both draws without lowering equal-region Dice against block 6. Any error increase against block 6 on T44 or T46 on either draw defeats consistent field benefit.",
+    "counterexample": "Later fusion controls found matched Dice advantages over uniform of +0.000523 and −0.000555, and over shuffled weighting of +0.000616 and −0.000548. Profile error against middle rose by 0.83681 and 0.52262. T26 lost Dice twice despite recall gains. These results weaken the gating claim and justify testing directional localization independently. Coherent unrelated texture could still mislead propagation.",
+    "limitation": "Support is unmeasured until registration. An empty training choice in any fold or missing common recall support for any validation arm or field leaves the mechanism unresolved. Profile error conditions on reached sites, so reach, displacement and paired common-site sensitivity matter. Empty intersections are unavailable. Held-drawing thresholds are diagnostic only. Reused fields and incomplete drawings cannot establish anatomical precision or generalization."
+  }
+}

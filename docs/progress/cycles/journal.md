@@ -2064,3 +2064,63 @@ Measured result · [paired-draws-1](../threads/paired-draws-1.md) · [paired-dra
 Centerline minus equal-count painted support changed the mean longest omission by -88.17 nm. Dice changed +0.533 pp (+1.18% relative), precision +1.434 pp and recall +0.316 pp.
 
 With equal field weights the omission change was -77.27 nm. T40 changed +60.14 nm.
+
+<a id="directional-continuity-screen"></a>
+
+## 2026-12-17 · 15:55 UTC | Does following local tangents improve profile localization?
+
+Evidence review · [directional-continuity](../threads/directional-continuity.md) · [fusion-encoder-depth](../threads/fusion-encoder-depth.md) · [fusion-encoder-depth-repeat](../threads/fusion-encoder-depth-repeat.md) · [controls-fusion-encoder-depth](../threads/controls-fusion-encoder-depth.md) · [controls-fusion-encoder-depth-repeat](../threads/controls-fusion-encoder-depth-repeat.md) · [Source](../cycles/profile-localization/screening.json)
+
+Close the gated 6 + 9 investigation. The final deterministic decision is mask_eligible=false, mechanism=false and eligible=false. Across the two draws, Dice improved over middle by +0.01662 and +0.01867, with only 2/4 regional wins each, and over late by +0.05526 and +0.05006, with 4/4 wins each. The original T40 region gained +0.06458 and +0.11103 over middle. Its target T44 gained +0.08132 and +0.12315 over middle, yet only +0.001405 and −0.001345 over uniform. The target benefit therefore does not establish a gating advantage.
+
+Freeze the middle-block predictor and apply a directional continuity filter to its score map. Estimate local tangent orientation from the clean image using a structure tensor. Average neighboring scores along the tangent, weighted by orientation agreement, with no smoothing where orientation is unreliable. Fix scale and strength using training fields only. This tests directional propagation independently of depth fusion.
+
+Correctly aligned propagation will lower existing profile error on drawn profiles at equal marked-region recall across both draws, without sacrificing Dice against the frozen middle block.
+
+Reject if on either draw the aligned filter fails to achieve strictly lower mean field-level profile error than every control and both references at the common recall, or if its Dice falls below the middle block. Reject a claim of consistent field benefit if either T44 or T46 shows higher profile error than the middle block on either draw.
+
+<a id="directional-continuity-assignment"></a>
+
+## 2026-12-17 · 15:55 UTC | Assess the directional hypothesis
+
+Investigator · [directional-continuity](../threads/directional-continuity.md) · [fusion-encoder-depth](../threads/fusion-encoder-depth.md) · [fusion-encoder-depth-repeat](../threads/fusion-encoder-depth-repeat.md) · [controls-fusion-encoder-depth](../threads/controls-fusion-encoder-depth.md) · [controls-fusion-encoder-depth-repeat](../threads/controls-fusion-encoder-depth-repeat.md) · [Source](../cycles/profile-localization/assignment.json)
+
+Spend the comparison. The registered test isolates directional propagation on frozen block 6 and addresses the signed localization question. Perpendicular, confidence-preserving shuffled, isotropic and contrast-only controls share support, confidence, mixing weight and border handling. Both frozen references remain. Verified sources support the required measurements. Each draw and held region uses only its original training fields for calibration and selection among four settings. All eight selections freeze before validation prediction. The prespecified 50% marked recall diagnostic directly addresses the realized recall mismatch that weakened the fusion evidence. Exact or interpolated endpoint measurements preserve ties and prohibit extrapolation. Frozen-cutoff results remain separate.
+
+Aligned propagation should strictly reduce mean paired field profile error against all six comparators on both draws without lowering equal-region Dice against block 6. Any error increase against block 6 on T44 or T46 on either draw defeats consistent field benefit.
+
+Later fusion controls found matched Dice advantages over uniform of +0.000523 and −0.000555, and over shuffled weighting of +0.000616 and −0.000548. Profile error against middle rose by 0.83681 and 0.52262. T26 lost Dice twice despite recall gains. These results weaken the gating claim and justify testing directional localization independently. Coherent unrelated texture could still mislead propagation.
+
+Support is unmeasured until registration. An empty training choice in any fold or missing common recall support for any validation arm or field leaves the mechanism unresolved. Profile error conditions on reached sites, so reach, displacement and paired common-site sensitivity matter. Empty intersections are unavailable. Held-drawing thresholds are diagnostic only. Reused fields and incomplete drawings cannot establish anatomical precision or generalization.
+
+<a id="directional-continuity-registered"></a>
+
+## 2026-12-17 · 15:56 UTC | Lock both draws and every control
+
+Registration · [directional-continuity](../threads/directional-continuity.md) · [fusion-encoder-depth](../threads/fusion-encoder-depth.md) · [fusion-encoder-depth-repeat](../threads/fusion-encoder-depth-repeat.md) · [controls-fusion-encoder-depth](../threads/controls-fusion-encoder-depth.md) · [controls-fusion-encoder-depth-repeat](../threads/controls-fusion-encoder-depth-repeat.md) · [Source](../cycles/profile-localization/registrations.json)
+
+Match marked recall at 50%. Compare the aligned filter with four matched controls and both original references. Use the frozen training cutoffs for a second reading.
+
+All settings come from training fields. Predictions for both draws must finish before measurement.
+
+Existing clean images and incomplete drawings support this restricted localization test if corresponding frozen score maps can be recovered, drawn profiles can be scored consistently and recall curves overlap. Lock the recall target before evaluation. Otherwise defer pending those inputs. Independent blinded adjudication of sampled additional predictions and fresh fields are required before claiming anatomical precision or generalization.
+
+<a id="paired-draws-4-result"></a>
+
+## 2026-12-17 · 15:56 UTC | Centerline versus painted support · Draw 4
+
+Measured result · [paired-draws-4](../threads/paired-draws-4.md) · [paired-draws](../threads/paired-draws.md) · [foreground-five-nonlinear-head-grids](../threads/foreground-five-nonlinear-head-grids.md) · [five-nonlinear-head](../threads/five-nonlinear-head.md) · [Source](../experiments/paired-draws-4/results.json)
+
+Centerline minus equal-count painted support changed the mean longest omission by -54.67 nm. Dice changed +0.789 pp (+1.72% relative), precision +1.373 pp and recall +0.508 pp.
+
+With equal field weights the omission change was -45.24 nm. T40 changed +4.85 nm.
+
+<a id="paired-draws-3-result"></a>
+
+## 2026-12-17 · 15:56 UTC | Centerline versus painted support · Draw 3
+
+Measured result · [paired-draws-3](../threads/paired-draws-3.md) · [paired-draws](../threads/paired-draws.md) · [foreground-five-nonlinear-head-grids](../threads/foreground-five-nonlinear-head-grids.md) · [five-nonlinear-head](../threads/five-nonlinear-head.md) · [Source](../experiments/paired-draws-3/results.json)
+
+Centerline minus equal-count painted support changed the mean longest omission by -32.86 nm. Dice changed +1.118 pp (+2.49% relative), precision +1.190 pp and recall +1.676 pp.
+
+With equal field weights the omission change was -25.96 nm. T40 changed +16.09 nm.

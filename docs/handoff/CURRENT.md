@@ -21,16 +21,17 @@ serial cut step remains unverified.
 
 The [localization protocol](../progress/cycles/profile-localization/protocol.md)
 addresses a signed proposal after the depth controls failed. Both source
-draws reproduced their logits exactly. Eight checks covered the source
-chain, journal and admission alongside existing queue behavior. Investigator
-authorization and a complete comparison are still required.
+draws reproduced their logits exactly. The [investigator](../progress/cycles/profile-localization/assignment.json)
+approved the complete comparison. At 15:56 UTC the controller dispatched
+[directional continuity](../progress/threads/directional-continuity.md).
+The training selections, predictions and independent measurements remain pending.
 
 The [paired replication](../progress/threads/paired-draws.md) opened
 from the investigator's signed request. Two Valency searches and a
 [recorded review](../progress/cycles/paired-draws/review/review.json)
 preceded registration of five fresh training draws. All 100 fits are
-reserved. Draws 1 and 2 completed and the controller admitted 3 and 4.
-The aggregate waits for the fifth complete comparison.
+reserved. Four draws completed. The controller dispatched the fifth
+at 15:56 UTC. The aggregate waits for all five complete comparisons.
 The [training map](../progress/maps/replication-fit.md) explains the
 earlier 80.99 nm reduction in the mean longest gap and the reversal in
 T40. This replication and the seven joint classifiers address separate

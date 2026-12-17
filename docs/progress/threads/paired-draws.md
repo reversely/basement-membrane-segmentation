@@ -2,7 +2,7 @@
 
 [Research map](../research-map.md) · Classifier and optimization · [Open in the dashboard](http://127.0.0.1:8765/research?area=classifier&thread=paired-draws)
 
-**Registered** · 2 of 5 matched training draws measured. The original draw is excluded.
+**Registered** · 4 of 5 matched training draws measured. The original draw is excluded.
 
 ## What would distinguish the explanations?
 
@@ -53,6 +53,18 @@ Centerline minus equal-count painted support changed the mean longest omission b
 2026-12-17 · 15:04 UTC · Measured result · [Full entry](../cycles/journal.md#paired-draws-1-result)
 
 Centerline minus equal-count painted support changed the mean longest omission by -88.17 nm. Dice changed +0.533 pp (+1.18% relative), precision +1.434 pp and recall +0.316 pp.
+
+### Centerline versus painted support · Draw 4
+
+2026-12-17 · 15:56 UTC · Measured result · [Full entry](../cycles/journal.md#paired-draws-4-result)
+
+Centerline minus equal-count painted support changed the mean longest omission by -54.67 nm. Dice changed +0.789 pp (+1.72% relative), precision +1.373 pp and recall +0.508 pp.
+
+### Centerline versus painted support · Draw 3
+
+2026-12-17 · 15:56 UTC · Measured result · [Full entry](../cycles/journal.md#paired-draws-3-result)
+
+Centerline minus equal-count painted support changed the mean longest omission by -32.86 nm. Dice changed +1.118 pp (+2.49% relative), precision +1.190 pp and recall +1.676 pp.
 
 ## Related questions
 

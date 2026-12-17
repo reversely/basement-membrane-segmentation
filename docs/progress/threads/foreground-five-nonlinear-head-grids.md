@@ -112,6 +112,18 @@ Centerline minus equal-count painted support changed the mean longest omission b
 
 Centerline minus equal-count painted support changed the mean longest omission by -88.17 nm. Dice changed +0.533 pp (+1.18% relative), precision +1.434 pp and recall +0.316 pp.
 
+### Centerline versus painted support · Draw 4
+
+2026-12-17 · 15:56 UTC · Measured result · [Full entry](../cycles/journal.md#paired-draws-4-result)
+
+Centerline minus equal-count painted support changed the mean longest omission by -54.67 nm. Dice changed +0.789 pp (+1.72% relative), precision +1.373 pp and recall +0.508 pp.
+
+### Centerline versus painted support · Draw 3
+
+2026-12-17 · 15:56 UTC · Measured result · [Full entry](../cycles/journal.md#paired-draws-3-result)
+
+Centerline minus equal-count painted support changed the mean longest omission by -32.86 nm. Dice changed +1.118 pp (+2.49% relative), precision +1.190 pp and recall +1.676 pp.
+
 ## Related questions
 
 - [Compare centerline and uniform foreground supervision](foreground-five-nonlinear-head.md)

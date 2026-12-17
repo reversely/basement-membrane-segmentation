@@ -1,0 +1,75 @@
+{
+  "proposal": "directional-continuity",
+  "area": "representation",
+  "cycle": "profile-localization",
+  "operator": "directional-continuity",
+  "study": "inner01",
+  "search": "T28",
+  "seed_offset": 0,
+  "source_trial": "fusion-encoder-depth",
+  "draws": [
+    {
+      "trial": "fusion-encoder-depth",
+      "draw": 0,
+      "registration": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+      "outcome": "623cd2d2788b0d6f5cd1e93039b7fb1c2d61d6f4c9c089343ce2fb37871f253c"
+    },
+    {
+      "trial": "fusion-encoder-depth-repeat",
+      "draw": 10000,
+      "registration": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30",
+      "outcome": "2879ed5e984c5157bee66e63c8bc35f72656f173b3749fea2c59e8c15f4308b9"
+    }
+  ],
+  "assignment": "b80ca706fd0c61b27f04c3c63db269b67326b7203eec91f1bc8480d796ab3a63",
+  "policy": {
+    "kind": "directional-continuity",
+    "scope": "development",
+    "predecessor": "model-investigations",
+    "request": "encoder-depth-repeat",
+    "trial": "directional-continuity",
+    "reference": "middle",
+    "secondary": "adjacent",
+    "primary": "aligned",
+    "controls": [
+      "perpendicular",
+      "shuffled",
+      "isotropic",
+      "contrast"
+    ],
+    "target": 0.5,
+    "radii_nm": [
+      50,
+      100
+    ],
+    "strengths": [
+      0.5,
+      1
+    ],
+    "guard_region": "T40",
+    "threshold": "frozen-middle",
+    "admit": "signed-proposal-after-failed-fusion-controls"
+  },
+  "arms": [
+    "middle",
+    "adjacent",
+    "aligned",
+    "perpendicular",
+    "shuffled",
+    "isotropic",
+    "contrast"
+  ],
+  "primary": "aligned",
+  "reference": "middle",
+  "guard": [
+    "T44",
+    "T46"
+  ],
+  "limits": {
+    "max_fits": 0,
+    "max_cpu_hours": 8,
+    "max_seconds": 14400,
+    "max_gb": 4,
+    "max_attempts": 2
+  }
+}

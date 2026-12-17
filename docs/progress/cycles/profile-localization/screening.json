@@ -1,0 +1,141 @@
+{
+  "question": {
+    "eligible": true,
+    "plan": "66aabf36a17f18dc33d743834d0dfb0afbdb4df3b37ee51067538315764b8409",
+    "protocol": "5bdaa8b95e5cbfbd5cdab37b66b83ce375ffe908784b7bc7a26ec88561c4c6a1",
+    "request": "63f740eb89397323f269fd10cf5b17f46d0ce5266ac75601f26c577eddb8752d",
+    "parent": "encoder-depth-repeat",
+    "proposal": {
+      "action": "propose",
+      "screening": [
+        {
+          "id": "19169423",
+          "status": "included",
+          "reason": "Directly motivates membrane continuity enhancement in textured TEM. Reports no comparative outcome."
+        },
+        {
+          "id": "39365717",
+          "status": "background",
+          "reason": "High-frequency fusion is relevant to texture sensitivity but does not isolate membrane geometry."
+        },
+        {
+          "id": "37505461",
+          "status": "included",
+          "reason": "Observer experiments distinguish membrane structure from positional accuracy. The abstract is truncated."
+        },
+        {
+          "id": "22003676",
+          "status": "included",
+          "reason": "Radon-like features and multiscale context provide a concrete precedent for directional membrane detection."
+        },
+        {
+          "id": "10.1101/2023.01.24.525387v1",
+          "status": "background",
+          "reason": "Non-local correlation addresses instance splits and merges without isolating directional continuity."
+        },
+        {
+          "id": "2109.12363v1",
+          "status": "excluded",
+          "reason": "Mitochondrial hard-example learning and interframe consistency address a different target and acquisition setting."
+        },
+        {
+          "id": "1503.05430v3",
+          "status": "background",
+          "reason": "Sparse active labeling and asymmetric reconstruction costs do not establish how to interpret unmarked lung anatomy."
+        },
+        {
+          "id": "30483069",
+          "status": "included",
+          "reason": "Identifies structural failures concealed by aggregate EM segmentation metrics. The abstract is truncated."
+        },
+        {
+          "id": "30092759",
+          "status": "excluded",
+          "reason": "Joint neuronal classification requires additional structure labels and does not isolate the proposed cue."
+        },
+        {
+          "id": "2509.26585v1",
+          "status": "excluded",
+          "reason": "Automated connectome proofreading depends on prior correction data unavailable here."
+        },
+        {
+          "id": "38915491",
+          "status": "background",
+          "reason": "Sparse annotations support training in serial brain EM but do not validate incomplete drawings as evaluation references."
+        },
+        {
+          "id": "39606484",
+          "status": "excluded",
+          "reason": "Identical supplied title and abstract to the retained sparse-annotation record. Count once."
+        }
+      ],
+      "sources": [
+        "19169423",
+        "22003676",
+        "37505461",
+        "30483069"
+      ],
+      "finding": "Test whether directional continuity improves localization along drawn membrane profiles at fixed marked-region recall. TEM continuity enhancement and directional context motivate this mechanism (19169423, 22003676). Perceptual and connectivity studies motivate separate structural evaluation (37505461, 30483069). None establishes efficacy in lung TEM.",
+      "limitation": "The strongest counterevidence is that shuffled gating consistently beat contrast gating, uniform fusion nearly tied it, and adjacent-depth fusion won Dice while losing profile fidelity. T44 consistently favored adjacent depth on Dice and T46 reversed. Increased recall also accompanied worse profile error against the middle block. Geometry could reinforce coherent unrelated texture or bridge genuine gaps. Neural EM results cannot establish lung-specific scales, acceptable displacement or effect sizes. Incomplete drawings cannot distinguish unmarked anatomy from false positives.",
+      "change": "Freeze the middle-block predictor and apply a directional continuity filter to its score map. Estimate local tangent orientation from the clean image using a structure tensor. Average neighboring scores along the tangent, weighted by orientation agreement, with no smoothing where orientation is unreliable. Fix scale and strength using training fields only. This tests directional propagation independently of depth fusion.",
+      "prediction": "Correctly aligned propagation will lower existing profile error on drawn profiles at equal marked-region recall across both draws, without sacrificing Dice against the frozen middle block.",
+      "control": "Compare identical processing with perpendicular tangents, spatially shuffled orientations preserving confidence, isotropic averaging and contrast-only weighting. Match neighborhood extent and total weight. Retain frozen middle-block and adjacent-depth references. Compare threshold curves at a common prespecified recall within shared support using interpolation. Report Dice, profile error and paired field differences separately, including T44 and T46.",
+      "reject_if": "Reject if on either draw the aligned filter fails to achieve strictly lower mean field-level profile error than every control and both references at the common recall, or if its Dice falls below the middle block. Reject a claim of consistent field benefit if either T44 or T46 shows higher profile error than the middle block on either draw.",
+      "prerequisites": "Existing clean images and incomplete drawings support this restricted localization test if corresponding frozen score maps can be recovered, drawn profiles can be scored consistently and recall curves overlap. Lock the recall target before evaluation. Otherwise defer pending those inputs. Independent blinded adjudication of sampled additional predictions and fresh fields are required before claiming anatomical precision or generalization."
+    },
+    "area": "representation",
+    "search": "T28",
+    "guard": [
+      "T44",
+      "T46"
+    ],
+    "controls": {
+      "jobs": "185cbadfca8ead98ff0235768280ac9e9f66177529398d006f14320aa5a109a7",
+      "outcomes": {
+        "controls-fusion-encoder-depth": "912e9a2762c817af1d11b696183ff0eacc26b80448d4470c1e6cc179cb77dc34",
+        "controls-fusion-encoder-depth-repeat": "a569f7bb5f66683050169ed6fa8a202a5bcd1c59979d2bab3158e9e0b1530260"
+      },
+      "mask_eligible": false,
+      "mechanism": false,
+      "eligible": false
+    },
+    "report": "fa153db16372da9b2b671cdd8c9defb408592bf01d85ff97eb23750c7afe24b9",
+    "interpretation": {
+      "evidence": [
+        {
+          "trial": "controls-fusion-encoder-depth",
+          "field": "T44",
+          "control": "uniform"
+        },
+        {
+          "trial": "controls-fusion-encoder-depth-repeat",
+          "field": "T26",
+          "control": "middle"
+        }
+      ],
+      "finding": "Close the gated 6 + 9 investigation. The final deterministic decision is mask_eligible=false, mechanism=false and eligible=false. Across the two draws, Dice improved over middle by +0.01662 and +0.01867, with only 2/4 regional wins each, and over late by +0.05526 and +0.05006, with 4/4 wins each. The original T40 region gained +0.06458 and +0.11103 over middle. Its target T44 gained +0.08132 and +0.12315 over middle, yet only +0.001405 and −0.001345 over uniform. The target benefit therefore does not establish a gating advantage.",
+      "mechanism": "Mask eligibility concerns segmentation performance under the registered rules. The matched uniform comparison separately tests whether learned weighting adds value beyond combining depths. Raw Dice versus uniform changed +0.000799 and −0.000352. Matched Dice changed +0.000523 and −0.000555. Shuffling weights yielded raw gated advantages of +0.001801 and +0.000923, shrinking and reversing under matching to +0.000616 and −0.000548. T40 retained raw advantages over shuffled of +0.004574 and +0.004138, but the aggregate matched results provide no reproducible evidence for adaptive weighting.",
+      "counterexample": "T26 in T24 is the strongest repeat loss against middle. Dice fell −0.01568 then −0.03954 despite recall gains of +0.05908 and +0.04403. Precision fell −0.07231 and −0.09975. T32 also lost in both draws. Structural costs against middle persisted in P (−0.01850, −0.01643) and Err (+0.83681, +0.52262). F changed −0.00316 then +0.02864 and Q10 −0.18056 then +0.00556. Against uniform, first-draw Q10 fell −0.11042 and Err rose +0.02768. These costs undermine a general structural improvement claim.",
+      "limitation": "Absolute training-recall residuals stayed below 0.0000016. Realized validation recall still differed. Gated recall was 0.484564 and 0.481195 versus uniform 0.484242 and 0.482145, shuffled 0.484373 and 0.481568, middle 0.468689 and 0.466202, and late 0.449579 and 0.454794. Training matching does not guarantee equal validation recall. Both draws reused the same fields. Neither is independent validation, and uncertain unmarked anatomy prevents interpreting every apparent excess prediction as anatomical error.",
+      "action": "close",
+      "next_experiment": "None. Close this gating claim under the unchanged registered decision.",
+      "control": "Matched uniform fusion and shuffled weights already tested the proposed weighting mechanism.",
+      "reject_if": "The registered decision is final. No retrospective threshold or target-region exception is warranted."
+    },
+    "draws": [
+      {
+        "trial": "fusion-encoder-depth",
+        "draw": 0,
+        "registration": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+        "outcome": "623cd2d2788b0d6f5cd1e93039b7fb1c2d61d6f4c9c089343ce2fb37871f253c"
+      },
+      {
+        "trial": "fusion-encoder-depth-repeat",
+        "draw": 10000,
+        "registration": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30",
+        "outcome": "2879ed5e984c5157bee66e63c8bc35f72656f173b3749fea2c59e8c15f4308b9"
+      }
+    ]
+  },
+  "completed": "2026-12-17T15:55:32.897618+00:00"
+}
