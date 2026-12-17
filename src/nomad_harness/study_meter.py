@@ -113,6 +113,10 @@ def forecast(profile):
                 if phase == 'inner':
                     components.append(_times(high['observe'],marked/len(BASES)))
                 if phase == 'confirmation':
+                    # A transformed challenger can require its own recalibration
+                    # and inference after fitting its head. Hold a full measured
+                    # split for that work across the two members of each pair.
+                    components.append(_times(_sum(components),0.5))
                     components.append(high['infer'])
                 tasks.append(dict(cost=_sum(components)))
         protected[phase] = _envelope(tasks)

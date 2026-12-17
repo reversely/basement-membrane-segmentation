@@ -100,8 +100,14 @@ class Queue:
                         (key, comparison, job, role, field))
 
     def _admit(self, name, search, phase, authorization, jobs):
-        if not name or search not in GROUPS or not authorization or not jobs:
+        batch = authorization.get('batch') if isinstance(authorization, dict) else None
+        if not name or search not in GROUPS or not authorization or not (jobs or batch):
             raise ValueError('Empty or unscoped comparison')
+        if batch and (not isinstance(batch,dict) or phase not in ('adaptive','confirmation')
+                      or any(item['search'] != search or item['fold'] not in set(GROUPS)-{search}
+                             or item['field'] not in MARKED or MARKED[item['field']]['group'] != item['fold']
+                             for item in batch.values())):
+            raise ValueError('Unmatched private observation batch')
         registered = dict(search=search, phase=phase, authorization=authorization, jobs=jobs)
         prior = self.db.execute('SELECT identity FROM comparisons WHERE id=?', (name,)).fetchone()
         if prior:
@@ -116,7 +122,7 @@ class Queue:
         self.db.execute("INSERT INTO comparisons VALUES(?,?,?,?,?,'running',NULL,NULL)",
                         (name, search, phase, canonical(registered), digest(registered)))
         pairs = set()
-        for job in jobs:
+        for job in sorted(jobs,key=lambda v:bool(v['reuse'])):
             split = Split(**job['split'])
             recipe = Procedure(**job['procedure'])
             method = job['method']
@@ -130,11 +136,19 @@ class Queue:
                 if (not split.accepts_frozen(original['split']) or original['procedure'] != recipe.head.record()
                         or original['build'] != job['build'] or original['revision'] != job['revision']):
                     raise ValueError('Mismatched map parent')
-                self.result(job['reuse'], 'fit')
+                if not self.db.execute('SELECT 1 FROM procedures WHERE comparison=? AND job=?',
+                                       (name, job['reuse'])).fetchone():
+                    self.result(job['reuse'], 'fit')
             self.db.execute("INSERT INTO jobs(key,phase,search,fold,method,seed_offset,state) "
                             "VALUES(?,?,?,?,?,?,'queued')", (key, phase, search, split.fold, method, split.offset))
             self.db.execute('INSERT INTO procedures VALUES(?,?,?,?)', (key, name, canonical(job), digest(job)))
-            self._step(name, key, 'calibrate' if job['reuse'] else 'fit')
+            if not job['reuse']:
+                self._step(name, key, 'fit')
+            elif self.db.execute("SELECT 1 FROM steps WHERE job=? AND role='fit' AND state='committed'",
+                                 (job['reuse'],)).fetchone():
+                self._step(name, key, 'calibrate')
+        if not jobs:
+            self._batch(name,batch)
         self._event(name, 'admitted', dict(authorization=digest(registered), jobs=len(jobs)))
         return True
 
@@ -181,6 +195,32 @@ class Queue:
             field = row['field']
             grouped.setdefault(MARKED[field]['group'], {})[field] = _record(row['result'], row['result_hash'])
         return grouped
+
+    def _batch(self, name, batch):
+        self.db.execute("UPDATE comparisons SET state='assessing' WHERE id=?", (name,))
+        for key in sorted(batch):
+            self._step(name,None,'inspect',key)
+        self._event(name,'field checks',dict(count=len(batch),tasks=digest(batch)))
+
+    def inspections(self, name):
+        rows = self.db.execute("SELECT field,result,result_hash FROM steps WHERE comparison=? "
+                               "AND role='inspect' AND state='committed' ORDER BY field", (name,))
+        return {field:_record(payload,key) for field,payload,key in rows}
+
+    def _inspect(self, lease, result):
+        name, field = lease['comparison'], lease['field']
+        task = self.authorization(name)['authorization']['batch'][field]
+        if (result['task'] != digest(task) or result['comparison'] != name
+                or result['search'] != task['search'] or result['field'] != task['field']):
+            raise ValueError('Returned observation outside its lease')
+        if not self.db.execute("SELECT 1 FROM steps WHERE comparison=? AND role='inspect' "
+                               "AND state!='committed'", (name,)).fetchone():
+            self._step(name,None,'assess')
+
+    def _dependents(self, name, key):
+        for spec in self.authorization(name)['jobs']:
+            if spec['reuse'] == key:
+                yield identity(Split(**spec['split']),spec['method'])
 
     def _matches(self, lease):
         return bool(self.db.execute("""
@@ -235,7 +275,9 @@ class Queue:
         self._event(comparison, 'barrier', dict(incomplete='blocked' in states))
         request = self.authorization(comparison)
         auth = request['authorization']
-        if 'blocked' not in states and isinstance(auth,dict) and auth.get('evaluator') in ('native','timing'):
+        if 'blocked' not in states and isinstance(auth,dict) and auth.get('batch'):
+            self._batch(comparison,auth['batch'])
+        elif 'blocked' not in states and isinstance(auth,dict) and auth.get('evaluator') in ('native','timing'):
             splits = {(v['split']['fold'],v['method']) for v in request['jobs']}
             scope = set(GROUPS) - {request['search']}
             if auth['evaluator'] == 'timing':
@@ -290,6 +332,8 @@ class Queue:
                 raise ValueError('Different model returned by fit')
             for field in split.targets:
                 self._step(name, key, 'infer', field)
+            for dependent in self._dependents(name,key):
+                self._step(name,dependent,'calibrate')
         elif role == 'infer':
             if (result['field'] != lease['field'] or result['probe'] != 'original'
                     or result['fit'] != self.fit(key)['receipt']):
@@ -320,6 +364,8 @@ class Queue:
                         dict(id=lease['id'], attempt=lease['attempt'], result=digest(result), cost=cost))
             if lease['role'] == 'observe':
                 self._observed(lease, result)
+            elif lease['role'] == 'inspect':
+                self._inspect(lease, result)
             elif lease['role'] != 'assess':
                 self._advance(lease, result)
             else:
@@ -358,14 +404,17 @@ class Queue:
             self.db.execute("INSERT INTO events(at,kind,detail) VALUES(?,'job_failure',?)",
                             (time.time(), canonical(dict(key=lease['id'], reason=reason, next=state))))
             if state == 'blocked':
-                if lease['role'] == 'observe':
+                if lease['role'] in ('observe','inspect'):
                     self.db.execute("UPDATE steps SET state='cancelled' WHERE comparison=? "
-                                    "AND role='observe' AND state='queued'", (lease['comparison'],))
+                                    "AND role=? AND state='queued'", (lease['comparison'],lease['role']))
                     self._step(lease['comparison'], None, 'assess')
                 elif not lease['job']:
                     self.db.execute("UPDATE comparisons SET state='blocked' WHERE id=?", (lease['comparison'],))
                 else:
                     self.db.execute("UPDATE jobs SET state='blocked',token=NULL WHERE key=?", (lease['job'],))
+                    if lease['role']=='fit':
+                        for dependent in self._dependents(lease['comparison'],lease['job']):
+                            self.db.execute("UPDATE jobs SET state='blocked' WHERE key=?", (dependent,))
                     self.db.execute("UPDATE steps SET state='cancelled' WHERE job=? AND state='queued'",
                                     (lease['job'],))
                     self._barrier(lease['comparison'])

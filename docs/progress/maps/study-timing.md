@@ -4,6 +4,24 @@
 
 ## The observed workload
 
+### Current launch
+
+The [second timing receipt](../../../artifacts/reports/measurement/d82a3c178c1446b62b80d216b0804e0735a99b154e1e8c6821b061a4de6dd2be.json)
+uses the build with private inspection leases. All 17 roles used 405.68
+wall seconds and 365.48 CPU seconds. Provisioning took 5.45 more wall
+seconds. The repeat image now had cached tokens. The maximum inference
+time fell from 81.80 to 20.73 seconds. A cache miss can still cost more.
+
+The current reserve covers **145 fits, 10.19 elapsed hours, 9.39 CPU
+hours and 60.12 GB**. It includes another measured split per pair for
+the possibility of recalibrating a transformed challenger after fitting
+its head. That allowance adds zero training fits. The optional final
+procedure already has its own reserve. The 120 additional development
+fits and map experiments draw from the remaining capacity. The projection
+is for protected work alone and is not a completion time.
+
+### Earlier timing comparison
+
 The first attached run on 17 December 2026 used all four benchmark methods. It excluded T28, trained on the seven marked fields outside T28 and T24, and held out the T24 pair. T26 has the drawing. T25 is a registered repeat view. The meter chooses the largest training partition with one marked target and a repeat, breaking ties by stable region identifiers. It never chooses a field on the basis of model quality.
 
 The 17 measured roles used 427.58 elapsed seconds and 531.13 CPU seconds in total. Provisioning took another 5.06 seconds. The first encoder inference on T25 included extraction of previously uncached tokens. The four masks, repeat comparisons, mechanism diagnostics and review products remain in the local timing ledger. Only timings, content identities and resource counters enter the projection. No timing prediction can enter selection.

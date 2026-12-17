@@ -1,0 +1,388 @@
+{
+  "comparison": "measurement",
+  "fold": "T24",
+  "identity": "d82a3c178c1446b62b80d216b0804e0735a99b154e1e8c6821b061a4de6dd2be",
+  "provision": {
+    "accelerator_seconds": 0.0,
+    "agent_tokens": 0,
+    "cpu_seconds": 3.84375,
+    "storage_bytes": 0,
+    "wall_seconds": 5.454697899996972
+  },
+  "receipt": "31bbf2df5d863987de631437d85f133a5b0052e2bbaca59f1e3e53fb136aa61b",
+  "samples": [
+    {
+      "cost": {
+        "accelerator_seconds": 0.0,
+        "agent_tokens": 0,
+        "cpu_seconds": 5.921875,
+        "storage_bytes": 15374823,
+        "wall_seconds": 6.7793943881988525
+      },
+      "field": null,
+      "id": "inner/T28/T24/E/0/evaluate",
+      "method": "E",
+      "product": "703919bb1f8e49d45dc2b6bdbe0970957426bc6a73f0743a996ade9762f108ea",
+      "role": "evaluate",
+      "worker": null
+    },
+    {
+      "cost": {
+        "accelerator_seconds": 0.0,
+        "agent_tokens": 0,
+        "cpu_seconds": 44.484375,
+        "storage_bytes": 117464959,
+        "wall_seconds": 59.572171688079834
+      },
+      "field": null,
+      "id": "inner/T28/T24/E/0/fit",
+      "method": "E",
+      "product": "462d9dc47ab2155c79f521404cd0b32b29856707e20bf2216324abe7b0c7934f",
+      "role": "fit",
+      "worker": {
+        "blas_threads": 16,
+        "cpu_seconds": 33.40625,
+        "input_bytes": 407553633,
+        "output_bytes": 117451412,
+        "returncode": 0,
+        "role": "fit",
+        "wall_seconds": 47.43232109999735,
+        "worker_seconds": 46.7438883
+      }
+    },
+    {
+      "cost": {
+        "accelerator_seconds": 0.0,
+        "agent_tokens": 0,
+        "cpu_seconds": 8.78125,
+        "storage_bytes": 20986531,
+        "wall_seconds": 10.679830074310303
+      },
+      "field": "T25",
+      "id": "inner/T28/T24/E/0/infer/T25",
+      "method": "E",
+      "product": "6013d02f5808985f7f062946107c7c9c97391a093203bf1649ce2e73a23ef8e8",
+      "role": "infer",
+      "worker": {
+        "blas_threads": 16,
+        "cpu_seconds": 6.171875,
+        "input_bytes": 53971493,
+        "output_bytes": 20971912,
+        "returncode": 0,
+        "role": "infer",
+        "wall_seconds": 6.8556715000013355,
+        "worker_seconds": 6.6509262
+      }
+    },
+    {
+      "cost": {
+        "accelerator_seconds": 0.0,
+        "agent_tokens": 0,
+        "cpu_seconds": 8.875,
+        "storage_bytes": 20986522,
+        "wall_seconds": 10.177294969558716
+      },
+      "field": "T26",
+      "id": "inner/T28/T24/E/0/infer/T26",
+      "method": "E",
+      "product": "029ff6654e431c956836b96b3dc2726737bbc5a3f475600593ce3a80dd01eb04",
+      "role": "infer",
+      "worker": {
+        "blas_threads": 16,
+        "cpu_seconds": 6.0,
+        "input_bytes": 53971493,
+        "output_bytes": 20971912,
+        "returncode": 0,
+        "role": "infer",
+        "wall_seconds": 6.510982399999193,
+        "worker_seconds": 6.2624793
+      }
+    },
+    {
+      "cost": {
+        "accelerator_seconds": 0.0,
+        "agent_tokens": 0,
+        "cpu_seconds": 7.234375,
+        "storage_bytes": 15611010,
+        "wall_seconds": 8.414208889007568
+      },
+      "field": null,
+      "id": "inner/T28/T24/L/0/evaluate",
+      "method": "L",
+      "product": "f2df7f3cf751ed0839531cb7fcdc6c78835d1d1d465b04509c5d68f92f9c0527",
+      "role": "evaluate",
+      "worker": null
+    },
+    {
+      "cost": {
+        "accelerator_seconds": 0.0,
+        "agent_tokens": 0,
+        "cpu_seconds": 34.640625,
+        "storage_bytes": 117454624,
+        "wall_seconds": 36.76634454727173
+      },
+      "field": null,
+      "id": "inner/T28/T24/L/0/fit",
+      "method": "L",
+      "product": "e6083f6a928a116580906952f8d563f76a6f425446fcf3bb2f97c42647d14a59",
+      "role": "fit",
+      "worker": {
+        "blas_threads": 16,
+        "cpu_seconds": 24.328125,
+        "input_bytes": 59187937,
+        "output_bytes": 117442316,
+        "returncode": 0,
+        "role": "fit",
+        "wall_seconds": 25.564308000000892,
+        "worker_seconds": 25.1627634
+      }
+    },
+    {
+      "cost": {
+        "accelerator_seconds": 0.0,
+        "agent_tokens": 0,
+        "cpu_seconds": 11.25,
+        "storage_bytes": 20985109,
+        "wall_seconds": 12.85196304321289
+      },
+      "field": "T25",
+      "id": "inner/T28/T24/L/0/infer/T25",
+      "method": "L",
+      "product": "5c1073c2254374cf32fc7910ff8b0b6a2a92fd29136a1eeed7fa2f4fbf2b52f7",
+      "role": "infer",
+      "worker": {
+        "blas_threads": 16,
+        "cpu_seconds": 8.203125,
+        "input_bytes": 4195869,
+        "output_bytes": 20971912,
+        "returncode": 0,
+        "role": "infer",
+        "wall_seconds": 8.642483899999206,
+        "worker_seconds": 8.4174561
+      }
+    },
+    {
+      "cost": {
+        "accelerator_seconds": 0.0,
+        "agent_tokens": 0,
+        "cpu_seconds": 11.078125,
+        "storage_bytes": 20985109,
+        "wall_seconds": 12.565877199172974
+      },
+      "field": "T26",
+      "id": "inner/T28/T24/L/0/infer/T26",
+      "method": "L",
+      "product": "fb430fb6a468c6c63e2fb027f84675af8583fbc75b5ddc7609d390652a7d8736",
+      "role": "infer",
+      "worker": {
+        "blas_threads": 16,
+        "cpu_seconds": 8.03125,
+        "input_bytes": 4195869,
+        "output_bytes": 20971912,
+        "returncode": 0,
+        "role": "infer",
+        "wall_seconds": 8.522984999999608,
+        "worker_seconds": 8.3221094
+      }
+    },
+    {
+      "cost": {
+        "accelerator_seconds": 0.0,
+        "agent_tokens": 0,
+        "cpu_seconds": 7.09375,
+        "storage_bytes": 15392518,
+        "wall_seconds": 8.721848726272583
+      },
+      "field": null,
+      "id": "inner/T28/T24/W+E/0/evaluate",
+      "method": "W+E",
+      "product": "b35e21bbcc2b317193deeb8e98fd4043836c3054061555b65fbee9f9a32b53be",
+      "role": "evaluate",
+      "worker": null
+    },
+    {
+      "cost": {
+        "accelerator_seconds": 0.0,
+        "agent_tokens": 0,
+        "cpu_seconds": 71.46875,
+        "storage_bytes": 117465189,
+        "wall_seconds": 66.80820775032043
+      },
+      "field": null,
+      "id": "inner/T28/T24/W+E/0/fit",
+      "method": "W+E",
+      "product": "9ddbee2d3fff2ef94a73a2f9b3ffce4af02f19d8033cd160d9ea619452c32811",
+      "role": "fit",
+      "worker": {
+        "blas_threads": 16,
+        "cpu_seconds": 58.109375,
+        "input_bytes": 407553635,
+        "output_bytes": 117451628,
+        "returncode": 0,
+        "role": "fit",
+        "wall_seconds": 51.81896340000094,
+        "worker_seconds": 51.0122913
+      }
+    },
+    {
+      "cost": {
+        "accelerator_seconds": 0.0,
+        "agent_tokens": 0,
+        "cpu_seconds": 12.859375,
+        "storage_bytes": 20986547,
+        "wall_seconds": 15.003185749053955
+      },
+      "field": "T25",
+      "id": "inner/T28/T24/W+E/0/infer/T25",
+      "method": "W+E",
+      "product": "906d5708324dde34ebf8c82de764144ca57a8857a4218bc11dabe6e7515f82fd",
+      "role": "infer",
+      "worker": {
+        "blas_threads": 16,
+        "cpu_seconds": 9.453125,
+        "input_bytes": 53971711,
+        "output_bytes": 20971912,
+        "returncode": 0,
+        "role": "infer",
+        "wall_seconds": 10.248086300001887,
+        "worker_seconds": 9.9702342
+      }
+    },
+    {
+      "cost": {
+        "accelerator_seconds": 0.0,
+        "agent_tokens": 0,
+        "cpu_seconds": 17.78125,
+        "storage_bytes": 37763970,
+        "wall_seconds": 20.734516382217407
+      },
+      "field": "T26",
+      "id": "inner/T28/T24/W+E/0/infer/T26",
+      "method": "W+E",
+      "product": "3fb43991d61f99d626f7fbf83e584cecf206fd6816ff34d34a788eb9ddd8d18d",
+      "role": "infer",
+      "worker": {
+        "blas_threads": 16,
+        "cpu_seconds": 14.078125,
+        "input_bytes": 53971710,
+        "output_bytes": 37749256,
+        "returncode": 0,
+        "role": "infer",
+        "wall_seconds": 15.379449300002307,
+        "worker_seconds": 15.026823
+      }
+    },
+    {
+      "cost": {
+        "accelerator_seconds": 0.0,
+        "agent_tokens": 0,
+        "cpu_seconds": 7.71875,
+        "storage_bytes": 15682862,
+        "wall_seconds": 9.065091371536255
+      },
+      "field": null,
+      "id": "inner/T28/T24/W/0/evaluate",
+      "method": "W",
+      "product": "c5fd29fde4455d4941a7ef4e202db650bd26fcfa53f13287952e792fbad74987",
+      "role": "evaluate",
+      "worker": null
+    },
+    {
+      "cost": {
+        "accelerator_seconds": 0.0,
+        "agent_tokens": 0,
+        "cpu_seconds": 54.5625,
+        "storage_bytes": 117454719,
+        "wall_seconds": 59.15254235267639
+      },
+      "field": null,
+      "id": "inner/T28/T24/W/0/fit",
+      "method": "W",
+      "product": "052ade8e3f74f5879a986682d3dc322ec89889873eebaa45466b0beade334784",
+      "role": "fit",
+      "worker": {
+        "blas_threads": 16,
+        "cpu_seconds": 43.796875,
+        "input_bytes": 59187937,
+        "output_bytes": 117442412,
+        "returncode": 0,
+        "role": "fit",
+        "wall_seconds": 47.14136959999814,
+        "worker_seconds": 46.5770411
+      }
+    },
+    {
+      "cost": {
+        "accelerator_seconds": 0.0,
+        "agent_tokens": 0,
+        "cpu_seconds": 12.65625,
+        "storage_bytes": 20985111,
+        "wall_seconds": 14.529954433441162
+      },
+      "field": "T25",
+      "id": "inner/T28/T24/W/0/infer/T25",
+      "method": "W",
+      "product": "44d605d2eb7ee0f48d32b95815bae1215b9ec96e137a8735ab55238704ce7556",
+      "role": "infer",
+      "worker": {
+        "blas_threads": 16,
+        "cpu_seconds": 9.328125,
+        "input_bytes": 4195965,
+        "output_bytes": 20971912,
+        "returncode": 0,
+        "role": "infer",
+        "wall_seconds": 10.042756799997733,
+        "worker_seconds": 9.8125909
+      }
+    },
+    {
+      "cost": {
+        "accelerator_seconds": 0.0,
+        "agent_tokens": 0,
+        "cpu_seconds": 13.0,
+        "storage_bytes": 20985107,
+        "wall_seconds": 15.030641555786133
+      },
+      "field": "T26",
+      "id": "inner/T28/T24/W/0/infer/T26",
+      "method": "W",
+      "product": "1d7f14d469c73684dba274a91ea8e06f84e90604528ff8a4b752f3a2c0b443a1",
+      "role": "infer",
+      "worker": {
+        "blas_threads": 16,
+        "cpu_seconds": 9.71875,
+        "input_bytes": 4195965,
+        "output_bytes": 20971912,
+        "returncode": 0,
+        "role": "infer",
+        "wall_seconds": 10.624488599998585,
+        "worker_seconds": 10.3972621
+      }
+    },
+    {
+      "cost": {
+        "accelerator_seconds": 0.0,
+        "agent_tokens": 0,
+        "cpu_seconds": 36.078125,
+        "storage_bytes": 5233654,
+        "wall_seconds": 38.830769777297974
+      },
+      "field": "T26",
+      "id": "measurement/observe/T26",
+      "method": null,
+      "product": "8a119429893bf385933b474972d8e98fd55dab974f89302423325ce55aac2211",
+      "role": "observe",
+      "worker": null
+    }
+  ],
+  "search": "T28",
+  "train_fields": [
+    "T05",
+    "T11",
+    "T17",
+    "T38",
+    "T39",
+    "T44",
+    "T46"
+  ]
+}

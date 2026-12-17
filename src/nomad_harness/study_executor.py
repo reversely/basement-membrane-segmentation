@@ -13,6 +13,10 @@ def execute(root, config, request, runtime, observe):
     if request['role'] == 'observe':
         from .study_assessment import observation
         return observation(config, root, **request['arguments'])
+    if request['role'] == 'inspect':
+        from .study_inspection import execute as inspect
+        return inspect(config,root,request,runtime=runtime,observe=observe,
+                       progress=lambda *v:print('Feature extraction', *v, flush=True))
     from .study_dispatch import execute as numerical
     return numerical(config, root, request, runtime=runtime, observe=observe,
                      progress=lambda *v:print('Feature extraction', *v, flush=True))

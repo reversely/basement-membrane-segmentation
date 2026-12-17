@@ -203,13 +203,38 @@ def train(root, procedure, revision, calibrate_only):
     write('threshold', np.float64(metrics.calibrate(scores, labels, groups)))
 
 
+def profile(root, procedure, revision):
+    """Exercise the registered transformation on one clean field without fitting a head."""
+    started = time.perf_counter()
+    plane = root/'input.npz'
+    if procedure != procedure.head:
+        model = read_state(root,procedure.head)
+        predict(procedure,model,plane,revision,False)
+    else:
+        image,pitch,_,grids,_ = planes(plane,procedure,False)
+        if procedure.branch:
+            values = native(procedure,image,pitch,revision)
+            if procedure.method == 'N':
+                reference = read_state(root,Procedure('W'))
+                rows, matrix = values.reshape(-1,capacity.NATIVE),capacity.projection()
+                for i in range(0,len(rows),capacity.ROWS):
+                    channels = capacity._expand(rows[i:i+capacity.ROWS],reference.scaler,matrix)
+                    if channels.shape[1] != procedure.width or not np.isfinite(channels).all():
+                        raise ValueError('Changed expansion channels')
+        elif not grids:
+            raise ValueError('Missing profiled representation')
+    write('seconds',np.float64(time.perf_counter()-started))
+
+
 def execute(root, request):
     procedure = Procedure(**request['procedure'])
     revision = None
     if request['revision']:
         import candidate as revision
     role = request['role']
-    if role in ('fit', 'calibrate'):
+    if role == 'profile':
+        profile(root,procedure,revision)
+    elif role in ('fit', 'calibrate'):
         train(root, procedure, revision, role == 'calibrate')
     elif role == 'infer':
         model = read_state(root, procedure)
