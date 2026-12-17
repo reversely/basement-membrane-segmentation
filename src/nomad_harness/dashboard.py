@@ -466,12 +466,14 @@ class Handler(BaseHTTPRequestHandler):
                          '/research': 'research.html', '/research.js': 'research.js',
                          '/research.css': 'research.css',
                          '/overview.js': 'overview.js', '/overview.css': 'overview.css',
-                         '/app.js': 'app.js', '/style.css': 'style.css'}
+                         '/app.js': 'app.js', '/style.css': 'style.css',
+                         '/instrument-sans.woff2': 'instrument-sans.woff2'}
                 if request.path not in files:
                     self.send_error(404)
                     return
                 name = files[request.path]
-                mime = {'html': 'text/html', 'js': 'text/javascript', 'css': 'text/css'}[name.rsplit('.', 1)[-1]]
+                types = {'html': 'text/html', 'js': 'text/javascript', 'css': 'text/css', 'woff2': 'font/woff2'}
+                mime = types[name.rsplit('.', 1)[-1]]
                 self.respond((PROJECT / 'web' / name).read_bytes(), mime)
         except PermissionError as exc:
             self.respond(json.dumps({'error': str(exc)}).encode(), 'application/json', 403)
