@@ -73,11 +73,11 @@ follow-ups from the already released `native02` outer scores.
 
 | Family | Existing pieces | Missing integration |
 |---|---|---|
-| D · Directional support | Native W-no500 and [along/transverse ellipse operators](../progress/maps/directional-support.md) with tested tensor orientation | Stage the removal probe and require a recurring trade-off before refitting both directions |
-| B: brightness | Local/global channels, matched W and W+E refits and frozen half-contrast probes | Integrate eligible follow-ups into the study scheduler |
+| D · Directional support | [Removal and orientation eligibility](../progress/maps/native-triggers.md) and [ellipse operators](../progress/maps/directional-support.md) | Verify a recurring removal trade-off on eligible fits before orientation training |
+| B · Brightness | [Rank-loss evidence](../progress/maps/native-triggers.md), matched local and global channels for W and W+E and frozen half-contrast probes | Bind each signed authorization to the prospective study scheduler |
 | S · Sampling | Area averaging, identity and round-trip probes and [fixed-pitch refit operator](../progress/maps/pitch-control.md) | Authorize both arms only after grid-specific losses in two distinct regions. None qualified in the earlier probe |
-| G: encoder grid | 7/14-pixel shifts, replay, conditional extraction and calibrated overlap evaluation | Integrate actions and finalist selection into isolated prospective searches |
-| N · Feature count | Alignment discriminator and [384-channel matched expansion](../progress/maps/capacity-control.md) with verified native replay | Include retrieval reversals and bind private split authorization to the trigger |
+| G · Encoder grid | [Retrieval, geometry and displacement checks](../progress/maps/encoder-triggers.md), 7/14-pixel shifts and conditional overlap | Integrate signed actions and finalist selection into prospective searches |
+| N · Feature count | [Survival and recurrence policy](../progress/maps/encoder-triggers.md) and [384-channel expansion](../progress/maps/capacity-control.md) | No recorded positive recurrence. Bind the matched refit only on eligible evidence |
 | M: placement | Training-calibrated smoothing and conditional placement checks | Integrate the completed Q10 and placement evidence into scheduling |
 | T · Tracing | Label-free proposals, per-interval loss stages, tensor additions and [both trigger paths](../progress/maps/review-triggers.md) | Bind the field-specific authorization to its private search |
 | V · Ranking | Sealed proposal pool, chain-diverse ordering, suppression and [paired replay](../progress/maps/review-triggers.md) at Q5/Q10/Q20 | Route the verified stage losses through the private scheduler |

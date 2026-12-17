@@ -9,6 +9,14 @@ preserves physical sample positions, and [feature count](../progress/maps/capaci
 matches all 384 learned channels with a fixed nonlinear expansion. Tests
 cover the operator interfaces and the specified inputs. None of the
 three has a new adaptive efficacy estimate.
+The [brightness and direction replay](../progress/maps/native-triggers.md)
+found recurring native rank losses in all five separate searches. With
+T01 excluded the verified direction loss persisted in T32 alone. It
+permits an image probe. A removal refit requires a second region.
+The [encoder replay](../progress/maps/encoder-triggers.md) recovered
+two grid questions. With T28 excluded both shifts reduced route preference
+near seams in T32, permitting overlapping cores. No recorded search met
+the training rule for a matched nonlinear expansion.
 The [tracing and ranking replay](../progress/maps/review-triggers.md)
 recovered 255 added tensor proposals for E with T24 excluded. Ten-slot
 retrieval tied, twenty-slot retrieval improved by 3.125 points and
