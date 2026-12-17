@@ -1,0 +1,25 @@
+{
+  "registration": "abb47d742f58c86af5145cbd5f13833d773c31b9635040893e2c2b77f508a69e",
+  "outcome": "444e4372493a43c6b810764b021e6b220ebd927e3f654afe33a04a9efd6c488d",
+  "packet": "e0707a3995f9666ba22efe78781e999a10a7b2f86422b6b04e50462a7ca5a31e",
+  "prior": "788e2df8bb9fc0d8652d93121da105fd7cedd6062c57a8dc7240b54ceddbb5e5",
+  "review": {
+    "finding": "The fold-specific training recall targets for T01, T24, T28, T32 and T40 were 0.778177, 0.720838, 0.735219, 0.745587 and 0.754068. Absolute residuals were at most 0.00000109 for identity and 0.00000071 for tanh, and zero for refit. Despite this close matching, validation recall fell by 0.02961 against identity and 0.01940 against refit, while precision rose by 0.04262 and 0.06039. Mean Dice improved by 0.00317 and 0.01825 respectively, with three and four regional wins.",
+    "counterexample": "T24 gained 0.03041 Dice and 0.03442 recall against identity, yet omissions increased by 139.1 nm. Higher recall alone cannot explain continuity. T28 and T40 lost 0.02341 and 0.01487 Dice against identity, with omissions increasing by 212.5 and 127.1 nm.",
+    "interpretation": "The fixed support decision remains positive because both registered mean Dice gains exceeded zero. This diagnostic cannot select a new benchmark winner. The original nonlinear discrimination mechanism remains unresolved because training recall matching failed to transfer. Selectivity remains plausible. Equal-area route preference improved by 0.01625 and 0.01441, and faint reach by 0.00205 and 0.01512 against identity and refit respectively. These threshold-invariant improvements suggest some ranking benefit. However, mean omissions increased by 145.3 and 67.9 nm respectively, rejecting the continuity-preserving interpretation.",
+    "method": "retain",
+    "next_experiment": "Retain the screened proposal unchanged as a prospective hypothesis. Persistent omissions justify testing whether direct centerline supervision helps. Add unit-weight 1 − mean(p over S) to tanh training, using existing training-drawing skeletons only and skipping empty skeletons. Fixed skeletons may penalize valid displaced routes or encourage excess foreground.",
+    "control": "Pair against zero-weight tanh with identical clean inputs, folds, initialization, sampling, optimizer, updates and decision protocol. Retain the fresh logistic refit comparator.",
+    "reject_if": "Reject if mean omissions fail to decrease against zero-weight tanh, faint reach or route preference worsens, or mean validation Dice fails to improve strictly against both zero-weight tanh and refit."
+  },
+  "response_digest": "2b3446372a196e842ff265e81f27825abb7532bd50acb3387838a8f1bc699476",
+  "turn": "f6926a4b2266ae429ef4c840332ad0544c77f6247b207b44435792b3c47610ab",
+  "usage": {
+    "input_tokens": 12950,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 540,
+    "reasoning_output_tokens": 27
+  },
+  "completed": "2026-12-17T06:34:35.374917+00:00"
+}

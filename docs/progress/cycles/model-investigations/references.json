@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "scope": "fixed-exploratory",
+  "reference": "cofi",
+  "area": "prompting",
+  "study": "overlap01",
+  "original": ["2.3", "2.4"],
+  "observation": ["omission_nm", "F", "R", "P"],
+  "filters": {"min_area": 1000, "threshold": 0.5, "extent_threshold": 0.8, "minimum_axis": 275, "condition": "or"},
+  "searches": 2,
+  "hits_per_search": 6,
+  "review": {
+    "turns": 6,
+    "attempts_per_review": 2,
+    "max_output_tokens": 3000,
+    "max_input_tokens": 19000,
+    "max_response_chars": 11500,
+    "turn_seconds": 180,
+    "output_tokens": 18000,
+    "input_tokens": 114000,
+    "max_seconds": 43200,
+    "searches": 2,
+    "hits_per_search": 6
+  },
+  "audit_seconds": 240
+}

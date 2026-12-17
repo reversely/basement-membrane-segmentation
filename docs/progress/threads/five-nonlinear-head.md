@@ -46,7 +46,7 @@ Does tanh retain its Dice and route-preference advantage over identity at matche
 
 **Future protocol** · [Training proposal · overlap-tanh](../literature/agenda.md#method-five-nonlinear-head)
 
-In a separate prospective training experiment, add one skeleton recall penalty to the existing tanh objective. For each training drawing skeleton S and predicted foreground probabilities p, add 1 − mean(p over S), with unit weight fixed beforehand. Skip empty skeletons. A new protocol and data-availability check are required.
+Retain · Retain the screened proposal unchanged as a prospective hypothesis. Persistent omissions justify testing whether direct centerline supervision helps. Add unit-weight 1 − mean(p over S) to tanh training, using existing training-drawing skeletons only and skipping empty skeletons. Fixed skeletons may penalize valid displaced routes or encourage excess foreground.
 
 ## Worklog
 
@@ -80,9 +80,34 @@ overlap-identity/omission_nm · T24 +140.7 nm, T28 +28.4 nm, T32 +118.0 nm, T40 
 
 Tanh gained 0.00578 mean Dice against identity, winning three regions, with precision up 0.03544 and recall down 0.01267. Omissions increased in T24, T28, T32 and T40 by approximately 141, 28, 118 and 121 nm. Increased selectivity remains plausible.
 
+### Result · Match training recall · overlap-tanh
+
+2026-12-17 · 06:34 UTC · Measured result · [Full entry](../cycles/journal.md#matched-result-five-nonlinear-head)
+
+Validation Dice 45.43%, +0.317 pp against the matched control (+0.70% relative). Held-out recall changed by -2.961 pp. This is a threshold diagnostic.
+
+### Interpret · Match training recall · overlap-tanh
+
+2026-12-17 · 06:34 UTC · Investigator · [Full entry](../cycles/journal.md#matched-report-five-nonlinear-head)
+
+The fold-specific training recall targets for T01, T24, T28, T32 and T40 were 0.778177, 0.720838, 0.735219, 0.745587 and 0.754068. Absolute residuals were at most 0.00000109 for identity and 0.00000071 for tanh, and zero for refit. Despite this close matching, validation recall fell by 0.02961 against identity and 0.01940 against refit, while precision rose by 0.04262 and 0.06039. Mean Dice improved by 0.00317 and 0.01825 respectively, with three and four regional wins.
+
+### CoFi · separate recognition, selection and decoding
+
+2026-12-17 · 06:34 UTC · Source review · [Full entry](../cycles/journal.md#model-investigations-reference-cofi)
+
+overlap-tanh reached 45.79% on the five studied regions. It had the highest Dice among individual changes that cleared all controls and still had a repeated loss in course coverage, placement or route choice.
+
+### CoFi · investigate longest missed stretch
+
+2026-12-17 · 06:34 UTC · Follow-up question · [Full entry](../cycles/journal.md#model-investigations-question-cofi)
+
+The nonlinear head increased the longest missed length relative to identity in all four affected groups. A CoFi-style component filter could aggravate this loss by deleting fragmented foreground proposals and making their pixels eligible for negative prompts. On identical coarse predictions, compare the original filter, bypassed filtering and filtering with rejected pixels excluded from negative sampling. Hold the decoder and sampling seeds fixed. Predict shorter omissions when rejected foreground is protected, particularly where negative prompts previously occupied missed intervals.
+
 ## Related questions
 
 - [Does nonlinear feature mixing help?](nonlinear-head.md)
 - [Controlled combinations](interactions.md)
 - [Five regions · Which combinations transfer?](five-joint-t28-0.md)
 - [Match training recall · overlap-tanh](match-five-nonlinear-head.md)
+- [What does CoFi remove before prompting?](cofi.md)

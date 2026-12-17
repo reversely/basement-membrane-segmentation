@@ -242,7 +242,8 @@ def run(name,action):
                 # Retry blocked transitions from the same signed packets. A completed
                 # answer is replayed, and outstanding token and job limits still apply.
                 for scope in (cycle.state,cycle.state.get('five',{}),cycle.state.get('matrix',{}),
-                              cycle.state.get('transfer',{}),cycle.state.get('continuations',{})):
+                              cycle.state.get('transfer',{}),cycle.state.get('continuations',{}),
+                              cycle.state.get('references',{})):
                     for task in list(scope.get('errors',{})):
                         if cycle.state['dispatches'].get(task,0)>=cycle.limits['dispatch_attempts']:
                             continue

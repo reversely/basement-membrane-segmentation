@@ -1,0 +1,10 @@
+{
+  "repository": "https://github.com/ddrrnn123/CoFi.git",
+  "revision": "136d5dc55759c81c490de66b3ace0c97dc0ca27e",
+  "files": {
+    "README.md": "eb4b8abac766c511d955ecf5ddb3a927ec23b3f1083d092e686847d7f9af1ce3",
+    "model.py": "2294f32211e36be91854409bd2039fbc1b89119aebdc1542ed745cdf0f7494ef",
+    "inference.py": "8ef8153b910eedf9e8aaa763c7237f85975a495d2517461b91da2b075aa1e76c",
+    "requirements.txt": "e2a7250ae77abc61d267d134ed4ba35c988685f3a2fd0919afda228b7bd13961"
+  }
+}

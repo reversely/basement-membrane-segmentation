@@ -1,6 +1,6 @@
 # Reviewed papers by area
 
-51 Valency searches returned 477 records and 372 distinct source IDs. The workers retained 106 distinct IDs for 115 readings across areas. These counts use source IDs, so two versions of a study need separate screening.
+53 Valency searches returned 489 records and 380 distinct source IDs. The workers retained 108 distinct IDs for 118 readings across areas. These counts use source IDs, so two versions of a study need separate screening.
 
 Dates refer to the first availability reported by Valency. Month and year precision are preserved. These readings cover the abstracts. Follow the linked titles for the primary sources.
 
@@ -144,7 +144,7 @@ Screened for encoder-depth-repeat. Directly evaluates frozen foundation models w
 
 **Transfer limit** · Neither abstract establishes complementary information between frozen blocks 6 and 12 in lung TEM. SAFViT uses learned encoder-decoder gates and its reported benefit is class-specific. The EM study concerns mitochondria. The existing replication changes training pixels within the same images, leaving image-level generalization unresolved.
 
-[arxiv 2602.08505v2](../cycles/model-investigations/searches/encoder-depth-repeat.json) · [Development proposal · encoder-depth-repeat](agenda.md#method-encoder-depth-repeat) · [Also reviewed in robustness](#robustness-2602-08505v2)
+[arxiv 2602.08505v2](../cycles/model-investigations/searches/encoder-depth-repeat.json) · [Development proposal · encoder-depth-repeat](agenda.md#method-encoder-depth-repeat) · [Also reviewed in prompting](#prompting-2602-08505v2) · [Also reviewed in robustness](#robustness-2602-08505v2)
 
 <a id="representation-2604-23452v1"></a>
 
@@ -570,6 +570,50 @@ Li and colleagues studied annotation displacement in retinal vessel segmentation
 
 [pubmed 41868213](examples/searches/incomplete-labels.json) · [Emphasize high-scoring unmarked training pixels](agenda.md#example-selection)
 
+## Few-shot segmentation and automatic prompts
+
+The nonlinear head increased the longest missed length relative to identity in all four affected groups. A CoFi-style component filter could aggravate this loss by deleting fragmented foreground proposals and making their pixels eligible for negative prompts. On identical coarse predictions, compare the original filter, bypassed filtering and filtering with rejected pixels excluded from negative sampling. Hold the decoder and sampling seeds fixed. Predict shorter omissions when rejected foreground is protected, particularly where negative prompts previously occupied missed intervals.
+
+Actual proposal fragmentation remains unknown. The drawing audit cannot establish model behavior. Missing renal weights and support selections preclude reproduction. Reusing five studied groups provides exploratory transfer evidence only, with no independent confirmation.
+
+[Review](prompting/README.md) · [Queries](../cycles/model-investigations/references/cofi/queries.json) · [All screening decisions](../cycles/model-investigations/references/cofi/review.json)
+
+<a id="prompting-2406-16271v1"></a>
+
+### Xueyu Liu et al. · 2024-06-24 · preprint posted
+
+[Feature-prompting GBMSeg: One-Shot Reference Guided Training-Free Prompt Engineering for Glomerular Basement Membrane Segmentation](https://arxiv.org/abs/2406.16271v1)
+
+Screened for the cofi follow-up. Automatic renal TEM prompting supports stagewise examination of prompt selection and decoding.
+
+**Transfer limit** · Actual proposal fragmentation remains unknown. The drawing audit cannot establish model behavior. Missing renal weights and support selections preclude reproduction. Reusing five studied groups provides exploratory transfer evidence only, with no independent confirmation.
+
+[arxiv 2406.16271v1](../cycles/model-investigations/references/cofi/search-2.json)
+
+<a id="prompting-2508-11469v1"></a>
+
+### Hongjin Fang et al. · 2025-08-15 · preprint posted
+
+[CoFi: A Fast Coarse-to-Fine Few-Shot Pipeline for Glomerular Basement Membrane Segmentation](https://arxiv.org/abs/2508.11469v1)
+
+Screened for the cofi follow-up. Direct three-image coarse-to-fine renal EM precedent with released implementation.
+
+**Transfer limit** · Actual proposal fragmentation remains unknown. The drawing audit cannot establish model behavior. Missing renal weights and support selections preclude reproduction. Reusing five studied groups provides exploratory transfer evidence only, with no independent confirmation.
+
+[arxiv 2508.11469v1](../cycles/model-investigations/references/cofi/search-2.json)
+
+<a id="prompting-2602-08505v2"></a>
+
+### Caterina Fuster-Barcel'o et al. · 2026-02-09 · preprint posted
+
+[Are Vision Foundation Models Foundational for Electron Microscopy Image Segmentation?](https://arxiv.org/abs/2602.08505v2)
+
+Screened for the cofi follow-up. Contrary EM evidence shows poor cross-dataset generalization despite visual similarity. Different backbones limit direct inference.
+
+**Transfer limit** · Actual proposal fragmentation remains unknown. The drawing audit cannot establish model behavior. Missing renal weights and support selections preclude reproduction. Reusing five studied groups provides exploratory transfer evidence only, with no independent confirmation.
+
+[arxiv 2602.08505v2](../cycles/model-investigations/references/cofi/search-2.json) · [Also reviewed in representation](#representation-2602-08505v2) · [Also reviewed in robustness](#robustness-2602-08505v2)
+
 ## Image context and tiling
 
 Does overlap reduce discontinuities at tile edges, and would trusting the central part of each core preserve more of the drawn route?
@@ -920,7 +964,7 @@ Fuster-Barceló and Uhlmann compared frozen and low-rank-adapted backbones under
 
 **Transfer limit** · This preprint does not assign the mismatch to brightness. Dataset identity can also capture tissue, preparation and sampling. Phase 2 cites the earlier version.
 
-[arxiv 2602.08505v2](robustness/searches/em-encoder.json) · [Test brightness alignment at the encoder input](agenda.md#encoder-alignment) · [Also reviewed in representation](#representation-2602-08505v2)
+[arxiv 2602.08505v2](robustness/searches/em-encoder.json) · [Test brightness alignment at the encoder input](agenda.md#encoder-alignment) · [Also reviewed in representation](#representation-2602-08505v2) · [Also reviewed in prompting](#prompting-2602-08505v2)
 
 <a id="robustness-42039458"></a>
 

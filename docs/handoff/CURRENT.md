@@ -28,6 +28,26 @@ are registered. The [protocol](../progress/cycles/model-investigations/continuat
 defines matching on training fields only. Threshold diagnostics never
 replace the main reported endpoint.
 
+The course-weighting advantage survived training precision matching
+(+0.54 Dice points against archive) but the investigator deferred the
+route-ranking loss. At matched training recall the nonlinear head gained
+0.317 points against identity and 1.825 against the fresh refit. Longest
+omissions grew by 145.3 nm and 67.9 nm respectively. The investigator
+[retained the skeleton penalty](../progress/cycles/model-investigations/continuations/five-nonlinear-head/report.json)
+for a new controlled training comparison.
+The [matched encoder comparison](../progress/threads/match-five-encoder-depth.md)
+also released. Middle features gained 1.609 points over late features
+and 2.104 over the fresh refit. The investigator retained a separate
+hypothesis that upweights the weakest quarter of training skeleton sites.
+
+**[CoFi and automatic prompts](../progress/maps/prompting.md)** now have
+four separate threads. The [upstream component tests](../progress/threads/cofi.md)
+removed 17.82%, 17.56% and 37.71% of the T05, T11 and T17 drawings. No
+marked pixels were removed in the other six images. The concentration
+in T01 does not by itself establish that pitch caused the difference.
+The released inference code uses original SAM ViT-H. The README refers to
+SAM 2. The full network still needs a controlled lung comparison.
+
 **Scored investigations now run in the harness.** The [controller journal](../progress/cycles/journal.md)
 tracks each numeric release and bounded Codex decision. Four interventions
 with T28 excluded beat both controls on draw one. Their Dice gains over

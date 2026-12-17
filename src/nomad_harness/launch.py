@@ -31,6 +31,12 @@ if __name__ == '__main__':
                                           'python','-X','utf8',str(script),*sys.argv[2:]]))
     elif sys.argv[1:2] == ['test']:
         raise SystemExit(subprocess.call([sys.executable,'-X','utf8','-m','pytest',*sys.argv[2:]]))
+    elif sys.argv[1:2] == ['cofi']:
+        study = Path(__file__).resolve().parents[2]/'studies'/'cofi'
+        if sys.argv[2:]==['lock']:
+            raise SystemExit(subprocess.call(['uv','lock','--directory',str(study)]))
+        raise SystemExit(subprocess.call(['uv','run','--directory',str(study),'--locked',
+                                         'python','-X','utf8','study.py',*sys.argv[2:]]))
     elif sys.argv[1:2] == ['monitor']:
         from .dashboard import main
         del sys.argv[1]

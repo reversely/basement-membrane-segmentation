@@ -23,6 +23,11 @@ flowchart TD
     fit --> train["Training-only calibration per grid"]
     logit --> mask["Predicted mask"]
     train --> mask
+    paint --> coarse["Few-shot dense coarse prediction"]
+    raw --> coarse
+    coarse --> prompts["Native component gates and automatic prompts"]
+    prompts --> decoder["Point-guided mask decoder"]
+    decoder --> mask
     logit --> ranking["Fixed-area ranking and faint reach"]
     mask --> quality["Whole-field Dice, precision and recall"]
     mask --> gaps["Gaps along the drawn course"]
@@ -55,6 +60,7 @@ flowchart TD
 | [Native support](context.md) | L and W intensity neighborhoods. Phase 5 D proposes narrower and directional support. | Distance and direction require separate controls. A larger receptive field alone does not identify which evidence was useful. |
 | [Representation](representation.md) | Native versus learned features. Single frozen reads at blocks 6, 9 and 12. | Separate learned information from capacity using Phase 5 N. Multilayer fusion, other encoders and backbone adaptation need new controls. |
 | [Classifier](classifier.md) | Logistic regression, a factorized identity network and the matched tanh network. | Decompose optimizer, regularization, epoch count and nonlinear contribution. A spatial decoder changes the receptive field as well as capacity. |
+| [Few-shot and prompt segmentation](prompting.md) | Native CoFi eligibility checks across the nine drawings, separated from coarse recognition and decoding. | Measure which errors survive prompt selection, where removed foreground becomes negative evidence, and whether the decoder helps over the same source mask. |
 | [Objective and sampling](examples.md) | Per-example loss weights and equal-mass controls, with the scaler left fixed. | A changed loss function, changed draw, changed class mass and changed decision cutoff need independent contrasts. |
 | [Grid and inference](context.md) | Original, translated and overlapping cores. Seam, interior and matched center-edge diagnostics. | Identify whether the benefit depends on added views, averaging, regional coverage or classifier. A measured trade-off withheld center weighting. |
 | [Threshold and confidence](context.md) | Exact training Dice sweep, frozen and recalibrated cutoffs, fixed-area comparisons. | Distinguish ordering, score calibration and precision-recall trade-offs before changing thresholds or combining maps. |

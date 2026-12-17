@@ -1,0 +1,25 @@
+{
+  "registration": "bef959d5a845c0bc49a7ec8796e32845ed8326d0979342c33c09c031586a37c5",
+  "outcome": "1c9146b665414741763e9c79396a5abc444885f858ab5bedb12a6bbda95400b0",
+  "packet": "5930b7c4ab4c1dd48562e7d789a72bb91c85bad912a8a70a3c5605ca5b2e929b",
+  "prior": "1da755d8e4c70a9b4b29b3a7cf451eb093e50579433c8a327cd5caeac36dffda",
+  "review": {
+    "finding": "The registered support decision passes. Fold-specific training recall targets from the fresh logistic refit ranged from 0.720838 to 0.778177. Absolute residuals were below 0.000000681 for both models and zero for the refit. Yet validation recall increased by 0.02917 versus matched late and 0.06110 versus the refit. Equally weighted mean Dice increased by 0.01609 and 0.02104 respectively, precision by 0.00869 and 0.01318, and omission length decreased by 185.94 and 488.22 nm. Both Dice requirements, the late precision requirement and mean omission safety pass.",
+    "counterexample": "Against matched late, T28 lost 0.07015 Dice, 0.01204 precision and 0.10562 recall, with omissions 272.38 nm longer. T32 gained 0.00969 Dice despite losing 0.05673 recall. Against the refit, T40 lost 0.03665 Dice and 0.12463 recall.",
+    "interpretation": "The original conservative-operating-point explanation remains plausible but incomplete. Relative to original middle, threshold adjustment raised recall 0.04325, reduced precision 0.02775 and improved Dice only 0.00422. Equal-area R, F and P remained unchanged because threshold adjustment preserves score ordering. Against matched late, R rose 0.02215 while faint reach F fell 0.00483. Material validation recall drift prevents attributing the surviving advantage to better ranking at equal recall. These same five regions provide no independent confirmation or new benchmark winner.",
+    "method": "retain",
+    "next_experiment": "Retain the screened proposal as an untested hypothesis. T28 omission harm, recurring T28/T32 recall deficits against late and weaker mean faint reach still justify targeting difficult skeleton positives. Keep the lowest-scoring quarter per batch using detached probabilities, mean negative log probability with coefficient one, and skip empty batches. Use training drawings only.",
+    "control": "Keep original-loss middle with identical initialization, clean inputs, folds, batches, optimizer, update budget and threshold protocol. Retain the fresh logistic reference. Report T40 separately, faint reach, false bridges and precision loss.",
+    "reject_if": "Reject if mean validation Dice gain is nonpositive against either control or mean omission length fails to decrease. Reject the recurrent-loss explanation if neither T28 nor T32 improves in recall."
+  },
+  "response_digest": "7c57b102ecd08d8beb0aeaf92a5381cd798eebb93486d674710053f91cc31c6e",
+  "turn": "0106f5a4935c169ea340df95f7911bbd18d67c2d8bf387c1a468876e0073e0e7",
+  "usage": {
+    "input_tokens": 12880,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 542,
+    "reasoning_output_tokens": 31
+  },
+  "completed": "2026-12-17T06:40:10.261604+00:00"
+}

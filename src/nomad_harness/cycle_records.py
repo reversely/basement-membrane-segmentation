@@ -211,9 +211,10 @@ def attach(areas,topics):
                    [summary[k] for k in ('finding','limitation','method','control','prediction','reject_if')],
                    root.name+'-review-'+topic['id'],file)
         matrices(root,program,topics,by_area,append)
-        from . import continuation_records, transfer_records
+        from . import continuation_records, reference_records, transfer_records
         transfer_records.attach(root,program,topics,by_area,append)
         continuation_records.attach(root,program,topics,by_area,append)
+        reference_records.attach(root,program,topics,by_area,append)
         for name in list(plan['seeds'])+[k for k,_ in records]:
             topic = topics[name]
             if 'outcome' not in topic:
@@ -245,7 +246,7 @@ def local_status(programs):
                if k in state}
         row['limits'] = p['plan']['limits']
         row['allocations'] = {name:{k:state[name][k] for k in ('limits','used','entries','errors')}
-                              for name in ('continuations',) if name in state}
+                              for name in ('continuations','references') if name in state}
         row['investigator'] = {k:active[k] for k in ('task','started','attempt') if k in active} if active else None
         row['last_event'] = {k:v for k,v in state['events'][-1].items()
                              if k in ('at','event','trial','task','action','successor','trials')}

@@ -777,3 +777,145 @@ None. Defer the screened hard-alternative route-ranking loss. Persistent route f
 The proposed uniform-alternative active control remains appropriate for isolating hard selection. Neither loss variant was evaluated here.
 
 The registered overlap rejection condition was not met. Uniform route recovery fails independently. The proposed loss's rejection criteria remain unevaluated.
+
+<a id="matched-result-five-nonlinear-head"></a>
+
+## 2026-12-17 · 06:34 UTC | Result · Match training recall · overlap-tanh
+
+Measured result · [five-nonlinear-head](../threads/five-nonlinear-head.md) · [match-five-nonlinear-head](../threads/match-five-nonlinear-head.md) · [Source](../experiments/match-five-nonlinear-head/results.json)
+
+Validation Dice 45.43%, +0.317 pp against the matched control (+0.70% relative). Held-out recall changed by -2.961 pp. This is a threshold diagnostic.
+
+Regional Dice against the matched control · T01 +1.065 pp, T24 +3.041 pp, T28 -2.341 pp, T32 +1.305 pp, T40 -1.487 pp
+
+<a id="matched-report-five-nonlinear-head"></a>
+
+## 2026-12-17 · 06:34 UTC | Interpret · Match training recall · overlap-tanh
+
+Investigator · [five-nonlinear-head](../threads/five-nonlinear-head.md) · [match-five-nonlinear-head](../threads/match-five-nonlinear-head.md) · [Source](../cycles/model-investigations/continuations/five-nonlinear-head/report.json)
+
+The fold-specific training recall targets for T01, T24, T28, T32 and T40 were 0.778177, 0.720838, 0.735219, 0.745587 and 0.754068. Absolute residuals were at most 0.00000109 for identity and 0.00000071 for tanh, and zero for refit. Despite this close matching, validation recall fell by 0.02961 against identity and 0.01940 against refit, while precision rose by 0.04262 and 0.06039. Mean Dice improved by 0.00317 and 0.01825 respectively, with three and four regional wins.
+
+T24 gained 0.03041 Dice and 0.03442 recall against identity, yet omissions increased by 139.1 nm. Higher recall alone cannot explain continuity. T28 and T40 lost 0.02341 and 0.01487 Dice against identity, with omissions increasing by 212.5 and 127.1 nm.
+
+The fixed support decision remains positive because both registered mean Dice gains exceeded zero. This diagnostic cannot select a new benchmark winner. The original nonlinear discrimination mechanism remains unresolved because training recall matching failed to transfer. Selectivity remains plausible. Equal-area route preference improved by 0.01625 and 0.01441, and faint reach by 0.00205 and 0.01512 against identity and refit respectively. These threshold-invariant improvements suggest some ranking benefit. However, mean omissions increased by 145.3 and 67.9 nm respectively, rejecting the continuity-preserving interpretation.
+
+Retain the screened proposal unchanged as a prospective hypothesis. Persistent omissions justify testing whether direct centerline supervision helps. Add unit-weight 1 − mean(p over S) to tanh training, using existing training-drawing skeletons only and skipping empty skeletons. Fixed skeletons may penalize valid displaced routes or encourage excess foreground.
+
+Pair against zero-weight tanh with identical clean inputs, folds, initialization, sampling, optimizer, updates and decision protocol. Retain the fresh logistic refit comparator.
+
+Reject if mean omissions fail to decrease against zero-weight tanh, faint reach or route preference worsens, or mean validation Dice fails to improve strictly against both zero-weight tanh and refit.
+
+<a id="model-investigations-reference-cofi"></a>
+
+## 2026-12-17 · 06:34 UTC | CoFi · separate recognition, selection and decoding
+
+Source review · [five-nonlinear-head](../threads/five-nonlinear-head.md) · [cofi](../threads/cofi.md) · [cofi-coarse](../threads/cofi-coarse.md) · [cofi-prompts](../threads/cofi-prompts.md) · [cofi-decoder](../threads/cofi-decoder.md) · [Source](../cycles/model-investigations/references/cofi/registration.json)
+
+overlap-tanh reached 45.79% on the five studied regions. It had the highest Dice among individual changes that cleared all controls and still had a repeated loss in course coverage, placement or route choice.
+
+Phase 2 already covered CoFi and GBMSeg. The earlier three-field check concerned annotations only. The source restores probabilities to native dimensions before requiring at least 1,000 pixels, then either width or height of at least 275 pixels.
+
+The published code loads original SAM ViT-H. The README describes SAM 2. A 74.54% renal result is a different population and cannot supply an estimate for lung tissue.
+
+<a id="model-investigations-gate-cofi"></a>
+
+## 2026-12-17 · 06:34 UTC | CoFi · eligibility of marked tissue before point selection
+
+Diagnostic · [cofi](../threads/cofi.md) · [cofi-prompts](../threads/cofi-prompts.md) · [Source](../cycles/model-investigations/references/cofi/audit.json)
+
+The two gates removed marked pixels in 3 of 9 fields. Affected regions include T01. T05 lost 17.82%, T11 lost 17.56%, T17 lost 37.71%.
+
+Native drawing components. Area and extent losses count pixels at each step. No prediction was made and no drawing supplied model prompts.
+
+T05 · 21 components → 7 → 4. 7,001 marked pixels lost at area, 3,987 at extent. Combined removal 17.82%.
+
+T11 · 11 components → 6 → 3. 3,713 marked pixels lost at area, 7,451 at extent. Combined removal 17.56%.
+
+T17 · 6 components → 6 → 2. 0 marked pixels lost at area, 17,088 at extent. Combined removal 37.71%.
+
+T26 · 1 components → 1 → 1. 0 marked pixels lost at area, 0 at extent. Combined removal 0.00%.
+
+T28 · 3 components → 3 → 3. 0 marked pixels lost at area, 0 at extent. Combined removal 0.00%.
+
+T38 · 3 components → 3 → 3. 0 marked pixels lost at area, 0 at extent. Combined removal 0.00%.
+
+T39 · 3 components → 3 → 3. 0 marked pixels lost at area, 0 at extent. Combined removal 0.00%.
+
+T44 · 2 components → 2 → 2. 0 marked pixels lost at area, 0 at extent. Combined removal 0.00%.
+
+T46 · 3 components → 3 → 3. 0 marked pixels lost at area, 0 at extent. Combined removal 0.00%.
+
+<a id="model-investigations-question-cofi"></a>
+
+## 2026-12-17 · 06:34 UTC | CoFi · investigate longest missed stretch
+
+Follow-up question · [five-nonlinear-head](../threads/five-nonlinear-head.md) · [cofi](../threads/cofi.md) · [cofi-coarse](../threads/cofi-coarse.md) · [cofi-prompts](../threads/cofi-prompts.md) · [cofi-decoder](../threads/cofi-decoder.md) · [Source](../cycles/model-investigations/references/cofi/proposal.json)
+
+The nonlinear head increased the longest missed length relative to identity in all four affected groups. A CoFi-style component filter could aggravate this loss by deleting fragmented foreground proposals and making their pixels eligible for negative prompts. On identical coarse predictions, compare the original filter, bypassed filtering and filtering with rejected pixels excluded from negative sampling. Hold the decoder and sampling seeds fixed. Predict shorter omissions when rejected foreground is protected, particularly where negative prompts previously occupied missed intervals.
+
+Weak foreground evidence may already be absent before filtering, or the decoder may fail despite retained positive prompts. Apply GBMSeg’s stagewise tracing to matched intervals, recording initial proposals, retained points and final coverage. If omissions persist with correctly placed positives and protected rejected pixels, the filtering hypothesis loses support.
+
+The annotation-only audit establishes geometric susceptibility, not model accuracy or causation. It removed no annotated components in the affected groups, so the hypothesis depends on fragmentation in actual predictions. CoFi’s implementation uses native-resolution filtering and original SAM ViT-H. Missing trained weights and support selections prevent exact replication. Neither reference establishes that filtering caused the observed head comparison.
+
+Automatic point prompting for electron microscopy membrane segmentation with Segment Anything, adverse effects of connected component size filtering, loss of thin foreground fragments and erroneous background prompts
+
+Transfer of reference-guided segmentation from renal basement membrane to lung transmission electron microscopy, physical scale variation, feature correspondence failures versus prompt-conditioned decoder failure and membrane continuity
+
+<a id="model-investigations-rejected-cofi"></a>
+
+## 2026-12-17 · 06:35 UTC | CoFi · evidence types mixed in the source list
+
+Review returned · [cofi](../threads/cofi.md) · [cofi-coarse](../threads/cofi-coarse.md) · [cofi-prompts](../threads/cofi-prompts.md) · [cofi-decoder](../threads/cofi-decoder.md) · [Source](../cycles/model-investigations/references/cofi/review.json)
+
+The investigator included local observations and the repository URL in a list reserved for screened paper IDs. This response had no authority to start training.
+
+Incomplete or ungrounded source screening
+
+<a id="model-investigations-screen-cofi"></a>
+
+## 2026-12-17 · 06:36 UTC | CoFi · compare three prompt policies
+
+Literature review · [cofi](../threads/cofi.md) · [cofi-coarse](../threads/cofi-coarse.md) · [cofi-prompts](../threads/cofi-prompts.md) · [cofi-decoder](../threads/cofi-decoder.md) · [Source](../cycles/model-investigations/references/cofi/review.json)
+
+Authorize a controlled transfer experiment. Phase 2 already established CoFi’s renal Dice increase from 56.30% to 74.54%, GBMSeg’s sensitivity to prompt selection and the physical-scale concern. New implementation evidence identifies original SAM ViT-H despite the SAM 2 description, native-resolution filtering, width OR height eligibility and rejected pixels becoming negative candidates. The drawing audit removed 17.6–37.7% in T01 images and nothing in the other four groups. Against identity, tanh gained 0.00578 Dice while longest omissions increased by 28–141 nm in those four groups. This motivates a continuity test without establishing filter causation.
+
+Actual proposal fragmentation remains unknown. The drawing audit cannot establish model behavior. Missing renal weights and support selections preclude reproduction. Reusing five studied groups provides exploratory transfer evidence only, with no independent confirmation.
+
+Protecting rejected foreground from negative sampling will shorten final longest missed lengths versus source filtering, especially where source negatives occupy missed intervals. Lower intermediate coverage can still produce better final masks.
+
+For each held-out overlap group, preselect three training images outside it. Train one shared 512-square, single-channel DeepLabV3 with pretrained ResNet-50, frozen batch normalization, Adam 0.0001, batch one, 60 epochs and 70% BCE plus 30% soft Dice. Bilinearly resize probabilities to native resolution. Score coarse, area-only and area-plus-extent masks using source thresholds 0.5, 1000 pixels, 0.8 and 275 pixels on either axis. Run frozen original SAM ViT-H on unpruned, source-filtered and protected-filtered proposals. In the protected arm exclude rejected pixels only from negative eligibility. Match support, weights, seeds, sampling randomness, decoder settings and budgets. Use automatic positives ≥0.9 and negatives ≤0.1, random pools up to 200 and farthest-first up to 20 per class. Log shortfalls. No validation labels or clinician prompts.
+
+Require protected final mean group Dice to equal or exceed both source-filtered and unpruned decoder Dice.
+
+Reject protection if the equally weighted five-group mean paired change in final longest omission versus source is nonnegative or the Dice guard fails. Persistent gaps despite retained positives weaken the proposed mechanism.
+
+Freeze splits, seeds, checkpoint and scoring rules before training. Trace matched intervals through coarse evidence, component rejection, signed prompts and actual decoded masks. Score held-out annotations only after inference. Report paired group results and distinguish absent proposals from filtering losses and decoder failures.
+
+<a id="matched-result-five-encoder-depth"></a>
+
+## 2026-12-17 · 06:39 UTC | Result · Match training recall · overlap-middle
+
+Measured result · [five-encoder-depth](../threads/five-encoder-depth.md) · [match-five-encoder-depth](../threads/match-five-encoder-depth.md) · [Source](../experiments/match-five-encoder-depth/results.json)
+
+Validation Dice 45.71%, +1.609 pp against the matched control (+3.65% relative). Held-out recall changed by +2.917 pp. This is a threshold diagnostic.
+
+Regional Dice against the matched control · T01 +1.425 pp, T24 +5.412 pp, T28 -7.015 pp, T32 +0.969 pp, T40 +7.253 pp
+
+<a id="matched-report-five-encoder-depth"></a>
+
+## 2026-12-17 · 06:40 UTC | Interpret · Match training recall · overlap-middle
+
+Investigator · [five-encoder-depth](../threads/five-encoder-depth.md) · [match-five-encoder-depth](../threads/match-five-encoder-depth.md) · [Source](../cycles/model-investigations/continuations/five-encoder-depth/report.json)
+
+The registered support decision passes. Fold-specific training recall targets from the fresh logistic refit ranged from 0.720838 to 0.778177. Absolute residuals were below 0.000000681 for both models and zero for the refit. Yet validation recall increased by 0.02917 versus matched late and 0.06110 versus the refit. Equally weighted mean Dice increased by 0.01609 and 0.02104 respectively, precision by 0.00869 and 0.01318, and omission length decreased by 185.94 and 488.22 nm. Both Dice requirements, the late precision requirement and mean omission safety pass.
+
+Against matched late, T28 lost 0.07015 Dice, 0.01204 precision and 0.10562 recall, with omissions 272.38 nm longer. T32 gained 0.00969 Dice despite losing 0.05673 recall. Against the refit, T40 lost 0.03665 Dice and 0.12463 recall.
+
+The original conservative-operating-point explanation remains plausible but incomplete. Relative to original middle, threshold adjustment raised recall 0.04325, reduced precision 0.02775 and improved Dice only 0.00422. Equal-area R, F and P remained unchanged because threshold adjustment preserves score ordering. Against matched late, R rose 0.02215 while faint reach F fell 0.00483. Material validation recall drift prevents attributing the surviving advantage to better ranking at equal recall. These same five regions provide no independent confirmation or new benchmark winner.
+
+Retain the screened proposal as an untested hypothesis. T28 omission harm, recurring T28/T32 recall deficits against late and weaker mean faint reach still justify targeting difficult skeleton positives. Keep the lowest-scoring quarter per batch using detached probabilities, mean negative log probability with coefficient one, and skip empty batches. Use training drawings only.
+
+Keep original-loss middle with identical initialization, clean inputs, folds, batches, optimizer, update budget and threshold protocol. Retain the fresh logistic reference. Report T40 separately, faint reach, false bridges and precision loss.
+
+Reject if mean validation Dice gain is nonpositive against either control or mean omission length fails to decrease. Reject the recurrent-loss explanation if neither T28 nor T32 improves in recall.

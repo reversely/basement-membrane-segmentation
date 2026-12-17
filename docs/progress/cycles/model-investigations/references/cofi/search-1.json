@@ -1,0 +1,105 @@
+{
+  "server": "valency",
+  "started": "2026-12-17T06:35:00.344590+00:00",
+  "query": {
+    "id": "search-1",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Automatic point prompting for electron microscopy membrane segmentation with Segment Anything, adverse effects of connected component size filtering, loss of thin foreground fragments and erroneous background prompts",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  "plan": "5fd0fa4d7d0bbf11ad0bceb94fd91a4da14abdb1d4458de64cafea32e1911a7b",
+  "response_digest": "b320ab817d01af3a3ebaf94efa3a86142ce96117c4c0a5ca1c29560ebc8f97ab",
+  "papers": [
+    {
+      "id": "2609.14080v1",
+      "title": "Adapting Open-Weight MLLMs to Generate Point Prompts for Electron Microscopy Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2609.14080",
+      "first_author": "Samia Mohinta",
+      "author_count": 2,
+      "first_available": {
+        "value": "2026-09-12",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "42145704",
+      "title": "WeakMitoSAM: competitive prompt aggregation for point-supervised mitochondria segmentation in electron microscopy images.",
+      "doi": "10.1364/BOE.592074",
+      "source": "pubmed",
+      "base_id": "42145704",
+      "first_author": "Li, Yuanwei",
+      "author_count": 8,
+      "first_available": {
+        "value": "2026-04-09",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "2411.02562v2",
+      "title": "Segment Anything for Dendrites from Electron Microscopy",
+      "doi": "10.1109/IPAS63548.2025.10924514",
+      "source": "arxiv",
+      "base_id": "2411.02562",
+      "first_author": "Zewen Zhuo",
+      "author_count": 7,
+      "first_available": {
+        "value": "2024-11-04",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2509.18973v1",
+      "title": "Prompt-DAS: Annotation-Efficient Prompt Learning for Domain Adaptive Semantic Segmentation of Electron Microscopy Images",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2509.18973",
+      "first_author": "Jiabao Chen",
+      "author_count": 3,
+      "first_available": {
+        "value": "2025-09-23",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "39939717",
+      "title": "Segment Anything for Microscopy.",
+      "doi": "10.1038/s41592-024-02580-4",
+      "source": "pubmed",
+      "base_id": "39939717",
+      "first_author": "Archit, Anwai",
+      "author_count": 19,
+      "first_available": {
+        "value": "2025-02-12",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "2504.21544v1",
+      "title": "SAM4EM: Efficient memory-based two stage prompt-free segment anything model adapter for complex 3D neuroscience electron microscopy stacks",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2504.21544",
+      "first_author": "Uzair Shah",
+      "author_count": 10,
+      "first_available": {
+        "value": "2025-04-30",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    }
+  ]
+}

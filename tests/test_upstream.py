@@ -1,0 +1,52 @@
+"""Exercise the published source audit on the actual lung annotations and investigator receipts."""
+from copy import deepcopy
+
+import pytest
+
+from nomad_harness import reference_cycle as ref
+from nomad_harness.cycle import PLANS
+from nomad_harness.research_map import research
+from nomad_harness.trial_control import digest, read
+
+
+@pytest.mark.parametrize('path',sorted(PLANS.glob('*/references/*/audit.json')))
+def test_original_rules_and_actual_receipts(path):
+    folder = path.parent
+    root = folder.parent.parent
+    plan = read(folder/'registration.json')
+    spec,identity = ref.rules(root)
+    assert plan['policy']==identity and plan['audit_sources']==ref.sources()
+    assert plan['trigger']==ref.trigger(root,spec,plan['origins'])
+    audit = read(path)
+    assert digest(plan)==audit['registration']
+    data = research()
+    area, = [s for s in data['areas'] if s['id']==spec['area']]
+    threads = {t['id']:t for t in area['threads']}
+    assert len(threads['cofi']['observations']['rows'])==len(ref.MARKED)
+    assert set(threads['cofi']['related'])>={'cofi-coarse','cofi-prompts','cofi-decoder'}
+    assert not any('cofi' in r['trial'] for r in data['fixed_results']
+                   if r['trial']==spec['reference'])
+    fields = audit['fields']
+    ref.validate_drawings(fields,spec['filters'])
+    # There are true examples for which the documentation's AND would disagree with the code.
+    axis = spec['filters']['minimum_axis']
+    assert any(c['stage']=='survived' and min(c['height'],c['width'])<axis for r in fields.values()
+               for c in r['components'])
+    altered = deepcopy(fields)
+    altered.pop(next(iter(altered)))
+    with pytest.raises(ValueError,match='Incomplete'):
+        ref.validate_drawings(altered,spec['filters'])
+    altered = deepcopy(fields)
+    next(iter(altered.values()))['components'][0]['stage'] = 'unknown'
+    with pytest.raises(ValueError,match='component eligibility'):
+        ref.validate_drawings(altered,spec['filters'])
+    if (folder/'review.json').exists():
+        reviewed = read(folder/'review.json')
+        paper_ids = {s['id'] for s in reviewed['review']['screening']}
+        assert paper_ids=={p['id'] for p in area['literature']['papers']}
+        assert set(reviewed['review']['sources'])<=paper_ids
+        assert all(q['status']=='recorded' for q in area['literature']['searches'])
+        assert reviewed['response_digest']==digest(reviewed['review'])
+        assert reviewed['proposal']==digest(read(folder/'proposal.json'))
+        assert len(reviewed['searches'])==spec['searches']
+        assert digest(ref.brief(spec,plan,audit))==read(folder/'proposal.json')['packet']

@@ -97,8 +97,9 @@ def thread_page(data, area, topic, topics):
                         for g,x in pair['regions'].items()])
     if 'observations' in topic:
         obs = topic['observations']
+        path = '../'+obs['source'] if 'source' in obs else f"../../../artifacts/reports/{obs['run']}/{obs['evidence']}"
         lines += ['## Observed outcomes','',obs['note'],'',*table(obs['columns'],obs['rows']),
-                  f"[Source records](../../../artifacts/reports/{obs['run']}/{obs['evidence']})",'']
+                  f"[Source records]({path})",'']
     if 'measurement' in topic:
         folder = '../experiments/'+topic['experiment']
         lines += [f'[All fields and controls]({folder}/README.md) · [Protocol]({folder}/protocol.md) · '+
@@ -106,8 +107,9 @@ def thread_page(data, area, topic, topics):
                   f'![Mean jumps by position in each core]({folder}/phases.svg)','']
     lines += ['## Next decision','',topic['next'],'']
     if area['literature']:
+        screening = area['literature'].get('screening_path','literature/'+area['id']+'/screening.json')
         lines += [f"[Screened literature and proposals](../literature/{area['id']}/README.md) · "+
-                  f"[Screening decisions](../literature/{area['id']}/screening.json)",'']
+                  f"[Screening decisions](../{screening})",'']
         for p in proposals(area['literature']):
             if p['id'] in topic['proposals']:
                 lines += [f"**{p['stage_label']}** · [{p['title']}](../literature/agenda.md#{p['id']})",
@@ -199,8 +201,10 @@ def bibliography(data):
         lit, key = a['literature'],a['id']
         if not lit:
             continue
+        queries = '../'+lit['query_path'] if 'query_path' in lit else key+'/queries.json'
+        screening = '../'+lit['screening_path'] if 'screening_path' in lit else key+'/screening.json'
         lines += ['## '+a['title'],'',lit['question'],'',lit['limitations'],'',
-                  f"[Review]({key}/README.md) · [Queries]({key}/queries.json) · [All screening decisions]({key}/screening.json)",'']
+                  f"[Review]({key}/README.md) · [Queries]({queries}) · [All screening decisions]({screening})",'']
         for p in lit['papers']:
             if p['status']!='included':
                 continue

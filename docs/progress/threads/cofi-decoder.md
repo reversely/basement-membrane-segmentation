@@ -1,0 +1,50 @@
+# Does the prompted decoder improve the coarse mask?
+
+[Research map](../research-map.md) · Few-shot segmentation and automatic prompts · [Open in the dashboard](http://127.0.0.1:8765/research?area=prompting&thread=cofi-decoder)
+
+**Review** · The repository specifies the method. Its lung prediction quality is unmeasured.
+
+## What would distinguish the explanations?
+
+Refinement improves held-out lung Dice beyond the coarse mask and unfiltered prompts.
+
+Use identical images, support, source probabilities and decoder. Retain the no-pruning control.
+
+## Next decision
+
+Freeze splits, seeds, checkpoint and scoring rules before training. Trace matched intervals through coarse evidence, component rejection, signed prompts and actual decoded masks. Score held-out annotations only after inference. Report paired group results and distinguish absent proposals from filtering losses and decoder failures.
+
+[Screened literature and proposals](../literature/prompting/README.md) · [Screening decisions](../cycles/model-investigations/references/cofi/review.json)
+
+## Worklog
+
+### CoFi · separate recognition, selection and decoding
+
+2026-12-17 · 06:34 UTC · Source review · [Full entry](../cycles/journal.md#model-investigations-reference-cofi)
+
+overlap-tanh reached 45.79% on the five studied regions. It had the highest Dice among individual changes that cleared all controls and still had a repeated loss in course coverage, placement or route choice.
+
+### CoFi · investigate longest missed stretch
+
+2026-12-17 · 06:34 UTC · Follow-up question · [Full entry](../cycles/journal.md#model-investigations-question-cofi)
+
+The nonlinear head increased the longest missed length relative to identity in all four affected groups. A CoFi-style component filter could aggravate this loss by deleting fragmented foreground proposals and making their pixels eligible for negative prompts. On identical coarse predictions, compare the original filter, bypassed filtering and filtering with rejected pixels excluded from negative sampling. Hold the decoder and sampling seeds fixed. Predict shorter omissions when rejected foreground is protected, particularly where negative prompts previously occupied missed intervals.
+
+### CoFi · evidence types mixed in the source list
+
+2026-12-17 · 06:35 UTC · Review returned · [Full entry](../cycles/journal.md#model-investigations-rejected-cofi)
+
+The investigator included local observations and the repository URL in a list reserved for screened paper IDs. This response had no authority to start training.
+
+### CoFi · compare three prompt policies
+
+2026-12-17 · 06:36 UTC · Literature review · [Full entry](../cycles/journal.md#model-investigations-screen-cofi)
+
+Authorize a controlled transfer experiment. Phase 2 already established CoFi’s renal Dice increase from 56.30% to 74.54%, GBMSeg’s sensitivity to prompt selection and the physical-scale concern. New implementation evidence identifies original SAM ViT-H despite the SAM 2 description, native-resolution filtering, width OR height eligibility and rejected pixels becoming negative candidates. The drawing audit removed 17.6–37.7% in T01 images and nothing in the other four groups. Against identity, tanh gained 0.00578 Dice while longest omissions increased by 28–141 nm in those four groups. This motivates a continuity test without establishing filter causation.
+
+## Related questions
+
+- [Five regions · Does nonlinear feature mixing help?](five-nonlinear-head.md)
+- [What does CoFi remove before prompting?](cofi.md)
+- [Can three examples teach a dense coarse mask?](cofi-coarse.md)
+- [Where do the positive and negative points land?](cofi-prompts.md)

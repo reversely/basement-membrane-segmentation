@@ -168,9 +168,11 @@ def screen(view, data, width, height, port, online):
                 right=f"{len(cycle.get('five',{}).get('assignments',{}))} five-region assignments")
             for name,allocation in cycle.get('allocations',{}).items():
                 current,limit = allocation['used'],allocation['limits']
+                suffix = (f"  ·  {current['searches']}/{limit['searches']} searches" if 'searches' in limit
+                          else f"  ·  {current['output_tokens']:,} generated tokens")
                 row(name.capitalize()+'    '+str(len(allocation['entries']))+' investigations',
                     AMBER if allocation['errors'] else MUTED,
-                    right=f"{current['turns']}/{limit['turns']} turns  ·  {current['searches']}/{limit['searches']} searches")
+                    right=f"{current['turns']}/{limit['turns']} turns"+suffix)
         unfinished = sorted([t for t in trials if t['status']!='complete'],
                             key=lambda t:(t['status']!='running',-t['started']))
         for trial in unfinished:

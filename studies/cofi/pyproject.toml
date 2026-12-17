@@ -1,0 +1,31 @@
+[project]
+name = "nomad-cofi"
+version = "0.1.0"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+  "h5py==3.14.0",
+  "numpy==2.3.1",
+  "scipy==1.15.3",
+  "scikit-image==0.25.2",
+  "torch==2.9.1+cpu; sys_platform != 'darwin'",
+  "torchvision==0.24.1+cpu; sys_platform != 'darwin'",
+  "torch==2.9.1; sys_platform == 'darwin'",
+  "torchvision==0.24.1; sys_platform == 'darwin'",
+  "albumentations==2.0.8",
+  "pillow>=11",
+  "tqdm>=4.67",
+  "segment-anything",
+]
+
+[tool.uv]
+required-environments = ["sys_platform == 'win32' and platform_machine == 'AMD64'"]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu", marker = "sys_platform != 'darwin'" }
+torchvision = { index = "pytorch-cpu", marker = "sys_platform != 'darwin'" }
+segment-anything = { git = "https://github.com/facebookresearch/segment-anything.git", rev = "dca509fe793f601edb92606367a655c15ac00fdf" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

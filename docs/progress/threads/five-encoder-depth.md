@@ -46,7 +46,7 @@ Does middle representation retain its Dice advantage over late at matched recall
 
 **Future protocol** · [Training proposal · overlap-middle](../literature/agenda.md#method-five-encoder-depth)
 
-Train the middle model with one additional skeleton-weighted positive loss. Skeletonize training drawings, select the lowest-scoring quarter of annotated skeleton pixels per batch using detached current probabilities, and add their mean negative log probability with fixed coefficient one. Skip empty batches for this term. A new protocol and data-availability check are required.
+Retain · Retain the screened proposal as an untested hypothesis. T28 omission harm, recurring T28/T32 recall deficits against late and weaker mean faint reach still justify targeting difficult skeleton positives. Keep the lowest-scoring quarter per batch using detached probabilities, mean negative log probability with coefficient one, and skip empty batches. Use training drawings only.
 
 ## Worklog
 
@@ -79,6 +79,18 @@ overlap-late/recall · T28 -11.830 pp, T32 -10.993 pp, T40 -0.953 pp
 2026-12-17 · 06:11 UTC · Valency review · [Full entry](../cycles/journal.md#screen-five-encoder-depth)
 
 Middle gained 0.01578 mean Dice and 0.02945 precision over late, with recall down 0.00227 on average and declining in three regions. A conservative operating point remains plausible. Retained comparisons motivate testing but do not establish matched-recall superiority.
+
+### Result · Match training recall · overlap-middle
+
+2026-12-17 · 06:39 UTC · Measured result · [Full entry](../cycles/journal.md#matched-result-five-encoder-depth)
+
+Validation Dice 45.71%, +1.609 pp against the matched control (+3.65% relative). Held-out recall changed by +2.917 pp. This is a threshold diagnostic.
+
+### Interpret · Match training recall · overlap-middle
+
+2026-12-17 · 06:40 UTC · Investigator · [Full entry](../cycles/journal.md#matched-report-five-encoder-depth)
+
+The registered support decision passes. Fold-specific training recall targets from the fresh logistic refit ranged from 0.720838 to 0.778177. Absolute residuals were below 0.000000681 for both models and zero for the refit. Yet validation recall increased by 0.02917 versus matched late and 0.06110 versus the refit. Equally weighted mean Dice increased by 0.01609 and 0.02104 respectively, precision by 0.00869 and 0.01318, and omission length decreased by 185.94 and 488.22 nm. Both Dice requirements, the late precision requirement and mean omission safety pass.
 
 ## Related questions
 

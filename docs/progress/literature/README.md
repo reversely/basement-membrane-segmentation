@@ -4,6 +4,14 @@
 
 ## Follow-up reviews
 
+The [prompting review](prompting/README.md) starts from GBMSeg and CoFi in
+Phase 2. The [nine-field gate audit](../threads/cofi.md) reproduces the
+original three observations, then extends the same measurement to all
+other drawings. Two additional Valency queries returned 12 works. The
+[investigator](../cycles/model-investigations/references/cofi/review.json)
+proposed a comparison of the released prompts, unfiltered prompts and
+exclusion of rejected foreground from negative sampling.
+
 The research map now separates [encoder depth](representation/README.md),
 [classifier capacity](classifier/README.md) and [example selection](examples/README.md).
 These three model reviews contributed eight Valency searches and 64 hits.

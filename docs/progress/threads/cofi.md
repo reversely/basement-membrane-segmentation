@@ -1,0 +1,74 @@
+# What does CoFi remove before prompting?
+
+[Research map](../research-map.md) · Few-shot segmentation and automatic prompts · [Open in the dashboard](http://127.0.0.1:8765/research?area=prompting&thread=cofi)
+
+**Measured** · The two gates removed marked pixels in 3 of 9 fields. Affected regions include T01. T05 lost 17.82%, T11 lost 17.56%, T17 lost 37.71%.
+
+## What would distinguish the explanations?
+
+A single pixel extent rule removes different fractions of marked course at different pitches.
+
+Count every connected component, then apply the upstream area test and extent test in order.
+
+## Observed outcomes
+
+Native drawing components. Area and extent losses count pixels at each step. No prediction was made and no drawing supplied model prompts.
+
+| Field | nm/px | 275 px in µm | Before | After area | After extent | Area loss | Extent loss | Removed |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| T05 | 15.61 | 4.29 | 21 | 7 | 4 | 7001 | 3987 | 17.82% |
+| T11 | 5.51 | 1.52 | 11 | 6 | 3 | 3713 | 7451 | 17.56% |
+| T17 | 3.38 | 0.93 | 6 | 6 | 2 | 0 | 17088 | 37.71% |
+| T26 | 3.38 | 0.93 | 1 | 1 | 1 | 0 | 0 | 0.00% |
+| T28 | 5.51 | 1.52 | 3 | 3 | 3 | 0 | 0 | 0.00% |
+| T38 | 5.51 | 1.52 | 3 | 3 | 3 | 0 | 0 | 0.00% |
+| T39 | 5.51 | 1.52 | 3 | 3 | 3 | 0 | 0 | 0.00% |
+| T44 | 3.38 | 0.93 | 2 | 2 | 2 | 0 | 0 | 0.00% |
+| T46 | 3.38 | 0.93 | 3 | 3 | 3 | 0 | 0 | 0.00% |
+
+[Source records](../cycles/model-investigations/references/cofi/audit.json)
+
+## Next decision
+
+Freeze splits, seeds, checkpoint and scoring rules before training. Trace matched intervals through coarse evidence, component rejection, signed prompts and actual decoded masks. Score held-out annotations only after inference. Report paired group results and distinguish absent proposals from filtering losses and decoder failures.
+
+[Screened literature and proposals](../literature/prompting/README.md) · [Screening decisions](../cycles/model-investigations/references/cofi/review.json)
+
+## Worklog
+
+### CoFi · separate recognition, selection and decoding
+
+2026-12-17 · 06:34 UTC · Source review · [Full entry](../cycles/journal.md#model-investigations-reference-cofi)
+
+overlap-tanh reached 45.79% on the five studied regions. It had the highest Dice among individual changes that cleared all controls and still had a repeated loss in course coverage, placement or route choice.
+
+### CoFi · eligibility of marked tissue before point selection
+
+2026-12-17 · 06:34 UTC · Diagnostic · [Full entry](../cycles/journal.md#model-investigations-gate-cofi)
+
+The two gates removed marked pixels in 3 of 9 fields. Affected regions include T01. T05 lost 17.82%, T11 lost 17.56%, T17 lost 37.71%.
+
+### CoFi · investigate longest missed stretch
+
+2026-12-17 · 06:34 UTC · Follow-up question · [Full entry](../cycles/journal.md#model-investigations-question-cofi)
+
+The nonlinear head increased the longest missed length relative to identity in all four affected groups. A CoFi-style component filter could aggravate this loss by deleting fragmented foreground proposals and making their pixels eligible for negative prompts. On identical coarse predictions, compare the original filter, bypassed filtering and filtering with rejected pixels excluded from negative sampling. Hold the decoder and sampling seeds fixed. Predict shorter omissions when rejected foreground is protected, particularly where negative prompts previously occupied missed intervals.
+
+### CoFi · evidence types mixed in the source list
+
+2026-12-17 · 06:35 UTC · Review returned · [Full entry](../cycles/journal.md#model-investigations-rejected-cofi)
+
+The investigator included local observations and the repository URL in a list reserved for screened paper IDs. This response had no authority to start training.
+
+### CoFi · compare three prompt policies
+
+2026-12-17 · 06:36 UTC · Literature review · [Full entry](../cycles/journal.md#model-investigations-screen-cofi)
+
+Authorize a controlled transfer experiment. Phase 2 already established CoFi’s renal Dice increase from 56.30% to 74.54%, GBMSeg’s sensitivity to prompt selection and the physical-scale concern. New implementation evidence identifies original SAM ViT-H despite the SAM 2 description, native-resolution filtering, width OR height eligibility and rejected pixels becoming negative candidates. The drawing audit removed 17.6–37.7% in T01 images and nothing in the other four groups. Against identity, tanh gained 0.00578 Dice while longest omissions increased by 28–141 nm in those four groups. This motivates a continuity test without establishing filter causation.
+
+## Related questions
+
+- [Five regions · Does nonlinear feature mixing help?](five-nonlinear-head.md)
+- [Can three examples teach a dense coarse mask?](cofi-coarse.md)
+- [Where do the positive and negative points land?](cofi-prompts.md)
+- [Does the prompted decoder improve the coarse mask?](cofi-decoder.md)

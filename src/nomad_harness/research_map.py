@@ -160,15 +160,25 @@ def score_rounds(area):
                    counts=dict(Counter(p['status'] for p in papers.values())),question=brief['next_question'],
                    conclusion=v['finding'],limitations=v['limitation'],proposals=[],brief=brief,
                    protocol=decision['decision']['rationale']+' '+v['control'],screened=len(papers))
-    for review in sorted((DOCS/'cycles').glob('*/continuations/*/review.json')):
+    followups = list((DOCS/'cycles').glob('*/continuations/*/review.json'))
+    followups.extend((DOCS/'cycles').glob('*/references/*/review.json'))
+    for review in sorted(followups):
         record = read(review)
-        s,v = record['screening'],record['findings']
+        folder = review.parent
+        branch = folder.parent.name
+        original = branch=='references'
+        if original:
+            policy = read(folder.parent.parent/'references.json')
+            s = dict(area=policy['area'],source=folder.name,candidate=folder.name)
+            v = record['review']
+        else:
+            s,v = record['screening'],record['findings']
         if s['area']!=area:
             continue
-        folder = review.parent
-        protocol = (folder.parent.parent/'continuations.md').read_text(encoding='utf-8')
+        protocol = (folder.parent.parent/(branch+'.md')).read_text(encoding='utf-8')
         proposal = read(folder/'proposal.json')
-        name = 'match-'+s['source']
+        name = s['source'] if original else 'match-'+s['source']
+        limits = v['limitation'] if original else v['limits']
         status = {k['id']:k for k in v['screening']}
         papers,searches = {},[]
         for q in read(folder/'queries.json'):
@@ -187,24 +197,27 @@ def score_rounds(area):
                 entry['queries'].append(raw)
                 if entry['status']=='included':
                     entry.update(method='Screened for the '+s['candidate']+' follow-up.',
-                                 evidence='abstract or excerpt',finding=info['reason'],limits=v['limits'])
+                                 evidence='abstract or excerpt',finding=info['reason'],limits=limits)
         rows = list(papers.values())
         counts = Counter(p['status'] for p in rows)
         brief = dict(round=name,area=area,thread=name,created=proposal['completed'],
-                     next_question=proposal['hypotheses']['discriminator'])
+                     next_question=proposal['hypotheses']['hypothesis' if original else 'discriminator'])
         yield dict(searches=searches,hits=sum(len(q['ids']) for q in searches),records=len(rows),
                    papers=rows,counts=dict(counts),question=brief['next_question'],conclusion=v['finding'],
-                   limitations=v['limits'],proposals=[],protocol=protocol,brief=brief,screened=len(rows))
+                   limitations=limits,proposals=[],protocol=protocol,brief=brief,screened=len(rows),
+                   query_path=(folder/'queries.json').relative_to(DOCS).as_posix(),
+                   screening_path=review.relative_to(DOCS).as_posix())
 
 
 def literature(directory):
     """Count a repeated source once per area while preserving each screening decision."""
     base = literature_round(directory)
-    if not base:
-        return None
     extensions = [literature_round(p.parent) for p in (directory/'rounds').glob('*/registration.json')]
     extensions.extend(score_rounds(directory.name))
-    reviews = [base,*sorted(extensions,key=lambda r:r['brief']['created'])]
+    reviews = ([base] if base else [])+sorted(extensions,key=lambda r:r['brief']['created'])
+    if not reviews:
+        return None
+    base = reviews[0]
     priority = ['unscreened','duplicate','excluded','background','selected','included']
     records, searches, rounds, ideas = {}, [], [], []
     for review in reviews:

@@ -43,7 +43,7 @@ How much spatial information survives the frozen encoder, and at which depth?
 | [Which transformer block follows the drawing?](threads/encoder-depth.md) | Supported | Middle changed Dice by +2.446 pp against the parent (+6.56% relative) and +3.865 pp against late. Route preference changed by +0.257 pp against the parent and +1.925 pp against late. |
 | [Second draw · Which transformer block follows the drawing?](threads/encoder-depth-repeat.md) | Supported | Middle changed Dice by +2.008 pp against the parent (+5.42% relative) and +3.139 pp against late. Route preference changed by +3.222 pp against the parent and +3.985 pp against late. |
 | [Five regions · Which transformer block follows the drawing?](threads/five-encoder-depth.md) | Supported | 45.29% Dice across all five studied regions. +1.701 pp against archived overlap (+3.90% relative). Precision +4.159 pp, recall +1.754 pp. Dice increased in 4 of five regions. |
-| [Match training recall · overlap-middle](threads/match-five-encoder-depth.md) | Registered | Middle gained 0.01578 mean Dice and 0.02945 precision over late, with recall down 0.00227 on average and declining in three regions. A conservative operating point remains plausible. Retained comparisons motivate testing but do not establish matched-recall superiority. |
+| [Match training recall · overlap-middle](threads/match-five-encoder-depth.md) | Supported | Validation Dice 45.71%, +1.609 pp against the matched control (+3.65% relative). Held-out recall changed by +2.917 pp. This is a threshold diagnostic. |
 
 [Area review](literature/representation/README.md) · 6 searches · 43 distinct IDs · 17 retained abstracts · [2 open proposals](literature/agenda.md#representation)
 
@@ -58,7 +58,7 @@ Is the linear readout limiting the usefulness of existing features?
 | [Does nonlinear feature mixing help?](threads/nonlinear-head.md) | Supported | Tanh changed Dice by +3.201 pp against the parent (+8.59% relative) and +0.488 pp against identity. Dice increased in 3 of 4 regions versus the original classifier. Recall changed by +0.505 pp. |
 | [Five regions · Does nonlinear feature mixing help?](threads/five-nonlinear-head.md) | Supported | 45.79% Dice across all five studied regions. +2.205 pp against archived overlap (+5.06% relative). Precision +5.543 pp, recall -0.505 pp. Dice increased in 4 of five regions. |
 | [Second draw · Does nonlinear feature mixing help?](threads/nonlinear-head-repeat.md) | Supported | Tanh changed Dice by +2.320 pp against the parent (+6.26% relative) and +0.979 pp against identity. Dice increased in 3 of 4 regions versus the original classifier. Recall changed by -1.600 pp. |
-| [Match training recall · overlap-tanh](threads/match-five-nonlinear-head.md) | Registered | Tanh gained 0.00578 mean Dice against identity, winning three regions, with precision up 0.03544 and recall down 0.01267. Omissions increased in T24, T28, T32 and T40 by approximately 141, 28, 118 and 121 nm. Increased selectivity remains plausible. |
+| [Match training recall · overlap-tanh](threads/match-five-nonlinear-head.md) | Supported | Validation Dice 45.43%, +0.317 pp against the matched control (+0.70% relative). Held-out recall changed by -2.961 pp. This is a threshold diagnostic. |
 
 [Area review](literature/classifier/README.md) · 6 searches · 44 distinct IDs · 20 retained abstracts · [2 open proposals](literature/agenda.md#classifier)
 
@@ -75,6 +75,21 @@ Which training pixels carry the most useful information when drawings may be inc
 | [Five regions · Learning from difficult unmarked tissue](threads/five-example-selection.md) | Discard | 43.54% Dice across all five studied regions. -0.042 pp against archived overlap (-0.10% relative). Precision +0.345 pp, recall -0.367 pp. Dice increased in 3 of five regions. |
 
 [Area review](literature/examples/README.md) · 3 searches · 24 distinct IDs · 8 retained abstracts · [1 open proposals](literature/agenda.md#examples)
+
+## Few-shot segmentation and automatic prompts
+
+Can a dense model and a point-guided decoder recover missed stretches without excluding short or faint membrane?
+
+[Diagram and decision tree](maps/prompting.md)
+
+| Thread | Decision | Evidence |
+| --- | --- | --- |
+| [What does CoFi remove before prompting?](threads/cofi.md) | Measured | The two gates removed marked pixels in 3 of 9 fields. Affected regions include T01. T05 lost 17.82%, T11 lost 17.56%, T17 lost 37.71%. |
+| [Can three examples teach a dense coarse mask?](threads/cofi-coarse.md) | Review | The repository specifies the method. Its lung prediction quality is unmeasured. |
+| [Where do the positive and negative points land?](threads/cofi-prompts.md) | Review | The repository specifies the method. Its lung prediction quality is unmeasured. |
+| [Does the prompted decoder improve the coarse mask?](threads/cofi-decoder.md) | Review | The repository specifies the method. Its lung prediction quality is unmeasured. |
+
+[Area review](literature/prompting/README.md) · 2 searches · 12 distinct IDs · 3 retained abstracts · [0 open proposals](literature/agenda.md#prompting)
 
 ## Image context and tiling
 

@@ -11,6 +11,8 @@ are the inputs. Do not launch a second writer for the same queue.
 | Command | Effect |
 |---|---|
 | `.\nomad.cmd cycle --id model-investigations status` | Inspect the local durable record. Check the live Jobs pane for the supervising process. |
+| `.\nomad.cmd cofi verify` | Resolve the locked study environment, verify the reviewed upstream Git blobs and check the model definitions. |
+| `.\nomad.cmd cofi prepare` | Download missing pretrained models from the official hosts. Verify lengths and SHA-256 against the [checkpoint record](../../studies/cofi/checkpoints.json). |
 | `.\nomad.cmd submit cycle --id model-investigations run` | Start the finite registered queue in the attached workspace. The launcher returns after process startup. |
 | `.\nomad.cmd cycle --id model-investigations pause` | Pause admission at the next controller boundary. Existing numeric trials can finish. |
 | `.\nomad.cmd submit cycle --id model-investigations resume` | Acquire the exclusive lock, reuse prior responses and products, and recheck blocked transitions within existing limits. |
@@ -20,7 +22,8 @@ validates its citations and records the decision. A repeat uses the second
 archived training draw. The five-region worker separately repeats promising
 interventions on the common benchmark. Both register before fitting. The
 queue stops when every transition finishes, time runs out or no authorized
-work remains. Review `errors`, `five.errors`, `matrix.errors`, `transfer.errors` and
+work remains. Review `errors`, `five.errors`, `matrix.errors`, `transfer.errors`,
+`continuations.errors`, `references.errors` and
 `publication_error` for a blocked branch. The Overview pane follows
 `best_fixed` in the [research feed](http://127.0.0.1:8765/api/research).
 Compare with the [published table](../progress/five-region.md) after

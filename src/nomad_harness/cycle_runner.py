@@ -3,7 +3,8 @@ import time
 import subprocess
 import sys
 
-from . import continuation_cycle, desk, five_policy, matrix_cycle, repeat_trial, score_review, transfer_cycle
+from . import (continuation_cycle, desk, five_policy, matrix_cycle, reference_cycle, repeat_trial,
+               score_review, transfer_cycle)
 from .cycle import pin
 from .data import ROOT
 from .trial_control import PUBLIC, digest, read, slug
@@ -99,7 +100,8 @@ def active_trials():
 def publish(cycle):
     """Only the controller writes generated pages. A failed export does not invalidate a fit."""
     state = cycle.state
-    allowed = ('decisions','successors','five','matrix','transfer','continuations','proposals','errors','trials')
+    allowed = ('decisions','successors','five','matrix','transfer','continuations','references',
+               'proposals','errors','trials')
     public = {k:state[k] for k in allowed if k in state}
     released = {f.parent.name:f.stat().st_mtime_ns for f in PUBLIC.glob('*/results.json')}
     version = digest(dict(study=public,results=released))
@@ -168,6 +170,7 @@ def advance(cycle):
         matrix_cycle.advance(cycle)
         transfer_cycle.advance(cycle)
         continuation_cycle.advance(cycle)
+        reference_cycle.advance(cycle,cycle.limits['active_trials']-len(active_trials()))
         publish(cycle)
         if (cycle.local/'pause').exists():
             continue
@@ -194,7 +197,7 @@ def advance(cycle):
         if not pending:
             blocked = {**state['errors'],**state.get('five',{}).get('errors',{}),
                        **state.get('matrix',{}).get('errors',{}),**state.get('transfer',{}).get('errors',{}),
-                       **state.get('continuations',{}).get('errors',{})}
+                       **state.get('continuations',{}).get('errors',{}),**state.get('references',{}).get('errors',{})}
             cycle.status('blocked' if blocked else 'complete',errors=blocked,used=cycle.used)
             return
         if pending!=idle:

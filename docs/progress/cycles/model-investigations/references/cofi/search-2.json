@@ -1,0 +1,105 @@
+{
+  "server": "valency",
+  "started": "2026-12-17T06:35:03.002646+00:00",
+  "query": {
+    "id": "search-2",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Transfer of reference-guided segmentation from renal basement membrane to lung transmission electron microscopy, physical scale variation, feature correspondence failures versus prompt-conditioned decoder failure and membrane continuity",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  "plan": "5fd0fa4d7d0bbf11ad0bceb94fd91a4da14abdb1d4458de64cafea32e1911a7b",
+  "response_digest": "e53458809d09c8aa33a6c502a0ce3667e47137a4f217f093d83130126dca7658",
+  "papers": [
+    {
+      "id": "2406.16271v1",
+      "title": "Feature-prompting GBMSeg: One-Shot Reference Guided Training-Free Prompt Engineering for Glomerular Basement Membrane Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2406.16271",
+      "first_author": "Xueyu Liu",
+      "author_count": 11,
+      "first_available": {
+        "value": "2024-06-24",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "40196751",
+      "title": "Transfer learning improves performance in volumetric electron microscopy organelle segmentation across tissues.",
+      "doi": "10.1093/bioadv/vbaf021",
+      "source": "pubmed",
+      "base_id": "40196751",
+      "first_author": "Xie, Ronald",
+      "author_count": 12,
+      "first_available": {
+        "value": "2025-04-02",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "10.1101/2025.11.05.686793v2",
+      "title": "Deep Learning Enables Automated Segmentation and Quantification of Ultrastructure from Transmission Electron Microscopy Images",
+      "doi": "10.1101/2025.11.05.686793",
+      "source": "biorxiv",
+      "base_id": "10.1101/2025.11.05.686793",
+      "first_author": "Zou, A.",
+      "author_count": 14,
+      "first_available": {
+        "value": "2025-11-06",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "42039458",
+      "title": "Deep Learning Enables Automated Segmentation and Quantification of Ultrastructure from Transmission Electron Microscopy Images.",
+      "doi": "10.1101/2025.11.05.686793",
+      "source": "pubmed",
+      "base_id": "42039458",
+      "first_author": "Zou, Anqi",
+      "author_count": 14,
+      "first_available": {
+        "value": "2026-04-17",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "2508.11469v1",
+      "title": "CoFi: A Fast Coarse-to-Fine Few-Shot Pipeline for Glomerular Basement Membrane Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2508.11469",
+      "first_author": "Hongjin Fang",
+      "author_count": 6,
+      "first_available": {
+        "value": "2025-08-15",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2602.08505v2",
+      "title": "Are Vision Foundation Models Foundational for Electron Microscopy Image Segmentation?",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2602.08505",
+      "first_author": "Caterina Fuster-Barcel'o",
+      "author_count": 2,
+      "first_available": {
+        "value": "2026-02-09",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+[
+  {
+    "id": "search-1",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Automatic point prompting for electron microscopy membrane segmentation with Segment Anything, adverse effects of connected component size filtering, loss of thin foreground fragments and erroneous background prompts",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  {
+    "id": "search-2",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Transfer of reference-guided segmentation from renal basement membrane to lung transmission electron microscopy, physical scale variation, feature correspondence failures versus prompt-conditioned decoder failure and membrane continuity",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  }
+]
