@@ -181,6 +181,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def respond(self, body, content_type, status=200):
         self.send_response(status)
+        if content_type.startswith('text/') or content_type == 'application/json':
+            content_type += '; charset=utf-8'
         self.send_header('Content-Type', content_type)
         self.send_header('Cache-Control', 'no-store')
         self.send_header('X-Content-Type-Options', 'nosniff')
