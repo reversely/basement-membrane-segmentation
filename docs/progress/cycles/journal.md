@@ -3410,3 +3410,45 @@ The sole learned spatial candidate will exceed every control in equal-region ove
 Both original late cutoffs must reproduce exactly. Include the published cost of held assessment.
 
 Any failed primary condition defeats advancement. A pointwise tie leaves recalibration or depth mixing viable. A fixed-filter tie leaves smoothing viable. Report T01 and T28 separately without substituting another arm.
+
+<a id="visible-flank-alignment-screening"></a>
+
+## 2026-12-17 · 21:32 UTC | Do matching positions across the visible flanks help find marked windows?
+
+Evidence review · [visible-flank-alignment](../threads/visible-flank-alignment.md) · [censored-tem-ranking](../threads/censored-tem-ranking.md) · [Source](../cycles/flank-alignment/alignment/screening.json)
+
+Final reached 21 of 36 against 20 for late averaging. The pool permits 25.
+
+Compare original positions with 24 to 118 displacements per field.
+
+Require higher pooled and equal-region yield. Preserve the separate original final order.
+
+All target counts were published in the preceding test. This is an exploratory comparison.
+
+<a id="visible-flank-alignment-assignment"></a>
+
+## 2026-12-17 · 21:32 UTC | Assess Do matching positions across the visible flanks help find marked windows?
+
+Investigator · [visible-flank-alignment](../threads/visible-flank-alignment.md) · [censored-tem-ranking](../threads/censored-tem-ranking.md) · [Source](../cycles/flank-alignment/alignment/assignment.json)
+
+The controlled protocol isolates whether column correspondence adds information beyond flank strength. W, middle, final and late recovered 5, 19, 21 and 20 of 36 slots, respectively, with 521, 2564, 2790 and 2606 marked pixels. Their equal-region yields were 17.5%, 63.33%, 67.5% and 65%. Late improved over W in all five regions, yet lost one net hit and 184 marked pixels relative to final. Final remains four hits below the attainable ceiling of 25. These results motivate a distinct spatial comparison without establishing its outcome. The frozen censored maps, original final ranking and exhaustive marginal-preserving shifts provide adequate controls.
+
+At four reviews per field, same-column products will recover more marked windows than the within-field mean over all nonzero circular shifts, both pooled across 36 slots and averaged equally across five regions.
+
+A genuine oblique continuation can place strong opposing responses in different columns. A shifted ranking could recover its marked window while alignment loses it to coincident texture. Even a positive alignment effect could yield fewer hits than the original final ranking.
+
+Reject if either exact paired yield difference is zero or negative, or if selections never differ on drawn fields. Retain shared, gained and lost hits, cutoff ties, leave-one-region-out sensitivity and the final comparator.
+
+Admission is exploratory. The released aggregates establish net losses but do not identify individual paired losses. Verify all 13 censored prediction receipts and seal all orders before evaluating the 144 targets on nine drawn fields. Leave the other 64 windows unscored. Reused incomplete drawings, circular wraparound and spatial artifacts limit interpretation. This cannot establish generalization, true anatomical boundaries or continuity.
+
+<a id="visible-flank-alignment-registration"></a>
+
+## 2026-12-17 · 21:32 UTC | Test positional agreement between visible profiles
+
+Registration · [visible-flank-alignment](../threads/visible-flank-alignment.md) · [censored-tem-ranking](../threads/censored-tem-ranking.md) · [Source](../cycles/flank-alignment/alignment/registration.json)
+
+At four reviews per field, same-column products will recover more marked windows than the within-field mean over all nonzero circular shifts, both pooled across 36 slots and averaged equally across five regions.
+
+Use the same final projection, all nonzero shifts within each field and four reviews.
+
+Reject if either exact paired yield difference is zero or negative, or if selections never differ on drawn fields. Retain shared, gained and lost hits, cutoff ties, leave-one-region-out sensitivity and the final comparator.

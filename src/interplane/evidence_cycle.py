@@ -15,8 +15,10 @@ def ready(parent,plan):
 
 def definition(plan):
     """Every experiment has one owner for both its screening and registered design."""
-    from . import interruption_design, orientation_design, route_design, selector_design
+    from . import alignment_design, interruption_design, orientation_design, route_design, selector_design
     branch, = plan['policy']['experiments']
+    if branch==alignment_design.BRANCH:
+        return alignment_design
     if branch==route_design.BRANCH:
         return route_design
     if branch==orientation_design.BRANCH:
@@ -56,7 +58,7 @@ def admit(cycle,folder,spec,screen):
 
 def register(cycle,folder,entry,item):
     from nomad_harness.cycle_runner import freeze_text
-    from . import interruption_design, orientation_design, route_design, selector_design
+    from . import alignment_design, interruption_design, orientation_design, route_design, selector_design
     controller = definition(cycle.plan)
     d = controller.authorized(cycle.public)
     fits = d['limits']['max_fits']
@@ -75,6 +77,9 @@ def register(cycle,folder,entry,item):
     elif controller is selector_design:
         from . import selector_trial
         selector_trial.run(trial,'register')
+    elif controller is alignment_design:
+        from . import alignment_trial
+        alignment_trial.run(trial,'register')
     elif controller is orientation_design:
         from . import orientation_trial
         orientation_trial.run(trial,'register')
@@ -107,14 +112,10 @@ def measurement(branch,r):
         from .orientation_assessment import evidence
         return evidence(r)
     if branch=='selection':
-        s = r['summary']
-        packet = {k:v for k,v in s.items() if k!='fields'}
-        packet['fields'] = {f:dict(group=row['group'],available=row['available'],ceiling=row['ceiling'],
-                                   hits={a:v['hits'] for a,v in row['arms'].items()},
-                                   retained=len(row['arms']['late']['retained']),
-                                   gains=len(row['arms']['late']['gained']),losses=len(row['arms']['late']['lost']))
-                            for f,row in s['fields'].items()}
-        return packet
+        from .alignment_design import selection_packet
+        return selection_packet(r)
+    if branch=='alignment':
+        return r['summary']
     if branch=='interruptions':
         from . import interruption_assessment
         packet = interruption_assessment.evidence(r['summary'])
@@ -221,6 +222,7 @@ def advance(cycle):
     subject = 'lung TEM '+dict(boundaries='apparent edge measurement',references='reference-based recognition',
                                opportunity='choice between equal-area curved continuations of interrupted membranes',
                                orientation='axis sensitivity and complementary recognition under frozen test-time views',
+                               alignment='agreement across upper and lower profiles in censored TEM review windows',
                                selection='ranking hidden membrane windows by visible flanks under a fixed review budget',
                                interruptions='directional recovery of marked omissions against intensity alone')[branch]
     report = refinement_cycle.review(cycle,folder,dict(parent=name),item,subject=subject)

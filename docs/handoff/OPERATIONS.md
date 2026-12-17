@@ -55,6 +55,20 @@ Expand the sampling bounds to download that field's evidence. The
 [API record](../RESEARCH_API.md#which-evidence-can-i-inspect) describes
 the verification and the two denominators.
 
+The [positional follow-up](http://127.0.0.1:8765/research?area=representation&thread=visible-flank-alignment)
+uses the existing censored final-layer files. The original supervisor
+checks the [eligibility evidence](../progress/maps/flank-alignment.md)
+and asks a separate investigator before commissioning anything. After
+release, replay all 13 rankings and 9 native evaluations in the desk.
+
+```powershell
+.\interplane.cmd submit trial --id visible-flank-alignment replay
+```
+
+The shifted count is a mean across all offsets in one field. Positions
+are more densely sampled in high-resolution fields. Pooling the shifts
+across fields would give those fields extra votes.
+
 ## Inspect the frozen-depth training decision
 
 Open the [timed training fold](http://127.0.0.1:8765/research?area=representation&thread=spatial-head-cost).

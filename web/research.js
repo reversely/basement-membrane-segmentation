@@ -554,6 +554,11 @@ function evidenceQuestion(summary){
     row.append(metric('W · marks reached',pct(scores.w.region_mean)),metric('Late · marks reached',pct(scores.late.region_mean)),
       metric('Region change',delta(effects.late.actual.region_mean),tone(effects.late.actual.region_mean)),
       metric('Hits / ceiling',scores.late.hits+' / '+ceiling));
+  }else if(result&&design?.operator==='flank-alignment'){
+    const {region_mean:r,pooled:p}=result.summary;
+    row.append(metric('Shifted · region mean',pct(r.shifted.value)),metric('Aligned · region mean',pct(r.aligned.value)),
+      metric('Change',delta(r.delta.value),tone(r.delta.value)),
+      metric('Hits · aligned / final',p.aligned_hits+' / '+p.final_hits));
   }else if(result&&design?.operator==='route-census'){
     const v=result.summary.grids.overlap;
     row.append(metric('Overlap · matched bends',v.competing.toLocaleString()),

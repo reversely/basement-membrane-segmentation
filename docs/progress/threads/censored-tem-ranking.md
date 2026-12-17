@@ -95,6 +95,25 @@ Test whether positional agreement across visible flanks adds hidden-mark yield a
 
 The test requires reproducible, leakage-free membrane probability profiles derived from the supplied images and registered drawings. Circular offsets shuffle existing profile values without fabricating examples. Acquisition-disjoint fields and separate native-edge annotations are deferred requirements for independent confirmation or anatomical claims, so they are not inputs to this exploratory test.
 
+### Do matching positions across the visible flanks help find marked windows?
+
+2026-12-17 · 21:32 UTC · Evidence review · [Full entry](../cycles/journal.md#visible-flank-alignment-screening)
+
+Final reached 21 of 36 against 20 for late averaging. The pool permits 25.
+
+### Assess Do matching positions across the visible flanks help find marked windows?
+
+2026-12-17 · 21:32 UTC · Investigator · [Full entry](../cycles/journal.md#visible-flank-alignment-assignment)
+
+The controlled protocol isolates whether column correspondence adds information beyond flank strength. W, middle, final and late recovered 5, 19, 21 and 20 of 36 slots, respectively, with 521, 2564, 2790 and 2606 marked pixels. Their equal-region yields were 17.5%, 63.33%, 67.5% and 65%. Late improved over W in all five regions, yet lost one net hit and 184 marked pixels relative to final. Final remains four hits below the attainable ceiling of 25. These results motivate a distinct spatial comparison without establishing its outcome. The frozen censored maps, original final ranking and exhaustive marginal-preserving shifts provide adequate controls.
+
+### Test positional agreement between visible profiles
+
+2026-12-17 · 21:32 UTC · Registration · [Full entry](../cycles/journal.md#visible-flank-alignment-registration)
+
+At four reviews per field, same-column products will recover more marked windows than the within-field mean over all nonzero circular shifts, both pooled across 36 slots and averaged equally across five regions.
+
 ## Related questions
 
 - [Can one head use two depths without losing T40?](five-split-depth.md)
+- [Do matching positions across the visible flanks help find marked windows?](visible-flank-alignment.md)

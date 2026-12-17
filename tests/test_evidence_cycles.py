@@ -3,7 +3,7 @@ from statistics import mean
 
 import pytest
 
-from interplane import (boundary, evidence_cycle, evidence_design as design, evidence_records,
+from interplane import (alignment_design, boundary, evidence_cycle, evidence_design as design, evidence_records,
                         interruption_design, orientation_design, route_design, selector_design)
 from nomad_harness.cycle_records import PROGRAMS, checked_result, ordered_programs
 from nomad_harness.data import GROUPS, MARKED
@@ -12,6 +12,7 @@ from nomad_harness.trial_control import PUBLIC, digest, read, source
 
 PLANS = [p for p,plan in ordered_programs() if plan['policy'].get('kind')==design.KIND]
 OPERATORS = {**design.OPERATORS,interruption_design.BRANCH:interruption_design.OPERATOR,
+             alignment_design.BRANCH:alignment_design.OPERATOR,
              orientation_design.BRANCH:orientation_design.OPERATOR,
              route_design.BRANCH:route_design.OPERATOR,
              selector_design.BRANCH:selector_design.OPERATOR}
@@ -47,6 +48,12 @@ def test_reconstruct_condition_from_published_counts(folder):
     assert all(evidence_records.statement(q))
     seed = plan['seeds'][0]
     r = read(PUBLIC/seed/'results.json')['results']
+    if branch==alignment_design.BRANCH:
+        assert q['outcome']==digest(r) and q['review']==spec['source_review']
+        assert q['prior']['late']['hits']<q['prior']['final']['hits']<q['ceiling']
+        assert min(q['regional_gain'].values())>0
+        assert set(q['offsets'])==set(r['predictions']) and min(q['offsets'].values())>0
+        return
     if branch==route_design.BRANCH:
         assert q['outcome']==digest(r) and not r['prediction_met']
         assert q['failed']==r['summary']['failed'] and q['review']==spec['source_review']
@@ -146,6 +153,12 @@ def test_registered_decision_and_independent_release(folder):
         assert r['barrier']==digest(r['predictions'])
         assert packet['prediction_met']==all(r['checks'].values())
         assert all(set(row['controls'])==set(d['controls']) for row in packet['grids'].values())
+    elif branch==alignment_design.BRANCH:
+        lines = evidence_records.measured_alignment(t,reg,r)
+        assert not t['effects'] and set(r['evaluations'])==set(MARKED)
+        assert all(packet['checks'].values())==r['prediction_met']
+        assert packet['pooled']['slots']==4*len(MARKED)
+        assert packet['pooled']['final_hits']==read(PUBLIC/d['source_trial']/'results.json')['results']['summary']['scores']['final']['hits']
     elif branch==route_design.BRANCH:
         lines = evidence_records.measured_opportunity(t,reg,r)
         assert not t['effects'] and packet['eligible']==r['prediction_met']

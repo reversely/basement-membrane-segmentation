@@ -23,6 +23,8 @@ The [context selection map](context-selection.md) follows 208 withheld
 TEM windows from selection to the four review slots per field. The
 [ranking result](context-ranking-result.md) follows the change from
 5 to 20 hits and the three earlier hits displaced. The
+[flank alignment map](flank-alignment.md) asks whether the positions
+of strong responses matter when each side's strengths stay fixed. The
 [serial identity map](serial-identity.md) asks how to distinguish a
 tracked membrane course from a common shift of the image. Both maps
 separate what the archives establish from tests proposed for the next run.

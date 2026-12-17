@@ -283,6 +283,8 @@ def main():
             from interplane.selector_trial import run as controlled
         elif operator=='axis-exchange':
             from interplane.orientation_trial import run as controlled
+        elif operator=='flank-alignment':
+            from interplane.alignment_trial import run as controlled
         elif operator=='route-census':
             from interplane.route_trial import run as controlled
         elif operator in ('native-boundary','reference-recognition'):

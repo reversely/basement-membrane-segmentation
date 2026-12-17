@@ -14,6 +14,9 @@ raised review yield from **5 to 20 hits in 36 slots** with the same W
 candidates, a gain of **47.50 percentage points** after balancing regions.
 The final encoder layer alone reached 21. The study tests access to marked
 intervals. It supplies no new conditional segmentation estimate.
+An independent investigator admitted the [aligned-column test](../progress/threads/visible-flank-alignment.md).
+It compares the final layer's two visible profiles across all within-field
+offsets. The admission reserves no fits and supplies no new hit count.
 
 The two frozen heads averaged **52.30385% five-region Dice** as a
 control. The [directional correction](../progress/maps/directional-gaps-result.md)

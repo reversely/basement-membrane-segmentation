@@ -1,0 +1,166 @@
+{
+  "design": {
+    "operator": "flank-alignment",
+    "cycle": "flank-alignment",
+    "branch": "alignment",
+    "assignment": "e68f2acc81b2b6a37ec794f1d1b2babdcadfbe8214b11f0f2f55feee5560d0a0",
+    "screening": "ff3d6da307600263c2c32ab32b519d8d950192887a78cd8781e2736513903730",
+    "area": "representation",
+    "proposal": "visible-flank-alignment",
+    "primary": "aligned",
+    "controls": [
+      "shifted",
+      "final"
+    ],
+    "arms": [
+      "aligned",
+      "shifted",
+      "final"
+    ],
+    "limits": {
+      "max_attempts": 2,
+      "max_fits": 0,
+      "max_cpu_hours": 0.5,
+      "max_seconds": 1800,
+      "max_gb": 2
+    },
+    "fits": 0,
+    "settings": {
+      "readout": "final",
+      "shift": "lower",
+      "link": "expit"
+    },
+    "source_trial": "censored-tem-ranking",
+    "panel": "231e55f397c9ff2c76deef6f69ed2e6ad2c5cb9ef15c0c6a85a2c64020cb01ea",
+    "outcome": "6f591a0e273b9aacd6def25c764d2c9609e554c47d42ddb9d60cbdb069c2cad3",
+    "review": "038715871cc63092cbf23683464edb4f6a3cf422c9162b9214b8d702c6da5408",
+    "authority": "2648919891551043b00d3dd8bf2508503165388e0cbedc1bff4c35df0e6788ea",
+    "offsets": {
+      "T05": 24,
+      "T11": 72,
+      "T13": 72,
+      "T17": 118,
+      "T18": 118,
+      "T25": 118,
+      "T26": 118,
+      "T28": 72,
+      "T38": 72,
+      "T39": 72,
+      "T44": 118,
+      "T45": 118,
+      "T46": 118
+    },
+    "study": "overlap01",
+    "search": "all",
+    "seed_offset": 0
+  },
+  "inputs": {
+    "T05": {
+      "fold": "T01",
+      "geometry": "6b14430bcbc6d01a76d279ed3a252e3ccdd7c7c9c1072858e0871d4667e181a0",
+      "input": "937fd24ac67cbf540c3c6305aaf7ca935ab2579cc723b13e24165274ab64db3b",
+      "packet": "82d18847cfafe362aac95a7cd9b7c11bf98dccd27a370b4f02b7bee02ed3ce17",
+      "final": "f01b1dc9e4848ff5f2b4b3269cf19f6a6f89b931010a257bc65de784652c51ff"
+    },
+    "T11": {
+      "fold": "T01",
+      "geometry": "15573777237f6c6c3d3df0ce8867903f58adc88a7830a4fb36f8d7dc5e82810b",
+      "input": "346c99e60d57e7819664fa4e497581bb793cd30393341bd46fc496a9fe6f5a85",
+      "packet": "dc684d5e7b08b82eec1747c0ee786cb20e4358143e7fc1af77cc8fa139734d66",
+      "final": "62539bb976b915743cd728d17be319e623dce2d9c594a40d72e24958d4d45b99"
+    },
+    "T13": {
+      "fold": "T01",
+      "geometry": "3e29e4f35130eb038fb1a6b64d4fa835670bccca094073e76f132aab9bdc86b3",
+      "input": "a992beffe99e636a74bff036297f699d9db88f02d077faa2ec6455a0ca840fa8",
+      "packet": "69c1d9cd6a372efb0c53eb7353a542d655906e264ec4f1438642e5ae86d65b95",
+      "final": "230bee9faab759fae055bd2215d607ac7ad87d26211167813601787bdbf4b9a0"
+    },
+    "T17": {
+      "fold": "T01",
+      "geometry": "70fa2a8d437407c35983191dafd1cfa2955cb575305373cdf7c1d04a2bb1965b",
+      "input": "483e253ee46f339d50d3c2104812ca0b32034e97bea0af976165114ab528525f",
+      "packet": "74f402a0ab0eb2ffb4b8f295c9f1f256f48be0a0c0f6e35c7e9757934bea9fa7",
+      "final": "dddec7b2b439f99f7bb3cee5cef86469ecf11150cb9b7440eff12d4dc7bd1bfd"
+    },
+    "T18": {
+      "fold": "T01",
+      "geometry": "48a1ae01c72d7ed043831af439b854ae6e8070a63b24686d9b1423ec3241c520",
+      "input": "a07c09af3763ab5c7321be290f82a1ef673f5081b7eb2e3e50c5bcb0cfb48475",
+      "packet": "bdef0b4171f68d05fb18ea8cad020324aace6cbf9b2ffce679c93cc2d3146b16",
+      "final": "ddb4eddab5a5ef1d2fb484881265e2975428f56a1b4eca532f4cc6163c800eb3"
+    },
+    "T25": {
+      "fold": "T24",
+      "geometry": "7882c3ad26b6e55024a7e7bf3f967e8e9ef0106593d0c8f290002522e349c6ad",
+      "input": "133d93b32a5dce9826a440ec2fc8a3e69c5803ea0f44f900dcfb8486a36d5753",
+      "packet": "b091817f60ee306178798ef6c0cdf694de00c97e688aad81fc35673ac4d489b3",
+      "final": "070fefa7e053226b96376a7f93e4c06bb44c33b32f69206808e5be79a6700f24"
+    },
+    "T26": {
+      "fold": "T24",
+      "geometry": "a7d43973ba6335d0b5c3d5ca4eda3aaf6a3d1d5c937136911c2f14cb8a04163e",
+      "input": "02c8153203a16f6779658cae931f60dca9c29e52902f72e336e1f7a1bdc0d68c",
+      "packet": "1a4931e48487c6e7721481d7d7fa5b92ad6d65178b320c0a0079b1a7b14de751",
+      "final": "b955ede4289d0731419954c875a5625bc9eaee2a35904fb7b228a103aca4203b"
+    },
+    "T28": {
+      "fold": "T28",
+      "geometry": "48bd3505598c065a9833ad5827240c3d9c21be3b288ac5202f865fd2431ccb02",
+      "input": "8977d73b2c9baeb847489b033e94b964dc88f2adce1e5387acf0f9ff5a46bdf7",
+      "packet": "cff93160a12657130f2a1b87c08b923ea020a35cf68cc588704c42fc6c47b6ff",
+      "final": "9f134c7e8d0f0469a9be530d52429ed064e3fc66cfefaafe1b30e302d9155497"
+    },
+    "T38": {
+      "fold": "T32",
+      "geometry": "f7d82588c5ca96f1860ad183591646366a83c7151596c25ec291f6b69f65e521",
+      "input": "491c270e9004d451f0d66fe219b7cabaa0467f15ede56ed1e58ce93dc3503b51",
+      "packet": "7b8972a5ab7231ed121aeb252b7bc6c1319ca87c405232e62afd1a8cd484abd2",
+      "final": "c7ebf17ce2222dc6fac30094e8ba6990108edd64759d023eddec2d6e7fa5d5c0"
+    },
+    "T39": {
+      "fold": "T32",
+      "geometry": "5b151e1762f1e66324cc7e327c6f152ff2eb0646b055ad7c1ebea7bdbe3da595",
+      "input": "ee10aae1a65c2766e88f25c0dfc98bfcc16bf2f8166cb4678e9fd824b19df1c8",
+      "packet": "86f67fdb33eac3b09a6c595bf27d33d148d181de3791fe26dbc5cf34c3225f4a",
+      "final": "23f511da4e661c8a6eddf10ad802989528f00220f08cc8af8cb171c3f235aab4"
+    },
+    "T44": {
+      "fold": "T40",
+      "geometry": "99c4bcb133b1202e9e9b533faed646457677731d02dac681fde1aedafca2904e",
+      "input": "d7fe6e356d90fa2903136f7009d089615c18c5c59f227b8cba188b8a3f007c95",
+      "packet": "c5f93dcc32b3df897072d2d06c1c578cca720aca9089cc5fdbef4792017d9e47",
+      "final": "d7abb0bc6d1991690b68d4de8b3e487f2cb1c6ede3ca0725d301f15858eda6d6"
+    },
+    "T45": {
+      "fold": "T40",
+      "geometry": "37ef9bebf442ea943e3298eb564a96e65d9d17e1f0ba473ae356670e8789675e",
+      "input": "971d7dbb35a03ad7b3ed9f5004a846a5ffdb83d3304db171c490aba21c930131",
+      "packet": "95fb1af4ee287e74a6371abfb394728fd251ecc12f7943b9debd2f5e96b08367",
+      "final": "8e6b9dfc251c62111cb5a8d7eda47e978c12c066a8d4f6e06897650b7a3756ca"
+    },
+    "T46": {
+      "fold": "T40",
+      "geometry": "0f02a375464b047d7b2b3742d15918ea4d2e2d126544315d21d755fe92f5fc29",
+      "input": "dc0948be1c664dade4faecc335925532ff958f6d990da997dfcc16a18fbeea6c",
+      "packet": "eb0990412d4b8e4790f1bbe041669e639f9d7e7af74fc62d32a9d9705c7443d7",
+      "final": "ce1e764ff258573afb29a7751966e6eec0147a17fcef0b276666a61b4f57ae13"
+    }
+  },
+  "manifest": "9f85d76db6f390284c5dc1bc4b4974f51e3a367536f10cb6c97cf147f7be2de2",
+  "protocol": "7529eed76b0dc8145d699d92590d9fb1a3986cffc2017e48b9351e11bc88668f",
+  "controller": "e1f7905487c7a60373ddd962699d7fd8b2f3544084339c8ebca26a1650f24148",
+  "sources": {
+    "alignment_trial.py": "4928fefd6844063d6cacd4a34d25cdaded812d8eba018811e77c880cb67ee67d",
+    "alignment_design.py": "9c915800f0daead53af56d89320858dd76578262ac2891a4807aca203cecc4e8",
+    "flank_alignment.py": "4e5f547cab6611a9705b59d344f06a4bab3dff546be63339bf373efa1e3d6527",
+    "context_ranking.py": "73044fcbeca591a81f0e1ee0119319e8865afa438fd856266d36f04f549d1a59",
+    "selector_assessment.py": "b722b9c8e7790f70d453ffa86e3fd378f6e2992f65ea18a30b38c28f65ae3a3d",
+    "selector_design.py": "0245ca631a9625651e42ba262fbbf85f394516a4744c5fa7ab8ef14c1e44f6d6",
+    "selector_sources.py": "41bd3336ec996e5fdeebafb8c351ab550f1e25deab712dd609af6f43e68986c4",
+    "evidence_design.py": "74abe9916612778e25d3b9f5df49cfe442de824603b6efb2b729f76497bb35b5",
+    "successor.py": "19305e1cde17a20a48062942f9e58fae69d47f9b10eb68872fcf4aab1418d9b6",
+    "matrix_trial.py": "9883fbe2c2aaa793fde3f4c6806273dedbe17c40064bd654bc1dc529202e3b7f",
+    "data.py": "37a198085fe80e8f9161c5898b0a9cd4795f94f3ea2acaea212dfe32c2eb29e8"
+  }
+}

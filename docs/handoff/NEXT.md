@@ -59,8 +59,10 @@ when evaluating the held predictions.
    contained marks. The [ranking result](../progress/maps/context-ranking-result.md)
    raised access to 20 of a possible 25 hits. The final layer alone
    reached 21. The [investigator](../progress/cycles/context-ranking/selection/followup/review.json)
-   proposed testing whether positional agreement adds information beyond
-   the strength of each visible side. Keep the revealed windows out of
+   proposed the [positional agreement test](../progress/maps/flank-alignment.md).
+   Compare the zero offset against the mean over all other offsets
+   within each field. Preserve the original final ranking separately.
+   Keep the revealed windows out of
    future confirmatory site selection. Interpolation, other-region TEM
    and source identity belong to the separate conditional comparison.
 4. Measure paired localization and availability on identical sites.

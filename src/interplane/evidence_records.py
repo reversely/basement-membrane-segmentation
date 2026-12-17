@@ -7,6 +7,17 @@ from . import boundary, evidence_design as design, evidence_cycle
 
 
 def statement(q):
+    if q['branch']=='alignment':
+        final,late = (q['prior'][k] for k in ('final','late'))
+        shifts = q['offsets'].values()
+        return ('Test positional agreement between visible profiles',
+                'Pairing corresponding columns should reach more marked windows than displacing one side.',
+                'Use the same final projection, all nonzero shifts within each field and four reviews.',
+                [f"Final reached {final['hits']} of {final['slots']} against {late['hits']} for late averaging. "
+                 f"The pool permits {q['ceiling']}.",
+                 f"Compare original positions with {min(shifts)} to {max(shifts)} displacements per field.",
+                 'Require higher pooled and equal-region yield. Preserve the separate original final order.',
+                 'All target counts were published in the preceding test. This is an exploratory comparison.'])
     if q['branch'] in ('cost','neighborhood'):
         from . import spatial_records
         return spatial_records.statement(q)
@@ -215,6 +226,35 @@ def measured_selection(t,reg,result):
     return lines
 
 
+def measured_alignment(t,reg,r):
+    from . import alignment_design, alignment_trial
+    s = alignment_trial.validate(reg,r,*alignment_design.released())
+    pooled,regions = s['pooled'],s['region_mean']
+    lines = [f"Aligned reached {pooled['aligned_hits']} of {pooled['slots']} slots. Across displacements "
+             f"the field-weighted expectation was {pooled['shifted_hits']['value']:.3f} hits "
+             f"({points(pooled['delta']['value'])} pooled).",
+             f"Equal-region yield {regions['shifted']['value']:.2%} shifted → {regions['aligned']['value']:.2%} aligned "
+             f"({points(regions['delta']['value'])}).",
+             f"Original final ranking reached {pooled['final_hits']} slots. Aligned minus final "
+             f"{points(regions['vs_final']['value'])} across regions. {s['unscored']} windows lack drawings."]
+    base = regions['shifted']['value']
+    if base:
+        lines[1] += f" Relative change {regions['delta']['value']/base:+.2%}."
+    for g,v in s['regions'].items():
+        lines.append(f"{g} · {v['aligned_hits']}/{v['slots']} aligned vs {v['shifted_hits']['value']:.3f} shifted. "
+                     f"Excluding {g}, the regional change was {points(s['leave_out'][g]['value'])}.")
+    rows = [[v['fold'],f,str(v['aligned_hits']),f"{v['shifted_hits']['value']:.3f}",str(v['final_hits']),
+             points(v['delta']['value']),str(v['offsets']),str(v['identical']),str(v['tied'])]
+            for f,v in sorted(s['fields'].items())]
+    t.update(status='Supported' if s['prediction_met'] else 'Discard',
+             decision=' '.join(lines[:3]),
+             observations=dict(run=t['id'],source='experiments/'+t['id']+'/results.json',
+                               columns=['Region','Field','Aligned','Mean shifted','Final','Change','Shifts','Same four','Ties'],
+                               rows=rows,note='Hits in four slots. Each displacement has equal weight within a field. '
+                                              'Same four counts identical selections. Ties cross the fourth slot.'))
+    return lines
+
+
 def measured_opportunity(t,reg,r):
     from . import route_trial
     s = route_trial.validate(r)
@@ -297,7 +337,7 @@ def attach(root,program,topics,by_area,append):
     if not (folder/'screening.json').is_file():
         return True
     measure = dict(boundaries=measured_boundary,references=measured_reference,orientation=measured_orientation,
-                   opportunity=measured_opportunity,
+                   opportunity=measured_opportunity,alignment=measured_alignment,
                    interruptions=measured_interruptions,selection=measured_selection)[branch]
     return _attach(root,program,topics,by_area,append,branch,spec,controller.question(root),
                    lambda:controller.authorized(root),measure)
