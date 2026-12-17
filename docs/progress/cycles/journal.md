@@ -1869,3 +1869,71 @@ Multiscale fusion increases coarse recall on drawn membrane sites and shortens f
 Reject advancement unless paired group-level 95% confidence intervals favor higher coarse recall and shorter final omissions, with a Dice difference lower bound of at least zero, in both decoding paths. Average repeated draws within groups before inference. Reject the stability claim if fewer than half the draws improve both recall and continuity. Recall gains without continuity gains refute the proposed downstream benefit. Retain the archive if the candidate fails either archive safeguard on Dice or omissions.
 
 Clean TEM and partial binary drawings support an exploratory paired training test if enough independent support groups exist. Restrict scoring to the established annotation protocol, exclude unknown pixels from supervised negatives, and retain physical calibration for omission lengths. Verify group identities, calibration, support availability and valid scoring regions before registration. Defer confirmatory promotion pending independent unseen groups and adjudicated evaluation regions. Defer thickness-specific and cross-domain causal claims because the required measurements and source-domain evidence are absent.
+
+<a id="model-investigations-adjacent-encoder-depth-repeat-result-controls-fusion-encoder-depth"></a>
+
+## 2026-12-17 · 13:25 UTC | Does spatial weighting improve block 6 and 9 fusion? · offset 0
+
+Measured result · [controls-fusion-encoder-depth](../threads/controls-fusion-encoder-depth.md) · [fusion-encoder-depth](../threads/fusion-encoder-depth.md) · [fusion-encoder-depth-repeat](../threads/fusion-encoder-depth-repeat.md) · [encoder-depth](../threads/encoder-depth.md) · [encoder-depth-repeat](../threads/encoder-depth-repeat.md) · [Source](../experiments/controls-fusion-encoder-depth/results.json)
+
+41.39% Dice. +1.662 pp over block 6. Native mask comparisons passed. Matched uniform comparison passed.
+
+late · Dice +5.526 pp (+15.41% relative), precision +4.806 pp, recall +3.175 pp. Matched training recall · Dice +5.573 pp.
+
+shuffled · Dice +0.180 pp (+0.44% relative), precision +0.065 pp, recall -0.023 pp. Matched training recall · Dice +0.062 pp.
+
+uniform · Dice +0.080 pp (+0.19% relative), precision +0.047 pp, recall -0.002 pp. Matched training recall · Dice +0.052 pp.
+
+middle · Dice +1.662 pp (+4.18% relative), precision -1.883 pp, recall +3.491 pp. Matched training recall · Dice +1.602 pp.
+
+Against uniform mixing · T01 Dice +0.077 pp, recall +0.007 pp, T24 Dice -0.027 pp, recall -0.126 pp, T32 Dice +0.145 pp, recall -0.065 pp, T40 Dice +0.125 pp, recall +0.178 pp.
+
+<a id="model-investigations-adjacent-encoder-depth-repeat-result-controls-fusion-encoder-depth-repeat"></a>
+
+## 2026-12-17 · 13:28 UTC | Does spatial weighting improve block 6 and 9 fusion? · offset 10000
+
+Measured result · [controls-fusion-encoder-depth-repeat](../threads/controls-fusion-encoder-depth-repeat.md) · [fusion-encoder-depth](../threads/fusion-encoder-depth.md) · [fusion-encoder-depth-repeat](../threads/fusion-encoder-depth-repeat.md) · [encoder-depth](../threads/encoder-depth.md) · [encoder-depth-repeat](../threads/encoder-depth-repeat.md) · [Source](../experiments/controls-fusion-encoder-depth-repeat/results.json)
+
+40.92% Dice. +1.867 pp over block 6. Native mask comparisons failed. Matched uniform comparison failed.
+
+late · Dice +5.006 pp (+13.94% relative), precision +5.325 pp, recall +2.588 pp. Matched training recall · Dice +4.911 pp.
+
+shuffled · Dice +0.092 pp (+0.23% relative), precision -0.202 pp, recall +0.265 pp. Matched training recall · Dice -0.055 pp.
+
+uniform · Dice -0.035 pp (-0.09% relative), precision +0.052 pp, recall -0.129 pp. Matched training recall · Dice -0.055 pp.
+
+middle · Dice +1.867 pp (+4.78% relative), precision -1.565 pp, recall +4.050 pp. Matched training recall · Dice +1.475 pp.
+
+Against uniform mixing · T01 Dice +0.018 pp, recall -0.172 pp, T24 Dice -0.066 pp, recall -0.126 pp, T32 Dice +0.012 pp, recall -0.085 pp, T40 Dice -0.105 pp, recall -0.133 pp.
+
+<a id="model-investigations-adjacent-encoder-depth-repeat-decision"></a>
+
+## 2026-12-17 · 13:28 UTC | Does spatial weighting improve block 6 and 9 fusion?
+
+Paired decision · [controls-fusion-encoder-depth](../threads/controls-fusion-encoder-depth.md) · [controls-fusion-encoder-depth-repeat](../threads/controls-fusion-encoder-depth-repeat.md) · [fusion-encoder-depth](../threads/fusion-encoder-depth.md) · [fusion-encoder-depth-repeat](../threads/fusion-encoder-depth-repeat.md) · [encoder-depth](../threads/encoder-depth.md) · [encoder-depth-repeat](../threads/encoder-depth-repeat.md) · [Source](../cycles/model-investigations/fusion-controls/encoder-depth-repeat/decision.json)
+
+Five-region promotion closed.
+
+Native controls on both draws · fail.
+
+Uniform controls after recall matching · fail.
+
+<a id="model-investigations-adjacent-encoder-depth-repeat-report"></a>
+
+## 2026-12-17 · 13:28 UTC | Does spatial weighting improve block 6 and 9 fusion? · close
+
+Investigator · [controls-fusion-encoder-depth](../threads/controls-fusion-encoder-depth.md) · [controls-fusion-encoder-depth-repeat](../threads/controls-fusion-encoder-depth-repeat.md) · [fusion-encoder-depth](../threads/fusion-encoder-depth.md) · [fusion-encoder-depth-repeat](../threads/fusion-encoder-depth-repeat.md) · [encoder-depth](../threads/encoder-depth.md) · [encoder-depth-repeat](../threads/encoder-depth-repeat.md) · [Source](../cycles/model-investigations/fusion-controls/encoder-depth-repeat/report.json)
+
+Close the gated 6 + 9 investigation. The final deterministic decision is mask_eligible=false, mechanism=false and eligible=false. Across the two draws, Dice improved over middle by +0.01662 and +0.01867, with only 2/4 regional wins each, and over late by +0.05526 and +0.05006, with 4/4 wins each. The original T40 region gained +0.06458 and +0.11103 over middle. Its target T44 gained +0.08132 and +0.12315 over middle, yet only +0.001405 and −0.001345 over uniform. The target benefit therefore does not establish a gating advantage.
+
+Mask eligibility concerns segmentation performance under the registered rules. The matched uniform comparison separately tests whether learned weighting adds value beyond combining depths. Raw Dice versus uniform changed +0.000799 and −0.000352. Matched Dice changed +0.000523 and −0.000555. Shuffling weights yielded raw gated advantages of +0.001801 and +0.000923, shrinking and reversing under matching to +0.000616 and −0.000548. T40 retained raw advantages over shuffled of +0.004574 and +0.004138, but the aggregate matched results provide no reproducible evidence for adaptive weighting.
+
+T26 in T24 is the strongest repeat loss against middle. Dice fell −0.01568 then −0.03954 despite recall gains of +0.05908 and +0.04403. Precision fell −0.07231 and −0.09975. T32 also lost in both draws. Structural costs against middle persisted in P (−0.01850, −0.01643) and Err (+0.83681, +0.52262). F changed −0.00316 then +0.02864 and Q10 −0.18056 then +0.00556. Against uniform, first-draw Q10 fell −0.11042 and Err rose +0.02768. These costs undermine a general structural improvement claim.
+
+Absolute training-recall residuals stayed below 0.0000016. Realized validation recall still differed. Gated recall was 0.484564 and 0.481195 versus uniform 0.484242 and 0.482145, shuffled 0.484373 and 0.481568, middle 0.468689 and 0.466202, and late 0.449579 and 0.454794. Training matching does not guarantee equal validation recall. Both draws reused the same fields. Neither is independent validation, and uncertain unmarked anatomy prevents interpreting every apparent excess prediction as anatomical error.
+
+None. Close this gating claim under the unchanged registered decision.
+
+Matched uniform fusion and shuffled weights already tested the proposed weighting mechanism.
+
+The registered decision is final. No retrospective threshold or target-region exception is warranted.

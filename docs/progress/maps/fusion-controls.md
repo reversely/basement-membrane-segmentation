@@ -84,7 +84,7 @@ flowchart TD
     T --> U
 ```
 
-## What a run would preserve
+## What the comparison preserved
 
 - The controller supplies a complete design to
   `secondary_fusion.run(name, action, expected=design)`. The proposal must match
@@ -114,7 +114,7 @@ flowchart TD
   published trials, cached training samples and frozen fitted states. They
   compare feature arithmetic and native projections without launching a trial.
 
-## How to read a future result
+## How to read the result
 
 The candidate is `adjacent`. Each comparison uses the candidate minus one
 of `middle`, `late`, `uniform` and `shuffled`. Multiply `gains[arm]` by 100
@@ -124,3 +124,28 @@ that comparator, when defined. Read `matched[arm].delta` alongside the stored
 training residuals in `fits[fold].arms[arm]` and the actual held-out recall in
 `fields[field].matched[arm]`. The controller receives both draws separately
 and owns any subsequent research decision.
+
+## Why the gate closed
+
+[First draw](../threads/controls-fusion-encoder-depth.md) · [Second draw](../threads/controls-fusion-encoder-depth-repeat.md) · [Decision](../cycles/model-investigations/fusion-controls/encoder-depth-repeat/decision.json) · [Investigator findings](../cycles/model-investigations/fusion-controls/encoder-depth-repeat/report.json)
+
+Gated mixing scored 41.39% and 40.92% Dice on the four development
+regions. Each row measures the gate against a different control. The last
+two columns apply thresholds matched on training recall. All point
+differences below use equal region weights.
+
+| Control | First, pp | Relative | Second, pp | Relative | Matched first, pp | Matched second, pp |
+|---|---:|---:|---:|---:|---:|---:|
+| Block 6 | +1.662 | +4.18% | +1.867 | +4.78% | +1.602 | +1.475 |
+| Block 9 | +5.526 | +15.41% | +5.006 | +13.94% | +5.573 | +4.911 |
+| Equal mixing | +0.080 | +0.19% | −0.035 | −0.09% | +0.052 | −0.055 |
+| Shuffled weights | +0.180 | +0.44% | +0.092 | +0.23% | +0.062 | −0.055 |
+
+The visible gain against block 6 was concentrated in T40. The gate
+beat block 6 in only two of four regions on each draw. On T26, precision
+fell 7.23 and 9.98 points while recall rose 5.91 and 4.40 points. On
+T44 the gain over block 6 exceeded eight points on both draws, yet
+the comparison with equal mixing reversed. After matching, the change
+against shuffled weights also reversed. This leaves no reproducible
+evidence that the spatial weights helped. The two draws sampled the
+same images. Neither mask eligibility nor the mechanism test passed.

@@ -1,0 +1,11 @@
+{
+  "jobs": "185cbadfca8ead98ff0235768280ac9e9f66177529398d006f14320aa5a109a7",
+  "outcomes": {
+    "controls-fusion-encoder-depth": "912e9a2762c817af1d11b696183ff0eacc26b80448d4470c1e6cc179cb77dc34",
+    "controls-fusion-encoder-depth-repeat": "a569f7bb5f66683050169ed6fa8a202a5bcd1c59979d2bab3158e9e0b1530260"
+  },
+  "mask_eligible": false,
+  "mechanism": false,
+  "eligible": false,
+  "completed": "2026-12-17T13:28:17.901753+00:00"
+}

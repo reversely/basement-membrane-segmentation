@@ -131,6 +131,30 @@ The included abstracts provide indirect methodological support. None establishes
 
 Aligned 6 + 9 will strictly outperform both fusion controls on native Dice and uniform averaging at matched training recall on both draws, while preserving membrane profile fidelity.
 
+### Does spatial weighting improve block 6 and 9 fusion? · offset 0
+
+2026-12-17 · 13:25 UTC · Measured result · [Full entry](../cycles/journal.md#model-investigations-adjacent-encoder-depth-repeat-result-controls-fusion-encoder-depth)
+
+41.39% Dice. +1.662 pp over block 6. Native mask comparisons passed. Matched uniform comparison passed.
+
+### Does spatial weighting improve block 6 and 9 fusion? · offset 10000
+
+2026-12-17 · 13:28 UTC · Measured result · [Full entry](../cycles/journal.md#model-investigations-adjacent-encoder-depth-repeat-result-controls-fusion-encoder-depth-repeat)
+
+40.92% Dice. +1.867 pp over block 6. Native mask comparisons failed. Matched uniform comparison failed.
+
+### Does spatial weighting improve block 6 and 9 fusion?
+
+2026-12-17 · 13:28 UTC · Paired decision · [Full entry](../cycles/journal.md#model-investigations-adjacent-encoder-depth-repeat-decision)
+
+Five-region promotion closed.
+
+### Does spatial weighting improve block 6 and 9 fusion? · close
+
+2026-12-17 · 13:28 UTC · Investigator · [Full entry](../cycles/journal.md#model-investigations-adjacent-encoder-depth-repeat-report)
+
+Close the gated 6 + 9 investigation. The final deterministic decision is mask_eligible=false, mechanism=false and eligible=false. Across the two draws, Dice improved over middle by +0.01662 and +0.01867, with only 2/4 regional wins each, and over late by +0.05526 and +0.05006, with 4/4 wins each. The original T40 region gained +0.06458 and +0.11103 over middle. Its target T44 gained +0.08132 and +0.12315 over middle, yet only +0.001405 and −0.001345 over uniform. The target benefit therefore does not establish a gating advantage.
+
 ## Related questions
 
 - [Second draw · Which transformer block follows the drawing?](encoder-depth-repeat.md)

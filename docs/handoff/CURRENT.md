@@ -107,6 +107,11 @@ the separate comparator gains. Gated blocks 6 and 9 gained 1.662 and
 approved 16 fits for uniform mixing and shuffled weights over the same
 blocks on [draw one](../progress/threads/controls-fusion-encoder-depth.md)
 and [draw two](../progress/threads/controls-fusion-encoder-depth-repeat.md).
+Those controls are complete. The advantage over equal mixing changed from
++0.080 to −0.035 Dice points. After training-recall matching it changed
+from +0.052 to −0.055 points. Both draws beat block 6 in only two of
+four regions. The [investigator closed the gate](../progress/cycles/model-investigations/fusion-controls/encoder-depth-repeat/report.json)
+under both the mask and mechanism rules. No five-region promotion follows.
 The [contour repeat](../progress/threads/contour-nonlinear-head-repeat.md)
 also failed. Changes against untouched tanh were −0.00083 and −0.00487
 Dice points on the two draws. Shuffled bands performed better both times.
