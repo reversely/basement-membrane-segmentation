@@ -13,7 +13,7 @@ from .encoder import sha256
 from .valency import digest
 
 
-OVERLAP_OPERATORS = ('five-region','five-combinations','fixed-loss','refinement-transfer')
+OVERLAP_OPERATORS = ('five-region','five-combinations','fixed-loss','refinement-transfer','site-control')
 FIELD_PREDICTION_OPERATORS = ('prompt-transfer','refinement','refinement-transfer')
 
 

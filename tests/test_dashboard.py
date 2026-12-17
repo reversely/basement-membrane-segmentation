@@ -98,6 +98,7 @@ def test_fixed_combination_preview_uses_recorded_non_primary_arm():
 @pytest.mark.parametrize('name, field, arms', [
     ('loss-five-encoder-depth','T46',('overlap-penalty',)),
     ('loss-five-nonlinear-head-layout','T46',('overlap-penalty',)),
+    ('foreground-five-nonlinear-head','T46',('overlap-foreground',)),
     ('cofi-lung','T46',('coarse','area','extent','unpruned','source','protected')),
     ('contour-nonlinear-head','T46',('contour-tanh',)),
     ('fusion-encoder-depth','T46',('gate',)),
