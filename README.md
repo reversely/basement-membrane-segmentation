@@ -5,6 +5,12 @@ separates current state, next work and operating instructions from the full hist
 
 The first commit contains the six unzipped handoff phases in [`docs/`](docs/README.md), with their audited input manifest and geometry reference. The source export and pretrained weights are separate inputs. The supplied ZIP and paper are kept outside Git.
 
+## Real data on Windows
+
+Use the [Windows reproduction guide](docs/progress/windows-reproduction.md)
+for data preparation, saved-model inference and image review. See
+[Operations](docs/handoff/OPERATIONS.md) for the real development commands.
+
 ## Study profile
 
 ```sh

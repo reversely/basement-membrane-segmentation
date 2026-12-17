@@ -4,8 +4,8 @@ This is the current handover for the NOMAD basal lamina research repository.
 It is a navigation layer, not another research specification or conversation dump.
 
 **Status:** the real four-method benchmark is complete. The requested autonomous
-research harness is **not complete**. The user asked to wind down on 16 December
-2026. Do not describe the baseline or the fixture loop as the finished harness.
+research harness is **not complete**. The [transfer report](../progress/windows-reproduction.md)
+covers native Windows reproduction. Development comparisons are underway.
 
 **Intent:** improve one segmentation objective through complementary work on
 robust recognition and morphological usefulness. Dice, precision and recall are
@@ -26,8 +26,7 @@ For operational status, use the handover files:
 | [Document index](../README.md) | The six authoritative, immutable phase documents |
 
 Repository: `https://github.com/reversely/basement-membrane-segmentation`, private,
-branch `main`. Current checkout:
-`/Users/slee/Repos/basement-membrane-segmentation`.
+branch `main`.
 
 The supplied conversation is at `docs/agent_log.md`. It includes superseded
 assistant proposals. The final user corrections and final phase documents govern

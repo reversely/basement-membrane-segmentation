@@ -1,6 +1,23 @@
 # Operations and storage
 
-## Local runtime
+## Windows runtime
+
+See [reproduction commands](../progress/windows-reproduction.md). After preparing
+the frozen cache, run these in separate visible PowerShell consoles.
+
+```powershell
+.\nomad.cmd develop --id inner01
+.\nomad.cmd smoothing --id inner01
+.\nomad.cmd status --id inner01 --json
+```
+
+Use the same develop command to resume a paused run on the unchanged runtime.
+The smoothing analysis waits for four matched folds. Its comparison records
+are under `.nomad/inner01/smoothing/<sealed group>/<parent>/`. Each record
+retains the parent digests and all field, region and mean differences. These
+are development scores only. No outer decision is released by these commands.
+
+## macOS runtime
 
 ```sh
 cd /Users/slee/Repos/basement-membrane-segmentation
@@ -10,7 +27,7 @@ python3 scripts/check_docs.py
 ```
 
 Python 3.13 is deliberately selected. Core numerical versions are locked in
-`uv.lock`. Torch 2.9.1 is optional and is not installed at wind-down. To perform
+`uv.lock`. Torch 2.9.1 is required for frozen feature preparation. To perform
 encoder extraction or its full interpolation check:
 
 ```sh
@@ -29,11 +46,9 @@ and verified without NOMAD login. Checkpoint URL/digest are in
 PYTHONPATH=src uv run --locked --python 3.13 python -m nomad_harness.dashboard --port 8765
 ```
 
-Open `http://127.0.0.1:8765/?run=native02`. The monitor is read-only. Its process
-is stopped at wind-down. No native fit, extraction, coding-agent turn or research
-supervisor should remain active.
+Open `http://127.0.0.1:8765/?run=native02`. The monitor is read-only. Use the run selector to switch between local runs.
 
-## Run inventory
+## Original macOS run inventory
 
 | Local run | State and meaning |
 |---|---|

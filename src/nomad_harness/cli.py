@@ -137,6 +137,8 @@ def main():
     restore.add_argument("--encoder-cache", type=Path, default=PROJECT/".nomad/features")
     restore.add_argument("--encoder-checkpoint", type=Path,
                          default=PROJECT/".nomad/weights/dinov2_vits14_pretrain.pth")
+    smoothing = sub.add_parser("smoothing", help="Evaluate calibrated smoothing and conditional placement")
+    smoothing.add_argument("--id", required=True)
     development = sub.add_parser("develop", help="Run the real inner comparisons with sealed outer groups")
     development.add_argument("--id", required=True)
     development.add_argument("--data-root", type=Path, default=PROJECT/".nomad/inputs/nomad")
@@ -153,6 +155,9 @@ def main():
     args = parser.parse_args()
     if args.id and not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", args.id):
         parser.error("ID must contain only letters, digits, _ or -")
+    if args.command == "smoothing":
+        from .smoothing import investigate
+        return investigate(args.id)
     if args.command == "develop":
         from .data import MARKED, study_field
         from .encoder import identity, open_cache

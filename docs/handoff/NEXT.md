@@ -1,8 +1,8 @@
 # Next work
 
-Resume implementation when requested. Do not start another fixed benchmark to
-stand in for finishing the harness. Preserve the successful baseline and spend
-the next effort on the investigative loop.
+Check the real development ledger and smoothing comparisons first. Validate
+the fixed-area and placement evidence before promoting any further intervention.
+Keep held-out results out of all development decisions.
 
 ## 1. Finish one integrated agent-to-evidence path
 
@@ -15,11 +15,8 @@ macOS adapter. Diagnose its shell/file-edit boundary with a small process probe
 before another model turn if continuing on that environment. Backend capability
 and availability belong in preflight; research semantics remain in the protocol.
 
-Include setup failures in authentication cleanup and usage accounting: the
-prototype currently enters its cleanup block only after workspace setup. Report
-an empty patch as a missing submission, preserving the underlying tool failure.
-
-Then prove this complete path on generated fixtures:
+Setup failures now enter accounting and cleanup. Matched source bindings
+are checked when resolving fit jobs. Prove the following integrated path:
 
 1. A scoped agent receives an authorized brief and parent implementation.
 2. It submits a real changed operator and tests.
@@ -51,7 +48,7 @@ follow-ups from the already released `native02` outer scores.
 | S: sampling | Physical input calibration | Area resampling, identity/round-trip controls, fixed-pitch refits |
 | G: encoder grid | Fixed-origin DINO cache | 7/14-pixel origin shifts, seam/interior evidence, overlap inference |
 | N: feature count | Small fixture random expansion | Real 384-channel matched expansion and its prerequisite tests |
-| M: placement | Two-map profile evaluator | Smoothing calibration, unchanged-search invariants and scheduled comparisons |
+| M: placement | Training-calibrated smoothing and conditional placement checks | Full Q10, controls and integrated scheduling |
 | T: tracing | Reference thinning/chains | Label-free proposal worker and tensor fallback at rejected positions |
 | V: ranking | None beyond geometry utilities | Fixed proposal pool, chain-diverse ordering, suppression, Q5/Q10/Q20 |
 
