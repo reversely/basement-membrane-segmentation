@@ -162,12 +162,23 @@ def score_rounds(area):
                    protocol=decision['decision']['rationale']+' '+v['control'],screened=len(papers))
     followups = list((DOCS/'cycles').glob('*/continuations/*/review.json'))
     followups.extend((DOCS/'cycles').glob('*/references/*/review.json'))
+    followups.extend((DOCS/'cycles').glob('*/references/*/followup/review.json'))
     for review in sorted(followups):
         record = read(review)
         folder = review.parent
         branch = folder.parent.name
         original = branch=='references'
-        if original:
+        transfer = folder.name=='followup'
+        if transfer:
+            root = folder.parents[2]
+            policy = read(root/'prompt-transfer.json')
+            if policy['source']!=folder.parent.name:
+                raise ValueError('Unbound prompt literature review')
+            s = dict(area=policy['area'],source=policy['trial'],candidate=policy['trial'])
+            proposal = read(folder.parent/'interpretation.json')
+            protocol = (root/'prompt-transfer.md').read_text(encoding='utf-8')
+            v = record['review']
+        elif original:
             policy = read(folder.parent.parent/'references.json')
             s = dict(area=policy['area'],source=folder.name,candidate=folder.name)
             v = record['review']
@@ -175,15 +186,20 @@ def score_rounds(area):
             s,v = record['screening'],record['findings']
         if s['area']!=area:
             continue
-        protocol = (folder.parent.parent/(branch+'.md')).read_text(encoding='utf-8')
-        proposal = read(folder/'proposal.json')
-        name = s['source'] if original else 'match-'+s['source']
-        limits = v['limitation'] if original else v['limits']
+        if not transfer:
+            protocol = (folder.parent.parent/(branch+'.md')).read_text(encoding='utf-8')
+            proposal = read(folder/'proposal.json')
+        name = s['source'] if original or transfer else 'match-'+s['source']
+        limits = v['limitation'] if original or transfer else v['limits']
         status = {k['id']:k for k in v['screening']}
         papers,searches = {},[]
+        receipts = []
         for q in read(folder/'queries.json'):
             path = folder/(q['id']+'.json')
             row = read(path)
+            if row['server']!='valency' or row['query']!=q or row['plan']!=digest(proposal):
+                raise ValueError('Changed follow-up search')
+            receipts.append(digest(row))
             raw = slug(name+'-'+q['id'])
             searches.append(dict(q,id=raw,status='recorded',ids=[p['id'] for p in row['papers']],
                                  started=row['started'],digest=row['response_digest']))
@@ -199,9 +215,13 @@ def score_rounds(area):
                     entry.update(method='Screened for the '+s['candidate']+' follow-up.',
                                  evidence='abstract or excerpt',finding=info['reason'],limits=limits)
         rows = list(papers.values())
+        if (set(papers)!=set(status) or len(status)!=len(v['screening']) or
+                (transfer and (record['searches']!=receipts or record['interpretation']!=digest(proposal)))):
+            raise ValueError('Unmatched follow-up literature screening')
         counts = Counter(p['status'] for p in rows)
+        question = 'question' if transfer else 'hypothesis' if original else 'discriminator'
         brief = dict(round=name,area=area,thread=name,created=proposal['completed'],
-                     next_question=proposal['hypotheses']['hypothesis' if original else 'discriminator'])
+                     next_question=proposal['hypotheses'][question])
         yield dict(searches=searches,hits=sum(len(q['ids']) for q in searches),records=len(rows),
                    papers=rows,counts=dict(counts),question=brief['next_question'],conclusion=v['finding'],
                    limitations=limits,proposals=[],protocol=protocol,brief=brief,screened=len(rows),
@@ -488,6 +508,18 @@ def append_investigator_proposals(areas,topics,cycles,index):
         for k in entry['threads']:
             topics[k]['proposals'].append(name)
     for cycle in cycles:
+        for item in cycle['prompt_transfers']:
+            if 'report' not in item:
+                continue
+            v = item['report']['review']
+            trial = item['job']['name']
+            stage = {'close':'withheld','defer':'deferred','propose':'future-protocol'}[v['action']]
+            entry = dict(id=slug('method-'+trial),stage=stage,stage_label=STAGES.get(stage,'Withheld'),
+                         title='Prompting · '+item['interpretation']['hypotheses']['stage'],
+                         sources=v['sources'],threads=[trial],depends_on=[],reason=v['finding'],
+                         requires=v['prerequisites'],prediction=v['prediction'],control=v['control'],
+                         measure=v['change'],reject=v['reject_if'],cost=v['limitation'])
+            include(topics[trial]['area'],entry)
         for item in cycle['reviews']:
             v = item['review']
             if v['action']!='propose':

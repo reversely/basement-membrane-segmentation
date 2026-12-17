@@ -42,6 +42,9 @@ def trial_status(root=STATE.parent/'trials'):
                     sum(state='blocked'),sum(attempt) FROM jobs GROUP BY phase ORDER BY min(rowid)""").fetchall()
                 current = db.execute("SELECT phase,fold,method,leased_at FROM jobs WHERE state='leased'").fetchone()
                 costs = [json.loads(r[0]) for r in db.execute("SELECT detail FROM events WHERE kind='cost'")]
+                # A numeric child reports CPU separately. Its wall time is already in the parent's lease.
+                isolated = db.execute("SELECT detail FROM events WHERE kind='isolated_cpu'")
+                child_cpu = sum(json.loads(r[0])['cpu'] for r in isolated)
             finally:
                 db.close()
         except sqlite3.OperationalError:
@@ -51,7 +54,7 @@ def trial_status(root=STATE.parent/'trials'):
         records.append(dict(id=name,status=status,started=started,updated=updated,registration=identity,
             stages=[dict(phase=s,total=t,done=d,blocked=b,attempts=a) for s,t,d,b,a in stages],
             current=dict(phase=current[0],fold=current[1],method=current[2],since=current[3]) if current else None,
-            cpu_seconds=sum(c['cpu'] for c in costs),elapsed_seconds=sum(c['elapsed'] for c in costs)))
+            cpu_seconds=sum(c['cpu'] for c in costs)+child_cpu,elapsed_seconds=sum(c['elapsed'] for c in costs)))
     return sorted(records,key=lambda r:r['started'])
 
 

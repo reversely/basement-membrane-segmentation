@@ -10,6 +10,20 @@ from nomad_harness.fixed_board import paired as field_counts
 from nomad_harness.research_map import DOCS, REPORTS, read, research
 
 
+def test_visible_totals_match_ordinary_and_isolated_work_receipts():
+    from nomad_harness.desk import trial_status
+    ledgers = trial_status()
+    if not ledgers:
+        pytest.skip('Private trial ledgers are unavailable')
+    for row in ledgers:
+        if row['status']!='complete':
+            continue
+        path = DOCS/'experiments'/row['id']/'results.json'
+        cost = read(path)['cost']
+        assert row['cpu_seconds']==pytest.approx(cost['cpu_seconds'])
+        assert row['elapsed_seconds']==pytest.approx(cost['elapsed_seconds'])
+
+
 def test_fixed_claim_uses_same_five_groups_and_pixel_counts():
     result = research()['comparison']
     recorded = read(REPORTS/result['run']/'comparison.json')['results']
