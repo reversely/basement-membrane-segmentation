@@ -47,6 +47,24 @@ private pixels.
 
 ## Follow score-triggered comparisons
 
+The [paired depth study](../progress/cycles/depth-pairing/protocol.md)
+is a child of the same supervisor. The pilot must reproduce the released
+training projections, optimized cutoffs and independently matched operating
+points. The supervisor owns admission, dispatch and post-release review.
+The following commands check state and the public comparison contract.
+
+```powershell
+.\interplane.cmd cycle --id depth-pairing status
+.\interplane.cmd submit test -q -rs tests/test_depth_pairing.py tests/test_paired_heads.py tests/test_paired_scoring.py tests/test_paired_assessment.py
+```
+
+After publication use `submit trial --id depth-pair-cost replay` for
+the rehearsal. The full comparison has its own ledger under
+`five-depth-pairing`. Its mandatory barriers are 100 fits, 25 paired
+calibrations, 45 held projections and 90 independent assessments.
+Each job reopens its own signed data on resume. A partially completed
+block cannot contribute a published score.
+
 The same attached supervisor runs [reference recognition](../progress/cycles/training-references/protocol.md)
 and [flank prediction](../progress/cycles/flank-boundaries/protocol.md).
 Use `cycle --id model-investigations` for the parent, including when

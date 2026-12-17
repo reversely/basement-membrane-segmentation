@@ -1,0 +1,25 @@
+{
+  "operator": "pairing-pilot",
+  "cycle": "depth-pairing",
+  "branch": "pairing",
+  "area": "representation",
+  "proposal": "depth-pair-cost",
+  "study": "overlap01",
+  "source_trial": "five-split-depth",
+  "trigger": "0c9dc5d50bc1f50f13d44d7bdc7898af316855fb93a9244e2ddc1fcbb2048094",
+  "search": "all",
+  "seed_offset": 0,
+  "primary": "training",
+  "limits": {
+    "max_attempts": 2,
+    "max_fits": 0,
+    "max_seconds": 7200,
+    "max_cpu_hours": 6,
+    "max_gb": 4
+  },
+  "arms": [
+    "m",
+    "f",
+    "late"
+  ]
+}

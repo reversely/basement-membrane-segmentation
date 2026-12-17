@@ -211,9 +211,22 @@ Retrieval alone +16.15, +20.24, +2.00, +10.24, +21.18 | +78.85% | 5
 
 Test whether spatially coherent reference matches can resolve ambiguous classifier rankings. Patch querying supports candidate discovery, while non-local correlation suggests that relationships among matches may help distinguish continuous structures. The strongest counterevidence is local. Previous fusion lost 15.67 Dice points and 9.97 route-preference points against late depth averaging. Even where route preference improved against the weighted classifier, omission lengthened. Better retrieval alignment alone therefore provides little justification for another additive fusion test.
 
+### How much work does an independent pairing cost?
+
+2026-12-17 · 19:02 UTC · Evidence review · [Full entry](../cycles/journal.md#depth-pair-cost-trigger)
+
+Original grid · Late average 50.69% Dice. Change against the middle head +2.578 pp, final head +4.934 pp and split head +0.582 pp.
+
+### How much work does an independent pairing cost?
+
+2026-12-17 · 19:02 UTC · Registration · [Full entry](../cycles/journal.md#depth-pair-cost-registered)
+
+Ten archived heads and six training maps. No held prediction or new fit.
+
 ## Related questions
 
 - [Can centerline supervision improve the joint classifier?](centerline-joint-t28-0.md)
 - [Do separate depth projections and local ranks reinforce each other?](five-split-ranking.md)
+- [How much work does an independent pairing cost?](depth-pair-cost.md)
 - [Do the same two frozen heads produce measurable internal omissions in both training and held fields?](late-gap-inventory.md)
 - [Can annotated local references recover the correct course?](five-local-references.md)

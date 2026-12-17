@@ -84,10 +84,11 @@ def validate_interpretation(v):
         raise ValueError('Supply complete findings and two distinct public scientific queries')
 
 
-def interpret(cycle,folder,trial,release):
+def interpret(cycle,folder,trial,release,*,packet=None):
     path = folder/'interpretation.json'
     task = 'interpret-'+trial
-    packet = measurement(folder.name,release['results'])
+    if packet is None:
+        packet = measurement(folder.name,release['results'])
     if not path.exists():
         prompt = (
             'Study this released experiment. Own the next question. Give measured effects against all '

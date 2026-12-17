@@ -2774,3 +2774,23 @@ Even granting an optimal spatial assignment and the largest possible randomized 
 The acquired images, incomplete drawings and marked supervision support the feasibility assessment. Actual candidate allocations, 20 randomized controls, logit matching, incumbent scoring reproduction and within-drawing randomized averages are not established by these bounds. Their absence cannot reverse the failed necessary condition. Dispersion efficacy remains unresolved. A marked omission establishes no anatomical interruption, and incomplete drawings cannot establish biological false-positive rates.
 
 Record the five-fold infeasibility result in the sampling thread, retain the incumbent and signed mask decision, and withhold all 105 proposed fits. Stop under the original design and thresholds.
+
+<a id="depth-pair-cost-trigger"></a>
+
+## 2026-12-17 · 19:02 UTC | How much work does an independent pairing cost?
+
+Evidence review · [depth-pair-cost](../threads/depth-pair-cost.md) · [five-split-depth](../threads/five-split-depth.md) · [Source](../cycles/depth-pairing/trigger.json)
+
+Original grid · Late average 50.69% Dice. Change against the middle head +2.578 pp, final head +4.934 pp and split head +0.582 pp.
+
+Overlap grid · Late average 52.30% Dice. Change against the middle head +3.497 pp, final head +4.914 pp and split head +0.531 pp.
+
+Regions beating both constituents on both grids · T01, T24, T32.
+
+<a id="depth-pair-cost-registered"></a>
+
+## 2026-12-17 · 19:02 UTC | How much work does an independent pairing cost?
+
+Registration · [depth-pair-cost](../threads/depth-pair-cost.md) · [five-split-depth](../threads/five-split-depth.md) · [Source](../cycles/depth-pairing/pilot/registration.json)
+
+Ten archived heads and six training maps. No held prediction or new fit.

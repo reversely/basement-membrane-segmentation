@@ -23,6 +23,13 @@ list records that there was no weight reassignment. The signed review
 remains intact. The aggregate omission score includes missed chain ends
 and cannot establish the frequency of internal gaps.
 
+The [paired-depth trigger](../progress/cycles/depth-pairing/trigger.json)
+reproduced wins against five rivals and gains against both constituent
+heads in T01, T24 and T32 on both grids. The supervisor registered a
+[training-only cost check](../progress/threads/depth-pair-cost.md) at
+19:02 UTC. No new fits are charged by that check. The [paired protocol](../progress/cycles/depth-pairing/protocol.md)
+requires a cost forecast and a separate admission before training.
+
 The [recognition study](../progress/maps/reference-recognition.md) follows
 precision gains accompanied by losses in recall and route preference in
 T01, T28 and T32. A calibration rehearsal on T01 used six training fields,

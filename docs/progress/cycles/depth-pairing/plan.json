@@ -1,0 +1,62 @@
+{
+  "id": "depth-pairing",
+  "purpose": "Does combining encoder depths add more than a second independently optimized classifier on the same training examples?",
+  "seeds": [
+    "five-split-depth"
+  ],
+  "policy": {
+    "kind": "depth-pairing",
+    "predecessor": "model-investigations",
+    "pilot": {
+      "trial": "depth-pair-cost",
+      "operator": "pairing-pilot",
+      "title": "How much work does an independent pairing cost?",
+      "limits": {
+        "max_attempts": 2,
+        "max_fits": 0,
+        "max_seconds": 7200,
+        "max_cpu_hours": 6,
+        "max_gb": 4
+      }
+    },
+    "experiments": {
+      "pairing": {
+        "trial": "five-depth-pairing",
+        "operator": "depth-pairing",
+        "title": "Does averaging two depths beat two heads at one depth?",
+        "area": "representation",
+        "evidence": "depth-pairing.md",
+        "primary": "c-minus-balanced",
+        "namespace": "interplane/tem/depth-pairing/v1",
+        "pairs": 5,
+        "recurrence": 3,
+        "planning_margin": 1.5,
+        "limits": {
+          "max_attempts": 2,
+          "max_fits": 100,
+          "fit_seconds": 1200,
+          "max_cpu_hours": 54,
+          "max_seconds": 86400,
+          "max_gb": 64
+        }
+      }
+    }
+  },
+  "limits": {
+    "active_investigators": 1,
+    "active_trials": 3,
+    "turns": 6,
+    "attempts_per_review": 2,
+    "max_output_tokens": 3500,
+    "max_input_tokens": 24000,
+    "max_response_chars": 14500,
+    "turn_seconds": 240,
+    "output_tokens": 21000,
+    "input_tokens": 144000,
+    "max_seconds": 115200,
+    "searches": 2,
+    "hits_per_search": 6,
+    "dispatch_attempts": 2,
+    "additional_fits": 100
+  }
+}
