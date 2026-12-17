@@ -141,7 +141,7 @@ def live(record, *, commands=None):
             if state=='superseded':
                 continue
             topic['status'] = state.capitalize()
-            if task['stages']:
+            if task['stages'] and not topic.get('trigger'):
                 last = task['stages'][-1]
                 topic['decision'] = (f"{last['phase'].capitalize()} · {last['done']} of {last['total']} complete. "
                                      +topic['decision'])

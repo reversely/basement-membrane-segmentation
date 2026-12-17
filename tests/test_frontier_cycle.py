@@ -66,3 +66,35 @@ def test_both_depth_rows_and_cutoffs(training):
     calibration = frontier_prediction.references(training,group,'incumbent')
     assert calibration['thresholds']==training.parent['fits'][group][training.primary]['calibration']['thresholds']
     assert all(0<v['recall']<1 for v in calibration['training'].values())
+
+
+def test_public_readouts_follow_the_approved_hypotheses():
+    from nomad_harness import image_progress, research_map
+    record = research_map.research()
+    topics = {t['id']:t for a in record['areas'] for t in a['threads']}
+    plan = read(PLAN/'plan.json')
+    for branch,spec in plan['policy']['experiments'].items():
+        if not (PLAN/branch/'screening.json').exists():
+            assert spec['trial'] not in topics
+            continue
+        t = topics[spec['trial']]
+        q = design.screen(PLAN,branch)
+        assert t['trigger']['branch']==branch and t['trigger']['current']==q['score']
+        assert t['trigger']['fits']==q['fits'] and t['area']==spec['area']
+        assert t['prior']==q['source_trial'] and t['id'] in topics[t['prior']]['related']
+        assert t['entries'][0]==t['id']+'-screening'
+        if 'registration' not in t:
+            continue
+        d = design.design(PLAN,branch)
+        assert t['registration']['design']==d
+        rows = [r for r in record['fixed_results'] if r['trial']==t['id']]
+        if 'outcome' not in t:
+            assert not rows and not t['effects']
+            continue
+        frontier_measure.validate(d,t['outcome']['results'])
+        assert len(rows)==1 and rows[0]['arm']=='overlap-'+d['primary']
+        assert rows[0]['supported']==t['outcome']['results']['prediction_met']
+        for arm in d['arms']:
+            assert image_progress.candidate_format(d,t['outcome'],'overlap-'+arm)==(arm,'overlap.npy')
+        with pytest.raises(PermissionError):
+            image_progress.candidate_format(d,t['outcome'],'overlap-'+d['baseline'])

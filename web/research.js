@@ -363,6 +363,97 @@ function localizationPanel(){
   return panel;
 }
 
+function trialProgress(summary){
+  const name=thread.trial;
+  if(!name||thread.outcome||thread.status==='Unresolved')return;
+  const live=el('section',null,'trialProgress');
+  live.setAttribute('aria-live','polite');
+  const badge=summary.querySelector('.status');
+  summary.append(live);
+  function render(trials){
+    const info=trials.find(t=>t.id===name&&t.registration===thread.registration.identity);
+    if(!info)return;
+    live.replaceChildren();
+    const step=info.stages.find(s=>s.phase===info.current?.phase)||info.stages.at(-1);
+    badge.textContent=info.status.charAt(0).toUpperCase()+info.status.slice(1);
+    badge.className='status '+info.status;
+    if(info.status==='complete'){
+      live.append(link('Open the released comparison →',location.pathname+location.search));
+      return;
+    }
+    if(!step)return;
+    const labels={allocation:'Check training weights',fit:'Train classifiers',reference:'Verify parent',
+      calibrate:'Calibrate thresholds',predict:'Seal predictions',evaluate:'Measure agreement'};
+    const title=labels[step.phase]||step.phase, row=el('div',null,'trialStage');
+    const track=el('progress');
+    track.max=step.total;
+    track.value=step.done;
+    track.setAttribute('aria-label',title);
+    row.append(el('strong',title),el('span',step.done+' / '+step.total));
+    live.append(row,track);
+    if(info.current)live.append(el('small',[info.current.fold+' held out',info.current.method].join(' · ')));
+    if(step.blocked)live.append(el('small',step.blocked+' jobs require attention.'));
+  }
+  render(data.trials||[]);
+  async function update(){
+    if(!live.isConnected)return;
+    if(!document.hidden){
+      try{
+        const response=await fetch('/api/overview',{cache:'no-store'});
+        if(!response.ok)throw Error();
+        render((await response.json()).trials);
+        if(live.querySelector('a'))return;
+      }catch{
+        live.replaceChildren(el('small','Live progress is unavailable. Reconnecting…'));
+        badge.textContent='Last known state';
+        badge.className='status paused';
+      }
+    }
+    setTimeout(update,10000);
+  }
+  setTimeout(update,10000);
+}
+
+function scoredQuestion(summary){
+  const q=thread.trigger;
+  const v=thread.outcome?.results;
+  const effect=v?.comparisons[v.control].estimate;
+  const row=el('div',null,'metricRow');
+  row.append(metric('Parent Dice',pct(q.current.dice)));
+  if(effect){
+    row.append(metric('New Dice',pct(effect.candidate.dice)),metric('Change',delta(effect.delta.dice),tone(effect.delta.dice)),
+      metric('Relative',delta(effect.relative,'%'),tone(effect.relative)));
+  }else{
+    row.append(metric('Parent precision',pct(q.current.precision)),metric('Parent recall',pct(q.current.recall)),
+      metric('Planned fits',q.fits));
+  }
+  summary.id='scoredQuestion';
+  summary.append(el('small','Five regions · Nine reused drawings · '+thread.method),row);
+  trialProgress(summary);
+  if(effect)summary.append(el('p',thread.decision));
+  const reasons=details('Why test this change?');
+  reasons.open=!effect;
+  if(q.signal){
+    const factor=q.branch==='representation'?'Using block 6 instead of block 12':'Giving difficult examples more weight';
+    const pairs=q.signal.contrasts;
+    reasons.append(el('p',factor+' improved mean Dice with and without centerline supervision. '+
+      'Recall fell under both training objectives in '+q.signal.regional_losses.join(', ')+'.'));
+    const strip=el('div',null,'regionSignal');
+    for(const [id,v] of Object.entries(pairs.centerline.regions)){
+      const box=el('div');
+      const other=pairs.untreated.regions[id];
+      box.append(el('strong',id),el('span',delta(v.recall),tone(v.recall)),
+        el('span',delta(other.recall),tone(other.recall)));
+      strip.append(box);
+    }
+    reasons.append(strip,el('small','Recall change by region. The first row uses centerline supervision. The second omits it.'));
+  }else for(const line of q.evidence)reasons.append(el('p',line));
+  reasons.append(prose('Comparison',thread.control));
+  if(thread.falsifier)reasons.append(prose('What would rule it out?',thread.falsifier));
+  reasons.append(link('Inspect the parent experiment →',route(topics[thread.prior].area,'findings',thread.prior)));
+  summary.append(reasons);
+}
+
 function findings(){
   const layout=el('div',null,'reading'),aside=el('aside'),main=el('article');
   for(const t of area.threads){
@@ -373,6 +464,7 @@ function findings(){
   }
   const summary=el('section',null,'resultCard');
   summary.append(title(thread.title, thread.status));
+  if(thread.trigger)scoredQuestion(summary);
   const top=thread.effects.at(-1);
   if(top&&thread.effects.length<=3){
     const points=el('div',null,'metricRow');
@@ -419,8 +511,11 @@ function findings(){
   }
   const context=details('Interpretation and next decision');
   context.open=!thread.effects.length&&!thread.observations&&!thread.contrasts;
-  context.append(el('p',thread.decision),prose('Prediction',thread.prediction),prose('Matched control',thread.control),
-    prose('Next decision',thread.next));
+  if(!thread.trigger||!thread.outcome)context.append(el('p',thread.decision));
+  context.append(prose('Prediction',thread.prediction));
+  if(!thread.trigger)context.append(prose('Matched control',thread.control));
+  if(thread.caution)context.append(prose('Counterevidence',thread.caution));
+  context.append(prose('Next decision',thread.next));
   main.append(context);
   const log=el('section',null,'resultCard'),entries=el('ol',null,'timeline');
   for(const entry of data.entries.filter(e=>e.threads.includes(thread.id))){

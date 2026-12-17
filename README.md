@@ -18,8 +18,13 @@ against this parent. T40 still lost 2.76 points against archived overlap.
 
 The [interaction analysis](docs/progress/maps/classifier.md) measures how
 the penalty's contribution changed across six combinations. The
-[five-draw replication](docs/progress/threads/paired-draws.md) tests
-omissions on that simpler classifier independently of the new combination.
+[five-draw replication](docs/progress/maps/replication-fit.md) measured
+the simpler classifier separately. Against equal-count painted support,
+the mean longest gap shortened by 59.18 nm and Dice rose 0.87 points.
+The [current investigation](http://127.0.0.1:8765/research?area=representation&thread=five-split-depth#scoredQuestion)
+tests two depths in the same 16-unit head. The
+[decision protocol](docs/progress/cycles/shared-readouts/protocol.md)
+also specifies a separate training-weight test and a conditional combination.
 All these scores are exploratory. An external ranking and the adaptive
 procedure's final score are both unknown.
 

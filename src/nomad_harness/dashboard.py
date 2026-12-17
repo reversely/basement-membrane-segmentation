@@ -384,6 +384,8 @@ def overview():
             trial_topics[name] = dict(area=area['id'], thread=topic['id'], title=topic['title'], status=topic['status'],
                                       published=bool(topic.get('outcome')), effect=result.get('delta'),
                                       comparison=result.get('name'))
+            if topic.get('trigger') and not topic.get('outcome'):
+                trial_topics[name]['test'] = topic['control']
             if topic.get('registration',{}).get('design',{}).get('operator')=='directional-continuity' and topic.get('outcome'):
                 trial_topics[name].update(profiles=sorted(topic['outcome']['results']['fields']),
                                           released=topic['outcome']['completed'])

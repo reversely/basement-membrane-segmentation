@@ -15,7 +15,7 @@ from .valency import digest
 
 
 OVERLAP_OPERATORS = ('five-region','five-combinations','fixed-loss','refinement-transfer','site-control',
-                     'objective-matrix','paired-draw')
+                     'objective-matrix','paired-draw','joint-readouts')
 DIRECTIONAL = 'directional-continuity'
 FIELD_PREDICTION_OPERATORS = ('prompt-transfer','refinement','refinement-transfer','secondary-fusion',DIRECTIONAL)
 
@@ -91,7 +91,7 @@ def released_case(design, record, arm=None):
         return candidate,case
     if design.get('operator')=='prompt-transfer' and candidate in design['arms']:
         return candidate,result
-    if (design.get('operator')=='paired-draw' and candidate.startswith('overlap-')
+    if (design.get('operator') in ('paired-draw','joint-readouts') and candidate.startswith('overlap-')
             and candidate.removeprefix('overlap-') in design['arms']):
         return candidate,result
     if candidate!=result.get('candidate'):

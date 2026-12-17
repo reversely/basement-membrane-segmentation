@@ -308,6 +308,7 @@ function collectWork({runs,trials=[],trial_topics:trialTopics={},commands=[],com
       comparison:topic.comparison}:null;
     const state=topic?.status==='Interrupted'?'interrupted':trial.status;
     rows.push({title:topic?.title||trial.id.replaceAll('-',' '),kind:'Numeric trial',numeric:true,href,state,
+      plan:activeStates.has(state)?topic?.test:null,
       at:trial.updated,phase:activeStates.has(state)?phase:null,blocked,output});
   }
   for(const run of runs){
@@ -394,6 +395,7 @@ function workRow(item){
   const title=create('strong',undefined,'work-title');
   title.append(item.href?link(item.title,item.href):item.title);
   identity.append(title,create('small',item.kind));
+  if(item.plan)identity.append(create('small',item.plan,'work-plan'));
   if(view==='history'&&item.at)identity.append(create('small',new Date(item.at*1000).toLocaleString('en-CA')));
   status.append(stateLabel(item.state));
   if(item.phase?.total){

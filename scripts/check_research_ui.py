@@ -73,6 +73,24 @@ def inspect(url, output):
             page.get_by_role('link', name='Research map', exact=True).click()
             page.wait_for_selector('.reading .resultCard')
             snapshot('context')
+            questions=page.evaluate("""() => Object.values(topics).filter(t=>t.trigger)
+                .map(t=>[t.id,t.area,t.trigger.branch])""")
+            for name,area,branch in questions:
+                page.goto(url+'/research?area='+area+'&thread='+name+'#scoredQuestion')
+                page.wait_for_selector('#scoredQuestion')
+                assert page.evaluate("""() => {
+                    const q=thread.trigger;
+                    const row=document.querySelector('#scoredQuestion .metricRow');
+                    if(!row.innerText.includes(pct(q.current.dice)))return false;
+                    const bars=document.querySelectorAll('#scoredQuestion .regionSignal div');
+                    if(q.signal && bars.length!==Object.keys(q.signal.contrasts.centerline.regions).length)return false;
+                    const live=data.trials.find(t=>t.id===thread.trial);
+                    if(!live||live.status!=='running'||!live.stages.length)return true;
+                    const current=live.stages.find(s=>s.phase===live.current?.phase)||live.stages.at(-1);
+                    const p=document.querySelector('#scoredQuestion progress');
+                    return !!p&&p.value===current.done&&p.max===current.total;
+                }""")
+                snapshot('question-'+branch)
             page.goto(url+'/research?area=context&thread=overlap#fields')
             page.wait_for_selector('.field-matrix tbody tr')
             page.get_by_label('Field', exact=True).select_option('T17')

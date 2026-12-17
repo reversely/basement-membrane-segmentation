@@ -170,6 +170,7 @@ def score_rounds(area):
     followups.extend((DOCS/'cycles').glob('*/fusion-controls/*/review.json'))
     followups.extend((DOCS/'cycles').glob('*/review/review.json'))
     followups.extend((DOCS/'cycles').glob('*/followup/review.json'))
+    followups.extend((DOCS/'cycles').glob('*/*/followup/review.json'))
     for review in sorted(followups):
         record = read(review)
         folder = review.parent
@@ -185,6 +186,12 @@ def score_rounds(area):
                 q = read(folder.parent/'screening.json')['question']
                 s = dict(area=q['area'],source=policy['trial'],candidate=policy['primary'])
                 protocol = (folder.parent/'protocol.md').read_text(encoding='utf-8')
+            elif folder.parent.parent.parent==DOCS/'cycles':
+                root = folder.parent.parent
+                policy = read(root/'plan.json')['policy']
+                spec = policy['experiments'][branch]
+                s = dict(area=spec['area'],source=spec['trial'],candidate=spec['primary'])
+                protocol = (root/'protocol.md').read_text(encoding='utf-8')
             elif folder.parent.parent.name=='refinements':
                 q = read(folder.parent/'screening.json')['question']
                 s = dict(area=q['area'],source=read(folder.parent/'jobs.json')['order'][0],
@@ -544,6 +551,17 @@ def append_investigator_proposals(areas,topics,cycles,index):
         for k in entry['threads']:
             topics[k]['proposals'].append(name)
     for cycle in cycles:
+        for branch,row in cycle.get('readouts',{}).items():
+            if 'review' not in row:
+                continue
+            spec = cycle['plan']['policy']['experiments'][branch]
+            trial = spec['trial']
+            v = row['review']['review']
+            stage = {'propose':'future-protocol','defer':'deferred','close':'withheld'}[v['action']]
+            include(spec['area'],dict(id=slug('after-'+trial),stage=stage,stage_label=STAGES.get(stage,'Withheld'),
+                    title=row['interpretation']['hypotheses']['question'],sources=v['sources'],threads=[trial],
+                    depends_on=[],reason=v['finding'],requires=v['prerequisites'],prediction=v['prediction'],
+                    control=v['control'],measure=v['change'],reject=v['reject_if'],cost=v['limitation']))
         refinements = {x['screening']['question']['parent']:x for x in cycle['refinements']}
         for item in cycle['prompt_transfers']:
             if 'report' not in item:
@@ -674,12 +692,14 @@ def _research(version):
     from .spatial_records import ranked as spatial_ranked
     from .specificity_records import ranked as control_ranked
     from .objective_records import ranked as objective_ranked
+    from .frontier_records import ranked as readout_ranked
     scores = board(topics,comparison)['fixed_results']
     scores.extend(ranked(topics,comparison))
     scores.extend(native_ranked(topics,comparison))
     scores.extend(spatial_ranked(topics,comparison))
     scores.extend(control_ranked(topics,comparison))
     scores.extend(objective_ranked(topics,comparison))
+    scores.extend(readout_ranked(topics,comparison))
     scores.sort(key=lambda r:(-r['candidate']['dice'],r['trial'],r['arm']))
     return dict(config,entries=entries,comparison=comparison,review=review,cycles=cycles,
                 fixed_results=scores,best_fixed=next((r for r in scores if r['supported']),None))

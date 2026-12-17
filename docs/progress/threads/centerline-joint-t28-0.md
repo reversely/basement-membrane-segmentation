@@ -255,8 +255,27 @@ Depth: 0.48023/0.53337/0.53912. A +0.04437/+0.08696/+0.03171 (+0.10180). U −0.
 Course+examples: 0.47390/0.51760/0.51641. A +0.03804/+0.07118/+0.00900 (+0.08729). U −0.01008/−0.02069/−0.01416 (−0.02084).
 Course: 0.46813/0.50366/0.52921. A +0.03228/+0.05725/+0.02180 (+0.07405). U −0.01585/−0.03462/−0.00137 (−0.03276).
 
+### Can one head use two depths without losing T40?
+
+2026-12-17 · 16:35 UTC · Evidence review · [Full entry](../cycles/journal.md#five-split-depth-screening)
+
+The active model reached 48.81% Dice on nine reused drawings in five regions. Precision was 54.61% and recall 53.23%.
+
+### Review the representation comparison
+
+2026-12-17 · 16:35 UTC · Investigator · [Full entry](../cycles/journal.md#five-split-depth-admit)
+
+Admit the registered 15-fit comparison. Block 6 raises mean Dice by 1.417 points with centerline supervision and 2.054 without it, while recall falls in T24, T32 and T40 under both objectives. T46 particularly motivates preserving separate projections because block 12 improves both precision and recall there. The two frozen depths, matched training evidence and released heads support the exact intervention. Five fits each for split, reversed assignment and early averaging distinguish routing, initialization sensitivity and premature mixing. The frozen late ensemble adds no fits. This is an informative use of the budget on the reused panel.
+
+### Separate depth projections · 15 fits
+
+2026-12-17 · 16:35 UTC · Registration · [Full entry](../cycles/journal.md#five-split-depth-registered)
+
+Locked primary split. Newly scored arms include split, reversed, early, late.
+
 ## Related questions
 
 - [Five regions · Which combinations transfer?](five-joint-t28-0.md)
 - [Reward coverage of each complete training centerline](loss-five-nonlinear-head-layout.md)
 - [Five regions · Does nonlinear feature mixing help?](five-nonlinear-head.md)
+- [Can one head use two depths without losing T40?](five-split-depth.md)

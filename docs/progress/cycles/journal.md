@@ -2226,3 +2226,45 @@ Reopen for a preregistered independent-image replication stratified by local str
 Retain paired equal-count painted foreground on both grids. Separately, overlap Dice improved +0.00866 [0.00585, 0.01148], relative +0.01914, versus original +0.00709. Mean overlap Dice differences versus untreated and archive were +0.00244 and +0.02601. Untreated draw three was −0.00021. T40 overlap recall declined in three draws despite four positive Dice draws. Dice therefore cannot establish omission recovery.
 
 Reject the proposed boundary-specific mechanism if adequately powered replication excludes a practically meaningful preferential benefit near boundaries. Preserve the completed registered omission decision independently.
+
+<a id="five-split-depth-screening"></a>
+
+## 2026-12-17 · 16:35 UTC | Can one head use two depths without losing T40?
+
+Evidence review · [five-split-depth](../threads/five-split-depth.md) · [centerline-joint-t28-0](../threads/centerline-joint-t28-0.md) · [Source](../cycles/shared-readouts/representation/screening.json)
+
+The active model reached 48.81% Dice on nine reused drawings in five regions. Precision was 54.61% and recall 53.23%.
+
+Including the tested factor changed Dice by +1.417 pp with centerline supervision and +2.054 pp without it.
+
+Recall fell in both comparisons in T24, T32, T40.
+
+Paired regional recall changes with and without centerline supervision. T01 +15.142 pp / +16.611 pp · T24 -5.073 pp / -0.927 pp · T28 +6.268 pp / +8.946 pp · T32 -2.801 pp / -2.469 pp · T40 -5.605 pp / -10.844 pp.
+
+<a id="five-split-depth-admit"></a>
+
+## 2026-12-17 · 16:35 UTC | Review the representation comparison
+
+Investigator · [five-split-depth](../threads/five-split-depth.md) · [centerline-joint-t28-0](../threads/centerline-joint-t28-0.md) · [Source](../cycles/shared-readouts/representation/assignment.json)
+
+Admit the registered 15-fit comparison. Block 6 raises mean Dice by 1.417 points with centerline supervision and 2.054 without it, while recall falls in T24, T32 and T40 under both objectives. T46 particularly motivates preserving separate projections because block 12 improves both precision and recall there. The two frozen depths, matched training evidence and released heads support the exact intervention. Five fits each for split, reversed assignment and early averaging distinguish routing, initialization sensitivity and premature mixing. The frozen late ensemble adds no fits. This is an informative use of the budget on the reused panel.
+
+The fixed 8+8 split will beat the parent and every required comparator on unrounded equal-region overlap Dice. Against the parent, T38 and T46 recall will increase under both calibration rules, T46 Dice will improve, and neither T32 nor T40 will lose regional Dice. Reversed assignment will retain a positive gain over the parent.
+
+Block 6 already wins T44 by 9.088 Dice points and T38 by 2.260 despite losing 12.886 recall points on T38. Earlier depth fusion improved T40 while damaging T24. The earlier T32 recall deficit also nearly disappeared after training-recall matching. Complementarity may therefore be a calibration or precision trade-off, and halving block 6 capacity could erase genuine gains.
+
+A tie or loss against any required comparator defeats advancement. Failure of either field's recall gain under either calibration, failure to improve T46 Dice, or a regional Dice loss in T32 or T40 defeats the recovery prediction. A nonpositive reversed-assignment gain defeats assignment stability. Keep these findings separate and never substitute the reversal.
+
+Equal parameter count leaves extra feature information and scaler statistics uncontrolled. Raw early averaging may obscure useful coordinates, while late averaging has twice the fitted parameters and may benefit from ensembling. The split is additive and cannot select depth adaptively. The literature offers indirect motivation only. Reused drawings and incomplete markings limit conclusions to exploratory agreement on this panel.
+
+<a id="five-split-depth-registered"></a>
+
+## 2026-12-17 · 16:35 UTC | Separate depth projections · 15 fits
+
+Registration · [five-split-depth](../threads/five-split-depth.md) · [centerline-joint-t28-0](../threads/centerline-joint-t28-0.md) · [Source](../cycles/shared-readouts/representation/registration.json)
+
+Locked primary split. Newly scored arms include split, reversed, early, late.
+
+Active comparator centerline-course-depth-examples-head. The unchanged model, archived overlap and registered removals keep their original fitted states and training cutoffs.
+
+A tie or loss against any required comparator defeats advancement. Failure of either field's recall gain under either calibration, failure to improve T46 Dice, or a regional Dice loss in T32 or T40 defeats the recovery prediction. A nonpositive reversed-assignment gain defeats assignment stability. Keep these findings separate and never substitute the reversal.

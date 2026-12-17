@@ -27,6 +27,15 @@ body{font-size:15px}
 @media(max-width:640px){.factorLine{grid-template-columns:1fr 2fr;gap:6px}.factorLine span{text-align:right}}
 .status{font-size:12px;font-weight:700;background:#e2f5ed;color:#125f4c;padding:4px 9px}
 .status.discard,.status.excluded{color:#99352c;background:#ffebe7}
+.status.blocked,.status.failed,.status.interrupted{color:#99352c;background:#ffebe7}
+.status.running,.status.registered{color:var(--accent);background:var(--tint)}
+.trialProgress:not(:empty){padding:14px 16px;background:var(--tint);margin-bottom:14px}
+.trialStage{display:flex;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums}
+.trialProgress progress{width:100%;accent-color:var(--accent);margin:6px 0}
+.trialProgress small{overflow-wrap:anywhere}
+.regionSignal{display:flex;flex-wrap:wrap;gap:8px;font-variant-numeric:tabular-nums;margin-bottom:10px}
+.regionSignal div{display:grid;gap:4px;background:var(--surface,#f6f8fc);padding:10px;min-width:100px;flex:1}
+.regionSignal span{white-space:nowrap;font-size:14px}
 .status.paused,.status.mixed,.status.inconclusive,.status.background{color:#83551a;background:#fff2d7}
 .metricRow{flex-wrap:wrap;margin:18px 0;border-block:1px solid var(--line)}
 .metricRow div{flex:1;min-width:98px;padding:12px 0}

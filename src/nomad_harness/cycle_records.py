@@ -225,11 +225,9 @@ def attach(areas,topics):
         refinement_records.attach(root,program,topics,by_area,append)
         fusion_records.attach(root,program,topics,by_area,append)
         spatial_records.attach(root,program,topics,by_area,append)
-        from . import directional_records, replication_records
-        if any(m.attach(root,program,topics,by_area,append) for m in (replication_records,directional_records)):
-            continue
-        # A child inherits the parent's published seeds. Only the owner records their original results.
-        if plan['policy'].get('predecessor'):
+        from . import directional_records, frontier_records, replication_records
+        owners = (replication_records,directional_records,frontier_records)
+        if any(m.attach(root,program,topics,by_area,append) for m in owners):
             continue
         for name in list(plan['seeds'])+[k for k,_ in records]:
             topic = topics[name]
