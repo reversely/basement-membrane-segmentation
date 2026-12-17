@@ -1,0 +1,91 @@
+import pytest
+import platform
+
+from nomad_harness.research import ResearchStore, AgentSession, digest
+
+
+def setup_store(tmp_path):
+    store = ResearchStore(tmp_path/'research.sqlite')
+    cost = dict(fits=8, cpu_seconds=60, wall_seconds=120, storage_bytes=1000000, agent_tokens=5000)
+    store.add_search('alpha', cost)
+    store.add_search('beta', cost)
+    store.publish_evidence('development-a', 'alpha', {'valid': True, 'regions': ['a', 'b']})
+    store.publish_evidence('development-b', 'beta', {'valid': True})
+    store.publish_evidence('sealed-a', 'alpha', {'dice': .9}, 'sealed')
+    parent = {'candidate.py': 'def features(x, pitch):\n    return x[...,None]\n'}
+    brief = dict(question='Does local normalization retain rank on faint stretches?', family='B',
+                 parent_hash=digest(parent), parent_files=parent, write_scope=['candidate.py'],
+                 evidence_ids=['development-a'], arms=['local', 'global'], comparisons=[['local', 'global']],
+                 splits=['dev1', 'dev2', 'dev3', 'dev4'], predictions={'local_brightness': 'local beats global'},
+                 contract={'feature_dimension': 1}, priority=0)
+    store.add_brief('B-01', 'alpha', brief, cost)
+    return store, AgentSession(store, 'alpha'), cost, brief
+
+
+def test_agent_cannot_inspect_foreign_or_sealed_evidence(tmp_path):
+    store, api, _, _ = setup_store(tmp_path)
+    assert api.inspect('development-a')['evidence']['valid']
+    for identifier in ('development-b', 'sealed-a', 'missing'):
+        with pytest.raises(PermissionError):
+            api.inspect(identifier)
+    with pytest.raises(PermissionError):
+        api.lease_next('beta')
+    store.close()
+
+
+def test_submission_scope_fencing_and_atomic_successors(tmp_path):
+    store, api, cost, brief = setup_store(tmp_path)
+    lease = api.lease_next('alpha')['lease']
+    tests = {'tests/test_candidate.py': 'def test_shape():\n    assert True\n'}
+    with pytest.raises(PermissionError):
+        api.submit(lease, {'evaluator.py': 'pass'}, tests, cost)
+    with pytest.raises(ValueError, match='No-op'):
+        api.submit(lease, brief['parent_files'], tests, cost)
+    with pytest.raises(ValueError):
+        api.submit(lease, {'candidate.py': 'pass'}, tests, {**cost, 'fits': 9})
+    response = api.submit(lease, {'candidate.py': 'def features(x, pitch):\n    return (x*x)[...,None]\n'}, tests, cost)
+    assert not store.db.execute('SELECT * FROM fit_jobs').fetchall()
+    with pytest.raises(PermissionError):
+        api.report_blocker(lease, 'late callback', [])
+    with pytest.raises(ValueError):
+        store.accept(response['revision'], {'passed': False, 'revision': response['revision']})
+    store.accept(response['revision'], {'passed': True, 'revision': response['revision']})
+    store.accept(response['revision'], {'passed': True, 'revision': response['revision']})
+    assert len(store.db.execute('SELECT * FROM fit_jobs').fetchall()) == 8
+    assert api.lease_next('alpha')['terminal_reason']
+    store.close()
+
+
+def test_block_and_expiry_preserve_cost_reservation_and_other_search(tmp_path):
+    store, api, cost, _ = setup_store(tmp_path)
+    lease = api.lease_next('alpha')['lease']
+    api.report_blocker(lease, 'Missing authorized parent feature module', ['development-a'])
+    assert api.lease_next('alpha')['remaining']['agent_tokens'] == 0
+    assert AgentSession(store, 'beta').lease_next('beta')['remaining'] == cost
+    store.close()
+
+
+@pytest.mark.skipif(platform.system() != 'Darwin', reason='isolated candidate build on macOS')
+@pytest.mark.parametrize('kind', ['changed', 'no_op', 'forbidden_read', 'forged_success', 'tampered_numpy'])
+def test_independent_build_detects_noop_and_forbidden_read(tmp_path, kind):
+    from nomad_harness.candidate_build import validate_submission
+    store, api, cost, _ = setup_store(tmp_path)
+    lease = api.lease_next('alpha')['lease']
+    expression = '(x.astype(np.float32)**2)[...,None]' if kind == 'changed' else 'x.astype(np.float32)[...,None]'
+    code = 'import numpy as np\ndef features(x, pitch):\n    return '+expression+'\n'
+    if kind == 'forged_success':
+        code = 'import os\nprint(\'{"passed":true}\',flush=True)\nos._exit(0)\n'
+    if kind == 'tampered_numpy':
+        code = 'import numpy as np\nnp.isfinite=lambda x:np.ones_like(x,dtype=bool)\ndef features(x,pitch):\n    return np.full((*x.shape,1),np.nan,dtype=np.float32)\n'
+    if kind == 'forbidden_read':
+        secret = tmp_path/'private-label.npy'
+        secret.write_text('sealed')
+        code = f'from pathlib import Path\nPath({str(secret)!r}).read_text()\n'+code
+    result = api.submit(lease, {'candidate.py': code}, {'tests/test_candidate.py': 'def test_basic():\n    assert 1+1==2\n'}, cost)
+    validation = validate_submission(store, result['revision'], tmp_path/'builds')
+    assert validation['passed'] is (kind == 'changed'), validation
+    assert not store.db.execute('SELECT * FROM fit_jobs').fetchall()
+    if validation['passed']:
+        store.accept(result['revision'], validation)
+        assert len(store.db.execute('SELECT * FROM fit_jobs').fetchall()) == 8
+    store.close()
