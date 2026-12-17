@@ -1,0 +1,50 @@
+{
+  "response_digest": "ab1a0e117298866d6d90f81ff91477d53aa7931cffd5b07ce3f0f79187609202",
+  "turn": "2ac7066045e21d90e5a492bb5ab4838f8f9d174ca43b56cccc3f2337f84db036",
+  "usage": {
+    "input_tokens": 10333,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 255,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T21:07:55.278560+00:00",
+  "trial": "censored-tem-ranking",
+  "review": "038715871cc63092cbf23683464edb4f6a3cf422c9162b9214b8d702c6da5408",
+  "classification": {
+    "inputs": [
+      {
+        "section": "change",
+        "origin": "acquired",
+        "evidence": "Censor each candidate before inference, including any image-dependent preprocessing."
+      },
+      {
+        "section": "change",
+        "origin": "derived",
+        "evidence": "Average membrane probabilities across the width of each opposing visible strip to obtain two equal-length profiles in common spatial coordinates. Rank by their mean pointwise product."
+      },
+      {
+        "section": "control",
+        "origin": "derived",
+        "evidence": "For every nonzero circular offset, shift the opposite profile by that offset within each candidate and rerank the entire field."
+      },
+      {
+        "section": "control",
+        "origin": "acquired",
+        "evidence": "hidden one-pixel hit definition"
+      },
+      {
+        "section": "prerequisites",
+        "origin": "acquired",
+        "evidence": "Existing clean images and registered incomplete drawings"
+      },
+      {
+        "section": "prerequisites",
+        "origin": "derived",
+        "evidence": "candidate coordinates, censoring geometry and frozen inference are reproducible and profiles contain multiple positions."
+      }
+    ],
+    "reason": "The test requires reproducible, leakage-free membrane probability profiles derived from the supplied images and registered drawings. Circular offsets shuffle existing profile values without fabricating examples. Acquisition-disjoint fields and separate native-edge annotations are deferred requirements for independent confirmation or anatomical claims, so they are not inputs to this exploratory test."
+  },
+  "decision": "eligible"
+}

@@ -3238,3 +3238,131 @@ Across the nine frozen fields, at least one distinct marked internal missed site
 Keep predictions, endpoints, length and added area fixed. Count reach before ranking.
 
 Zero differential sites on either grid in the complete authenticated census fails the opportunity criterion and defers ranking. Missing required fields or unverifiable frozen inputs also preclude a complete decision.
+
+<a id="censored-tem-ranking-result"></a>
+
+## 2026-12-17 · 21:06 UTC | Can visible flanks rank hidden TEM windows that contain a marked course?
+
+Measured result · [censored-tem-ranking](../threads/censored-tem-ranking.md) · [five-split-depth](../threads/five-split-depth.md) · [Source](../experiments/censored-tem-ranking/results.json)
+
+Late reached 20 of 36 slots against 5 for W. Equal-region hit rate 17.50% → 65.00% (+47.500 pp, +271.43% relative).
+
+Pool ceiling 25 of 36 slots. 32 of 144 scored windows contain marks. The other 64 windows have no drawing.
+
+Strict regional gains in 5 groups. Decision under cutoff ties · support.
+
+w · 5/36 · 13.89% pooled · 17.50% equal regions · 521 marked of 15,660 pixels.
+
+middle · 19/36 · 52.78% pooled · 63.33% equal regions · 2,564 marked of 15,660 pixels.
+
+final · 21/36 · 58.33% pooled · 67.50% equal regions · 2,790 marked of 15,660 pixels.
+
+late · 20/36 · 55.56% pooled · 65.00% equal regions · 2,606 marked of 15,660 pixels.
+
+44.0 minutes across 22 attempts. No new fits.
+
+<a id="censored-tem-ranking-interpretation"></a>
+
+## 2026-12-17 · 21:06 UTC | Can visible flanks rank hidden TEM windows that contain a marked course?
+
+Interpretation · [censored-tem-ranking](../threads/censored-tem-ranking.md) · [five-split-depth](../threads/five-split-depth.md) · [Source](../cycles/context-ranking/selection/interpretation.json)
+
+Support the primary forecast for access to hidden marks. At four reviews per field, the late average reached 20/36 hits versus 5/36 for the original localizer. Pooled recognition increased by 0.4167 and the equal-region mean by 0.4750. Regional changes were +0.2500, +0.5000, +0.7500, +0.2500 and +0.6250. Leave-one-region-out gains ranged from +0.4063 to +0.5313. No cutoff ties occurred. Against the middle readout, the average gained 0.0278 pooled and 0.0167 equal-region. Against the final readout, it lost 0.0278 and 0.0250 respectively. Both diagnostic readouts improved all five regions over the original localizer.
+
+The registered forecast passed. The expectation that superior whole-image overlap would translate into the best hidden-window ranking failed. The final readout recovered one additional hit. The average retained only two original hits, lost three and gained eighteen. In one field it displaced both original hits while reaching the four-hit ceiling. In another it lost the sole original hit and recovered two of four possible hits, versus three for the final readout. One field with a single marked opportunity was missed by every ranking.
+
+Concordant recognition on opposite visible flanks may identify structures continuing across the censored interval. The strongest alternative is preferential selection of extensive, densely annotated structures. The average sampled 2,606 marked pixels versus 521 originally, 2,564 for the middle readout and 2,790 for the final readout, each from 15,660 pixels. A single marked pixel sufficed for recognition, so greater coverage could improve yield without precise continuation.
+
+The retrospective ceiling was 25 hits across nine drawn fields. The 64 repeat opportunities lack drawing outcomes. Reused annotations establish exploratory recognition only. Native edge correspondence remains unresolved, and neither marked nor empty windows establish anatomical continuity or absence. No independent generalization or cross-modal advantage follows.
+
+Does spatial alignment between flanks improve hidden-mark recognition beyond visible mark density? On independently drawn acquisition groups, compare aligned bilateral ranking with a within-field permutation of opposite flanks matched for visible coverage and strength. Freeze candidates, censoring and review budget. Measure paired recognition gains and separately assess native edge localization against blinded edge annotations.
+
+<a id="censored-tem-ranking-followup"></a>
+
+## 2026-12-17 · 21:07 UTC | Rank censored TEM windows using opposing flanks · propose
+
+Literature review · [censored-tem-ranking](../threads/censored-tem-ranking.md) · [five-split-depth](../threads/five-split-depth.md) · [Source](../cycles/context-ranking/selection/followup/review.json)
+
+Test whether positional agreement across visible flanks adds hidden-mark yield after preserving each flank's entire score distribution. Contextual prediction and gap completion make this plausible. The strongest counterevidence is that the final readout recovered 21/36 versus 20/36 for the average despite the latter's superior whole-image overlap. The average also sampled 2,606 marked pixels versus 521 originally and displaced three original hits. A one-pixel hit rule could reward extensive drawings alone. No supplied abstract establishes this ranking mechanism.
+
+The abstracts report different tasks, tissues, masking conditions and endpoints. None supplies a transferable effect size. Nine reused drawn fields permit exploratory paired testing only, with a 25-hit ceiling. Incomplete drawings cannot establish anatomical absence, precise edge correspondence or continuity. The 64 undrawn opportunities have no recognition outcomes.
+
+Freeze the final readout. Censor each candidate before inference, including any image-dependent preprocessing. Average membrane probabilities across the width of each opposing visible strip to obtain two equal-length profiles in common spatial coordinates. Rank by their mean pointwise product. This changes spatial scoring alone and requires no retraining or readout averaging.
+
+For every nonzero circular offset, shift the opposite profile by that offset within each candidate and rerank the entire field. Average recognition across offsets. This preserves each candidate's flank strength, coverage and marginal values exactly. Freeze strip dimensions, tile origins, normalization, candidates, censoring, tie order and hidden one-pixel hit definition. Report paired gains, losses and regional sensitivity. Circular wraparound and genuine oblique continuations can weaken interpretation.
+
+At four reviews per field, aligned profiles will recover more drawn windows than the mean shifted-profile ranking, both pooled and averaged equally across regions.
+
+Reject the exploratory forecast if aligned hits across the 36 reviews are less than or equal to the mean shifted hit count, or if the equal-region mean paired recognition difference is less than or equal to zero. Identical selections also fail the forecast.
+
+Existing clean images and registered incomplete drawings support this distinct retrospective test if candidate coordinates, censoring geometry and frozen inference are reproducible and profiles contain multiple positions. Verify that hidden pixels cannot influence either profile. Defer independent confirmation until acquisition-disjoint fields have blinded drawings. Require separate native-edge annotations before claiming localization or anatomical continuation.
+
+<a id="censored-tem-ranking-inputs"></a>
+
+## 2026-12-17 · 21:07 UTC | Eligible for a feasibility check · Can visible flanks rank hidden TEM windows that contain a marked course?
+
+Source decision · [censored-tem-ranking](../threads/censored-tem-ranking.md) · [Source](../cycles/context-ranking/selection/followup/inputs.json)
+
+The test requires reproducible, leakage-free membrane probability profiles derived from the supplied images and registered drawings. Circular offsets shuffle existing profile values without fabricating examples. Acquisition-disjoint fields and separate native-edge annotations are deferred requirements for independent confirmation or anatomical claims, so they are not inputs to this exploratory test.
+
+Use only supplied acquisitions, their annotations and verifiable products derived from those observations. Never create artificial training or test material, introduce competing anatomy, simulate an acquisition, supply missing labels or substitute another dataset. Ranking a score map, assigning weights, withholding observed data and shuffling an existing control are allowed. A virtual section must trace to acquired contours. Additional evidence needed only for a later biological claim is not a dependency of an exploratory measurement.
+
+<a id="curved-route-opportunity-result"></a>
+
+## 2026-12-17 · 21:09 UTC | Can equally sized bends reach different marked misses?
+
+Measured result · [curved-route-opportunity](../threads/curved-route-opportunity.md) · [five-directional-gaps](../threads/five-directional-gaps.md) · [Source](../experiments/curved-route-opportunity/results.json)
+
+Original · 1,658 competing pairs reached 62 of 293 bounded spans. 955 marked pixels could distinguish the two routes across 5 regions.
+
+Overlap · 1,603 competing pairs reached 77 of 283 bounded spans. 1,214 marked pixels could distinguish the two routes across 5 regions.
+
+Both grids permit a ranking comparison. These are possible contacts. No segmentation has changed.
+
+0.5 minutes across 36 attempts. No new fits.
+
+<a id="curved-route-opportunity-interpretation"></a>
+
+## 2026-12-17 · 21:10 UTC | Can equally sized bends reach different marked misses?
+
+Interpretation · [curved-route-opportunity](../threads/curved-route-opportunity.md) · [five-directional-gaps](../threads/five-directional-gaps.md) · [Source](../cycles/route-opportunity/opportunity/interpretation.json)
+
+The geometry census passed the signed opportunity criterion on both grids. Among 1,658 original and 1,603 overlap contests, matched bends differentially reached 955/9,998 (0.0955) and 1,214/9,580 (0.1267) internal missed sites, respectively. They distinguished 62/293 (0.2116) and 77/283 (0.2721) bounded spans. Opportunities occurred in eight of nine original fields and all nine overlap fields, spanning all five regions on both grids. The decision permits separate review of scoring feasibility only.
+
+The minimum forecast held, and the anticipated concentration in a single region did not occur. Coverage nevertheless failed for 231 original and 206 overlap internal spans. One field contributed zero original differential sites and only four overlap sites. The earlier directional correction changed longest omission by 0 nm against intensity in every region on both grids. Against late averaging it gained zero original and two overlap chain sites, with no advantage over intensity. Both comparisons in the replayed field abstained, and both methods failed original training recall there. Regional means, leave-one-region-out and some matched-recall criteria also failed.
+
+Local orientation continuity could distinguish curved continuations with identical endpoints, digital length and added area. Nearly every reachable internal site was differential, with 955/959 original and 1,214/1,223 overlap sites. This establishes geometric discrimination potential. The strongest alternative is that transverse intensity contrast alone identifies the preferred route, with orientation contributing redundant information. Geometric reach alone cannot distinguish these explanations.
+
+Conflicting alternatives make union coverage an optimistic bound. Terminal and whole omissions remain outside the bounded-span comparison. No route preference, common image-error comparison or omission reduction was measured in this census. Recognition of previously drawn chains does not establish independent native edge evidence. Neither establishes anatomical continuity or false-bridge frequency. Nine reused incomplete drawings limit generalization.
+
+Does orientation improve held-out route preference beyond transverse contrast? After separate approval, freeze the matched library and compare contrast alone, contrast plus native orientation and contrast plus shuffled orientation under identical training, regional holdouts, budgets and abstention rules. Measure paired differences in P on common informative contests, retain ties and exclusions, and evaluate image error and longest omission at matched recall. Require independent native-image edge assessment and blinded anatomical adjudication of proposed connections. Leave unavailable common comparisons unresolved.
+
+<a id="curved-route-opportunity-followup"></a>
+
+## 2026-12-17 · 21:10 UTC | Count competing routes through missed marks · propose
+
+Literature review · [curved-route-opportunity](../threads/curved-route-opportunity.md) · [five-directional-gaps](../threads/five-directional-gaps.md) · [Source](../cycles/route-opportunity/opportunity/followup/review.json)
+
+Test whether coherent native tangent alignment across a bend improves held-out route preference beyond transverse intensity contrast. Directional grouping is plausible (21421432, 2111.11322v1), and orientation can be perturbed independently of position (29026194). Grouping may improve without comparable pixelwise gains (27168599). Existing clean images and incomplete drawings support a distinct retrospective scoring experiment on the frozen contests. The census established opportunities only.
+
+The strongest local counterevidence is zero longest-omission improvement over intensity in every region on both grids, alongside recall failures and abstentions. Most bounded spans lacked differential coverage. Contrast alone may explain apparent alignment. Human detection survives contrast variability (9624429), yet relative contrast can generate compelling illusory contours (30876910). Neither perceptual result identifies native membrane evidence. Fluorescence junctions and natural-image completion supply mechanisms only. No external effect size transfers. Nine reused fields cannot establish generalization or anatomical correctness.
+
+Freeze identical-endpoint, equal-length, equal-added-area curved pairs. Score each route using transverse contrast, then add mean axial agreement between its tangent and independently extracted local image orientation along its exclusive interior. Keep shared pixels and endpoint evidence identical. Fit weights exclusively outside each held-out region. This tests route ranking without regenerating candidates or repeating directional correction.
+
+Compare contrast alone and contrast plus shuffled orientations. Permute axial orientations within field, contrast and orientation-confidence strata while preserving positions, confidence and candidate geometry. Freeze permutation seeds and aggregate across permutations. Match training, tuning budgets, abstention rules and regional splits. Separately compare common image error and longest omission at matched recall.
+
+Native alignment increases region-balanced held-out preference P over both controls on each grid. Define P as the fraction favoring the route covering more drawn missed sites, counting score ties as half. Restrict to common contests with unequal drawn coverage. Report abstentions, exclusions and regional denominators separately.
+
+Reject the predicted incremental preference if either native-minus-contrast or native-minus-mean-shuffled region-balanced P is zero or negative on either grid with complete common comparisons. Missing regional comparisons remain unresolved. Claim omission benefit only if longest omission decreases against intensity at matched recall on both grids without increased common image error.
+
+Obtain separate scoring approval. Freeze the library, scoring definitions, orientation estimator, strata, splits and missing-data rules before evaluation. Verify access to registered clean images and drawing-independent native edge assessment. Require blinded anatomical adjudication of proposed connections before making continuity or false-bridge claims. Incomplete drawings alone cannot supply those labels.
+
+<a id="curved-route-opportunity-inputs"></a>
+
+## 2026-12-17 · 21:11 UTC | Needs additional evidence · Can equally sized bends reach different marked misses?
+
+Source decision · [curved-route-opportunity](../threads/curved-route-opportunity.md) · [Source](../cycles/route-opportunity/opportunity/followup/inputs.json)
+
+The frozen curved-pair library is essential, but its provenance is unspecified. Matching geometric properties does not establish whether the routes were derived from observations or artificially constructed. Shuffled orientations are permitted derived controls. Blinded anatomical adjudication is required only for later biological claims and is excluded from the exploratory measurement’s dependencies.
+
+Use only supplied acquisitions, their annotations and verifiable products derived from those observations. Never create artificial training or test material, introduce competing anatomy, simulate an acquisition, supply missing labels or substitute another dataset. Ranking a score map, assigning weights, withholding observed data and shuffling an existing control are allowed. A virtual section must trace to acquired contours. Additional evidence needed only for a later biological claim is not a dependency of an exploratory measurement.

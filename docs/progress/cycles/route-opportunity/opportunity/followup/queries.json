@@ -1,0 +1,28 @@
+[
+  {
+    "id": "search-1",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Curvilinear contour completion in microscopy using orientation continuity and curvature constraints for perceptual grouping across interrupted boundaries",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  {
+    "id": "search-2",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Transverse intensity contrast and local edge profiles for contour gap completion in microscopy with orientation ablation and randomized orientation controls",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  }
+]

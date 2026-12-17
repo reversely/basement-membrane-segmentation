@@ -21,6 +21,8 @@ to the shuffled-control failure and field inspector.
 
 The [context selection map](context-selection.md) follows 208 withheld
 TEM windows from selection to the four review slots per field. The
+[ranking result](context-ranking-result.md) follows the change from
+5 to 20 hits and the three earlier hits displaced. The
 [serial identity map](serial-identity.md) asks how to distinguish a
 tracked membrane course from a common shift of the image. Both maps
 separate what the archives establish from tests proposed for the next run.
@@ -38,6 +40,9 @@ Both [the orientation comparison](../cycles/axis-exchange/protocol.md)
 and [the curved-route census](../cycles/route-opportunity/protocol.md)
 have independent admissions. The [geometry map](curved-routes.md)
 shows why a pair can be informative even when neither route is chosen.
+The [released census](curved-routes-result.md) found choices touching
+77 of 283 bounded misses on overlap. The reviewer deferred scoring
+pending an explicit link between those paths and the original acquisitions.
 
 Three investigations follow the results on 17 December.
 

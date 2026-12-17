@@ -20,9 +20,11 @@ comparison needs its own allowance.
   failed every omission check. The [successor review](../progress/cycles/late-correction/interruptions/followup/review.json)
   asks whether alternative curved routes can reach internal misses
   before ordering them by contrast or directional evidence. The
-  [admitted census](../progress/cycles/route-opportunity/protocol.md)
-  measures availability on both grids. Retain all abstentions and check
-  whether one field accounts for every choice.
+  [census](../progress/maps/curved-routes-result.md) found alternatives
+  in all five regions. The [source review](../progress/cycles/route-opportunity/opportunity/followup/inputs.json)
+  deferred scoring. Verify the actual path library against the frozen
+  mask, pitch, predicted endpoints and pre-reveal geometry before
+  considering the proposed preference comparison.
 - The [orientation comparison](../progress/cycles/axis-exchange/protocol.md) tests
   whether an exact transpose gives complementary recognition on the same
   acquired tissue. The trigger reproduced and the investigator admitted
@@ -48,10 +50,11 @@ when evaluating the held predictions.
    has a different target. Keep drawing-guided tracking separate.
 3. The [masked study](../progress/microscopy-interplane.md) reproduced
    all 52 predictions after changing hidden pixels. Only five scored sites
-   contained marks. The [registered test](../progress/cycles/context-ranking/protocol.md)
-   changes only the order of the 16 W candidates per field. Compare the
-   four offered slots with the opportunity ceiling. Retain losses and
-   changes under adverse cutoff ties. Keep the revealed windows out of
+   contained marks. The [ranking result](../progress/maps/context-ranking-result.md)
+   raised access to 20 of a possible 25 hits. The final layer alone
+   reached 21. The [investigator](../progress/cycles/context-ranking/selection/followup/review.json)
+   proposed testing whether positional agreement adds information beyond
+   the strength of each visible side. Keep the revealed windows out of
    future confirmatory site selection. Interpolation, other-region TEM
    and source identity belong to the separate conditional comparison.
 4. Measure paired localization and availability on identical sites.

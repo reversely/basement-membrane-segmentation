@@ -1,0 +1,105 @@
+{
+  "server": "valency",
+  "started": "2026-12-17T21:06:55.667802+00:00",
+  "query": {
+    "id": "search-1",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Serial electron microscopy masked interval prediction bilateral contour alignment and boundary continuation from visible flanking image regions",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  "plan": "84d8186956f29e325ae63b0478baaeb445815851852e9fe0d924ac8fa2e605cf",
+  "response_digest": "321aca45fa779b5b2cfe0aa2fafe5cc0d647e79dc957d9f7fa650911cc62c42e",
+  "papers": [
+    {
+      "id": "1506.05849v1",
+      "title": "An Iterative Convolutional Neural Network Algorithm Improves Electron Microscopy Image Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "1506.05849",
+      "first_author": "Xundong Wu",
+      "author_count": 1,
+      "first_available": {
+        "value": "2015-06-18",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "33417965",
+      "title": "Sequential semi-supervised segmentation for serial electron microscopy image with small number of labels.",
+      "doi": "10.1016/j.jneumeth.2021.109066",
+      "source": "pubmed",
+      "base_id": "33417965",
+      "first_author": "Takaya, Eichi",
+      "author_count": 4,
+      "first_available": {
+        "value": "2021-01-06",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "1708.02599v2",
+      "title": "An Error Detection and Correction Framework for Connectomics",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "1708.02599",
+      "first_author": "Jonathan Zung",
+      "author_count": 4,
+      "first_available": {
+        "value": "2017-08-08",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2509.26585v1",
+      "title": "Autoproof: Automated Segmentation Proofreading for Connectomics",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2509.26585",
+      "first_author": "Gary B Huang",
+      "author_count": 4,
+      "first_available": {
+        "value": "2025-09-30",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "10.1101/605634v3",
+      "title": "Automated Reconstruction of a Serial-Section EM Drosophila Brain with Flood-Filling Networks and Local Realignment",
+      "doi": "10.1101/605634",
+      "source": "biorxiv",
+      "base_id": "10.1101/605634",
+      "first_author": "Li, P. H.",
+      "author_count": 16,
+      "first_available": {
+        "value": "2019-04-11",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2002.01036v1",
+      "title": "Efficient 2D neuron boundary segmentation with local topological constraints",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2002.01036",
+      "first_author": "Thanuja D. Ambegoda",
+      "author_count": 2,
+      "first_available": {
+        "value": "2020-02-03",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    }
+  ]
+}

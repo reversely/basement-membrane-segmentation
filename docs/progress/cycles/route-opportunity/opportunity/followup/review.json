@@ -1,0 +1,97 @@
+{
+  "response_digest": "9e56f268c86c14d395fa37be8dbeac62e0ee50cf3384b7671e99bc2639a9dd25",
+  "turn": "303a67ff40be0ec52d571562fbadb7f803e88d41758cce851e5ef0eb6ea6636b",
+  "usage": {
+    "input_tokens": 13566,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 944,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T21:10:44.542435+00:00",
+  "review": {
+    "action": "propose",
+    "screening": [
+      {
+        "id": "21421432",
+        "status": "included",
+        "reason": "Microscopy evidence that concentrating directional votes can improve grouping of fragmented, heterogeneous junctions."
+      },
+      {
+        "id": "2111.11322v1",
+        "status": "included",
+        "reason": "Computational completion combines continuity, proximity and closure, motivating separation of competing grouping cues."
+      },
+      {
+        "id": "29683430",
+        "status": "background",
+        "reason": "Relevant orientation-based reconnection mechanism, but the truncated abstract loses essential validation results and gap ranges."
+      },
+      {
+        "id": "27168599",
+        "status": "included",
+        "reason": "Common edge detector comparison separates grouping improvements from pixelwise precision-recall changes."
+      },
+      {
+        "id": "1208.3512v1",
+        "status": "excluded",
+        "reason": "Requires manually specified fixation and closed-cycle selection absent from these contests."
+      },
+      {
+        "id": "10823902",
+        "status": "background",
+        "reason": "Reference-point boundary completion lacks an informative orientation-versus-contrast comparison."
+      },
+      {
+        "id": "24689128",
+        "status": "excluded",
+        "reason": "Truncated subjective-contour experiment concerns inducer arrangements rather than membrane route selection."
+      },
+      {
+        "id": "41850128",
+        "status": "excluded",
+        "reason": "Truncated stereoscopic experiment relies on depth assignment unavailable in single-section TEM."
+      },
+      {
+        "id": "29026194",
+        "status": "included",
+        "reason": "Independent orientation and position perturbations motivate testing directional information while holding route positions fixed."
+      },
+      {
+        "id": "8714631",
+        "status": "background",
+        "reason": "Human discrimination varies with interruption configuration, but the task lacks competing curved paths."
+      },
+      {
+        "id": "9624429",
+        "status": "included",
+        "reason": "Contrast variability and perceived-contrast controls challenge a simple contrast-enhancement account of grouping."
+      },
+      {
+        "id": "30876910",
+        "status": "included",
+        "reason": "Relative contrast predicts illusory contour strength and exposes response bias, providing a competing explanation and measurement warning."
+      }
+    ],
+    "sources": [
+      "21421432",
+      "2111.11322v1",
+      "27168599",
+      "29026194",
+      "9624429",
+      "30876910"
+    ],
+    "finding": "Test whether coherent native tangent alignment across a bend improves held-out route preference beyond transverse intensity contrast. Directional grouping is plausible (21421432, 2111.11322v1), and orientation can be perturbed independently of position (29026194). Grouping may improve without comparable pixelwise gains (27168599). Existing clean images and incomplete drawings support a distinct retrospective scoring experiment on the frozen contests. The census established opportunities only.",
+    "limitation": "The strongest local counterevidence is zero longest-omission improvement over intensity in every region on both grids, alongside recall failures and abstentions. Most bounded spans lacked differential coverage. Contrast alone may explain apparent alignment. Human detection survives contrast variability (9624429), yet relative contrast can generate compelling illusory contours (30876910). Neither perceptual result identifies native membrane evidence. Fluorescence junctions and natural-image completion supply mechanisms only. No external effect size transfers. Nine reused fields cannot establish generalization or anatomical correctness.",
+    "change": "Freeze identical-endpoint, equal-length, equal-added-area curved pairs. Score each route using transverse contrast, then add mean axial agreement between its tangent and independently extracted local image orientation along its exclusive interior. Keep shared pixels and endpoint evidence identical. Fit weights exclusively outside each held-out region. This tests route ranking without regenerating candidates or repeating directional correction.",
+    "prediction": "Native alignment increases region-balanced held-out preference P over both controls on each grid. Define P as the fraction favoring the route covering more drawn missed sites, counting score ties as half. Restrict to common contests with unequal drawn coverage. Report abstentions, exclusions and regional denominators separately.",
+    "control": "Compare contrast alone and contrast plus shuffled orientations. Permute axial orientations within field, contrast and orientation-confidence strata while preserving positions, confidence and candidate geometry. Freeze permutation seeds and aggregate across permutations. Match training, tuning budgets, abstention rules and regional splits. Separately compare common image error and longest omission at matched recall.",
+    "reject_if": "Reject the predicted incremental preference if either native-minus-contrast or native-minus-mean-shuffled region-balanced P is zero or negative on either grid with complete common comparisons. Missing regional comparisons remain unresolved. Claim omission benefit only if longest omission decreases against intensity at matched recall on both grids without increased common image error.",
+    "prerequisites": "Obtain separate scoring approval. Freeze the library, scoring definitions, orientation estimator, strata, splits and missing-data rules before evaluation. Verify access to registered clean images and drawing-independent native edge assessment. Require blinded anatomical adjudication of proposed connections before making continuity or false-bridge claims. Incomplete drawings alone cannot supply those labels."
+  },
+  "interpretation": "f5c227bb221bc63b37d008d54745ea0d42d0d90a64e02f04c7cbd74257c974d2",
+  "searches": [
+    "fcd17c5cb0145d5ca2920ca32950620d1cc140cb32cd251705a01482b8af5b60",
+    "90aa953519810f19601ad672f9858e353b3b651535a754b80652426297b1d69a"
+  ]
+}

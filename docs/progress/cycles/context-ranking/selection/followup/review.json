@@ -1,0 +1,95 @@
+{
+  "response_digest": "b9a1a930fc1c928f41d188292410bd16fbd4708dfdb33e944cfca427a5f25472",
+  "turn": "984a354ca761c58d2e2ca2ccd5da3e1f0517d83f613bc97fc52aa63a88f747d3",
+  "usage": {
+    "input_tokens": 13421,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 929,
+    "reasoning_output_tokens": 14
+  },
+  "completed": "2026-12-17T21:07:28.152403+00:00",
+  "review": {
+    "action": "propose",
+    "screening": [
+      {
+        "id": "1506.05849v1",
+        "status": "included",
+        "reason": "Removed-center membrane prediction supports testing contextual information in EM probability maps."
+      },
+      {
+        "id": "33417965",
+        "status": "background",
+        "reason": "Adjacent-section correlation concerns transductive stack segmentation. The abstract is truncated."
+      },
+      {
+        "id": "1708.02599v2",
+        "status": "excluded",
+        "reason": "Three-dimensional object correction requires candidate masks and split or merge supervision."
+      },
+      {
+        "id": "2509.26585v1",
+        "status": "background",
+        "reason": "Proofreading prioritization motivates budgeted evaluation but uses reconstruction-specific outcomes."
+      },
+      {
+        "id": "10.1101/605634v3",
+        "status": "excluded",
+        "reason": "Serial-section realignment and synthesis address acquisition defects unrelated to the proposed within-image comparison."
+      },
+      {
+        "id": "2002.01036v1",
+        "status": "included",
+        "reason": "Two-dimensional EM gap completion provides a specific continuity hypothesis and an alternative to independent pixel scoring."
+      },
+      {
+        "id": "2503.19545v1",
+        "status": "included",
+        "reason": "Normalization-induced tiling artifacts identify a potential source of artificial flank agreement and motivate fixed inference geometry."
+      },
+      {
+        "id": "2307.07168v1",
+        "status": "background",
+        "reason": "Region selection redundancy is relevant, but adaptive annotation geometry changes the budget comparison and results are truncated."
+      },
+      {
+        "id": "2410.14365v1",
+        "status": "excluded",
+        "reason": "Duplicate study retained under its PubMed identifier."
+      },
+      {
+        "id": "2507.17149v1",
+        "status": "excluded",
+        "reason": "The truncated abstract describes training bias without establishing a window-selection density effect."
+      },
+      {
+        "id": "2411.13528v2",
+        "status": "excluded",
+        "reason": "Deliberate point supervision for nuclei supplies no evidence about missing membrane drawings."
+      },
+      {
+        "id": "38796882",
+        "status": "included",
+        "reason": "Annotation-noise experiments motivate independent, carefully checked validation while leaving selective drawing omissions unresolved."
+      }
+    ],
+    "sources": [
+      "1506.05849v1",
+      "2002.01036v1",
+      "2503.19545v1",
+      "38796882"
+    ],
+    "finding": "Test whether positional agreement across visible flanks adds hidden-mark yield after preserving each flank's entire score distribution. Contextual prediction and gap completion make this plausible. The strongest counterevidence is that the final readout recovered 21/36 versus 20/36 for the average despite the latter's superior whole-image overlap. The average also sampled 2,606 marked pixels versus 521 originally and displaced three original hits. A one-pixel hit rule could reward extensive drawings alone. No supplied abstract establishes this ranking mechanism.",
+    "limitation": "The abstracts report different tasks, tissues, masking conditions and endpoints. None supplies a transferable effect size. Nine reused drawn fields permit exploratory paired testing only, with a 25-hit ceiling. Incomplete drawings cannot establish anatomical absence, precise edge correspondence or continuity. The 64 undrawn opportunities have no recognition outcomes.",
+    "change": "Freeze the final readout. Censor each candidate before inference, including any image-dependent preprocessing. Average membrane probabilities across the width of each opposing visible strip to obtain two equal-length profiles in common spatial coordinates. Rank by their mean pointwise product. This changes spatial scoring alone and requires no retraining or readout averaging.",
+    "prediction": "At four reviews per field, aligned profiles will recover more drawn windows than the mean shifted-profile ranking, both pooled and averaged equally across regions.",
+    "control": "For every nonzero circular offset, shift the opposite profile by that offset within each candidate and rerank the entire field. Average recognition across offsets. This preserves each candidate's flank strength, coverage and marginal values exactly. Freeze strip dimensions, tile origins, normalization, candidates, censoring, tie order and hidden one-pixel hit definition. Report paired gains, losses and regional sensitivity. Circular wraparound and genuine oblique continuations can weaken interpretation.",
+    "reject_if": "Reject the exploratory forecast if aligned hits across the 36 reviews are less than or equal to the mean shifted hit count, or if the equal-region mean paired recognition difference is less than or equal to zero. Identical selections also fail the forecast.",
+    "prerequisites": "Existing clean images and registered incomplete drawings support this distinct retrospective test if candidate coordinates, censoring geometry and frozen inference are reproducible and profiles contain multiple positions. Verify that hidden pixels cannot influence either profile. Defer independent confirmation until acquisition-disjoint fields have blinded drawings. Require separate native-edge annotations before claiming localization or anatomical continuation."
+  },
+  "interpretation": "84d8186956f29e325ae63b0478baaeb445815851852e9fe0d924ac8fa2e605cf",
+  "searches": [
+    "09c8d40d4bf003e82852d5ea9ba2b56082686fc7b0d0b826c674218d0aa0c642",
+    "d620a6c288550b88fdcdaf725e50fb9b8845b6c29a18bbc44042fb0721883989"
+  ]
+}

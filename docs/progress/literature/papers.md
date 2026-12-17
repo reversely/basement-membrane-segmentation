@@ -1,6 +1,6 @@
 # Reviewed papers by area
 
-81 Valency searches returned 657 records and 463 distinct source IDs. The workers retained 139 distinct IDs for 158 readings across areas. These counts use source IDs, so two versions of a study need separate screening.
+85 Valency searches returned 681 records and 482 distinct source IDs. The workers retained 147 distinct IDs for 168 readings across areas. These counts use source IDs, so two versions of a study need separate screening.
 
 Dates refer to the first availability reported by Valency. Month and year precision are preserved. These readings cover the abstracts. Follow the linked titles for the primary sources.
 
@@ -10,9 +10,21 @@ Dates refer to the first availability reported by Valency. Month and year precis
 
 Does reading a middle transformer block help the same classifier follow membrane bends better than reading late or final tokens?
 
-The abstracts establish no isolated directional advantage in lung TEM. Closed organelles, neuronal tissue and 3D tomograms differ in geometry, imaging and evaluation. No external effect size transfers. Nine reused incomplete drawings across five regions support an exploratory marked-pixel comparison only. Unmarked pixels cannot establish false bridges or anatomical absence.
+The strongest local counterevidence is zero longest-omission improvement over intensity in every region on both grids, alongside recall failures and abstentions. Most bounded spans lacked differential coverage. Contrast alone may explain apparent alignment. Human detection survives contrast variability (9624429), yet relative contrast can generate compelling illusory contours (30876910). Neither perceptual result identifies native membrane evidence. Fluorescence junctions and natural-image completion supply mechanisms only. No external effect size transfers. Nine reused fields cannot establish generalization or anatomical correctness.
 
 [Review](representation/README.md) · [Queries](representation/queries.json) · [All screening decisions](representation/screening.json)
+
+<a id="representation-9624429"></a>
+
+### Hess, R F et al. · 1998-03 · journal issue
+
+[The role of "contrast enhancement" in the detection and appearance of visual contours.](https://pubmed.ncbi.nlm.nih.gov/9624429/)
+
+Screened for the curved follow-up. Contrast variability and perceived-contrast controls challenge a simple contrast-enhancement account of grouping.
+
+**Transfer limit** · The strongest local counterevidence is zero longest-omission improvement over intensity in every region on both grids, alongside recall failures and abstentions. Most bounded spans lacked differential coverage. Contrast alone may explain apparent alignment. Human detection survives contrast variability (9624429), yet relative contrast can generate compelling illusory contours (30876910). Neither perceptual result identifies native membrane evidence. Fluorescence junctions and natural-image completion supply mechanisms only. No external effect size transfers. Nine reused fields cannot establish generalization or anatomical correctness.
+
+[pubmed 9624429](../cycles/route-opportunity/opportunity/followup/search-2.json) · [Does orientation improve held-out route preference beyond transverse contrast? After separate approval, freeze the matched library and compare contrast alone, contrast plus native orientation and contrast plus shuffled orientation under identical training, regional holdouts, budgets and abstention rules. Measure paired differences in P on common informative contests, retain ties and exclusions, and evaluate image error and longest omission at matched recall. Require independent native-image edge assessment and blinded anatomical adjudication of proposed connections. Leave unavailable common comparisons unresolved.](agenda.md#after-curved-route-opportunity)
 
 <a id="representation-19169423"></a>
 
@@ -49,6 +61,18 @@ Screened for the gate follow-up. Radon-like features and multiscale context prov
 **Transfer limit** · The strongest counterevidence is that shuffled gating consistently beat contrast gating, uniform fusion nearly tied it, and adjacent-depth fusion won Dice while losing profile fidelity. T44 consistently favored adjacent depth on Dice and T46 reversed. Increased recall also accompanied worse profile error against the middle block. Geometry could reinforce coherent unrelated texture or bridge genuine gaps. Neural EM results cannot establish lung-specific scales, acceptable displacement or effect sizes. Incomplete drawings cannot distinguish unmarked anatomy from false positives.
 
 [pubmed 22003676](../cycles/model-investigations/refinements/encoder-depth-repeat/followup/search-1.json) · [After two draws · Would membrane orientation and continuity cues improve profile fidelity at comparable recall? The next experiment should compare geometry-guided weighting with contrast, uniform and shuffled controls, retain adjacent-depth fusion, and measure profile error and field-level reversals alongside Dice. Independent adjudication of additional predictions would distinguish misplaced boundaries from incomplete annotation and determine whether to prioritize spatial selection or annotation coverage.](agenda.md#method-fusion-encoder-depth) · [Also reviewed in context](#context-22003676)
+
+<a id="representation-21421432"></a>
+
+### Loss, Leandro A et al. · 2011-03-17 · electronic publication
+
+[Iterative tensor voting for perceptual grouping of ill-defined curvilinear structures.](https://pubmed.ncbi.nlm.nih.gov/21421432/)
+
+Screened for the curved follow-up. Microscopy evidence that concentrating directional votes can improve grouping of fragmented, heterogeneous junctions.
+
+**Transfer limit** · The strongest local counterevidence is zero longest-omission improvement over intensity in every region on both grids, alongside recall failures and abstentions. Most bounded spans lacked differential coverage. Contrast alone may explain apparent alignment. Human detection survives contrast variability (9624429), yet relative contrast can generate compelling illusory contours (30876910). Neither perceptual result identifies native membrane evidence. Fluorescence junctions and natural-image completion supply mechanisms only. No external effect size transfers. Nine reused fields cannot establish generalization or anatomical correctness.
+
+[pubmed 21421432](../cycles/route-opportunity/opportunity/followup/search-1.json) · [Does orientation improve held-out route preference beyond transverse contrast? After separate approval, freeze the matched library and compare contrast alone, contrast plus native orientation and contrast plus shuffled orientation under identical training, regional holdouts, budgets and abstention rules. Measure paired differences in P on common informative contests, retain ties and exclusions, and evaluate image error and longest omission at matched recall. Require independent native-image edge assessment and blinded anatomical adjudication of proposed connections. Leave unavailable common comparisons unresolved.](agenda.md#after-curved-route-opportunity)
 
 <a id="representation-21616152"></a>
 
@@ -110,6 +134,18 @@ Screened for the aligned follow-up. Provides an alternative boundary-localizatio
 
 [pubmed 25863868](../cycles/profile-localization/followup/search-1.json)
 
+<a id="representation-1506-05849v1"></a>
+
+### Xundong Wu · 2015-06-18 · preprint posted
+
+[An Iterative Convolutional Neural Network Algorithm Improves Electron Microscopy Image Segmentation](https://arxiv.org/abs/1506.05849v1)
+
+Screened for the late follow-up. Removed-center membrane prediction supports testing contextual information in EM probability maps.
+
+**Transfer limit** · The abstracts report different tasks, tissues, masking conditions and endpoints. None supplies a transferable effect size. Nine reused drawn fields permit exploratory paired testing only, with a 25-hit ceiling. Incomplete drawings cannot establish anatomical absence, precise edge correspondence or continuity. The 64 undrawn opportunities have no recognition outcomes.
+
+[arxiv 1506.05849v1](../cycles/context-ranking/selection/followup/search-1.json) · [Does spatial alignment between flanks improve hidden-mark recognition beyond visible mark density? On independently drawn acquisition groups, compare aligned bilateral ranking with a within-field permutation of opposite flanks matched for visible coverage and strength. Freeze candidates, censoring and review budget. Measure paired recognition gains and separately assess native edge localization against blinded edge annotations.](agenda.md#after-censored-tem-ranking)
+
 <a id="representation-26956730"></a>
 
 ### Tasel, Serdar F et al. · 2016-03-05 · electronic publication
@@ -121,6 +157,18 @@ Screened for the directional follow-up. Parabolic membrane extraction motivates 
 **Transfer limit** · The abstracts establish no isolated directional advantage in lung TEM. Closed organelles, neuronal tissue and 3D tomograms differ in geometry, imaging and evaluation. No external effect size transfers. Nine reused incomplete drawings across five regions support an exploratory marked-pixel comparison only. Unmarked pixels cannot establish false bridges or anatomical absence.
 
 [pubmed 26956730](../cycles/late-correction/interruptions/followup/search-1.json) · [Can curvature-adaptive paths recover marked internal gaps beyond contrast alone without increasing false bridges? Compare curvature-constrained paths with equal-budget contrast-only paths, straight directional chords and frozen late averaging on independent acquisitions. Freeze calibration and proposal budgets before evaluation. Measure proposal coverage, longest omission, matched held recall and independently adjudicated false bridges on both grids. Assess native transverse intensity profiles separately from blinded anatomical tracing, retaining abstentions and terminal and whole-chain misses.](agenda.md#after-five-directional-gaps)
+
+<a id="representation-27168599"></a>
+
+### Ming, Yansheng et al. · 2016-05-06 · electronic publication
+
+[Contour Completion Without Region Segmentation.](https://pubmed.ncbi.nlm.nih.gov/27168599/)
+
+Screened for the curved follow-up. Common edge detector comparison separates grouping improvements from pixelwise precision-recall changes.
+
+**Transfer limit** · The strongest local counterevidence is zero longest-omission improvement over intensity in every region on both grids, alongside recall failures and abstentions. Most bounded spans lacked differential coverage. Contrast alone may explain apparent alignment. Human detection survives contrast variability (9624429), yet relative contrast can generate compelling illusory contours (30876910). Neither perceptual result identifies native membrane evidence. Fluorescence junctions and natural-image completion supply mechanisms only. No external effect size transfers. Nine reused fields cannot establish generalization or anatomical correctness.
+
+[pubmed 27168599](../cycles/route-opportunity/opportunity/followup/search-1.json) · [Does orientation improve held-out route preference beyond transverse contrast? After separate approval, freeze the matched library and compare contrast alone, contrast plus native orientation and contrast plus shuffled orientation under identical training, regional holdouts, budgets and abstention rules. Measure paired differences in P on common informative contests, retain ties and exclusions, and evaluate image error and longest omission at matched recall. Require independent native-image edge assessment and blinded anatomical adjudication of proposed connections. Leave unavailable common comparisons unresolved.](agenda.md#after-curved-route-opportunity)
 
 <a id="representation-1612-08036v2"></a>
 
@@ -145,6 +193,18 @@ Screened for the local follow-up. Multiple receptive fields provide a membrane-s
 **Transfer limit** · Volume retrieval, learned instance embeddings and recursive neuronal boundary networks establish neither the proposed mechanism nor its expected magnitude in lung TEM. Existing clean images and incomplete drawings support an exploratory paired recognition test on marked courses. They cannot establish native edge accuracy, specificity on unlabeled tissue, membrane width or independent generalization.
 
 [arxiv 1703.08493v2](../cycles/training-references/references/followup/search-2.json) · [Does retrieval add native edge evidence beyond complementary depths? On independent acquisition regions, compare frozen depth averaging with and without aligned retrieval and a shifted retrieval control at identical predicted area. Prespecify lower native edge error and shorter omission against both controls, using blinded independent boundary annotations and retaining route preference as a recognition endpoint.](agenda.md#after-five-local-references)
+
+<a id="representation-29026194"></a>
+
+### Baldwin, Alex S et al. · 2017-10-12 · electronic publication
+
+[The equivalent internal orientation and position noise for contour integration.](https://pubmed.ncbi.nlm.nih.gov/29026194/)
+
+Screened for the curved follow-up. Independent orientation and position perturbations motivate testing directional information while holding route positions fixed.
+
+**Transfer limit** · The strongest local counterevidence is zero longest-omission improvement over intensity in every region on both grids, alongside recall failures and abstentions. Most bounded spans lacked differential coverage. Contrast alone may explain apparent alignment. Human detection survives contrast variability (9624429), yet relative contrast can generate compelling illusory contours (30876910). Neither perceptual result identifies native membrane evidence. Fluorescence junctions and natural-image completion supply mechanisms only. No external effect size transfers. Nine reused fields cannot establish generalization or anatomical correctness.
+
+[pubmed 29026194](../cycles/route-opportunity/opportunity/followup/search-2.json) · [Does orientation improve held-out route preference beyond transverse contrast? After separate approval, freeze the matched library and compare contrast alone, contrast plus native orientation and contrast plus shuffled orientation under identical training, regional holdouts, budgets and abstention rules. Measure paired differences in P on common informative contests, retain ties and exclusions, and evaluate image error and longest omission at matched recall. Require independent native-image edge assessment and blinded anatomical adjudication of proposed connections. Leave unavailable common comparisons unresolved.](agenda.md#after-curved-route-opportunity)
 
 <a id="representation-1810-09734v2"></a>
 
@@ -182,6 +242,18 @@ Screened for the split follow-up. Orientation-specific filament detection and te
 
 [pubmed 33859868](../cycles/shared-readouts/representation/followup/search-1.json) · [Can local contrast guide depth selection where fixed mixing misses faint continuations? Test a single contrast-dependent gate between frozen depth predictions, calibrated exclusively on training drawings. Compare against constant late averaging on both grids using the existing drawings and signed masks. Require lower regional omission without sacrificing Dice or matched recall, especially in T28. Close this hypothesis if constant averaging matches or exceeds it.](agenda.md#after-five-split-depth)
 
+<a id="representation-30876910"></a>
+
+### Anderson, Barton L et al. · 2019-03-25 · electronic publication
+
+[Irrational contour synthesis.](https://pubmed.ncbi.nlm.nih.gov/30876910/)
+
+Screened for the curved follow-up. Relative contrast predicts illusory contour strength and exposes response bias, providing a competing explanation and measurement warning.
+
+**Transfer limit** · The strongest local counterevidence is zero longest-omission improvement over intensity in every region on both grids, alongside recall failures and abstentions. Most bounded spans lacked differential coverage. Contrast alone may explain apparent alignment. Human detection survives contrast variability (9624429), yet relative contrast can generate compelling illusory contours (30876910). Neither perceptual result identifies native membrane evidence. Fluorescence junctions and natural-image completion supply mechanisms only. No external effect size transfers. Nine reused fields cannot establish generalization or anatomical correctness.
+
+[pubmed 30876910](../cycles/route-opportunity/opportunity/followup/search-2.json) · [Does orientation improve held-out route preference beyond transverse contrast? After separate approval, freeze the matched library and compare contrast alone, contrast plus native orientation and contrast plus shuffled orientation under identical training, regional holdouts, budgets and abstention rules. Measure paired differences in P on common informative contests, retain ties and exclusions, and evaluate image error and longest omission at matched recall. Require independent native-image edge assessment and blinded anatomical adjudication of proposed connections. Leave unavailable common comparisons unresolved.](agenda.md#after-curved-route-opportunity)
+
 <a id="representation-31603817"></a>
 
 ### Bermudez-Chacon, Roger et al. · 2019-10-09 · electronic publication
@@ -193,6 +265,18 @@ Screened for the block-6-overlap follow-up. Reports qualitative preservation of 
 **Transfer limit** · Encoder alignment and structural adaptation improved other EM tasks (1810.09734v2, 2305.02569v1), making genuine feature degradation a credible alternative. Neither establishes frozen ranking preservation in lung TEM to serial block-face imaging. Tissue, acquisition direction, resolution, structures and training interventions differ. No external effect size transfers. Incomplete drawings leave unmarked positives unknown, biasing measured precision and average precision. The exposed face cannot provide independent confirmation.
 
 [pubmed 31603817](../cycles/serial-recognition/recognition/followup/search-1.json) · [On independently marked serial faces, do frozen middle-block continuous scores retain comparable precision–recall area to final-block scores despite near-zero recall at the source cutoff? Preserved ranking would favor miscalibration, while consistently poorer ranking would support loss of discriminative information.](agenda.md#after-serial-frozen-depth)
+
+<a id="representation-2002-01036v1"></a>
+
+### Thanuja D. Ambegoda et al. · 2020-02-03 · preprint posted
+
+[Efficient 2D neuron boundary segmentation with local topological constraints](https://arxiv.org/abs/2002.01036v1)
+
+Screened for the late follow-up. Two-dimensional EM gap completion provides a specific continuity hypothesis and an alternative to independent pixel scoring.
+
+**Transfer limit** · The abstracts report different tasks, tissues, masking conditions and endpoints. None supplies a transferable effect size. Nine reused drawn fields permit exploratory paired testing only, with a 25-hit ceiling. Incomplete drawings cannot establish anatomical absence, precise edge correspondence or continuity. The 64 undrawn opportunities have no recognition outcomes.
+
+[arxiv 2002.01036v1](../cycles/context-ranking/selection/followup/search-1.json) · [Does spatial alignment between flanks improve hidden-mark recognition beyond visible mark density? On independently drawn acquisition groups, compare aligned bilateral ranking with a within-field permutation of opposite flanks matched for visible coverage and strength. Freeze candidates, censoring and review budget. Measure paired recognition gains and separately assess native edge localization against blinded edge annotations.](agenda.md#after-censored-tem-ranking) · [Also reviewed in morphology](#morphology-2002-01036v1)
 
 <a id="representation-10-1101-2020-02-03-933127v1"></a>
 
@@ -241,6 +325,18 @@ Screened for the overlap-middle follow-up. Hard-pixel sampling supports targeted
 **Transfer limit** · Matching training recall tests whether the advantage survives a common training operating point. It cannot fully separate calibration from ranking because validation recall may drift and one operating point cannot establish ranking dominance. Equal-area R, F and P remain invariant under threshold changes alone. These five regions provide no independent validation.
 
 [arxiv 2109.12363v1](../cycles/model-investigations/continuations/five-encoder-depth/search-2.json) · [Training proposal · overlap-middle](agenda.md#method-five-encoder-depth)
+
+<a id="representation-2111-11322v1"></a>
+
+### Morteza Rezanejad et al. · 2021-11-22 · preprint posted
+
+[Contour-guided Image Completion with Perceptual Grouping](https://arxiv.org/abs/2111.11322v1)
+
+Screened for the curved follow-up. Computational completion combines continuity, proximity and closure, motivating separation of competing grouping cues.
+
+**Transfer limit** · The strongest local counterevidence is zero longest-omission improvement over intensity in every region on both grids, alongside recall failures and abstentions. Most bounded spans lacked differential coverage. Contrast alone may explain apparent alignment. Human detection survives contrast variability (9624429), yet relative contrast can generate compelling illusory contours (30876910). Neither perceptual result identifies native membrane evidence. Fluorescence junctions and natural-image completion supply mechanisms only. No external effect size transfers. Nine reused fields cannot establish generalization or anatomical correctness.
+
+[arxiv 2111.11322v1](../cycles/route-opportunity/opportunity/followup/search-1.json) · [Does orientation improve held-out route preference beyond transverse contrast? After separate approval, freeze the matched library and compare contrast alone, contrast plus native orientation and contrast plus shuffled orientation under identical training, regional holdouts, budgets and abstention rules. Measure paired differences in P on common informative contests, retain ties and exclusions, and evaluate image error and longest omission at matched recall. Require independent native-image edge assessment and blinded anatomical adjudication of proposed connections. Leave unavailable common comparisons unresolved.](agenda.md#after-curved-route-opportunity)
 
 <a id="representation-34855126"></a>
 
@@ -349,6 +445,30 @@ Screened for the overlap-middle follow-up. Foreground and background skeleton er
 **Transfer limit** · Matching training recall tests whether the advantage survives a common training operating point. It cannot fully separate calibration from ranking because validation recall may drift and one operating point cannot establish ranking dominance. Equal-area R, F and P remain invariant under threshold changes alone. These five regions provide no independent validation.
 
 [arxiv 2404.18539v2](../cycles/model-investigations/continuations/five-encoder-depth/search-2.json) · [Training proposal · overlap-middle](agenda.md#method-five-encoder-depth) · [Also reviewed in classifier](#classifier-2404-18539v2) · [Also reviewed in morphology](#morphology-2404-18539v2)
+
+<a id="representation-38796882"></a>
+
+### Jiménez, Laura Gálvez et al. · 2024-05-14 · electronic publication
+
+[Impact of imperfect annotations on CNN training and performance for instance segmentation and classification in digital pathology.](https://pubmed.ncbi.nlm.nih.gov/38796882/)
+
+Screened for the late follow-up. Annotation-noise experiments motivate independent, carefully checked validation while leaving selective drawing omissions unresolved.
+
+**Transfer limit** · The abstracts report different tasks, tissues, masking conditions and endpoints. None supplies a transferable effect size. Nine reused drawn fields permit exploratory paired testing only, with a 25-hit ceiling. Incomplete drawings cannot establish anatomical absence, precise edge correspondence or continuity. The 64 undrawn opportunities have no recognition outcomes.
+
+[pubmed 38796882](../cycles/context-ranking/selection/followup/search-2.json) · [Does spatial alignment between flanks improve hidden-mark recognition beyond visible mark density? On independently drawn acquisition groups, compare aligned bilateral ranking with a within-field permutation of opposite flanks matched for visible coverage and strength. Freeze candidates, censoring and review budget. Measure paired recognition gains and separately assess native edge localization against blinded edge annotations.](agenda.md#after-censored-tem-ranking)
+
+<a id="representation-2503-19545v1"></a>
+
+### Elena Buglakova et al. · 2025-03-25 · preprint posted
+
+[Tiling artifacts and trade-offs of feature normalization in the segmentation of large biological images](https://arxiv.org/abs/2503.19545v1)
+
+Screened for the late follow-up. Normalization-induced tiling artifacts identify a potential source of artificial flank agreement and motivate fixed inference geometry.
+
+**Transfer limit** · The abstracts report different tasks, tissues, masking conditions and endpoints. None supplies a transferable effect size. Nine reused drawn fields permit exploratory paired testing only, with a 25-hit ceiling. Incomplete drawings cannot establish anatomical absence, precise edge correspondence or continuity. The 64 undrawn opportunities have no recognition outcomes.
+
+[arxiv 2503.19545v1](../cycles/context-ranking/selection/followup/search-2.json) · [Does spatial alignment between flanks improve hidden-mark recognition beyond visible mark density? On independently drawn acquisition groups, compare aligned bilateral ranking with a within-field permutation of opposite flanks matched for visible coverage and strength. Freeze candidates, censoring and review budget. Measure paired recognition gains and separately assess native edge localization against blinded edge annotations.](agenda.md#after-censored-tem-ranking) · [Also reviewed in context](#context-2503-19545v1)
 
 <a id="representation-2509-20280v2"></a>
 
@@ -1208,7 +1328,7 @@ Buglakova and colleagues examined the influence of feature normalization on slid
 
 **Transfer limit** · The frozen ViT uses LayerNorm. The abstract does not implicate its normalization or justify replacing it.
 
-[arxiv 2503.19545v1](context/searches/patch-blending.json) · [Check whether the seam moves when cores overlap](agenda.md#moving-seam)
+[arxiv 2503.19545v1](context/searches/patch-blending.json) · [Check whether the seam moves when cores overlap](agenda.md#moving-seam) · [Also reviewed in representation](#representation-2503-19545v1)
 
 <a id="context-2606-00124v1"></a>
 
@@ -1644,7 +1764,7 @@ Ambegoda and Cook constrained neuronal boundaries to be continuous when refining
 
 **Transfer limit** · The intended neuronal boundary has an explicit continuity assumption. Real lung apertures make that assumption unsafe here.
 
-[arxiv 2002.01036v1](morphology/searches/em-continuity.json)
+[arxiv 2002.01036v1](morphology/searches/em-continuity.json) · [Also reviewed in representation](#representation-2002-01036v1)
 
 <a id="morphology-2003-07311v7"></a>
 

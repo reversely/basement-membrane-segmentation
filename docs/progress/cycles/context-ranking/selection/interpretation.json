@@ -1,0 +1,25 @@
+{
+  "response_digest": "b556f41c29e571223941fae32551ac32182aae1e3bc59025a9f202abea54568b",
+  "turn": "89ce7e9df5a89bc21e4013d44d1198e646462beea62c21af7f9d5c682791a7fd",
+  "usage": {
+    "input_tokens": 13934,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 550,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T21:06:50.662084+00:00",
+  "packet": "84bff092671afd3741c1ed575d22570f10c9e59ada1d170281a8b138d346770e",
+  "outcome": "6f591a0e273b9aacd6def25c764d2c9609e554c47d42ddb9d60cbdb069c2cad3",
+  "hypotheses": {
+    "finding": "Support the primary forecast for access to hidden marks. At four reviews per field, the late average reached 20/36 hits versus 5/36 for the original localizer. Pooled recognition increased by 0.4167 and the equal-region mean by 0.4750. Regional changes were +0.2500, +0.5000, +0.7500, +0.2500 and +0.6250. Leave-one-region-out gains ranged from +0.4063 to +0.5313. No cutoff ties occurred. Against the middle readout, the average gained 0.0278 pooled and 0.0167 equal-region. Against the final readout, it lost 0.0278 and 0.0250 respectively. Both diagnostic readouts improved all five regions over the original localizer.",
+    "counterexample": "The registered forecast passed. The expectation that superior whole-image overlap would translate into the best hidden-window ranking failed. The final readout recovered one additional hit. The average retained only two original hits, lost three and gained eighteen. In one field it displaced both original hits while reaching the four-hit ceiling. In another it lost the sole original hit and recovered two of four possible hits, versus three for the final readout. One field with a single marked opportunity was missed by every ranking.",
+    "mechanism": "Concordant recognition on opposite visible flanks may identify structures continuing across the censored interval. The strongest alternative is preferential selection of extensive, densely annotated structures. The average sampled 2,606 marked pixels versus 521 originally, 2,564 for the middle readout and 2,790 for the final readout, each from 15,660 pixels. A single marked pixel sufficed for recognition, so greater coverage could improve yield without precise continuation.",
+    "limitation": "The retrospective ceiling was 25 hits across nine drawn fields. The 64 repeat opportunities lack drawing outcomes. Reused annotations establish exploratory recognition only. Native edge correspondence remains unresolved, and neither marked nor empty windows establish anatomical continuity or absence. No independent generalization or cross-modal advantage follows.",
+    "question": "Does spatial alignment between flanks improve hidden-mark recognition beyond visible mark density? On independently drawn acquisition groups, compare aligned bilateral ranking with a within-field permutation of opposite flanks matched for visible coverage and strength. Freeze candidates, censoring and review budget. Measure paired recognition gains and separately assess native edge localization against blinded edge annotations.",
+    "queries": [
+      "Serial electron microscopy masked interval prediction bilateral contour alignment and boundary continuation from visible flanking image regions",
+      "Microscopy segmentation candidate selection bias toward large densely annotated structures foreground prevalence and window hit probability"
+    ]
+  }
+}

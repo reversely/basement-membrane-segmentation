@@ -1,0 +1,70 @@
+{
+  "response_digest": "d6f95561a49695ad1cde896c3678bced18e9bd5ee39f2b3648ef0cfe6ec47784",
+  "turn": "fdae6e4492ed9b4258b564f8b7bb654b2af55519989534c154eaf94d8d4a7ef3",
+  "usage": {
+    "input_tokens": 10318,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 361,
+    "reasoning_output_tokens": 30
+  },
+  "completed": "2026-12-17T21:11:12.503625+00:00",
+  "trial": "curved-route-opportunity",
+  "review": "b0af11fd14d2ccec70a9852ebb9cf0806fe1c0d822c4d26af56b5929240e28f7",
+  "classification": {
+    "inputs": [
+      {
+        "section": "change",
+        "origin": "unknown",
+        "evidence": "Freeze identical-endpoint, equal-length, equal-added-area curved pairs."
+      },
+      {
+        "section": "change",
+        "origin": "acquired",
+        "evidence": "Keep shared pixels and endpoint evidence identical."
+      },
+      {
+        "section": "change",
+        "origin": "derived",
+        "evidence": "Score each route using transverse contrast, then add mean axial agreement between its tangent and independently extracted local image orientation along its exclusive interior."
+      },
+      {
+        "section": "change",
+        "origin": "derived",
+        "evidence": "Fit weights exclusively outside each held-out region."
+      },
+      {
+        "section": "control",
+        "origin": "derived",
+        "evidence": "Permute axial orientations within field, contrast and orientation-confidence strata while preserving positions, confidence and candidate geometry."
+      },
+      {
+        "section": "control",
+        "origin": "unknown",
+        "evidence": "candidate geometry"
+      },
+      {
+        "section": "control",
+        "origin": "derived",
+        "evidence": "Separately compare common image error and longest omission at matched recall."
+      },
+      {
+        "section": "prerequisites",
+        "origin": "unknown",
+        "evidence": "Freeze the library, scoring definitions, orientation estimator, strata, splits and missing-data rules before evaluation."
+      },
+      {
+        "section": "prerequisites",
+        "origin": "acquired",
+        "evidence": "registered clean images"
+      },
+      {
+        "section": "prerequisites",
+        "origin": "derived",
+        "evidence": "drawing-independent native edge assessment"
+      }
+    ],
+    "reason": "The frozen curved-pair library is essential, but its provenance is unspecified. Matching geometric properties does not establish whether the routes were derived from observations or artificially constructed. Shuffled orientations are permitted derived controls. Blinded anatomical adjudication is required only for later biological claims and is excluded from the exploratory measurement’s dependencies."
+  },
+  "decision": "defer"
+}

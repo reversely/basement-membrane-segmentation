@@ -1,0 +1,105 @@
+{
+  "server": "valency",
+  "started": "2026-12-17T21:10:16.834424+00:00",
+  "query": {
+    "id": "search-2",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Transverse intensity contrast and local edge profiles for contour gap completion in microscopy with orientation ablation and randomized orientation controls",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  "plan": "f5c227bb221bc63b37d008d54745ea0d42d0d90a64e02f04c7cbd74257c974d2",
+  "response_digest": "c302624e9354a62862c77222f7f28e3c334711da475cac0e558e9d66ec1fd868",
+  "papers": [
+    {
+      "id": "24689128",
+      "title": "Orientation contrast and entropy contrast in the genesis of subjective contours along thin lines.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "24689128",
+      "first_author": "Gillam, Barbara J",
+      "author_count": 3,
+      "first_available": {
+        "value": "2014",
+        "precision": "year",
+        "basis": "journal_issue"
+      }
+    },
+    {
+      "id": "41850128",
+      "title": "Depth-dependent noise interference reveals scene-structure constraints on contour completion.",
+      "doi": "10.1016/j.visres.2026.108813",
+      "source": "pubmed",
+      "base_id": "41850128",
+      "first_author": "Liu, Rong",
+      "author_count": 3,
+      "first_available": {
+        "value": "2026-03-17",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "29026194",
+      "title": "The equivalent internal orientation and position noise for contour integration.",
+      "doi": "10.1038/s41598-017-13244-z",
+      "source": "pubmed",
+      "base_id": "29026194",
+      "first_author": "Baldwin, Alex S",
+      "author_count": 4,
+      "first_available": {
+        "value": "2017-10-12",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "8714631",
+      "title": "Classifying illusory contours by means of orientation discrimination.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "8714631",
+      "first_author": "Westheimer, G",
+      "author_count": 2,
+      "first_available": {
+        "value": "1996-02",
+        "precision": "month",
+        "basis": "journal_issue"
+      }
+    },
+    {
+      "id": "9624429",
+      "title": "The role of \"contrast enhancement\" in the detection and appearance of visual contours.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "9624429",
+      "first_author": "Hess, R F",
+      "author_count": 3,
+      "first_available": {
+        "value": "1998-03",
+        "precision": "month",
+        "basis": "journal_issue"
+      }
+    },
+    {
+      "id": "30876910",
+      "title": "Irrational contour synthesis.",
+      "doi": "10.1016/j.visres.2019.02.014",
+      "source": "pubmed",
+      "base_id": "30876910",
+      "first_author": "Anderson, Barton L",
+      "author_count": 3,
+      "first_available": {
+        "value": "2019-03-25",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    }
+  ]
+}

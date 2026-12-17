@@ -144,6 +144,24 @@ Admit the controlled geometry census only. The earlier directional method change
 
 Across the nine frozen fields, at least one distinct marked internal missed site on each grid will be reached by exactly one member of a matched pair. Seal all 18 geometry records before opening drawings. Retain zero opportunities, exclusions, abstentions and regional concentration.
 
+### Can equally sized bends reach different marked misses?
+
+2026-12-17 · 21:09 UTC · Measured result · [Full entry](../cycles/journal.md#curved-route-opportunity-result)
+
+Original · 1,658 competing pairs reached 62 of 293 bounded spans. 955 marked pixels could distinguish the two routes across 5 regions.
+
+### Can equally sized bends reach different marked misses?
+
+2026-12-17 · 21:10 UTC · Interpretation · [Full entry](../cycles/journal.md#curved-route-opportunity-interpretation)
+
+The geometry census passed the signed opportunity criterion on both grids. Among 1,658 original and 1,603 overlap contests, matched bends differentially reached 955/9,998 (0.0955) and 1,214/9,580 (0.1267) internal missed sites, respectively. They distinguished 62/293 (0.2116) and 77/283 (0.2721) bounded spans. Opportunities occurred in eight of nine original fields and all nine overlap fields, spanning all five regions on both grids. The decision permits separate review of scoring feasibility only.
+
+### Count competing routes through missed marks · propose
+
+2026-12-17 · 21:10 UTC · Literature review · [Full entry](../cycles/journal.md#curved-route-opportunity-followup)
+
+Test whether coherent native tangent alignment across a bend improves held-out route preference beyond transverse intensity contrast. Directional grouping is plausible (21421432, 2111.11322v1), and orientation can be perturbed independently of position (29026194). Grouping may improve without comparable pixelwise gains (27168599). Existing clean images and incomplete drawings support a distinct retrospective scoring experiment on the frozen contests. The census established opportunities only.
+
 ## Related questions
 
 - [Can one head use two depths without losing T40?](five-split-depth.md)

@@ -1,0 +1,105 @@
+{
+  "server": "valency",
+  "started": "2026-12-17T21:10:12.414699+00:00",
+  "query": {
+    "id": "search-1",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Curvilinear contour completion in microscopy using orientation continuity and curvature constraints for perceptual grouping across interrupted boundaries",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  "plan": "f5c227bb221bc63b37d008d54745ea0d42d0d90a64e02f04c7cbd74257c974d2",
+  "response_digest": "3edb75cf2c454f48f8ae65bc6b4ba638c482da656c860ad82afd8ee199c019be",
+  "papers": [
+    {
+      "id": "21421432",
+      "title": "Iterative tensor voting for perceptual grouping of ill-defined curvilinear structures.",
+      "doi": "10.1109/TMI.2011.2129526",
+      "source": "pubmed",
+      "base_id": "21421432",
+      "first_author": "Loss, Leandro A",
+      "author_count": 3,
+      "first_available": {
+        "value": "2011-03-17",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "2111.11322v1",
+      "title": "Contour-guided Image Completion with Perceptual Grouping",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2111.11322",
+      "first_author": "Morteza Rezanejad",
+      "author_count": 7,
+      "first_available": {
+        "value": "2021-11-22",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "29683430",
+      "title": "Reconnection of Interrupted Curvilinear Structures via Cortically Inspired Completion for Ophthalmologic Images.",
+      "doi": "10.1109/TBME.2017.2787025",
+      "source": "pubmed",
+      "base_id": "29683430",
+      "first_author": "Zhang, Jiong",
+      "author_count": 9,
+      "first_available": {
+        "value": "2018-05",
+        "precision": "month",
+        "basis": "journal_issue"
+      }
+    },
+    {
+      "id": "27168599",
+      "title": "Contour Completion Without Region Segmentation.",
+      "doi": "10.1109/TIP.2016.2564646",
+      "source": "pubmed",
+      "base_id": "27168599",
+      "first_author": "Ming, Yansheng",
+      "author_count": 3,
+      "first_available": {
+        "value": "2016-05-06",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "1208.3512v1",
+      "title": "Contour Completion Around a Fixation Point",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "1208.3512",
+      "first_author": "Toshiro Kubota",
+      "author_count": 1,
+      "first_available": {
+        "value": "2012-08-16",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "10823902",
+      "title": "Subjective surfaces: a method for completing missing boundaries.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "10823902",
+      "first_author": "Sarti, A",
+      "author_count": 3,
+      "first_available": {
+        "value": "2000-06-06",
+        "precision": "day",
+        "basis": "journal_issue"
+      }
+    }
+  ]
+}

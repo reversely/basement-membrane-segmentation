@@ -9,6 +9,12 @@ controls. The [eight source studies](../progress/maps/interplane-literature.md)
 support individual steps. Predicting unseen TEM morphology from unpaired
 serial data remains an open question.
 
+The [hidden-window comparison](../progress/maps/context-ranking-result.md)
+raised review yield from **5 to 20 hits in 36 slots** with the same W
+candidates, a gain of **47.50 percentage points** after balancing regions.
+The final encoder layer alone reached 21. The study tests access to marked
+intervals. It supplies no new conditional segmentation estimate.
+
 The two frozen heads averaged **52.30385% five-region Dice** as a
 control. The [directional correction](../progress/maps/directional-gaps-result.md)
 reached **52.30432%** and tied intensity alone. It failed its test.
@@ -124,6 +130,22 @@ of 50 original spans and 12 of 47 overlap spans across competing routes.
 Those choices can conflict and no segmentation changed. At 20:43:49
 the supervisor reported both trials queued with three occupied slots.
 Neither study has a fitting allowance.
+
+At 21:06:08 UTC the [selection study](../progress/threads/censored-tem-ranking.md)
+released all 13 rankings and nine evaluations. The 22 jobs replayed.
+The mean retained two W hits, displaced three and gained 18. It reached
+20 of a possible 25 hits. At 21:07:55 the controller accepted the
+[provenance check](../progress/cycles/context-ranking/selection/followup/inputs.json)
+for the agent's proposed aligned versus shifted comparison. Circularly
+shifting one visible profile preserves its values while changing which
+locations are paired. A comparison needs its own admission and budget.
+
+At 21:09:12 UTC the [route census](../progress/maps/curved-routes-result.md)
+found distinct opportunities in **77 of 283** bounded misses on overlap
+and **62 of 293** on the original grid. All 36 jobs replayed. No choice
+was applied. At 21:11:12 the [source review](../progress/cycles/route-opportunity/opportunity/followup/inputs.json)
+deferred scoring because the proposal did not identify how the paths
+were derived. The supervisor started the axis exchange at 21:11:33.
 
 The [prospective study](../progress/maps/live-study.md) began in the
 attached workspace at 15:22 UTC with the built-in backend. The controller

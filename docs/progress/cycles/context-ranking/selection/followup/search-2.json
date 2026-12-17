@@ -1,0 +1,105 @@
+{
+  "server": "valency",
+  "started": "2026-12-17T21:07:00.092061+00:00",
+  "query": {
+    "id": "search-2",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Microscopy segmentation candidate selection bias toward large densely annotated structures foreground prevalence and window hit probability",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  "plan": "84d8186956f29e325ae63b0478baaeb445815851852e9fe0d924ac8fa2e605cf",
+  "response_digest": "643e16876080bd9f67eb8ab78f46126236d5924bb2d2ef04f0780ad58461e5e8",
+  "papers": [
+    {
+      "id": "2503.19545v1",
+      "title": "Tiling artifacts and trade-offs of feature normalization in the segmentation of large biological images",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2503.19545",
+      "first_author": "Elena Buglakova",
+      "author_count": 6,
+      "first_available": {
+        "value": "2025-03-25",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2307.07168v1",
+      "title": "Adaptive Region Selection for Active Learning in Whole Slide Image Semantic Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2307.07168",
+      "first_author": "Jingna Qiu",
+      "author_count": 8,
+      "first_available": {
+        "value": "2023-07-14",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2410.14365v1",
+      "title": "Impact of imperfect annotations on CNN training and performance for instance segmentation and classification in digital pathology",
+      "doi": "10.1016/j.compbiomed.2024.108586",
+      "source": "arxiv",
+      "base_id": "2410.14365",
+      "first_author": "Laura G'alvez Jim'enez",
+      "author_count": 2,
+      "first_available": {
+        "value": "2024-10-18",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2507.17149v1",
+      "title": "ScSAM: Debiasing Morphology and Distributional Variability in Subcellular Semantic Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2507.17149",
+      "first_author": "Bo Fang",
+      "author_count": 7,
+      "first_available": {
+        "value": "2025-07-23",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2411.13528v2",
+      "title": "Entropy Bootstrapping for Weakly Supervised Nuclei Detection",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2411.13528",
+      "first_author": "James Willoughby",
+      "author_count": 2,
+      "first_available": {
+        "value": "2024-11-20",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "38796882",
+      "title": "Impact of imperfect annotations on CNN training and performance for instance segmentation and classification in digital pathology.",
+      "doi": "10.1016/j.compbiomed.2024.108586",
+      "source": "pubmed",
+      "base_id": "38796882",
+      "first_author": "Jiménez, Laura Gálvez",
+      "author_count": 2,
+      "first_available": {
+        "value": "2024-05-14",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    }
+  ]
+}

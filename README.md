@@ -28,11 +28,19 @@ the image mask scored 42.42% pooled Dice and its guided revision scored
 Only five windows contained marked pixels. None of the four automatic
 serial traces that reached the marked face touched its drawing.
 
-The [recognition study](docs/progress/cycles/serial-recognition/protocol.md)
-tests whether the frozen TEM models can find that structure on clean
-SBF-SEM images. The single serial drawing can test localization on that
-face. It cannot validate a 3D surface or physical thickness. All scores
-here measure **localization against human drawings**.
+The [hidden-window ranking study](docs/progress/maps/context-ranking-result.md)
+kept those candidate locations and changed their order. With the same
+four reviews per field, averaging two encoder depths found **20 marked
+windows out of 36**, up from five. All five regions improved. Block 12
+alone reached 21. [Inspect the deciding window](http://127.0.0.1:8765/research?area=representation&thread=censored-tem-ranking&field=T46&arm=final&window=826-428#selectionEvidence).
+This measures how often a reviewer sees a drawn course. The conditional
+segmentation comparison above remains unchanged.
+
+The [serial recognition study](docs/progress/maps/serial-transfer-result.md)
+measured **0% Dice** for the registered frozen TEM transfer on the
+single marked SBF-SEM face. This limits automatic reconstruction from
+that model. A single drawing cannot validate a 3D surface or physical
+thickness.
 
 Open the [original challenge brief](http://127.0.0.1:8765/challenge) for the organizers’
 instructions, micrograph and acquisition tables. The [study inputs](http://127.0.0.1:8765/challenge#study)

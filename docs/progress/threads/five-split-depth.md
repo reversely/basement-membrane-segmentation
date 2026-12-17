@@ -331,6 +331,24 @@ All three admission gates pass. Overlap improves equal-region Dice by 1.610 poin
 
 The completed-logit mean will strictly outperform both individual orientations in equal-region overlap Dice, with distributed gains against acquired that survive the shared cutoff and original-grid comparison, without lower overlap recall or longer mean chain omissions.
 
+### Can visible flanks rank hidden TEM windows that contain a marked course?
+
+2026-12-17 · 21:06 UTC · Measured result · [Full entry](../cycles/journal.md#censored-tem-ranking-result)
+
+Late reached 20 of 36 slots against 5 for W. Equal-region hit rate 17.50% → 65.00% (+47.500 pp, +271.43% relative).
+
+### Can visible flanks rank hidden TEM windows that contain a marked course?
+
+2026-12-17 · 21:06 UTC · Interpretation · [Full entry](../cycles/journal.md#censored-tem-ranking-interpretation)
+
+Support the primary forecast for access to hidden marks. At four reviews per field, the late average reached 20/36 hits versus 5/36 for the original localizer. Pooled recognition increased by 0.4167 and the equal-region mean by 0.4750. Regional changes were +0.2500, +0.5000, +0.7500, +0.2500 and +0.6250. Leave-one-region-out gains ranged from +0.4063 to +0.5313. No cutoff ties occurred. Against the middle readout, the average gained 0.0278 pooled and 0.0167 equal-region. Against the final readout, it lost 0.0278 and 0.0250 respectively. Both diagnostic readouts improved all five regions over the original localizer.
+
+### Rank censored TEM windows using opposing flanks · propose
+
+2026-12-17 · 21:07 UTC · Literature review · [Full entry](../cycles/journal.md#censored-tem-ranking-followup)
+
+Test whether positional agreement across visible flanks adds hidden-mark yield after preserving each flank's entire score distribution. Contextual prediction and gap completion make this plausible. The strongest counterevidence is that the final readout recovered 21/36 versus 20/36 for the average despite the latter's superior whole-image overlap. The average also sampled 2,606 marked pixels versus 521 originally and displaced three original hits. A one-pixel hit rule could reward extensive drawings alone. No supplied abstract establishes this ranking mechanism.
+
 ## Related questions
 
 - [Can centerline supervision improve the joint classifier?](centerline-joint-t28-0.md)
