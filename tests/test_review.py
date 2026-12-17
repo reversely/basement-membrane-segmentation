@@ -1,6 +1,6 @@
 import numpy as np
 
-from nomad_harness.proposals import ordered, suppress
+from nomad_harness.proposals import ordered, suppress, tensor_normal
 from nomad_harness.review import assign, distances
 from nomad_harness.retrieval import survivors, nearby
 from scipy.spatial import cKDTree
@@ -37,3 +37,13 @@ def test_middle_polyline_includes_exact_radius_and_repeated_vertices():
     points = cKDTree([[20.,50.],[20.001,50.],[0.,120.],[0.,121.]])
     assert sorted(nearby(points,line,5))==[0,2]
     assert nearby(cKDTree(np.empty((0,2))),line,5)==[]
+
+
+def test_tensor_rejects_ties_and_returns_normal_perpendicular_to_tangent():
+    point = np.array([0.,0.])
+    def normal(a,b,c):
+        return tensor_normal(tuple(np.array([[v]],float) for v in (a,b,c)),point)
+    assert normal(1,0,1) is None
+    np.testing.assert_array_equal(normal(3,0,1),[1,0])
+    np.testing.assert_array_equal(normal(1,0,3),[0,1])
+    np.testing.assert_allclose(normal(2,-1,2),np.array([1,-1])/np.sqrt(2))

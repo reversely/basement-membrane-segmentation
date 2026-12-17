@@ -251,3 +251,25 @@ T40 sealed · W+E reached 37.93% Dice against 13.74% for W. Precision reached 36
 ### What remains open
 
 The saved first-draw model reproduced its prediction exactly on T26 for the T01 search and on T05 for each other search. The portable confirmation receipts and evidence under artifacts/reports/inner01 allow the partitions, coordinate digests, decision rule and regional gains to be checked without the local image store. No adaptive outer score has been released. A claim of improvement over the fixed benchmark still requires a controlled challenger and an independently evaluated, locked procedure.
+
+## 2026-12-16 · 20:48 ET | More review positions crowded out faint targets
+
+Using the image to estimate direction on short chains added 1,592 eligible proposals across 44 field comparisons. Ten-slot retrieval fell from 55 hits to 49. At twenty slots the total rose from 80 to 83. Keep the original ten-slot method.
+
+### Why this test opened
+
+The earlier E versus W+E comparison found no losses attributable to tracing. A separate Phase 5 question concerns gaps within one method. Can a field yield strong marked stretches while faint ones have selected pixels within 100 nm but no valid proposal there? For this probe a strong stretch meant an interval in the highest quarter by contrast, matched in the original first ten. Eight fields across six search and method combinations met both conditions. Each trial covered all four validation regions of its search.
+
+### What changed
+
+At predicted chain samples with fewer than seven native points within 175 nm, the trial estimated orientation from the clean image. It used 20 nm Gaussian derivatives and 100 nm integration. It rejected tied directions and retained profile boundary checks. A chain with enough points but ambiguous orientation remained excluded. Each original proposal had to survive unchanged in the expanded pool. Both lists used the same score map, contrast order and 500 nm suppression. The expanded list was sealed before scoring against the drawing.
+
+### Why the review budget matters
+
+No trial improved mean Q10. E with T24 sealed, W+E with T28 sealed and E with T40 sealed tied their original scores. With T32 sealed, E fell 6.60 percentage points and W+E fell 6.25. With T40 sealed W+E fell 11.49 points at ten slots yet gained 9.72 at twenty. These changes weight fields equally within region and then regions equally. The raw totals above count repeated observations.
+
+Unmatched positions at ten slots increased from 285 to 302. The observations are compatible with added positions outranking useful ones. An unmatched location has unknown tissue identity. A reader would have to assess those locations before drawing any conclusion about pathology. The score maps and segmentation metrics did not change.
+
+### Inspect the result
+
+In the monitor select inner01, T24 sealed, the inner benchmark and E on T05. Toggle image orientation under Review positions. The pool grows by 46 while the number of low-contrast hits at ten remains zero. The added positions are marked in the ranked list when they enter the chosen budget. The full results are in artifacts/reports/inner01/tangents-evidence.json.

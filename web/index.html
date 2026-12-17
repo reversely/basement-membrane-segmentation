@@ -35,7 +35,8 @@
 <div class="panel">
 <div class="filters"><label>Rank by<select id="order"><option value="contrast">Lowest contrast</option><option value="score">Highest score</option><option value="diverse">Different chains first</option></select></label>
 <label>Review slots<select id="budget"><option>5</option><option selected>10</option><option>20</option></select></label></div>
-<p id="review-stats"></p>
+<label id="orientation" hidden><input type="checkbox" id="tensor"> Use image orientation on short chains</label>
+<p id="review-stats"></p><p id="review-losses"></p>
 <div class="review-grid"><div class="review-map"><img id="review-base" alt="TEM field with proposed review positions"><div id="pins"></div></div><div id="positions"></div></div>
 <p id="position-info" aria-live="polite"></p></div></section>
 <section id="activity"><div class="section-head"><h2>Decisions &amp; exceptions</h2></div><div id="events" class="panel"></div></section><footer>Agreement with the supplied drawings. Refreshes every 3 seconds.</footer></main></div><script src="/app.js"></script></body></html>

@@ -20,16 +20,33 @@ async function loadReview(run,job,field){
     if(token!==reviewToken||data.pending)return;
     $('review').hidden=false;
     $('review-base').src=imageURL(job,field,'image');
+    $('tensor').checked=false;
+    $('orientation').hidden=!data.tensor;
     function draw(){
+      const trial=$('tensor').checked&&data.tensor;
+      $('order').disabled=Boolean(trial);
+      if(trial)$('order').value='contrast';
       const order=$('order').value,budget=Number($('budget').value);
-      const summary=data.results[order].summary['Q'+budget];
+      const result=trial?trial.results:data.results[order];
+      const summary=result.summary['Q'+budget];
+      const losses=$('review-losses');
+      losses.textContent='';
+      if(trial){
+        const old=data.results.contrast.summary['Q'+budget];
+        losses.textContent=trial.added+' additional proposals before ranking. Original list retrieved '+old.hits+' of '+old.targets+' with '+old.unmatched+' unmatched positions.';
+      }else if(data.targets){
+        const stages=Object.values(data.targets).map(t=>t.orders[order]['Q'+budget]);
+        const labels={search:'No nearby selected pixel',tracing:'No nearby proposal',suppression:'Suppressed',budget:'Outside budget',assignment:'Competing match'};
+        losses.textContent=Object.entries(labels).map(([key,label])=>label+' '+stages.filter(stage=>stage===key).length).join(' · ');
+      }
       $('review-stats').textContent=field+' / '+job.method+'\u00a0\u00b7 '+summary.hits+' of '+summary.targets+
         ' low-contrast targets retrieved\u00a0\u00b7 '+summary.unmatched+' unmatched positions\u00a0\u00b7 '+summary.empty+' empty slots';
       $('positions').replaceChildren();$('pins').replaceChildren();
       $('position-info').textContent='No positions returned for this field.';
-      data.worklists[order].slice(0,budget).forEach((item,i)=>{
-        const [row,column]=item.point,match=data.results[order].matches[i];
-        const label=match.low?'Low contrast':match.interval?'Other interval':'Unmatched';
+      (trial?trial.worklist:data.worklists[order]).slice(0,budget).forEach((item,i)=>{
+        const [row,column]=item.point,match=result.matches[i];
+        const label=(match.low?'Low contrast':match.interval?'Other interval':'Unmatched')+
+          (item.orientation==='image_tensor'?' · Added':'');
         const button=el('button',(i+1)+'\u00a0\u00b7 '+label);
         const pin=el('button',i+1,'pin');
         pin.style.top=(100*row/2048)+'%';
@@ -46,7 +63,7 @@ async function loadReview(run,job,field){
         if(i===0)button.click();
       });
     }
-    $('order').onchange=$('budget').onchange=draw;
+    $('order').onchange=$('budget').onchange=$('tensor').onchange=draw;
     draw();
   }catch(error){
     if(token===reviewToken){$('error').hidden=false;$('error').textContent=error.message}

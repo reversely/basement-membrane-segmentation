@@ -63,6 +63,20 @@ def export(run_id):
                 item['receipt_hash']!=sha256(root/'review'/key) for key,item in stages.items()):
             raise ValueError('Stale retrieval evidence')
         save(target/'retrieval-evidence.json',stages)
+    trial = root/'tangents'/'results.json'
+    if trial.exists():
+        results = json.loads(trial.read_text())
+        for pair,report in results.items():
+            search, method = pair.split('/')
+            for fold,fields in report['fields'].items():
+                for field,record in fields.items():
+                    key = f'{search}/{fold}/{method}/{field}.json'
+                    path = root/'tangents'/key
+                    if (record!=json.loads(path.read_text()) or
+                            record['parent']!=sha256(root/'review'/key) or
+                            record['proposals']!=sha256(path.with_suffix('.proposals.json'))):
+                        raise ValueError('Stale orientation trial')
+        save(target/'tangents-evidence.json',results)
     print(run_id,len(review),'image worklists, exported to',target)
 
 

@@ -41,7 +41,27 @@ def sites_on_path(path, pitch):
     return np.stack([np.interp(grid,distances,axis) for axis in path.T],axis=1)
 
 
-def propose(image,score,pitch,placement=None):
+def tensor_components(image, pitch):
+    """Native row/column gradient tensor with physical derivative and integration scales."""
+    image = image.astype(np.float64)
+    row, col = (ndi.gaussian_filter(image,20/pitch,order=o,mode='reflect')
+                for o in ((1,0),(0,1)))
+    return tuple(ndi.gaussian_filter(x,100/pitch,mode='reflect')
+                 for x in (row*row,row*col,col*col))
+
+
+def tensor_normal(components, point):
+    rr, rc, cc = (ndi.map_coordinates(x,point[:,None],order=1,mode='reflect')[0]
+                  for x in components)
+    values, vectors = np.linalg.eigh([[rr,rc],[rc,cc]])
+    if values[0]==values[1]:
+        return None
+    # The smaller eigenvector follows the tissue. The orthogonal one is the normal.
+    normal = vectors[:,1]
+    return -normal if tuple(normal)<(0.,0.) else normal
+
+
+def propose(image,score,pitch,placement=None, *, recover_tangents=False):
     if image.shape!=score.shape or not np.isfinite(score).all() or pitch<=0:
         raise ValueError('Invalid review input')
     placement = score if placement is None else placement
@@ -51,10 +71,21 @@ def propose(image,score,pitch,placement=None):
     smooth = ndi.gaussian_filter(image.astype(np.float64),10/pitch,mode='reflect')
     excluded = Counter()
     points, normals, identifiers = [], [], []
+    tensor = None
+    recovered = set()
     for chain,path in enumerate(chains(thin(score>cutoff))):
         previous = len(points)
         for position,point in enumerate(sites_on_path(path,pitch)):
             normal = tangent_normal(path,point,pitch)
+            if (recover_tangents and normal is None and
+                    np.count_nonzero(np.linalg.norm(path-point,axis=1)*pitch <= 175)<7):
+                if tensor is None:
+                    tensor = tensor_components(image,pitch)
+                normal = tensor_normal(tensor,point)
+                if normal is None:
+                    excluded['tied_tensor']+=1
+                else:
+                    recovered.add((chain,position))
             if normal is None:
                 excluded['tangent']+=1
             elif not profile_fits(point,normal,pitch,image.shape):
@@ -85,6 +116,8 @@ def propose(image,score,pitch,placement=None):
             p,n = samples[i,index], normals[i]
             pool.append(dict(chain=chain, position=position, point=p.tolist(), normal=n.tolist(),
                              score=float(values[i,index]), flanks=[(p-n*100/pitch).tolist(),(p+n*100/pitch).tolist()]))
+            if (chain,position) in recovered:
+                pool[-1]['orientation']='image_tensor'
         if pool:
             contrasts = contrast(smooth,[v['point'] for v in pool],[v['normal'] for v in pool],pitch)
             for record,value in zip(pool,contrasts):

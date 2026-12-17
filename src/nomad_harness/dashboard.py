@@ -183,6 +183,23 @@ def review_detail(study_id, key, field):
             or hashlib.sha256(raw).hexdigest()!=result['pool_hash']):
         raise ValueError('Review record failed verification')
     result['worklists'] = json.loads(raw)['worklists']
+    trace = root/'retrieval.json'
+    receipt_hash = hashlib.sha256(path.read_bytes()).hexdigest()
+    if trace.exists():
+        key_path = path.relative_to(root/'review').as_posix()
+        item = json.loads(trace.read_text())[key_path]
+        if item['receipt_hash']!=receipt_hash:
+            raise ValueError('Retrieval trace failed verification')
+        result['targets'] = item['targets']
+    trial = root.joinpath('tangents',*parts,field+'.json')
+    if trial.exists():
+        item = json.loads(trial.read_text())
+        proposals = trial.with_suffix('.proposals.json').read_bytes()
+        if (item['parent']!=receipt_hash or hashlib.sha256(proposals).hexdigest()!=item['proposals']
+                or item['worklist']!=json.loads(proposals)['worklists']['contrast']
+                or item['baseline']!=result['results']['contrast']['summary']):
+            raise ValueError('Orientation trial failed verification')
+        result['tensor'] = dict(added=item['added'],results=item['changed'],worklist=item['worklist'])
     return result
 
 

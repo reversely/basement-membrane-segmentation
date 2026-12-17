@@ -11,14 +11,15 @@ and evidence path. The page refreshes from disk without rebuilding.
 
 After preparing the frozen cache, ` .\nomad.cmd investigate --id lung_dev01`
 sequences trusted built-in development, mechanism analysis, alignment controls,
-resampling, smoothing, worklists, retrieval diagnostics, confirmation and decision replay in a visible
+resampling, smoothing, worklists, retrieval diagnostics, conditional tracing,
+confirmation and decision replay in a visible
 console. It requires the default input, weight and cache paths. Workflow status
 is in workflow.jsonl in the run directory. This entry point does not launch any
 untrusted candidate or release outer scores. The original inner01 run invoked
 these components separately. For individual steps use the order below.
 
 On the completed inner01 ledger the visible investigation ran through replay
-successfully. It skipped the completed confirmation, reconstructed the five
+successfully before the tracing experiment was added. It skipped the completed confirmation, reconstructed the five
 decisions and regenerated identical interval traces. All 120 fits remained at
 one attempt each. A new ID running the whole sequence from scratch is untested.
 
@@ -30,10 +31,18 @@ one attempt each. A new ID running the whole sequence from scratch is untested.
 .\nomad.cmd smoothing --id inner01
 .\nomad.cmd review --id inner01
 .\nomad.cmd trace --id inner01
+.\nomad.cmd tangents --id inner01
 .\nomad.cmd confirm --id inner01
 .\nomad.cmd replay --id inner01
 .\nomad.cmd status --id inner01 --json
 ```
+
+Select a development score under Image scores. Review positions shows where
+faint intervals were lost for the chosen order and budget. For a field included
+in the tracing experiment, toggle **Use image orientation on short chains**.
+This holds ranking at lowest contrast. Added positions are labeled in the list.
+Use T24 sealed, E, field T05 for a checked example. Original and expanded lists
+share the same prediction. The tracing experiment can change retrieval only.
 
 Use the same develop command to resume a paused run on the unchanged runtime.
 The smoothing analysis waits for four matched folds. Its comparison records

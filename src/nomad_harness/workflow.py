@@ -68,7 +68,7 @@ def execute(study_id):
         lock_controller(lock)
         if controller_running(root):
             raise SystemExit('Another controller is active for this study.')
-        stages = ['develop','mechanisms','controls','sampling','smoothing','review','trace']
+        stages = ['develop','mechanisms','controls','sampling','smoothing','review','trace','tangents']
         if not (root/'confirmation'/'results.json').exists():
             stages.append('confirm')
         stages.append('replay')

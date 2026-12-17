@@ -86,6 +86,6 @@ continues to reject a full adaptive launch.
 
 ## Verification and history
 
-Windows with pinned PyTorch 2.9.1 CPU passed 68 tests, with six macOS-specific
+Windows with pinned PyTorch 2.9.1 CPU passed 69 tests, with six macOS-specific
 boundary tests skipped. Live Codex implementation and independent candidate
 execution remain unverified here. Full adaptive study launch is blocked.

@@ -49,7 +49,7 @@ follow-ups from the already released `native02` outer scores.
 | G: encoder grid | Fixed-origin DINO cache | 7/14-pixel origin shifts, seam/interior evidence, overlap inference |
 | N: feature count | Alignment discriminator | Real 384-channel matched expansion and its prerequisite tests |
 | M: placement | Training-calibrated smoothing and conditional placement checks | Full Q10, controls and integrated scheduling |
-| T: tracing | Label-free proposals and per-interval loss stages | Tensor fallback at positions rejected solely for insufficient tangent support when triggered |
+| T: tracing | Label-free proposals, per-interval loss stages and conditional tensor orientation for sparse chains | Add the relative F and Q10 trigger alongside the strong-stretch test and replay eligibility |
 | V: ranking | Fixed proposal pool, chain-diverse ordering, suppression, Q5/Q10/Q20 | Integrate paired stage losses into scheduling and replay |
 
 Repeat-view scores exist for transfer01. Keep them out of development decisions.

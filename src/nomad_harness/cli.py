@@ -143,6 +143,8 @@ def main():
     review.add_argument("--id", required=True)
     trace = sub.add_parser("trace", help="Locate losses in sealed review worklists")
     trace.add_argument("--id", required=True)
+    tangent = sub.add_parser("tangents", help="Test image orientation on short predicted chains")
+    tangent.add_argument("--id", required=True)
     repeat = sub.add_parser("repeats", help="Evaluate the four repeat acquisitions")
     repeat.add_argument("--id", required=True)
     repeat.add_argument("--encoder-checkpoint", type=Path,
@@ -183,6 +185,9 @@ def main():
     if args.command == "trace":
         from .retrieval import trace
         return trace(args.id)
+    if args.command == "tangents":
+        from .tangents import investigate
+        return investigate(args.id)
     if args.command == "repeats":
         from .repeats import evaluate
         return evaluate(args.id, args.encoder_checkpoint)
