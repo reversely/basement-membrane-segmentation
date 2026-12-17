@@ -281,9 +281,9 @@ function proposals(){
 function loop(){
   const page=el('div'),flow=el('div',null,'flow');
   page.append(title('From a failure to a decision'),el('p','The research worker investigates one lever. The controller owns eligibility and costs. Numeric workers execute the agreed comparison. A new research question comes from measured results.'));
-  for(const [n,item] of data.loop.entries()){
+  for(const item of data.loop){
     const card=el('section',null,'resultCard');
-    card.append(el('small',String(n+1).padStart(2,'0')+'  /  '+item.owner,'eyebrow'),el('h3',item.title),el('p',item.action),
+    card.append(el('h3',item.title),el('small',item.owner),el('p',item.action),
       el('strong',item.output),el('p',item.state));
     flow.append(card);
   }
@@ -317,7 +317,7 @@ async function start(){
   $('tabs').append(link('Worklog ↗','/journal?thread='+thread.id));
   $('workspace').replaceChildren(current[2]());
   $('connection').textContent=data.entries.length+' worklog entries';
-  document.title=(current[0]==='findings'?thread.title:area.title+' · '+current[1])+' · NOMAD';
+  document.title=(current[0]==='findings'?thread.title:area.title+' · '+current[1])+' · Basement Membrane Research';
   if(location.hash)document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
 }
 start().catch(error=>{

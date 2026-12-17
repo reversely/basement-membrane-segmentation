@@ -25,7 +25,9 @@ Keep that handover current, distinguishing tested behavior from remaining work.
 Keep the original Phase 1–6 handoff and reference files byte-for-byte intact.
 Run `python3 scripts/check_docs.py` before committing. Commit and push coherent,
 verified changes regularly to the existing private repository. Preserve unrelated
-user changes.
+user changes. Use Conventional Commits for commit subjects, with the format
+`type: summary` or `type(scope): summary`. Keep subjects short and describe the
+change.
 
 Persistent user preferences:
 

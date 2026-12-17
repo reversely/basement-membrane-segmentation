@@ -19,7 +19,7 @@ let previousJournal='', entries=[], archive, topics={};
 $('overview').hidden=journal;
 $('journal').hidden=!journal;
 document.querySelector('nav a[href="'+location.pathname+'"]').setAttribute('aria-current','page');
-if(journal) document.title='Research worklog · NOMAD 1.12';
+if(journal) document.title='Research worklog · Basement Membrane Research';
 
 function changes(value,suffix=' pp'){
   return value==null?'Unavailable':(value>0?'+':'')+(100*value).toFixed(2)+suffix;
@@ -29,10 +29,16 @@ function topicURL(t){
 }
 function tags(item){
   const box=create('div',undefined,'entry-tags');
-  box.append(create('span',item.stage,'stage'));
+  if(!journal)box.append(create('span',item.stage,'stage'));
   for(const id of item.threads){
     const t=topics[id];
-    box.append(link(t.title,topicURL(t)));
+    const tag=link(t.title,journal?'/journal?'+new URLSearchParams({thread:id}):topicURL(t));
+    if(journal)tag.onclick=event=>{
+      if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+      event.preventDefault();
+      chooseThread(id);
+    };
+    box.append(tag);
   }
   return box;
 }
@@ -51,11 +57,11 @@ function readJournal(data){
   topics=Object.fromEntries(areas.flatMap(a=>a.threads.map(t=>[t.id,{...t,area:a.id}])));
   if(!journal){
     const headline=create('div');
-    headline.append(create('div','Overlapping tiles · Fixed comparison','eyebrow'),
+    headline.append(create('h3','Overlapping tiles'),
       create('div',percent(comparison.parent.dice)+' → '+percent(comparison.candidate.dice),'big'),
       create('strong',changes(comparison.delta.dice)+' Dice   ·   '+changes(comparison.relative,'%')+' relative'));
     const description=create('div');
-    description.append(create('h3',comparison.wins+' of '+Object.keys(comparison.regions).length+' regions improved'),
+    description.append(create('p',comparison.wins+' of '+Object.keys(comparison.regions).length+' regions improved in the fixed comparison.'),
       create('p','Precision '+changes(comparison.delta.precision)+'   ·   Recall '+changes(comparison.delta.recall)),
       create('p','Same W+E models, training-only calibration and previously studied fields. The adaptive comparison remains sealed.'),
       link('See the controls and counterexamples →',topicURL(topics.overlap)));
@@ -69,7 +75,7 @@ function readJournal(data){
     }));
     $('updates').replaceChildren(...entries.slice(-3).map(item=>{
       const card=create('article',undefined,'card');
-      card.append(create('small',item.date),create('h3',item.title),create('p',item.blocks[0]),
+      card.append(create('h3',item.title),create('small',item.date),create('p',item.blocks[0]),
                   link('Read the evidence →','/journal#'+item.slug),tags(item));
       return card;
     }));
@@ -79,14 +85,17 @@ function readJournal(data){
     const stage=$('stage').value;
     $('topic').replaceChildren(option('','All hypotheses'));
     $('worklogIndex').replaceChildren(...areas.map(a=>{
-      const section=create('article',undefined,'card');
+      const section=create('section');
       const group=create('optgroup');
       group.label=a.title;
-      section.append(link(a.title+' ↗','/research?area='+a.id));
+      const heading=create('h2');
+      heading.append(link(a.title,'/research?area='+a.id));
+      section.append(heading);
       for(const thread of a.threads){
         const b=create('button');
+        b.dataset.thread=thread.id;
         b.append(create('span',thread.title),create('small',thread.entries.length+' · '+thread.status));
-        b.onclick=()=>{ $('topic').value=thread.id; $('stage').value=''; $('filter').value=''; choose(); };
+        b.onclick=()=>chooseThread(thread.id);
         group.append(option(thread.id,thread.title));
         section.append(b);
       }
@@ -99,20 +108,53 @@ function readJournal(data){
     $('entries').replaceChildren(...entries.map(item=>{
       const panel=create('details'),summary=create('summary');
       panel.id=item.slug;
-      summary.append(create('small',item.date+' · '+item.stage+' · '+item.threads.map(t=>topics[t].title).join(' / ')),item.title);
-      panel.append(summary,tags(item));
+      const meta=create('span',undefined,'entry-meta');
+      meta.append(create('span',item.date),create('span',item.stage,'stage'));
+      summary.append(create('span',item.title,'entry-title'),meta);
+      const body=create('div',undefined,'entry-body');
+      body.append(tags(item));
       for(const block of item.blocks){
         const title=block.startsWith('### ');
-        panel.append(create(title?'h3':'p',title?block.slice(4):block));
+        body.append(create(title?'h3':'p',title?block.slice(4):block));
       }
-      for(const id of item.runs)if(ids.includes(id))panel.append(link('Inspect '+id+' →',inspect(id)));
+      const actions=create('div',undefined,'entry-actions');
+      const permalink=link('Entry link','/journal#'+item.slug);
+      permalink.setAttribute('aria-label','Entry link for '+item.title);
+      actions.append(permalink);
+      for(const id of item.runs)if(ids.includes(id))actions.append(link('Inspect '+id+' →',inspect(id)));
+      body.append(actions);
+      panel.append(summary,body);
       panel.open=opened.has(panel.id)||location.hash==='#'+panel.id;
       return panel;
     }));
     filter();
-    if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
-    else if(chosen)$('entryTools').scrollIntoView();
+    if(location.hash)showEntry();
+    else if(chosen&&!opened.size)openFirstEntry();
   }
+}
+function openFirstEntry(){
+  const first=$('entries').querySelector('details:not([hidden])');
+  if(first)first.open=true;
+}
+function chooseThread(id){
+  $('topic').value=id;
+  $('stage').value='';
+  $('filter').value='';
+  choose();
+}
+function showEntry(){
+  $('entries').querySelector('.linked-entry')?.classList.remove('linked-entry');
+  const entry=document.getElementById(location.hash.slice(1));
+  if(entry?.parentElement!==$('entries'))return;
+  if(entry.hidden){
+    $('topic').value='';
+    $('stage').value='';
+    $('filter').value='';
+    filter();
+  }
+  entry.classList.add('linked-entry');
+  entry.open=true;
+  entry.scrollIntoView();
 }
 function choose(){
   const url=new URL(location.href);
@@ -120,7 +162,9 @@ function choose(){
   if($('topic').value)url.searchParams.set('thread',$('topic').value);
   else url.searchParams.delete('thread');
   history.replaceState({},'',url);
+  showEntry();
   filter();
+  if($('topic').value)openFirstEntry();
   $('entryTools').scrollIntoView({behavior:'smooth'});
 }
 function filter(){
@@ -128,6 +172,9 @@ function filter(){
   const topic=topics[$('topic').value], stage=$('stage').value;
   $('selectedTopic').replaceChildren(topic?link(topic.title+' · Controls and findings →',topicURL(topic)):
     create('strong','All threads · Chronological order'));
+  for(const button of $('worklogIndex').querySelectorAll('button')){
+    button.setAttribute('aria-pressed',button.dataset.thread===topic?.id);
+  }
   let count=0;
   for(const [i,entry] of [...$('entries').children].entries()){
     entry.hidden=(topic&&!entries[i].threads.includes(topic.id))||(stage&&entries[i].stage!==stage)||
@@ -135,15 +182,24 @@ function filter(){
     if(!entry.hidden)count++;
   }
   $('total').textContent=count+' of '+entries.length+' entries';
+  updateExpand();
 }
+if(journal)window.addEventListener('hashchange',showEntry);
 $('filter').oninput=filter;
 $('topic').onchange=choose;
 $('stage').onchange=filter;
 $('clear').onclick=()=>{$('topic').value='';$('stage').value='';$('filter').value='';choose();};
+function updateExpand(){
+  const visible=$('entries').querySelectorAll('details:not([hidden])');
+  $('expand').disabled=!visible.length;
+  $('expand').textContent=visible.length&&[...visible].every(entry=>entry.open)?'Collapse all':'Expand all';
+  return visible;
+}
+$('entries').addEventListener('toggle',updateExpand,true);
 $('expand').onclick=()=>{
-  const opening=$('expand').textContent==='Expand all';
-  for(const entry of $('entries').children) if(!entry.hidden) entry.open=opening;
-  $('expand').textContent=opening?'Collapse all':'Expand all';
+  const visible=updateExpand(), opening=$('expand').textContent==='Expand all';
+  for(const entry of visible)entry.open=opening;
+  updateExpand();
 };
 function values(metric){
   const rows={};
@@ -189,8 +245,8 @@ function live(runs){
     confirming?(finished?'Second training draw verified':'Checking the second training draw'):
     development?(finished?'First training draw complete':'Testing how well each method transfers'):
     (finished?'Native predictions complete':'Regenerating native predictions');
-  text.append(create('div',latest.id+' · '+(development?'Fitting':'Prediction')+' · '+latest.state,'eyebrow'),
-    create('h3',heading),
+  text.append(create('h3',heading),
+    create('small',latest.id+' · '+(development?'Fitting':'Prediction')+' · '+latest.state),
     create('p',latest.reason||(development?groups+' of '+latest.groups.length+' searches have all four methods across all four validation regions.':'Restoring saved models and thresholds.')));
   if(latest.active.length){
     const [,search,fold,method]=latest.active[0].split('/');
@@ -210,8 +266,8 @@ function live(runs){
   card.append(text,status);
   const operations=(latest.operations||[]).map(task=>{
     const panel=create('article',undefined,'liveGrid'),summary=create('div'),meter=create('div');
-    summary.append(create('div',latest.id+' · '+task.status,'eyebrow'),
-      create('h3',task.title),create('p',task.detail));
+    summary.append(create('h3',task.title),
+      create('small',latest.id+' · '+task.status),create('p',task.detail));
     const bar=create('progress');
     bar.max=task.total||1;bar.value=task.done;
     bar.setAttribute('aria-label',task.title);

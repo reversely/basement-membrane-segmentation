@@ -1,23 +1,13 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NOMAD 1.12 · Basement membrane research</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css"></head><body>
-<header><a class="brand" href="/">N<span class="brand-mark">◒</span>MAD</a><span class="product">ML in Microscopy Hackathon 2026</span><span id="connection" role="status">Connecting…</span></header>
-<div class="layout"><aside><label for="runs">Run</label><select id="runs"></select><div class="aside-note">Human lung basal lamina<br><strong id="data-label">Human lung TEM</strong></div><nav><a href="/">Research overview</a><a href="/research">Research map</a><a href="/journal">Worklog</a><a href="#challenge">The challenge</a><a href="#journey">Research progress</a><a href="#overview">Run status</a><a href="#comparisons">Comparisons</a><a href="#agents">Implementation agents</a><a href="#scores">Image scores</a><a href="#inspection">Image inspection</a><a href="#review">Review positions</a><a href="#activity">Activity</a></nav></aside>
-<main><div id="error" role="alert" hidden></div><section id="challenge">
-<small>1.12 &nbsp; / &nbsp; Charité – Universitätsmedizin Berlin</small>
-<h1>AI-Powered Basement Membrane Segmentation and Quantification</h1>
-<h2>The challenge</h2>
-<p>Trace the basement membrane in human lung electron micrographs. Can the same segmentation support measurements of thickness, continuity, interruptions and irregularities?</p>
-<figure id="reference" hidden><img alt="Challenge Figure 1 showing the alveolar septum and a magnified basal lamina"><figcaption>Figure 1 · Human lung. The boxed area is enlarged at right. Scale bars are 1000 nm and 500 nm. <a href="https://nomad.physik.hu-berlin.de/projects/NE1mfyAZTMGXYMzBg_bhCQ/files/README.md">Original challenge</a></figcaption></figure>
-<div class="panel guide">
-<details><summary>1. What is a basement membrane?</summary><p>A thin supporting layer at the boundary between cells and connective tissue. The supplied drawings follow the basal lamina.</p></details>
-<details><summary>2. What does it look like in electron microscopy?</summary><p>Follow the lighter lamina rara beside the cell and the denser lamina densa beneath it. At lower contrast they can merge into one band.</p></details>
-<details><summary>3. Where are basement membranes found?</summary><p>In the lung, follow the interface between the air sac lining and capillary wall. Their basal laminae can fuse.</p></details>
-<details><summary>4. Points to keep in mind when developing the AI</summary><p>Cell edges and collagen can resemble the target. Inspect omissions and extra predictions at different contrasts, orientations and magnifications. Drawing agreement alone cannot establish anatomical interruptions.</p></details>
-<details><summary>5. The data</summary><p id="calibration"></p><p>The challenge also provides serial block-face SEM. This analysis covers the human lung TEM export only.</p></details>
-<a href="https://nomad.physik.hu-berlin.de/projects/NE1mfyAZTMGXYMzBg_bhCQ/files/README.md">Challenge brief and contacts ↗</a>
-</div></section>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Run monitor · Basement Membrane Research</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/overview.css"><link rel="stylesheet" href="/style.css"></head><body>
+<header><div class="shell top">
+  <a class="brand" href="/">Basement Membrane Research</a>
+  <nav class="site-nav" aria-label="Main navigation"><a href="/">Overview</a><a href="/research">Research map</a><a href="/monitor" aria-current="page">Run monitor</a><a href="/journal">Worklog</a></nav>
+  <small id="connection" role="status">Connecting</small>
+</div></header>
+<div class="layout"><aside><label for="runs">Run</label><select id="runs"></select><div class="aside-note">Human lung basal lamina<br><strong id="data-label">Human lung TEM</strong></div><nav aria-label="Run sections"><a href="#overview">Run status</a><a href="#journey">Research progress</a><a href="#comparisons">Comparisons</a><a href="#agents">Implementation agents</a><a href="#scores">Image scores</a><a href="#inspection">Image inspection</a><a href="#review">Review positions</a><a href="#activity">Activity</a><a href="#challenge">Study references</a></nav></aside>
+<main><div id="error" role="alert" hidden></div><section id="overview"><div class="heading"><div><h1>Run monitor</h1><h2 id="title">Loading run</h2><p id="summary">Reading the local ledger</p></div><span class="badge" id="state">Loading</span></div><div class="stats" id="stats"></div><div id="quality" hidden></div><div class="panel"><div class="section-head"><h2>Worker activity</h2><span id="worker-count"></span></div><div id="workers"></div><div id="phases" class="phases"></div></div></section>
 <section id="journey"><h2>Research progress</h2><p>Oldest first · Held-out regions have equal weight. Each region averages its marked fields.</p>
 <div id="history"></div><div id="extraction" role="status"></div></section>
-<section id="overview"><div class="heading"><div><h1 id="title">Loading run</h1><p id="summary">Reading the local ledger</p></div><span class="badge" id="state">Loading</span></div><div class="stats" id="stats"></div><div id="quality" hidden></div><div class="panel"><div class="section-head"><h2>Worker activity</h2><span id="worker-count"></span></div><div id="workers"></div><div id="phases" class="phases"></div></div></section>
 <section id="comparisons" hidden>
 <h2>Development comparisons</h2>
 <p>Each row compares the same four validation regions. The named region stays sealed. Positive changes favour the first method. Values are percentage points.</p>
@@ -56,4 +46,15 @@
 <p id="review-stats"></p><p id="review-losses"></p>
 <div class="review-grid"><div class="review-map"><img id="review-base" alt="TEM field with proposed review positions"><div id="pins"></div></div><div id="positions"></div></div>
 <p id="position-info" aria-live="polite"></p></div></section>
-<section id="activity"><div class="section-head"><h2>Decisions &amp; exceptions</h2></div><div id="events" class="panel"></div></section><footer>Agreement with the supplied drawings. Refreshes every 3 seconds.</footer></main></div><script src="/app.js"></script></body></html>
+<section id="activity"><div class="section-head"><h2>Decisions &amp; exceptions</h2></div><div id="events" class="panel"></div></section><section id="challenge">
+<h2>Study references</h2>
+<figure id="reference" hidden><img alt="Alveolar septum and a magnified basal lamina"><figcaption>Figure 1 · Human lung. The boxed area is enlarged at right. Scale bars are 1000 nm and 500 nm.</figcaption></figure>
+<div class="panel guide">
+<details><summary>What is a basement membrane?</summary><p>A thin supporting layer at the boundary between cells and connective tissue. The supplied drawings follow the basal lamina.</p></details>
+<details><summary>What does it look like in electron microscopy?</summary><p>Follow the lighter lamina rara beside the cell and the denser lamina densa beneath it. At lower contrast they can merge into one band.</p></details>
+<details><summary>Where are basement membranes found in the lung?</summary><p>In the lung, follow the interface between the air sac lining and capillary wall. Their basal laminae can fuse.</p></details>
+<details><summary>What can the drawings establish?</summary><p>Cell edges and collagen can resemble the target. Inspect omissions and extra predictions at different contrasts, orientations and magnifications. Drawing agreement alone cannot establish anatomical interruptions.</p></details>
+<details><summary>Data and calibration</summary><p id="calibration"></p><p>This analysis covers the human lung TEM export.</p></details>
+<a href="https://nomad.physik.hu-berlin.de/projects/NE1mfyAZTMGXYMzBg_bhCQ/files/README.md">Source documentation and contacts · Charité – Universitätsmedizin Berlin</a>
+</div></section>
+<footer>Agreement with the supplied drawings. Refreshes every 3 seconds.</footer></main></div><script src="/app.js"></script></body></html>
