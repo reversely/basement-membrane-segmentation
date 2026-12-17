@@ -1,13 +1,26 @@
 # Repository working guidance
 
-Start with [docs/handoff/README.md](docs/handoff/README.md). It links current state,
-remaining work, operating commands and detailed evidence without requiring the
-entire conversation history. Keep that handover current when winding down.
+The deliverable is an unattended research system for one basement-membrane
+segmentation objective, with robustness and morphological usefulness informing
+controlled investigations. The scientific design establishes questions, controls
+and interpretation; runtime agents implement candidates within that design;
+the harness independently evaluates them and uses valid evidence to direct
+successive experiments while retaining findings and accounting for resources.
 
-The task is the Phase 6 autonomous research harness. A successful fixture run or
-fixed benchmark does not establish that the adaptive research loop is complete.
-Preserve the distinction between implemented code, tested behavior and remaining
-requirements. Read the relevant original phase before changing scientific logic.
+Read [the original conversation](docs/agent_log.md) for the user's directions and
+corrections, and [Phase 6](docs/NOMAD_Phase_6_Prompt.md) with its referenced phases
+for the implementation contract. [Intent and gaps](docs/progress/intent-and-gaps.md)
+provides source locations and a labeled interpretation. Assistant replies in the
+conversation are proposals or explanations; the user's subsequent corrections
+matter. Handover summaries describe current work and remain subordinate to these
+sources and the user's current instructions.
+
+[The handover](docs/handoff/README.md) links verified state, remaining work and
+operating commands. Implementation choices, including platform adapters, serve
+the same research behavior and acceptance criteria. Phase 6 requires both
+runnable built-in operators and a configurable coding-agent adapter; scheduling,
+candidate implementation and independent evaluation have distinct responsibilities.
+Keep that handover current, distinguishing tested behavior from remaining work.
 
 Keep the original Phase 1–6 handoff and reference files byte-for-byte intact.
 Run `python3 scripts/check_docs.py` before committing. Commit and push coherent,

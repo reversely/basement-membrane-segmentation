@@ -13,10 +13,12 @@ the common score. A research agent should implement successive controlled
 candidates, receive independent evidence, retain findings and investigate the
 next admissible question. A fixed batch of models is only the starting point.
 
-Read only what the next task needs:
+For intent and architecture, read the source conversation and relevant phases.
+For operational status, use the handover files:
 
 | File | Use it for |
 |---|---|
+| [Original conversation](../agent_log.md) | Primary record of the user’s directions, corrections and the replies they addressed |
 | [CURRENT.md](CURRENT.md) | What works, measured quality, tests, and the exact unfinished boundary |
 | [NEXT.md](NEXT.md) | Ordered remaining work and acceptance criteria |
 | [OPERATIONS.md](OPERATIONS.md) | Restarting tools, inspecting runs, and moving machines |
@@ -29,8 +31,10 @@ branch `main`. Current checkout:
 
 The supplied conversation is at `docs/agent_log.md`. It includes superseded
 assistant proposals. The final user corrections and final phase documents govern
-the work. The conversation remains a local, user-owned source file; the essential
-intent is captured in the committed handover without reproducing the entire log.
+the work. The complete conversation is committed unchanged, including embedded images.
+The handover is an operational index and interpretation, not a replacement for
+that source. [Intent and gaps](../progress/intent-and-gaps.md) identifies the
+relevant passages and distinguishes user corrections from assistant responses.
 
 Maintain these files in place. Keep current facts in CURRENT, actions in NEXT,
 and commands/storage details in OPERATIONS. Link detailed evidence under

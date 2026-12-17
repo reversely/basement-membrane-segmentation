@@ -54,7 +54,8 @@ the later integrity fields; rejection is expected.
 ## What is in Git and what must move separately
 
 Git contains code, environment locks, original phases, handover, tests, fixed
-benchmark reports, fitted head states and receipts. It also contains a portable
+benchmark reports, fitted head states, receipts and the complete original
+`docs/agent_log.md` conversation. It also contains a portable
 `monitored02` fixture checkpoint with a verified restore script.
 
 These paths are **local, not in Git**:
@@ -67,7 +68,6 @@ These paths are **local, not in Git**:
 | `.nomad/native01/`, `.nomad/native02/` | Complete ledgers, score maps, detailed evidence and logs; copy to preserve the exact local runs |
 | `.nomad/monitored04/` | Latest fixture recovery evidence; copy if retaining full local fixture history |
 | `.nomad/agentcheck*/` | Private integration logs/workspaces; preserve for diagnosis, excluding `agent-runtime/` and temporary directories |
-| `docs/agent_log.md` | User-supplied original conversation; unmodified and untracked. Copy explicitly if moving |
 
 Do not archive copied authentication/runtime directories. Zero copied `auth.json`
 files remained when checked. Do not copy `.venv`; recreate it from the lock.

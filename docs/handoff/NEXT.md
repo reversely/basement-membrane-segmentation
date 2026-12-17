@@ -6,10 +6,14 @@ the next effort on the investigative loop.
 
 ## 1. Finish one integrated agent-to-evidence path
 
-Start with `coding_agent.py`, `candidate_build.py`, `research.py`, and the
-`agentcheck04` failure described in CURRENT. Diagnose the shell/file-edit boundary
-with a small process probe before spending another model turn. Keep managed
-preferences and filesystem/data protections enforced.
+The required path is specified in Phase 5 §3 and Phase 6: scoped agent revision,
+independent validation, matched fitting, trusted evidence and subsequent action.
+`coding_agent.py`, `candidate_build.py` and `research.py` contain partial pieces.
+Select and verify execution/isolation adapters for the actual host against those
+same contracts. The `agentcheck04` failure in CURRENT is evidence about the tested
+macOS adapter. Diagnose its shell/file-edit boundary with a small process probe
+before another model turn if continuing on that environment. Backend capability
+and availability belong in preflight; research semantics remain in the protocol.
 
 Include setup failures in authentication cleanup and usage accounting: the
 prototype currently enters its cleanup block only after workspace setup. Report
