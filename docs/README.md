@@ -13,5 +13,6 @@ The root commit, `03c3452` (`initial commit`), placed the complete unzipped hand
 | [Input manifest](reference/nomad_inputs.json) | Audited arrays and repeat offsets |
 | [Geometry reference](reference/nomad_design_checks.py) | Frozen pure geometry design checks |
 | [Harness status](HARNESS_STATUS.md) | Implemented scope and tracked gaps |
+| [Current handover](handoff/README.md) | Current state, next work and operating instructions |
 
 Keep the eight original handoff files byte-for-byte intact. Add operator and progress documents beside this index; put implementation under `src/`, configurations under `config/`, and tests under `tests/`. Run `python3 scripts/check_docs.py` before a commit.

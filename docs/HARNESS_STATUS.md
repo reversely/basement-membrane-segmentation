@@ -1,5 +1,9 @@
 # Harness implementation status
 
+For the latest checkpoint, read [the maintained handover](handoff/README.md).
+The lists below describe broad implementation coverage; dated progress reports
+retain the evidence from earlier checkpoints.
+
 Phase 6 is an implementation brief. This repository contains a fixture harness and a fixed L/W/E/W+E benchmark on the audited real TEM export. The full adaptive study is not runnable yet. Runs named `monitored*` use synthetic fixtures; `native01` uses real images and the specified native baselines. The real frozen encoder implementation and its verification are recorded in [frozen-encoder.md](progress/frozen-encoder.md).
 
 ## Implemented

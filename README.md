@@ -1,5 +1,8 @@
 # NOMAD basal lamina research harness
 
+**Continuing this work? Start with [the handover](docs/handoff/README.md).** It
+separates current state, next work and operating instructions from the full history.
+
 The first commit contains the six unzipped handoff phases in [`docs/`](docs/README.md), with their audited input manifest and geometry reference. The source export and pretrained weights are separate inputs. The supplied ZIP and paper are kept outside Git.
 
 ## Run the generated fixture

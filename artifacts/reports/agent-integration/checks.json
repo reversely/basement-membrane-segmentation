@@ -1,0 +1,191 @@
+{
+  "scope": "Coding-backend integration attempts; no scientific result",
+  "attempts": [
+    {
+      "id": "agentcheck01",
+      "result": {
+        "state": "blocked",
+        "reason": "Codex exited 1; inspect the private agent event log"
+      },
+      "history": [
+        {
+          "at": 1797467042.191366,
+          "kind": "brief_authorized",
+          "payload": {
+            "brief": "D-contract",
+            "digest": "85fce77ae871d2356359089f0e44736fffef099ca9d193b52d69df3141d39528"
+          }
+        },
+        {
+          "at": 1797467042.191602,
+          "kind": "implementation_leased",
+          "payload": {
+            "brief": "D-contract",
+            "reservation": {
+              "agent_tokens": 20000,
+              "cpu_seconds": 120,
+              "fits": 8,
+              "storage_bytes": 8388608,
+              "wall_seconds": 300
+            }
+          }
+        },
+        {
+          "at": 1797467043.416654,
+          "kind": "implementation_blocked",
+          "payload": {
+            "brief": "D-contract",
+            "cause": "Codex exited 1; inspect the private agent event log",
+            "evidence": []
+          }
+        }
+      ],
+      "successful_candidate": false
+    },
+    {
+      "id": "agentcheck02",
+      "result": {
+        "state": "blocked",
+        "reason": "Codex exited 1; inspect the private agent event log"
+      },
+      "history": [
+        {
+          "at": 1797467076.724025,
+          "kind": "brief_authorized",
+          "payload": {
+            "brief": "D-contract",
+            "digest": "85fce77ae871d2356359089f0e44736fffef099ca9d193b52d69df3141d39528"
+          }
+        },
+        {
+          "at": 1797467076.724409,
+          "kind": "implementation_leased",
+          "payload": {
+            "brief": "D-contract",
+            "reservation": {
+              "agent_tokens": 20000,
+              "cpu_seconds": 120,
+              "fits": 8,
+              "storage_bytes": 8388608,
+              "wall_seconds": 300
+            }
+          }
+        },
+        {
+          "at": 1797467076.933624,
+          "kind": "implementation_blocked",
+          "payload": {
+            "brief": "D-contract",
+            "cause": "Codex exited 1; inspect the private agent event log",
+            "evidence": []
+          }
+        }
+      ],
+      "successful_candidate": false
+    },
+    {
+      "id": "agentcheck03",
+      "result": {
+        "state": "blocked",
+        "reason": "Coding-agent token usage exceeded its reservation; candidate not admitted"
+      },
+      "history": [
+        {
+          "at": 1797467123.298041,
+          "kind": "brief_authorized",
+          "payload": {
+            "brief": "D-contract",
+            "digest": "85fce77ae871d2356359089f0e44736fffef099ca9d193b52d69df3141d39528"
+          }
+        },
+        {
+          "at": 1797467123.2983282,
+          "kind": "implementation_leased",
+          "payload": {
+            "brief": "D-contract",
+            "reservation": {
+              "agent_tokens": 20000,
+              "cpu_seconds": 120,
+              "fits": 8,
+              "storage_bytes": 8388608,
+              "wall_seconds": 300
+            }
+          }
+        },
+        {
+          "at": 1797467144.3057039,
+          "kind": "agent_usage",
+          "payload": {
+            "backend": "codex",
+            "brief": "D-contract",
+            "event_log_sha256": "5c9f122312e28843e3055103250b0324614127355f0b7894078af4c552c13f96",
+            "reported_tokens": 125145,
+            "wall_seconds": 21.00538195797708
+          }
+        },
+        {
+          "at": 1797467144.306348,
+          "kind": "implementation_blocked",
+          "payload": {
+            "brief": "D-contract",
+            "cause": "Coding-agent token usage exceeded its reservation; candidate not admitted",
+            "evidence": []
+          }
+        }
+      ],
+      "successful_candidate": false
+    },
+    {
+      "id": "agentcheck04",
+      "result": {
+        "state": "blocked",
+        "reason": "Patch exceeds the authorized module scope"
+      },
+      "history": [
+        {
+          "at": 1797467233.1635158,
+          "kind": "brief_authorized",
+          "payload": {
+            "brief": "D-contract",
+            "digest": "85fce77ae871d2356359089f0e44736fffef099ca9d193b52d69df3141d39528"
+          }
+        },
+        {
+          "at": 1797467233.1640372,
+          "kind": "implementation_leased",
+          "payload": {
+            "brief": "D-contract",
+            "reservation": {
+              "agent_tokens": 500000,
+              "cpu_seconds": 120,
+              "fits": 8,
+              "storage_bytes": 8388608,
+              "wall_seconds": 300
+            }
+          }
+        },
+        {
+          "at": 1797467257.8156102,
+          "kind": "agent_usage",
+          "payload": {
+            "backend": "codex",
+            "brief": "D-contract",
+            "event_log_sha256": "a64b2067c5e10ee62ea3cc9e5788fc60e4524c0d195bf8af2966433f2177f903",
+            "reported_tokens": 146532,
+            "wall_seconds": 24.62219308305066
+          }
+        },
+        {
+          "at": 1797467257.820338,
+          "kind": "implementation_blocked",
+          "payload": {
+            "brief": "D-contract",
+            "cause": "Patch exceeds the authorized module scope",
+            "evidence": []
+          }
+        }
+      ],
+      "successful_candidate": false
+    }
+  ]
+}

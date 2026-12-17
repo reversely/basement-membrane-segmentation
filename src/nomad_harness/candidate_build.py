@@ -114,7 +114,21 @@ def validate_submission(store, revision, root):
         if not changed:
             return {'passed': False, 'revision': revision, 'stage': 'trusted_contract',
                     'log': 'Semantically unchanged feature implementation'}
-        checks = run_numeric([sys.executable, '-m', 'pytest', '-q', '-p', 'no:cacheprovider',
+        if brief['contract'].get('operator') == 'W-no500':
+            from .methods import _native
+            y, x = np.indices((48, 64))
+            image = ((17*x+9*y+(x*y)%53)%256).astype(np.uint8)
+            frames = {'asymmetric': (image, 5.51), 'rotated': (np.rot90(image).copy(), 5.51),
+                      'uniform': (np.full((48, 64), 127, dtype=np.uint8), 3.377),
+                      'border': (np.pad(image[8:32, 9:41], 8, mode='reflect'), 15.61)}
+            for name, (frame, pitch) in frames.items():
+                expected = _native(frame, pitch, 'W-no500')
+                if not np.allclose(arrays['candidate'][name], expected, atol=2e-6, rtol=2e-6):
+                    return {'passed': False, 'revision': revision, 'stage': 'operator_contract',
+                            'log': 'No-500 features differ from the fixed feature recipe: '+name}
+        checks = run_numeric([sys.executable, '-c',
+                              'import sys;sys.path.insert(0,sys.argv[1]);import pytest;raise SystemExit(pytest.main(sys.argv[2:]))',
+                              str(source), '-q', '-p', 'no:cacheprovider',
                               '-c', '/dev/null', '--rootdir', str(source), '--confcutdir', str(source), str(source/'tests')],
                              [source], output, timeout=60)
         if checks['returncode']:

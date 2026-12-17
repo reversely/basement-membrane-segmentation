@@ -1,0 +1,39 @@
+# Start here
+
+This is the current handover for the NOMAD basal lamina research repository.
+It is a navigation layer, not another research specification or conversation dump.
+
+**Status:** the real four-method benchmark is complete. The requested autonomous
+research harness is **not complete**. The user asked to wind down on 16 December
+2026. Do not describe the baseline or the fixture loop as the finished harness.
+
+**Intent:** improve one segmentation objective through complementary work on
+robust recognition and morphological usefulness. Dice, precision and recall are
+the common score. A research agent should implement successive controlled
+candidates, receive independent evidence, retain findings and investigate the
+next admissible question. A fixed batch of models is only the starting point.
+
+Read only what the next task needs:
+
+| File | Use it for |
+|---|---|
+| [CURRENT.md](CURRENT.md) | What works, measured quality, tests, and the exact unfinished boundary |
+| [NEXT.md](NEXT.md) | Ordered remaining work and acceptance criteria |
+| [OPERATIONS.md](OPERATIONS.md) | Restarting tools, inspecting runs, and moving machines |
+| [Intent and gaps](../progress/intent-and-gaps.md) | The user's corrections and how they constrain implementation |
+| [Document index](../README.md) | The six authoritative, immutable phase documents |
+
+Repository: `https://github.com/reversely/basement-membrane-segmentation`, private,
+branch `main`. Current checkout:
+`/Users/slee/Repos/basement-membrane-segmentation`.
+
+The supplied conversation is at `docs/agent_log.md`. It includes superseded
+assistant proposals. The final user corrections and final phase documents govern
+the work. The conversation remains a local, user-owned source file; the essential
+intent is captured in the committed handover without reproducing the entire log.
+
+Maintain these files in place. Keep current facts in CURRENT, actions in NEXT,
+and commands/storage details in OPERATIONS. Link detailed evidence under
+`docs/progress/` and `artifacts/`; do not copy it into every handover. Preserve a
+distinct requirement or unresolved gap when compressing history. Update status
+after observing a result, and name unverified work explicitly.

@@ -18,6 +18,36 @@ from .data import fixture_field, study_field
 PROJECT = Path(__file__).resolve().parents[2]
 
 
+def read_agents():
+    agents = []
+    for path in sorted((PROJECT/'.nomad').glob('*/research.sqlite')):
+        db = sqlite3.connect(f'file:{path}?mode=ro', uri=True)
+        db.row_factory = sqlite3.Row
+        try:
+            for row in db.execute('SELECT * FROM briefs ORDER BY id'):
+                brief = json.loads(row['payload'])
+                usage = None
+                reason = None
+                started = None
+                for event in db.execute('SELECT * FROM history WHERE search=? ORDER BY seq', (row['search'],)):
+                    payload = json.loads(event['payload'])
+                    if payload.get('brief') != row['id']:
+                        continue
+                    if event['kind'] == 'implementation_leased': started = event['at']
+                    if event['kind'] == 'agent_usage': usage = payload
+                    if event['kind'] == 'implementation_blocked': reason = payload['cause']
+                agents.append({'run': path.parent.name, 'experiment': row['id'], 'search': row['search'],
+                               'question': brief['question'], 'family': brief['family'], 'state': row['state'],
+                               'revision': row['revision'], 'started': started, 'reason': reason,
+                               'reported_tokens': usage['reported_tokens'] if usage else None,
+                               'wall_seconds': usage['wall_seconds'] if usage else None})
+        except (sqlite3.Error, ValueError, KeyError):
+            continue
+        finally:
+            db.close()
+    return sorted(agents, key=lambda r: (r['state'] != 'leased', -(r['started'] or 0)))
+
+
 def read_run(study_id):
     if not re.fullmatch(r'[A-Za-z0-9_-]{1,64}', study_id):
         raise ValueError('Invalid study ID')
@@ -94,7 +124,9 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         request = urlparse(self.path)
         try:
-            if request.path == '/api/runs':
+            if request.path == '/api/agents':
+                self.respond(json.dumps(read_agents()).encode(), 'application/json')
+            elif request.path == '/api/runs':
                 runs = []
                 for path in sorted((PROJECT / '.nomad').glob('*/ledger.sqlite')):
                     try:
