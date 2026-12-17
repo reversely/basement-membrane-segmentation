@@ -127,7 +127,29 @@ flowchart TD
 5. **Keep measurement paired.** Preserve unweighted scaling, initialization, permutations, optimizer, full skeleton support and grid-specific training Dice calibration. Seal all ten models' predictions before reading evaluation targets. Report field and equal-region changes, the five leave-one-region-out means, precision, recall, faint reach, route preference, Q10, profile error and longest omission on both grids. Report training and held-out recall separately. Use overlap as primary and original spacing for grid sensitivity.
 6. **Falsifier proposed for review.** Reject a Dice improvement unless the spatial assignment strictly beats C, the sample-order control and the examples removal in equal-region overlap Dice. Reject the recall explanation unless mean recall improves over C and the sample-order control, with positive regional recall changes against C in at least two of T01, T28 and T32. Treat a loss of T40 Dice or recall against C, worse mean route preference or a longer mean omission as a trade-off. Show T46 separately. Distinguish a failed hypothesis from missing evidence. The design cannot test independent transfer, a head interaction or the biological status of unmarked pixels.
 
-### Compute bound and missing implementation
+### Training-only manipulation check
+
+On 17 December the [allocation operator](../../../src/nomad_harness/frontier_weights.py)
+recovered all five teacher states, paired training arrays and weight digests.
+The [independent ordering check](../../../tests/test_frontier_weights.py)
+passed all five folds in attached job `6945c`. Each row averages the training
+fields available when the named region is excluded. Lower concentration means
+the fraction of unmarked weight in each core is closer to its fraction of rows.
+
+| Excluded | Existing concentration | Spatial | Ordered | Spatial minus ordered weighted teacher logit |
+|---|---:|---:|---:|---:|
+| T01 | 0.210451 | 0.000313 | 0.205349 | −1.925 |
+| T24 | 0.196979 | 0.000294 | 0.192576 | −1.512 |
+| T28 | 0.197736 | 0.000300 | 0.193271 | −1.778 |
+| T32 | 0.199928 | 0.000299 | 0.195132 | −1.634 |
+| T40 | 0.194649 | 0.000296 | 0.190319 | −1.630 |
+
+All five interventions pass the proposed manipulation rule. Redistributing
+the same weights also reduces measured difficulty. Any later benefit could
+come from emphasizing easier negatives. No classifier ran for this check
+and it supplies no evidence about Dice.
+
+### Compute bound and registration
 
 One paired draw requires **at most ten new fits**, five per assignment, using the actual [training operator](../../../src/nomad_harness/objective_worker.py) shape. The [support receipts](../experiments/loss-five-nonlinear-head-layout/results.json) give 25,925, 34,947, 34,564, 33,099 and 31,105 training skeleton sites in T01, T24, T28, T32 and T40 exclusion order. The registered 12 epochs and 1,024 rows per batch yield 576, 768, 768, 672 and 672 updates respectively. Each update evaluates the entire training skeleton. This dominates the cost.
 
