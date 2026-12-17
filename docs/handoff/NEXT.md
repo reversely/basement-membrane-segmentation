@@ -187,3 +187,10 @@ independent annotations and calibrate boundary uncertainty. Obtain blinded
 interruption review before evaluating benefit. Retain the same eligible
 locations and budget across policies. Keep simulated and acquired evidence
 separate when extending the bounded agent and testing recovery.
+
+The [initial conditional test](../progress/microscopy-interplane.md)
+replayed with inverted hidden pixels. Next address the selection failure
+on serial face 0031 and the low number of marked TEM windows. Test improved
+recognition on fixed sites, then declare a new multi-orientation design
+before viewing its outcomes. Reserve independent serial evidence for
+testing any reference-guided method.

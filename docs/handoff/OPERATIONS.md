@@ -633,3 +633,38 @@ Use `--portable` for the W and local contrast control. By default, available
 released TEM predictions are verified before use. Check the stored plan for
 the actual mapping. Keep the workspace, source archives and model receipts
 together when moving installations.
+
+## Conditional prediction
+
+Open **Conditional prediction** on a completed segmentation run. Select
+the physical extent and choose **Run prediction**. Use **Study evidence**
+for counts, exclusions and hashes. Select a disagreement, compare the
+locked prediction with either 2D control, and use **Save exploration** for
+post-reveal cuts. The [pilot](../progress/microscopy-interplane.md) links
+the original and reference-guided studies. Browser runs persist outside
+the browser. The CLI runs in the foreground and prints the new study ID.
+
+```powershell
+$collection = '2b46778b35936775efa4d2d1'
+$batch = 'f92c6294-c852-4e3d-9cee-ee2cf1802e95'
+$study = 'fe6bf521-70cb-46d5-8cd3-721ff23631f4'
+.\interplane.cmd microscopy desk --open
+# In a second terminal, use the corresponding local IDs.
+.\interplane.cmd microscopy audit-prediction --collection $collection --study $study
+.\interplane.cmd microscopy export-prediction --collection $collection --study $study --output "$study-review.zip"
+.\interplane.cmd microscopy predict --collection $collection --batch $batch --extent 100
+```
+
+Use `--reference-study $study` with `predict` to repeat the exploratory
+selection using the one available serial drawing. This requires the
+original batch and extent. The export includes immutable JSON, an intercept
+CSV and hashed NumPy products. Keep the original acquisitions with the
+workspace. The project IDs above describe this installation.
+
+```powershell
+uv run --project microscopy --locked python -m pytest microscopy/checks.py microscopy/check_science.py microscopy/check_recovery.py microscopy/check_interplane.py -q
+uv run --project microscopy --locked python -m microscopy.check_prediction_browser
+```
+
+The browser test requires a completed mixed study with a competing patch
+and a serial audit. It operates on a disposable copy.

@@ -523,3 +523,13 @@ intervals and reconstructed serial patches. Withholding a patch and changing
 one contour both changed the leading T05-width candidate. Neither changed
 interruption review order. Only one serial face has a drawing and overlap
 there was weak. Keep mask widths separate from biological thickness.
+
+## Conditional prediction
+
+The [INTERPLANE pilot](../progress/microscopy-interplane.md) locked 52
+predictions before scoring 36 sites in annotated fields. All 52 replayed.
+Five sites contained drawing pixels. None of four tracked masks on the
+marked serial face overlapped its drawing. Requiring contact in a separate
+exploratory study changed the bank and reduced pooled target Dice from
+6.73% to 6.62%. Geometry-guided refinement scored 42.39% against the
+original image mask's 42.42%. No improvement is established.

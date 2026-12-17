@@ -1,0 +1,4929 @@
+{
+  "study": "fe6bf521-70cb-46d5-8cd3-721ff23631f4",
+  "replayed": 52,
+  "fields": 13,
+  "lock": "5429714d56f2c9f07d612fbc7d0f62bad0af11313492e545094bee98f4c5842a",
+  "inverted_target_rows": true,
+  "held_groups_excluded": true,
+  "locked_before_reveal": true,
+  "plan": {
+    "W": "83f150b8716086f9d47f068473ee71acb9604bd47c1e9c7b34b2a29e0a202009",
+    "assumed_step": true,
+    "batch": "f92c6294-c852-4e3d-9cee-ee2cf1802e95",
+    "code": {
+      "acquire": "ab108b28f486d3ec477b551e018a3e6e6e1a6a08b5abc6f3572587a62a3c0ae2",
+      "conditional": "1fba30c326944c8f10619587105cbabd8b9310b1b59d8aed8fc0f3729dcd4e58",
+      "interplane": "5f9a88c2ace04cd652b25eebeea2433d9e638f86ca0ded5a0bd11ec67b109da2",
+      "interplane_eval": "b4611fb9b17a0a0773c24b1898104c16b3325eea63a5b242d76093bf8afdcaee",
+      "interplane_inputs": "244040d17e6b9d9ec3d9bf097447193732ad03698df2049fbd4a47d2111eaedb",
+      "patches": "9bbbfd753392689487a3e01b9430c48a7cb1e44fc665c87e13552c83dc639fcc",
+      "sectioning": "f0af08fd11376e9364fd816b21dbb3c130761cba14cb7782345a9f633b680362"
+    },
+    "context": "Two or more distinct native rows on each flank from 50 nm to extent",
+    "extent": 100,
+    "grid": {
+      "angles": [
+        -60,
+        -55,
+        -50,
+        -45,
+        -40,
+        -35,
+        -30,
+        -25,
+        -20,
+        -15,
+        -10,
+        -5,
+        0,
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60
+      ],
+      "assumed": true,
+      "pixel": 5,
+      "slabs": [
+        0,
+        50,
+        80
+      ],
+      "stations": [
+        -100,
+        -90,
+        -80,
+        -70,
+        -60,
+        -50,
+        -40,
+        -30,
+        -20,
+        -10,
+        0,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100
+      ]
+    },
+    "group": {
+      "T05": "T01",
+      "T11": "T01",
+      "T13": "T01",
+      "T17": "T01",
+      "T18": "T01",
+      "T25": "T24",
+      "T26": "T24",
+      "T28": "T28",
+      "T38": "T32",
+      "T39": "T32",
+      "T44": "T40",
+      "T45": "T40",
+      "T46": "T40"
+    },
+    "input_arrays": {
+      "0025": "6426a91dacce87c0c43f2e6309f6bb1b0810e58c9849876b34573e77d9983890-4638x4068-1",
+      "0026": "106641e3d3683d94899ab8ee19aedd7e71f9ea1eb8e191c477a3411edfbe2da8-4638x4068-1",
+      "0027": "572befa7e50d6c619dde868eba4996d491456019f91557208e1f59689a341664-4638x4068-1",
+      "0028": "dad36b4b424300d49996b2b8ef89df1e36428a8decd3677027988ab67521468b-4638x4068-1",
+      "0029": "7af409e6c7381fef3ce9a412f70f18069151cf044addd4ab8f576d346b823adb-4638x4068-1",
+      "0030": "4fc571abba5a6dda7bc11d468d7d630cfc87326dfd9df5cf5fff60bc6d26dcc9-4638x4068-1",
+      "0031": "3e8ffe87577a233c8e7d657d4e055d2c07c43b80c2d2ddd4e8c3bb59970d6fb1-4638x4068-1",
+      "T05": "79add3c74679b9c391161ae226c3ad1022a2b4b055a5f0aa92bdb01ca0ba19dd-2048x2048-1",
+      "T11": "3f45278efdd73edf4f12c36eda934e30c54f3b46647ed6ac2c3cba5197a10bd6-2048x2048-1",
+      "T13": "439a5f8d883009f4d56225fb29e0fb94e80bc5eb144e4d4979020650f6f95720-2048x2048-1",
+      "T17": "cdd886eb2e73bc8c86b4cef11a8f458e862defe108f765b1345f66236b988cb9-2048x2048-1",
+      "T18": "ae43db194797f657517d75632e272560a78fdce6f9de8eafd3183bb8abac1afe-2048x2048-1",
+      "T25": "e9049b53e456f9b463b2b203334fb0072903e0b99cb561ca7ef38705191db977-2048x2048-1",
+      "T26": "90ca33623347c55e5f9d890bc68de67842954c96cdaee9edbda30868c96a70a2-2048x2048-1",
+      "T28": "e9f7ee9e122196677ec9a278b41e32989074b5c878b413ebe74283fa6769a03e-2048x2048-1",
+      "T38": "f7be7115872e246005d1221416244863b625ee4087bb4d07b9a6e1d30b3cf4f2-2048x2048-1",
+      "T39": "4ebb41024e0935cf43883178af5ce645459a49390ac5a33e524c567c365813f3-2048x2048-1",
+      "T44": "f3ad9e2b7c94e63eeadf0cdffe32da32a82d8f9dc106d6b9f9fb0da08cea94f1-2048x2048-1",
+      "T45": "584e8e2b3f204cbb04042b64f1c95d0c6d00a375e71ceb1e9fa78902dc40771c-2048x2048-1",
+      "T46": "a3754c33a4856b2dd58d8abb39e0170b21f467acb46561c3a942ae4d18be3c94-2048x2048-1"
+    },
+    "outcome": "Drawing overlap in central 400 nm on unique native target rows. Empty union undefined",
+    "references": "Unfitted dark contrast, 12 and 60 nm smoothing, upper 7.5 percent. Exclude same TEM group",
+    "refinement": "One native gradient pair per row, 35 nm tolerance. Preserve empty and ambiguous rows",
+    "sampling": "Native rows within 30 nm censored before W or local contrast, prediction at -20 to +20 nm",
+    "search": "Median transverse shift up to 150 nm. Mean absolute edge residual + 50 nm times missing fraction",
+    "sites": "Up to 16 horizontal bands per field, strongest 4 with bilateral support",
+    "step": 70,
+    "version": "INTERPLANE 1",
+    "weighting": "Top 3 distinct parents, exp(-distance/35 nm), fixed before reading projected centre"
+  },
+  "outcomes": {
+    "annotated": 36,
+    "availability": {
+      "geometry": 36,
+      "guided_geometry": 36,
+      "guided_linear": 36,
+      "guided_native": 36,
+      "guided_tem": 36,
+      "image": 36,
+      "linear": 36,
+      "tem": 36
+    },
+    "boundary_truth": null,
+    "cases": [
+      {
+        "changed_pixels": {
+          "guided_geometry": 0,
+          "guided_linear": 0,
+          "guided_native": 0,
+          "guided_tem": 0
+        },
+        "disagreement": 0.13333333333333333,
+        "field": "T05",
+        "group": "T01",
+        "id": "T05-1",
+        "index": 0,
+        "origin": [
+          256,
+          1904
+        ],
+        "scores": {
+          "geometry": {
+            "dice": 0.0,
+            "error": 0.13333333333333333,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 75,
+            "predicted": 10
+          },
+          "guided_geometry": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 75,
+            "predicted": 0
+          },
+          "guided_linear": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 75,
+            "predicted": 0
+          },
+          "guided_native": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 75,
+            "predicted": 0
+          },
+          "guided_tem": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 75,
+            "predicted": 0
+          },
+          "image": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 75,
+            "predicted": 0
+          },
+          "linear": {
+            "dice": 0.0,
+            "error": 0.26666666666666666,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 75,
+            "predicted": 20
+          },
+          "tem": {
+            "dice": 0.0,
+            "error": 0.16,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 75,
+            "predicted": 12
+          }
+        },
+        "supported_edges": 12
+      },
+      {
+        "changed_pixels": {
+          "guided_geometry": 0,
+          "guided_linear": 0,
+          "guided_native": 0,
+          "guided_tem": 0
+        },
+        "disagreement": 0.16,
+        "field": "T05",
+        "group": "T01",
+        "id": "T05-2",
+        "index": 1,
+        "origin": [
+          1418,
+          279
+        ],
+        "scores": {
+          "geometry": {
+            "dice": 0.0,
+            "error": 0.16,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 75,
+            "predicted": 12
+          },
+          "guided_geometry": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 75,
+            "predicted": 0
+          },
+          "guided_linear": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 75,
+            "predicted": 0
+          },
+          "guided_native": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 75,
+            "predicted": 0
+          },
+          "guided_tem": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 75,
+            "predicted": 0
+          },
+          "image": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 75,
+            "predicted": 0
+          },
+          "linear": {
+            "dice": 0.0,
+            "error": 0.26666666666666666,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 75,
+            "predicted": 20
+          },
+          "tem": {
+            "dice": 0.0,
+            "error": 0.09333333333333334,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 75,
+            "predicted": 7
+          }
+        },
+        "supported_edges": 18
+      },
+      {
+        "changed_pixels": {
+          "guided_geometry": 0,
+          "guided_linear": 0,
+          "guided_native": 0,
+          "guided_tem": 0
+        },
+        "disagreement": 0.17333333333333334,
+        "field": "T05",
+        "group": "T01",
+        "id": "T05-3",
+        "index": 2,
+        "origin": [
+          336,
+          1633
+        ],
+        "scores": {
+          "geometry": {
+            "dice": 0.0,
+            "error": 0.17333333333333334,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 75,
+            "predicted": 13
+          },
+          "guided_geometry": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 75,
+            "predicted": 0
+          },
+          "guided_linear": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 75,
+            "predicted": 0
+          },
+          "guided_native": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 75,
+            "predicted": 0
+          },
+          "guided_tem": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 75,
+            "predicted": 0
+          },
+          "image": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 75,
+            "predicted": 0
+          },
+          "linear": {
+            "dice": 0.0,
+            "error": 0.3466666666666667,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 75,
+            "predicted": 26
+          },
+          "tem": {
+            "dice": 0.0,
+            "error": 0.13333333333333333,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 75,
+            "predicted": 10
+          }
+        },
+        "supported_edges": 14
+      },
+      {
+        "changed_pixels": {
+          "guided_geometry": 0,
+          "guided_linear": 0,
+          "guided_native": 0,
+          "guided_tem": 0
+        },
+        "disagreement": 0.16,
+        "field": "T05",
+        "group": "T01",
+        "id": "T05-4",
+        "index": 3,
+        "origin": [
+          1264,
+          2039
+        ],
+        "scores": {
+          "geometry": {
+            "dice": 0.0,
+            "error": 0.16,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 75,
+            "predicted": 12
+          },
+          "guided_geometry": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 75,
+            "predicted": 0
+          },
+          "guided_linear": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 75,
+            "predicted": 0
+          },
+          "guided_native": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 75,
+            "predicted": 0
+          },
+          "guided_tem": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 75,
+            "predicted": 0
+          },
+          "image": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 75,
+            "predicted": 0
+          },
+          "linear": {
+            "dice": 0.0,
+            "error": 0.13333333333333333,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 75,
+            "predicted": 10
+          },
+          "tem": {
+            "dice": 0.0,
+            "error": 0.13333333333333333,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 75,
+            "predicted": 10
+          }
+        },
+        "supported_edges": 13
+      },
+      {
+        "changed_pixels": {
+          "guided_geometry": 0,
+          "guided_linear": 0,
+          "guided_native": 0,
+          "guided_tem": 0
+        },
+        "disagreement": 0.13150684931506848,
+        "field": "T11",
+        "group": "T01",
+        "id": "T11-1",
+        "index": 0,
+        "origin": [
+          576,
+          1357
+        ],
+        "scores": {
+          "geometry": {
+            "dice": 0.0,
+            "error": 0.13150684931506848,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 48
+          },
+          "guided_geometry": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "guided_linear": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "guided_native": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "guided_tem": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "image": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "linear": {
+            "dice": 0.0,
+            "error": 0.19726027397260273,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 72
+          },
+          "tem": {
+            "dice": 0.0,
+            "error": 0.14794520547945206,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 54
+          }
+        },
+        "supported_edges": 20
+      },
+      {
+        "changed_pixels": {
+          "guided_geometry": 0,
+          "guided_linear": 0,
+          "guided_native": 0,
+          "guided_tem": 0
+        },
+        "disagreement": 0.12602739726027398,
+        "field": "T11",
+        "group": "T01",
+        "id": "T11-2",
+        "index": 1,
+        "origin": [
+          312,
+          1090
+        ],
+        "scores": {
+          "geometry": {
+            "dice": 0.0,
+            "error": 0.12602739726027398,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 46
+          },
+          "guided_geometry": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "guided_linear": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "guided_native": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "guided_tem": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "image": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "linear": {
+            "dice": 0.0,
+            "error": 0.1178082191780822,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 43
+          },
+          "tem": {
+            "dice": 0.0,
+            "error": 0.1232876712328767,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 45
+          }
+        },
+        "supported_edges": 21
+      },
+      {
+        "changed_pixels": {
+          "guided_geometry": 0,
+          "guided_linear": 0,
+          "guided_native": 0,
+          "guided_tem": 0
+        },
+        "disagreement": 0.16986301369863013,
+        "field": "T11",
+        "group": "T01",
+        "id": "T11-3",
+        "index": 2,
+        "origin": [
+          499,
+          1224
+        ],
+        "scores": {
+          "geometry": {
+            "dice": 0.0,
+            "error": 0.16986301369863013,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 62
+          },
+          "guided_geometry": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "guided_linear": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "guided_native": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "guided_tem": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "image": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "linear": {
+            "dice": 0.0,
+            "error": 0.2191780821917808,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 80
+          },
+          "tem": {
+            "dice": 0.0,
+            "error": 0.11232876712328767,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 41
+          }
+        },
+        "supported_edges": 19
+      },
+      {
+        "changed_pixels": {
+          "guided_geometry": 0,
+          "guided_linear": 0,
+          "guided_native": 0,
+          "guided_tem": 0
+        },
+        "disagreement": 0.17534246575342466,
+        "field": "T11",
+        "group": "T01",
+        "id": "T11-4",
+        "index": 3,
+        "origin": [
+          970,
+          556
+        ],
+        "scores": {
+          "geometry": {
+            "dice": 0.0,
+            "error": 0.17534246575342466,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 64
+          },
+          "guided_geometry": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "guided_linear": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "guided_native": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "guided_tem": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "image": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "linear": {
+            "dice": 0.0,
+            "error": 0.27671232876712326,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 101
+          },
+          "tem": {
+            "dice": 0.0,
+            "error": 0.1232876712328767,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 45
+          }
+        },
+        "supported_edges": 21
+      },
+      {
+        "changed_pixels": {
+          "guided_geometry": 0,
+          "guided_linear": 0,
+          "guided_native": 0,
+          "guided_tem": 0
+        },
+        "disagreement": 0.1095890410958904,
+        "field": "T13",
+        "group": "T01",
+        "id": "T13-1",
+        "index": 0,
+        "origin": [
+          838,
+          289
+        ],
+        "scores": {},
+        "supported_edges": 21
+      },
+      {
+        "changed_pixels": {
+          "guided_geometry": 0,
+          "guided_linear": 0,
+          "guided_native": 0,
+          "guided_tem": 0
+        },
+        "disagreement": 0.1726027397260274,
+        "field": "T13",
+        "group": "T01",
+        "id": "T13-2",
+        "index": 1,
+        "origin": [
+          683,
+          690
+        ],
+        "scores": {},
+        "supported_edges": 18
+      },
+      {
+        "changed_pixels": {
+          "guided_geometry": 0,
+          "guided_linear": 0,
+          "guided_native": 0,
+          "guided_tem": 0
+        },
+        "disagreement": 0.12876712328767123,
+        "field": "T13",
+        "group": "T01",
+        "id": "T13-3",
+        "index": 2,
+        "origin": [
+          704,
+          422
+        ],
+        "scores": {},
+        "supported_edges": 21
+      },
+      {
+        "changed_pixels": {
+          "guided_geometry": 0,
+          "guided_linear": 0,
+          "guided_native": 0,
+          "guided_tem": 0
+        },
+        "disagreement": 0.13150684931506848,
+        "field": "T13",
+        "group": "T01",
+        "id": "T13-4",
+        "index": 3,
+        "origin": [
+          252,
+          1625
+        ],
+        "scores": {},
+        "supported_edges": 18
+      },
+      {
+        "changed_pixels": {
+          "guided_geometry": 0,
+          "guided_linear": 0,
+          "guided_native": 0,
+          "guided_tem": 0
+        },
+        "disagreement": 0.1411764705882353,
+        "field": "T17",
+        "group": "T01",
+        "id": "T17-1",
+        "index": 0,
+        "origin": [
+          408,
+          167
+        ],
+        "scores": {
+          "geometry": {
+            "dice": 0.0,
+            "error": 0.1411764705882353,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 84
+          },
+          "guided_geometry": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 0
+          },
+          "guided_linear": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 0
+          },
+          "guided_native": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 0
+          },
+          "guided_tem": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 0
+          },
+          "image": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 0
+          },
+          "linear": {
+            "dice": 0.0,
+            "error": 0.2453781512605042,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 146
+          },
+          "tem": {
+            "dice": 0.0,
+            "error": 0.13949579831932774,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 83
+          }
+        },
+        "supported_edges": 19
+      },
+      {
+        "changed_pixels": {
+          "guided_geometry": 0,
+          "guided_linear": 0,
+          "guided_native": 0,
+          "guided_tem": 0
+        },
+        "disagreement": 0.11764705882352941,
+        "field": "T17",
+        "group": "T01",
+        "id": "T17-2",
+        "index": 1,
+        "origin": [
+          971,
+          431
+        ],
+        "scores": {
+          "geometry": {
+            "dice": 0.0,
+            "error": 0.11764705882352941,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 70
+          },
+          "guided_geometry": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 0
+          },
+          "guided_linear": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 0
+          },
+          "guided_native": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 0
+          },
+          "guided_tem": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 0
+          },
+          "image": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 0
+          },
+          "linear": {
+            "dice": 0.0,
+            "error": 0.2773109243697479,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 165
+          },
+          "tem": {
+            "dice": 0.0,
+            "error": 0.11260504201680673,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 67
+          }
+        },
+        "supported_edges": 20
+      },
+      {
+        "changed_pixels": {
+          "guided_geometry": 0,
+          "guided_linear": 0,
+          "guided_native": 0,
+          "guided_tem": 0
+        },
+        "disagreement": 0.16134453781512606,
+        "field": "T17",
+        "group": "T01",
+        "id": "T17-3",
+        "index": 2,
+        "origin": [
+          350,
+          299
+        ],
+        "scores": {
+          "geometry": {
+            "dice": 0.0,
+            "error": 0.16134453781512606,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 96
+          },
+          "guided_geometry": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 0
+          },
+          "guided_linear": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 0
+          },
+          "guided_native": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 0
+          },
+          "guided_tem": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 0
+          },
+          "image": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 0
+          },
+          "linear": {
+            "dice": 0.0,
+            "error": 0.25546218487394956,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 152
+          },
+          "tem": {
+            "dice": 0.0,
+            "error": 0.11596638655462185,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 69
+          }
+        },
+        "supported_edges": 19
+      },
+      {
+        "changed_pixels": {
+          "guided_geometry": 0,
+          "guided_linear": 0,
+          "guided_native": 0,
+          "guided_tem": 0
+        },
+        "disagreement": 0.13781512605042018,
+        "field": "T17",
+        "group": "T01",
+        "id": "T17-4",
+        "index": 3,
+        "origin": [
+          1844,
+          1616
+        ],
+        "scores": {
+          "geometry": {
+            "dice": 0.0,
+            "error": 0.13781512605042018,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 82
+          },
+          "guided_geometry": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 0
+          },
+          "guided_linear": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 0
+          },
+          "guided_native": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 0
+          },
+          "guided_tem": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 0
+          },
+          "image": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 0
+          },
+          "linear": {
+            "dice": 0.0,
+            "error": 0.33949579831932775,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 202
+          },
+          "tem": {
+            "dice": 0.0,
+            "error": 0.11764705882352941,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 70
+          }
+        },
+        "supported_edges": 20
+      },
+      {
+        "changed_pixels": {
+          "guided_geometry": 0,
+          "guided_linear": 0,
+          "guided_native": 0,
+          "guided_tem": 0
+        },
+        "disagreement": 0.12605042016806722,
+        "field": "T18",
+        "group": "T01",
+        "id": "T18-1",
+        "index": 0,
+        "origin": [
+          190,
+          1353
+        ],
+        "scores": {},
+        "supported_edges": 19
+      },
+      {
+        "changed_pixels": {
+          "guided_geometry": 0,
+          "guided_linear": 0,
+          "guided_native": 0,
+          "guided_tem": 0
+        },
+        "disagreement": 0.1411764705882353,
+        "field": "T18",
+        "group": "T01",
+        "id": "T18-2",
+        "index": 1,
+        "origin": [
+          925,
+          167
+        ],
+        "scores": {},
+        "supported_edges": 21
+      },
+      {
+        "changed_pixels": {
+          "guided_geometry": 0,
+          "guided_linear": 0,
+          "guided_native": 0,
+          "guided_tem": 0
+        },
+        "disagreement": 0.10084033613445378,
+        "field": "T18",
+        "group": "T01",
+        "id": "T18-3",
+        "index": 2,
+        "origin": [
+          127,
+          1221
+        ],
+        "scores": {},
+        "supported_edges": 21
+      },
+      {
+        "changed_pixels": {
+          "guided_geometry": 0,
+          "guided_linear": 0,
+          "guided_native": 0,
+          "guided_tem": 0
+        },
+        "disagreement": 0.13949579831932774,
+        "field": "T18",
+        "group": "T01",
+        "id": "T18-4",
+        "index": 3,
+        "origin": [
+          869,
+          36
+        ],
+        "scores": {},
+        "supported_edges": 21
+      },
+      {
+        "changed_pixels": {
+          "guided_geometry": 0,
+          "guided_linear": 0,
+          "guided_native": 69,
+          "guided_tem": 0
+        },
+        "disagreement": 0.5243697478991597,
+        "field": "T25",
+        "group": "T24",
+        "id": "T25-1",
+        "index": 0,
+        "origin": [
+          1697,
+          694
+        ],
+        "scores": {},
+        "supported_edges": 21
+      },
+      {
+        "changed_pixels": {
+          "guided_geometry": 36,
+          "guided_linear": 0,
+          "guided_native": 182,
+          "guided_tem": 79
+        },
+        "disagreement": 0.2504201680672269,
+        "field": "T25",
+        "group": "T24",
+        "id": "T25-2",
+        "index": 1,
+        "origin": [
+          1637,
+          1485
+        ],
+        "scores": {},
+        "supported_edges": 20
+      },
+      {
+        "changed_pixels": {
+          "guided_geometry": 0,
+          "guided_linear": 0,
+          "guided_native": 0,
+          "guided_tem": 0
+        },
+        "disagreement": 0.11092436974789915,
+        "field": "T25",
+        "group": "T24",
+        "id": "T25-3",
+        "index": 2,
+        "origin": [
+          1702,
+          826
+        ],
+        "scores": {},
+        "supported_edges": 18
+      },
+      {
+        "changed_pixels": {
+          "guided_geometry": 0,
+          "guided_linear": 0,
+          "guided_native": 32,
+          "guided_tem": 0
+        },
+        "disagreement": 0.2571428571428571,
+        "field": "T25",
+        "group": "T24",
+        "id": "T25-4",
+        "index": 3,
+        "origin": [
+          1619,
+          1616
+        ],
+        "scores": {},
+        "supported_edges": 19
+      },
+      {
+        "changed_pixels": {
+          "guided_geometry": 0,
+          "guided_linear": 0,
+          "guided_native": 0,
+          "guided_tem": 0
+        },
+        "disagreement": 0.13277310924369748,
+        "field": "T26",
+        "group": "T24",
+        "id": "T26-1",
+        "index": 0,
+        "origin": [
+          1380,
+          958
+        ],
+        "scores": {
+          "geometry": {
+            "dice": 0.0,
+            "error": 0.13277310924369748,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 79
+          },
+          "guided_geometry": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 0
+          },
+          "guided_linear": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 0
+          },
+          "guided_native": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 0
+          },
+          "guided_tem": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 0
+          },
+          "image": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 0
+          },
+          "linear": {
+            "dice": 0.0,
+            "error": 0.3176470588235294,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 189
+          },
+          "tem": {
+            "dice": 0.0,
+            "error": 0.09747899159663866,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 58
+          }
+        },
+        "supported_edges": 20
+      },
+      {
+        "changed_pixels": {
+          "guided_geometry": 0,
+          "guided_linear": 0,
+          "guided_native": 0,
+          "guided_tem": 0
+        },
+        "disagreement": 0.22016806722689075,
+        "field": "T26",
+        "group": "T24",
+        "id": "T26-2",
+        "index": 1,
+        "origin": [
+          1203,
+          1616
+        ],
+        "scores": {
+          "geometry": {
+            "dice": 0.0,
+            "error": 0.3142857142857143,
+            "intersection": 0,
+            "marked": 106,
+            "pixels": 595,
+            "predicted": 81
+          },
+          "guided_geometry": {
+            "dice": 0.6410256410256411,
+            "error": 0.09411764705882353,
+            "intersection": 50,
+            "marked": 106,
+            "pixels": 595,
+            "predicted": 50
+          },
+          "guided_linear": {
+            "dice": 0.6410256410256411,
+            "error": 0.09411764705882353,
+            "intersection": 50,
+            "marked": 106,
+            "pixels": 595,
+            "predicted": 50
+          },
+          "guided_native": {
+            "dice": 0.6410256410256411,
+            "error": 0.09411764705882353,
+            "intersection": 50,
+            "marked": 106,
+            "pixels": 595,
+            "predicted": 50
+          },
+          "guided_tem": {
+            "dice": 0.6410256410256411,
+            "error": 0.09411764705882353,
+            "intersection": 50,
+            "marked": 106,
+            "pixels": 595,
+            "predicted": 50
+          },
+          "image": {
+            "dice": 0.6410256410256411,
+            "error": 0.09411764705882353,
+            "intersection": 50,
+            "marked": 106,
+            "pixels": 595,
+            "predicted": 50
+          },
+          "linear": {
+            "dice": 0.0,
+            "error": 0.39327731092436974,
+            "intersection": 0,
+            "marked": 106,
+            "pixels": 595,
+            "predicted": 128
+          },
+          "tem": {
+            "dice": 0.0,
+            "error": 0.28907563025210087,
+            "intersection": 0,
+            "marked": 106,
+            "pixels": 595,
+            "predicted": 66
+          }
+        },
+        "supported_edges": 20
+      },
+      {
+        "changed_pixels": {
+          "guided_geometry": 0,
+          "guided_linear": 0,
+          "guided_native": 0,
+          "guided_tem": 0
+        },
+        "disagreement": 0.4336134453781513,
+        "field": "T26",
+        "group": "T24",
+        "id": "T26-3",
+        "index": 2,
+        "origin": [
+          964,
+          299
+        ],
+        "scores": {
+          "geometry": {
+            "dice": 0.0,
+            "error": 0.10756302521008404,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 64
+          },
+          "guided_geometry": {
+            "dice": 0.0,
+            "error": 0.32605042016806723,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 194
+          },
+          "guided_linear": {
+            "dice": 0.0,
+            "error": 0.32605042016806723,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 194
+          },
+          "guided_native": {
+            "dice": 0.0,
+            "error": 0.32605042016806723,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 194
+          },
+          "guided_tem": {
+            "dice": 0.0,
+            "error": 0.32605042016806723,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 194
+          },
+          "image": {
+            "dice": 0.0,
+            "error": 0.32605042016806723,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 194
+          },
+          "linear": {
+            "dice": 0.0,
+            "error": 0.12773109243697478,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 76
+          },
+          "tem": {
+            "dice": 0.0,
+            "error": 0.11764705882352941,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 70
+          }
+        },
+        "supported_edges": 19
+      },
+      {
+        "changed_pixels": {
+          "guided_geometry": 0,
+          "guided_linear": 0,
+          "guided_native": 0,
+          "guided_tem": 0
+        },
+        "disagreement": 0.16638655462184873,
+        "field": "T26",
+        "group": "T24",
+        "id": "T26-4",
+        "index": 3,
+        "origin": [
+          1762,
+          431
+        ],
+        "scores": {
+          "geometry": {
+            "dice": 0.6857142857142857,
+            "error": 0.11092436974789915,
+            "intersection": 72,
+            "marked": 135,
+            "pixels": 595,
+            "predicted": 75
+          },
+          "guided_geometry": {
+            "dice": 0.8737864077669902,
+            "error": 0.06554621848739496,
+            "intersection": 135,
+            "marked": 135,
+            "pixels": 595,
+            "predicted": 174
+          },
+          "guided_linear": {
+            "dice": 0.8737864077669902,
+            "error": 0.06554621848739496,
+            "intersection": 135,
+            "marked": 135,
+            "pixels": 595,
+            "predicted": 174
+          },
+          "guided_native": {
+            "dice": 0.8737864077669902,
+            "error": 0.06554621848739496,
+            "intersection": 135,
+            "marked": 135,
+            "pixels": 595,
+            "predicted": 174
+          },
+          "guided_tem": {
+            "dice": 0.8737864077669902,
+            "error": 0.06554621848739496,
+            "intersection": 135,
+            "marked": 135,
+            "pixels": 595,
+            "predicted": 174
+          },
+          "image": {
+            "dice": 0.8737864077669902,
+            "error": 0.06554621848739496,
+            "intersection": 135,
+            "marked": 135,
+            "pixels": 595,
+            "predicted": 174
+          },
+          "linear": {
+            "dice": 0.7647058823529411,
+            "error": 0.10756302521008404,
+            "intersection": 104,
+            "marked": 135,
+            "pixels": 595,
+            "predicted": 137
+          },
+          "tem": {
+            "dice": 0.0,
+            "error": 0.3058823529411765,
+            "intersection": 0,
+            "marked": 135,
+            "pixels": 595,
+            "predicted": 47
+          }
+        },
+        "supported_edges": 21
+      },
+      {
+        "changed_pixels": {
+          "guided_geometry": 0,
+          "guided_linear": 0,
+          "guided_native": 0,
+          "guided_tem": 0
+        },
+        "disagreement": 0.136986301369863,
+        "field": "T28",
+        "group": "T28",
+        "id": "T28-1",
+        "index": 0,
+        "origin": [
+          1099,
+          1625
+        ],
+        "scores": {
+          "geometry": {
+            "dice": 0.0,
+            "error": 0.136986301369863,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 50
+          },
+          "guided_geometry": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "guided_linear": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "guided_native": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "guided_tem": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "image": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "linear": {
+            "dice": 0.0,
+            "error": 0.10136986301369863,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 37
+          },
+          "tem": {
+            "dice": 0.0,
+            "error": 0.13424657534246576,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 49
+          }
+        },
+        "supported_edges": 20
+      },
+      {
+        "changed_pixels": {
+          "guided_geometry": 0,
+          "guided_linear": 0,
+          "guided_native": 0,
+          "guided_tem": 0
+        },
+        "disagreement": 0.12876712328767123,
+        "field": "T28",
+        "group": "T28",
+        "id": "T28-2",
+        "index": 1,
+        "origin": [
+          536,
+          155
+        ],
+        "scores": {
+          "geometry": {
+            "dice": 0.0,
+            "error": 0.12876712328767123,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 47
+          },
+          "guided_geometry": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "guided_linear": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "guided_native": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "guided_tem": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "image": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "linear": {
+            "dice": 0.0,
+            "error": 0.24383561643835616,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 89
+          },
+          "tem": {
+            "dice": 0.0,
+            "error": 0.15342465753424658,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 56
+          }
+        },
+        "supported_edges": 19
+      },
+      {
+        "changed_pixels": {
+          "guided_geometry": 0,
+          "guided_linear": 0,
+          "guided_native": 0,
+          "guided_tem": 0
+        },
+        "disagreement": 0.1232876712328767,
+        "field": "T28",
+        "group": "T28",
+        "id": "T28-3",
+        "index": 2,
+        "origin": [
+          817,
+          1224
+        ],
+        "scores": {
+          "geometry": {
+            "dice": 0.0,
+            "error": 0.1232876712328767,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 45
+          },
+          "guided_geometry": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "guided_linear": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "guided_native": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "guided_tem": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "image": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "linear": {
+            "dice": 0.0,
+            "error": 0.22465753424657534,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 82
+          },
+          "tem": {
+            "dice": 0.0,
+            "error": 0.14520547945205478,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 53
+          }
+        },
+        "supported_edges": 21
+      },
+      {
+        "changed_pixels": {
+          "guided_geometry": 0,
+          "guided_linear": 0,
+          "guided_native": 0,
+          "guided_tem": 0
+        },
+        "disagreement": 0.15616438356164383,
+        "field": "T28",
+        "group": "T28",
+        "id": "T28-4",
+        "index": 3,
+        "origin": [
+          538,
+          289
+        ],
+        "scores": {
+          "geometry": {
+            "dice": 0.0,
+            "error": 0.15616438356164383,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 57
+          },
+          "guided_geometry": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "guided_linear": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "guided_native": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "guided_tem": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "image": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "linear": {
+            "dice": 0.0,
+            "error": 0.2328767123287671,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 85
+          },
+          "tem": {
+            "dice": 0.0,
+            "error": 0.14794520547945206,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 54
+          }
+        },
+        "supported_edges": 20
+      },
+      {
+        "changed_pixels": {
+          "guided_geometry": 112,
+          "guided_linear": 112,
+          "guided_native": 149,
+          "guided_tem": 57
+        },
+        "disagreement": 0.726027397260274,
+        "field": "T38",
+        "group": "T32",
+        "id": "T38-1",
+        "index": 0,
+        "origin": [
+          154,
+          1892
+        ],
+        "scores": {
+          "geometry": {
+            "dice": 0.2956521739130435,
+            "error": 0.2219178082191781,
+            "intersection": 17,
+            "marked": 74,
+            "pixels": 365,
+            "predicted": 41
+          },
+          "guided_geometry": {
+            "dice": 0.373134328358209,
+            "error": 0.4602739726027397,
+            "intersection": 50,
+            "marked": 74,
+            "pixels": 365,
+            "predicted": 194
+          },
+          "guided_linear": {
+            "dice": 0.373134328358209,
+            "error": 0.4602739726027397,
+            "intersection": 50,
+            "marked": 74,
+            "pixels": 365,
+            "predicted": 194
+          },
+          "guided_native": {
+            "dice": 0.33766233766233766,
+            "error": 0.4191780821917808,
+            "intersection": 39,
+            "marked": 74,
+            "pixels": 365,
+            "predicted": 157
+          },
+          "guided_tem": {
+            "dice": 0.3715170278637771,
+            "error": 0.5561643835616439,
+            "intersection": 60,
+            "marked": 74,
+            "pixels": 365,
+            "predicted": 249
+          },
+          "image": {
+            "dice": 0.3894736842105263,
+            "error": 0.6356164383561644,
+            "intersection": 74,
+            "marked": 74,
+            "pixels": 365,
+            "predicted": 306
+          },
+          "linear": {
+            "dice": 0.24074074074074073,
+            "error": 0.22465753424657534,
+            "intersection": 13,
+            "marked": 74,
+            "pixels": 365,
+            "predicted": 34
+          },
+          "tem": {
+            "dice": 0.0,
+            "error": 0.2684931506849315,
+            "intersection": 0,
+            "marked": 74,
+            "pixels": 365,
+            "predicted": 24
+          }
+        },
+        "supported_edges": 17
+      },
+      {
+        "changed_pixels": {
+          "guided_geometry": 0,
+          "guided_linear": 0,
+          "guided_native": 0,
+          "guided_tem": 0
+        },
+        "disagreement": 0.13972602739726028,
+        "field": "T38",
+        "group": "T32",
+        "id": "T38-2",
+        "index": 1,
+        "origin": [
+          1905,
+          1758
+        ],
+        "scores": {
+          "geometry": {
+            "dice": 0.0,
+            "error": 0.13972602739726028,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 51
+          },
+          "guided_geometry": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "guided_linear": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "guided_native": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "guided_tem": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "image": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "linear": {
+            "dice": 0.0,
+            "error": 0.29863013698630136,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 109
+          },
+          "tem": {
+            "dice": 0.0,
+            "error": 0.07397260273972603,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 27
+          }
+        },
+        "supported_edges": 14
+      },
+      {
+        "changed_pixels": {
+          "guided_geometry": 0,
+          "guided_linear": 0,
+          "guided_native": 0,
+          "guided_tem": 0
+        },
+        "disagreement": 0.23835616438356164,
+        "field": "T38",
+        "group": "T32",
+        "id": "T38-3",
+        "index": 2,
+        "origin": [
+          380,
+          1491
+        ],
+        "scores": {
+          "geometry": {
+            "dice": 0.0,
+            "error": 0.1589041095890411,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 58
+          },
+          "guided_geometry": {
+            "dice": 0.0,
+            "error": 0.07945205479452055,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 29
+          },
+          "guided_linear": {
+            "dice": 0.0,
+            "error": 0.07945205479452055,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 29
+          },
+          "guided_native": {
+            "dice": 0.0,
+            "error": 0.07945205479452055,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 29
+          },
+          "guided_tem": {
+            "dice": 0.0,
+            "error": 0.07945205479452055,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 29
+          },
+          "image": {
+            "dice": 0.0,
+            "error": 0.07945205479452055,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 29
+          },
+          "linear": {
+            "dice": 0.0,
+            "error": 0.19452054794520549,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 71
+          },
+          "tem": {
+            "dice": 0.0,
+            "error": 0.07945205479452055,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 29
+          }
+        },
+        "supported_edges": 19
+      },
+      {
+        "changed_pixels": {
+          "guided_geometry": 0,
+          "guided_linear": 0,
+          "guided_native": 0,
+          "guided_tem": 0
+        },
+        "disagreement": 0.0958904109589041,
+        "field": "T38",
+        "group": "T32",
+        "id": "T38-4",
+        "index": 3,
+        "origin": [
+          1795,
+          1625
+        ],
+        "scores": {
+          "geometry": {
+            "dice": 0.0,
+            "error": 0.0958904109589041,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 35
+          },
+          "guided_geometry": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "guided_linear": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "guided_native": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "guided_tem": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "image": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "linear": {
+            "dice": 0.0,
+            "error": 0.44931506849315067,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 164
+          },
+          "tem": {
+            "dice": 0.0,
+            "error": 0.09315068493150686,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 34
+          }
+        },
+        "supported_edges": 17
+      },
+      {
+        "changed_pixels": {
+          "guided_geometry": 0,
+          "guided_linear": 0,
+          "guided_native": 0,
+          "guided_tem": 0
+        },
+        "disagreement": 0.12876712328767123,
+        "field": "T39",
+        "group": "T32",
+        "id": "T39-1",
+        "index": 0,
+        "origin": [
+          774,
+          2025
+        ],
+        "scores": {
+          "geometry": {
+            "dice": 0.0,
+            "error": 0.12876712328767123,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 47
+          },
+          "guided_geometry": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "guided_linear": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "guided_native": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "guided_tem": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "image": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "linear": {
+            "dice": 0.0,
+            "error": 0.2219178082191781,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 81
+          },
+          "tem": {
+            "dice": 0.0,
+            "error": 0.14794520547945206,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 54
+          }
+        },
+        "supported_edges": 15
+      },
+      {
+        "changed_pixels": {
+          "guided_geometry": 0,
+          "guided_linear": 0,
+          "guided_native": 0,
+          "guided_tem": 0
+        },
+        "disagreement": 0.136986301369863,
+        "field": "T39",
+        "group": "T32",
+        "id": "T39-2",
+        "index": 1,
+        "origin": [
+          833,
+          556
+        ],
+        "scores": {
+          "geometry": {
+            "dice": 0.0,
+            "error": 0.136986301369863,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 50
+          },
+          "guided_geometry": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "guided_linear": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "guided_native": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "guided_tem": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "image": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 0
+          },
+          "linear": {
+            "dice": 0.0,
+            "error": 0.3780821917808219,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 138
+          },
+          "tem": {
+            "dice": 0.0,
+            "error": 0.07123287671232877,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 26
+          }
+        },
+        "supported_edges": 12
+      },
+      {
+        "changed_pixels": {
+          "guided_geometry": 0,
+          "guided_linear": 0,
+          "guided_native": 0,
+          "guided_tem": 0
+        },
+        "disagreement": 0.30684931506849317,
+        "field": "T39",
+        "group": "T32",
+        "id": "T39-3",
+        "index": 2,
+        "origin": [
+          187,
+          1090
+        ],
+        "scores": {
+          "geometry": {
+            "dice": 0.0,
+            "error": 0.18904109589041096,
+            "intersection": 0,
+            "marked": 7,
+            "pixels": 365,
+            "predicted": 62
+          },
+          "guided_geometry": {
+            "dice": 0.24561403508771928,
+            "error": 0.1178082191780822,
+            "intersection": 7,
+            "marked": 7,
+            "pixels": 365,
+            "predicted": 50
+          },
+          "guided_linear": {
+            "dice": 0.24561403508771928,
+            "error": 0.1178082191780822,
+            "intersection": 7,
+            "marked": 7,
+            "pixels": 365,
+            "predicted": 50
+          },
+          "guided_native": {
+            "dice": 0.24561403508771928,
+            "error": 0.1178082191780822,
+            "intersection": 7,
+            "marked": 7,
+            "pixels": 365,
+            "predicted": 50
+          },
+          "guided_tem": {
+            "dice": 0.24561403508771928,
+            "error": 0.1178082191780822,
+            "intersection": 7,
+            "marked": 7,
+            "pixels": 365,
+            "predicted": 50
+          },
+          "image": {
+            "dice": 0.24561403508771928,
+            "error": 0.1178082191780822,
+            "intersection": 7,
+            "marked": 7,
+            "pixels": 365,
+            "predicted": 50
+          },
+          "linear": {
+            "dice": 0.0,
+            "error": 0.3232876712328767,
+            "intersection": 0,
+            "marked": 7,
+            "pixels": 365,
+            "predicted": 111
+          },
+          "tem": {
+            "dice": 0.0,
+            "error": 0.15342465753424658,
+            "intersection": 0,
+            "marked": 7,
+            "pixels": 365,
+            "predicted": 49
+          }
+        },
+        "supported_edges": 20
+      },
+      {
+        "changed_pixels": {
+          "guided_geometry": 0,
+          "guided_linear": 0,
+          "guided_native": 0,
+          "guided_tem": 0
+        },
+        "disagreement": 0.1178082191780822,
+        "field": "T39",
+        "group": "T32",
+        "id": "T39-4",
+        "index": 3,
+        "origin": [
+          667,
+          422
+        ],
+        "scores": {
+          "geometry": {
+            "dice": 0.0,
+            "error": 0.1095890410958904,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 40
+          },
+          "guided_geometry": {
+            "dice": 0.0,
+            "error": 0.00821917808219178,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 3
+          },
+          "guided_linear": {
+            "dice": 0.0,
+            "error": 0.00821917808219178,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 3
+          },
+          "guided_native": {
+            "dice": 0.0,
+            "error": 0.00821917808219178,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 3
+          },
+          "guided_tem": {
+            "dice": 0.0,
+            "error": 0.00821917808219178,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 3
+          },
+          "image": {
+            "dice": 0.0,
+            "error": 0.00821917808219178,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 3
+          },
+          "linear": {
+            "dice": 0.0,
+            "error": 0.29863013698630136,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 109
+          },
+          "tem": {
+            "dice": 0.0,
+            "error": 0.1178082191780822,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 365,
+            "predicted": 43
+          }
+        },
+        "supported_edges": 20
+      },
+      {
+        "changed_pixels": {
+          "guided_geometry": 0,
+          "guided_linear": 0,
+          "guided_native": 0,
+          "guided_tem": 0
+        },
+        "disagreement": 0.12436974789915967,
+        "field": "T44",
+        "group": "T40",
+        "id": "T44-1",
+        "index": 0,
+        "origin": [
+          722,
+          1616
+        ],
+        "scores": {
+          "geometry": {
+            "dice": 0.0,
+            "error": 0.12436974789915967,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 74
+          },
+          "guided_geometry": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 0
+          },
+          "guided_linear": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 0
+          },
+          "guided_native": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 0
+          },
+          "guided_tem": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 0
+          },
+          "image": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 0
+          },
+          "linear": {
+            "dice": 0.0,
+            "error": 0.21680672268907564,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 129
+          },
+          "tem": {
+            "dice": 0.0,
+            "error": 0.16638655462184873,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 99
+          }
+        },
+        "supported_edges": 18
+      },
+      {
+        "changed_pixels": {
+          "guided_geometry": 0,
+          "guided_linear": 0,
+          "guided_native": 0,
+          "guided_tem": 0
+        },
+        "disagreement": 0.13109243697478992,
+        "field": "T44",
+        "group": "T40",
+        "id": "T44-2",
+        "index": 1,
+        "origin": [
+          462,
+          1748
+        ],
+        "scores": {
+          "geometry": {
+            "dice": 0.0,
+            "error": 0.13109243697478992,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 78
+          },
+          "guided_geometry": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 0
+          },
+          "guided_linear": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 0
+          },
+          "guided_native": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 0
+          },
+          "guided_tem": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 0
+          },
+          "image": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 0
+          },
+          "linear": {
+            "dice": 0.0,
+            "error": 0.27563025210084036,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 164
+          },
+          "tem": {
+            "dice": 0.0,
+            "error": 0.13949579831932774,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 83
+          }
+        },
+        "supported_edges": 19
+      },
+      {
+        "changed_pixels": {
+          "guided_geometry": 0,
+          "guided_linear": 0,
+          "guided_native": 0,
+          "guided_tem": 0
+        },
+        "disagreement": 0.1411764705882353,
+        "field": "T44",
+        "group": "T40",
+        "id": "T44-3",
+        "index": 2,
+        "origin": [
+          230,
+          431
+        ],
+        "scores": {
+          "geometry": {
+            "dice": 0.0,
+            "error": 0.1411764705882353,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 84
+          },
+          "guided_geometry": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 0
+          },
+          "guided_linear": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 0
+          },
+          "guided_native": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 0
+          },
+          "guided_tem": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 0
+          },
+          "image": {
+            "dice": null,
+            "error": 0.0,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 0
+          },
+          "linear": {
+            "dice": 0.0,
+            "error": 0.35294117647058826,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 210
+          },
+          "tem": {
+            "dice": 0.0,
+            "error": 0.14453781512605043,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 86
+          }
+        },
+        "supported_edges": 20
+      },
+      {
+        "changed_pixels": {
+          "guided_geometry": 0,
+          "guided_linear": 0,
+          "guided_native": 0,
+          "guided_tem": 0
+        },
+        "disagreement": 0.2823529411764706,
+        "field": "T44",
+        "group": "T40",
+        "id": "T44-4",
+        "index": 3,
+        "origin": [
+          459,
+          1880
+        ],
+        "scores": {
+          "geometry": {
+            "dice": 0.0,
+            "error": 0.15126050420168066,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 90
+          },
+          "guided_geometry": {
+            "dice": 0.0,
+            "error": 0.13109243697478992,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 78
+          },
+          "guided_linear": {
+            "dice": 0.0,
+            "error": 0.13109243697478992,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 78
+          },
+          "guided_native": {
+            "dice": 0.0,
+            "error": 0.13109243697478992,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 78
+          },
+          "guided_tem": {
+            "dice": 0.0,
+            "error": 0.13109243697478992,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 78
+          },
+          "image": {
+            "dice": 0.0,
+            "error": 0.13109243697478992,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 78
+          },
+          "linear": {
+            "dice": 0.0,
+            "error": 0.21680672268907564,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 129
+          },
+          "tem": {
+            "dice": 0.0,
+            "error": 0.10084033613445378,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 60
+          }
+        },
+        "supported_edges": 21
+      },
+      {
+        "changed_pixels": {
+          "guided_geometry": 0,
+          "guided_linear": 0,
+          "guided_native": 0,
+          "guided_tem": 0
+        },
+        "disagreement": 0.13277310924369748,
+        "field": "T45",
+        "group": "T40",
+        "id": "T45-1",
+        "index": 0,
+        "origin": [
+          902,
+          2011
+        ],
+        "scores": {},
+        "supported_edges": 18
+      },
+      {
+        "changed_pixels": {
+          "guided_geometry": 0,
+          "guided_linear": 0,
+          "guided_native": 0,
+          "guided_tem": 0
+        },
+        "disagreement": 0.12605042016806722,
+        "field": "T45",
+        "group": "T40",
+        "id": "T45-2",
+        "index": 1,
+        "origin": [
+          304,
+          826
+        ],
+        "scores": {},
+        "supported_edges": 19
+      },
+      {
+        "changed_pixels": {
+          "guided_geometry": 0,
+          "guided_linear": 0,
+          "guided_native": 0,
+          "guided_tem": 0
+        },
+        "disagreement": 0.13445378151260504,
+        "field": "T45",
+        "group": "T40",
+        "id": "T45-3",
+        "index": 2,
+        "origin": [
+          1010,
+          958
+        ],
+        "scores": {},
+        "supported_edges": 20
+      },
+      {
+        "changed_pixels": {
+          "guided_geometry": 0,
+          "guided_linear": 0,
+          "guided_native": 0,
+          "guided_tem": 0
+        },
+        "disagreement": 0.13277310924369748,
+        "field": "T45",
+        "group": "T40",
+        "id": "T45-4",
+        "index": 3,
+        "origin": [
+          1549,
+          1880
+        ],
+        "scores": {},
+        "supported_edges": 14
+      },
+      {
+        "changed_pixels": {
+          "guided_geometry": 0,
+          "guided_linear": 0,
+          "guided_native": 0,
+          "guided_tem": 0
+        },
+        "disagreement": 0.08907563025210084,
+        "field": "T46",
+        "group": "T40",
+        "id": "T46-1",
+        "index": 0,
+        "origin": [
+          235,
+          1221
+        ],
+        "scores": {
+          "geometry": {
+            "dice": 0.0,
+            "error": 0.11428571428571428,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 68
+          },
+          "guided_geometry": {
+            "dice": 0.0,
+            "error": 0.025210084033613446,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 15
+          },
+          "guided_linear": {
+            "dice": 0.0,
+            "error": 0.025210084033613446,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 15
+          },
+          "guided_native": {
+            "dice": 0.0,
+            "error": 0.025210084033613446,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 15
+          },
+          "guided_tem": {
+            "dice": 0.0,
+            "error": 0.025210084033613446,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 15
+          },
+          "image": {
+            "dice": 0.0,
+            "error": 0.025210084033613446,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 15
+          },
+          "linear": {
+            "dice": 0.0,
+            "error": 0.20840336134453782,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 124
+          },
+          "tem": {
+            "dice": 0.0,
+            "error": 0.146218487394958,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 87
+          }
+        },
+        "supported_edges": 20
+      },
+      {
+        "changed_pixels": {
+          "guided_geometry": 0,
+          "guided_linear": 0,
+          "guided_native": 0,
+          "guided_tem": 0
+        },
+        "disagreement": 0.17647058823529413,
+        "field": "T46",
+        "group": "T40",
+        "id": "T46-2",
+        "index": 1,
+        "origin": [
+          225,
+          1089
+        ],
+        "scores": {
+          "geometry": {
+            "dice": 0.0,
+            "error": 0.14789915966386555,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 88
+          },
+          "guided_geometry": {
+            "dice": 0.0,
+            "error": 0.02857142857142857,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 17
+          },
+          "guided_linear": {
+            "dice": 0.0,
+            "error": 0.02857142857142857,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 17
+          },
+          "guided_native": {
+            "dice": 0.0,
+            "error": 0.02857142857142857,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 17
+          },
+          "guided_tem": {
+            "dice": 0.0,
+            "error": 0.02857142857142857,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 17
+          },
+          "image": {
+            "dice": 0.0,
+            "error": 0.02857142857142857,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 17
+          },
+          "linear": {
+            "dice": 0.0,
+            "error": 0.1781512605042017,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 106
+          },
+          "tem": {
+            "dice": 0.0,
+            "error": 0.15630252100840336,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 93
+          }
+        },
+        "supported_edges": 21
+      },
+      {
+        "changed_pixels": {
+          "guided_geometry": 0,
+          "guided_linear": 0,
+          "guided_native": 0,
+          "guided_tem": 0
+        },
+        "disagreement": 0.3865546218487395,
+        "field": "T46",
+        "group": "T40",
+        "id": "T46-3",
+        "index": 2,
+        "origin": [
+          832,
+          694
+        ],
+        "scores": {
+          "geometry": {
+            "dice": 0.0,
+            "error": 0.47394957983193275,
+            "intersection": 0,
+            "marked": 199,
+            "pixels": 595,
+            "predicted": 83
+          },
+          "guided_geometry": {
+            "dice": 0.5260115606936416,
+            "error": 0.27563025210084036,
+            "intersection": 91,
+            "marked": 199,
+            "pixels": 595,
+            "predicted": 147
+          },
+          "guided_linear": {
+            "dice": 0.5260115606936416,
+            "error": 0.27563025210084036,
+            "intersection": 91,
+            "marked": 199,
+            "pixels": 595,
+            "predicted": 147
+          },
+          "guided_native": {
+            "dice": 0.5260115606936416,
+            "error": 0.27563025210084036,
+            "intersection": 91,
+            "marked": 199,
+            "pixels": 595,
+            "predicted": 147
+          },
+          "guided_tem": {
+            "dice": 0.5260115606936416,
+            "error": 0.27563025210084036,
+            "intersection": 91,
+            "marked": 199,
+            "pixels": 595,
+            "predicted": 147
+          },
+          "image": {
+            "dice": 0.5260115606936416,
+            "error": 0.27563025210084036,
+            "intersection": 91,
+            "marked": 199,
+            "pixels": 595,
+            "predicted": 147
+          },
+          "linear": {
+            "dice": 0.0,
+            "error": 0.5680672268907563,
+            "intersection": 0,
+            "marked": 199,
+            "pixels": 595,
+            "predicted": 139
+          },
+          "tem": {
+            "dice": 0.0,
+            "error": 0.4638655462184874,
+            "intersection": 0,
+            "marked": 199,
+            "pixels": 595,
+            "predicted": 77
+          }
+        },
+        "supported_edges": 18
+      },
+      {
+        "changed_pixels": {
+          "guided_geometry": 0,
+          "guided_linear": 0,
+          "guided_native": 0,
+          "guided_tem": 0
+        },
+        "disagreement": 0.2722689075630252,
+        "field": "T46",
+        "group": "T40",
+        "id": "T46-4",
+        "index": 3,
+        "origin": [
+          411,
+          1353
+        ],
+        "scores": {
+          "geometry": {
+            "dice": 0.0,
+            "error": 0.13277310924369748,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 79
+          },
+          "guided_geometry": {
+            "dice": 0.0,
+            "error": 0.16638655462184873,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 99
+          },
+          "guided_linear": {
+            "dice": 0.0,
+            "error": 0.16638655462184873,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 99
+          },
+          "guided_native": {
+            "dice": 0.0,
+            "error": 0.16638655462184873,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 99
+          },
+          "guided_tem": {
+            "dice": 0.0,
+            "error": 0.16638655462184873,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 99
+          },
+          "image": {
+            "dice": 0.0,
+            "error": 0.16638655462184873,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 99
+          },
+          "linear": {
+            "dice": 0.0,
+            "error": 0.24033613445378152,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 143
+          },
+          "tem": {
+            "dice": 0.0,
+            "error": 0.1092436974789916,
+            "intersection": 0,
+            "marked": 0,
+            "pixels": 595,
+            "predicted": 65
+          }
+        },
+        "supported_edges": 19
+      }
+    ],
+    "fields": {
+      "T05": {
+        "geometry": {
+          "dice": 0.0,
+          "error": 0.15666666666666668,
+          "intersection": 0,
+          "marked": 0,
+          "pixels": 300,
+          "predicted": 47
+        },
+        "guided_geometry": {
+          "dice": null,
+          "error": 0.0,
+          "intersection": 0,
+          "marked": 0,
+          "pixels": 300,
+          "predicted": 0
+        },
+        "guided_linear": {
+          "dice": null,
+          "error": 0.0,
+          "intersection": 0,
+          "marked": 0,
+          "pixels": 300,
+          "predicted": 0
+        },
+        "guided_native": {
+          "dice": null,
+          "error": 0.0,
+          "intersection": 0,
+          "marked": 0,
+          "pixels": 300,
+          "predicted": 0
+        },
+        "guided_tem": {
+          "dice": null,
+          "error": 0.0,
+          "intersection": 0,
+          "marked": 0,
+          "pixels": 300,
+          "predicted": 0
+        },
+        "image": {
+          "dice": null,
+          "error": 0.0,
+          "intersection": 0,
+          "marked": 0,
+          "pixels": 300,
+          "predicted": 0
+        },
+        "linear": {
+          "dice": 0.0,
+          "error": 0.25333333333333335,
+          "intersection": 0,
+          "marked": 0,
+          "pixels": 300,
+          "predicted": 76
+        },
+        "tem": {
+          "dice": 0.0,
+          "error": 0.13,
+          "intersection": 0,
+          "marked": 0,
+          "pixels": 300,
+          "predicted": 39
+        }
+      },
+      "T11": {
+        "geometry": {
+          "dice": 0.0,
+          "error": 0.1506849315068493,
+          "intersection": 0,
+          "marked": 0,
+          "pixels": 1460,
+          "predicted": 220
+        },
+        "guided_geometry": {
+          "dice": null,
+          "error": 0.0,
+          "intersection": 0,
+          "marked": 0,
+          "pixels": 1460,
+          "predicted": 0
+        },
+        "guided_linear": {
+          "dice": null,
+          "error": 0.0,
+          "intersection": 0,
+          "marked": 0,
+          "pixels": 1460,
+          "predicted": 0
+        },
+        "guided_native": {
+          "dice": null,
+          "error": 0.0,
+          "intersection": 0,
+          "marked": 0,
+          "pixels": 1460,
+          "predicted": 0
+        },
+        "guided_tem": {
+          "dice": null,
+          "error": 0.0,
+          "intersection": 0,
+          "marked": 0,
+          "pixels": 1460,
+          "predicted": 0
+        },
+        "image": {
+          "dice": null,
+          "error": 0.0,
+          "intersection": 0,
+          "marked": 0,
+          "pixels": 1460,
+          "predicted": 0
+        },
+        "linear": {
+          "dice": 0.0,
+          "error": 0.20273972602739726,
+          "intersection": 0,
+          "marked": 0,
+          "pixels": 1460,
+          "predicted": 296
+        },
+        "tem": {
+          "dice": 0.0,
+          "error": 0.1267123287671233,
+          "intersection": 0,
+          "marked": 0,
+          "pixels": 1460,
+          "predicted": 185
+        }
+      },
+      "T17": {
+        "geometry": {
+          "dice": 0.0,
+          "error": 0.13949579831932774,
+          "intersection": 0,
+          "marked": 0,
+          "pixels": 2380,
+          "predicted": 332
+        },
+        "guided_geometry": {
+          "dice": null,
+          "error": 0.0,
+          "intersection": 0,
+          "marked": 0,
+          "pixels": 2380,
+          "predicted": 0
+        },
+        "guided_linear": {
+          "dice": null,
+          "error": 0.0,
+          "intersection": 0,
+          "marked": 0,
+          "pixels": 2380,
+          "predicted": 0
+        },
+        "guided_native": {
+          "dice": null,
+          "error": 0.0,
+          "intersection": 0,
+          "marked": 0,
+          "pixels": 2380,
+          "predicted": 0
+        },
+        "guided_tem": {
+          "dice": null,
+          "error": 0.0,
+          "intersection": 0,
+          "marked": 0,
+          "pixels": 2380,
+          "predicted": 0
+        },
+        "image": {
+          "dice": null,
+          "error": 0.0,
+          "intersection": 0,
+          "marked": 0,
+          "pixels": 2380,
+          "predicted": 0
+        },
+        "linear": {
+          "dice": 0.0,
+          "error": 0.27941176470588236,
+          "intersection": 0,
+          "marked": 0,
+          "pixels": 2380,
+          "predicted": 665
+        },
+        "tem": {
+          "dice": 0.0,
+          "error": 0.12142857142857143,
+          "intersection": 0,
+          "marked": 0,
+          "pixels": 2380,
+          "predicted": 289
+        }
+      },
+      "T26": {
+        "geometry": {
+          "dice": 0.26666666666666666,
+          "error": 0.16638655462184873,
+          "intersection": 72,
+          "marked": 241,
+          "pixels": 2380,
+          "predicted": 299
+        },
+        "guided_geometry": {
+          "dice": 0.5614567526555387,
+          "error": 0.12142857142857143,
+          "intersection": 185,
+          "marked": 241,
+          "pixels": 2380,
+          "predicted": 418
+        },
+        "guided_linear": {
+          "dice": 0.5614567526555387,
+          "error": 0.12142857142857143,
+          "intersection": 185,
+          "marked": 241,
+          "pixels": 2380,
+          "predicted": 418
+        },
+        "guided_native": {
+          "dice": 0.5614567526555387,
+          "error": 0.12142857142857143,
+          "intersection": 185,
+          "marked": 241,
+          "pixels": 2380,
+          "predicted": 418
+        },
+        "guided_tem": {
+          "dice": 0.5614567526555387,
+          "error": 0.12142857142857143,
+          "intersection": 185,
+          "marked": 241,
+          "pixels": 2380,
+          "predicted": 418
+        },
+        "image": {
+          "dice": 0.5614567526555387,
+          "error": 0.12142857142857143,
+          "intersection": 185,
+          "marked": 241,
+          "pixels": 2380,
+          "predicted": 418
+        },
+        "linear": {
+          "dice": 0.2697795071335927,
+          "error": 0.2365546218487395,
+          "intersection": 104,
+          "marked": 241,
+          "pixels": 2380,
+          "predicted": 530
+        },
+        "tem": {
+          "dice": 0.0,
+          "error": 0.20252100840336135,
+          "intersection": 0,
+          "marked": 241,
+          "pixels": 2380,
+          "predicted": 241
+        }
+      },
+      "T28": {
+        "geometry": {
+          "dice": 0.0,
+          "error": 0.1363013698630137,
+          "intersection": 0,
+          "marked": 0,
+          "pixels": 1460,
+          "predicted": 199
+        },
+        "guided_geometry": {
+          "dice": null,
+          "error": 0.0,
+          "intersection": 0,
+          "marked": 0,
+          "pixels": 1460,
+          "predicted": 0
+        },
+        "guided_linear": {
+          "dice": null,
+          "error": 0.0,
+          "intersection": 0,
+          "marked": 0,
+          "pixels": 1460,
+          "predicted": 0
+        },
+        "guided_native": {
+          "dice": null,
+          "error": 0.0,
+          "intersection": 0,
+          "marked": 0,
+          "pixels": 1460,
+          "predicted": 0
+        },
+        "guided_tem": {
+          "dice": null,
+          "error": 0.0,
+          "intersection": 0,
+          "marked": 0,
+          "pixels": 1460,
+          "predicted": 0
+        },
+        "image": {
+          "dice": null,
+          "error": 0.0,
+          "intersection": 0,
+          "marked": 0,
+          "pixels": 1460,
+          "predicted": 0
+        },
+        "linear": {
+          "dice": 0.0,
+          "error": 0.20068493150684932,
+          "intersection": 0,
+          "marked": 0,
+          "pixels": 1460,
+          "predicted": 293
+        },
+        "tem": {
+          "dice": 0.0,
+          "error": 0.14520547945205478,
+          "intersection": 0,
+          "marked": 0,
+          "pixels": 1460,
+          "predicted": 212
+        }
+      },
+      "T38": {
+        "geometry": {
+          "dice": 0.13127413127413126,
+          "error": 0.1541095890410959,
+          "intersection": 17,
+          "marked": 74,
+          "pixels": 1460,
+          "predicted": 185
+        },
+        "guided_geometry": {
+          "dice": 0.3367003367003367,
+          "error": 0.13493150684931507,
+          "intersection": 50,
+          "marked": 74,
+          "pixels": 1460,
+          "predicted": 223
+        },
+        "guided_linear": {
+          "dice": 0.3367003367003367,
+          "error": 0.13493150684931507,
+          "intersection": 50,
+          "marked": 74,
+          "pixels": 1460,
+          "predicted": 223
+        },
+        "guided_native": {
+          "dice": 0.3,
+          "error": 0.12465753424657534,
+          "intersection": 39,
+          "marked": 74,
+          "pixels": 1460,
+          "predicted": 186
+        },
+        "guided_tem": {
+          "dice": 0.3409090909090909,
+          "error": 0.1589041095890411,
+          "intersection": 60,
+          "marked": 74,
+          "pixels": 1460,
+          "predicted": 278
+        },
+        "image": {
+          "dice": 0.36185819070904646,
+          "error": 0.17876712328767122,
+          "intersection": 74,
+          "marked": 74,
+          "pixels": 1460,
+          "predicted": 335
+        },
+        "linear": {
+          "dice": 0.05752212389380531,
+          "error": 0.29178082191780824,
+          "intersection": 13,
+          "marked": 74,
+          "pixels": 1460,
+          "predicted": 378
+        },
+        "tem": {
+          "dice": 0.0,
+          "error": 0.12876712328767123,
+          "intersection": 0,
+          "marked": 74,
+          "pixels": 1460,
+          "predicted": 114
+        }
+      },
+      "T39": {
+        "geometry": {
+          "dice": 0.0,
+          "error": 0.1410958904109589,
+          "intersection": 0,
+          "marked": 7,
+          "pixels": 1460,
+          "predicted": 199
+        },
+        "guided_geometry": {
+          "dice": 0.23333333333333334,
+          "error": 0.031506849315068496,
+          "intersection": 7,
+          "marked": 7,
+          "pixels": 1460,
+          "predicted": 53
+        },
+        "guided_linear": {
+          "dice": 0.23333333333333334,
+          "error": 0.031506849315068496,
+          "intersection": 7,
+          "marked": 7,
+          "pixels": 1460,
+          "predicted": 53
+        },
+        "guided_native": {
+          "dice": 0.23333333333333334,
+          "error": 0.031506849315068496,
+          "intersection": 7,
+          "marked": 7,
+          "pixels": 1460,
+          "predicted": 53
+        },
+        "guided_tem": {
+          "dice": 0.23333333333333334,
+          "error": 0.031506849315068496,
+          "intersection": 7,
+          "marked": 7,
+          "pixels": 1460,
+          "predicted": 53
+        },
+        "image": {
+          "dice": 0.23333333333333334,
+          "error": 0.031506849315068496,
+          "intersection": 7,
+          "marked": 7,
+          "pixels": 1460,
+          "predicted": 53
+        },
+        "linear": {
+          "dice": 0.0,
+          "error": 0.30547945205479454,
+          "intersection": 0,
+          "marked": 7,
+          "pixels": 1460,
+          "predicted": 439
+        },
+        "tem": {
+          "dice": 0.0,
+          "error": 0.1226027397260274,
+          "intersection": 0,
+          "marked": 7,
+          "pixels": 1460,
+          "predicted": 172
+        }
+      },
+      "T44": {
+        "geometry": {
+          "dice": 0.0,
+          "error": 0.1369747899159664,
+          "intersection": 0,
+          "marked": 0,
+          "pixels": 2380,
+          "predicted": 326
+        },
+        "guided_geometry": {
+          "dice": 0.0,
+          "error": 0.03277310924369748,
+          "intersection": 0,
+          "marked": 0,
+          "pixels": 2380,
+          "predicted": 78
+        },
+        "guided_linear": {
+          "dice": 0.0,
+          "error": 0.03277310924369748,
+          "intersection": 0,
+          "marked": 0,
+          "pixels": 2380,
+          "predicted": 78
+        },
+        "guided_native": {
+          "dice": 0.0,
+          "error": 0.03277310924369748,
+          "intersection": 0,
+          "marked": 0,
+          "pixels": 2380,
+          "predicted": 78
+        },
+        "guided_tem": {
+          "dice": 0.0,
+          "error": 0.03277310924369748,
+          "intersection": 0,
+          "marked": 0,
+          "pixels": 2380,
+          "predicted": 78
+        },
+        "image": {
+          "dice": 0.0,
+          "error": 0.03277310924369748,
+          "intersection": 0,
+          "marked": 0,
+          "pixels": 2380,
+          "predicted": 78
+        },
+        "linear": {
+          "dice": 0.0,
+          "error": 0.26554621848739496,
+          "intersection": 0,
+          "marked": 0,
+          "pixels": 2380,
+          "predicted": 632
+        },
+        "tem": {
+          "dice": 0.0,
+          "error": 0.13781512605042018,
+          "intersection": 0,
+          "marked": 0,
+          "pixels": 2380,
+          "predicted": 328
+        }
+      },
+      "T46": {
+        "geometry": {
+          "dice": 0.0,
+          "error": 0.21722689075630253,
+          "intersection": 0,
+          "marked": 199,
+          "pixels": 2380,
+          "predicted": 318
+        },
+        "guided_geometry": {
+          "dice": 0.38155136268343814,
+          "error": 0.12394957983193278,
+          "intersection": 91,
+          "marked": 199,
+          "pixels": 2380,
+          "predicted": 278
+        },
+        "guided_linear": {
+          "dice": 0.38155136268343814,
+          "error": 0.12394957983193278,
+          "intersection": 91,
+          "marked": 199,
+          "pixels": 2380,
+          "predicted": 278
+        },
+        "guided_native": {
+          "dice": 0.38155136268343814,
+          "error": 0.12394957983193278,
+          "intersection": 91,
+          "marked": 199,
+          "pixels": 2380,
+          "predicted": 278
+        },
+        "guided_tem": {
+          "dice": 0.38155136268343814,
+          "error": 0.12394957983193278,
+          "intersection": 91,
+          "marked": 199,
+          "pixels": 2380,
+          "predicted": 278
+        },
+        "image": {
+          "dice": 0.38155136268343814,
+          "error": 0.12394957983193278,
+          "intersection": 91,
+          "marked": 199,
+          "pixels": 2380,
+          "predicted": 278
+        },
+        "linear": {
+          "dice": 0.0,
+          "error": 0.2987394957983193,
+          "intersection": 0,
+          "marked": 199,
+          "pixels": 2380,
+          "predicted": 512
+        },
+        "tem": {
+          "dice": 0.0,
+          "error": 0.21890756302521008,
+          "intersection": 0,
+          "marked": 199,
+          "pixels": 2380,
+          "predicted": 322
+        }
+      }
+    },
+    "gap_truth": null,
+    "geometry_vs": {
+      "image": {
+        "higher_error": 33,
+        "lower_error": 3,
+        "mean_error_reduction": -0.10116858311056537,
+        "tied": 0
+      },
+      "linear": {
+        "higher_error": 4,
+        "lower_error": 32,
+        "mean_error_reduction": 0.103925320508721,
+        "tied": 0
+      },
+      "tem": {
+        "higher_error": 22,
+        "lower_error": 14,
+        "mean_error_reduction": -0.0072202823290655645,
+        "tied": 0
+      }
+    },
+    "marked_sites": 5,
+    "mean_region_dice": {
+      "geometry": 0.06646074646074646,
+      "guided_geometry": 0.34574975633803096,
+      "guided_linear": 0.34574975633803096,
+      "guided_native": 0.33963303355464153,
+      "guided_tem": 0.34645121537282336,
+      "image": 0.3499427320061492,
+      "linear": 0.05970811381609907,
+      "tem": 0.0
+    },
+    "paired": 36,
+    "region_dice": {
+      "T01": {
+        "geometry": 0.0,
+        "guided_geometry": null,
+        "guided_linear": null,
+        "guided_native": null,
+        "guided_tem": null,
+        "image": null,
+        "linear": 0.0,
+        "tem": 0.0
+      },
+      "T24": {
+        "geometry": 0.26666666666666666,
+        "guided_geometry": 0.5614567526555387,
+        "guided_linear": 0.5614567526555387,
+        "guided_native": 0.5614567526555387,
+        "guided_tem": 0.5614567526555387,
+        "image": 0.5614567526555387,
+        "linear": 0.2697795071335927,
+        "tem": 0.0
+      },
+      "T28": {
+        "geometry": 0.0,
+        "guided_geometry": null,
+        "guided_linear": null,
+        "guided_native": null,
+        "guided_tem": null,
+        "image": null,
+        "linear": 0.0,
+        "tem": 0.0
+      },
+      "T32": {
+        "geometry": 0.06563706563706563,
+        "guided_geometry": 0.28501683501683506,
+        "guided_linear": 0.28501683501683506,
+        "guided_native": 0.26666666666666666,
+        "guided_tem": 0.2871212121212121,
+        "image": 0.29759576202118987,
+        "linear": 0.028761061946902654,
+        "tem": 0.0
+      },
+      "T40": {
+        "geometry": 0.0,
+        "guided_geometry": 0.19077568134171907,
+        "guided_linear": 0.19077568134171907,
+        "guided_native": 0.19077568134171907,
+        "guided_tem": 0.19077568134171907,
+        "image": 0.19077568134171907,
+        "linear": 0.0,
+        "tem": 0.0
+      }
+    },
+    "serial": {
+      "0031": {
+        "dice": 0.04873674601864841,
+        "error": 0.0782106305781448,
+        "intersection": 37801,
+        "marked": 136179,
+        "pixels": 18867384,
+        "predicted": 1415053
+      }
+    },
+    "total": 52
+  },
+  "events": [
+    {
+      "seq": 1,
+      "phase": "plan",
+      "name": "",
+      "created": 1797527220.6955354,
+      "hash": "5d64e02f93b86b3139bc960a1eb3964c5006a8b1a0336a72a9ccf850cb94ecea"
+    },
+    {
+      "seq": 2,
+      "phase": "serial",
+      "name": "",
+      "created": 1797527259.507621,
+      "hash": "466d5afce819ce3275cdf55422d6ae99fef8f49e1a8cb00c88aef5fc64507711"
+    },
+    {
+      "seq": 3,
+      "phase": "prediction",
+      "name": "T05",
+      "created": 1797527285.892299,
+      "hash": "bcfb4805ccb7eba25da4cb374401093cae0ecb2f7ab293e3a3ef6a4149d41d2b"
+    },
+    {
+      "seq": 4,
+      "phase": "prediction",
+      "name": "T11",
+      "created": 1797527288.7262487,
+      "hash": "124aaf2388e8573c2a19b4c4d6051d13c4c12ad742161706d1c46fec5ffd1193"
+    },
+    {
+      "seq": 5,
+      "phase": "prediction",
+      "name": "T13",
+      "created": 1797527291.4335022,
+      "hash": "d6f2747f7e360d1769cf7aa586f2db77f08d7f39c5072a8ea08b3c6a91140931"
+    },
+    {
+      "seq": 6,
+      "phase": "prediction",
+      "name": "T17",
+      "created": 1797527294.8288627,
+      "hash": "0ef7cfd0ef9cc16603c0766824034011f65b1c6ef7703c8127a37a9b13fbabe4"
+    },
+    {
+      "seq": 7,
+      "phase": "prediction",
+      "name": "T18",
+      "created": 1797527298.2516298,
+      "hash": "920276f4da53717f2f96f415c3d3e6b50c3d51b3fb55967ca013faf2662a7087"
+    },
+    {
+      "seq": 8,
+      "phase": "prediction",
+      "name": "T25",
+      "created": 1797527301.3840284,
+      "hash": "88412c271e98c460a5fab01b88a4daa09e63b155fa0de8fdd375f1535d923ef9"
+    },
+    {
+      "seq": 9,
+      "phase": "prediction",
+      "name": "T26",
+      "created": 1797527304.518122,
+      "hash": "7e61820781f50d5fb67ffba9160129aa1d041f2fec7ce798915fd58554eed275"
+    },
+    {
+      "seq": 10,
+      "phase": "prediction",
+      "name": "T28",
+      "created": 1797527307.216096,
+      "hash": "d5221db94f2677f146fb5e4c8515fab5c1d956e844bd2a61f6d570186d25e6f7"
+    },
+    {
+      "seq": 11,
+      "phase": "prediction",
+      "name": "T38",
+      "created": 1797527310.0827131,
+      "hash": "ff9e797342930c7f9fb127b33b9d062889cb9b7115a4172f0bafd2fdca51d924"
+    },
+    {
+      "seq": 12,
+      "phase": "prediction",
+      "name": "T39",
+      "created": 1797527313.2200832,
+      "hash": "35d8f3a700f5d4a986033a45211a2ef09bf9a825f88eb680a8fe00e86f136aab"
+    },
+    {
+      "seq": 13,
+      "phase": "prediction",
+      "name": "T44",
+      "created": 1797527316.3853242,
+      "hash": "bf7fcad0cb950328a166e15b37fd63c259d9998ceb92a51e2ea10e38dce3ebaa"
+    },
+    {
+      "seq": 14,
+      "phase": "prediction",
+      "name": "T45",
+      "created": 1797527319.542974,
+      "hash": "5c3255e436d5e44b64b12a61d179b4b892f7d7b82876c0d5010f7e68acd258bf"
+    },
+    {
+      "seq": 15,
+      "phase": "prediction",
+      "name": "T46",
+      "created": 1797527322.5654006,
+      "hash": "b61b0c15afeb876c41b050250569b35afc7605bba842c0dbf622b50eaccb315f"
+    },
+    {
+      "seq": 16,
+      "phase": "locked",
+      "name": "",
+      "created": 1797527322.604576,
+      "hash": "5429714d56f2c9f07d612fbc7d0f62bad0af11313492e545094bee98f4c5842a"
+    },
+    {
+      "seq": 17,
+      "phase": "reveal",
+      "name": "T05-1",
+      "created": 1797527322.8786812,
+      "hash": "61aafaac27a1eb97be35f3bcfc70e4696d21d9a382358a22c144683ae5435e0c"
+    },
+    {
+      "seq": 18,
+      "phase": "reveal",
+      "name": "T05-2",
+      "created": 1797527322.9109278,
+      "hash": "87a5234d23d51d9945a743d86568d321b44eb77e92f370d3e974afb8571c2cfb"
+    },
+    {
+      "seq": 19,
+      "phase": "reveal",
+      "name": "T05-3",
+      "created": 1797527322.9591238,
+      "hash": "db37dd81520efc686b43de852196c6cc600ea86bcc748cec1f487ca74f51bdba"
+    },
+    {
+      "seq": 20,
+      "phase": "reveal",
+      "name": "T05-4",
+      "created": 1797527323.0003507,
+      "hash": "62ec8b039af3a64bfbcd251f01917d0834ae3cb4d6818d0d5ecf924d3137a6f1"
+    },
+    {
+      "seq": 21,
+      "phase": "reveal",
+      "name": "T11-1",
+      "created": 1797527323.2919974,
+      "hash": "8b8b08e3cb46d1ac12bd93ec3268c7866ce6dc68960a192b843ee6078118db0c"
+    },
+    {
+      "seq": 22,
+      "phase": "reveal",
+      "name": "T11-2",
+      "created": 1797527323.3249037,
+      "hash": "ef36ec228c023dac6223a39aa9456a201787cc218456d0057e1aef8097b03fae"
+    },
+    {
+      "seq": 23,
+      "phase": "reveal",
+      "name": "T11-3",
+      "created": 1797527323.374283,
+      "hash": "74e9358279f5d81a403ad2e1663fd8411963ba63e41ee809765139f31bf5bbe7"
+    },
+    {
+      "seq": 24,
+      "phase": "reveal",
+      "name": "T11-4",
+      "created": 1797527323.4402473,
+      "hash": "1ed4265318ba03b6c8397adc128c9f6d9d02aa5584f509b4aab1fbabb09cefc0"
+    },
+    {
+      "seq": 25,
+      "phase": "reveal",
+      "name": "T13-1",
+      "created": 1797527323.6835203,
+      "hash": "1871e4e97a65a6f38e9e2e51a540a9c42b43a17b2d5a3890920b48efad177142"
+    },
+    {
+      "seq": 26,
+      "phase": "reveal",
+      "name": "T13-2",
+      "created": 1797527323.7407534,
+      "hash": "9b0bfa4fd4d414be60f6dcc1ce4d4474ec816fa4776a0bb16d5d40872a8edee6"
+    },
+    {
+      "seq": 27,
+      "phase": "reveal",
+      "name": "T13-3",
+      "created": 1797527323.8008533,
+      "hash": "49a8a0363d0b208a5275c919179f2fa48259019ff0c24bb814c3d8e69cfbcb79"
+    },
+    {
+      "seq": 28,
+      "phase": "reveal",
+      "name": "T13-4",
+      "created": 1797527323.8483498,
+      "hash": "751d7fb3d4c8d904951e88d92121313e157f4a5012436787f3acedf2294eea5a"
+    },
+    {
+      "seq": 29,
+      "phase": "reveal",
+      "name": "T17-1",
+      "created": 1797527324.1399074,
+      "hash": "db35de3653c39b44b1a7244ed2a32fd485326d9b136a868ecb170e2b2f6ac6c6"
+    },
+    {
+      "seq": 30,
+      "phase": "reveal",
+      "name": "T17-2",
+      "created": 1797527324.2092578,
+      "hash": "bc19915cdd1a57289fdc16fa11346a581865081dcb9c2c0999e1c12ef3f667b0"
+    },
+    {
+      "seq": 31,
+      "phase": "reveal",
+      "name": "T17-3",
+      "created": 1797527324.2490816,
+      "hash": "7ece661868461633a906d5483b3d6a942b3e7afdbcf46caa6f73eae0fb6a93b1"
+    },
+    {
+      "seq": 32,
+      "phase": "reveal",
+      "name": "T17-4",
+      "created": 1797527324.2960136,
+      "hash": "49cd864292dc3a6f5a846c67f44d3feca9ee655e2be0f8ed0115603fc91f1fc1"
+    },
+    {
+      "seq": 33,
+      "phase": "reveal",
+      "name": "T18-1",
+      "created": 1797527324.613883,
+      "hash": "020f0b2debd24be8511b0eab12be1d7d2bc1b63de42f0702497f42f2720eded1"
+    },
+    {
+      "seq": 34,
+      "phase": "reveal",
+      "name": "T18-2",
+      "created": 1797527324.67354,
+      "hash": "9732ba092494e3df5f26002bccc1912c395895752885400cfde9ba07bc1e5cba"
+    },
+    {
+      "seq": 35,
+      "phase": "reveal",
+      "name": "T18-3",
+      "created": 1797527324.7029622,
+      "hash": "df923a1e55f69bea51e2d1105b5e4ba623e6db94accea983472d57f390cf6e4e"
+    },
+    {
+      "seq": 36,
+      "phase": "reveal",
+      "name": "T18-4",
+      "created": 1797527324.7380555,
+      "hash": "463e26e076ed1d2b82350e90cc45c894a3b7bc52a3810cffe8ab0bd6de2329a7"
+    },
+    {
+      "seq": 37,
+      "phase": "reveal",
+      "name": "T25-1",
+      "created": 1797527324.9345498,
+      "hash": "fc40b04f3cae8c0a6386424b7c5891ff11c4af88d3c42ae483584c72d5d46d31"
+    },
+    {
+      "seq": 38,
+      "phase": "reveal",
+      "name": "T25-2",
+      "created": 1797527325.0064282,
+      "hash": "e1921e2512faee32e4fbcef3eb345b61c7a19654d022a04a527001525f969966"
+    },
+    {
+      "seq": 39,
+      "phase": "reveal",
+      "name": "T25-3",
+      "created": 1797527325.0717838,
+      "hash": "1466ff0d950625696266138b9371c5ddb412ca057fe08b4f03d2f8fd00fb3e99"
+    },
+    {
+      "seq": 40,
+      "phase": "reveal",
+      "name": "T25-4",
+      "created": 1797527325.1203187,
+      "hash": "7d1d7563e1b6b995a1faa15a0756ba0da352e2ed7ccf56b911e7cd37870d1648"
+    },
+    {
+      "seq": 41,
+      "phase": "reveal",
+      "name": "T26-1",
+      "created": 1797527325.4098282,
+      "hash": "107ba7b6bf0641eabb9562e91c1c585943302818ca1b28afc527849b9f3ede0c"
+    },
+    {
+      "seq": 42,
+      "phase": "reveal",
+      "name": "T26-2",
+      "created": 1797527325.4479585,
+      "hash": "2963c0556828d871aebf5e80df32ce5effc97cccc26387a3020d68a072499c68"
+    },
+    {
+      "seq": 43,
+      "phase": "reveal",
+      "name": "T26-3",
+      "created": 1797527325.487415,
+      "hash": "2a858072f655cd576af07cd755bcd16af9c9f2aace4f3089d41abd53b91f21e6"
+    },
+    {
+      "seq": 44,
+      "phase": "reveal",
+      "name": "T26-4",
+      "created": 1797527325.5221,
+      "hash": "48b26a09b3e02c93dea2a587cb338b0115bf558b408035ddee619d1f1b172d6a"
+    },
+    {
+      "seq": 45,
+      "phase": "reveal",
+      "name": "T28-1",
+      "created": 1797527325.7636046,
+      "hash": "3a3747b5562daf7877525705e5c4bd3aba7403b0b4c477cf1b2f55fd4ca74ad7"
+    },
+    {
+      "seq": 46,
+      "phase": "reveal",
+      "name": "T28-2",
+      "created": 1797527325.8028543,
+      "hash": "541ef58911062bed638e947c6f032234076c41c8993b5d5f65ffb9e10983fa0a"
+    },
+    {
+      "seq": 47,
+      "phase": "reveal",
+      "name": "T28-3",
+      "created": 1797527325.842453,
+      "hash": "b03d8981d76bfbc9a6ebbb2c40f996e5a935c61f29e11bce5a3552976f38ea54"
+    },
+    {
+      "seq": 48,
+      "phase": "reveal",
+      "name": "T28-4",
+      "created": 1797527325.8858118,
+      "hash": "29ecf0f41d431da360d38895de9fadd48f0d37f7efe1e3ed79cb8d2412b43f92"
+    },
+    {
+      "seq": 49,
+      "phase": "reveal",
+      "name": "T38-1",
+      "created": 1797527326.1556933,
+      "hash": "90ed6276a7cc3f0d6cdc1c1f189637372b15885026fc8b21091f8ba6542ab7c0"
+    },
+    {
+      "seq": 50,
+      "phase": "reveal",
+      "name": "T38-2",
+      "created": 1797527326.2028427,
+      "hash": "d8597cf68d3d6c5817b8e137e216f3f787d1f578c18853ca18bcae3ae848acbb"
+    },
+    {
+      "seq": 51,
+      "phase": "reveal",
+      "name": "T38-3",
+      "created": 1797527326.277905,
+      "hash": "98a60172b8d02efbcaecbced0f5ea7e178b4a92d725599528d689febb606582c"
+    },
+    {
+      "seq": 52,
+      "phase": "reveal",
+      "name": "T38-4",
+      "created": 1797527326.3413453,
+      "hash": "1c291216db8dad37aa4f6c2fd13197ca21f0b1ea4dbe2edad8800701ea61a0b7"
+    },
+    {
+      "seq": 53,
+      "phase": "reveal",
+      "name": "T39-1",
+      "created": 1797527326.5791335,
+      "hash": "2b030b99fd5702a3e44d3002603ed509412769765fd5f1c8e5be55892da5893c"
+    },
+    {
+      "seq": 54,
+      "phase": "reveal",
+      "name": "T39-2",
+      "created": 1797527326.6208408,
+      "hash": "2ff66d6c2a425cc86067aeaac2a795b9f1dda9c4ae4fb2c864dc4eb00ca4db17"
+    },
+    {
+      "seq": 55,
+      "phase": "reveal",
+      "name": "T39-3",
+      "created": 1797527326.6788127,
+      "hash": "04e9f12c141471efc4b8fce70f3630565127a286924f45b1ed2079895caa8a7e"
+    },
+    {
+      "seq": 56,
+      "phase": "reveal",
+      "name": "T39-4",
+      "created": 1797527326.7484026,
+      "hash": "400fcbb960d89346a736ebec753cdf3f5ba9664194f6e37cc6b18fc47dd05b04"
+    },
+    {
+      "seq": 57,
+      "phase": "reveal",
+      "name": "T44-1",
+      "created": 1797527327.0043817,
+      "hash": "42589d0ed8edd4b2013436db100ff6ca1ac5220e7b9126f6ce77e52c7a0e2ffe"
+    },
+    {
+      "seq": 58,
+      "phase": "reveal",
+      "name": "T44-2",
+      "created": 1797527327.0454426,
+      "hash": "89abe6b644088b219e98fa7174a380cf2beccb0800da093732deecf17b256bf9"
+    },
+    {
+      "seq": 59,
+      "phase": "reveal",
+      "name": "T44-3",
+      "created": 1797527327.0816202,
+      "hash": "d9390043df91edfa13047fc531874a6f112b0c6fb6e8d24212fe595db7d21f8c"
+    },
+    {
+      "seq": 60,
+      "phase": "reveal",
+      "name": "T44-4",
+      "created": 1797527327.1199248,
+      "hash": "afa8115501f6224bb10fbfb76944a4b0775e8385b773e2beaf1b2d094a19a33c"
+    },
+    {
+      "seq": 61,
+      "phase": "reveal",
+      "name": "T45-1",
+      "created": 1797527327.4096897,
+      "hash": "413dc174dc46947dfd0905b0e2e636b4e46f5770a61ee849f6d2c5f7f2a290b3"
+    },
+    {
+      "seq": 62,
+      "phase": "reveal",
+      "name": "T45-2",
+      "created": 1797527327.479105,
+      "hash": "33ffe4adaa607c331cea194df3a33acd9886ac58a138d4667b37f214902a9c05"
+    },
+    {
+      "seq": 63,
+      "phase": "reveal",
+      "name": "T45-3",
+      "created": 1797527327.5136151,
+      "hash": "b2e51612ede8bc3314de2b71b2795a9a650647db7335cde42546b0949113f518"
+    },
+    {
+      "seq": 64,
+      "phase": "reveal",
+      "name": "T45-4",
+      "created": 1797527327.5552325,
+      "hash": "76985047cef86e973c508ae8a8400854fd94735623e08690de5b455b14be0a96"
+    },
+    {
+      "seq": 65,
+      "phase": "reveal",
+      "name": "T46-1",
+      "created": 1797527327.791216,
+      "hash": "4a23e34873bd6903c2aeb6d6141fbe1ca8f95ef9bd094580431a1a47b535f498"
+    },
+    {
+      "seq": 66,
+      "phase": "reveal",
+      "name": "T46-2",
+      "created": 1797527327.8288364,
+      "hash": "7f01c11c9a1a6bc87315fa5192bc7f5f0f4c742318046678451a8a8e7124d70d"
+    },
+    {
+      "seq": 67,
+      "phase": "reveal",
+      "name": "T46-3",
+      "created": 1797527327.8685887,
+      "hash": "1053b2019bef57842b121a3b16edb5e764e41050c578b73af578adcf0c6b7556"
+    },
+    {
+      "seq": 68,
+      "phase": "reveal",
+      "name": "T46-4",
+      "created": 1797527327.928387,
+      "hash": "30b6aedde99c8e8b11b73b10c7eee1b1329394fbe5c62c3ebfff5714aea769dd"
+    },
+    {
+      "seq": 69,
+      "phase": "completed",
+      "name": "",
+      "created": 1797527328.0972009,
+      "hash": "fac090c440621043778f725ab7ac59646346893ab33e9d1181623415f2fc41e2"
+    },
+    {
+      "seq": 139,
+      "phase": "serial_audit",
+      "name": "",
+      "created": 1797527862.6740794,
+      "hash": "9a49f1e5e5204b5d0eb8efc0ce35a0aace27ac4f4f5d0bdd1c0fa5c0b1d1cce6"
+    }
+  ],
+  "pooled": {
+    "geometry": {
+      "dice": 0.0672713529856387,
+      "error": 0.15759897828863345,
+      "predicted": 2125,
+      "marked": 521,
+      "pixels": 15660,
+      "intersection": 89
+    },
+    "guided_geometry": {
+      "dice": 0.42393380012730747,
+      "error": 0.05779054916985951,
+      "predicted": 1050,
+      "marked": 521,
+      "pixels": 15660,
+      "intersection": 333
+    },
+    "guided_linear": {
+      "dice": 0.42393380012730747,
+      "error": 0.05779054916985951,
+      "predicted": 1050,
+      "marked": 521,
+      "pixels": 15660,
+      "intersection": 333
+    },
+    "guided_native": {
+      "dice": 0.4198174706649283,
+      "error": 0.05683269476372925,
+      "predicted": 1013,
+      "marked": 521,
+      "pixels": 15660,
+      "intersection": 322
+    },
+    "guided_tem": {
+      "dice": 0.4218942189421894,
+      "error": 0.06002554278416347,
+      "predicted": 1105,
+      "marked": 521,
+      "pixels": 15660,
+      "intersection": 343
+    },
+    "image": {
+      "dice": 0.42424242424242425,
+      "error": 0.061877394636015326,
+      "predicted": 1162,
+      "marked": 521,
+      "pixels": 15660,
+      "intersection": 357
+    },
+    "linear": {
+      "dice": 0.05389221556886228,
+      "error": 0.26232439335887614,
+      "predicted": 3821,
+      "marked": 521,
+      "pixels": 15660,
+      "intersection": 117
+    },
+    "tem": {
+      "dice": 0.0,
+      "error": 0.15472541507024265,
+      "predicted": 1902,
+      "marked": 521,
+      "pixels": 15660,
+      "intersection": 0
+    }
+  },
+  "face_audit": {
+    "0031": {
+      "patches": [
+        {
+          "central_contacts": 0,
+          "marked": 0,
+          "name": "S01",
+          "overlap": 0,
+          "predicted": 0,
+          "tracked": false
+        },
+        {
+          "central_contacts": 0,
+          "marked": 1309,
+          "name": "S02",
+          "overlap": 0,
+          "predicted": 1539,
+          "tracked": true
+        },
+        {
+          "central_contacts": 0,
+          "marked": 0,
+          "name": "S03",
+          "overlap": 0,
+          "predicted": 1090,
+          "tracked": true
+        },
+        {
+          "central_contacts": 0,
+          "marked": 1373,
+          "name": "S04",
+          "overlap": 0,
+          "predicted": 250,
+          "tracked": true
+        },
+        {
+          "central_contacts": 0,
+          "marked": 0,
+          "name": "S05",
+          "overlap": 0,
+          "predicted": 0,
+          "tracked": false
+        },
+        {
+          "central_contacts": 0,
+          "marked": 1586,
+          "name": "S06",
+          "overlap": 0,
+          "predicted": 1901,
+          "tracked": true
+        }
+      ],
+      "used_for_selection": false
+    }
+  },
+  "same_sites_and_2D_controls": true,
+  "packets": {
+    "T05": {
+      "packet": "7280b494ce6812900a2b70deece4e456c003b90c9012578084bc1cd8d90ef9c0",
+      "site_selection": "W excluding T01",
+      "locked": "bcfb4805ccb7eba25da4cb374401093cae0ecb2f7ab293e3a3ef6a4149d41d2b"
+    },
+    "T11": {
+      "packet": "f3f7a01b2837396cb7e213351a0621f94d962fbb74fcd20ec50a3098de0a1e18",
+      "site_selection": "W excluding T01",
+      "locked": "124aaf2388e8573c2a19b4c4d6051d13c4c12ad742161706d1c46fec5ffd1193"
+    },
+    "T13": {
+      "packet": "c8804834a53dd20379ea874582a09c58458a5abee12311b1be4781fe99ad4596",
+      "site_selection": "W excluding T01",
+      "locked": "d6f2747f7e360d1769cf7aa586f2db77f08d7f39c5072a8ea08b3c6a91140931"
+    },
+    "T17": {
+      "packet": "42fb539e9fb8cbf49a1c72a96d8f5bd11e25390016b42052b6774cc9b70889bb",
+      "site_selection": "W excluding T01",
+      "locked": "0ef7cfd0ef9cc16603c0766824034011f65b1c6ef7703c8127a37a9b13fbabe4"
+    },
+    "T18": {
+      "packet": "f1229d126a872dea297fbfb6c983cc08bd90c5544ebc64df56cf3ad647702bc5",
+      "site_selection": "W excluding T01",
+      "locked": "920276f4da53717f2f96f415c3d3e6b50c3d51b3fb55967ca013faf2662a7087"
+    },
+    "T25": {
+      "packet": "5aa7dbba4aec012fd8f19968600a76f0bb11d963c773db9c33af4c3344933e93",
+      "site_selection": "W excluding T24",
+      "locked": "88412c271e98c460a5fab01b88a4daa09e63b155fa0de8fdd375f1535d923ef9"
+    },
+    "T26": {
+      "packet": "e066d78d7a37fbf3c05766551ef815c2df559cf0b65c84e0a1816d1b12c0a4c6",
+      "site_selection": "W excluding T24",
+      "locked": "7e61820781f50d5fb67ffba9160129aa1d041f2fec7ce798915fd58554eed275"
+    },
+    "T28": {
+      "packet": "c7d43b1024155e80d88473699fb6ffa25e65f3a249ffe7d0da5ed976a9c72aa0",
+      "site_selection": "W excluding T28",
+      "locked": "d5221db94f2677f146fb5e4c8515fab5c1d956e844bd2a61f6d570186d25e6f7"
+    },
+    "T38": {
+      "packet": "0110a8ea7f0ea0903252dbf6d7e9c26acbc88fa2bbb1f5914932a51e4dc6b50c",
+      "site_selection": "W excluding T32",
+      "locked": "ff9e797342930c7f9fb127b33b9d062889cb9b7115a4172f0bafd2fdca51d924"
+    },
+    "T39": {
+      "packet": "ff3d38a54a3400ca2939f9fc62c456cf5ab577f2e8df924f1bdf7ad6f708323e",
+      "site_selection": "W excluding T32",
+      "locked": "35d8f3a700f5d4a986033a45211a2ef09bf9a825f88eb680a8fe00e86f136aab"
+    },
+    "T44": {
+      "packet": "f6f604fe031d7e27dbe5aba888369ffc7e75ee6f0a0b5eaa1858fa04a2330516",
+      "site_selection": "W excluding T40",
+      "locked": "bf7fcad0cb950328a166e15b37fd63c259d9998ceb92a51e2ea10e38dce3ebaa"
+    },
+    "T45": {
+      "packet": "fb0ca756b0c669a17d3fb6d870af6cad17599c0a05935739d6867f37a0abec9d",
+      "site_selection": "W excluding T40",
+      "locked": "5c3255e436d5e44b64b12a61d179b4b892f7d7b82876c0d5010f7e68acd258bf"
+    },
+    "T46": {
+      "packet": "82c56d0708caca402307ae3133188950649981dc4f105d77cc7404ac4fd15a3b",
+      "site_selection": "W excluding T40",
+      "locked": "b61b0c15afeb876c41b050250569b35afc7605bba842c0dbf622b50eaccb315f"
+    }
+  },
+  "serial": {
+    "86855831439b4503e3b701d2ebf0e7744ffb7d53f714c81032a64d5aa4eff02c": {
+      "name": "S01",
+      "product": "24270ee53bac7108ec9b21fb7a80d17cd8d8f8ed37e721f85caf595de88c8eac",
+      "tracked": [
+        "0025",
+        "0026",
+        "0027",
+        "0028",
+        "0029",
+        "0030"
+      ]
+    },
+    "1d4125939f0384e4d5347a925211e0a4977085c5ab60f39b3d29c17e9af7f789": {
+      "name": "S02",
+      "product": "e09eeece4bc7b7173c40503c7f61ceca41107ca3f54c053eeb9511403b093b2b",
+      "tracked": [
+        "0025",
+        "0026",
+        "0027",
+        "0028",
+        "0029",
+        "0030",
+        "0031"
+      ]
+    },
+    "2cc7d2a6cdf32086a6091c3d5a75a0ea597416c6704028bcbaee027801f3e3b7": {
+      "name": "S03",
+      "product": "28adffd5d3e83266eab16ca6464137abbbc360972e3bfd41c6554d0c1a117e09",
+      "tracked": [
+        "0025",
+        "0026",
+        "0027",
+        "0028",
+        "0029",
+        "0030",
+        "0031"
+      ]
+    },
+    "67ba1ca87e8d9f6c9fca038ea3144fdcff3d8e57ff70daae3094746eee6d6012": {
+      "name": "S04",
+      "product": "ce9f1c1c8c1f6874549fec7314665518e6829d6fefce317360aceb5d40227ada",
+      "tracked": [
+        "0025",
+        "0026",
+        "0027",
+        "0028",
+        "0029",
+        "0030",
+        "0031"
+      ]
+    },
+    "ae55c88ac1e14eeca5c42fb9632d20ed7ce26ea220227efcd8247d4adfe2658f": {
+      "name": "S05",
+      "product": "c3407fc26827d3cda57a3aa05a7c485f51f77be61d1a463a89d83fcc8b007c61",
+      "tracked": [
+        "0025",
+        "0026",
+        "0027",
+        "0028",
+        "0029"
+      ]
+    },
+    "59d585e82301c7fb28bcd1c6042f10db69158f3a3a468cb2860d2c0761a504b9": {
+      "name": "S06",
+      "product": "2beb8d81e582026e9481ecb05999e372f575d26938a124bb66bdf90a73147900",
+      "tracked": [
+        "0025",
+        "0026",
+        "0027",
+        "0028",
+        "0029",
+        "0030",
+        "0031"
+      ]
+    }
+  },
+  "archive": {
+    "name": "evidence-fe6bf521-70cb-46d5-8cd3-721ff23631f4.zip",
+    "bytes": 203599355,
+    "sha256": "22a5428fd45dfc67eff3516cda6fb7f456a8d96d3cacb328a6088b9cfcc7895f"
+  }
+}
