@@ -15,6 +15,22 @@ def identities(name):
     return sorted(PLANS.glob('*/implementations/*/'+name+'.json'))
 
 
+def test_deployed_objectives_report_both_omission_denominators():
+    from statistics import mean
+    from nomad_harness.data import GROUPS, MARKED
+    data = research()
+    for area in data['areas']:
+        for t in area['threads']:
+            d = t.get('registration',{}).get('design',{})
+            if d.get('operator')!='fixed-loss' or 'outcome' not in t:
+                continue
+            r = t['outcome']['results']
+            difference = {f:v['extra'][r['candidate']]-v['extra'][r['control']] for f,v in r['fields'].items()}
+            assert t['omissions']['field_mean']==mean(difference.values())
+            assert t['omissions']['region_mean']==mean(
+                mean(v for f,v in difference.items() if MARKED[f]['group']==g) for g in GROUPS)
+
+
 def test_real_scoped_checkpoints_reproduce_reference_layout_and_bytes():
     import hashlib
     import io

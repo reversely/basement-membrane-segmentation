@@ -2,7 +2,20 @@
 
 17 December 2026, Toronto
 
-**[Five-region score table](../progress/five-region.md)** · The nonlinear
+**[Five-region score table](../progress/five-region.md)** · The
+[centerline penalty](../progress/threads/loss-five-nonlinear-head-layout.md)
+reached **46.78% Dice**, 50.59% precision and 52.29% recall. It gained
+3.191 Dice points over the archive (7.32% relative) and 0.986 over
+zero-weight tanh (2.15% relative). Relative to tanh it shortened the
+longest missed stretch by 148.17 nm with equal region weights. Much of
+the change came from T39 (−1,041.39 nm). T40 lost 0.719 Dice points.
+Overall ten-slot retrieval fell 2.22 points despite higher faint-site
+reach and route preference. The [investigator](../progress/cycles/model-investigations/implementations/five-nonlinear-head/report.json)
+proposed a count-matched foreground control. Its 158.48 nm estimate
+weights all nine fields equally. The five-region estimate weights
+the mean within each region equally.
+
+The nonlinear
 classifier reached **45.79% Dice** with 50.18% precision and 50.24% recall.
 It beat archived overlap by 2.205 points (5.06% relative), a local
 refit by 2.187 and the same architecture without the tanh activation
@@ -54,7 +67,8 @@ hypothesis that upweights the weakest quarter of training skeleton sites.
 The [result](../progress/threads/loss-five-encoder-depth.md) is **44.69%**
 Dice, up 1.108 points from the archive and down 0.592 points (−1.31%
 relative) from the middle-block parent. Only T28 improved against the
-parent. Mean omissions fell by 69.94 nm, but the decrease in Dice rejects
+parent. Mean omissions fell by 48.81 nm with equal region weights
+(69.94 nm with equal field weights). The decrease in Dice rejects
 the overall hypothesis.
 
 The [skeleton penalty](../progress/threads/loss-five-nonlinear-head.md)
@@ -64,7 +78,8 @@ The isolated protocol requires C-order tensors. The trained input
 matrix is transposed. Restoring the trained layout from each reference
 reproduced all five zero-weight checkpoints byte for byte. A separate
 [registered comparison](../progress/threads/loss-five-nonlinear-head-layout.md)
-reuses those ten fits and recalibrates both arms. The original attempts
+reused those ten fits, recalibrated both arms and exactly reproduced
+the unchanged predictions on all nine images and both grids. The original attempts
 and computing cost remain in the [transport record](../progress/experiments/loss-five-nonlinear-head-layout/transport.json).
 
 **[CoFi and automatic prompts](../progress/maps/prompting.md)** now have

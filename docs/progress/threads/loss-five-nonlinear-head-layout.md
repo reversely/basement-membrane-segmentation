@@ -2,7 +2,7 @@
 
 [Research map](../research-map.md) · Classifier and optimization · [Open in the dashboard](http://127.0.0.1:8765/research?area=classifier&thread=loss-five-nonlinear-head-layout)
 
-**Registered** · Decode all ten committed heads with their original parameter layout.
+**Supported** · 46.78% Dice across all five studied regions. +3.191 pp against archived overlap (+7.32% relative). Precision +5.945 pp, recall +1.550 pp. Dice increased in 4 of five regions. +0.986 pp against zero weight (+2.15% relative). Longest omission against zero weight · -148.17 nm with equal region weights. The simple mean across nine fields is -158.48 nm. Negative changes mean shorter omissions.
 
 ## What would distinguish the explanations?
 
@@ -10,11 +10,55 @@ Direct centerline supervision should shorten mean omissions and improve faint re
 
 Pair unit-weight tanh with zero-weight tanh using identical clean inputs, folds, seeds, initialization, features, sampling, AdamW updates, grids, calibration and decision rules. Retain the fresh logistic refit with full-batch logistic loss and require L-BFGS convergence. Preserve both architectures.
 
-[Trial protocol](../experiments/loss-five-nonlinear-head-layout/protocol.md) · [Matched inputs](../experiments/loss-five-nonlinear-head-layout/registration.json)
+## Paired results
+
+Fields are averaged within regions. Each region then has equal weight. Relative change divides the Dice difference by the parent mean. Wins count positive regional Dice differences. The repeated training draws use the same fields.
+
+| Comparison | Scope | Parent Dice | New Dice | Change | Relative | Precision Δ | Recall Δ | Wins |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| overlap-penalty vs original-archive | Fixed · Five regions | 41.04% | 46.78% | +5.74 pp | +13.98% | +10.52 pp | +2.12 pp | 5/5 |
+| overlap-penalty vs original-linear | Fixed · Five regions | 41.07% | 46.78% | +5.70 pp | +13.88% | +10.47 pp | +2.09 pp | 5/5 |
+| overlap-penalty vs original-parent | Fixed · Five regions | 44.10% | 46.78% | +2.68 pp | +6.07% | +3.55 pp | +3.18 pp | 5/5 |
+| overlap-penalty vs original-penalty | Fixed · Five regions | 44.98% | 46.78% | +1.79 pp | +3.99% | +3.07 pp | +0.69 pp | 5/5 |
+| overlap-penalty vs original-unchanged | Fixed · Five regions | 44.10% | 46.78% | +2.68 pp | +6.07% | +3.55 pp | +3.18 pp | 5/5 |
+| overlap-penalty vs overlap-linear | Fixed · Five regions | 43.60% | 46.78% | +3.17 pp | +7.28% | +5.88 pp | +1.58 pp | 4/5 |
+| overlap-penalty vs overlap-parent | Fixed · Five regions | 45.79% | 46.78% | +0.99 pp | +2.15% | +0.40 pp | +2.05 pp | 4/5 |
+| overlap-penalty vs overlap-unchanged | Fixed · Five regions | 45.79% | 46.78% | +0.99 pp | +2.15% | +0.40 pp | +2.05 pp | 4/5 |
+| overlap-penalty vs overlap-archive | Fixed · Five regions | 43.59% | 46.78% | +3.19 pp | +7.32% | +5.94 pp | +1.55 pp | 4/5 |
+
+### Did the same change help review?
+
+| Comparison | Scope | Recovery Δ | Faint reach Δ | Route preference Δ | Ten-slot retrieval Δ |
+| --- | --- | --- | --- | --- | --- |
+| overlap-penalty vs original-archive | Fixed · Five regions | +8.99 pp | +8.82 pp | +2.14 pp | +13.97 pp |
+| overlap-penalty vs original-linear | Fixed · Five regions | +8.96 pp | +8.84 pp | +2.07 pp | +11.11 pp |
+| overlap-penalty vs original-parent | Fixed · Five regions | +4.22 pp | +5.90 pp | +1.31 pp | +1.09 pp |
+| overlap-penalty vs original-penalty | Fixed · Five regions | +1.99 pp | +3.51 pp | -1.78 pp | +11.94 pp |
+| overlap-penalty vs original-unchanged | Fixed · Five regions | +4.22 pp | +5.90 pp | +1.31 pp | +1.09 pp |
+| overlap-penalty vs overlap-linear | Fixed · Five regions | +5.41 pp | +2.71 pp | +2.66 pp | +12.18 pp |
+| overlap-penalty vs overlap-parent | Fixed · Five regions | +1.99 pp | +1.20 pp | +1.22 pp | -2.22 pp |
+| overlap-penalty vs overlap-unchanged | Fixed · Five regions | +1.99 pp | +1.20 pp | +1.22 pp | -2.22 pp |
+| overlap-penalty vs overlap-archive | Fixed · Five regions | +5.53 pp | +2.66 pp | +2.66 pp | +14.68 pp |
+
+[Trial protocol](../experiments/loss-five-nonlinear-head-layout/protocol.md) · [Matched inputs](../experiments/loss-five-nonlinear-head-layout/registration.json) · [Measurements](../experiments/loss-five-nonlinear-head-layout/results.json)
+
+## Observed outcomes
+
+Changes against the zero-weight training control. Longest omission against zero weight · -148.17 nm with equal region weights. The simple mean across nine fields is -158.48 nm. Negative changes mean shorter omissions.
+
+| Region | Dice vs zero weight | Precision | Recall | Longest miss |
+| --- | --- | --- | --- | --- |
+| T01 | +0.600 pp | +1.736 pp | -1.903 pp | -87.04 nm |
+| T24 | +1.005 pp | -1.557 pp | +4.013 pp | -9.95 nm |
+| T28 | +3.008 pp | -0.292 pp | +3.802 pp | -132.53 nm |
+| T32 | +1.035 pp | +0.042 pp | +5.660 pp | -549.18 nm |
+| T40 | -0.719 pp | +2.081 pp | -1.297 pp | +37.85 nm |
+
+[Source records](../experiments/loss-five-nonlinear-head-layout/results.json)
 
 ## Next decision
 
-Verify both grids before the common five-region evaluation.
+Compare the existing unit-weight skeleton penalty with a unit-weight penalty applied to an equal number of uniformly sampled foreground pixels per drawing, using existing training masks. Predefine mean omission change as the primary mechanistic endpoint and retain Dice, F, P and Q10 as secondary outcomes.
 
 [Screened literature and proposals](../literature/classifier/README.md) · [Screening decisions](../literature/classifier/screening.json)
 
@@ -31,6 +75,18 @@ Raw parent logits did not reproduce on T11.
 2026-12-17 · 07:19 UTC · Controlled inference · [Full entry](../cycles/journal.md#model-investigations-layout-five-nonlinear-head)
 
 Decode all ten committed heads with their original parameter layout.
+
+### Result · Reward coverage of each complete training centerline
+
+2026-12-17 · 07:42 UTC · Measured result · [Full entry](../cycles/journal.md#model-investigations-outcome-five-nonlinear-head)
+
+46.78% Dice across all five studied regions. +3.191 pp against archived overlap (+7.32% relative). Precision +5.945 pp, recall +1.550 pp. Dice increased in 4 of five regions. +0.986 pp against zero weight (+2.15% relative). Longest omission against zero weight · -148.17 nm with equal region weights. The simple mean across nine fields is -158.48 nm. Negative changes mean shorter omissions.
+
+### Reward coverage of each complete training centerline · supported
+
+2026-12-17 · 07:42 UTC · Investigator · [Full entry](../cycles/journal.md#model-investigations-review-five-nonlinear-head)
+
+Longest omission against zero weight · -148.17 nm with equal region weights. The simple mean across nine fields is -158.48 nm. Negative changes mean shorter omissions.
 
 ## Related questions
 

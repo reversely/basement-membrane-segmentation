@@ -7,9 +7,12 @@ checks ask which stretches were missed and whether review positions are useful.
 
 **[Five-region results](docs/progress/five-region.md)** · Overlapping encoder tiles
 raised equal-region Dice from **41.04% to 43.59%** on the nine original images.
-A nonlinear classifier on the overlapping grid reached **45.79%**. It gained
-2.21 points over archived overlap and 0.58 over its matched identity control.
-Precision rose 5.54 points and recall fell 0.51 points against the archive.
+A nonlinear classifier reached **45.79%**. Adding a [training penalty for missed
+centerlines](docs/progress/threads/loss-five-nonlinear-head-layout.md)
+raised Dice to **46.78%**, a gain of 3.19 percentage points over archived
+overlap and 0.99 over the unchanged classifier. Precision reached 50.59%
+and recall reached 52.29%. Four regions improved. T40 lost 0.72 Dice points
+and ten-slot retrieval fell 2.22 points overall against the classifier.
 This is an exploratory comparison on previously studied tissue. An external
 ranking and the adaptive procedure's final score are both unknown.
 
@@ -67,6 +70,7 @@ from scientific findings. [Next work](docs/handoff/NEXT.md) lists open requireme
 | Fixed overlap comparison on all five groups | 41.04% to 43.59% | Same frozen heads. Precision rose 4.58 points and recall rose 0.57 points |
 | Course weighting on overlap | 43.59% to 44.20% | Four regions improved. Route preference fell 1.68 points |
 | Nonlinear classifier on overlap | 43.59% to 45.79% | Four regions improved. T40 lost 0.57 points. The longest missed stretch grew in six images |
+| Centerline penalty with the same classifier | 45.79% to 46.78% | Against zero weight, mean longest omission fell by 148.17 nm with equal region weights. It grew in three fields |
 | Locked adaptive procedure | No released score | Five search decisions remain outstanding |
 
 W uses local image statistics. E uses the frozen DINOv2 encoder. W+E combines

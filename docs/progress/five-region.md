@@ -1,6 +1,6 @@
 # Five regions, nine marked lung images
 
-**45.79% Dice** for [overlap-tanh](threads/five-nonlinear-head.md), +2.21 pp (+5.06% relative) over archived overlap. Precision changed by +5.54 pp, recall by -0.51 pp. 4 of 5 regions improved.
+**46.78% Dice** for [overlap-penalty](threads/loss-five-nonlinear-head-layout.md), +3.19 pp (+7.32% relative) over archived overlap. Precision changed by +5.94 pp, recall by +1.55 pp. 4 of 5 regions improved.
 
 [Research map](research-map.md) · [Controller journal](cycles/journal.md) · [Original and overlap reference](../../artifacts/reports/overlap01/report.md)
 
@@ -12,6 +12,7 @@ The leading candidate must improve on archived overlap and every registered matc
 
 | Candidate | Dice | vs archive | Relative | Precision | Recall | Regions improved | All controls beaten |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| [Skeleton recall · overlap-penalty](threads/loss-five-nonlinear-head-layout.md) | 46.78% | +3.19 pp | +7.32% | 50.59% | 52.29% | 4/5 | Yes |
 | [overlap-tanh](threads/five-nonlinear-head.md) | 45.79% | +2.21 pp | +5.06% | 50.18% | 50.24% | 4/5 | Yes |
 | [overlap-middle](threads/five-encoder-depth.md) | 45.29% | +1.70 pp | +3.90% | 48.80% | 52.49% | 4/5 | Yes |
 | [Weakest quarter · overlap-penalty](threads/loss-five-encoder-depth.md) | 44.69% | +1.11 pp | +2.54% | 47.62% | 53.54% | 3/5 | No |
@@ -24,6 +25,7 @@ Changes below use archived overlap on the same fields. Recovery measures coverag
 
 | Arm | Recovery | Faint reach | Route preference | Ten-slot retrieval | Placement error (nm) |
 | --- | --- | --- | --- | --- | --- |
+| Skeleton recall · overlap-penalty | +5.53 pp | +2.66 pp | +2.66 pp | +14.68 pp | -3.47 |
 | overlap-tanh | +3.55 pp | +1.46 pp | +1.44 pp | +16.90 pp | -3.54 |
 | overlap-middle | +4.59 pp | +3.23 pp | +1.43 pp | +10.71 pp | -0.34 |
 | Weakest quarter · overlap-penalty | +6.11 pp | +5.66 pp | +0.65 pp | +4.74 pp | -1.78 |
@@ -210,3 +212,40 @@ Targeted positive gradients should shorten omissions and improve faint reach, es
 Positive omission changes mean longer missed stretches along the drawing. The microscope scale converts lengths to nanometres. These values do not measure membrane thickness.
 
 **Next question** · Compare the weakest-quarter loss with a uniformly random quarter of annotated skeleton pixels at coefficient one. This isolates whether difficulty-based selection adds value beyond increased positive weighting. Retain the zero-weight parent and fresh refit as references.
+
+## Skeleton recall · overlap-penalty
+
+2026-12-17 07:42:20 UTC · Primary candidate · [Protocol](experiments/loss-five-nonlinear-head-layout/protocol.md) · [All scores](experiments/loss-five-nonlinear-head-layout/results.json)
+
+Direct centerline supervision should shorten mean omissions and improve faint reach and route preference.
+
+| Control | Control Dice | Dice gain | Relative | Precision change | Recall change | Wins |
+| --- | --- | --- | --- | --- | --- | --- |
+| overlap-archive | 43.59% | +3.19 pp | +7.32% | +5.94 pp | +1.55 pp | 4 |
+| overlap-linear | 43.60% | +3.17 pp | +7.28% | +5.88 pp | +1.58 pp | 4 |
+| overlap-parent | 45.79% | +0.99 pp | +2.15% | +0.40 pp | +2.05 pp | 4 |
+| overlap-unchanged | 45.79% | +0.99 pp | +2.15% | +0.40 pp | +2.05 pp | 4 |
+
+| Region | Archive | Candidate | Dice change | Precision change | Recall change |
+| --- | --- | --- | --- | --- | --- |
+| T01 | 31.31% | 35.19% | +3.88 pp | +6.48 pp | -2.40 pp |
+| T24 | 57.92% | 63.35% | +5.42 pp | -0.47 pp | +11.65 pp |
+| T28 | 49.66% | 55.25% | +5.59 pp | +6.27 pp | +4.88 pp |
+| T32 | 33.29% | 35.64% | +2.35 pp | +1.96 pp | +1.93 pp |
+| T40 | 45.75% | 44.47% | -1.28 pp | +15.48 pp | -8.32 pp |
+
+| Field | Region | Archive | Candidate | Dice change | Precision | Recall | Longest omission change (nm) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| T05 | T01 | 19.10% | 23.84% | +4.74 pp | 18.13% | 34.83% | -74.7 |
+| T11 | T01 | 48.27% | 50.33% | +2.05 pp | 43.11% | 60.44% | +66.9 |
+| T17 | T01 | 26.55% | 31.39% | +4.84 pp | 35.94% | 27.87% | -426.6 |
+| T26 | T24 | 57.92% | 63.35% | +5.42 pp | 59.64% | 67.54% | +100.2 |
+| T28 | T28 | 49.66% | 55.25% | +5.59 pp | 73.89% | 44.12% | -383.0 |
+| T38 | T32 | 30.65% | 31.95% | +1.30 pp | 19.54% | 87.52% | +8.5 |
+| T39 | T32 | 35.93% | 39.33% | +3.39 pp | 30.15% | 56.55% | -842.6 |
+| T44 | T40 | 47.49% | 49.29% | +1.80 pp | 53.13% | 45.96% | +108.4 |
+| T46 | T40 | 44.01% | 39.64% | -4.37 pp | 71.20% | 27.47% | +270.1 |
+
+Positive omission changes mean longer missed stretches along the drawing. The microscope scale converts lengths to nanometres. These values do not measure membrane thickness.
+
+**Next question** · Compare the existing unit-weight skeleton penalty with a unit-weight penalty applied to an equal number of uniformly sampled foreground pixels per drawing, using existing training masks. Predefine mean omission change as the primary mechanistic endpoint and retain Dice, F, P and Q10 as secondary outcomes.

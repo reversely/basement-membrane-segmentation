@@ -4,8 +4,8 @@
 
 The common five-region reference is **43.59% Dice**, up from 41.04% with
 the same fitted models. The [current score table](../progress/five-region.md)
-includes the nonlinear classifier at **45.79%** and every completed
-comparison, including losses. The [area diagrams](../progress/maps/README.md)
+shows the nonlinear classifier at **45.79%** and its centerline
+penalty at **46.78%**, alongside the losses. The [area diagrams](../progress/maps/README.md)
 and [controller journal](../progress/cycles/journal.md) show what is
 being tested against it. The Windows entry point is `.\nomad.cmd desk --open`.
 It attaches a single psmux workspace. Check its Trials view before starting work.
@@ -13,7 +13,8 @@ It attaches a single psmux workspace. Check its Trials view before starting work
 **Start with the [research API walkthrough](../RESEARCH_API.md)** to see
 what the controller, worker and evaluator each do on a real field.
 Two externally authored [objectives](../progress/cycles/model-investigations/implementation.md)
-passed the independent build checks and entered controlled training on Windows.
+passed the independent build checks and completed controlled training on Windows.
+One improved the parent and one reduced its Dice.
 The complete five-search adaptive comparison remains open.
 
 **For the science**, [CURRENT](CURRENT.md) separates the fixed benchmark,

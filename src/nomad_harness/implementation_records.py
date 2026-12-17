@@ -1,10 +1,21 @@
 """The chain from a diagnostic to code and independent admission, with no fabricated scores."""
+from statistics import mean
+
 from . import fixed_coding, implementation_design, loss_cycle
-from .data import MARKED
+from .data import GROUPS, MARKED
 from .fixed_board import paired
 from .research import revision_digest
 from .trial_control import PUBLIC, digest, read, slug, source
 from .trial_records import points
+
+
+def omission_summary(r,control):
+    if set(r['fields'])!=set(MARKED):
+        raise ValueError('Incomplete omission data')
+    by_field = {f:v['extra'][r['candidate']]-v['extra'][control] for f,v in r['fields'].items()}
+    by_region = {g:mean(x for f,x in by_field.items() if MARKED[f]['group']==g) for g in GROUPS}
+    return dict(fields=by_field,regions=by_region,field_mean=mean(by_field.values()),
+                region_mean=mean(by_region.values()))
 
 
 def attach(root,program,topics,by_area,append):
@@ -151,9 +162,19 @@ def attach(root,program,topics,by_area,append):
         e = r['comparisons'][r['control']]['estimate']
         delta = ', '.join(g+' '+points(x['delta']['dice']) for g,x in e['regions'].items())
         decision = (points(e['delta']['dice'])+f" against zero weight ({e['relative']:+.2%} relative).")
+        lengths = row['omissions'] = omission_summary(r,r['control'])
+        weighted = (f"Longest omission against zero weight · {lengths['region_mean']:+.2f} nm "
+                    f"with equal region weights. The simple mean across nine fields is "
+                    f"{lengths['field_mean']:+.2f} nm. Negative changes mean shorter omissions.")
+        row['decision'] += ' '+decision+' '+weighted
+        row['observations'] = dict(run=design['study'],source='experiments/'+name+'/results.json',
+            columns=['Region','Dice vs zero weight','Precision','Recall','Longest miss'],
+            rows=[[g,*[points(x['delta'][m]) for m in ('dice','precision','recall')],
+                   f"{lengths['regions'][g]:+.2f} nm"] for g,x in e['regions'].items()],
+            note='Changes against the zero-weight training control. '+weighted)
         row['next'] = 'Check the original rejection rule and the cost in missed length.'
         append(result['completed'],'Measured result','Result · '+title,tags,[name],
-               [row['decision'],decision,'Regional changes against zero weight · '+delta,
+               [row['decision'],'Regional changes against zero weight · '+delta,
                 'Longest missed stretch change against zero weight · '+', '.join(
                    f"{f} {x['extra'][primary]-x['extra'][r['control']]:+.1f} nm" for f,x in r['fields'].items())],
                root.name+'-outcome-'+parent,target/'results.json')
@@ -167,7 +188,7 @@ def attach(root,program,topics,by_area,append):
                 raise ValueError('Changed objective interpretation')
             row['next'] = review['next_experiment']
             append(report['completed'],'Investigator',title+' · '+review['mechanism'],tags,[name],
-                [review[k] for k in ('finding','regional_risk','reasoning','next_experiment','control','reject_if')],
+                [weighted,*[review[k] for k in ('finding','regional_risk','reasoning','next_experiment','control','reject_if')]],
                 root.name+'-review-'+parent,path)
 
 

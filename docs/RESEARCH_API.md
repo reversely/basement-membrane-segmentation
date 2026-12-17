@@ -51,8 +51,12 @@ until a candidate qualifies. Each row identifies its `trial` and exact
 `arm`, as well as reference, candidate, differences, diagnostic changes,
 region scores, wins and completion time. All rates are fractions. Only
 display values are rounded. The original grid remains a separate comparison.
-For example, the [nonlinear classifier](progress/threads/five-nonlinear-head.md)
-reached 45.79% across five regions. A single field score can differ substantially.
+The [nonlinear classifier](progress/threads/five-nonlinear-head.md)
+reached 45.79% across five regions. Its [centerline penalty](progress/threads/loss-five-nonlinear-head-layout.md)
+reached 46.78%. Follow the exact `trial` and `arm` together. Both loss trials
+use the arm name `overlap-penalty`. A single field score can differ substantially.
+The thread's `omissions.region_mean` weights the five regions equally.
+`omissions.field_mean` weights the nine fields equally.
 
 The [interaction study](progress/experiments/joint-t28-0/README.md) uses
 the original grid and one development split. The controller groups compatible

@@ -152,6 +152,18 @@ Raw parent logits did not reproduce on T11.
 
 Decode all ten committed heads with their original parameter layout.
 
+### Result · Reward coverage of each complete training centerline
+
+2026-12-17 · 07:42 UTC · Measured result · [Full entry](../cycles/journal.md#model-investigations-outcome-five-nonlinear-head)
+
+46.78% Dice across all five studied regions. +3.191 pp against archived overlap (+7.32% relative). Precision +5.945 pp, recall +1.550 pp. Dice increased in 4 of five regions. +0.986 pp against zero weight (+2.15% relative). Longest omission against zero weight · -148.17 nm with equal region weights. The simple mean across nine fields is -158.48 nm. Negative changes mean shorter omissions.
+
+### Reward coverage of each complete training centerline · supported
+
+2026-12-17 · 07:42 UTC · Investigator · [Full entry](../cycles/journal.md#model-investigations-review-five-nonlinear-head)
+
+Longest omission against zero weight · -148.17 nm with equal region weights. The simple mean across nine fields is -158.48 nm. Negative changes mean shorter omissions.
+
 ## Related questions
 
 - [Does nonlinear feature mixing help?](nonlinear-head.md)

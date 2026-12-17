@@ -1,0 +1,24 @@
+{
+  "registration": "a1db3c458c67a30c9b7e23f2cc272793c2e7074a94bee9d18be3f11a918e8f6f",
+  "outcome": "18f6cedb5157920b748f587a3fdd508e04f6f9fa4a3af4795bf367e7f462a797",
+  "packet": "f3a1520217a08ecc41ddce62361347dddc95032ac34503425d5a9b760fdc4a4c",
+  "review": {
+    "finding": "Unit-weight skeleton recall achieved mean Dice 0.46777, precision 0.50586 and recall 0.52290. Dice improved in 4/5 regions against every comparator. Against archive (0.43586), Dice gained 0.03191 (+7.32% relative), precision 0.05945 and recall 0.01550. Against fresh logistic refit (0.43604), Dice gained 0.03172 (+7.28%), precision 0.05879 and recall 0.01581. Against both parent and zero-weight tanh (0.45791 each), Dice gained 0.00986 (+2.15%), precision 0.00402 and recall 0.02055. Parent and zero-weight results agree exactly.",
+    "regional_risk": "T40 lost 0.00719 Dice and 0.01297 recall against zero-weight tanh despite gaining 0.02081 precision. T28 gained 0.03008 Dice. Mean omission improvement was concentrated in T39 (−1041.39 nm), while omissions lengthened in three of nine fields, including T46 (+64.11 nm).",
+    "mechanism": "supported",
+    "reasoning": "The method-specific mechanism survived every preregistered rejection criterion. Against zero-weight tanh, mean omission length decreased 158.48 nm, equal-area faint reach F increased 0.01202 and route preference P increased 0.01221. Mean Dice improved strictly against both required controls. Course recovery R also increased 0.01988, although Q10 retrieval declined 0.02222. Excluding T39 descriptively still leaves a mean omission decrease of 48.11 nm. These results support the predicted continuity benefit within this scored implementation. They do not establish independent replication or isolate centerline specificity from general foreground supervision.",
+    "next_experiment": "Compare the existing unit-weight skeleton penalty with a unit-weight penalty applied to an equal number of uniformly sampled foreground pixels per drawing, using existing training masks. Predefine mean omission change as the primary mechanistic endpoint and retain Dice, F, P and Q10 as secondary outcomes.",
+    "control": "Cache matched foreground samples per drawing. Keep penalty normalization, eligible drawings, clean inputs, folds, initialization, sampling, optimizer, updates, calibration and decision rules identical. Retain zero-weight tanh as the baseline.",
+    "reject_if": "Reject the centerline-specific explanation if skeleton supervision fails to shorten mean omissions relative to the count-matched foreground control, even if both improve Dice over zero-weight tanh."
+  },
+  "response_digest": "41869821ace50ca2d24fbe2b43d7c11fa1328ab098f55b5d2f8f1291432f4015",
+  "turn": "d6de12ecf0001028712f5cbe7519ce7b6f880b7da8fe43a2487f83862cca1866",
+  "usage": {
+    "input_tokens": 12221,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 589,
+    "reasoning_output_tokens": 54
+  },
+  "completed": "2026-12-17T07:42:37.307026+00:00"
+}

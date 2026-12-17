@@ -1098,9 +1098,7 @@ A single support draw cannot establish stability across training sets.
 
 Measured result · [loss-five-encoder-depth](../threads/loss-five-encoder-depth.md) · [match-five-encoder-depth](../threads/match-five-encoder-depth.md) · [five-encoder-depth](../threads/five-encoder-depth.md) · [Source](../experiments/loss-five-encoder-depth/results.json)
 
-44.69% Dice across all five studied regions. +1.108 pp against archived overlap (+2.54% relative). Precision +2.983 pp, recall +2.795 pp. Dice increased in 3 of five regions.
-
--0.592 pp against zero weight (-1.31% relative).
+44.69% Dice across all five studied regions. +1.108 pp against archived overlap (+2.54% relative). Precision +2.983 pp, recall +2.795 pp. Dice increased in 3 of five regions. -0.592 pp against zero weight (-1.31% relative). Longest omission against zero weight · -48.81 nm with equal region weights. The simple mean across nine fields is -69.94 nm. Negative changes mean shorter omissions.
 
 Regional changes against zero weight · T01 -0.431 pp, T24 -1.555 pp, T28 +1.836 pp, T32 -2.470 pp, T40 -0.340 pp
 
@@ -1111,6 +1109,8 @@ Longest missed stretch change against zero weight · T05 -349.1 nm, T11 -32.4 nm
 ## 2026-12-17 · 07:05 UTC | Train on the lowest-scoring quarter of the centerline · rejected
 
 Investigator · [loss-five-encoder-depth](../threads/loss-five-encoder-depth.md) · [match-five-encoder-depth](../threads/match-five-encoder-depth.md) · [five-encoder-depth](../threads/five-encoder-depth.md) · [Source](../cycles/model-investigations/implementations/five-encoder-depth/report.json)
+
+Longest omission against zero weight · -48.81 nm with equal region weights. The simple mean across nine fields is -69.94 nm. Negative changes mean shorter omissions.
 
 The weakest-quarter loss achieved mean five-region Dice 0.44694, precision 0.47625 and recall 0.53535. Against the archive (Dice 0.43586), Dice gained 0.01108 (+2.54% relative), precision gained 0.02983 and recall gained 0.02795. Against the fresh logistic refit (0.43604), Dice gained 0.01090 (+2.50%), precision gained 0.02917 and recall gained 0.02826. Against both the parent and zero-weight control (0.45286), Dice fell 0.00592 (−1.31%), precision fell 0.01176 and recall gained 0.01040. Parent and zero-weight results agree exactly. The candidate won three of five regions against archive and refit, but only one against the matched control.
 
@@ -1247,3 +1247,35 @@ Boundary-localized calibration will recover missed membrane pixels more selectiv
 Reject spatial calibration if tanh fails to improve equal-region and region 4 Dice over globally calibrated tanh, fails to narrow the original recall deficit, ties or loses against spatially calibrated identity, or fails to outperform the shuffled-mask control on equal-region Dice. Report precision, route preference, profile error and Q10 alongside recall. Treat deterioration in structural metrics as an unresolved cost.
 
 0 new fits. Both draws must beat every required Dice control for transfer.
+
+<a id="model-investigations-outcome-five-nonlinear-head"></a>
+
+## 2026-12-17 · 07:42 UTC | Result · Reward coverage of each complete training centerline
+
+Measured result · [loss-five-nonlinear-head-layout](../threads/loss-five-nonlinear-head-layout.md) · [loss-five-nonlinear-head](../threads/loss-five-nonlinear-head.md) · [match-five-nonlinear-head](../threads/match-five-nonlinear-head.md) · [five-nonlinear-head](../threads/five-nonlinear-head.md) · [Source](../experiments/loss-five-nonlinear-head-layout/results.json)
+
+46.78% Dice across all five studied regions. +3.191 pp against archived overlap (+7.32% relative). Precision +5.945 pp, recall +1.550 pp. Dice increased in 4 of five regions. +0.986 pp against zero weight (+2.15% relative). Longest omission against zero weight · -148.17 nm with equal region weights. The simple mean across nine fields is -158.48 nm. Negative changes mean shorter omissions.
+
+Regional changes against zero weight · T01 +0.600 pp, T24 +1.005 pp, T28 +3.008 pp, T32 +1.035 pp, T40 -0.719 pp
+
+Longest missed stretch change against zero weight · T05 -44.9 nm, T11 +17.2 nm, T17 -233.5 nm, T26 -10.0 nm, T28 -132.5 nm, T38 -57.0 nm, T39 -1041.4 nm, T44 +11.6 nm, T46 +64.1 nm
+
+<a id="model-investigations-review-five-nonlinear-head"></a>
+
+## 2026-12-17 · 07:42 UTC | Reward coverage of each complete training centerline · supported
+
+Investigator · [loss-five-nonlinear-head-layout](../threads/loss-five-nonlinear-head-layout.md) · [loss-five-nonlinear-head](../threads/loss-five-nonlinear-head.md) · [match-five-nonlinear-head](../threads/match-five-nonlinear-head.md) · [five-nonlinear-head](../threads/five-nonlinear-head.md) · [Source](../cycles/model-investigations/implementations/five-nonlinear-head/report.json)
+
+Longest omission against zero weight · -148.17 nm with equal region weights. The simple mean across nine fields is -158.48 nm. Negative changes mean shorter omissions.
+
+Unit-weight skeleton recall achieved mean Dice 0.46777, precision 0.50586 and recall 0.52290. Dice improved in 4/5 regions against every comparator. Against archive (0.43586), Dice gained 0.03191 (+7.32% relative), precision 0.05945 and recall 0.01550. Against fresh logistic refit (0.43604), Dice gained 0.03172 (+7.28%), precision 0.05879 and recall 0.01581. Against both parent and zero-weight tanh (0.45791 each), Dice gained 0.00986 (+2.15%), precision 0.00402 and recall 0.02055. Parent and zero-weight results agree exactly.
+
+T40 lost 0.00719 Dice and 0.01297 recall against zero-weight tanh despite gaining 0.02081 precision. T28 gained 0.03008 Dice. Mean omission improvement was concentrated in T39 (−1041.39 nm), while omissions lengthened in three of nine fields, including T46 (+64.11 nm).
+
+The method-specific mechanism survived every preregistered rejection criterion. Against zero-weight tanh, mean omission length decreased 158.48 nm, equal-area faint reach F increased 0.01202 and route preference P increased 0.01221. Mean Dice improved strictly against both required controls. Course recovery R also increased 0.01988, although Q10 retrieval declined 0.02222. Excluding T39 descriptively still leaves a mean omission decrease of 48.11 nm. These results support the predicted continuity benefit within this scored implementation. They do not establish independent replication or isolate centerline specificity from general foreground supervision.
+
+Compare the existing unit-weight skeleton penalty with a unit-weight penalty applied to an equal number of uniformly sampled foreground pixels per drawing, using existing training masks. Predefine mean omission change as the primary mechanistic endpoint and retain Dice, F, P and Q10 as secondary outcomes.
+
+Cache matched foreground samples per drawing. Keep penalty normalization, eligible drawings, clean inputs, folds, initialization, sampling, optimizer, updates, calibration and decision rules identical. Retain zero-weight tanh as the baseline.
+
+Reject the centerline-specific explanation if skeleton supervision fails to shorten mean omissions relative to the count-matched foreground control, even if both improve Dice over zero-weight tanh.
