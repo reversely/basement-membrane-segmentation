@@ -1,4 +1,5 @@
 import argparse
+import json
 import os
 import sys
 import webbrowser
@@ -6,7 +7,7 @@ from pathlib import Path
 
 from waitress import create_server
 
-from . import images, store
+from . import images, store, evidence, records, worker
 from .nomad_data import PROJECT, lung
 from .server import create_app
 
@@ -25,7 +26,12 @@ def verify(root):
 
 def main():
     parser = argparse.ArgumentParser(prog="nomad microscopy")
-    parser.add_argument("action", choices=["import-lung", "desk", "verify"])
+    parser.add_argument("action", choices=["import-lung", "desk", "verify", "submit", "status",
+                                            "pause", "resume", "cancel", "replay", "export"])
+    parser.add_argument("--collection")
+    parser.add_argument("--batch")
+    parser.add_argument("--offline", action="store_true", help="Deterministic retrieval without VLM calls")
+    parser.add_argument("--output", type=Path)
     parser.add_argument("--root", type=Path, default=os.getenv("MICROSCOPY_ROOT", PROJECT/".nomad/microscopy"))
     parser.add_argument("--port", type=int, default=8766)
     parser.add_argument("--host", default="127.0.0.1")
@@ -37,7 +43,7 @@ def main():
         print("Human lung collection", store.register(root, lung(root)))
     elif args.action == "verify":
         verify(root)
-    else:
+    elif args.action=="desk":
         server = create_server(app, host=args.host, port=args.port, threads=6,
                                max_request_body_size=256*1024**2)
         url = f"http://{args.host}:{server.effective_port}/"
@@ -45,6 +51,33 @@ def main():
         if args.open:
             webbrowser.open(url)
         server.run()
+    else:
+        if not args.collection:
+            parser.error("Pass --collection with the ID returned by import-lung or verify")
+        key = args.collection
+        if args.action=="submit":
+            batch = worker.commission(root,key,{"agent":"offline"} if args.offline else {})
+            worker.spawn(root,key,batch)
+            print(batch)
+            return
+        with store.database(root) as db:
+            job = records.analysis(db,key,args.batch)
+        if not job:
+            parser.error("No matching analysis")
+        batch = job["id"]
+        if args.action=="replay":
+            print(json.dumps(evidence.verify(root,key,batch)))
+        elif args.action=="export":
+            target = args.output or root/(batch+".zip")
+            with target.open("xb") as output:
+                print(json.dumps(evidence.bundle(root,key,batch,output)))
+            print(target)
+        elif args.action=="status":
+            result = job.pop("result")
+            print(json.dumps(dict(job,targets=len(result["targets"]),patches=len(result["sources"]),
+                                  compared=len(result["summaries"]),usage=result.get("usage")),indent=2))
+        else:
+            print(worker.control(root,key,batch,args.action))
 
 
 if __name__ == "__main__":
