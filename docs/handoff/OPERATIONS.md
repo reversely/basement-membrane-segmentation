@@ -6,6 +6,30 @@ The [microscopy workspace](http://127.0.0.1:8765/microscopy) opens the
 acquisitions, profiles and virtual sections. A completed profile search
 does not qualify as a withheld prediction.
 
+## Verify a release before a push
+
+After the document digest check and local commit, run
+`.\interplane.cmd submit verify-release --push` from Windows. Omit
+`--push` for a read-only check of the commit. Follow both systems in
+the same Jobs window. The command needs Git, Python 3.13 on Windows,
+Ubuntu under WSL with Python 3.12 or later, and uv on each platform.
+For a non-default Ubuntu distribution set `INTERPLANE_WSL_DISTRO` or
+pass `--distribution` with its name. Linux uv can live on the search
+path or in `~/.local/bin`.
+
+Each system checks out the exact commit separately with its own Git
+index, line endings and dependencies. It verifies the original documents
+and runs the same locked encoder test command as GitHub. The project
+cache, private images and uncommitted edits remain outside each checkout.
+The two logs and receipt live under `.nomad/verification/<commit>/`.
+Only a successful pair with unchanged local main can reach the ordinary
+non-forced push. Verify the subsequent GitHub run as well.
+
+The paired training check verifies repeatable seeds, iteration counts and
+all epoch permutations on both systems. The Windows wheel that produced
+the signed initialization must reproduce it exactly. A foreign wheel
+must fail the parent runtime check before any byte replay.
+
 ## Validate reference and profile inputs
 
 Use the attached desk. The first command checks training exclusions,

@@ -26,4 +26,4 @@ jobs:
       - name: Verify with the locked encoder and test dependencies
         env:
           PYTHONPATH: src
-        run: uv run --locked --python 3.13 --extra encoder python -m pytest -q
+        run: python scripts/verify_release.py --ci

@@ -42,6 +42,10 @@ if __name__ == '__main__':
         env.pop('VIRTUAL_ENV',None)
         raise SystemExit(subprocess.call(['uv','run','--project',str(project/'microscopy'),'--locked',
             'python','-X','utf8','-m',MICROSCOPY_TOOLS[sys.argv[1]],*sys.argv[2:]],cwd=project,env=env))
+    elif sys.argv[1:2] == ['verify-release']:
+        del sys.argv[1]
+        runpy.run_path(str(Path(__file__).resolve().parents[2]/'scripts/verify_release.py'),
+                       run_name='__main__')
     elif sys.argv[1:2] == ['test']:
         raise SystemExit(subprocess.call([sys.executable,'-X','utf8','-m','pytest',*sys.argv[2:]]))
     elif sys.argv[1:2] == ['cofi']:
