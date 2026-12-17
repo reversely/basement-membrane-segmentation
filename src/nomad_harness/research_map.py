@@ -9,6 +9,7 @@ from urllib.parse import quote, urlparse
 from .comparisons import compare, paired, read_training
 from .data import GROUPS, ROOT
 from .factor_design import existing_interactions
+from .trial_records import attach as attach_trial
 from .valency import digest, slug
 
 
@@ -229,8 +230,11 @@ def index_reviews(areas):
         for topic in area['threads']:
             if 'experiment' in topic:
                 attach_observation(topic,proposals)
-        lit['completed'] = [p for p in lit['proposals'] if p['stage']=='measured']
-        lit['proposals'] = [p for p in lit['proposals'] if p['stage']!='measured']
+            if 'trial' in topic:
+                attach_trial(topic,proposals)
+        lit['completed'] = [p for p in lit['proposals'] if p['stage'] in ('measured','withheld')]
+        lit['registered'] = [p for p in lit['proposals'] if p['stage']=='registered']
+        lit['proposals'] = [p for p in lit['proposals'] if p['stage'] not in ('measured','withheld','registered')]
     graph = {k:p['depends_on'] for k,p in proposals.items()}
     if any(set(deps)-graph.keys() for deps in graph.values()):
         raise ValueError('Unresolved proposal prerequisite')

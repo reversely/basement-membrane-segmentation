@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import sqlite3
 import subprocess
 import sys
 import time
@@ -23,12 +24,41 @@ from .smoothing import write_record
 STATE = ROOT / '.nomad' / 'desk'
 SESSION = 'nomad-lung-' + hashlib.sha256(os.path.normcase(str(ROOT)).encode()).hexdigest()[:6]
 PANE = ROOT / 'scripts' / 'nomad_pane.py'
-VIEWS = ('Overview', 'Research', 'Journal', 'Monitor', 'Jobs')
+VIEWS = ('Overview', 'Research', 'Journal', 'Monitor', 'Jobs', 'Trials')
+
+
+def trial_status(root=STATE.parent/'trials'):
+    """Only disclose coverage and timing while a comparison is still in progress."""
+    records = []
+    for path in sorted(root.glob('*/ledger.sqlite')):
+        try:
+            db = sqlite3.connect(path.as_uri()+'?mode=ro',uri=True,timeout=.3)
+            try:
+                db.execute('BEGIN')
+                study = db.execute('SELECT id,state,started,updated,manifest_hash FROM study').fetchone()
+                if not study:
+                    continue
+                stages = db.execute("""SELECT phase,count(*),sum(state='committed'),
+                    sum(state='blocked'),sum(attempt) FROM jobs GROUP BY phase ORDER BY min(rowid)""").fetchall()
+                current = db.execute("SELECT phase,fold,method,leased_at FROM jobs WHERE state='leased'").fetchone()
+                costs = [json.loads(r[0]) for r in db.execute("SELECT detail FROM events WHERE kind='cost'")]
+            finally:
+                db.close()
+        except sqlite3.OperationalError:
+            # The first connection creates the schema before publishing the manifest.
+            continue
+        name,status,started,updated,identity = study
+        records.append(dict(id=name,status=status,started=started,updated=updated,registration=identity,
+            stages=[dict(phase=s,total=t,done=d,blocked=b,attempts=a) for s,t,d,b,a in stages],
+            current=dict(phase=current[0],fold=current[1],method=current[2],since=current[3]) if current else None,
+            cpu_seconds=sum(c['cpu'] for c in costs),elapsed_seconds=sum(c['elapsed'] for c in costs)))
+    return sorted(records,key=lambda r:r['started'])
 
 
 def command_history(state=STATE):
     """Expose command names, scope and status while keeping raw arguments and stdout local."""
     records = []
+    trials = {t['id']:t for t in trial_status(state.parent/'trials')}
     for source in (state/'commands').glob('*/request.json'):
         request = json.loads(source.read_text(encoding='utf-8'))
         args = request['arguments']
@@ -38,7 +68,7 @@ def command_history(state=STATE):
                 value = args[args.index(key)+1]
                 if re.fullmatch('[A-Za-z0-9_-]{1,64}',value):
                     label += ' · '+value
-        if args[0]=='diagnose':
+        if args[0] in ('diagnose','trial'):
             label += ''.join(' · '+arg for arg in args[1:] if arg in ('register','execute','replay'))
         directory = source.parent
         result, running = directory/'result.json', directory/'running.json'
@@ -57,8 +87,16 @@ def command_history(state=STATE):
                 status = 'interrupted'
         else:
             status = 'starting' if time.time()-request['started'] < 30 else 'interrupted'
-        records.append(dict(id=directory.name, label=label, started=request['started'], ended=ended,
-                            exit_code=exit_code, status=status))
+        row = dict(id=directory.name,label=label,started=request['started'],ended=ended,
+                   exit_code=exit_code,status=status)
+        if args[0]=='trial' and '--id' in args and args.index('--id')+1<len(args):
+            name = args[args.index('--id')+1]
+            row['trial_id'] = name
+            if status=='running' and name in trials and trials[name]['stages']:
+                phase = trials[name]['stages'][-1]
+                row['label'] = f"{name} · {phase['phase']} {phase['done']}/{phase['total']}"
+                row['progress'] = phase
+        records.append(row)
     return sorted(records,key=lambda row: row['started'])
 
 
@@ -240,7 +278,12 @@ def dispatch(arguments, port=8765, wait=True):
     work = STATE/'commands'/identifier
     work.mkdir(parents=True)
     write_record(work/'request.json',dict(arguments=arguments, started=time.time()))
-    name = arguments[0]+'-'+identifier[:5]
+    title = arguments[0]
+    if title=='trial' and '--id' in arguments and arguments.index('--id')+1<len(arguments):
+        candidate = arguments[arguments.index('--id')+1]
+        if re.fullmatch('[a-z][a-z0-9-]{0,63}',candidate):
+            title = candidate
+    name = title+'-'+identifier[:5]
     try:
         desk.window(name, pane('Command', identifier))
     except Exception:

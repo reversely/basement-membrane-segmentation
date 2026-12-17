@@ -6,7 +6,7 @@ import pytest
 from nomad_harness.comparisons import compare, paired, read_training
 from nomad_harness.data import GROUPS
 from nomad_harness.factor_design import existing_interactions
-from nomad_harness.research_map import REPORTS, read, research
+from nomad_harness.research_map import DOCS, REPORTS, read, research
 
 
 def test_fixed_claim_uses_same_five_groups_and_pixel_counts():
@@ -47,7 +47,7 @@ def test_every_screened_id_and_journal_thread_is_reachable():
         assert all(set(t['sources']) <= reviewed and t['control'] and t['reject'] for t in lit['proposals'])
         dates = [p['first_available']['value'] for p in lit['papers'] if p.get('first_available')]
         assert dates == sorted(dates)
-        for idea in lit['proposals']:
+        for idea in lit['completed']+lit['registered']+lit['proposals']:
             assert all(idea['id'] in topics[t]['proposals'] for t in idea['threads'])
             order = data['review']['proposal_order']
             assert all(order.index(k) < order.index(idea['id']) for k in idea['depends_on'])
@@ -83,7 +83,8 @@ def test_current_changes_report_the_correct_units_per_comparator():
         for t in area['threads']:
             for r in t['effects']:
                 a,b = r['parent']['dice'], r['candidate']['dice']
-                assert (REPORTS/r['run']/r['evidence']).is_file()
+                source = DOCS/'experiments' if r.get('trial') else REPORTS
+                assert (source/r['run']/r['evidence']).is_file()
                 assert r['delta']['dice'] == pytest.approx(b-a)
                 if a:
                     assert r['relative'] == pytest.approx((b-a)/a)

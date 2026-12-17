@@ -18,6 +18,7 @@ import psutil
 from .data import GROUPS, MARKED, study_field
 from .progress import latest_event
 from .research_map import research
+from .trial_records import live as live_trials
 
 PROJECT = Path(__file__).resolve().parents[2]
 REGIONS = {g:sorted(f for f,v in MARKED.items() if v['group']==g) for g in GROUPS}
@@ -331,14 +332,14 @@ def overview():
         except (sqlite3.Error, ValueError, KeyError):
             continue
     text = (PROJECT/'docs/progress/research-journal.md').read_text(encoding='utf-8')
-    record = research()
+    record = live_trials(research())
     areas = [dict(id=a['id'], title=a['title'], question=a['question'], lead=a['lead'],
                   threads=[{k:t[k] for k in ('id','title','status','entries')} for t in a['threads']],
                   included=a['literature']['counts'].get('included',0) if a['literature'] else None,
                   proposals=len(a['literature']['proposals']) if a['literature'] else 0) for a in record['areas']]
     from .desk import command_history
     return dict(runs=sorted(runs,key=lambda r:r['started']), journal=text, entries=record['entries'],
-                commands=command_history(PROJECT/'.nomad'/'desk'),
+                commands=command_history(PROJECT/'.nomad'/'desk'),trials=record['trials'],
                 areas=areas, comparison=record['comparison']['estimate'], **journey())
 
 
@@ -430,7 +431,7 @@ class Handler(BaseHTTPRequestHandler):
             elif request.path == '/api/overview':
                 self.respond(json.dumps(overview()).encode(), 'application/json')
             elif request.path == '/api/research':
-                payload = research()
+                payload = live_trials(research())
                 available = (PROJECT/'.nomad'/payload['comparison']['run']/'objects').is_dir()
                 self.respond(json.dumps(dict(payload, images=available),allow_nan=False).encode(), 'application/json')
             elif request.path == '/api/overlap':

@@ -11,7 +11,7 @@ from urllib.request import urlopen
 
 from .data import ROOT
 from .dashboard import operations
-from .desk import command_history
+from .desk import command_history, trial_status
 from .research_map import research
 
 PROGRESS = ROOT / 'docs' / 'progress'
@@ -44,7 +44,7 @@ def collect():
         areas.append(dict(title=area['title'],searches=sum(q['status']=='recorded' for q in lit['searches']),
                           total=len(lit['searches']),papers=lit['records'],screened=lit['screened'],
                           selected=lit['counts'].get('included',0),proposals=len(lit['proposals']),
-                          rounds=lit['rounds'],completed=lit['completed'],ideas=lit['proposals'],
+                          rounds=lit['rounds'],completed=lit['completed'],ideas=lit['registered']+lit['proposals'],
                           conclusion=lit['conclusion']))
     running = []
     for db in STATE.glob('*/ledger.sqlite'):
@@ -52,7 +52,13 @@ def collect():
     entries = [dict(date=e['date'].split(' · ')[-1],title=e['title'],text=e['blocks'][0],stage=e['stage'])
                for e in catalog['entries']]
     results = REPORTS/catalog['studies']['overlap']/'comparison.json'
-    return dict(areas=areas, entries=entries, running=running, jobs=command_history(),review=catalog['review'],
+    jobs = command_history()
+    trials = trial_status()
+    live = {j.get('trial_id') for j in jobs if j['status'] in ('starting','running')}
+    for t in trials:
+        if t['status']=='running' and t['id'] not in live:
+            t['status']='interrupted'
+    return dict(areas=areas, entries=entries, running=running, jobs=jobs,review=catalog['review'],trials=trials,
                 threads=sum(len(a['threads']) for a in catalog['areas']),
                 scope=catalog['studies']['overlap'], comparison=load(results)['results'] if results.exists() else None)
 
@@ -98,6 +104,11 @@ def screen(view, data, width, height, port, online):
         elif active:
             for job in active[:2]:
                 row(job['label'],SKY,True,right=job['status'])
+                if 'progress' in job:
+                    p = job['progress']
+                    size = min(52,body//2)
+                    filled = p['done']*size//p['total']
+                    row('━'*filled+'·'*(size-filled),MINT,right='Ctrl+B  w    /    Trials')
         elif entries:
             row('No active jobs', INK, True, right='See Research for decisions and open questions')
             if jobs:
@@ -140,6 +151,25 @@ def screen(view, data, width, height, port, online):
                     row('  '+idea['title'],MINT if idea.get('outcome') else INK,right=idea['stage_label'])
         label('Evidence and decisions',url+'/research')
         row('Open proposals require an experiment decision before training.', MUTED)
+    elif view == 'Trials':
+        trials = data['trials']
+        label('Controlled comparisons',f"{len(trials)} registered ledgers")
+        for trial in trials:
+            state = trial['status']
+            label(trial['id'].replace('-',' '),state+'    ·    '+f"{trial['cpu_seconds']/60:.1f} CPU min")
+            for phase in trial['stages']:
+                done,total = phase['done'],phase['total']
+                length = min(36,max(4,body-60))
+                fill = done*length//total
+                tone = AMBER if phase['blocked'] else MINT if done==total else SKY
+                row(f"{phase['phase'].capitalize():<17} "+'━'*fill+'·'*(length-fill)+f"    {done:>3} / {total:<3}",
+                    tone,right=f"{phase['attempts']} attempts" if phase['attempts']!=total else '')
+            if state=='running' and trial['current']:
+                c = trial['current']
+                row('  Working on '+c['fold']+'   /   '+c['method'],INK,True,
+                    right=f"{time.time()-c['since']:.0f} s this job")
+        label('Publication',url+'/research')
+        paragraph('Stage counts track completed work. The evaluator waits for all matched predictions before scoring.')
     elif view == 'Jobs':
         label('Command history', f'{len(active)} active    {len(jobs)} total')
         row('Started     Job        Status         Command', MUTED,right='Duration')
