@@ -1,0 +1,79 @@
+{
+  "response_digest": "1080d35483a59094ccf8ca6408fdc71260ee61c34ec90aeeb4d14214d2fff612",
+  "turn": "d11b4741fc8a861be61e0c44b213459eb0cf64b52f09d039cdda23a537dddb43",
+  "usage": {
+    "input_tokens": 13072,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 880,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T20:03:15.992352+00:00",
+  "review": {
+    "action": "defer",
+    "screening": [
+      {
+        "id": "1810.09734v2",
+        "status": "included",
+        "reason": "Reports cross-modality EM segmentation improvements through encoder alignment, supporting representation shift as a competing explanation."
+      },
+      {
+        "id": "2202.10773v2",
+        "status": "excluded",
+        "reason": "Truncated methods and experiment description without comparative outcomes."
+      },
+      {
+        "id": "2004.02134v1",
+        "status": "background",
+        "reason": "Reports adaptation benefits but lacks acquisition-specific results or evidence about frozen score discrimination."
+      },
+      {
+        "id": "35753105",
+        "status": "excluded",
+        "reason": "Truncated journal counterpart of the mitochondria adaptation study, without outcomes."
+      },
+      {
+        "id": "31603817",
+        "status": "included",
+        "reason": "Reports qualitative preservation of useful visual correspondences across acquisitions, supporting the possibility of transferable recognition cues. Abstract is truncated."
+      },
+      {
+        "id": "2305.02569v1",
+        "status": "included",
+        "reason": "Reports cross-domain membrane segmentation benefits from structural adaptation and resolution adjustment, identifying a competing mechanism."
+      },
+      {
+        "id": "2210.13109v4",
+        "status": "background",
+        "reason": "Sparse instance points inform training feasibility but cannot validate ranking against incomplete contour drawings."
+      },
+      {
+        "id": "42113097",
+        "status": "background",
+        "reason": "Reports benefits from sparse center supervision and instance-aware pseudo-labeling for mitochondria. The supervision and endpoint differ from contour ranking."
+      },
+      {
+        "id": "2510.16450v2",
+        "status": "excluded",
+        "reason": "Duplicate abstract of the instance-aware pseudo-labeling study, providing no independent evidence."
+      }
+    ],
+    "sources": [
+      "1810.09734v2",
+      "31603817",
+      "2305.02569v1"
+    ],
+    "finding": "The next hypothesis is that frozen middle-block scores retain useful target-domain discrimination comparable to final-block scores despite failure at the TEM cutoff. Cross-acquisition visual correspondences make this plausible (31603817). The strongest local counterevidence is that both middle-block grids recovered zero marked pixels, while final-block original spacing retained 2,097 that middle-block original spacing lost. Persistent sparsity across six fields strengthens concern about representation failure. The positive overlap interaction arose from deterioration in the final block and provides no evidence of middle-block recovery.",
+    "limitation": "Encoder alignment and structural adaptation improved other EM tasks (1810.09734v2, 2305.02569v1), making genuine feature degradation a credible alternative. Neither establishes frozen ranking preservation in lung TEM to serial block-face imaging. Tissue, acquisition direction, resolution, structures and training interventions differ. No external effect size transfers. Incomplete drawings leave unmarked positives unknown, biasing measured precision and average precision. The exposed face cannot provide independent confirmation.",
+    "change": "Replace the prior binary depth-by-overlap experiment with a paired continuous-score ranking diagnostic at fixed original spacing. Freeze both existing models and extract scores before thresholding. Compute non-interpolated average precision separately on each independently annotated face, then average paired differences within specimens and weight specimens equally. No retraining or target cutoff selection.",
+    "prediction": "Middle-block mean average precision will be within 0.02 absolute units of final-block performance or better, and both will exceed their face-specific positive-prevalence baselines. The 0.02 margin is a proposed local decision tolerance, independent of published effects.",
+    "control": "Use identical clean input regions, preprocessing, valid masks and annotation conventions for both models. Blind annotators to predictions. Exclude the exposed face from confirmation. Compare each ranking with within-face randomized scores and report source-cutoff recall separately. Preserve specimen grouping in uncertainty estimates.",
+    "reject_if": "Reject comparable ranking if the upper endpoint of a one-sided 95% specimen-bootstrap confidence interval for mean middle-minus-final average precision is below −0.02. Reject useful middle-block discrimination if the corresponding upper bound for middle-block average precision minus prevalence is at most zero. Otherwise require lower bounds above both respective margins to support the hypothesis, leaving intermediate results inconclusive. Comparable ranking alone cannot establish calibration.",
+    "prerequisites": "Existing clean images support score extraction and distribution checks only. Obtain frozen continuous-score access, independently sampled held-out lung specimens with serial faces, exhaustive blinded positive and negative adjudication within predefined evaluation regions, and specimen identifiers. Prespecify a specimen count adequate for the decision margin using independent pilot variance. Defer confirmatory testing until these requirements are met."
+  },
+  "interpretation": "424f728ea44a7d34acd06853a80d884196c483753bf7c59fccc744f4299f7366",
+  "searches": [
+    "cb7cf9656d14c293ed31735f518130c7810bb989ef1d22e91ec09fa7c0cf01e8",
+    "0ec7a2f1937fc89be377a6d81f734e791cfdc2ae82ac5906d9396b9b157d1899"
+  ]
+}

@@ -2982,3 +2982,65 @@ Opposing aligned tips will preferentially recover marked internal gaps beyond in
 Compare paired results against unchanged late averaging and an otherwise identical intensity-only correction with the same training-selected pixel budget. Use identical frozen predictions, masks and physical distances on both grids. Calibrate each arm exclusively on training drawings under the registered operating rule and separately match training recall within 0.000001. Report all five regions and leave-one-region-out omission differences.
 
 Close on any training recall residual above 0.000001 in absolute value, any nonnegative candidate-minus-control omission difference for the mean, T28 or any leave-one-region-out mean on either grid, any negative held recall difference at matched training recall on either grid, or any negative overlap Dice difference against either control. Retain terminal and whole-chain misses, null interventions and all failures without threshold rescue.
+
+<a id="serial-frozen-depth-measured"></a>
+
+## 2026-12-17 · 20:01 UTC | Do the TEM localization gains transfer to the marked serial face?
+
+Measured result · [serial-frozen-depth](../threads/serial-frozen-depth.md) · [centerline-joint-t28-0](../threads/centerline-joint-t28-0.md) · [Source](../experiments/serial-frozen-depth/results.json)
+
+Face 0031 · 0.00% primary Dice. The primary missed its joint rule.
+
+block-12-original-vs-prior · Dice -6.85 pp · 458 marked pixels recovered, 69,862 lost.
+
+block-12-overlap-vs-prior · Dice -8.54 pp · 19 marked pixels recovered, 70,945 lost.
+
+block-6-original-vs-prior · Dice -9.26 pp · 0 marked pixels recovered, 71,501 lost.
+
+block-6-overlap-vs-prior · Dice -9.26 pp · 0 marked pixels recovered, 71,501 lost.
+
+depth-original · Dice -2.42 pp · 0 marked pixels recovered, 2,097 lost.
+
+depth-overlap · Dice -0.73 pp · 0 marked pixels recovered, 575 lost.
+
+grid-12 · Dice -1.69 pp · 51 marked pixels recovered, 1,573 lost.
+
+grid-6 · Dice +0.00 pp · 0 marked pixels recovered, 0 lost.
+
+Single marked SBF-SEM face. Changes are against the prior serial detector. These arms are separate from the five-region TEM ranking.
+
+<a id="serial-frozen-depth-interpret"></a>
+
+## 2026-12-17 · 20:02 UTC | Where did recognition transfer?
+
+Interpretation · [serial-frozen-depth](../threads/serial-frozen-depth.md) · [centerline-joint-t28-0](../threads/centerline-joint-t28-0.md) · [Source](../cycles/serial-recognition/recognition/interpretation.json)
+
+The registered prediction is falsified. Middle-block overlap scored zero Dice, precision and recall, predicting 107 pixels, all false positives (coverage 0.00000567). Against the evaluation-exposed prior, Dice fell 0.092634, precision 0.050798 and recall 0.525052, with 71,501 marked pixels lost and none recovered. Against final-block overlap, the respective losses were 0.007281, 0.026408 and 0.004222, with 575 lost and none recovered. Middle-block original spacing tied on all three scores, with zero lost or recovered and 147 false positives.
+
+The positive Dice interaction of 0.016869 reflects a floor effect. Overlap hurt the final block by 0.016869 Dice, losing 1,573 marked pixels and recovering 51, while leaving middle-block Dice unchanged at zero. Reversing the depth contrast gives −0.016869. Switching from final to middle lost 0.024150 Dice at original spacing and 0.007281 with overlap, losing 2,097 and 575 marked pixels respectively without recovery. Even final-block original spacing gained 0.005144 precision over the prior at the cost of 0.509653 recall, losing 69,862 marked pixels and recovering only 458.
+
+Modality-dependent contrast or texture shifts may suppress middle-layer responses below the frozen source cutoff. Across all six unlabeled fields, middle-block overlap coverage ranged from 0.00000085 to 0.00000694, versus 0.000829 to 0.002523 for final-block overlap. Both middle-block grids were consistently sparse. Overlap reduced middle-block area in four fields and increased it in two, while reducing final-block area in all six. The strongest alternative is cutoff miscalibration despite preserved feature discrimination.
+
+The prior has already seen evaluation here. The six unlabeled fields establish sparsity only. One marked face cannot establish generalization, distinguish drawing conventions from modality effects, or certify tracked contour identity. Related pixels and folds provide no independent biological replication.
+
+On independently marked serial faces, do frozen middle-block continuous scores retain comparable precision–recall area to final-block scores despite near-zero recall at the source cutoff? Preserved ranking would favor miscalibration, while consistently poorer ranking would support loss of discriminative information.
+
+<a id="serial-frozen-depth-followup"></a>
+
+## 2026-12-17 · 20:03 UTC | Serial recognition · defer
+
+Literature review · [serial-frozen-depth](../threads/serial-frozen-depth.md) · [centerline-joint-t28-0](../threads/centerline-joint-t28-0.md) · [Source](../cycles/serial-recognition/recognition/followup/review.json)
+
+The next hypothesis is that frozen middle-block scores retain useful target-domain discrimination comparable to final-block scores despite failure at the TEM cutoff. Cross-acquisition visual correspondences make this plausible (31603817). The strongest local counterevidence is that both middle-block grids recovered zero marked pixels, while final-block original spacing retained 2,097 that middle-block original spacing lost. Persistent sparsity across six fields strengthens concern about representation failure. The positive overlap interaction arose from deterioration in the final block and provides no evidence of middle-block recovery.
+
+Encoder alignment and structural adaptation improved other EM tasks (1810.09734v2, 2305.02569v1), making genuine feature degradation a credible alternative. Neither establishes frozen ranking preservation in lung TEM to serial block-face imaging. Tissue, acquisition direction, resolution, structures and training interventions differ. No external effect size transfers. Incomplete drawings leave unmarked positives unknown, biasing measured precision and average precision. The exposed face cannot provide independent confirmation.
+
+Replace the prior binary depth-by-overlap experiment with a paired continuous-score ranking diagnostic at fixed original spacing. Freeze both existing models and extract scores before thresholding. Compute non-interpolated average precision separately on each independently annotated face, then average paired differences within specimens and weight specimens equally. No retraining or target cutoff selection.
+
+Use identical clean input regions, preprocessing, valid masks and annotation conventions for both models. Blind annotators to predictions. Exclude the exposed face from confirmation. Compare each ranking with within-face randomized scores and report source-cutoff recall separately. Preserve specimen grouping in uncertainty estimates.
+
+Middle-block mean average precision will be within 0.02 absolute units of final-block performance or better, and both will exceed their face-specific positive-prevalence baselines. The 0.02 margin is a proposed local decision tolerance, independent of published effects.
+
+Reject comparable ranking if the upper endpoint of a one-sided 95% specimen-bootstrap confidence interval for mean middle-minus-final average precision is below −0.02. Reject useful middle-block discrimination if the corresponding upper bound for middle-block average precision minus prevalence is at most zero. Otherwise require lower bounds above both respective margins to support the hypothesis, leaving intermediate results inconclusive. Comparable ranking alone cannot establish calibration.
+
+Existing clean images support score extraction and distribution checks only. Obtain frozen continuous-score access, independently sampled held-out lung specimens with serial faces, exhaustive blinded positive and negative adjudication within predefined evaluation regions, and specimen identifiers. Prespecify a specimen count adequate for the decision margin using independent pilot variance. Defer confirmatory testing until these requirements are met.

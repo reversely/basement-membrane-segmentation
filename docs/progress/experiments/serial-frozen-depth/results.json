@@ -1,0 +1,620 @@
+{
+  "registration": "10d524fed926349343fb0bdc359d7c750a517c1b94c57238671cc69e9d5a3128",
+  "completed": "2026-12-17T20:01:49.940137+00:00",
+  "cost": {
+    "cpu_seconds": 30152.765625,
+    "elapsed_seconds": 8755.608571899997,
+    "storage": 15849162670,
+    "attempts": 8,
+    "jobs": {
+      "committed": 8
+    }
+  },
+  "result_digest": "af62b6dc0c4eb9de5a0c24d71bac611f8b7e4d1302f94434cd1cad908ea271be",
+  "results": {
+    "candidate": "block-6-overlap",
+    "comparisons": {
+      "block-12-original-vs-prior": {
+        "candidate": "block-12-original",
+        "control": "prior",
+        "delta": {
+          "dice": -0.06848393168613648,
+          "precision": 0.0051442536842864275,
+          "recall": -0.5096527364718496
+        },
+        "lost": 69862,
+        "recovered": 458,
+        "relative": {
+          "dice": -0.7392957325475948,
+          "precision": 0.10126857752793289,
+          "recall": -0.9706717388567992
+        }
+      },
+      "block-12-overlap-vs-prior": {
+        "candidate": "block-12-overlap",
+        "control": "prior",
+        "delta": {
+          "dice": -0.08535336783020263,
+          "precision": -0.024390481124489657,
+          "recall": -0.5208292027405107
+        },
+        "lost": 70945,
+        "recovered": 19,
+        "relative": {
+          "dice": -0.9214041752834683,
+          "precision": -0.4801453194743803,
+          "recall": -0.9919581544314066
+        }
+      },
+      "block-6-original-vs-prior": {
+        "candidate": "block-6-original",
+        "control": "prior",
+        "delta": {
+          "dice": -0.09263401460487611,
+          "precision": -0.05079812326649388,
+          "recall": -0.5250515865148078
+        },
+        "lost": 71501,
+        "recovered": 0,
+        "relative": {
+          "dice": -1.0,
+          "precision": -1.0,
+          "recall": -1.0
+        }
+      },
+      "block-6-overlap-vs-prior": {
+        "candidate": "block-6-overlap",
+        "control": "prior",
+        "delta": {
+          "dice": -0.09263401460487611,
+          "precision": -0.05079812326649388,
+          "recall": -0.5250515865148078
+        },
+        "lost": 71501,
+        "recovered": 0,
+        "relative": {
+          "dice": -1.0,
+          "precision": -1.0,
+          "recall": -1.0
+        }
+      },
+      "depth-original": {
+        "candidate": "block-6-original",
+        "control": "block-12-original",
+        "delta": {
+          "dice": -0.024150082918739636,
+          "precision": -0.05594237695078031,
+          "recall": -0.015398850042958165
+        },
+        "lost": 2097,
+        "recovered": 0,
+        "relative": {
+          "dice": -1.0,
+          "precision": -1.0,
+          "recall": -1.0
+        }
+      },
+      "depth-overlap": {
+        "candidate": "block-6-overlap",
+        "control": "block-12-overlap",
+        "delta": {
+          "dice": -0.007280646774673479,
+          "precision": -0.026407642142004226,
+          "recall": -0.0042223837742970645
+        },
+        "lost": 575,
+        "recovered": 0,
+        "relative": {
+          "dice": -1.0,
+          "precision": -1.0,
+          "recall": -1.0
+        }
+      },
+      "grid-12": {
+        "candidate": "block-12-overlap",
+        "control": "block-12-original",
+        "delta": {
+          "dice": -0.016869436144066156,
+          "precision": -0.029534734808776084,
+          "recall": -0.0111764662686611
+        },
+        "lost": 1573,
+        "recovered": 51,
+        "relative": {
+          "dice": -0.6985249781886278,
+          "precision": -0.5279492295216841,
+          "recall": -0.7257987601335241
+        }
+      },
+      "grid-6": {
+        "candidate": "block-6-overlap",
+        "control": "block-6-original",
+        "delta": {
+          "dice": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "lost": 0,
+        "recovered": 0,
+        "relative": {
+          "dice": null,
+          "precision": null,
+          "recall": null
+        }
+      }
+    },
+    "controls": [
+      "prior",
+      "block-12-overlap",
+      "block-6-original"
+    ],
+    "dice_interaction": 0.016869436144066156,
+    "held": "0031",
+    "prediction_met": false,
+    "scores": {
+      "block-12-original": {
+        "dice": 0.024150082918739636,
+        "fn": 134082,
+        "fp": 35388,
+        "precision": 0.05594237695078031,
+        "recall": 0.015398850042958165,
+        "tn": 18695817,
+        "tp": 2097
+      },
+      "block-12-overlap": {
+        "dice": 0.007280646774673479,
+        "fn": 135604,
+        "fp": 21199,
+        "precision": 0.026407642142004226,
+        "recall": 0.0042223837742970645,
+        "tn": 18710006,
+        "tp": 575
+      },
+      "block-6-original": {
+        "dice": 0.0,
+        "fn": 136179,
+        "fp": 147,
+        "precision": 0.0,
+        "recall": 0.0,
+        "tn": 18731058,
+        "tp": 0
+      },
+      "block-6-overlap": {
+        "dice": 0.0,
+        "fn": 136179,
+        "fp": 107,
+        "precision": 0.0,
+        "recall": 0.0,
+        "tn": 18731098,
+        "tp": 0
+      },
+      "prior": {
+        "dice": 0.09263401460487611,
+        "fn": 64678,
+        "fp": 1336051,
+        "precision": 0.05079812326649388,
+        "recall": 0.5250515865148078,
+        "tn": 17395154,
+        "tp": 71501
+      }
+    },
+    "seal": "f414b758f9fe463ff4a4712ad92bd4bb3234832833b81abf1d5e3a5b30429618",
+    "predictions": {
+      "0025": {
+        "coverage": {
+          "block-12-original": {
+            "pixels": 18867384,
+            "selected": 33839,
+            "votes": [
+              18767849,
+              50261,
+              15435,
+              14808,
+              8393,
+              10638
+            ]
+          },
+          "block-12-overlap": {
+            "pixels": 18867384,
+            "selected": 18979,
+            "votes": [
+              18789911,
+              41303,
+              17191,
+              6670,
+              6352,
+              5957
+            ]
+          },
+          "block-6-original": {
+            "pixels": 18867384,
+            "selected": 149,
+            "votes": [
+              18865572,
+              1416,
+              247,
+              128,
+              17,
+              4
+            ]
+          },
+          "block-6-overlap": {
+            "pixels": 18867384,
+            "selected": 131,
+            "votes": [
+              18866020,
+              1059,
+              174,
+              96,
+              31,
+              4
+            ]
+          }
+        },
+        "input": "6426a91dacce87c0c43f2e6309f6bb1b0810e58c9849876b34573e77d9983890",
+        "name": "0025"
+      },
+      "0026": {
+        "coverage": {
+          "block-12-original": {
+            "pixels": 18867384,
+            "selected": 21888,
+            "votes": [
+              18743853,
+              73234,
+              28409,
+              11372,
+              7409,
+              3107
+            ]
+          },
+          "block-12-overlap": {
+            "pixels": 18867384,
+            "selected": 15646,
+            "votes": [
+              18792927,
+              45353,
+              13458,
+              8150,
+              7066,
+              430
+            ]
+          },
+          "block-6-original": {
+            "pixels": 18867384,
+            "selected": 168,
+            "votes": [
+              18863548,
+              3360,
+              308,
+              150,
+              18,
+              0
+            ]
+          },
+          "block-6-overlap": {
+            "pixels": 18867384,
+            "selected": 67,
+            "votes": [
+              18864683,
+              2430,
+              204,
+              41,
+              26,
+              0
+            ]
+          }
+        },
+        "input": "106641e3d3683d94899ab8ee19aedd7e71f9ea1eb8e191c477a3411edfbe2da8",
+        "name": "0026"
+      },
+      "0027": {
+        "coverage": {
+          "block-12-original": {
+            "pixels": 18867384,
+            "selected": 51129,
+            "votes": [
+              18716187,
+              72480,
+              27588,
+              20514,
+              18728,
+              11887
+            ]
+          },
+          "block-12-overlap": {
+            "pixels": 18867384,
+            "selected": 46146,
+            "votes": [
+              18764252,
+              41006,
+              15980,
+              17347,
+              15563,
+              13236
+            ]
+          },
+          "block-6-original": {
+            "pixels": 18867384,
+            "selected": 219,
+            "votes": [
+              18864887,
+              2128,
+              150,
+              180,
+              33,
+              6
+            ]
+          },
+          "block-6-overlap": {
+            "pixels": 18867384,
+            "selected": 19,
+            "votes": [
+              18866434,
+              879,
+              52,
+              19,
+              0,
+              0
+            ]
+          }
+        },
+        "input": "572befa7e50d6c619dde868eba4996d491456019f91557208e1f59689a341664",
+        "name": "0027"
+      },
+      "0028": {
+        "coverage": {
+          "block-12-original": {
+            "pixels": 18867384,
+            "selected": 69351,
+            "votes": [
+              18670865,
+              94096,
+              33072,
+              27504,
+              30346,
+              11501
+            ]
+          },
+          "block-12-overlap": {
+            "pixels": 18867384,
+            "selected": 47611,
+            "votes": [
+              18749790,
+              50412,
+              19571,
+              17170,
+              19077,
+              11364
+            ]
+          },
+          "block-6-original": {
+            "pixels": 18867384,
+            "selected": 193,
+            "votes": [
+              18864907,
+              2179,
+              105,
+              83,
+              110,
+              0
+            ]
+          },
+          "block-6-overlap": {
+            "pixels": 18867384,
+            "selected": 48,
+            "votes": [
+              18865509,
+              1714,
+              113,
+              48,
+              0,
+              0
+            ]
+          }
+        },
+        "input": "dad36b4b424300d49996b2b8ef89df1e36428a8decd3677027988ab67521468b",
+        "name": "0028"
+      },
+      "0029": {
+        "coverage": {
+          "block-12-original": {
+            "pixels": 18867384,
+            "selected": 43574,
+            "votes": [
+              18705875,
+              76268,
+              41667,
+              21820,
+              14110,
+              7644
+            ]
+          },
+          "block-12-overlap": {
+            "pixels": 18867384,
+            "selected": 19594,
+            "votes": [
+              18789697,
+              37283,
+              20810,
+              10015,
+              8957,
+              622
+            ]
+          },
+          "block-6-original": {
+            "pixels": 18867384,
+            "selected": 8,
+            "votes": [
+              18865964,
+              1369,
+              43,
+              4,
+              3,
+              1
+            ]
+          },
+          "block-6-overlap": {
+            "pixels": 18867384,
+            "selected": 29,
+            "votes": [
+              18866249,
+              1048,
+              58,
+              17,
+              10,
+              2
+            ]
+          }
+        },
+        "input": "7af409e6c7381fef3ce9a412f70f18069151cf044addd4ab8f576d346b823adb",
+        "name": "0029"
+      },
+      "0030": {
+        "coverage": {
+          "block-12-original": {
+            "pixels": 18867384,
+            "selected": 56030,
+            "votes": [
+              18669029,
+              103075,
+              39250,
+              26284,
+              17759,
+              11987
+            ]
+          },
+          "block-12-overlap": {
+            "pixels": 18867384,
+            "selected": 32937,
+            "votes": [
+              18740206,
+              62947,
+              31294,
+              13692,
+              13244,
+              6001
+            ]
+          },
+          "block-6-original": {
+            "pixels": 18867384,
+            "selected": 13,
+            "votes": [
+              18865874,
+              1417,
+              80,
+              13,
+              0,
+              0
+            ]
+          },
+          "block-6-overlap": {
+            "pixels": 18867384,
+            "selected": 16,
+            "votes": [
+              18866442,
+              867,
+              59,
+              14,
+              2,
+              0
+            ]
+          }
+        },
+        "input": "4fc571abba5a6dda7bc11d468d7d630cfc87326dfd9df5cf5fff60bc6d26dcc9",
+        "name": "0030"
+      },
+      "0031": {
+        "coverage": {
+          "block-12-original": {
+            "pixels": 18867384,
+            "selected": 37485,
+            "votes": [
+              18724792,
+              72453,
+              32654,
+              19444,
+              12554,
+              5487
+            ]
+          },
+          "block-12-overlap": {
+            "pixels": 18867384,
+            "selected": 21774,
+            "votes": [
+              18787937,
+              44529,
+              13144,
+              8872,
+              10479,
+              2423
+            ]
+          },
+          "block-6-original": {
+            "pixels": 18867384,
+            "selected": 147,
+            "votes": [
+              18865793,
+              1178,
+              266,
+              121,
+              22,
+              4
+            ]
+          },
+          "block-6-overlap": {
+            "pixels": 18867384,
+            "selected": 107,
+            "votes": [
+              18865691,
+              1418,
+              168,
+              78,
+              21,
+              8
+            ]
+          }
+        },
+        "input": "3e8ffe87577a233c8e7d657d4e055d2c07c43b80c2d2ddd4e8c3bb59970d6fb1",
+        "name": "0031"
+      }
+    },
+    "receipts": {
+      "0025": {
+        "receipt": "900766bcf2a5751753f9fcbe67e300a8d3d78b72a8d7fa3d694eb1f2f8e81b18",
+        "products": "b8ab2bf3963fd053827db692c6c34e38e96a7cb0d62c9ce568cf718e224a6e8e",
+        "input": "6426a91dacce87c0c43f2e6309f6bb1b0810e58c9849876b34573e77d9983890"
+      },
+      "0026": {
+        "receipt": "0a23dae3fdec4e30595014a4ac5a24a8da73de9a2a4d5da000153aa3028aac2a",
+        "products": "47457b68bc59c43d97a1e8d2531c43f3dbe34cc60ef276eb35a7cb5d04a2a581",
+        "input": "106641e3d3683d94899ab8ee19aedd7e71f9ea1eb8e191c477a3411edfbe2da8"
+      },
+      "0027": {
+        "receipt": "5e0fc70e2255b00fad287f2161f3622bc6abf2385e365cc7decea8a612ec9b73",
+        "products": "76aaf516374a13dc2ac0bfebdb10b27b73bda8db421bcdad4a9dce2aebed1b4a",
+        "input": "572befa7e50d6c619dde868eba4996d491456019f91557208e1f59689a341664"
+      },
+      "0028": {
+        "receipt": "97827832fa50bb5097bf4f8b1c5188463fc65e726f6b63337000663dd8964b5e",
+        "products": "8a5b829d4a7fc06e6c25aefe7c74601bce58ac6398b02535477b0b90a62e2f15",
+        "input": "dad36b4b424300d49996b2b8ef89df1e36428a8decd3677027988ab67521468b"
+      },
+      "0029": {
+        "receipt": "d34f86cbd76bb431f9ab426f90b1227b85ef5c20b0f85028245805d32922c515",
+        "products": "b35cf24c492b3c18546ef05598f0b4ed8f5273051ab954ee1fadf9a200709d8e",
+        "input": "7af409e6c7381fef3ce9a412f70f18069151cf044addd4ab8f576d346b823adb"
+      },
+      "0030": {
+        "receipt": "36b2148d693549cd214f8004aa0c00c23e58abcef231c8e595d010fbdc283597",
+        "products": "7cce3aec763b39ba0298f1915db84480aa0c2799336f6d44907497606533491e",
+        "input": "4fc571abba5a6dda7bc11d468d7d630cfc87326dfd9df5cf5fff60bc6d26dcc9"
+      },
+      "0031": {
+        "receipt": "5cd1718da1a9f616985d860be9e9bbeaa837dd10bdf5a528ba40712787b869a6",
+        "products": "8458c800bfb1b654b310d76993666ac62b3fb80500fca886d77549c75f1c8dcc",
+        "input": "3e8ffe87577a233c8e7d657d4e055d2c07c43b80c2d2ddd4e8c3bb59970d6fb1"
+      }
+    }
+  }
+}

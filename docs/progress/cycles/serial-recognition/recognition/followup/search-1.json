@@ -1,0 +1,105 @@
+{
+  "server": "valency",
+  "started": "2026-12-17T20:02:45.122104+00:00",
+  "query": {
+    "id": "search-1",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Transmission electron microscopy to serial block face scanning electron microscopy segmentation domain shift contrast texture intermediate feature representations membrane detection",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  "plan": "424f728ea44a7d34acd06853a80d884196c483753bf7c59fccc744f4299f7366",
+  "response_digest": "a1a6295a3258743e46ab2b08bbe370512eb8501fce8745dd9a33e1602da57322",
+  "papers": [
+    {
+      "id": "1810.09734v2",
+      "title": "Domain Adaptive Segmentation in Volume Electron Microscopy Imaging",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "1810.09734",
+      "first_author": "Joris Roels",
+      "author_count": 5,
+      "first_available": {
+        "value": "2018-10-23",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2202.10773v2",
+      "title": "Deep learning based domain adaptation for mitochondria segmentation on EM volumes",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2202.10773",
+      "first_author": "Daniel Franco-Barranco",
+      "author_count": 5,
+      "first_available": {
+        "value": "2022-02-22",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2004.02134v1",
+      "title": "Adversarial-Prediction Guided Multi-task Adaptation for Semantic Segmentation of Electron Microscopy Images",
+      "doi": "10.1109/JSTSP.2020.3005317",
+      "source": "arxiv",
+      "base_id": "2004.02134",
+      "first_author": "Jiajin Yi",
+      "author_count": 3,
+      "first_available": {
+        "value": "2020-04-05",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "35753105",
+      "title": "Deep learning based domain adaptation for mitochondria segmentation on EM volumes.",
+      "doi": "10.1016/j.cmpb.2022.106949",
+      "source": "pubmed",
+      "base_id": "35753105",
+      "first_author": "Franco-Barranco, Daniel",
+      "author_count": 5,
+      "first_available": {
+        "value": "2022-06-14",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "31603817",
+      "title": "Visual Correspondences for Unsupervised Domain Adaptation on Electron Microscopy Images.",
+      "doi": "10.1109/TMI.2019.2946462",
+      "source": "pubmed",
+      "base_id": "31603817",
+      "first_author": "Bermudez-Chacon, Roger",
+      "author_count": 5,
+      "first_available": {
+        "value": "2019-10-09",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "2305.02569v1",
+      "title": "Unsupervised Domain Adaptation for Neuron Membrane Segmentation based on Structural Features",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2305.02569",
+      "first_author": "Yuxiang An",
+      "author_count": 3,
+      "first_available": {
+        "value": "2023-05-04",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    }
+  ]
+}

@@ -332,6 +332,17 @@ shows the registration and then the independent outcome. After release,
 native products, reconstructs the fold votes and recomputes the marked-face
 scores. It needs the private source heads and microscopy workspace.
 
+In the [serial inspector](http://127.0.0.1:8765/research?area=representation&thread=serial-frozen-depth#serialEvidence)
+choose the face, readout and layer. **Inspect selection** goes to a
+majority-positive pixel. On 0031, **Lost** and **Recovered** use the
+earlier serial detector as the comparator. Each shortcut opens the middle
+matching native pixel in row order. Click the overview or enter a column
+and row to inspect the original 512 × 512 samples. Coordinates do not
+track a contour between planes. The six unmarked faces have no scores.
+The read-only `/api/serial-face` validates all seven receipts, the
+published evaluation, the requested native image, fold votes and mask.
+Use `trial`, `plane`, `arm` and optionally `x` and `y` together.
+
 ### Returning after an interrupted Windows session
 
 If `psmux list-sessions` has no server and localhost is down, use

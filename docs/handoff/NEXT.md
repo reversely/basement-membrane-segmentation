@@ -37,10 +37,11 @@ when evaluating the held predictions.
 
 1. Follow the score-driven TEM investigation through both matched controls.
    Retain absolute percentage points, relative change and every regional loss.
-2. Follow [frozen transfer](../progress/cycles/serial-recognition/protocol.md)
-   through prediction, independent scoring, interpretation and the two-query
-   review. Check all three controls, excess area and paired gains and losses.
-   Report tracking seeded by the single drawing as a separate experiment.
+2. Preserve the [negative serial finding](../progress/maps/serial-transfer-result.md).
+   Distinguish loss of ranking from a cutoff mismatch. The investigator
+   deferred confirmation until additional specimens and adjudicated regions
+   exist. A [source identity audit](../progress/maps/serial-identity.md)
+   has a different target. Keep drawing-guided tracking separate.
 3. The [masked study](../progress/microscopy-interplane.md) reproduced
    all 52 predictions after changing hidden pixels. Only five scored sites
    contained marks. Test a context-only selector that increases informative

@@ -82,16 +82,20 @@ guidance across 36 selected windows. Only five contained marks. **Zero of
 four** automatic traces reaching the marked serial face touched its drawing.
 Depth spacing remains unverified.
 
-The [frozen recognition study](../progress/cycles/serial-recognition/protocol.md)
-tests the earlier failure on clean serial images. At 17:35 UTC the
-[investigator](../progress/cycles/serial-recognition/recognition/assignment.json)
-accepted the paired readouts and named the T40 recall loss as counterevidence.
-The supervisor [registered](../progress/experiments/serial-frozen-depth/registration.json)
-and dispatched the [four-arm comparison](../progress/threads/serial-frozen-depth.md).
-All ten fitted heads retain the original cutoffs. The evaluator must wait
-for all seven planes and beat three controls on 0031, including the
-9.26% prior. Plane 0025 was sealed at 17:54 UTC. Serial scores stay outside
-the TEM ranking.
+The [frozen serial transfer](../progress/maps/serial-transfer-result.md)
+failed on 0031 at 20:01 UTC. The primary selected 107 pixels and recovered
+none of 136,179 marked pixels. Dice was 0.00% against 9.26% for the
+earlier serial detector and 0.73% for matched final-block overlap.
+The strongest alternative reached 2.42%. All seven native planes and
+the single evaluation replayed. The [inspector](http://127.0.0.1:8765/research?area=representation&thread=serial-frozen-depth#serialEvidence)
+shows the raw observations, votes and measurements. The [review](../progress/cycles/serial-recognition/recognition/followup/review.json)
+deferred a confirmatory comparison of score rankings pending independent
+specimens and adjudicated regions. Serial transfer stays outside the TEM ranking.
+
+At 20:02 UTC the supervisor automatically dispatched [the directional
+comparison](../progress/threads/five-directional-gaps.md) as the serial
+job released its slot. Separately the [context replay](../progress/maps/context-selection.md)
+recovered the 52 original review selections among 208 candidate bands.
 
 The [prospective study](../progress/maps/live-study.md) began in the
 attached workspace at 15:22 UTC with the built-in backend. The controller

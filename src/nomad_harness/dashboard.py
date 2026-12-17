@@ -573,6 +573,15 @@ class Handler(BaseHTTPRequestHandler):
                 self.respond(overlap_image(q['field'][0], q['layer'][0], preview=q.get('preview')==['1']), 'image/png')
             elif request.path == '/api/image-overview':
                 self.respond(json.dumps(image_overview()).encode(), 'application/json')
+            elif request.path=='/api/serial-face':
+                from interplane.serial_inspector import inspect_face
+                q = parse_qs(request.query,keep_blank_values=True,strict_parsing=True)
+                required = {'trial','plane','arm'}
+                if set(q) not in (required,required|{'x','y'}) or any(len(v)!=1 or not v[0] for v in q.values()):
+                    raise ValueError('Choose one transfer, plane and arm, with an optional native pixel')
+                centre = (int(q['x'][0]),int(q['y'][0])) if 'x' in q else None
+                result = inspect_face(PROJECT,q['trial'][0],q['plane'][0],q['arm'][0],centre)
+                self.respond(json.dumps(result,allow_nan=False).encode(),'application/json')
             elif request.path in ('/api/reference-pixel','/api/native-profile'):
                 q = parse_qs(request.query,keep_blank_values=True,strict_parsing=True)
                 pixel = request.path=='/api/reference-pixel'

@@ -106,6 +106,14 @@ details pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,m
 .traceImages{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
 .traceImages canvas{max-height:320px;object-fit:contain;image-rendering:pixelated}
 .traceImages .comparison-controls{margin:0 0 12px}
+.serialStack .instrumentFigures{align-items:start}
+.serialStack canvas{image-rendering:pixelated;background:#f2f4f8}
+.serialStack .navigator{cursor:crosshair}
+.serialStack .shortcuts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.serialStack .shortcuts button{padding:6px 10px;font-size:14px;background:transparent;color:var(--accent);border:1px solid var(--line)}
+.serialStack .shortcuts button:hover{border-color:var(--accent)}
+.serialStack .metricRow{margin:12px 0}
+.serialStack select{max-width:100%}
 .traceTarget{position:relative;cursor:crosshair;overflow:hidden}
 .traceTarget i{position:absolute;transform:translate(-50%,-50%);width:18px;height:18px;box-shadow:0 0 0 2px #1b1835,inset 0 0 0 1px #1b1835;border-radius:50%;border:2px solid #fff;pointer-events:none}
 .instrument .metricRow{gap:8px 16px}

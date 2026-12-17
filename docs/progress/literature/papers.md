@@ -1,6 +1,6 @@
 # Reviewed papers by area
 
-77 Valency searches returned 633 records and 459 distinct source IDs. The workers retained 134 distinct IDs for 152 readings across areas. These counts use source IDs, so two versions of a study need separate screening.
+79 Valency searches returned 645 records and 459 distinct source IDs. The workers retained 136 distinct IDs for 154 readings across areas. These counts use source IDs, so two versions of a study need separate screening.
 
 Dates refer to the first availability reported by Valency. Month and year precision are preserved. These readings cover the abstracts. Follow the linked titles for the primary sources.
 
@@ -10,7 +10,7 @@ Dates refer to the first availability reported by Valency. Month and year precis
 
 Does reading a middle transformer block help the same classifier follow membrane bends better than reading late or final tokens?
 
-Volume retrieval, learned instance embeddings and recursive neuronal boundary networks establish neither the proposed mechanism nor its expected magnitude in lung TEM. Existing clean images and incomplete drawings support an exploratory paired recognition test on marked courses. They cannot establish native edge accuracy, specificity on unlabeled tissue, membrane width or independent generalization.
+Encoder alignment and structural adaptation improved other EM tasks (1810.09734v2, 2305.02569v1), making genuine feature degradation a credible alternative. Neither establishes frozen ranking preservation in lung TEM to serial block-face imaging. Tissue, acquisition direction, resolution, structures and training interventions differ. No external effect size transfers. Incomplete drawings leave unmarked positives unknown, biasing measured precision and average precision. The exposed face cannot provide independent confirmation.
 
 [Review](representation/README.md) · [Queries](representation/queries.json) · [All screening decisions](representation/screening.json)
 
@@ -98,6 +98,18 @@ Screened for the local follow-up. Multiple receptive fields provide a membrane-s
 
 [arxiv 1703.08493v2](../cycles/training-references/references/followup/search-2.json) · [Does retrieval add native edge evidence beyond complementary depths? On independent acquisition regions, compare frozen depth averaging with and without aligned retrieval and a shifted retrieval control at identical predicted area. Prespecify lower native edge error and shorter omission against both controls, using blinded independent boundary annotations and retaining route preference as a recognition endpoint.](agenda.md#after-five-local-references)
 
+<a id="representation-1810-09734v2"></a>
+
+### Joris Roels et al. · 2018-10-23 · preprint posted
+
+[Domain Adaptive Segmentation in Volume Electron Microscopy Imaging](https://arxiv.org/abs/1810.09734v2)
+
+Screened for the block-6-overlap follow-up. Reports cross-modality EM segmentation improvements through encoder alignment, supporting representation shift as a competing explanation.
+
+**Transfer limit** · Encoder alignment and structural adaptation improved other EM tasks (1810.09734v2, 2305.02569v1), making genuine feature degradation a credible alternative. Neither establishes frozen ranking preservation in lung TEM to serial block-face imaging. Tissue, acquisition direction, resolution, structures and training interventions differ. No external effect size transfers. Incomplete drawings leave unmarked positives unknown, biasing measured precision and average precision. The exposed face cannot provide independent confirmation.
+
+[arxiv 1810.09734v2](../cycles/serial-recognition/recognition/followup/search-1.json) · [On independently marked serial faces, do frozen middle-block continuous scores retain comparable precision–recall area to final-block scores despite near-zero recall at the source cutoff? Preserved ranking would favor miscalibration, while consistently poorer ranking would support loss of discriminative information.](agenda.md#after-serial-frozen-depth)
+
 <a id="representation-30483069"></a>
 
 ### Plaza, Stephen M et al. · 2018-11-13 · electronic publication
@@ -121,6 +133,18 @@ Screened for the split follow-up. Orientation-specific filament detection and te
 **Transfer limit** · The abstracts establish neither contrast-dependent depth selection nor transfer of fluorescence filament geometry to lung TEM. Clean images cannot establish noise robustness. Incomplete drawings make unmarked continuations ambiguous (2611.06624v1). The nine reused drawings support an exploratory paired test of marked extent only. They cannot establish true connectivity, false-bridge rates across unmarked tissue, or independent efficacy.
 
 [pubmed 33859868](../cycles/shared-readouts/representation/followup/search-1.json) · [Can local contrast guide depth selection where fixed mixing misses faint continuations? Test a single contrast-dependent gate between frozen depth predictions, calibrated exclusively on training drawings. Compare against constant late averaging on both grids using the existing drawings and signed masks. Require lower regional omission without sacrificing Dice or matched recall, especially in T28. Close this hypothesis if constant averaging matches or exceeds it.](agenda.md#after-five-split-depth)
+
+<a id="representation-31603817"></a>
+
+### Bermudez-Chacon, Roger et al. · 2019-10-09 · electronic publication
+
+[Visual Correspondences for Unsupervised Domain Adaptation on Electron Microscopy Images.](https://pubmed.ncbi.nlm.nih.gov/31603817/)
+
+Screened for the block-6-overlap follow-up. Reports qualitative preservation of useful visual correspondences across acquisitions, supporting the possibility of transferable recognition cues. Abstract is truncated.
+
+**Transfer limit** · Encoder alignment and structural adaptation improved other EM tasks (1810.09734v2, 2305.02569v1), making genuine feature degradation a credible alternative. Neither establishes frozen ranking preservation in lung TEM to serial block-face imaging. Tissue, acquisition direction, resolution, structures and training interventions differ. No external effect size transfers. Incomplete drawings leave unmarked positives unknown, biasing measured precision and average precision. The exposed face cannot provide independent confirmation.
+
+[pubmed 31603817](../cycles/serial-recognition/recognition/followup/search-1.json) · [On independently marked serial faces, do frozen middle-block continuous scores retain comparable precision–recall area to final-block scores despite near-zero recall at the source cutoff? Preserved ranking would favor miscalibration, while consistently poorer ranking would support loss of discriminative information.](agenda.md#after-serial-frozen-depth)
 
 <a id="representation-10-1101-2020-02-03-933127v1"></a>
 
@@ -228,7 +252,7 @@ Screened for the block 6 and 9 follow-up. Structural feature weighting addresses
 
 **Transfer limit** · At T32, gated 6 + 9 loses 0.0220 and 0.0413 Dice against gated 6 + 12 despite increased recall. T46 reverses direction between draws. The prior gate also retained structural advantages. Training-recall matching leaves validation recall differences. Reused images and uncertain unmarked anatomy limit generalization.
 
-[arxiv 2305.02569v1](../cycles/model-investigations/fusion-controls/encoder-depth-repeat/search-1.json) · [Also reviewed in prompting](#prompting-2305-02569v1) · [Also reviewed in robustness](#robustness-2305-02569v1)
+[arxiv 2305.02569v1](../cycles/model-investigations/fusion-controls/encoder-depth-repeat/search-1.json) · [On independently marked serial faces, do frozen middle-block continuous scores retain comparable precision–recall area to final-block scores despite near-zero recall at the source cutoff? Preserved ranking would favor miscalibration, while consistently poorer ranking would support loss of discriminative information.](agenda.md#after-serial-frozen-depth) · [Also reviewed in prompting](#prompting-2305-02569v1) · [Also reviewed in robustness](#robustness-2305-02569v1)
 
 <a id="representation-37505461"></a>
 

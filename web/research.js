@@ -605,6 +605,7 @@ function findings(){
   if(thread.outcome){
     const op=thread.registration?.design?.operator;
     if(op==='native-boundary')main.append(evidenceViews.profiles(thread));
+    if(op==='serial-transfer'&&data.images)main.append(evidenceViews.serial(thread));
     if(op==='reference-recognition'&&data.images)main.append(evidenceViews.references(thread));
   }
   const profiles=thread.registration?.design?.operator==='directional-continuity'&&

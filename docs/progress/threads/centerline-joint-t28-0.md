@@ -397,6 +397,24 @@ Retrieval alone +16.15, +20.24, +2.00, +10.24, +21.18 | +78.85% | 5
 
 Test whether spatially coherent reference matches can resolve ambiguous classifier rankings. Patch querying supports candidate discovery, while non-local correlation suggests that relationships among matches may help distinguish continuous structures. The strongest counterevidence is local. Previous fusion lost 15.67 Dice points and 9.97 route-preference points against late depth averaging. Even where route preference improved against the weighted classifier, omission lengthened. Better retrieval alignment alone therefore provides little justification for another additive fusion test.
 
+### Do the TEM localization gains transfer to the marked serial face?
+
+2026-12-17 · 20:01 UTC · Measured result · [Full entry](../cycles/journal.md#serial-frozen-depth-measured)
+
+Face 0031 · 0.00% primary Dice. The primary missed its joint rule.
+
+### Where did recognition transfer?
+
+2026-12-17 · 20:02 UTC · Interpretation · [Full entry](../cycles/journal.md#serial-frozen-depth-interpret)
+
+The registered prediction is falsified. Middle-block overlap scored zero Dice, precision and recall, predicting 107 pixels, all false positives (coverage 0.00000567). Against the evaluation-exposed prior, Dice fell 0.092634, precision 0.050798 and recall 0.525052, with 71,501 marked pixels lost and none recovered. Against final-block overlap, the respective losses were 0.007281, 0.026408 and 0.004222, with 575 lost and none recovered. Middle-block original spacing tied on all three scores, with zero lost or recovered and 147 false positives.
+
+### Serial recognition · defer
+
+2026-12-17 · 20:03 UTC · Literature review · [Full entry](../cycles/journal.md#serial-frozen-depth-followup)
+
+The next hypothesis is that frozen middle-block scores retain useful target-domain discrimination comparable to final-block scores despite failure at the TEM cutoff. Cross-acquisition visual correspondences make this plausible (31603817). The strongest local counterevidence is that both middle-block grids recovered zero marked pixels, while final-block original spacing retained 2,097 that middle-block original spacing lost. Persistent sparsity across six fields strengthens concern about representation failure. The positive overlap interaction arose from deterioration in the final block and provides no evidence of middle-block recovery.
+
 ## Related questions
 
 - [Five regions · Which combinations transfer?](five-joint-t28-0.md)

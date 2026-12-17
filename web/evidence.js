@@ -312,5 +312,170 @@ const evidenceViews=(()=>{
     field.onchange=layer.onchange=()=>{save();change()};
     change();return root;
   }
-  return {profiles,references};
+  function serial(t){
+    const {root,tools,notice}=panel('serialEvidence','Inspect the serial stack',
+      'Choose a face and a frozen TEM readout. Select a location on the left to inspect the native pixels. The same coordinates on another face may show different tissue.');
+    root.classList.add('serialStack');
+    const r=t.outcome.results,d=t.registration.design;
+    const plane=menu(tools,'Serial face',Object.keys(r.predictions).sort().map(p=>[p,p+(p===d.held?' · marked':'')]),
+      params.get('plane')||d.held);
+    const label=a=>a.replace(/^block-(\d+)-/,'Block $1 · ');
+    const arm=menu(tools,'Frozen readout',d.arms.map(a=>[a,label(a)]),params.get('arm')||d.primary);
+    const layers=[['mask','Segmentation'],['raw','Raw image'],['votes','Vote count'],
+      ['marked','Against drawing'],['prior','Earlier detector'],['difference','Marked changes']];
+    const mode=menu(tools,'Show',layers,params.get('show')||(plane.value===d.held?'difference':'mask'));
+    const stats=el('div',null,'metricRow'),shortcuts=el('div',null,'shortcuts');
+    const figures=el('div',null,'instrumentFigures'),map=el('figure'),detail=el('figure');
+    const navigator=el('canvas',null,'navigator'),native=el('canvas'),overviewCaption=el('figcaption'),caption=el('figcaption');
+    navigator.setAttribute('aria-label','Serial face overview and native crop location');
+    native.setAttribute('aria-label','Native image crop at selected coordinates');
+    map.append(navigator,overviewCaption);detail.append(native,caption);figures.append(map,detail);
+    const form=el('form',null,'comparison-controls');
+    function input(label,key){
+      const holder=el('label',label),node=el('input');
+      node.type='number';node.step=1;node.min=0;node.required=true;
+      if(params.has(key))node.value=params.get(key);
+      holder.append(node);form.append(holder);return node;
+    }
+    const x=input('Column','x'),y=input('Row','y');
+    form.append(el('button','Inspect'));
+    const legend=el('div'),scope=el('small'),history=details('Source, votes and prediction record');
+    root.append(stats,shortcuts,form,figures,legend,scope,history);
+    const overviewRead=reader(notice), detailRead=reader(notice);
+    let full,crop,revision=0;
+    const inks={mask:[18,184,153],hit:[37,230,169],miss:[255,162,44],extra:[234,85,138],
+      recovered:[44,202,173],lost:[240,125,35],shared:[132,130,255],other:[222,92,147]};
+    const labels={
+      mask:[['Selected by a majority',inks.mask]],
+      prior:[['Earlier detector',inks.mask]],
+      marked:[['Marked and selected',inks.hit],['Missed mark',inks.miss],['Unmarked selection',inks.extra]],
+      difference:[['Recovered mark',inks.recovered],['Lost mark',inks.lost],['Both found',inks.shared],['Both missed',inks.other]]
+    };
+    function decode(v){
+      for(const [k,encoded] of Object.entries(v.layers)){
+        const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
+        if(bytes.length!==v.view[0]*v.view[1])throw Error('Unexpected image dimensions.');
+        v.layers[k]=bytes;
+      }
+      return v;
+    }
+    function draw(canvas,view){
+      const [h,w]=view.view,F=view.folds.length,layer=view.layers;
+      canvas.width=w;canvas.height=h;
+      const ctx=canvas.getContext('2d'),pixels=ctx.createImageData(w,h);
+      for(let i=0;i<w*h;i++){
+        const v=layer.image[i],votes=layer.votes[i],selected=votes*2>F,truth=layer.drawing?.[i],prior=layer.prior?.[i];
+        let ink;
+        switch(mode.value){
+          case 'mask': if(selected)ink=inks.mask;break;
+          case 'prior': if(prior)ink=inks.mask;break;
+          case 'votes': if(votes)ink=[30,95+155*votes/F,255-115*votes/F];break;
+          case 'marked': if(truth||selected)ink=truth?(selected?inks.hit:inks.miss):inks.extra;break;
+          case 'difference': if(truth)ink=selected?(prior?inks.shared:inks.recovered):(prior?inks.lost:inks.other);break;
+        }
+        const offset=i*4;
+        for(let k=0;k<3;k++)pixels.data[offset+k]=ink?Math.round(.8*ink[k]+.2*v):v;
+        pixels.data[offset+3]=255;
+      }
+      ctx.putImageData(pixels,0,0);
+    }
+    function paint(){
+      if(!full)return;
+      draw(navigator,full);
+      const entries=labels[mode.value]||[];
+      legend.replaceChildren(key(entries.map(([text,ink])=>[text,'rgb('+ink.join(',')+')'])));
+      const n=full.folds.length;
+      if(mode.value==='votes'){
+        legend.replaceChildren(key(full.coverage.votes.map((_,i)=>[i+' of '+n,
+          i?'rgb(30,'+Math.round(95+155*i/n)+','+Math.round(255-115*i/n)+')':'#777'])));
+      }
+      scope.textContent=full.metrics?'Only marked pixels determine recovery and loss. Unmarked selections may include structures outside the annotation.':
+        'This face has no drawing. Its selected area and votes describe agreement only.';
+      if(!crop)return;
+      draw(native,crop);
+      const box=navigator.getContext('2d'),[left,top]=crop.origin,[h,w]=crop.view;
+      for(const [size,color] of [[6,'#1c3045'],[3,'#ffc353']]){
+        box.strokeStyle=color;box.lineWidth=size;
+        box.strokeRect(left/full.stride,top/full.stride,w/full.stride,h/full.stride);
+      }
+      caption.textContent='Columns '+left+'–'+(left+w-1)+' · Rows '+top+'–'+(top+h-1)+' · '+
+        (w*crop.pitch_nm[0]/1000).toFixed(2)+' × '+(h*crop.pitch_nm[1]/1000).toFixed(2)+' µm';
+      native.dataset.face=full.face;native.dataset.arm=full.arm;native.dataset.show=mode.value;
+    }
+    function query(){return {trial:t.id,plane:plane.value,arm:arm.value}}
+    function save(){persist({plane:plane.value,arm:arm.value,show:mode.value,x:x.value,y:y.value},root.id)}
+    function locate(a,b,persistView=true){
+      if(!full)return;
+      x.value=a;y.value=b;
+      if(!form.reportValidity())return;
+      if(persistView)save();
+      const ticket=revision;
+      crop=null;native.width=0;delete native.dataset.face;
+      caption.textContent='Loading native pixels…';
+      detailRead('/api/serial-face',{...query(),x:a,y:b},v=>{
+        if(ticket!==revision)return;
+        if(v.seal!==full.seal||v.arm!==full.arm||v.face!==full.face||v.stride!==1)throw Error('The two views have different sources.');
+        crop=decode(v);paint();
+      });
+    }
+    form.onsubmit=e=>{e.preventDefault();locate(x.valueAsNumber,y.valueAsNumber)};
+    navigator.onclick=e=>{
+      if(!full)return;
+      const box=navigator.getBoundingClientRect();
+      locate(Math.min(full.shape[1]-1,Math.floor((e.clientX-box.left)/box.width*full.shape[1])),
+             Math.min(full.shape[0]-1,Math.floor((e.clientY-box.top)/box.height*full.shape[0])));
+    };
+    function refresh(updateURL=true){
+      revision++;
+      const marked=plane.value===d.held;
+      for(const option of mode.options)option.disabled=!marked&&['marked','prior','difference'].includes(option.value);
+      if(mode.selectedOptions[0].disabled)mode.value='mask';
+      if(updateURL)save();
+      full=crop=null;native.width=navigator.width=0;delete native.dataset.face;
+      stats.replaceChildren();shortcuts.replaceChildren();legend.replaceChildren();caption.textContent=overviewCaption.textContent=scope.textContent='';
+      history.replaceChildren(history.firstElementChild);
+      overviewRead('/api/serial-face',query(),v=>{
+        full=decode(v);
+        if(full.face!==plane.value||full.arm!==arm.value||full.seal!==r.seal)throw Error('The requested face is not in this publication.');
+        const [h,w]=full.shape,n=full.folds.length;
+        x.max=w-1;y.max=h-1;
+        const c=full.coverage;
+        stats.append(metric('Selected pixels',c.selected.toLocaleString()),metric('Majority',Math.floor(n/2)+1+' of '+n));
+        if(full.metrics){
+          const m=full.metrics[full.arm];
+          stats.append(metric('Dice',pct(m.dice)),metric('Recall',pct(m.recall)));
+        }else stats.append(metric('Drawing','Unavailable'));
+        const area=(100*c.selected/c.pixels).toLocaleString(undefined,{maximumSignificantDigits:4});
+        overviewCaption.textContent='Face '+full.face+' · '+w.toLocaleString()+' × '+h.toLocaleString()+' px · '+full.pitch_nm[0]+' nm/px · '+area+'% selected';
+        const names={recovered:'Recovered',lost:'Lost',missed:'Both missed'};
+        if(full.focus){
+          const jump=el('button','Inspect selection');
+          jump.type='button';
+          jump.onclick=()=>{mode.value='mask';locate(full.focus.x,full.focus.y)};
+          shortcuts.append(jump);
+        }
+        for(const [k,a] of Object.entries(full.examples)){
+          const jump=el('button',names[k]+' · '+a.pixels.toLocaleString()+' px');
+          jump.type='button';
+          jump.onclick=()=>{mode.value='difference';locate(a.x,a.y)};
+          shortcuts.append(jump);
+        }
+        if(shortcuts.childElementCount)shortcuts.append(el('small','Each shortcut opens the middle pixel in row order for that category.'));
+        history.append(el('p','Vote counts for the entire native image. Each frozen TEM fold casts one vote. The count does not measure biological probability.'),
+          el('p',c.votes.map((num,i)=>i+' votes · '+num.toLocaleString()+' px').join('  /  ')),
+          el('small','Source '+full.source),el('small','Mask '+full.mask),el('small','Prediction seal '+full.seal));
+        paint();
+        const difference=full.examples.lost||full.examples.recovered||full.examples.missed;
+        const focus=(mode.value==='difference'&&difference)||full.focus||difference;
+        const chosen=x.value&&y.value&&form.checkValidity();
+        locate(chosen?x.valueAsNumber:focus?.x??Math.floor(w/2),
+          chosen?y.valueAsNumber:focus?.y??Math.floor(h/2),updateURL);
+      });
+    }
+    mode.onchange=()=>{save();paint()};
+    plane.onchange=arm.onchange=()=>refresh();
+    refresh(false);
+    return root;
+  }
+  return {profiles,references,serial};
 })();

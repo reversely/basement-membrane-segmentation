@@ -24,6 +24,8 @@ TEM windows from selection to the four review slots per field. The
 [serial identity map](serial-identity.md) asks how to distinguish a
 tracked membrane course from a common shift of the image. Both maps
 separate what the archives establish from tests proposed for the next run.
+The [serial transfer result](serial-transfer-result.md) shows why most
+of the TEM detector's response disappeared at its original cutoff.
 
 Three investigations follow the results on 17 December.
 

@@ -168,6 +168,40 @@ def inspect(url, output):
                     return p?.value===stage.done&&p.max===stage.total&&panel.innerText.includes('Serial face '+record.current.fold);
                 }""")
                 snapshot('recognition-'+name)
+                transfer=page.evaluate("""() => ({
+                  visible:!!thread.outcome&&!!data.images,
+                  held:thread.registration.design.held,
+                  arm:thread.registration.design.primary,
+                  planes:Object.keys(thread.outcome?.results.predictions||{})
+                })""")
+                if transfer['visible']:
+                    panel=page.locator('#serialEvidence')
+                    held=transfer['held']
+                    canvas=panel.locator('canvas[data-face="'+held+'"]')
+                    canvas.wait_for(timeout=30000)
+                    assert canvas.get_attribute('data-arm')==transfer['arm']
+                    assert canvas.get_attribute('data-show')=='difference'
+                    assert panel.evaluate("""p=>{const r=thread.outcome.results;
+                      return p.querySelector('.metricRow').textContent.includes(
+                        r.predictions[r.held].coverage[r.candidate].selected.toLocaleString())}""")
+                    assert canvas.evaluate('n=>n.width>0&&n.height>0')
+                    panel.get_by_label('Show',exact=True).select_option('difference')
+                    assert canvas.get_attribute('data-show')=='difference'
+                    panel.scroll_into_view_if_needed()
+                    snapshot('serial-marked-'+name)
+                    clean=next(k for k in transfer['planes'] if k!=held)
+                    panel.get_by_label('Serial face',exact=True).select_option(clean)
+                    panel.locator('canvas[data-face="'+clean+'"]').wait_for(timeout=30000)
+                    assert panel.get_by_label('Show',exact=True).input_value()=='mask'
+                    assert panel.locator('option[value="difference"]').is_disabled()
+                    assert 'no drawing' in panel.inner_text()
+                    panel.get_by_label('Show',exact=True).select_option('votes')
+                    snapshot('serial-votes-'+name)
+                elif not transfer['planes']:
+                    assert not page.locator('#serialEvidence').count()
+                    response=page.request.get(url+'/api/serial-face',params={
+                        'trial':name,'plane':transfer['held'],'arm':transfer['arm']})
+                    assert response.status==403
             evidence=page.evaluate("""() => Object.values(topics).filter(t=>t.criterion)
                 .map(t=>[t.id,t.area])""")
             for name,area in evidence:
