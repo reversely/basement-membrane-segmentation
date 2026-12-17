@@ -44,6 +44,15 @@ tr:last-child td{border:0}
 .timeline li:last-child{padding-bottom:0}.timeline small{display:block;margin:0 0 3px}
 .related{display:flex;gap:14px;flex-wrap:wrap;padding:6px 0}
 #fields{scroll-margin-top:20px}
+#profiles{scroll-margin-top:20px}
+.profile-images{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.profile-images figure{margin:0;min-width:0}
+.profile-images img{display:block;width:100%;aspect-ratio:1;object-fit:contain;cursor:zoom-in;background:var(--paper)}
+.profile-images figcaption{padding:8px 0;font-variant-numeric:tabular-nums}
+.profile-images small{display:block;margin-top:4px}
+#profiles .legend[hidden]{display:none}
+#profiles .muted{font-size:14px}
+@media(max-width:500px){.profile-images{gap:8px}.profile-images figcaption{font-size:13px}}
 .comparison-controls{display:flex;flex-wrap:wrap;gap:10px 16px;margin:14px 0}
 .comparison-controls label{display:grid;gap:4px;font-size:13px;font-weight:600}
 .comparison-controls select{margin:0;font-weight:400;max-width:100%}

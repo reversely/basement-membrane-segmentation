@@ -270,6 +270,99 @@ function interaction(match){
   return panel;
 }
 
+function localizationPanel(){
+  const design=thread.registration.design, result=thread.outcome.results;
+  const cards=data.native_images?.[thread.trial]||{};
+  const panel=el('section',null,'resultCard');
+  panel.id='profiles';
+  panel.append(title('Compare profile placement'),el('p',thread.decision));
+  const controls=el('div',null,'comparison-controls');
+  const menu=(label,options,preferred)=>{
+    const wrapper=el('label',label),select=el('select');
+    select.setAttribute('aria-label',label);
+    for(const [value,label] of options){
+      const option=el('option',label);
+      option.value=value;
+      select.append(option);
+    }
+    if(options.some(([value])=>value===preferred))select.value=preferred;
+    wrapper.append(select);
+    controls.append(wrapper);
+    return select;
+  };
+  const names={middle:'Block 6',adjacent:'Blocks 6 and 9',aligned:'Aligned',perpendicular:'Perpendicular',
+    shuffled:'Shuffled',isotropic:'Isotropic',contrast:'Contrast only'};
+  const formats=Object.keys(result.fields).sort();
+  const draw=menu('Training draw',design.draws.map((d,i)=>[d.trial,'Draw '+(i+1)]),params.get('draw'));
+  const guard=design.guard.find(f=>result.draws[draw.value].tests?.guard[f]===false);
+  const field=menu('Field',formats.map(f=>[f,f]),params.get('field')||guard||design.guard[0]);
+  const baseline=menu('Compare with',design.arms.filter(a=>a!==design.primary).map(a=>[a,names[a]]),
+                      params.get('control')||design.reference);
+  const views=el('div',null,'profile-images'),metrics=el('div',null,'scroll');
+  const note=el('p',null,'muted'),legend=el('div',null,'legend');
+  for(const [colour,label] of [['#25e6a9','Agreement'],['#ffa22c','Missed drawing'],['#ea558a','Outside drawing']]){
+    const chip=el('span',label);
+    chip.style.setProperty('--chip',colour);
+    legend.append(chip);
+  }
+  panel.append(controls,views,legend,metrics,note);
+  const number=x=>x==null?'Unavailable':x.toFixed(3);
+  const change=x=>x==null?'Unavailable':(x>0?'+':'')+number(x);
+  function render(){
+    const f=field.value,n=draw.value,a=baseline.value,b=design.primary;
+    const row=result.fields[f][n],card=cards[f],table=el('table');
+    const arms=Object.entries(card?.arms||{}).filter(([,v])=>v.source_trial===n);
+    views.replaceChildren();
+    for(const method of [a,b]){
+      const figure=el('figure'),caption=el('figcaption');
+      const selected=arms.find(([,v])=>v.method===method);
+      const native=row.deployed[method];
+      if(selected){
+        const url='/api/trial-image?'+new URLSearchParams({trial:thread.trial,field:f,arm:selected[0]});
+        const anchor=ref('',url),img=el('img');
+        img.alt=f+' · '+names[method]+' · '+draw.selectedOptions[0].text+' · frozen cutoff';
+        img.src=url+'&preview=1';
+        img.onerror=()=>anchor.replaceWith(el('span','Image unavailable','image-missing'));
+        anchor.append(img);
+        figure.append(anchor);
+      }
+      caption.append(el('strong',names[method]+' · Dice '+pct(native.dice)),
+        el('small','Training cutoff '+number(native.threshold)+' · '+native.reached.toLocaleString()+' profiles reached'));
+      figure.append(caption);
+      views.append(figure);
+    }
+    legend.hidden=!arms.length;
+    const headers=el('tr');
+    headers.append(...['Operating point',names[a]+' error','Aligned error','Error Δ','Reach Δ','Dice Δ'].map(t=>el('th',t)));
+    table.append(headers);
+    for(const [label,values] of [['Frozen cutoff',row.deployed],['Recall '+pct(design.policy.target),
+          Object.fromEntries([a,b].map(k=>[k,row.matched[k].metrics]))]]){
+      const tr=el('tr'),left=values[a],right=values[b];
+      const diff=k=>left[k]==null||right[k]==null?null:right[k]-left[k];
+      const error=diff('Err');
+      tr.append(el('th',label),el('td',number(left.Err)),el('td',number(right.Err)),
+        el('td',change(error),error==null?'':tone(-error)),el('td',delta(diff('reach'))),
+        el('td',delta(diff('dice')),tone(diff('dice'))));
+      table.append(tr);
+    }
+    metrics.replaceChildren(table);
+    const shared=row.shared[a];
+    note.textContent='Lower contrast error is better. Changes show aligned minus '+names[a]+'. '+
+      (shared.available?'On '+shared.count.toLocaleString()+' shared profiles, the error change at equal recall was '+
+        change(shared.difference)+' grey levels. ':'The shared-site estimate is unavailable. ')+
+      'Only frozen cutoffs produce the masks shown. Equal recall uses the drawing for diagnosis.';
+  }
+  controls.onchange=()=>{
+    const url=new URL(location.href);
+    for(const [key,value] of [['draw',draw.value],['field',field.value],['control',baseline.value]])url.searchParams.set(key,value);
+    url.hash='profiles';
+    history.replaceState({},'',url);
+    render();
+  };
+  render();
+  return panel;
+}
+
 function findings(){
   const layout=el('div',null,'reading'),aside=el('aside'),main=el('article');
   for(const t of area.threads){
@@ -288,6 +381,9 @@ function findings(){
     summary.append(el('small',top.scope+' · '+top.name+' · '+top.fields+' images'),points);
   }
   main.append(summary);
+  const profiles=thread.registration?.design?.operator==='directional-continuity'&&
+    Object.keys(thread.outcome?.results?.fields||{}).length>0;
+  if(profiles)main.append(localizationPanel());
   if(thread.id==='overlap')main.append(comparison());
   if(thread.contrasts)main.append(...thread.contrasts.map(interaction));
   if(thread.effects.length){
@@ -315,7 +411,10 @@ function findings(){
       table.append(row);
     }
     wrap.append(table);
-    panel.append(title('Measured outcomes'),wrap,el('p',evidence.note),link('Inspect '+evidence.run+' →','/monitor?run='+evidence.run));
+    const registered=topics[evidence.run]?.trial||data.cycles.some(c=>c.id===evidence.run);
+    panel.append(title('Measured outcomes'),wrap,el('p',evidence.note),profiles?
+      link('Compare native masks ↑','#profiles'):registered?
+      link('Read the worklog →','/journal?thread='+thread.id):link('Inspect '+evidence.run+' →','/monitor?run='+evidence.run));
     main.append(panel);
   }
   const context=details('Interpretation and next decision');

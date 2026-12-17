@@ -198,7 +198,7 @@ function showImagePreviews(){
     run:development.run,job:development.job,field,layer:'errors'
   }):null;
   const developmentLink=development?inspect(development.run)+'&'+new URLSearchParams({job:development.job,field})+'#inspection':null;
-  const trialImage=trial?'/api/trial-image?'+new URLSearchParams({trial:trial.trial,field}):null;
+  const trialImage=trial?'/api/trial-image?'+new URLSearchParams({trial:trial.trial,field,...(trial.arm?{arm:trial.arm}:{})}):null;
   const panels=[
     ['Original image','Field '+field,fixedImage('image'),overlap],
     ['W+E · fixed','Dice '+percent(fixed.parent),fixedImage('original'),overlap],

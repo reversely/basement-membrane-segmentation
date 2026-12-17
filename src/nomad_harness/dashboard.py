@@ -481,11 +481,15 @@ class Handler(BaseHTTPRequestHandler):
             elif request.path == '/api/overview':
                 self.respond(json.dumps(overview()).encode(), 'application/json')
             elif request.path == '/api/research':
-                from .image_progress import fixed_preview_fields
+                from .image_progress import DIRECTIONAL, directional_preview_fields, fixed_preview_fields
                 payload = live_trials(research(),commands=COMMANDS.read())
                 available = (PROJECT/'.nomad'/payload['comparison']['run']/'objects').is_dir()
                 fields = fixed_preview_fields(PROJECT,payload.get('best_fixed'))
-                self.respond(json.dumps(dict(payload,images=available,best_fixed_images=fields),allow_nan=False).encode(),
+                native = {t['trial']:directional_preview_fields(PROJECT,t['trial'])
+                          for a in payload['areas'] for t in a['threads'] if t.get('outcome')
+                          and t.get('registration',{}).get('design',{}).get('operator')==DIRECTIONAL}
+                self.respond(json.dumps(dict(payload,images=available,best_fixed_images=fields,
+                                             native_images=native),allow_nan=False).encode(),
                              'application/json')
             elif request.path == '/api/overlap':
                 q = parse_qs(request.query)

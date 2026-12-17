@@ -1,6 +1,7 @@
 """Read-only previews for published development comparisons."""
 
 from contextlib import closing
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -15,7 +16,8 @@ from .valency import digest
 
 OVERLAP_OPERATORS = ('five-region','five-combinations','fixed-loss','refinement-transfer','site-control',
                      'objective-matrix','paired-draw')
-FIELD_PREDICTION_OPERATORS = ('prompt-transfer','refinement','refinement-transfer','secondary-fusion')
+DIRECTIONAL = 'directional-continuity'
+FIELD_PREDICTION_OPERATORS = ('prompt-transfer','refinement','refinement-transfer','secondary-fusion',DIRECTIONAL)
 
 
 def read(path):
@@ -23,6 +25,11 @@ def read(path):
 
 
 def release(project, name):
+    root, registration, record, identity = _release(project,name)
+    return root, registration['design'], record, identity
+
+
+def _release(project, name):
     if not re.fullmatch(r'[a-z0-9-]{1,64}', name):
         raise ValueError('Invalid comparison name')
     published = project/'docs'/'progress'/'experiments'/name
@@ -34,21 +41,45 @@ def release(project, name):
     identity = digest(registration)
     if record['registration']!=identity or record['result_digest']!=digest(record['results']):
         raise ValueError('Changed comparison release')
-    return root, registration['design'], record, identity
+    return root, registration, record, identity
 
 
-def score_rows(root, identity):
+def score_rows(root, identity, phase='predict'):
     with closing(sqlite3.connect((root/'ledger.sqlite').as_uri()+'?mode=ro', uri=True, timeout=.5)) as db:
         if db.execute('SELECT state,manifest_hash FROM study').fetchone()!=('complete',identity):
             raise PermissionError('Comparison is still sealed')
         return db.execute("""
             SELECT key,fold,method,attempt,artifact_hash,receipt FROM jobs
-            WHERE phase='predict' AND state='committed'
-        """).fetchall()
+            WHERE phase=? AND state='committed'
+        """,(phase,)).fetchall()
+
+
+def _directional_arms(design):
+    """Keep the original sampling offset in every selectable native map identity."""
+    draws, policy = design['draws'], design['policy']
+    if (design['operator']!=DIRECTIONAL or design['search'] not in GROUPS
+            or len(draws)!=2 or len({v['draw'] for v in draws})!=2 or len({v['trial'] for v in draws})!=2
+            or draws[0]['trial']!=design['source_trial'] or draws[0]['draw']!=design['seed_offset']
+            or (policy['reference'],policy['secondary'],policy['threshold'])!=('middle','adjacent','frozen-middle')
+            or design['reference']!=policy['reference'] or design['primary']!=policy['primary']
+            or design['arms']!=[policy['reference'],policy['secondary'],policy['primary'],*policy['controls']]):
+        raise ValueError('Changed directional arm or coordinate draw')
+    return {f"draw-{d['draw']}-{arm}":(d,arm) for d in draws for arm in design['arms']}
+
+
+def _directional_key(design):
+    return f"draw-{design['seed_offset']}-{design['primary']}"
 
 
 def released_case(design, record, arm=None):
     result = record['results']
+    if design.get('operator')==DIRECTIONAL:
+        key = _directional_key(design) if arm is None else arm
+        options = _directional_arms(design)
+        if not isinstance(key,str) or key not in options or not result['fields']:
+            raise PermissionError('Arm is outside the published comparison')
+        draw,_ = options[key]
+        return key,result['draws'][draw['trial']]
     candidate = result.get('candidate','') if arm is None else arm
     if not isinstance(candidate,str) or not re.fullmatch(r'[a-z0-9-]+',candidate):
         raise ValueError('Invalid published prediction arm')
@@ -71,6 +102,10 @@ def released_case(design, record, arm=None):
 def candidate_format(design, record, arm=None):
     candidate,_ = released_case(design,record,arm)
     operator, search = design.get('operator'), design.get('search')
+    if operator==DIRECTIONAL:
+        draw,method = _directional_arms(design)[candidate]
+        prefix = '' if method in ('middle','adjacent') else draw['trial']+'-'
+        return candidate,prefix+method+'.npy'
     native_scope = (operator=='prompt-transfer' and search=='all') or (
         operator in ('refinement','secondary-fusion') and search in GROUPS)
     if native_scope and candidate in design['arms']:
@@ -90,6 +125,10 @@ def candidate_format(design, record, arm=None):
 def candidate_fields(design, record, arm=None):
     result = record['results']
     candidate,_ = released_case(design,record,arm)
+    if design.get('operator')==DIRECTIONAL:
+        draw,method = _directional_arms(design)[candidate]
+        return {f:row[draw['trial']]['deployed'][method] for f,row in result['fields'].items()
+                if f in MARKED and MARKED[f]['group']!=design['search']}
     return {field: summary['metrics'][candidate]['whole']
             for field,summary in result.get('fields',{}).items()
             if field in MARKED and MARKED[field]['group']!=design.get('search')
@@ -137,7 +176,13 @@ def trial_previews(project):
         if not (project/'docs'/'progress'/'experiments'/name/'results.json').is_file():
             continue
         try:
-            root, design, record, identity = release(project,name)
+            root, registration, record, identity = _release(project,name)
+            design = registration['design']
+            if design.get('operator')==DIRECTIONAL:
+                for field,card in _directional_cards(root,registration,record,identity).items():
+                    if field not in previews or card['completed'] > previews[field]['completed']:
+                        previews[field] = card
+                continue
             fields = candidate_fields(design,record)
             if not fields:
                 continue
@@ -155,32 +200,174 @@ def trial_previews(project):
 
 
 def prediction_receipt(root, design, identity, field, candidate):
-    fold = MARKED[field]['group']
     method = prediction_method(design,candidate,field)
-    matches = [row for row in score_rows(root,identity) if row[1:3]==(fold,method)]
+    return _receipt(root,design,identity,field,method,'predict',score_rows(root,identity))
+
+
+def _receipt(root, design, identity, field, method, phase, rows):
+    fold = MARKED[field]['group']
+    matches = [row for row in rows if row[1:3]==(fold,method)]
     if len(matches)!=1:
         raise ValueError('Missing or ambiguous published prediction')
     key,_,_,attempt,receipt_hash,payload = matches[0]
     # Job identifiers come from the ledger. Check their components before resolving paths.
     parts = key.split('/')
-    if (parts!=['predict',design['search'],fold,method,str(design['seed_offset'])]
+    if (parts!=[phase,design['search'],fold,method,str(design['seed_offset'])]
             or not isinstance(attempt,int) or attempt<1):
         raise ValueError('Invalid prediction identity')
     attempt_dir = root/'work'/Path(*parts)/str(attempt)
     receipt_path = attempt_dir/'receipt.json'
     receipt = json.loads(payload)
-    if (sha256(receipt_path)!=receipt_hash or read(receipt_path)!=receipt
-            or receipt['registration']!=identity or receipt['key']!=key):
+    if (receipt_path.is_symlink() or sha256(receipt_path)!=receipt_hash or read(receipt_path)!=receipt
+            or receipt['registration']!=identity or receipt['key']!=key or receipt['attempt']!=attempt):
         raise ValueError('Changed prediction receipt')
     return receipt,receipt_hash,attempt_dir/'artifacts'
 
 
-def trial_overlay(project, name, field, preview, arm=None):
-    root, design, record, identity = release(project,name)
-    label,_ = released_case(design,record,arm)
-    metrics = candidate_fields(design,record,label)
-    if field not in metrics:
-        raise PermissionError('Field is outside the published comparison')
+def _directional_input(registration, draw, field):
+    design, name, fold = registration['design'], draw['trial'], MARKED[field]['group']
+    source = registration['inputs'][name]
+    if (draw not in design['draws'] or fold==design['search'] or source['trial']!=name
+            or source['search']!=design['search'] or source['seed_offset']!=draw['draw']
+            or any(draw[k]!=source[k] for k in ('registration','outcome'))
+            or source['receipt_digest']!=digest({k:v for k,v in source.items() if k!='receipt_digest'})
+            or field not in source['folds'][fold] or source['fields'][field]['fold']!=fold
+            or source['fields'][field]['feature']['image']!=MARKED[field]['image']['sha256_uint8_c_order']):
+        raise ValueError('Different registered prediction source')
+    return source
+
+
+def _directional_field(root, registration, record, identity, field, predictions, evaluations):
+    """A single field job contains both draws. Never derive a mask from a matched-recall endpoint."""
+    design, results, fold = registration['design'], record['results'], MARKED[field]['group']
+    predict,_,directory = _receipt(root,design,identity,field,field,'predict',predictions)
+    evaluated,_,_ = _receipt(root,design,identity,field,field,'evaluate',evaluations)
+    rows = results['fields'][field]
+    names = {d['trial'] for d in design['draws']}
+    if (design['proposal']!=root.name or evaluated['result']!=rows or set(rows)!=names
+            or set(registration['inputs'])!=names or set(predict['result'])!=names):
+        raise ValueError('Unpaired prediction or evaluation receipts')
+    for draw in design['draws']:
+        name = draw['trial']
+        source = _directional_input(registration,draw,field)
+        applied, row, lock = predict['result'][name], rows[name], results['training'][name][fold]
+        replay = applied['source']
+        if (row['prediction']!=digest(applied) or applied['lock']!=digest(lock)
+                or applied['selection']!=lock['selection'] or applied['anchor']!=lock['anchor']['receipt_digest']
+                or applied['feature']!=source['fields'][field]['feature']
+                or replay['receipt_digest']!=digest({k:v for k,v in replay.items() if k!='receipt_digest'})
+                or (replay['trial'],replay['fold'],replay['field'])!=(name,fold,field)
+                or replay['source']!=source['receipt_digest'] or replay['sources']!=source['fields'][field]['sources']
+                or set(row['deployed'])!=set(design['arms']) or set(applied['thresholds'])!=set(design['arms'])):
+            raise ValueError('Changed directional prediction or training lock')
+        for method,metrics in row['deployed'].items():
+            base = 'adjacent' if method=='adjacent' else 'middle'
+            cutoff = source['fits'][fold][base]['original']['threshold']
+            if metrics['threshold']!=cutoff or applied['thresholds'][method]!=cutoff:
+                raise ValueError('Changed frozen operating cutoff')
+            if method not in ('middle','adjacent'):
+                filename = name+'-'+method+'.npy'
+                if applied['products'][method]!=dict(file=filename,sha256=predict['products'][filename]):
+                    raise ValueError('Changed directional product linkage')
+    return predict['result'],directory
+
+
+def _directional_cards(root, registration, record, identity):
+    design, fields = registration['design'], record['results']['fields']
+    options, main = _directional_arms(design), _directional_key(design)
+    if not fields:
+        return {}
+    if set(fields)!={f for f,m in MARKED.items() if m['group']!=design['search']}:
+        raise ValueError('Changed directional field set')
+    predictions, evaluations = score_rows(root,identity), score_rows(root,identity,'evaluate')
+    cards = {}
+    for field,rows in fields.items():
+        _directional_field(root,registration,record,identity,field,predictions,evaluations)
+        arms = {}
+        for key,(draw,method) in options.items():
+            native = rows[draw['trial']]['deployed'][method]
+            arms[key] = dict(draw=draw['draw'],source_trial=draw['trial'],method=method,
+                             **{k:native[k] for k in ('threshold','dice','precision','recall')})
+        cards[field] = dict(trial=root.name,candidate=main,arm=main,arms=arms,grid='native',
+                            completed=record['completed'],dice=arms[main]['dice'])
+    return cards
+
+
+def directional_preview_fields(project, name):
+    """Return all published draw/arm choices even when a newer trial occupies the image shelf."""
+    try:
+        return _directional_cards(*_release(project,name))
+    except (OSError, ValueError, KeyError, sqlite3.Error):
+        return {}
+
+
+def _directional_source(project, registration, draw, field, method):
+    """Follow the selected coordinate draw back to its original fusion or single-block receipt."""
+    from .secondary_fusion import prediction_source
+
+    if method not in ('middle','adjacent'):
+        raise ValueError('Expected an original reference map')
+    source = _directional_input(registration,draw,field)
+    fold, name = MARKED[field]['group'], draw['trial']
+    root, original, release_record, identity = _release(project,name)
+    design, baseline = original['design'], release_record['results']
+    fit = baseline['fits'][fold]['arms'][method]
+    prior = baseline['fields'][field]
+    if (identity!=draw['registration'] or release_record['result_digest']!=draw['outcome']
+            or design['operator']!='refinement' or design['recipe']['operator']!='fusion'
+            or design['proposal']!=name or design['seed_offset']!=draw['draw']
+            or any(design[k]!=registration['design'][k] for k in ('study','search'))
+            or source['depth']!=dict(trial=design['source_trial'],registration=original['parent'],
+                                    outcome=original['outcome'])
+            or any(source['fits'][fold][method][k]!=v for k,v in fit.items())
+            or prior['thresholds'][method]!=fit['original']['threshold']):
+        raise ValueError('Different original release, training draw or fit')
+    receipt,_,path = prediction_receipt(root,design,identity,field,method)
+    link = prediction_source(original,fold,field,method,(path,receipt['result']),fit['fitted_state_hash'])
+    if (link!=source['fields'][field]['sources'][method] or prior['applied']!=receipt['result']
+            or prior['applied']['thresholds']!=prior['thresholds'] or (path/link['product']).is_symlink()):
+        raise ValueError('Changed original prediction or cutoff')
+    if method=='middle':
+        depth = source['depth']
+        base, parent, single, key = _release(project,depth['trial'])
+        old = parent['design']
+        if (old['operator']!='depth' or key!=depth['registration'] or single['result_digest']!=depth['outcome']
+                or any(old[k]!=design[k] for k in ('study','search','seed_offset'))):
+            raise ValueError('Different single-block draw')
+        raw,_,folder = prediction_receipt(base,old,key,field,method)
+        proof = prediction_source(parent,fold,field,method,(folder,raw['result']),fit['fitted_state_hash'])
+        if (proof!=source['fields'][field]['single'] or proof['sha256']!=link['sha256']
+                or single['results']['fields'][field]['thresholds'][method]!=prior['thresholds'][method]):
+            raise ValueError('Different middle reference map')
+    return np.load(path/link['product'],mmap_mode='r',allow_pickle=False),prior['metrics'][method]['whole']
+
+
+def _directional_prediction(project, root, registration, record, identity, field, label):
+    design = registration['design']
+    draw,method = _directional_arms(design)[label]
+    applied,directory = _directional_field(root,registration,record,identity,field,
+                                          score_rows(root,identity),score_rows(root,identity,'evaluate'))
+    name, fold = draw['trial'],MARKED[field]['group']
+    calibration,_,_ = _receipt(root,design,identity,field,name,'calibrate',score_rows(root,identity,'calibrate'))
+    if calibration['result']!=record['results']['training'][name][fold]:
+        raise ValueError('Changed training selection')
+    anchor = 'adjacent' if method=='adjacent' else 'middle'
+    source,whole = _directional_source(project,registration,draw,field,anchor)
+    deployed = record['results']['fields'][field][name]['deployed']
+    if (source.dtype!=np.float32 or not source.flags.c_contiguous
+            or hashlib.sha256(memoryview(source)).hexdigest()!=applied[name]['source']['score_hashes'][anchor]
+            or any(deployed[anchor][k]!=whole[k] for k in ('painted','predicted','intersection'))):
+        raise ValueError('Different replayed reference or original pixel counts')
+    if method==anchor:
+        return source
+    product = applied[name]['products'][method]
+    path = directory/product['file']
+    if path.is_symlink() or sha256(path)!=product['sha256']:
+        raise ValueError('Changed directional prediction artifact')
+    return np.load(path,mmap_mode='r',allow_pickle=False)
+
+
+def _prediction_path(project, name, root, design, record, identity, field, label):
     candidate, filename = candidate_format(design,record,label)
     receipt,_,directory = prediction_receipt(root,design,identity,field,candidate)
     if design['operator']=='secondary-fusion':
@@ -211,12 +398,29 @@ def trial_overlay(project, name, field, preview, arm=None):
     score_path = directory/filename
     if sha256(score_path)!=receipt['products'].get(filename):
         raise ValueError('Changed prediction artifact')
+    return score_path
+
+
+def trial_overlay(project, name, field, preview, arm=None):
+    root, registration, record, identity = _release(project,name)
+    design = registration['design']
+    label,_ = released_case(design,record,arm)
+    metrics = candidate_fields(design,record,label)
+    if field not in metrics:
+        raise PermissionError('Field is outside the published comparison')
+    if design['operator']==DIRECTIONAL:
+        score = _directional_prediction(project,root,registration,record,identity,field,label)
+        threshold = metrics[field]['threshold']
+        if score.dtype!=np.float32 or not np.isfinite(score).all():
+            raise ValueError('Expected finite native predictions')
+    else:
+        path = _prediction_path(project,name,root,design,record,identity,field,label)
+        score = np.load(path,allow_pickle=False)
+        threshold = record['results']['fields'][field]['thresholds'][label]
     if not re.fullmatch(r'[A-Za-z0-9_-]{1,64}',design['study']):
         raise ValueError('Invalid comparison source run')
     config = read(project/'.nomad'/design['study']/'config.json')
     image, truth, _ = study_field(field,Path(config['data_root']))
-    score = np.load(score_path,allow_pickle=False)
-    threshold = record['results']['fields'][field]['thresholds'][label]
     if score.shape!=truth.shape or not np.isfinite(threshold):
         raise ValueError('Invalid comparison score map')
     selected = score>=threshold

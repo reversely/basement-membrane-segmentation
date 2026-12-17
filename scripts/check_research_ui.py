@@ -81,6 +81,30 @@ def inspect(url, output):
                     .every(image=>image.complete && image.naturalWidth>0)""")
                 assert page.locator('a[download]').first.get_attribute('href').endswith('layer=mask')
             snapshot('masks')
+            profiles = page.evaluate("""() => Object.entries(data.native_images || {})
+                .filter(([, cards]) => Object.keys(cards).length)
+                .map(([id]) => [id, topics[id].area])""")
+            for name,area in profiles:
+                page.goto(url+'/research?area='+area+'&thread='+name+'#profiles')
+                page.wait_for_selector('#profiles img')
+                page.get_by_label('Training draw').select_option(index=1)
+                page.get_by_label('Compare with',exact=True).select_option('shuffled')
+                page.get_by_label('Field',exact=True).select_option('T46')
+                page.wait_for_function("""() => {
+                    const images=Array.from(document.querySelectorAll('#profiles img'));
+                    return images.length===2&&images.every(i=>i.complete&&i.naturalWidth===512);
+                }""")
+                assert page.evaluate("""() => {
+                    const cards=data.native_images[thread.id].T46.arms;
+                    const source=thread.registration.design.draws[1].trial;
+                    return Array.from(document.querySelectorAll('#profiles img')).every((image,i)=>{
+                        const key=new URL(image.src).searchParams.get('arm');
+                        return cards[key].source_trial===source && cards[key].method===['shuffled','aligned'][i]
+                          && image.closest('a').href===image.src.split('&preview=')[0];
+                    });
+                }""")
+                page.locator('#profiles').evaluate("(card)=>card.scrollIntoView({block:'start'})")
+                snapshot('profile-comparison')
             page.goto(url+'/research?area=robustness&thread=interaction')
             page.wait_for_selector('.factorCard')
             assert page.locator('.factorLine').count() == 4
