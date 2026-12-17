@@ -1,0 +1,116 @@
+{
+  "trial": "encoder-depth-repeat",
+  "cycle": "model-investigations",
+  "controller": "fe277e64984dd6d029b260a4b71e766694e7b626cf52a03dbe4730c330f4b64a",
+  "history": [
+    {
+      "thread": "course-weighting",
+      "action": "replicate",
+      "rationale": "Equal centreline weighting merits one independent pixel draw. Equal-region Dice rose from 39.35% to 39.78%, gaining 0.43 percentage points over W+E and 0.64 over permuted weights. Mean longest missed runs shortened by 15.38 and 23.06 nm respectively. Both comparisons support the geometry prediction. The modest effect and substantial field reversals make replication worthwhile before combining interventions."
+    },
+    {
+      "thread": "example-selection",
+      "action": "replicate",
+      "rationale": "Score-based weighting merits one independent training-pixel draw. Equal-region Dice increased by 0.279 percentage points over uniform W+E and 0.779 over permuted weights. Precision improved by 0.208 and 0.653 points respectively, meeting both predictions. Dice improved over W+E in all four regions and six of eight fields. The gain is modest, but its regional breadth and superiority to both controls justify replication before combining interventions. Costs include a 0.362-point reduction in faint reach and 0.104 fewer Q10 hits against W+E. Recall was nearly unchanged overall despite substantial regional reversals."
+    },
+    {
+      "thread": "nonlinear-head",
+      "action": "replicate",
+      "rationale": "Tanh improved equal-region Dice from 37.28% to 40.48% against W+E, a gain of 3.201 percentage points (8.59% relative). Against matched identity, the gain narrowed to 0.488 points (1.22% relative). Tanh beat both controls in three of four regions and six of eight fields. The activation-specific gain merits one independent pixel draw before combining interventions. Its mechanism is distinct from the previously tested weighting changes. Against identity, precision rose 3.398 points, route preference rose 2.126 points, recovery rose 3.700 points and profile error fell 0.0544. Costs included 1.032 points of recall, 0.329 points of faint reach and 0.296 nm greater displacement. Q10 improved only 0.00625 hits, while Q5 fell 0.03125. Region 4 reversed the Dice advantage in both fields, losing 3.865 points overall against identity despite a 6.760-point precision gain and a 7.150-point recall loss. This is a precision-led trade-off. Unmarked tissue remains of unknown status."
+    },
+    {
+      "thread": "course-weighting-repeat",
+      "action": "close",
+      "rationale": "Close centreline weighting as a standalone direction because of diminishing returns. The repeat supports the original prediction. Equal-region Dice rose by 0.161 percentage points over W+E and 0.224 points over permuted weights. Mean longest missed runs shortened by 23.02 and 6.93 nm respectively. Both endpoints improved against both comparators in three of four regions. However, both Dice advantages shrank from the first draw, and only four of eight fields improved on both endpoints against both comparators. These draws reuse the same images. The evidence supports a modest geometry-specific effect, with insufficient evidence for broader continuity improvement."
+    },
+    {
+      "thread": "encoder-depth",
+      "action": "replicate",
+      "rationale": "Block 6 merits one independent training-pixel draw before combining interventions. Equal-region Dice reached 39.73%, gaining 2.446 percentage points over block 12 and 3.865 over block 9. Route preference improved by 0.257 and 1.925 points respectively, meeting the joint prediction. Dice improved against both comparators in three of four regions and four of eight fields. Recovery improved by 7.737 and 4.265 points, faint reach by 4.500 and 1.427 points, and Q10 by 0.158 and 0.206 hits. These gains justify replication despite the fragile route advantage over block 12. Frozen encoder depth is distinct from the previously tested weighting and head changes."
+    },
+    {
+      "thread": "example-selection-repeat",
+      "action": "research",
+      "rationale": "Score-based weighting replicated its modest, geographically broad mask benefit. Equal-region Dice improved by 0.365 percentage points over W+E and 1.083 over permuted weights. Precision improved by 0.306 and 1.054 points respectively. Both predictions held on both pixel draws. Dice improved in all four regions and six of eight fields against both controls. However, field 6 lost Dice against W+E, and field 8 lost against both controls despite improved recall. Against W+E, recall fell 0.619 points, faint reach fell 0.124 points, route preference fell 1.265 points and recovery fell 0.352 points. Profile error improved by 0.154, while Q10 was essentially unchanged. Commission a focused review of incomplete-annotation learning to investigate whether uncertainty-aware supervision can preserve the mask benefit while reducing missed membrane. The two draws reuse the same images."
+    }
+  ],
+  "options": {
+    "research": "Commission a focused Valency review addressing a distinct residual or failed mechanism, then design a controlled intervention. Supply the public query.",
+    "close": "Close this direction with the reason, including a condition to reopen it. Separate insufficient evidence, falsification and diminishing returns."
+  },
+  "registration": "76c2b44788386103836137a3c233d631ff21387b94bb233d8a1764957f93c838",
+  "outcome": "d269b9aed286c7d42956905cdb1fa7308ad06ec5c7d9160d157a44f7f7180332",
+  "decision": {
+    "action": "research",
+    "rationale": "Block 6 replicated the joint prediction on a new training-pixel draw from the same images. Equal-region Dice reached 39.054%, gaining 2.008 percentage points over block 12 and 3.139 over block 9. Route preference rose 3.222 and 3.985 points respectively. Recovery improved by 8.719 and 4.575 points. Dice beat both controls in three of four regions and five of eight fields. The strongest remaining question is whether complementary information across depths can recover lost membrane while retaining these gains. Commission a focused Valency review of capacity-matched multilevel feature fusion.",
+    "alternative": "A more conservative operating point could explain much of the mask improvement. Precision rose 10.726 and 6.890 points against blocks 12 and 9, while recall fell 3.097 and 1.462 points. Region 4 lost 12.625 Dice points and 21.002 recall points against block 12 despite gaining 19.591 precision points. Field 7 lost Dice against both controls. Fields 2 and 8 lost against block 12 but beat block 9. Conversely, region 1 gained recall against both controls, weakening a uniform conservatism explanation. Block 9 also explains away most of the apparent faint-reach benefit and reverses the Q10 advantage, with block 6 gaining only 0.058 faint-reach points and losing 0.0167 Q10 hits. Unmarked tissue remains of unknown status.",
+    "evidence": [
+      "vs.parent.delta.dice",
+      "vs.late.delta.dice",
+      "vs.parent.delta.P",
+      "vs.late.delta.P",
+      "vs.parent.region4.recall",
+      "region4.image7.middle.dice",
+      "region4.image7.parent.dice",
+      "region4.image7.late.dice"
+    ],
+    "sources": [
+      "2604.23452v1",
+      "2305.01279v1",
+      "2611.09133v1"
+    ],
+    "next_experiment": "Test a fixed equal-weight average of separately normalized, spatially aligned frozen block 6 and block 12 features before the unchanged linear head. Preserve native feature width, estimator recipe, training pixels and evaluation fields. Compare equal-region Dice, route preference and recall, retaining regional and field results. Evaluate a prespecified threshold sweep to distinguish complementary features from operating-point changes.",
+    "prediction": "Fusion improves equal-region Dice and region 4 recall over block 6, retains its route preference, and improves Dice over block 12. The Dice advantage persists at matched recall.",
+    "matched_control": "Use single-block 6 and 12 arms and an otherwise identical block 6 plus block 9 average. Include threshold-adjusted block 6 at the fusion recall to isolate the contribution of complementary depth information. Use only available marked-reference evidence for comparisons.",
+    "reject_if": "Withhold the complementary-depth explanation if fusion fails either single-block Dice comparison, fails to improve region 4 recall, reduces route preference versus block 6, or loses its Dice advantage at matched recall. If the block 6 plus 9 control matches the gains, reject specificity to block 12.",
+    "query": "Frozen vision transformer intermediate and final layer feature fusion for microscopy segmentation capacity matched linear probing boundary localization recall threshold calibration"
+  },
+  "evidence": {
+    "vs.parent.delta.dice": {
+      "path": "/results/comparisons/parent/metrics/dice",
+      "value": 0.02007996542021733
+    },
+    "vs.late.delta.dice": {
+      "path": "/results/comparisons/late/metrics/dice",
+      "value": 0.03139016858620506
+    },
+    "vs.parent.delta.P": {
+      "path": "/results/comparisons/parent/metrics/P",
+      "value": 0.03222355130249866
+    },
+    "vs.late.delta.P": {
+      "path": "/results/comparisons/late/metrics/P",
+      "value": 0.0398542172052234
+    },
+    "vs.parent.region4.recall": {
+      "path": "/results/comparisons/parent/regions/T40/recall",
+      "value": -0.21002050496016234
+    },
+    "region4.image7.middle.dice": {
+      "path": "/results/fields/T44/metrics/middle/whole/dice",
+      "value": 0.33367014807926176
+    },
+    "region4.image7.parent.dice": {
+      "path": "/results/fields/T44/metrics/parent/whole/dice",
+      "value": 0.416811824699586
+    },
+    "region4.image7.late.dice": {
+      "path": "/results/fields/T44/metrics/late/whole/dice",
+      "value": 0.4078460821552253
+    }
+  },
+  "turn": {
+    "started": "2026-12-17T06:16:19.671953+00:00",
+    "ended": "2026-12-17T06:16:38.639484+00:00",
+    "elapsed_seconds": 18.9675551999826,
+    "usage": {
+      "input_tokens": 13704,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 667,
+      "reasoning_output_tokens": 0
+    },
+    "request": "225fd2a286e0cddb8dc9654c1ff250ada266e4701a0f4f2b1a65232aad53fd19",
+    "response_digest": "ff3599b285008e530a41c59d0664b28b1cf5b5f7e3ab692cb27c7235179a5392"
+  }
+}

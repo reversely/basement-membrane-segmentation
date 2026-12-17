@@ -83,6 +83,12 @@ Skeleton-location weighting and intermediate features are promising complements.
 
 Across five equally weighted regions, overlap-middle improved Dice from 0.43586 to 0.45286 (+0.01701, 4/5 wins). Precision rose 0.04159 and recall 0.01754. Route preference P rose 0.01431 and faint reach F rose 0.03229. Against the linear refit, Dice improved 0.01682. Against matched overlap-late, Dice improved 0.01578 and precision 0.02945, while recall fell 0.00227. P rose only 0.00189 and F fell 0.00483. Omission length decreased in seven of nine fields, but increased in T05 (+58 nm) and T38 (+37 nm).
 
+### Result · Second draw · Which transformer block follows the drawing?
+
+2026-12-17 · 06:16 UTC · Measured result · [Full entry](../cycles/journal.md#model-investigations-result-encoder-depth-repeat)
+
+Middle changed Dice by +2.008 pp against the parent (+5.42% relative) and +3.139 pp against late. Route preference changed by +3.222 pp against the parent and +3.985 pp against late.
+
 ## Related questions
 
 - [Frozen features and local context](encoder.md)

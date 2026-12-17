@@ -7,6 +7,7 @@ Each question follows a measured problem and a screened area review. The decisio
 | Question | Decision | Why |
 | --- | --- | --- |
 | [Compare frozen blocks 6, 9 and 12 with a matched linear head](#encoder-depth) | Measured | Middle changed Dice by +2.446 pp against the parent (+6.56% relative) and +3.865 pp against late. Route preference changed by +0.257 pp against the parent and +1.925 pp against late. |
+| [Development proposal · encoder-depth-repeat](#method-encoder-depth-repeat) | Future protocol | Test a parameter-free spatial gate distinct from uniform averaging. Separately normalize and align frozen blocks 6 and 12. Compute each block's local feature contrast as the Euclidean distance between its feature vector and the mean of its eight neighboring vectors. Convert contrasts to percentiles using training-pixel distributions. Weight block 12 by its percentile divided by the sum of both percentiles, using equal weights when both vanish. Fuse at native width and train the unchanged linear head. Freeze the rule before evaluation. |
 | [Training proposal · overlap-middle](#method-five-encoder-depth) | Future protocol | Train the middle model with one additional skeleton-weighted positive loss. Skeletonize training drawings, select the lowest-scoring quarter of annotated skeleton pixels per batch using detached current probabilities, and add their mean negative log probability with fixed coefficient one. Skip empty batches for this term. |
 | [Can a shallow nonlinear classifier recover more membrane from the same features?](#nonlinear-head) | Measured | Tanh changed Dice by +3.201 pp against the parent (+8.59% relative) and +0.488 pp against identity. Dice increased in 3 of 4 regions versus the original classifier. Recall changed by +0.505 pp. |
 | [Training proposal · overlap-tanh](#method-five-nonlinear-head) | Future protocol | In a separate prospective training experiment, add one skeleton recall penalty to the existing tanh objective. For each training drawing skeleton S and predicted foreground probabilities p, add 1 − mean(p over S), with unit weight fixed beforehand. Skip empty skeletons. |
@@ -26,7 +27,7 @@ Each question follows a measured problem and a screened area review. The decisio
 
 ## Encoder and learned features
 
-Middle gained 0.01578 mean Dice and 0.02945 precision over late, with recall down 0.00227 on average and declining in three regions. A conservative operating point remains plausible. Retained comparisons motivate testing but do not establish matched-recall superiority.
+SAFViT reports that spatially selective fusion improves nucleus segmentation, with gains concentrated in a minority class. The EM study supports frozen-backbone segmentation within individual domains while exposing substantial domain mismatch. Together these motivate testing whether selective fusion can recover locally missed membrane without sacrificing block 6's broader advantage.
 
 <a id="encoder-depth"></a>
 
@@ -49,6 +50,26 @@ Middle gained 0.01578 mean Dice and 0.02945 precision over late, with recall dow
 **Cost and data** · Eight clean development images, 800 original-grid tiles in one shared pass, eight new fits and sixteen predictions. Reuse four original heads and reserve evaluation for the trusted controller.
 
 [Jainum Sanghavi](papers.md#representation-2604-23452v1) · [Fangjian Lin et al.](papers.md#representation-2305-01279v1) · [Mohammad Sarhangzadeh et al.](papers.md#representation-2611-09133v1) · [Ani Vanyan et al.](papers.md#representation-2401-00463v2)
+
+<a id="method-encoder-depth-repeat"></a>
+
+### Development proposal · encoder-depth-repeat
+
+[Second draw · Which transformer block follows the drawing?](../threads/encoder-depth-repeat.md)
+
+**Future protocol** · Reuse existing marked references exclusively. Treat unmarked tissue as unknown. Make no inference about unmarked false positives or generalization to new images.
+
+**Prediction** · Spatial gating improves equal-region Dice over both single blocks and uniform averaging, recovers region 4 recall and field 7 Dice versus block 6, and preserves block 6 route preference. Its Dice advantage persists at matched recall and exceeds shuffled gating.
+
+**Matched comparison** · Compare single blocks 6 and 12, uniform 6+12 averaging, identically gated 6+9, and 6+12 with spatially shuffled gate weights within each field. Match training pixels, normalization, estimator, feature width and evaluation fields. Prespecify a threshold sweep and compare Dice at common recall, including threshold-adjusted block 6. Report equal-region results and individual regions and fields, especially region 4 and field 7.
+
+**Measurement** · Test a parameter-free spatial gate distinct from uniform averaging. Separately normalize and align frozen blocks 6 and 12. Compute each block's local feature contrast as the Euclidean distance between its feature vector and the mean of its eight neighboring vectors. Convert contrasts to percentiles using training-pixel distributions. Weight block 12 by its percentile divided by the sum of both percentiles, using equal weights when both vanish. Fuse at native width and train the unchanged linear head. Freeze the rule before evaluation.
+
+**When to reject** · Reject the proposed spatial-selection mechanism if any primary Dice comparison fails, region 4 recall or field 7 Dice fails to improve, route preference declines, or matched-recall or shuffled-gate comparisons erase the advantage. Reject block 12 specificity if gated 6+9 matches the gains.
+
+**Cost and data** · Reuse existing marked references exclusively. Treat unmarked tissue as unknown. Make no inference about unmarked false positives or generalization to new images. No additional trainable parameters or annotations. Requires frozen feature extraction or cached features, local contrast computation, matched linear-head fits and threshold sweeps.
+
+[Harshit Mittal et al.](papers.md#representation-2607-27835v1) · [Caterina Fuster-Barcel'o et al.](papers.md#representation-2602-08505v2)
 
 <a id="method-five-encoder-depth"></a>
 

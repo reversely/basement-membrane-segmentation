@@ -1,0 +1,15 @@
+{
+  "query": {
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Frozen vision transformer intermediate and final layer feature fusion for microscopy segmentation capacity matched linear probing boundary localization recall threshold calibration",
+      "limit": 8,
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ]
+    }
+  },
+  "decision": "00e0f636cdc82e0fd20874fc7659ed239b5e7e75098ddd80fd0cac7f882bd0f4"
+}

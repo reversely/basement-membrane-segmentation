@@ -55,9 +55,15 @@ after losing 6.157 Dice points against the parent. No five-region assignment
 was authorized. The [interaction investigation](../progress/experiments/joint-t28-0/README.md)
 uses matching original-grid estimates for all four positive changes. Its
 two Valency queries and twelve screening decisions came from the supervised
-agent workflow. All sixteen subsets are registered. The five earlier cells
-are verified against the original receipts. The eleven new cells require
-44 fits and are not scored until the prediction barrier closes.
+agent workflow. All sixteen subsets completed. The five earlier cells
+were verified against the original receipts. The eleven new cells used
+44 fits and 88 held-out predictions. On the original grid with T28 excluded
+the full combination reached 41.43% Dice, up 0.947 points over the
+strongest single. Seven combinations improved on every immediate subset
+and the strongest single. The [five-region study](../progress/threads/five-joint-t28-0.md)
+reserves 55 fits, with examples plus classifier as its registered primary.
+The investigator flagged dependence on T40. These are different cohorts
+and grids, so compare their effects within each design.
 
 **The fixed W+E overlap comparison reached 43.59% Dice.** On the same
 five previously studied regions this is a gain of 2.55 percentage points

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "scope": "fixed-exploratory",
+  "admit": "reviewed-retained-with-recurring-loss",
+  "arms": ["unchanged", "penalty"],
+  "families": {
+    "skeleton-recall": {
+      "parent": "head",
+      "activation": "tanh",
+      "objective": "Mean of one minus mean sigmoid probability over each nonempty training drawing skeleton",
+      "weight": 1,
+      "control_weight": 0
+    },
+    "weakest-quarter": {
+      "parent": "depth",
+      "activation": "logistic",
+      "objective": "Mean negative log sigmoid probability for the lowest scoring quarter of the full training skeleton batch",
+      "weight": 1,
+      "control_weight": 0
+    }
+  },
+  "max_fits": 30,
+  "review": {
+    "turns": 16,
+    "attempts_per_review": 2,
+    "max_output_tokens": 3100,
+    "max_input_tokens": 18000,
+    "max_response_chars": 12500,
+    "turn_seconds": 180,
+    "output_tokens": 30000,
+    "input_tokens": 265000,
+    "max_seconds": 43200
+  },
+  "limits": {
+    "max_cpu_hours": 30,
+    "max_seconds": 21600,
+    "max_gb": 28,
+    "max_attempts": 2,
+    "build_seconds": 180,
+    "fit_seconds": 1800
+  }
+}

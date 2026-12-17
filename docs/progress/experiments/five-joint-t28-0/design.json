@@ -1,0 +1,142 @@
+{
+  "proposal": "five-joint-t28-0",
+  "operator": "five-combinations",
+  "cycle": "model-investigations",
+  "area": "harness",
+  "search": "all",
+  "study": "overlap01",
+  "training": "native02",
+  "grid_study": "inner01",
+  "parent": "W+E",
+  "seed_offset": 0,
+  "source_trial": "joint-t28-0",
+  "assignment": "dabb57167bd18f7b4b33519d92ab12870ec4f909da02b3b5cfcb1d5edd3ea753",
+  "policy": "9a829659b6ff2d8ccde86bbb93fced6220585efa66b8881835e3b77dd7f1dec8",
+  "sources": {
+    "course": {
+      "trial": "five-course-weighting",
+      "arm": "course",
+      "registration": "269dfef80ceacb39c979ded304622eea8935bdcda60c18ce2cef1d77b21b999e",
+      "outcome": "2359f3dbabb4e6e21b0b5abb343f4af2316d7a2f4ce224b4c8f90dbfaf59691b"
+    },
+    "depth": {
+      "trial": "five-encoder-depth",
+      "arm": "middle",
+      "registration": "de43bdfafa0668cc2e651d8cff3b8408cefd00f2d3b021f7cd8f9bb7dccf5755",
+      "outcome": "0a037e8ac5e042ff867da2dc7f6edaf1c72097650e9c7b0104c47396db70770d"
+    },
+    "examples": {
+      "trial": "five-example-selection",
+      "arm": "hard",
+      "registration": "0b70cfef6a0b7bb7bf0e3ae30d9bff52888dff8d5300b3449bb3c641d50eb16c",
+      "outcome": "f4cf3b445eff127c546396a9d82ba073c882fd80d5a7553ab78da64fcea86538"
+    },
+    "head": {
+      "trial": "five-nonlinear-head",
+      "arm": "tanh",
+      "registration": "74ae5045348e73295e443c48a9a1f6ae91c6b1524076052ea0396e49b63b67f3",
+      "outcome": "07ed66b712840cf4bc865b460c429ff0455ca3484cbcd9d1ffc0adc91c45b1ae"
+    }
+  },
+  "admitted": [
+    "examples-head",
+    "depth-examples-head",
+    "course-depth-examples-head",
+    "depth-head",
+    "course-depth-head",
+    "course-head",
+    "course-examples-head"
+  ],
+  "primary": "examples-head",
+  "controls": {
+    "examples-head": [
+      "archive",
+      "linear",
+      "course",
+      "depth",
+      "examples",
+      "head"
+    ],
+    "depth-examples-head": [
+      "archive",
+      "linear",
+      "course",
+      "depth",
+      "depth-examples",
+      "depth-head",
+      "examples",
+      "examples-head",
+      "head"
+    ],
+    "course-depth-examples-head": [
+      "archive",
+      "linear",
+      "course",
+      "course-depth-examples",
+      "course-depth-head",
+      "course-examples-head",
+      "depth",
+      "depth-examples-head",
+      "examples",
+      "head"
+    ],
+    "depth-head": [
+      "archive",
+      "linear",
+      "course",
+      "depth",
+      "examples",
+      "head"
+    ],
+    "course-depth-head": [
+      "archive",
+      "linear",
+      "course",
+      "course-depth",
+      "course-head",
+      "depth",
+      "depth-head",
+      "examples",
+      "head"
+    ],
+    "course-head": [
+      "archive",
+      "linear",
+      "course",
+      "depth",
+      "examples",
+      "head"
+    ],
+    "course-examples-head": [
+      "archive",
+      "linear",
+      "course",
+      "course-examples",
+      "course-head",
+      "depth",
+      "examples",
+      "examples-head",
+      "head"
+    ]
+  },
+  "arms": [
+    "course-depth",
+    "course-depth-examples",
+    "course-depth-examples-head",
+    "course-depth-head",
+    "course-examples",
+    "course-examples-head",
+    "course-head",
+    "depth-examples",
+    "depth-examples-head",
+    "depth-head",
+    "examples-head"
+  ],
+  "limits": {
+    "max_cpu_hours": 48,
+    "max_seconds": 32400,
+    "max_gb": 64,
+    "max_attempts": 2,
+    "max_fits": 55
+  }
+}

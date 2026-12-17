@@ -1,0 +1,132 @@
+{
+  "server": "valency",
+  "query": {
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Frozen vision transformer intermediate and final layer feature fusion for microscopy segmentation capacity matched linear probing boundary localization recall threshold calibration",
+      "limit": 8,
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ]
+    }
+  },
+  "decision": "00e0f636cdc82e0fd20874fc7659ed239b5e7e75098ddd80fd0cac7f882bd0f4",
+  "started": "2026-12-17T06:16:38.675802+00:00",
+  "response_digest": "ce8b507a8fb93a7349ca77469d2222d4c7d58e532b41d229af0460416d68dded",
+  "papers": [
+    {
+      "id": "2504.00784v1",
+      "title": "CellVTA: Enhancing Vision Foundation Models for Accurate Cell Segmentation and Classification",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2504.00784",
+      "first_author": "Yang Yang",
+      "author_count": 4,
+      "first_available": {
+        "value": "2025-04-01",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2602.08505v2",
+      "title": "Are Vision Foundation Models Foundational for Electron Microscopy Image Segmentation?",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2602.08505",
+      "first_author": "Caterina Fuster-Barcel'o",
+      "author_count": 2,
+      "first_available": {
+        "value": "2026-02-09",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2505.10769v2",
+      "title": "Unifying Segment Anything in Microscopy with Vision-Language Knowledge",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2505.10769",
+      "first_author": "Manyu Li",
+      "author_count": 6,
+      "first_available": {
+        "value": "2025-05-16",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2409.16940v1",
+      "title": "Going Beyond U-Net: Assessing Vision Transformers for Semantic Segmentation in Microscopy Image Analysis",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2409.16940",
+      "first_author": "Illia Tsiporenko",
+      "author_count": 3,
+      "first_available": {
+        "value": "2024-09-25",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2501.05269v1",
+      "title": "CellViT++: Energy-Efficient and Adaptive Cell Segmentation and Classification Using Foundation Models",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2501.05269",
+      "first_author": "Fabian Horst",
+      "author_count": 6,
+      "first_available": {
+        "value": "2025-01-09",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "41729664",
+      "title": "Universal Scale Transformer for Histology Image Segmentation.",
+      "doi": "10.1109/TMI.2026.3667069",
+      "source": "pubmed",
+      "base_id": "41729664",
+      "first_author": "Huang, Junjia",
+      "author_count": 5,
+      "first_available": {
+        "value": "2026-06",
+        "precision": "month",
+        "basis": "journal_issue"
+      }
+    },
+    {
+      "id": "2607.27835v1",
+      "title": "SAFViT: Spatial Attention Fusion Gating for Vision Transformer-Based Nucleus Segmentation and Classification",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2607.27835",
+      "first_author": "Harshit Mittal",
+      "author_count": 2,
+      "first_available": {
+        "value": "2026-07-30",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2602.16249v2",
+      "title": "AFFMAE: Scalable Vision Pre-Training for High-Resolution Microscopy Segmentation on Desktop Hardware",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2602.16249",
+      "first_author": "David Smerkous",
+      "author_count": 3,
+      "first_available": {
+        "value": "2026-02-18",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    }
+  ]
+}

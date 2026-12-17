@@ -84,4 +84,5 @@ Aligned morphology gained mean Dice against archive, refit and permutations, but
 
 - [Recover long missed stretches](course-weighting.md)
 - [Controlled combinations](interactions.md)
+- [Five regions · Which combinations transfer?](five-joint-t28-0.md)
 - [Match training precision · overlap-course](match-five-course-weighting.md)

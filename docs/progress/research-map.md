@@ -41,11 +41,11 @@ How much spatial information survives the frozen encoder, and at which depth?
 | Thread | Decision | Evidence |
 | --- | --- | --- |
 | [Which transformer block follows the drawing?](threads/encoder-depth.md) | Supported | Middle changed Dice by +2.446 pp against the parent (+6.56% relative) and +3.865 pp against late. Route preference changed by +0.257 pp against the parent and +1.925 pp against late. |
-| [Second draw · Which transformer block follows the drawing?](threads/encoder-depth-repeat.md) | Registered | Repeat the same intervention and controls with new training pixels in every fold. |
+| [Second draw · Which transformer block follows the drawing?](threads/encoder-depth-repeat.md) | Supported | Middle changed Dice by +2.008 pp against the parent (+5.42% relative) and +3.139 pp against late. Route preference changed by +3.222 pp against the parent and +3.985 pp against late. |
 | [Five regions · Which transformer block follows the drawing?](threads/five-encoder-depth.md) | Supported | 45.29% Dice across all five studied regions. +1.701 pp against archived overlap (+3.90% relative). Precision +4.159 pp, recall +1.754 pp. Dice increased in 4 of five regions. |
 | [Match training recall · overlap-middle](threads/match-five-encoder-depth.md) | Registered | Middle gained 0.01578 mean Dice and 0.02945 precision over late, with recall down 0.00227 on average and declining in three regions. A conservative operating point remains plausible. Retained comparisons motivate testing but do not establish matched-recall superiority. |
 
-[Area review](literature/representation/README.md) · 5 searches · 35 distinct IDs · 15 retained abstracts · [1 open proposals](literature/agenda.md#representation)
+[Area review](literature/representation/README.md) · 6 searches · 43 distinct IDs · 17 retained abstracts · [2 open proposals](literature/agenda.md#representation)
 
 ## Classifier and optimization
 
@@ -139,7 +139,8 @@ Can a result lead to a distinct, controlled investigation without manual dispatc
 | [Controlled combinations](threads/interactions.md) | Measured | Brightness failed to add to the encoder. The Dice gain from course weighting was 0.074 points larger on overlapping tiles than on the original grid, or 0.173 points larger relative to shuffled weights. |
 | [Submitted code to measured results](threads/workers.md) | Verified | Eight isolated fits and twelve fresh predictions reproduced every score and threshold. This verifies built-in execution. The external coding adapter remains unproven. |
 | [Benchmark and training draws](threads/reproduction.md) | Verified | The four-method benchmark and its Windows reconstruction are recorded. The adaptive evaluation is still sealed. |
-| [Which changes work together? · T28 excluded](threads/joint-t28-0.md) | Registered | 44 additional fits. All four candidates improve aggregate Dice over both parent and matched control. The tanh head is the strongest observed single against the parent (+0.03201), although its advantage over identity is only +0.00488. Intermediate features and tanh both sacrifice recall in region four. Skeleton weighting improves recall there, while hard examples show mixed regional effects. |
+| [Which changes work together? · T28 excluded](threads/joint-t28-0.md) | Supported | The full combination changed Dice by +0.947 pp against head. 7 combinations beat the strongest single and every immediate subset. |
+| [Five regions · Which combinations transfer?](threads/five-joint-t28-0.md) | Registered | 7 candidates. The primary is examples-head. 55 fits are required after all single-factor results are released. |
 
 ## What runs today
 

@@ -82,6 +82,24 @@ Skeleton-location weighting and intermediate features are promising complements.
 
 All four candidates improve aggregate Dice over both parent and matched control. The tanh head is the strongest observed single against the parent (+0.03201), although its advantage over identity is only +0.00488. Intermediate features and tanh both sacrifice recall in region four. Skeleton weighting improves recall there, while hard examples show mixed regional effects.
 
+### Result · Which changes work together? · T28 excluded
+
+2026-12-17 · 06:15 UTC · Measured result · [Full entry](../cycles/journal.md#result-joint-t28-0)
+
+The full combination changed Dice by +0.947 pp against head. 7 combinations beat the strongest single and every immediate subset.
+
+### Combination eligibility · joint-t28-0
+
+2026-12-17 · 06:15 UTC · Eligibility · [Full entry](../cycles/journal.md#transfer-screen-joint-t28-0)
+
+examples-head gained at least +0.547 pp against the best single and each one-factor removal.
+
+### Interpret the interactions · joint-t28-0
+
+2026-12-17 · 06:15 UTC · Investigator · [Full entry](../cycles/journal.md#report-joint-t28-0)
+
+The primary course-depth-examples-head achieved the highest Dice (0.414277), beating head, the best single (0.404807), by 0.009470. Precision increased by 0.058893 and recall decreased by 0.001501. All four additions were positive, with head contributing most (+0.012734), followed by examples (+0.006635), depth (+0.003559) and course (+0.001543). These are descriptive results without uncertainty estimates.
+
 ## Related questions
 
 - [Overlapping encoder tiles](overlap.md)
@@ -89,3 +107,4 @@ All four candidates improve aggregate Dice over both parent and matched control.
 - [Recover long missed stretches](course-weighting.md)
 - [Submitted code to measured results](workers.md)
 - [Which changes work together? · T28 excluded](joint-t28-0.md)
+- [Five regions · Which combinations transfer?](five-joint-t28-0.md)

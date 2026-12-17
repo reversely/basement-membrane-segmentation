@@ -68,3 +68,4 @@ Across five equally weighted regions, overlap-hard slightly reduced Dice versus 
 
 - [Learning from difficult unmarked tissue](example-selection.md)
 - [Controlled combinations](interactions.md)
+- [Five regions · Which combinations transfer?](five-joint-t28-0.md)

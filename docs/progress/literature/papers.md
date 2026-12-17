@@ -1,6 +1,6 @@
 # Reviewed papers by area
 
-49 Valency searches returned 461 records and 358 distinct source IDs. The workers retained 102 distinct IDs for 110 readings across areas. These counts use source IDs, so two versions of a study need separate screening.
+50 Valency searches returned 469 records and 365 distinct source IDs. The workers retained 103 distinct IDs for 112 readings across areas. These counts use source IDs, so two versions of a study need separate screening.
 
 Dates refer to the first availability reported by Valency. Month and year precision are preserved. These readings cover the abstracts. Follow the linked titles for the primary sources.
 
@@ -10,7 +10,7 @@ Dates refer to the first availability reported by Valency. Month and year precis
 
 Does reading a middle transformer block help the same classifier follow membrane bends better than reading late or final tokens?
 
-Matching training recall tests whether the advantage survives a common training operating point. It cannot fully separate calibration from ranking because validation recall may drift and one operating point cannot establish ranking dominance. Equal-area R, F and P remain invariant under threshold changes alone. These five regions provide no independent validation.
+Neither abstract establishes complementary information between frozen blocks 6 and 12 in lung TEM. SAFViT uses learned encoder-decoder gates and its reported benefit is class-specific. The EM study concerns mitochondria. The existing replication changes training pixels within the same images, leaving image-level generalization unresolved.
 
 [Review](representation/README.md) · [Queries](representation/queries.json) · [All screening decisions](representation/screening.json)
 
@@ -134,6 +134,18 @@ Screened for the overlap-middle follow-up. Foreground and background skeleton er
 
 [arxiv 2404.18539v2](../cycles/model-investigations/continuations/five-encoder-depth/search-2.json) · [Training proposal · overlap-middle](agenda.md#method-five-encoder-depth) · [Also reviewed in classifier](#classifier-2404-18539v2) · [Also reviewed in morphology](#morphology-2404-18539v2)
 
+<a id="representation-2602-08505v2"></a>
+
+### Caterina Fuster-Barcel'o et al. · 2026-02-09 · preprint posted
+
+[Are Vision Foundation Models Foundational for Electron Microscopy Image Segmentation?](https://arxiv.org/abs/2602.08505v2)
+
+Screened for encoder-depth-repeat. Directly evaluates frozen foundation models with lightweight segmentation heads in EM and identifies domain-dependent transfer limitations.
+
+**Transfer limit** · Neither abstract establishes complementary information between frozen blocks 6 and 12 in lung TEM. SAFViT uses learned encoder-decoder gates and its reported benefit is class-specific. The EM study concerns mitochondria. The existing replication changes training pixels within the same images, leaving image-level generalization unresolved.
+
+[arxiv 2602.08505v2](../cycles/model-investigations/searches/encoder-depth-repeat.json) · [Development proposal · encoder-depth-repeat](agenda.md#method-encoder-depth-repeat) · [Also reviewed in robustness](#robustness-2602-08505v2)
+
 <a id="representation-2604-23452v1"></a>
 
 ### Jainum Sanghavi · 2026-04-25 · preprint posted
@@ -157,6 +169,18 @@ Screened for the overlap-middle follow-up. Joint connectivity and voxel accuracy
 **Transfer limit** · Matching training recall tests whether the advantage survives a common training operating point. It cannot fully separate calibration from ranking because validation recall may drift and one operating point cannot establish ranking dominance. Equal-area R, F and P remain invariant under threshold changes alone. These five regions provide no independent validation.
 
 [pubmed 42341831](../cycles/model-investigations/continuations/five-encoder-depth/search-2.json)
+
+<a id="representation-2607-27835v1"></a>
+
+### Harshit Mittal et al. · 2026-07-30 · preprint posted
+
+[SAFViT: Spatial Attention Fusion Gating for Vision Transformer-Based Nucleus Segmentation and Classification](https://arxiv.org/abs/2607.27835v1)
+
+Screened for encoder-depth-repeat. Directly compares spatially selective feature fusion with ungated and alternative fusion mechanisms in microscopy segmentation.
+
+**Transfer limit** · Neither abstract establishes complementary information between frozen blocks 6 and 12 in lung TEM. SAFViT uses learned encoder-decoder gates and its reported benefit is class-specific. The EM study concerns mitochondria. The existing replication changes training pixels within the same images, leaving image-level generalization unresolved.
+
+[arxiv 2607.27835v1](../cycles/model-investigations/searches/encoder-depth-repeat.json) · [Development proposal · encoder-depth-repeat](agenda.md#method-encoder-depth-repeat)
 
 <a id="representation-2609-29717v1"></a>
 
@@ -860,7 +884,7 @@ Fuster-Barceló and Uhlmann compared frozen and low-rank-adapted backbones under
 
 **Transfer limit** · This preprint does not assign the mismatch to brightness. Dataset identity can also capture tissue, preparation and sampling. Phase 2 cites the earlier version.
 
-[arxiv 2602.08505v2](robustness/searches/em-encoder.json) · [Test brightness alignment at the encoder input](agenda.md#encoder-alignment)
+[arxiv 2602.08505v2](robustness/searches/em-encoder.json) · [Test brightness alignment at the encoder input](agenda.md#encoder-alignment) · [Also reviewed in representation](#representation-2602-08505v2)
 
 <a id="robustness-42039458"></a>
 

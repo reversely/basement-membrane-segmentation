@@ -1,0 +1,24 @@
+{
+  "trial": "joint-t28-0",
+  "outcome": "026a51f648c5e47cb7f69fab876e324e6c12df91b923b6e73a3f8b1f12082db6",
+  "review": {
+    "conclusion": "The primary course-depth-examples-head achieved the highest Dice (0.414277), beating head, the best single (0.404807), by 0.009470. Precision increased by 0.058893 and recall decreased by 0.001501. All four additions were positive, with head contributing most (+0.012734), followed by examples (+0.006635), depth (+0.003559) and course (+0.001543). These are descriptive results without uncertainty estimates.",
+    "interactions": "Examples-head (+0.002676) and depth-examples (+0.002024) showed positive interactions across every conditioning context. Depth-head showed the strongest negative interaction (−0.022955), consistently negative across contexts, suggesting overlapping benefits. Course-depth and course-head were initially negative but became positive in some contexts. The positive four-way interaction (+0.002346) indicates additional complementarity in the full combination.",
+    "counterexample": "Adding course to depth-examples reduced Dice by 0.000536. This demonstrates that a factor with a positive standalone effect can become detrimental in combination. Conversely, depth-head beats both singles despite its strongly negative interaction.",
+    "candidates": [
+      "examples-head"
+    ],
+    "next_experiment": "Test whether morphological diversity among examples drives their positive interaction with head. Compare diverse versus morphologically redundant example sets with head enabled and disabled, using repeated paired training seeds and held-out specimens. Estimate the difference in Dice gains from diversity between the two head conditions.",
+    "control": "Match example count, annotation quality, class prevalence, training budget, specimen splits, augmentation and seeds. Keep course and depth disabled in every arm.",
+    "reject_if": "Reject the proposed diversity-dependent synergy if the upper bound of the paired 95% confidence interval for the diversity-by-head Dice interaction is zero or below. An interval spanning zero is inconclusive."
+  },
+  "request": "9accfe173ef5f3385177136a7912489c8454d0c415551e15231cb394b4b1b795",
+  "usage": {
+    "input_tokens": 12284,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 385,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T06:15:58.142689+00:00"
+}

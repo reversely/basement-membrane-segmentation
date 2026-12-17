@@ -84,4 +84,5 @@ Middle gained 0.01578 mean Dice and 0.02945 precision over late, with recall dow
 
 - [Which transformer block follows the drawing?](encoder-depth.md)
 - [Controlled combinations](interactions.md)
+- [Five regions · Which combinations transfer?](five-joint-t28-0.md)
 - [Match training recall · overlap-middle](match-five-encoder-depth.md)

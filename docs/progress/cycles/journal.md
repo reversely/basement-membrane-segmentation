@@ -589,3 +589,115 @@ Reject if equally weighted mean validation Dice gain is nonpositive against eith
 Existing training drawings only. Derive skeletons within each training fold. No additional annotations or validation-derived training targets.
 
 One additional training arm, cached skeleton masks and per-batch pixel selection. No extra inference parameters or passes.
+
+<a id="result-joint-t28-0"></a>
+
+## 2026-12-17 · 06:15 UTC | Result · Which changes work together? · T28 excluded
+
+Measured result · [joint-t28-0](../threads/joint-t28-0.md) · [interactions](../threads/interactions.md) · [Source](../experiments/joint-t28-0/results.json)
+
+The full combination changed Dice by +0.947 pp against head. 7 combinations beat the strongest single and every immediate subset.
+
+<a id="transfer-screen-joint-t28-0"></a>
+
+## 2026-12-17 · 06:15 UTC | Combination eligibility · joint-t28-0
+
+Eligibility · [joint-t28-0](../threads/joint-t28-0.md) · [interactions](../threads/interactions.md) · [Source](../cycles/model-investigations/transfers/joint-t28-0/screening.json)
+
+examples-head gained at least +0.547 pp against the best single and each one-factor removal.
+
+depth-examples-head gained at least +0.246 pp against the best single and each one-factor removal.
+
+course-depth-examples-head gained at least +0.154 pp against the best single and each one-factor removal.
+
+depth-head gained at least +0.151 pp against the best single and each one-factor removal.
+
+course-depth-head gained at least +0.133 pp against the best single and each one-factor removal.
+
+course-head gained at least +0.112 pp against the best single and each one-factor removal.
+
+course-examples-head gained at least +0.044 pp against the best single and each one-factor removal.
+
+<a id="report-joint-t28-0"></a>
+
+## 2026-12-17 · 06:15 UTC | Interpret the interactions · joint-t28-0
+
+Investigator · [joint-t28-0](../threads/joint-t28-0.md) · [interactions](../threads/interactions.md) · [Source](../cycles/model-investigations/matrices/joint-t28-0/report.json)
+
+The primary course-depth-examples-head achieved the highest Dice (0.414277), beating head, the best single (0.404807), by 0.009470. Precision increased by 0.058893 and recall decreased by 0.001501. All four additions were positive, with head contributing most (+0.012734), followed by examples (+0.006635), depth (+0.003559) and course (+0.001543). These are descriptive results without uncertainty estimates.
+
+Examples-head (+0.002676) and depth-examples (+0.002024) showed positive interactions across every conditioning context. Depth-head showed the strongest negative interaction (−0.022955), consistently negative across contexts, suggesting overlapping benefits. Course-depth and course-head were initially negative but became positive in some contexts. The positive four-way interaction (+0.002346) indicates additional complementarity in the full combination.
+
+Adding course to depth-examples reduced Dice by 0.000536. This demonstrates that a factor with a positive standalone effect can become detrimental in combination. Conversely, depth-head beats both singles despite its strongly negative interaction.
+
+Test whether morphological diversity among examples drives their positive interaction with head. Compare diverse versus morphologically redundant example sets with head enabled and disabled, using repeated paired training seeds and held-out specimens. Estimate the difference in Dice gains from diversity between the two head conditions.
+
+Match example count, annotation quality, class prevalence, training budget, specimen splits, augmentation and seeds. Keep course and depth disabled in every arm.
+
+Reject the proposed diversity-dependent synergy if the upper bound of the paired 95% confidence interval for the diversity-by-head Dice interaction is zero or below. An interval spanning zero is inconclusive.
+
+<a id="model-investigations-result-encoder-depth-repeat"></a>
+
+## 2026-12-17 · 06:16 UTC | Result · Second draw · Which transformer block follows the drawing?
+
+Measured result · [encoder-depth-repeat](../threads/encoder-depth-repeat.md) · [encoder-depth](../threads/encoder-depth.md) · [Source](../experiments/encoder-depth-repeat/results.json)
+
+Middle changed Dice by +2.008 pp against the parent (+5.42% relative) and +3.139 pp against late. Route preference changed by +3.222 pp against the parent and +3.985 pp against late.
+
+Regional Dice changes against the reference were T01 +5.560 pp, T24 +7.041 pp, T32 +8.055 pp, T40 -12.625 pp.
+
+4.2 minutes of recorded work across 40 job attempts. All controls completed before publication.
+
+<a id="transfer-plan-joint-t28-0"></a>
+
+## 2026-12-17 · 06:16 UTC | Assess combinations on all regions · joint-t28-0
+
+Five-region assignment · [five-joint-t28-0](../threads/five-joint-t28-0.md) · [joint-t28-0](../threads/joint-t28-0.md) · [Source](../cycles/model-investigations/transfers/joint-t28-0/assignment.json)
+
+7 candidates. The primary is examples-head. 55 fits are required after all single-factor results are released.
+
+I predict examples-head will retain a positive five-region overlap Dice gain over head and examples and has the best chance of clearing all controls. Its original-grid Dice was 0.410273, with gains of 0.005466 from adding examples last and 0.034682 from adding head last. Its minimum gain is the largest among admitted cells. The examples-head interaction remains positive across all four conditioning contexts (+0.001604 to +0.003204). I expect the incremental gains from course and depth to be less reproducible.
+
+The primary gain could reflect a favorable regional mix or calibration on the original grid. T40 contributes +0.024487 against head, while T01 and T32 decline and T24 gains only +0.002133. The mean across the other three development regions is approximately −0.000874. Rotating refits and overlap could erase the aggregate advantage even with consistently positive development interactions.
+
+Depth-examples-head gains 0.007927 over head and improves three development regions, yet loses 0.112332 in T40. Course-depth-examples-head achieves the highest Dice (0.414277) but loses 0.102806 there and gains only 0.001543 from adding course last. All four depth-containing cells lose substantially in T40. The field risk is that an aggregate improvement conceals a large segmentation loss in an individual field, or that the primary depends on encountering fields resembling T40. Regional results do not establish independent specimen replication.
+
+Test all seven admitted cells, including course-head, depth-head, course-depth-head and course-examples-head alongside the primary and both depth-containing examples combinations. Use common rotating groups, training-only calibration and both grids. Compare each cell with archived overlap, local logistic refit, all four singles and every immediate subset listed for that cell. Use overlap as primary and the original grid to assess grid sensitivity.
+
+Reject a combination’s survival claim if its five-region overlap Dice ties or falls below any required comparator. Reject the primary forecast of retained gains over its components if either component matches or exceeds it. Report regional reversals and grid dependence even when the aggregate comparison passes.
+
+<a id="model-investigations-decision-encoder-depth-repeat"></a>
+
+## 2026-12-17 · 06:16 UTC | Research · Second draw · Which transformer block follows the drawing?
+
+Investigator · [encoder-depth-repeat](../threads/encoder-depth-repeat.md) · [Source](../cycles/model-investigations/decisions/encoder-depth-repeat.json)
+
+Block 6 replicated the joint prediction on a new training-pixel draw from the same images. Equal-region Dice reached 39.054%, gaining 2.008 percentage points over block 12 and 3.139 over block 9. Route preference rose 3.222 and 3.985 points respectively. Recovery improved by 8.719 and 4.575 points. Dice beat both controls in three of four regions and five of eight fields. The strongest remaining question is whether complementary information across depths can recover lost membrane while retaining these gains. Commission a focused Valency review of capacity-matched multilevel feature fusion.
+
+A more conservative operating point could explain much of the mask improvement. Precision rose 10.726 and 6.890 points against blocks 12 and 9, while recall fell 3.097 and 1.462 points. Region 4 lost 12.625 Dice points and 21.002 recall points against block 12 despite gaining 19.591 precision points. Field 7 lost Dice against both controls. Fields 2 and 8 lost against block 12 but beat block 9. Conversely, region 1 gained recall against both controls, weakening a uniform conservatism explanation. Block 9 also explains away most of the apparent faint-reach benefit and reverses the Q10 advantage, with block 6 gaining only 0.058 faint-reach points and losing 0.0167 Q10 hits. Unmarked tissue remains of unknown status.
+
+Test a fixed equal-weight average of separately normalized, spatially aligned frozen block 6 and block 12 features before the unchanged linear head. Preserve native feature width, estimator recipe, training pixels and evaluation fields. Compare equal-region Dice, route preference and recall, retaining regional and field results. Evaluate a prespecified threshold sweep to distinguish complementary features from operating-point changes.
+
+Use single-block 6 and 12 arms and an otherwise identical block 6 plus block 9 average. Include threshold-adjusted block 6 at the fusion recall to isolate the contribution of complementary depth information. Use only available marked-reference evidence for comparisons.
+
+Fusion improves equal-region Dice and region 4 recall over block 6, retains its route preference, and improves Dice over block 12. The Dice advantage persists at matched recall.
+
+Withhold the complementary-depth explanation if fusion fails either single-block Dice comparison, fails to improve region 4 recall, reduces route preference versus block 6, or loses its Dice advantage at matched recall. If the block 6 plus 9 control matches the gains, reject specificity to block 12.
+
+<a id="model-investigations-review-encoder-depth-repeat"></a>
+
+## 2026-12-17 · 06:17 UTC | Research · Second draw · Which transformer block follows the drawing?
+
+Valency review · [encoder-depth-repeat](../threads/encoder-depth-repeat.md) · [Source](../cycles/model-investigations/reviews/encoder-depth-repeat.json)
+
+SAFViT reports that spatially selective fusion improves nucleus segmentation, with gains concentrated in a minority class. The EM study supports frozen-backbone segmentation within individual domains while exposing substantial domain mismatch. Together these motivate testing whether selective fusion can recover locally missed membrane without sacrificing block 6's broader advantage.
+
+Neither abstract establishes complementary information between frozen blocks 6 and 12 in lung TEM. SAFViT uses learned encoder-decoder gates and its reported benefit is class-specific. The EM study concerns mitochondria. The existing replication changes training pixels within the same images, leaving image-level generalization unresolved.
+
+Test a parameter-free spatial gate distinct from uniform averaging. Separately normalize and align frozen blocks 6 and 12. Compute each block's local feature contrast as the Euclidean distance between its feature vector and the mean of its eight neighboring vectors. Convert contrasts to percentiles using training-pixel distributions. Weight block 12 by its percentile divided by the sum of both percentiles, using equal weights when both vanish. Fuse at native width and train the unchanged linear head. Freeze the rule before evaluation.
+
+Compare single blocks 6 and 12, uniform 6+12 averaging, identically gated 6+9, and 6+12 with spatially shuffled gate weights within each field. Match training pixels, normalization, estimator, feature width and evaluation fields. Prespecify a threshold sweep and compare Dice at common recall, including threshold-adjusted block 6. Report equal-region results and individual regions and fields, especially region 4 and field 7.
+
+Spatial gating improves equal-region Dice over both single blocks and uniform averaging, recovers region 4 recall and field 7 Dice versus block 6, and preserves block 6 route preference. Its Dice advantage persists at matched recall and exceeds shuffled gating.
+
+Reject the proposed spatial-selection mechanism if any primary Dice comparison fails, region 4 recall or field 7 Dice fails to improve, route preference declines, or matched-recall or shuffled-gate comparisons erase the advantage. Reject block 12 specificity if gated 6+9 matches the gains.

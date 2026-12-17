@@ -84,4 +84,5 @@ Tanh gained 0.00578 mean Dice against identity, winning three regions, with prec
 
 - [Does nonlinear feature mixing help?](nonlinear-head.md)
 - [Controlled combinations](interactions.md)
+- [Five regions · Which combinations transfer?](five-joint-t28-0.md)
 - [Match training recall · overlap-tanh](match-five-nonlinear-head.md)

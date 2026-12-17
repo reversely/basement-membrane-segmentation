@@ -1,0 +1,270 @@
+{
+  "screening": {
+    "trial": "joint-t28-0",
+    "registration": "08eb0747258bb9e6747e2f7f7aa15079e93b35dfba92504073343850ed439468",
+    "outcome": "026a51f648c5e47cb7f69fab876e324e6c12df91b923b6e73a3f8b1f12082db6",
+    "single": "head",
+    "admitted": [
+      "examples-head",
+      "depth-examples-head",
+      "course-depth-examples-head",
+      "depth-head",
+      "course-depth-head",
+      "course-head",
+      "course-examples-head"
+    ],
+    "eligible": {
+      "course-depth-examples-head": {
+        "gains": {
+          "strongest": 0.00947025225370568,
+          "course": 0.0015434403265601748,
+          "depth": 0.0035588751752955172,
+          "examples": 0.0066353861646539225,
+          "head": 0.012733681125606244
+        },
+        "minimum": 0.0015434403265601748,
+        "score": {
+          "dice": 0.4142767765540297,
+          "precision": 0.4714554956815399,
+          "recall": 0.47033716906590833
+        },
+        "regions": {
+          "T01": 0.019749517346508094,
+          "T24": 0.07485855705445477,
+          "T32": 0.046079276693011095,
+          "T40": -0.10280634207915118
+        }
+      },
+      "course-depth-head": {
+        "gains": {
+          "strongest": 0.0028348660890517574,
+          "course": 0.0013259493604039219,
+          "depth": 0.0017185032492124663,
+          "head": 0.009529267129899655
+        },
+        "minimum": 0.0013259493604039219,
+        "score": {
+          "dice": 0.4076413903893758,
+          "precision": 0.47588689262815376,
+          "recall": 0.4665199599771887
+        },
+        "regions": {
+          "T01": 0.027273906535569437,
+          "T24": 0.06760766515926575,
+          "T32": 0.0555149438738185,
+          "T40": -0.13905705121244671
+        }
+      },
+      "course-examples-head": {
+        "gains": {
+          "strongest": 0.005911377078410163,
+          "course": 0.00044494352022744765,
+          "examples": 0.004795014238570872,
+          "head": 0.031540424081457574
+        },
+        "minimum": 0.00044494352022744765,
+        "score": {
+          "dice": 0.4107179013787342,
+          "precision": 0.41737631809775705,
+          "recall": 0.46555477522086874
+        },
+        "regions": {
+          "T01": -0.0051630665897471895,
+          "T24": 0.0004595017732192952,
+          "T32": 0.005173966114073114,
+          "T40": 0.023175107016095375
+        }
+      },
+      "course-head": {
+        "gains": {
+          "strongest": 0.001116362839839291,
+          "course": 0.001116362839839291,
+          "head": 0.02960914444840751
+        },
+        "minimum": 0.001116362839839291,
+        "score": {
+          "dice": 0.40592288714016334,
+          "precision": 0.4132948874944862,
+          "recall": 0.47219806168794237
+        },
+        "regions": {
+          "T01": 0.001666868651581721,
+          "T24": 0.005558999194095082,
+          "T32": 0.005017251500447906,
+          "T40": -0.007777667986767489
+        }
+      },
+      "depth-examples-head": {
+        "gains": {
+          "strongest": 0.007926811927145505,
+          "depth": 0.00246037836896279,
+          "examples": 0.0064178951984976695,
+          "head": 0.010653960863074019
+        },
+        "minimum": 0.00246037836896279,
+        "score": {
+          "dice": 0.41273333622746955,
+          "precision": 0.47122456523079304,
+          "recall": 0.4692438849534624
+        },
+        "regions": {
+          "T01": 0.019384968651018464,
+          "T24": 0.08127018457260782,
+          "T32": 0.04338435720467482,
+          "T40": -0.11233226271971913
+        }
+      },
+      "depth-head": {
+        "gains": {
+          "strongest": 0.0015089167286478355,
+          "depth": 0.0015089167286478355,
+          "head": 0.009050206295220464
+        },
+        "minimum": 0.0015089167286478355,
+        "score": {
+          "dice": 0.4063154410289719,
+          "precision": 0.4705386553634403,
+          "recall": 0.4696954402376381
+        },
+        "regions": {
+          "T01": 0.023836634894303765,
+          "T24": 0.07316423483699452,
+          "T32": 0.04636771500213266,
+          "T40": -0.13733291781883972
+        }
+      },
+      "examples-head": {
+        "gains": {
+          "strongest": 0.005466433558182715,
+          "examples": 0.005466433558182715,
+          "head": 0.034681517817867824
+        },
+        "minimum": 0.005466433558182715,
+        "score": {
+          "dice": 0.41027295785850676,
+          "precision": 0.418775237437159,
+          "recall": 0.4621118915790007
+        },
+        "regions": {
+          "T01": -0.003587287911648418,
+          "T24": 0.0021327456801101263,
+          "T32": -0.0011668278853911307,
+          "T40": 0.024487104349660282
+        }
+      }
+    },
+    "primary": "examples-head",
+    "singles": {
+      "course": "five-course-weighting",
+      "examples": "five-example-selection",
+      "head": "five-nonlinear-head",
+      "depth": "five-encoder-depth"
+    },
+    "arms": [
+      "course-depth",
+      "course-depth-examples",
+      "course-depth-examples-head",
+      "course-depth-head",
+      "course-examples",
+      "course-examples-head",
+      "course-head",
+      "depth-examples",
+      "depth-examples-head",
+      "depth-head",
+      "examples-head"
+    ],
+    "controls": {
+      "examples-head": [
+        "archive",
+        "linear",
+        "course",
+        "depth",
+        "examples",
+        "head"
+      ],
+      "depth-examples-head": [
+        "archive",
+        "linear",
+        "course",
+        "depth",
+        "depth-examples",
+        "depth-head",
+        "examples",
+        "examples-head",
+        "head"
+      ],
+      "course-depth-examples-head": [
+        "archive",
+        "linear",
+        "course",
+        "course-depth-examples",
+        "course-depth-head",
+        "course-examples-head",
+        "depth",
+        "depth-examples-head",
+        "examples",
+        "head"
+      ],
+      "depth-head": [
+        "archive",
+        "linear",
+        "course",
+        "depth",
+        "examples",
+        "head"
+      ],
+      "course-depth-head": [
+        "archive",
+        "linear",
+        "course",
+        "course-depth",
+        "course-head",
+        "depth",
+        "depth-head",
+        "examples",
+        "head"
+      ],
+      "course-head": [
+        "archive",
+        "linear",
+        "course",
+        "depth",
+        "examples",
+        "head"
+      ],
+      "course-examples-head": [
+        "archive",
+        "linear",
+        "course",
+        "course-examples",
+        "course-head",
+        "depth",
+        "examples",
+        "examples-head",
+        "head"
+      ]
+    },
+    "fits": 55
+  },
+  "policy": "9a829659b6ff2d8ccde86bbb93fced6220585efa66b8881835e3b77dd7f1dec8",
+  "review": {
+    "primary": "examples-head",
+    "prediction": "I predict examples-head will retain a positive five-region overlap Dice gain over head and examples and has the best chance of clearing all controls. Its original-grid Dice was 0.410273, with gains of 0.005466 from adding examples last and 0.034682 from adding head last. Its minimum gain is the largest among admitted cells. The examples-head interaction remains positive across all four conditioning contexts (+0.001604 to +0.003204). I expect the incremental gains from course and depth to be less reproducible.",
+    "alternative": "The primary gain could reflect a favorable regional mix or calibration on the original grid. T40 contributes +0.024487 against head, while T01 and T32 decline and T24 gains only +0.002133. The mean across the other three development regions is approximately −0.000874. Rotating refits and overlap could erase the aggregate advantage even with consistently positive development interactions.",
+    "risk_region": "T40",
+    "counterexample": "Depth-examples-head gains 0.007927 over head and improves three development regions, yet loses 0.112332 in T40. Course-depth-examples-head achieves the highest Dice (0.414277) but loses 0.102806 there and gains only 0.001543 from adding course last. All four depth-containing cells lose substantially in T40. The field risk is that an aggregate improvement conceals a large segmentation loss in an individual field, or that the primary depends on encountering fields resembling T40. Regional results do not establish independent specimen replication.",
+    "control": "Test all seven admitted cells, including course-head, depth-head, course-depth-head and course-examples-head alongside the primary and both depth-containing examples combinations. Use common rotating groups, training-only calibration and both grids. Compare each cell with archived overlap, local logistic refit, all four singles and every immediate subset listed for that cell. Use overlap as primary and the original grid to assess grid sensitivity.",
+    "reject_if": "Reject a combination’s survival claim if its five-region overlap Dice ties or falls below any required comparator. Reject the primary forecast of retained gains over its components if either component matches or exceeds it. Report regional reversals and grid dependence even when the aggregate comparison passes."
+  },
+  "packet": "70d8ee87c1e9ee2c5545c177fd250c4b28edab9ed54b1cb3dc5b518993fdb367",
+  "response_digest": "3ba847e53621b12115cdb663d3592a20e7bf0dae7cf08ff3c0109527856815ee",
+  "request": "bf1d615b96a20421c6284030399b7187eaca719baa2ee7d0d810064fe386827a",
+  "usage": {
+    "input_tokens": 11986,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 471,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T06:16:13.893652+00:00"
+}

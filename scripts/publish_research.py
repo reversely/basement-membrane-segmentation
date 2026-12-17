@@ -386,15 +386,35 @@ def matrix_report(item,topic):
               'Every other cell requires fresh fits.','']
     if 'outcome' in topic:
         r = topic['outcome']['results']
+        regions = sorted(r['effects'][r['candidate']]['best']['regions'])
         lines += ['## Measured effects','',
                   *table(['Cell','Dice','vs parent','vs strongest single','Relative to strongest','Interaction'],
                          [[name,percent(x['parent']['candidate']['dice']),change(x['parent']['delta']['dice']),
                            change(x['best']['delta']['dice']),change(x['best']['relative'],'%'),
                            change(r['interactions'][name]) if name in r['interactions'] else 'Single']
                            for name,x in r['effects'].items()]),
+                  '## Regional differences from the strongest single','',
+                  'The final column requires a positive average difference from the best single and every '
+                  'immediate subset. A qualifying combination can still decline in individual regions.','',
+                  *table(['Cell',*regions,'Smallest gain','Qualifies'],
+                         [[name,*[change(x['best']['regions'][g]['delta']['dice']) for g in regions],
+                           change(min(v['delta']['dice'] for v in (x['best'],*x['additions'].values()))),
+                           'Yes' if name in r['accepted'] else 'No']
+                          for name,x in r['effects'].items() if len(x['additions'])>1]),
+                  '## Conditional interactions','',
+                  'Each row measures the extra benefit of the first change when the second is enabled. '
+                  'The remaining enabled changes stay fixed. A negative interaction can coexist with a '
+                  'positive total effect.','',
                   *table(['First','Second','Also enabled','Interaction'],
                          [[v['first'],v['second'],v['condition'],change(v['interaction'])] for v in r['conditional']]),
                   '[Full release and field-level outcomes](results.json)','']
+        if item.get('report'):
+            v = item['report']['review']
+            lines += ['## Investigator interpretation','',v['conclusion'],'',v['interactions'],'',v['counterexample'],'',
+                      '## What happens next','',
+                      f"{len(r['accepted'])} combinations qualified. The [transfer rule]"
+                      f"(../../cycles/{topic['registration']['design']['cycle']}/transfer.md) "
+                      'advances all of them. Investigator preferences cannot remove any.','']
     lines += ['## Valency review','',review['finding'],'',review['limits'],'',review['prediction'],'']
     papers = {p['id']:p for q in item['searches'] for p in q['papers']}
     for q in item['searches']:

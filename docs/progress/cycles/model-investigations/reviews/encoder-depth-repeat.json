@@ -1,0 +1,75 @@
+{
+  "trial": "encoder-depth-repeat",
+  "decision": "00e0f636cdc82e0fd20874fc7659ed239b5e7e75098ddd80fd0cac7f882bd0f4",
+  "search": "ce8b507a8fb93a7349ca77469d2222d4c7d58e532b41d229af0460416d68dded",
+  "retained": [
+    "2602.08505v2",
+    "2607.27835v1"
+  ],
+  "review": {
+    "screening": [
+      {
+        "id": "2504.00784v1",
+        "status": "background",
+        "reason": "High-resolution spatial injection addresses localization loss, but requires a CNN adapter and cross-attention."
+      },
+      {
+        "id": "2602.08505v2",
+        "status": "included",
+        "reason": "Directly evaluates frozen foundation models with lightweight segmentation heads in EM and identifies domain-dependent transfer limitations."
+      },
+      {
+        "id": "2505.10769v2",
+        "status": "background",
+        "reason": "Reports microscopy boundary deficiencies after semantic guidance, but uses language prompts and boundary regularization."
+      },
+      {
+        "id": "2409.16940v1",
+        "status": "background",
+        "reason": "Evaluates transformer segmentation across microscopy modalities including EM, without isolating frozen feature depths."
+      },
+      {
+        "id": "2501.05269v1",
+        "status": "excluded",
+        "reason": "Focuses on pathology cell segmentation and classification without a relevant depth-fusion comparison."
+      },
+      {
+        "id": "41729664",
+        "status": "excluded",
+        "reason": "Addresses magnification variation through textual and scale queries rather than complementary encoder depths."
+      },
+      {
+        "id": "2607.27835v1",
+        "status": "included",
+        "reason": "Directly compares spatially selective feature fusion with ungated and alternative fusion mechanisms in microscopy segmentation."
+      },
+      {
+        "id": "2602.16249v2",
+        "status": "background",
+        "reason": "Demonstrates parameter-matched microscopy segmentation comparisons, but investigates hierarchical pretraining and computational efficiency."
+      }
+    ],
+    "action": "propose",
+    "sources": [
+      "2607.27835v1",
+      "2602.08505v2"
+    ],
+    "finding": "SAFViT reports that spatially selective fusion improves nucleus segmentation, with gains concentrated in a minority class. The EM study supports frozen-backbone segmentation within individual domains while exposing substantial domain mismatch. Together these motivate testing whether selective fusion can recover locally missed membrane without sacrificing block 6's broader advantage.",
+    "limitation": "Neither abstract establishes complementary information between frozen blocks 6 and 12 in lung TEM. SAFViT uses learned encoder-decoder gates and its reported benefit is class-specific. The EM study concerns mitochondria. The existing replication changes training pixels within the same images, leaving image-level generalization unresolved.",
+    "method": "Test a parameter-free spatial gate distinct from uniform averaging. Separately normalize and align frozen blocks 6 and 12. Compute each block's local feature contrast as the Euclidean distance between its feature vector and the mean of its eight neighboring vectors. Convert contrasts to percentiles using training-pixel distributions. Weight block 12 by its percentile divided by the sum of both percentiles, using equal weights when both vanish. Fuse at native width and train the unchanged linear head. Freeze the rule before evaluation.",
+    "control": "Compare single blocks 6 and 12, uniform 6+12 averaging, identically gated 6+9, and 6+12 with spatially shuffled gate weights within each field. Match training pixels, normalization, estimator, feature width and evaluation fields. Prespecify a threshold sweep and compare Dice at common recall, including threshold-adjusted block 6. Report equal-region results and individual regions and fields, especially region 4 and field 7.",
+    "prediction": "Spatial gating improves equal-region Dice over both single blocks and uniform averaging, recovers region 4 recall and field 7 Dice versus block 6, and preserves block 6 route preference. Its Dice advantage persists at matched recall and exceeds shuffled gating.",
+    "reject_if": "Reject the proposed spatial-selection mechanism if any primary Dice comparison fails, region 4 recall or field 7 Dice fails to improve, route preference declines, or matched-recall or shuffled-gate comparisons erase the advantage. Reject block 12 specificity if gated 6+9 matches the gains.",
+    "labels": "Reuse existing marked references exclusively. Treat unmarked tissue as unknown. Make no inference about unmarked false positives or generalization to new images.",
+    "cost": "No additional trainable parameters or annotations. Requires frozen feature extraction or cached features, local contrast computation, matched linear-head fits and threshold sweeps."
+  },
+  "turn": "05a28b7eeed186d85df7ad71ed521251564ce6fd63dd4eedb4a9369dd0ecd363",
+  "usage": {
+    "input_tokens": 13172,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 808,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T06:17:07.613310+00:00"
+}
