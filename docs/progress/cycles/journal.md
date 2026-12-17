@@ -2186,3 +2186,43 @@ Scope decision · [directional-continuity](../threads/directional-continuity.md)
 The proposed gradient and displacement test requires manufactured perturbations. The project uses acquired images and observed measurements. No perturbed images, masks or scores were created.
 
 A separate real-data question would need paired acquisitions with measured displacement or illumination differences, defined scoring regions and complete controls. Existing predictions remain available for inspection.
+
+<a id="paired-draws-5-result"></a>
+
+## 2026-12-17 · 16:33 UTC | Centerline versus painted support · Draw 5
+
+Measured result · [paired-draws-5](../threads/paired-draws-5.md) · [paired-draws](../threads/paired-draws.md) · [foreground-five-nonlinear-head-grids](../threads/foreground-five-nonlinear-head-grids.md) · [five-nonlinear-head](../threads/five-nonlinear-head.md) · [Source](../experiments/paired-draws-5/results.json)
+
+Centerline minus equal-count painted support changed the mean longest omission by -60.26 nm. Dice changed +1.025 pp (+2.27% relative), precision +1.453 pp and recall +0.886 pp.
+
+With equal field weights the omission change was -50.24 nm. T40 changed -99.72 nm.
+
+<a id="paired-draws-result"></a>
+
+## 2026-12-17 · 16:33 UTC | Does centerline support shorten omissions across training draws?
+
+Replication · [paired-draws](../threads/paired-draws.md) · [foreground-five-nonlinear-head-grids](../threads/foreground-five-nonlinear-head-grids.md) · [five-nonlinear-head](../threads/five-nonlinear-head.md) · [Source](../cycles/paired-draws/summary.json)
+
+Across 5 new draws, the equal-region change in longest omission was -59.18 nm (95% interval -83.66 to -34.70). Dice changed +0.866 pp (+1.91% relative).
+
+Omission conclusion · supported. Dice conclusion · supported.
+
+<a id="paired-draws-decision"></a>
+
+## 2026-12-17 · 16:33 UTC | Interpret the independent training draws
+
+Investigator · [paired-draws](../threads/paired-draws.md) · [foreground-five-nonlinear-head-grids](../threads/foreground-five-nonlinear-head-grids.md) · [five-nonlinear-head](../threads/five-nonlinear-head.md) · [Source](../cycles/paired-draws/report.json)
+
+Close as supported under the registered decision. Equal-region overlap omission averaged −59.18 nm, with a 95% interval of [−83.66, −34.70] nm. The five paired draws were −88.17, −59.93, −32.86, −54.67 and −60.26 nm. All favored centerline placement. All 25 leave-one-region-out estimates remained favorable, including those excluding T32.
+
+Equal-count randomization supports a contribution from site placement beyond foreground sampling quantity. It does not establish the underlying geometric mechanism. Original-grid omission was also supported at −45.98 nm [−74.96, −17.00]. The paired overlap-minus-original interaction was −13.20 nm [−55.82, +29.42], inconclusive, with two draws favoring the original grid. Equal-field weighting yielded −49.68 nm on overlap and −56.16 nm on original, reversing the descriptive grid ordering while retaining both benefits.
+
+Overlap adverse fields were T05 (4/5 draws), T11 (2/5), T26 (1/5), T28 (1/5), T44 (1/5) and T46 (3/5). T46 reached +130.71 nm. Adverse regions included T01 (+17.44), T24 (+65.67), T28 (+0.68) and T40. T40 recorded +60.14, −29.95, +16.09, +4.85 and −99.72 nm, averaging −9.72 despite three adverse draws. Its registered flag was false. Original-grid T40 improved every draw, while original T28 reached +243.58 nm. Excluding original T32 reversed three draws.
+
+The intervals describe randomized site-draw uncertainty conditional on these images. Five draws provide limited precision and no independent-image population inference. Regional heterogeneity precludes a universal benefit claim.
+
+Reopen for a preregistered independent-image replication stratified by local structure width and grid-boundary proximity, including T40-like regions. Test whether centerline placement preferentially reduces omissions near boundaries under overlap.
+
+Retain paired equal-count painted foreground on both grids. Separately, overlap Dice improved +0.00866 [0.00585, 0.01148], relative +0.01914, versus original +0.00709. Mean overlap Dice differences versus untreated and archive were +0.00244 and +0.02601. Untreated draw three was −0.00021. T40 overlap recall declined in three draws despite four positive Dice draws. Dice therefore cannot establish omission recovery.
+
+Reject the proposed boundary-specific mechanism if adequately powered replication excludes a practically meaningful preferential benefit near boundaries. Preserve the completed registered omission decision independently.

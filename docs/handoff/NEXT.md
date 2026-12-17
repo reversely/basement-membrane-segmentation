@@ -65,9 +65,9 @@ passed its five-region test. The [control review](../progress/cycles/model-inves
 reconstructs the prior scores and adjudication. The [investigator](../progress/cycles/model-investigations/specificity/five-nonlinear-head/report.json)
 requested new paired training draws for the omission effect. The
 [registered block](../progress/cycles/paired-draws/registrations.json)
-requires every draw before the aggregate and final interpretation.
-Check the [sign rules and uncertainty](../progress/cycles/paired-draws/protocol.md)
-for both measures and the T40 exception. The registered
+completed. The [signed review](../progress/cycles/paired-draws/report.json)
+closed the measured question. Retain the T40 exception and require new
+images before interpreting it as independent replication. The registered
 [joint objective study](../progress/cycles/model-investigations/objective-matrix.md)
 has [released](../progress/maps/classifier.md). The complete combination
 gained 0.408 Dice points. The interaction was negative. Track the

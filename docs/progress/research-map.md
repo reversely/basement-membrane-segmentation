@@ -73,12 +73,12 @@ Is the linear readout limiting the usefulness of existing features?
 | [Can foreground supervision improve the joint classifier?](threads/foreground-joint-t28-0.md) | Closed | The objective did not pass its original comparisons and review. |
 | [Boundary calibration · offset 0](threads/contour-nonlinear-head.md) | Discard | 40.48% Dice, -0.001 pp versus original-tanh (-0.00% relative). Precision +0.012 pp, recall -0.006 pp. 0 of 4 regions improved. Failed the registered mechanism test. Worse on F, P, Q10, Err. |
 | [Boundary calibration · offset 10000](threads/contour-nonlinear-head-repeat.md) | Discard | 39.36% Dice, -0.005 pp versus original-tanh (-0.01% relative). Precision +0.011 pp, recall -0.010 pp. 0 of 4 regions improved. Failed the registered mechanism test. Worse on F, P, Q10, Err. |
-| [Does centerline support shorten omissions across training draws?](threads/paired-draws.md) | Registered | 4 of 5 matched training draws measured. The original draw is excluded. |
+| [Does centerline support shorten omissions across training draws?](threads/paired-draws.md) | Supported | Across 5 new draws, the equal-region change in longest omission was -59.18 nm (95% interval -83.66 to -34.70). Dice changed +0.866 pp (+1.91% relative). |
 | [Centerline versus painted support · Draw 1](threads/paired-draws-1.md) | Measured | Centerline minus equal-count painted support changed the mean longest omission by -88.17 nm. Dice changed +0.533 pp (+1.18% relative), precision +1.434 pp and recall +0.316 pp. |
 | [Centerline versus painted support · Draw 2](threads/paired-draws-2.md) | Measured | Centerline minus equal-count painted support changed the mean longest omission by -59.93 nm. Dice changed +0.866 pp (+1.91% relative), precision +1.049 pp and recall +0.852 pp. |
 | [Centerline versus painted support · Draw 3](threads/paired-draws-3.md) | Measured | Centerline minus equal-count painted support changed the mean longest omission by -32.86 nm. Dice changed +1.118 pp (+2.49% relative), precision +1.190 pp and recall +1.676 pp. |
 | [Centerline versus painted support · Draw 4](threads/paired-draws-4.md) | Measured | Centerline minus equal-count painted support changed the mean longest omission by -54.67 nm. Dice changed +0.789 pp (+1.72% relative), precision +1.373 pp and recall +0.508 pp. |
-| [Centerline versus painted support · Draw 5](threads/paired-draws-5.md) | Registered | Hold out each of the five regions. Match the sampling and initialization within each fold. |
+| [Centerline versus painted support · Draw 5](threads/paired-draws-5.md) | Measured | Centerline minus equal-count painted support changed the mean longest omission by -60.26 nm. Dice changed +1.025 pp (+2.27% relative), precision +1.453 pp and recall +0.886 pp. |
 
 [Area review](literature/classifier/README.md) · 14 searches · 77 distinct IDs · 29 retained abstracts · [2 open proposals](literature/agenda.md#classifier)
 

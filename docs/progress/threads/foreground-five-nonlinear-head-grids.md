@@ -124,6 +124,24 @@ Centerline minus equal-count painted support changed the mean longest omission b
 
 Centerline minus equal-count painted support changed the mean longest omission by -32.86 nm. Dice changed +1.118 pp (+2.49% relative), precision +1.190 pp and recall +1.676 pp.
 
+### Centerline versus painted support · Draw 5
+
+2026-12-17 · 16:33 UTC · Measured result · [Full entry](../cycles/journal.md#paired-draws-5-result)
+
+Centerline minus equal-count painted support changed the mean longest omission by -60.26 nm. Dice changed +1.025 pp (+2.27% relative), precision +1.453 pp and recall +0.886 pp.
+
+### Does centerline support shorten omissions across training draws?
+
+2026-12-17 · 16:33 UTC · Replication · [Full entry](../cycles/journal.md#paired-draws-result)
+
+Across 5 new draws, the equal-region change in longest omission was -59.18 nm (95% interval -83.66 to -34.70). Dice changed +0.866 pp (+1.91% relative).
+
+### Interpret the independent training draws
+
+2026-12-17 · 16:33 UTC · Investigator · [Full entry](../cycles/journal.md#paired-draws-decision)
+
+Close as supported under the registered decision. Equal-region overlap omission averaged −59.18 nm, with a 95% interval of [−83.66, −34.70] nm. The five paired draws were −88.17, −59.93, −32.86, −54.67 and −60.26 nm. All favored centerline placement. All 25 leave-one-region-out estimates remained favorable, including those excluding T32.
+
 ## Related questions
 
 - [Compare centerline and uniform foreground supervision](foreground-five-nonlinear-head.md)

@@ -2,7 +2,7 @@
 
 [Research map](../research-map.md) · Classifier and optimization · [Open in the dashboard](http://127.0.0.1:8765/research?area=classifier&thread=paired-draws)
 
-**Registered** · 4 of 5 matched training draws measured. The original draw is excluded.
+**Supported** · Across 5 new draws, the equal-region change in longest omission was -59.18 nm (95% interval -83.66 to -34.70). Dice changed +0.866 pp (+1.91% relative).
 
 ## What would distinguish the explanations?
 
@@ -10,9 +10,23 @@ Across five fresh draws, the mean centerline-minus-foreground equal-region longe
 
 Preserve the registered five draws, five folds and four fits per fold. Match coordinates, initialization, batches, scaler, optimization and per-field support counts while varying support location as registered. Record shared samples, verify ordinary versus zero-weight reproduction and the archived comparator, and calibrate each arm using training fields only. Verify all nine fields, both grids and all scored arms. Retain registered secondary metrics, field weighting, omitted-region estimates, grid interaction and explicit T40 reporting.
 
+## Observed outcomes
+
+Centerline minus equal-count foreground. Intervals describe training variation on the same images.
+
+| Draw | Omission (nm) | Original (nm) | Dice | T40 (nm) |
+| --- | --- | --- | --- | --- |
+| 1 | -88.17 | -41.78 | +0.533 pp | +60.14 |
+| 2 | -59.93 | -11.94 | +0.866 pp | -29.95 |
+| 3 | -32.86 | -53.72 | +1.118 pp | +16.09 |
+| 4 | -54.67 | -76.68 | +0.789 pp | +4.85 |
+| 5 | -60.26 | -45.79 | +1.025 pp | -99.72 |
+
+[Source records](../../../artifacts/reports/paired-draws/summary.json)
+
 ## Next decision
 
-Reject the missed-length direction if the five-draw mean is nonnegative. A negative mean with a two-sided 95% Student t interval reaching zero is inconclusive. Require an upper endpoint below zero for reproducibility. Separately reject the Dice direction if its mean is nonpositive and require a lower endpoint above zero for support. Use four degrees of freedom, publish all five paired estimates and exclude the motivating draw. Flag repeated T40 harm. Withhold the aggregate for any failed or missing draw. No substitution, interim selection or early positive stopping.
+Reopen for a preregistered independent-image replication stratified by local structure width and grid-boundary proximity, including T40-like regions. Test whether centerline placement preferentially reduces omissions near boundaries under overlap.
 
 [Screened literature and proposals](../literature/classifier/README.md) · [Screening decisions](../literature/classifier/screening.json)
 
@@ -65,6 +79,24 @@ Centerline minus equal-count painted support changed the mean longest omission b
 2026-12-17 · 15:56 UTC · Measured result · [Full entry](../cycles/journal.md#paired-draws-3-result)
 
 Centerline minus equal-count painted support changed the mean longest omission by -32.86 nm. Dice changed +1.118 pp (+2.49% relative), precision +1.190 pp and recall +1.676 pp.
+
+### Centerline versus painted support · Draw 5
+
+2026-12-17 · 16:33 UTC · Measured result · [Full entry](../cycles/journal.md#paired-draws-5-result)
+
+Centerline minus equal-count painted support changed the mean longest omission by -60.26 nm. Dice changed +1.025 pp (+2.27% relative), precision +1.453 pp and recall +0.886 pp.
+
+### Does centerline support shorten omissions across training draws?
+
+2026-12-17 · 16:33 UTC · Replication · [Full entry](../cycles/journal.md#paired-draws-result)
+
+Across 5 new draws, the equal-region change in longest omission was -59.18 nm (95% interval -83.66 to -34.70). Dice changed +0.866 pp (+1.91% relative).
+
+### Interpret the independent training draws
+
+2026-12-17 · 16:33 UTC · Investigator · [Full entry](../cycles/journal.md#paired-draws-decision)
+
+Close as supported under the registered decision. Equal-region overlap omission averaged −59.18 nm, with a 95% interval of [−83.66, −34.70] nm. The five paired draws were −88.17, −59.93, −32.86, −54.67 and −60.26 nm. All favored centerline placement. All 25 leave-one-region-out estimates remained favorable, including those excluding T32.
 
 ## Related questions
 

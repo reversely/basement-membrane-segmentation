@@ -7,7 +7,8 @@ attached workspace at 15:22 UTC with the built-in backend. The controller
 assessed all 16 T01-excluded benchmark jobs at 15:43 UTC. It measured
 candidate costs and admitted the first sampling experiment at 15:53 UTC.
 The 18 sampling calls finished and the controller selected smoothing
-at 15:58 UTC. The outer comparison remains sealed.
+at 15:58 UTC. Two ranking assessments followed smoothing. The first
+grid-shift comparison opened at 16:17 UTC. The outer comparison remains sealed.
 The [current reserve](../progress/maps/study-timing.md) is 145 protected
 fits, 10.19 elapsed hours, 9.39 CPU hours and 60.12 GB. The figure excludes
 adaptive experiments and is a projection. No outer score has been released.
@@ -32,13 +33,13 @@ contrast better on both draws. The filter failed its transfer rule.
 The [paired replication](../progress/threads/paired-draws.md) opened
 from the investigator's signed request. Two Valency searches and a
 [recorded review](../progress/cycles/paired-draws/review/review.json)
-preceded registration of five fresh training draws. All 100 fits are
-reserved. Four draws completed. The controller dispatched the fifth
-at 15:56 UTC. The aggregate waits for all five complete comparisons.
-The [training map](../progress/maps/replication-fit.md) explains the
-earlier 80.99 nm reduction in the mean longest gap and the reversal in
-T40. This replication and the seven joint classifiers address separate
-questions on the same images.
+preceded registration of five fresh training draws. The 100 fits and
+the [aggregate review](../progress/cycles/paired-draws/report.json)
+finished at 16:33 UTC. Compared with equal-count painted sites, centerline
+supervision gained 0.866 Dice points and shortened the longest omission by
+59.18 nm on average. T40 worsened on three of five draws. The
+[training map](../progress/maps/replication-fit.md) explains the intervals
+and exceptions. The separate joint classifier retains its own fixed score.
 
 The [activity view](http://127.0.0.1:8765/) tracks active sessions
 independently of numeric trials and the [adaptive study](http://127.0.0.1:8765/monitor?run=lung01).

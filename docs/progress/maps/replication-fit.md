@@ -145,12 +145,47 @@ support. Relative Dice divides by that control's equal-region mean.
 | 15:04:15 | [1](../experiments/paired-draws-1/results.json) | 45.77% | +0.53 pp | +1.18% | +0.41 pp | −88.17 nm | +60.14 nm |
 | 15:56:10 | [4](../experiments/paired-draws-4/results.json) | 46.81% | +0.79 pp | +1.72% | +0.02 pp | −54.67 nm | +4.85 nm |
 | 15:56:13 | [3](../experiments/paired-draws-3/results.json) | 45.93% | +1.12 pp | +2.49% | −0.02 pp | −32.86 nm | +16.09 nm |
+| 16:33:16 | [5](../experiments/paired-draws-5/results.json) | 46.17% | +1.03 pp | +2.27% | +0.38 pp | −60.26 nm | −99.72 nm |
 
 The controls address different questions. On draws 3 and 4, centerline
 support improved Dice against painted support while nearly tying the
 unchanged fit. Both draws shortened omissions in T32 and lengthened
 them in T40. Training on the same images with new coordinate draws
 cannot resolve whether that trade-off persists on another specimen.
-The [registered decision](../cycles/paired-draws/protocol.md) waits for
-the entire five-draw block. The separate combined model retains its own
-[comparison](../threads/centerline-joint-t28-0.md).
+
+## What survived the five draws?
+
+At 16:33:18 UTC the [aggregate](../cycles/paired-draws/summary.json) passed
+both [registered interval criteria](../cycles/paired-draws/protocol.md).
+All five new overlap results favored the centerline on both endpoints.
+The motivating draw was excluded. The [investigator](../cycles/paired-draws/report.json)
+closed the hypothesis at 16:33:36 UTC, pending independent images.
+
+| Comparison against equal-count painted support | Mean Dice change | Relative Dice | Mean longest gap change | 95% interval for gap change |
+|---|---:|---:|---:|---:|
+| Overlap | +0.866 pp | +1.914% | −59.18 nm | −83.66 to −34.70 nm |
+| Original | +0.709 pp | +1.622% | −45.98 nm | −74.96 to −17.00 nm |
+
+The overlap Dice interval was +0.585 to +1.148 pp. Precision rose
+1.300 points and recall rose 0.847 points. Mean faint reach rose 1.462
+points and route preference rose 1.046 points. Mean profile error fell
+0.546 grey levels. The mean difference in gap shortening between grids
+was −13.20 nm with an interval of −55.82 to +29.42 nm. This leaves the
+relative grid effect unresolved. Intervals are two-sided Student t estimates
+with four degrees of freedom, conditional on these images.
+
+| Held region | Overlap Dice change | Overlap gap change | Draws with longer gaps | Gap change with this region omitted |
+|---|---:|---:|---:|---:|
+| T01 | +1.31 pp | −19.40 nm | 1/5 | −69.12 nm |
+| T24 | +0.35 pp | −57.31 nm | 1/5 | −59.65 nm |
+| T28 | +1.92 pp | −106.75 nm | 1/5 | −47.28 nm |
+| T32 | +0.55 pp | −102.72 nm | 0/5 | −48.29 nm |
+| T40 | +0.20 pp | −9.72 nm | 3/5 | −71.54 nm |
+
+T40's fifth draw changed the mean. Its three adverse outcomes remain
+important even though the registered warning requires all five changes
+to be adverse on one grid. T05 had a longer omission in four draws.
+Every overlap estimate after leaving out one region remained favorable.
+The result supports the choice of supervision sites over random painted
+sites at this count. It leaves the geometric mechanism open. No single
+repeat competes with the [joint classifier](../threads/centerline-joint-t28-0.md).
