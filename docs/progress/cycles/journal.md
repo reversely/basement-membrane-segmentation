@@ -3366,3 +3366,47 @@ Source decision · [curved-route-opportunity](../threads/curved-route-opportunit
 The frozen curved-pair library is essential, but its provenance is unspecified. Matching geometric properties does not establish whether the routes were derived from observations or artificially constructed. Shuffled orientations are permitted derived controls. Blinded anatomical adjudication is required only for later biological claims and is excluded from the exploratory measurement’s dependencies.
 
 Use only supplied acquisitions, their annotations and verifiable products derived from those observations. Never create artificial training or test material, introduce competing anatomy, simulate an acquisition, supply missing labels or substitute another dataset. Ranking a score map, assigning weights, withholding observed data and shuffling an existing control are allowed. A virtual section must trace to acquired contours. Additional evidence needed only for a later biological claim is not a dependency of an exploratory measurement.
+
+<a id="spatial-head-cost-screening"></a>
+
+## 2026-12-17 · 21:18 UTC | Does the complete two-head training comparison fit its allowance?
+
+Evidence review · [spatial-head-cost](../threads/spatial-head-cost.md) · [five-split-depth](../threads/five-split-depth.md) · [five-directional-gaps](../threads/five-directional-gaps.md) · [depth-pair-cost](../threads/depth-pair-cost.md) · [Source](../cycles/spatial-readout/cost/screening.json)
+
+Original · Mean vs block 6 · Dice +2.578 pp · Longest omissions +165.05 nm.
+
+Overlap · Mean vs block 6 · Dice +3.497 pp · Longest omissions +71.34 nm.
+
+Recall fell on both grids in T01, T28.
+
+The straight correction shortened no regional mean omission on either grid.
+
+Measure T24 with 8 training fields and no held scoring.
+
+<a id="spatial-head-cost-assignment"></a>
+
+## 2026-12-17 · 21:18 UTC | Assess Does the complete two-head training comparison fit its allowance?
+
+Investigator · [spatial-head-cost](../threads/spatial-head-cost.md) · [five-split-depth](../threads/five-split-depth.md) · [five-directional-gaps](../threads/five-directional-gaps.md) · [depth-pair-cost](../threads/depth-pair-cost.md) · [Source](../cycles/spatial-readout/cost/assignment.json)
+
+Admit the training-only cost comparison on T24, the largest training fold after tie-breaking. Authorize two paired fits and twelve calibration jobs, with no evaluation scoring. The frozen mean shows repeated gains over both constituents. Against block 6, original and overlap Dice rose 2.578 and 3.497 percentage points while mean longest omission increased 165.052 and 71.335 nm. T01 and T28 lost recall on both grids. Directional correction shortened no regional omission. These failures motivate testing whether adjacent depth responses add information beyond center-only recalibration and fixed smoothing. The nine calibrated fields, five exclusions, matched-capacity rival, frozen mean, fixed stencil, both Gaussians and archived W+E provide adequate exploratory controls. The six-plane sealing and assessment witness is complete.
+
+The sole learned spatial candidate will exceed every control in equal-region overlap Dice. Against the frozen mean it will improve at least three regions and every one-region deletion, improve original and matched-training-recall overlap Dice, shorten overlap mean longest omission and preserve aggregate overlap precision and recall.
+
+T28 is the hardest case. Despite improved precision, Dice fell 2.178 and 0.176 points against block 6, recall fell on both grids and omissions lengthened 396.437 and 174.799 nm. Directional correction produced no proposal there. Neighboring responses may lack useful evidence or simply spread false selections.
+
+Any failed primary condition defeats advancement. A pointwise tie leaves recalibration or depth mixing viable. A fixed-filter tie leaves smoothing viable. Report T01 and T28 separately without substituting another arm.
+
+Admission covers cost measurement only. Full evaluation requires a separate decision after the complete forecast, including 108 planes and the 1.5 margin, passes all four unchanged ceilings. Reuse requires identical receipts. Within-training predictions may exaggerate confidence. Reused fields support exploratory recognition against existing drawings only and cannot establish generalization or true anatomical boundaries.
+
+<a id="spatial-head-cost-registration"></a>
+
+## 2026-12-17 · 21:18 UTC | Training cost for two five-parameter readouts
+
+Registration · [spatial-head-cost](../threads/spatial-head-cost.md) · [five-split-depth](../threads/five-split-depth.md) · [five-directional-gaps](../threads/five-directional-gaps.md) · [depth-pair-cost](../threads/depth-pair-cost.md) · [Source](../cycles/spatial-readout/cost/registration.json)
+
+The sole learned spatial candidate will exceed every control in equal-region overlap Dice. Against the frozen mean it will improve at least three regions and every one-region deletion, improve original and matched-training-recall overlap Dice, shorten overlap mean longest omission and preserve aggregate overlap precision and recall.
+
+Both original late cutoffs must reproduce exactly. Include the published cost of held assessment.
+
+Any failed primary condition defeats advancement. A pointwise tie leaves recalibration or depth mixing viable. A fixed-filter tie leaves smoothing viable. Report T01 and T28 separately without substituting another arm.

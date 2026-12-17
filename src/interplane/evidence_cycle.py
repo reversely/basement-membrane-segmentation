@@ -94,6 +94,12 @@ def register(cycle,folder,entry,item):
 
 
 def measurement(branch,r):
+    if branch=='neighborhood':
+        from . import spatial_assessment
+        packet = spatial_assessment.evidence(r)
+        packet['parameters'] = {g:{a:v['effective'] for a,v in row['fits'].items()}
+                                for g,row in r['training'].items()}
+        return packet
     if branch=='opportunity':
         from .route_trial import evidence
         return evidence(r)
@@ -223,7 +229,7 @@ def advance(cycle):
     cycle.status('complete',trial=name,action=entry['action'],supported=release['results']['prediction_met'])
 
 
-def step(cycle):
+def step(cycle,*,transition=advance):
     from nomad_harness.cycle_runner import publish
     if cycle.state['status'] in ('complete','paused','blocked','exhausted'):
         return False
@@ -235,7 +241,7 @@ def step(cycle):
         cycle.status('exhausted',reason='Evidence comparison elapsed time limit')
     else:
         try:
-            advance(cycle)
+            transition(cycle)
         except Exception as error:
             cycle.state['errors']['evidence'] = str(error)[:600]
             cycle.status('blocked',reason=str(error)[:600])

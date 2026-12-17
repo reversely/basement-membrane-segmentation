@@ -398,7 +398,8 @@ function trialProgress(summary){
     }
     if(!step)return;
     const labels={allocation:'Check training weights',fit:'Train classifiers',reference:'Verify parent',
-      bank:'Collect training examples',project:'Match training fields',
+      bank:'Collect training examples',project:'Project training fields',
+      extract:'Extract transposed views',
       bound:'Bound the possible weight changes',training:'Reproduce training projections',
       verify:'Check schedules and original heads',pilot:'Time training projections and calibration',
       measure:'Measure training diagnostics and storage',
@@ -538,6 +539,11 @@ function evidenceQuestion(summary){
     row.append(metric('Parent Dice',pct(effect.parent.dice)),metric('New Dice',pct(effect.candidate.dice)),
       metric('Change',delta(effect.delta.dice),tone(effect.delta.dice)),
       metric('Relative',delta(effect.relative,'%'),tone(effect.relative)));
+  }else if(result&&design?.operator==='spatial-cost'){
+    const {measurement,forecast}=result;
+    row.append(metric('Costed fold',measurement.fold),metric('Fits reused if admitted',measurement.fits),
+      metric('Training cutoffs',measurement.cutoffs),
+      metric('Time with margin',(forecast.request.wall_seconds/3600).toFixed(2)+' h'));
   }else if(result&&design?.operator==='pairing-pilot'){
     const {forecast,measurement}=result;
     row.append(metric('Training cutoffs',measurement.timing.units.matched_arm_grids),

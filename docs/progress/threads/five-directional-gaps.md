@@ -162,8 +162,27 @@ The geometry census passed the signed opportunity criterion on both grids. Among
 
 Test whether coherent native tangent alignment across a bend improves held-out route preference beyond transverse intensity contrast. Directional grouping is plausible (21421432, 2111.11322v1), and orientation can be perturbed independently of position (29026194). Grouping may improve without comparable pixelwise gains (27168599). Existing clean images and incomplete drawings support a distinct retrospective scoring experiment on the frozen contests. The census established opportunities only.
 
+### Does the complete two-head training comparison fit its allowance?
+
+2026-12-17 · 21:18 UTC · Evidence review · [Full entry](../cycles/journal.md#spatial-head-cost-screening)
+
+Original · Mean vs block 6 · Dice +2.578 pp · Longest omissions +165.05 nm.
+
+### Assess Does the complete two-head training comparison fit its allowance?
+
+2026-12-17 · 21:18 UTC · Investigator · [Full entry](../cycles/journal.md#spatial-head-cost-assignment)
+
+Admit the training-only cost comparison on T24, the largest training fold after tie-breaking. Authorize two paired fits and twelve calibration jobs, with no evaluation scoring. The frozen mean shows repeated gains over both constituents. Against block 6, original and overlap Dice rose 2.578 and 3.497 percentage points while mean longest omission increased 165.052 and 71.335 nm. T01 and T28 lost recall on both grids. Directional correction shortened no regional omission. These failures motivate testing whether adjacent depth responses add information beyond center-only recalibration and fixed smoothing. The nine calibrated fields, five exclusions, matched-capacity rival, frozen mean, fixed stencil, both Gaussians and archived W+E provide adequate exploratory controls. The six-plane sealing and assessment witness is complete.
+
+### Training cost for two five-parameter readouts
+
+2026-12-17 · 21:18 UTC · Registration · [Full entry](../cycles/journal.md#spatial-head-cost-registration)
+
+The sole learned spatial candidate will exceed every control in equal-region overlap Dice. Against the frozen mean it will improve at least three regions and every one-region deletion, improve original and matched-training-recall overlap Dice, shorten overlap mean longest omission and preserve aggregate overlap precision and recall.
+
 ## Related questions
 
 - [Can one head use two depths without losing T40?](five-split-depth.md)
 - [Do the same two frozen heads produce measurable internal omissions in both training and held fields?](late-gap-inventory.md)
 - [Can equally sized bends reach different marked misses?](curved-route-opportunity.md)
+- [Does the complete two-head training comparison fit its allowance?](spatial-head-cost.md)

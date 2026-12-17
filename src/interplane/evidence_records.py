@@ -7,6 +7,9 @@ from . import boundary, evidence_design as design, evidence_cycle
 
 
 def statement(q):
+    if q['branch'] in ('cost','neighborhood'):
+        from . import spatial_records
+        return spatial_records.statement(q)
     if q['branch']=='opportunity':
         return ('Count competing routes through missed marks',
                 'At least one equal-area pair should cover different marked internal pixels on each grid.',
@@ -277,6 +280,15 @@ def measured_orientation(t,reg,r):
 
 
 def attach(root,program,topics,by_area,append):
+    if program['plan']['policy'].get('kind')=='spatial-readout':
+        from . import spatial_design, spatial_records
+        plan,specs = spatial_design.specification(root)
+        for branch,measure in ((spatial_design.PILOT,spatial_records.cost),
+                               (spatial_design.MAIN,spatial_records.scored)):
+            if (root/branch/'screening.json').is_file():
+                _attach(root,program,topics,by_area,append,branch,specs[branch],
+                        spatial_design.question(root,branch),lambda:spatial_design.authorized(root,branch),measure)
+        return True
     if program['plan']['policy'].get('kind')!=design.KIND:
         return False
     controller = evidence_cycle.definition(program['plan'])
@@ -284,17 +296,29 @@ def attach(root,program,topics,by_area,append):
     folder = root/branch
     if not (folder/'screening.json').is_file():
         return True
+    measure = dict(boundaries=measured_boundary,references=measured_reference,orientation=measured_orientation,
+                   opportunity=measured_opportunity,
+                   interruptions=measured_interruptions,selection=measured_selection)[branch]
+    return _attach(root,program,topics,by_area,append,branch,spec,controller.question(root),
+                   lambda:controller.authorized(root),measure)
+
+
+def _attach(root,program,topics,by_area,append,branch,spec,q,authorize,measure):
+    folder = root/branch
+    plan = program['plan']
     screen = read(folder/'screening.json')
-    q = controller.question(root)
     name = spec['trial']
     if screen['question']!=q or name in topics:
         raise ValueError('Different trigger or duplicate study')
     records = dict(screening=screen)
     program.setdefault('evidence',{})[branch] = records
     method,prediction,controls,lines = statement(q)
-    tags = [name,*plan['seeds']]
+    related = list(plan['seeds'])
+    if branch=='neighborhood':
+        related.append(q['pilot']['trial'])
+    tags = [name,*related]
     t = topics[name] = dict(id=name,area=spec['area'],title=spec['title'],method=method,
-                prior=q['source_trial'],related=plan['seeds'],effects=[],proposals=[],
+                prior=q['source_trial'],related=related,effects=[],proposals=[],
                 status='Review' if q['eligible'] else 'Closed',prediction=prediction,control=controls,
                 decision=' '.join(lines),next='Assess the controlled comparison and the evidence against it.',
                 evidence_map=spec['evidence'],criterion=lines,cycle=plan['id'],
@@ -322,7 +346,7 @@ def attach(root,program,topics,by_area,append):
     receipt = records['registration'] = read(folder/'registration.json')
     path = PUBLIC/name
     reg = read(path/'registration.json')
-    d = controller.authorized(root)
+    d = authorize()
     if (receipt['registration']!=digest(reg) or receipt['assignment']!=digest(item)
             or receipt['name']!=name or d!=reg['design'] or d!=read(path/'design.json')
             or reg['protocol']!=source(path/'protocol.md')):
@@ -335,13 +359,12 @@ def attach(root,program,topics,by_area,append):
     if not release:
         return True
     t['outcome'] = release
-    measure = dict(boundaries=measured_boundary,references=measured_reference,orientation=measured_orientation,
-                   opportunity=measured_opportunity,
-                   interruptions=measured_interruptions,selection=measured_selection)[branch]
     lines = measure(t,reg,release['results'])
     cost = release['cost']
     fits = d['limits']['max_fits']
     training = f'{fits} training-only strengths.' if fits else 'No new fits.'
+    if branch in ('cost','neighborhood'):
+        training = f'{fits} new residual fits.'
     lines.append(f"{cost['elapsed_seconds']/60:.1f} minutes across {cost['attempts']} attempts. "+training)
     append(release['completed'],'Measured result',t['title'],tags,[name],lines,name+'-result',path/'results.json')
     if not (folder/'interpretation.json').is_file():
@@ -371,11 +394,11 @@ def attach(root,program,topics,by_area,append):
 def ranked(topics,archive):
     for t in topics.values():
         if 'outcome' not in t or t.get('registration',{}).get('design',{}).get('operator') not in (
-                'reference-recognition','axis-exchange'):
+                'reference-recognition','axis-exchange','spatial-head'):
             continue
         d = t['registration']['design']
         r = t['outcome']['results']
-        exchange = d['operator']=='axis-exchange'
+        exchange = d['operator'] in ('axis-exchange','spatial-head')
         _,precedent = design.parent(d['source_trial'] if exchange else d['latest'])
         controls = ({r['reference']:r['reference'],r['control']:'overlap-late'} if exchange else
                     {k:k for k in (r['reference'],r['control'],'overlap-'+d['alternate'],'overlap-late')})

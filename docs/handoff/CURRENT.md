@@ -147,6 +147,14 @@ was applied. At 21:11:12 the [source review](../progress/cycles/route-opportunit
 deferred scoring because the proposal did not identify how the paths
 were derived. The supervisor started the axis exchange at 21:11:33.
 
+At 21:18:33 UTC a separate [investigator](../progress/cycles/spatial-readout/cost/assignment.json)
+admitted the [spatial training rehearsal](../progress/cycles/spatial-readout/protocol.md).
+It reserves **two fits** on the eight training fields left after
+excluding T24. Each learned arm adds five parameters to the frozen
+average. One has access only to the central logits and their nonlinear
+transforms. The other sees responses 50 nm away, rounded to the
+nearest native pixel. The current admission carries no held scoring.
+
 The [prospective study](../progress/maps/live-study.md) began in the
 attached workspace at 15:22 UTC with the built-in backend. The controller
 assessed all 16 T01-excluded benchmark jobs at 15:43 UTC. It measured

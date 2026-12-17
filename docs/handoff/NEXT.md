@@ -30,6 +30,12 @@ comparison needs its own allowance.
   acquired tissue. The trigger reproduced and the investigator admitted
   the comparison. Require byte-exact replay of acquired scores, both
   individual views and the common cutoff before judging the mean.
+- The [learned filter](../progress/maps/spatial-head.md) must clear
+  measured cost limits for the largest training fold. If it does, the
+  supervisor commissions a new admission for eight additional fits.
+  Compare both learned arms with the frozen average and three fixed
+  filters. Require improvement over each alternative on overlap and
+  shorter omissions against the average. Inspect T01 and T28 separately.
 
 The [difficulty review](../progress/cycles/difficulty-check/assessment.json)
 closed the 105-fit comparison as infeasible. Retain the bound alongside

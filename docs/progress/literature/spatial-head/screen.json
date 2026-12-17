@@ -1,0 +1,258 @@
+{
+  "area": "spatial-head",
+  "date_utc": "2026-12-17",
+  "scope": "Does adding neighboring evidence to a frozen pointwise classifier offer an advantage, or risk blurring small structures?",
+  "inspection": "Two Valency semantic searches. Titles, abstracts and metadata only. The bylines are limited to two authors.",
+  "policy": "Retain transferable controls and evidence concerning spatial mixing or loss of detail. Group the two DINOSim records and exclude methods dependent on a replacement backbone or invented training examples.",
+  "counts": {
+    "queries": 2,
+    "records": 12,
+    "background": 3,
+    "duplicate": 1,
+    "exclude": 3,
+    "include": 5
+  },
+  "searches": [
+    {
+      "role": "benefit",
+      "server": "valency",
+      "tool": "semantic_search_papers",
+      "version": "0.12.6",
+      "request_id": "97674d9ce944436f88ce3e4bed2eaee0",
+      "arguments": {
+        "query": "Lightweight trainable convolutional decoder with local spatial context over frozen DINOv2 transformer patch features versus pointwise linear probing for dense semantic segmentation of biomedical microscopy images with few annotations",
+        "limit": 6,
+        "include_abstract": true,
+        "max_authors": 2
+      },
+      "count": 6,
+      "confidence": "good_match",
+      "warnings": [
+        "67% of results lack DOI. Use filter_papers_with_doi to restrict to papers with DOI identifiers."
+      ],
+      "papers": [
+        {
+          "rank": 1,
+          "id": "2611.09133v1",
+          "source": "arxiv",
+          "title": "DINO-Nucleus: Multi-Level Self-Supervised Features for Nucleus Instance Segmentation",
+          "authors": [
+            "Mohammad Sarhangzadeh",
+            "Elyar Esmaeilzadeh"
+          ],
+          "authors_truncated": true,
+          "first_available": "2026-11-06",
+          "url": "https://arxiv.org/abs/2611.09133",
+          "relevance_score": 0.851,
+          "decision": "background",
+          "relevance": "Multi-level DINOv2 features used for microscopy instance recognition.",
+          "limit": "LoRA, flow and center supervision all change together."
+        },
+        {
+          "rank": 2,
+          "id": "42952137",
+          "source": "pubmed",
+          "title": "DINOSim: Training-Free Semantic Segmentation on Microscopy Images.",
+          "authors": [
+            "González-Marfil, Aitor",
+            "Gómez-de-Mariscal, Estibaliz"
+          ],
+          "authors_truncated": true,
+          "first_available": "2026-10-28",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42952137/",
+          "relevance_score": 0.8456,
+          "decision": "background",
+          "relevance": "Feature matching provides a competing route to low-label recognition.",
+          "limit": "Nearest neighbors in feature space do not establish a spatial effect."
+        },
+        {
+          "rank": 3,
+          "id": "10.1101/2025.03.09.642092v2",
+          "source": "biorxiv",
+          "title": "DINOSim: Zero-Shot Object Detection and Semantic Segmentation on Microscopy Images",
+          "authors": [
+            "Gonzalez-Marfil, A.",
+            "Gomez-de-Mariscal, E."
+          ],
+          "authors_truncated": true,
+          "first_available": "2025-03-13",
+          "url": "https://doi.org/10.1101/2025.03.09.642092",
+          "relevance_score": 0.8445,
+          "decision": "duplicate",
+          "relevance": "DINOSim preprint with overlapping authors and method.",
+          "limit": "Group with PMID 42952137. No second independent replication."
+        },
+        {
+          "rank": 4,
+          "id": "2603.20326v1",
+          "source": "arxiv",
+          "title": "Prompt-Free Lightweight SAM Adaptation for Histopathology Nuclei Segmentation with Strong Cross-Dataset Generalization",
+          "authors": [
+            "Muhammad Hassan Maqsood",
+            "Yanming Zhu"
+          ],
+          "authors_truncated": true,
+          "first_available": "2026-03-20",
+          "url": "https://arxiv.org/abs/2603.20326",
+          "relevance_score": 0.8444,
+          "decision": "exclude",
+          "relevance": "Residual decoding with multi-level histopathology features.",
+          "limit": "SAM and adapter training require a different backbone and fit."
+        },
+        {
+          "rank": 5,
+          "id": "2509.00833v1",
+          "source": "arxiv",
+          "title": "SegDINO: An Efficient Design for Medical and Natural Image Segmentation with DINO-V3",
+          "authors": [
+            "Sicheng Yang",
+            "Hongqiu Wang"
+          ],
+          "authors_truncated": true,
+          "first_available": "2025-08-31",
+          "url": "https://arxiv.org/abs/2509.00833",
+          "relevance_score": 0.8439,
+          "decision": "include",
+          "relevance": "Frozen multi-level features and an MLP provide a serious pointwise alternative.",
+          "limit": "DINOv3 and other targets. Spatial correspondence of individual inputs is unspecified."
+        },
+        {
+          "rank": 6,
+          "id": "2607.27087v2",
+          "source": "arxiv",
+          "title": "Step-Attention Refinement of DINOv3 Features for Efficient Anterior Eye Segmentation",
+          "authors": [
+            "Philippe Baumstimler",
+            "Jean-Mathieu Gagnon"
+          ],
+          "authors_truncated": true,
+          "first_available": "2026-07-29",
+          "url": "https://arxiv.org/abs/2607.27087",
+          "relevance_score": 0.8434,
+          "decision": "include",
+          "relevance": "Convolutional decoding following progressive feature refinement.",
+          "limit": "Attention and full fine-tuning confound attribution to the decoder."
+        }
+      ]
+    },
+    {
+      "role": "risk",
+      "server": "valency",
+      "tool": "semantic_search_papers",
+      "version": "0.12.6",
+      "request_id": "d50b92bc6a6c4ca18d4ce7b7914c557b",
+      "arguments": {
+        "query": "Thin structure segmentation boundary blurring from spatial feature aggregation and oversmoothing in fine retinal vessel microscopy segmentation, loss of tiny branches and false connections",
+        "limit": 6,
+        "include_abstract": true,
+        "max_authors": 2
+      },
+      "count": 6,
+      "confidence": "good_match",
+      "warnings": [],
+      "papers": [
+        {
+          "rank": 1,
+          "id": "41336308",
+          "source": "pubmed",
+          "title": "Topology-Aware Retinal Vasculature Segmentation using Multi-Branch Dynamic Convolutions and Topological Loss.",
+          "authors": [
+            "Dong, Haibo",
+            "Chen, Fengyu"
+          ],
+          "authors_truncated": true,
+          "first_available": "2025-07",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41336308/",
+          "relevance_score": 0.866,
+          "decision": "background",
+          "relevance": "Adaptive filters and topology loss aim to retain thin structures.",
+          "limit": "Neither contribution isolated. Continuity cannot be assumed here."
+        },
+        {
+          "rank": 2,
+          "id": "2009.07567v1",
+          "source": "arxiv",
+          "title": "U-Net with Graph Based Smoothing Regularizer for Small Vessel Segmentation on Fundus Image",
+          "authors": [
+            "Lukman Hakim",
+            "Novanto Yudistira"
+          ],
+          "authors_truncated": true,
+          "first_available": "2020-09-16",
+          "url": "https://arxiv.org/abs/2009.07567",
+          "relevance_score": 0.8581,
+          "decision": "include",
+          "relevance": "Graph smoothing is compared with ordinary U-Net and reported to recover small vessels.",
+          "limit": "A graph regularizer on fundus labels differs from a signed filter on TEM logits."
+        },
+        {
+          "rank": 3,
+          "id": "41130233",
+          "source": "pubmed",
+          "title": "A high-resolution network with adaptive spatial channel fusion for retinal vessel segmentation.",
+          "authors": [
+            "Cao, Lu",
+            "Liu, Guangwu"
+          ],
+          "authors_truncated": true,
+          "first_available": "2025-11-13",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41130233/",
+          "relevance_score": 0.8561,
+          "decision": "include",
+          "relevance": "Multiscale spatial kernels and noise suppression target uncertain edges.",
+          "limit": "Coupled changes leave the sign of a spatial-only effect unresolved."
+        },
+        {
+          "rank": 4,
+          "id": "40031819",
+          "source": "pubmed",
+          "title": "Masked Vascular Structure Segmentation and Completion in Retinal Images.",
+          "authors": [
+            "Zhou, Yi",
+            "Ahmed, Thiara Sana"
+          ],
+          "authors_truncated": true,
+          "first_available": "2025-06",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40031819/",
+          "relevance_score": 0.8554,
+          "decision": "exclude",
+          "relevance": "Completion deliberately trains for restoring interrupted vessels.",
+          "limit": "Artificial gaps and an assumed continuous network conflict with this comparison."
+        },
+        {
+          "rank": 5,
+          "id": "35338781",
+          "source": "pubmed",
+          "title": "Improving sensitivity and connectivity of retinal vessel segmentation via error discrimination network.",
+          "authors": [
+            "Lin, Guoye",
+            "Bai, Hanhua"
+          ],
+          "authors_truncated": true,
+          "first_available": "2022-05-20",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35338781/",
+          "relevance_score": 0.8551,
+          "decision": "exclude",
+          "relevance": "Training for errors reported better thin-vessel sensitivity.",
+          "limit": "Artificial error examples and auxiliary discriminator fall outside the allowed input and fit."
+        },
+        {
+          "rank": 6,
+          "id": "42411995",
+          "source": "pubmed",
+          "title": "BPENet: Boundary perception enhancement network for retinal vessel and coronary angiogram segmentation.",
+          "authors": [
+            "Kong, Linfeng",
+            "Wu, Yun"
+          ],
+          "first_available": "2026-07-07",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42411995/",
+          "relevance_score": 0.8537,
+          "decision": "include",
+          "relevance": "Explicit boundary supervision and deep feature aggregation address poor contours.",
+          "limit": "Paint thickness does not supply physical edge supervision. No isolated smoothing test."
+        }
+      ]
+    }
+  ]
+}

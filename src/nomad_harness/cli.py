@@ -269,7 +269,9 @@ def main():
         from .trial_control import PUBLIC,read,slug
         design = read(PUBLIC/slug(args.id)/'design.json')
         operator = design['operator']
-        if operator=='pairing-pilot':
+        if operator in ('spatial-cost','spatial-head'):
+            from interplane.spatial_trial import run as controlled
+        elif operator=='pairing-pilot':
             from interplane.paired_pilot import run as controlled
         elif operator=='depth-pairing':
             from interplane.paired_trial import run as controlled

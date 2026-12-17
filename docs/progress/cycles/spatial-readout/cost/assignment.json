@@ -1,0 +1,23 @@
+{
+  "response_digest": "caa5ccef2827cbaad2dc72e0e200af90fb3ac754b55ae5f0c1b11ad7ff5f826a",
+  "turn": "511516d303cbe0c780d97203e74afb231d40442fb090ea022016a71b65ffe82b",
+  "usage": {
+    "input_tokens": 14507,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 433,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T21:18:33.130683+00:00",
+  "screening": "52685f99ed5e23b254f837683f915760c5bff0511426ab275233ad47f04687e1",
+  "review": {
+    "action": "compare",
+    "fit": "exact",
+    "data": "available",
+    "reason": "Admit the training-only cost comparison on T24, the largest training fold after tie-breaking. Authorize two paired fits and twelve calibration jobs, with no evaluation scoring. The frozen mean shows repeated gains over both constituents. Against block 6, original and overlap Dice rose 2.578 and 3.497 percentage points while mean longest omission increased 165.052 and 71.335 nm. T01 and T28 lost recall on both grids. Directional correction shortened no regional omission. These failures motivate testing whether adjacent depth responses add information beyond center-only recalibration and fixed smoothing. The nine calibrated fields, five exclusions, matched-capacity rival, frozen mean, fixed stencil, both Gaussians and archived W+E provide adequate exploratory controls. The six-plane sealing and assessment witness is complete.",
+    "prediction": "The sole learned spatial candidate will exceed every control in equal-region overlap Dice. Against the frozen mean it will improve at least three regions and every one-region deletion, improve original and matched-training-recall overlap Dice, shorten overlap mean longest omission and preserve aggregate overlap precision and recall.",
+    "counterexample": "T28 is the hardest case. Despite improved precision, Dice fell 2.178 and 0.176 points against block 6, recall fell on both grids and omissions lengthened 396.437 and 174.799 nm. Directional correction produced no proposal there. Neighboring responses may lack useful evidence or simply spread false selections.",
+    "falsifier": "Any failed primary condition defeats advancement. A pointwise tie leaves recalibration or depth mixing viable. A fixed-filter tie leaves smoothing viable. Report T01 and T28 separately without substituting another arm.",
+    "limitation": "Admission covers cost measurement only. Full evaluation requires a separate decision after the complete forecast, including 108 planes and the 1.5 margin, passes all four unchanged ceilings. Reuse requires identical receipts. Within-training predictions may exaggerate confidence. Reused fields support exploratory recognition against existing drawings only and cannot establish generalization or true anatomical boundaries."
+  }
+}

@@ -55,6 +55,28 @@ Expand the sampling bounds to download that field's evidence. The
 [API record](../RESEARCH_API.md#which-evidence-can-i-inspect) describes
 the verification and the two denominators.
 
+## Inspect the frozen-depth training decision
+
+Open the [timed training fold](http://127.0.0.1:8765/research?area=representation&thread=spatial-head-cost).
+The [plan](../progress/cycles/spatial-readout/plan.json) has two
+admissions under the shared supervisor. The first uses eight training
+fields, two isolated fits, twelve grid and arm calibrations, and one
+cost receipt. No evaluation drawing is scored. The supervisor compares
+the forecast with all four limits before requesting the second review.
+
+Only after admission, the four remaining folds contribute 28 training
+projections, eight fits and 48 calibrations. The harness restores the
+first fold's two learned states and their original cutoffs. It then
+seals all nine field predictions and runs 18 assessments. Read the
+matched and deployed results separately. Replays require the actual
+published results and local ledgers.
+
+```powershell
+.\interplane.cmd submit test -q -rs tests/test_spatial_design.py tests/test_spatial_fit.py tests/test_spatial_assessment.py
+.\interplane.cmd submit trial --id spatial-head-cost replay
+.\interplane.cmd submit trial --id five-spatial-head replay
+```
+
 ## Inspect the orientation and curved-route decisions
 
 The supervisor reads the [orientation](../progress/cycles/axis-exchange/plan.json)

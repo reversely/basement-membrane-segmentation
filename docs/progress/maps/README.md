@@ -44,6 +44,12 @@ The [released census](curved-routes-result.md) found choices touching
 77 of 283 bounded misses on overlap. The reviewer deferred scoring
 pending an explicit link between those paths and the original acquisitions.
 
+The [spatial training map](spatial-head.md) follows the gain in Dice
+and longer omissions after combining depths. The [two-stage protocol](../cycles/spatial-readout/protocol.md)
+tests whether sampling the neighboring responses adds anything beyond
+the same number of center-only weights, averaging and fixed smoothing.
+The first admission is for cost measurement on the largest fold.
+
 Three investigations follow the results on 17 December.
 
 - [Encoder depths and longer omissions](depth-readouts-result.md) checks

@@ -1,0 +1,81 @@
+{
+  "id": "spatial-readout",
+  "purpose": "Do adjacent responses at two depths recover drawn membrane beyond pointwise mixing?",
+  "seeds": [
+    "five-split-depth",
+    "five-directional-gaps",
+    "depth-pair-cost"
+  ],
+  "policy": {
+    "kind": "spatial-readout",
+    "predecessor": "model-investigations",
+    "depth_evidence": "depth-pairing",
+    "planning_margin": 1.5,
+    "max_peak_bytes": 6000000000,
+    "experiments": {
+      "cost": {
+        "trial": "spatial-head-cost",
+        "operator": "spatial-cost",
+        "title": "Does the complete two-head training comparison fit its allowance?",
+        "area": "representation",
+        "evidence": "spatial-head.md",
+        "primary": "spatial",
+        "controls": [
+          "late",
+          "uniform",
+          "gaussian50",
+          "gaussian100",
+          "pointwise"
+        ],
+        "limits": {
+          "max_attempts": 2,
+          "max_fits": 2,
+          "fit_seconds": 1200,
+          "max_cpu_hours": 2,
+          "max_seconds": 3600,
+          "max_gb": 2
+        }
+      },
+      "neighborhood": {
+        "trial": "five-spatial-head",
+        "operator": "spatial-head",
+        "title": "Do adjacent responses at two depths recover drawn membrane beyond pointwise mixing?",
+        "area": "representation",
+        "evidence": "spatial-head.md",
+        "primary": "spatial",
+        "controls": [
+          "late",
+          "uniform",
+          "gaussian50",
+          "gaussian100",
+          "pointwise"
+        ],
+        "limits": {
+          "max_attempts": 2,
+          "max_fits": 8,
+          "fit_seconds": 1200,
+          "max_cpu_hours": 8,
+          "max_seconds": 10800,
+          "max_gb": 10
+        }
+      }
+    }
+  },
+  "limits": {
+    "active_investigators": 1,
+    "active_trials": 3,
+    "turns": 10,
+    "attempts_per_review": 2,
+    "max_output_tokens": 3500,
+    "max_input_tokens": 28000,
+    "max_response_chars": 14500,
+    "turn_seconds": 240,
+    "output_tokens": 35000,
+    "input_tokens": 280000,
+    "max_seconds": 86400,
+    "searches": 2,
+    "hits_per_search": 6,
+    "dispatch_attempts": 2,
+    "additional_fits": 10
+  }
+}

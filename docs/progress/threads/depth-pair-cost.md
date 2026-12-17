@@ -76,7 +76,26 @@ The controlled protocol addresses a distinct attribution question. The released 
 
 100 reserved fits and 69,120 updates. Ten fixed schedules.
 
+### Does the complete two-head training comparison fit its allowance?
+
+2026-12-17 · 21:18 UTC · Evidence review · [Full entry](../cycles/journal.md#spatial-head-cost-screening)
+
+Original · Mean vs block 6 · Dice +2.578 pp · Longest omissions +165.05 nm.
+
+### Assess Does the complete two-head training comparison fit its allowance?
+
+2026-12-17 · 21:18 UTC · Investigator · [Full entry](../cycles/journal.md#spatial-head-cost-assignment)
+
+Admit the training-only cost comparison on T24, the largest training fold after tie-breaking. Authorize two paired fits and twelve calibration jobs, with no evaluation scoring. The frozen mean shows repeated gains over both constituents. Against block 6, original and overlap Dice rose 2.578 and 3.497 percentage points while mean longest omission increased 165.052 and 71.335 nm. T01 and T28 lost recall on both grids. Directional correction shortened no regional omission. These failures motivate testing whether adjacent depth responses add information beyond center-only recalibration and fixed smoothing. The nine calibrated fields, five exclusions, matched-capacity rival, frozen mean, fixed stencil, both Gaussians and archived W+E provide adequate exploratory controls. The six-plane sealing and assessment witness is complete.
+
+### Training cost for two five-parameter readouts
+
+2026-12-17 · 21:18 UTC · Registration · [Full entry](../cycles/journal.md#spatial-head-cost-registration)
+
+The sole learned spatial candidate will exceed every control in equal-region overlap Dice. Against the frozen mean it will improve at least three regions and every one-region deletion, improve original and matched-training-recall overlap Dice, shorten overlap mean longest omission and preserve aggregate overlap precision and recall.
+
 ## Related questions
 
 - [Can one head use two depths without losing T40?](five-split-depth.md)
 - [Does averaging two depths beat two heads at one depth?](five-depth-pairing.md)
+- [Does the complete two-head training comparison fit its allowance?](spatial-head-cost.md)
