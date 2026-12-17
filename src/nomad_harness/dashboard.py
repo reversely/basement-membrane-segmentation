@@ -123,6 +123,43 @@ def image_bytes(study_id, key, field, layer):
     return png(rgb[::stride, ::stride])
 
 
+def overview():
+    """Read counts without moving source coordinates or sealed scores into the browser."""
+    runs = []
+    for path in sorted((PROJECT/'.nomad').glob('*/ledger.sqlite')):
+        root = path.parent
+        try:
+            db = sqlite3.connect(path.resolve().as_uri()+'?mode=ro', uri=True)
+            db.row_factory = sqlite3.Row
+            try:
+                row = db.execute('SELECT * FROM study').fetchone()
+                if not row:
+                    continue
+                manifest = json.loads(row['manifest'])
+                if manifest['profile'] not in ('study', 'native-benchmark'):
+                    continue
+                counts = dict(db.execute('SELECT state,count(*) FROM jobs GROUP BY state'))
+                active = [r[0] for r in db.execute("SELECT key FROM jobs WHERE state='leased' ORDER BY key")]
+                latest = db.execute("SELECT max(at) FROM events WHERE kind='committed'").fetchone()[0]
+                groups = [dict(r) for r in db.execute("""
+                    SELECT search, count(*) AS total, sum(state='committed') AS done
+                    FROM jobs WHERE phase='inner' GROUP BY search ORDER BY search""")]
+                reviews = sum(1 for _ in (root/'review').glob('*/*/*/T[0-9][0-9].json'))
+                counts_by_task = {task:len(list((root/task).glob(pattern))) for task,pattern in (
+                    ('smoothing','*/*/comparison.json'), ('controls','T*.json'),
+                    ('mechanisms','T*.json'), ('sampling','T*.json'), ('repeats','T*.json'))}
+                runs.append(dict(id=root.name, started=row['started'], state=row['state'],
+                                 reason=row['reason'], scope=manifest.get('scope',manifest['profile']),
+                                 counts=counts, active=active, latest=latest, groups=groups,
+                                 reviews=reviews, tasks=counts_by_task))
+            finally:
+                db.close()
+        except (sqlite3.Error, ValueError, KeyError):
+            continue
+    text = (PROJECT/'docs/progress/research-journal.md').read_text(encoding='utf-8')
+    return dict(runs=sorted(runs,key=lambda r:r['started']), journal=text, **journey())
+
+
 def journey():
     archives = []
     for path in sorted((PROJECT/'artifacts/reports').glob('native*/results.json')):
@@ -146,7 +183,9 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         request = urlparse(self.path)
         try:
-            if request.path == '/api/journey':
+            if request.path == '/api/overview':
+                self.respond(json.dumps(overview()).encode(), 'application/json')
+            elif request.path == '/api/journey':
                 self.respond(json.dumps(journey()).encode(), 'application/json')
             elif request.path == '/figure.jpg':
                 self.respond((PROJECT/'.nomad/figure1_lung_basal_lamina.jpg').read_bytes(), 'image/jpeg')
@@ -167,7 +206,10 @@ class Handler(BaseHTTPRequestHandler):
                 q = parse_qs(request.query)
                 self.respond(image_bytes(*(q[k][0] for k in ('run', 'job', 'field', 'layer'))), 'image/png')
             else:
-                files = {'/': 'index.html', '/app.js': 'app.js', '/style.css': 'style.css'}
+                files = {'/': 'index.html' if 'run' in parse_qs(request.query) else 'overview.html',
+                         '/monitor': 'index.html', '/journal': 'overview.html',
+                         '/overview.js': 'overview.js', '/overview.css': 'overview.css',
+                         '/app.js': 'app.js', '/style.css': 'style.css'}
                 if request.path not in files:
                     self.send_error(404)
                     return

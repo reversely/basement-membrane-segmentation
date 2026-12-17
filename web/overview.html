@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Research overview · NOMAD 1.12</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/overview.css">
+  <script src="/overview.js" defer></script>
+</head>
+<body>
+<header><div class="shell top">
+  <a class="brand" href="/">N<span>◒</span>MAD</a>
+  <nav><a href="/">Overview</a><a href="/monitor">Run monitor</a><a href="/journal">Worklog</a></nav>
+  <small id="connection" role="status">Connecting</small>
+</div></header>
+<main class="shell">
+  <div id="alert" role="alert" hidden></div>
+  <section id="overview">
+    <div class="intro">
+      <div><div class="eyebrow">Challenge 1.12 &nbsp; / &nbsp; Charité Berlin</div>
+      <h1>Basement membrane<br>segmentation</h1>
+      <p>Can we follow the basal lamina through faint stretches of human lung tissue and preserve the measurements a reader needs?</p>
+      <a class="go" href="/monitor#challenge">Read the challenge ↗</a></div>
+      <figure id="micrograph" hidden><img alt="Human lung alveolar septum with enlarged basal lamina from the challenge"><figcaption>Figure 1 &nbsp;·&nbsp; Human lung TEM &nbsp; / &nbsp; Challenge reference</figcaption></figure>
+    </div>
+    <div class="sectionTitle"><h2>Current work</h2><a href="/monitor" id="currentLink">Inspect run →</a></div>
+    <div id="live" aria-live="polite"></div>
+    <div class="sectionTitle"><h2>Research updates</h2><a href="/journal">Read all entries →</a></div>
+    <div id="updates"></div>
+    <div class="sectionTitle"><h2>What the models recovered</h2><a href="/monitor#journey">Compare runs →</a></div>
+    <div class="card bench">
+      <div><div class="eyebrow">Fixed benchmark · Mean Dice</div><div class="big" id="best">—</div>
+        <p id="baseline"></p><p>Each region has equal weight. These results measure agreement with drawings. No challenge-wide ranking has been established.</p></div>
+      <div><label for="metric">Compare methods by</label>
+        <select id="metric"><option value="dice">Dice</option><option value="precision">Precision</option><option value="recall">Recall</option></select>
+        <div id="chart"></div></div>
+    </div>
+    <div class="sectionTitle"><h2>Local runs</h2><small>Oldest first</small></div>
+    <div id="runs" class="card"></div>
+  </section>
+  <section id="journal" hidden>
+    <div class="eyebrow">NOMAD 1.12 &nbsp; / &nbsp; Toronto time</div>
+    <h1>Research worklog</h1>
+    <p>Questions, methods, observations and decisions, from the original benchmark onward. Entries link to the live runs where available.</p>
+    <div class="tools"><input type="search" id="filter" placeholder="Find a method, field or decision" aria-label="Search the worklog">
+      <button id="expand">Expand all</button><small id="total"></small></div>
+    <div id="entries"></div>
+  </section>
+  <footer>Human lung TEM &nbsp;·&nbsp; ML in Microscopy Hackathon 2026 &nbsp;·&nbsp; <a href="/monitor#inspection">Image inspection</a></footer>
+</main>
+</body>
+</html>

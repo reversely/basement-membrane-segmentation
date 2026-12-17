@@ -1,0 +1,177 @@
+# Basement membrane research journal
+
+## 2026-12-16 · Original benchmark | Establishing the reference
+
+Can a model trace the basal lamina across magnifications without losing the course a reader needs to measure? We evaluate both questions against the same human lung TEM fields. Whole-field Dice, precision and recall quantify overlap with the drawing. Route, placement and review measurements help explain why overlap changed.
+
+### Design
+
+The nine drawn fields belong to five overlap groups. Related images stay together. A held-out region with three drawings has the same weight as a region with one. The evaluator averages fields within each group before averaging groups. Images come from a small, overlapping collection. The five groups do not represent five independent patients.
+
+### First result
+
+The short-range method L uses pixel intensity and local means and standard deviations at 50 and 100 nm. W adds 250 and 500 nm. In native01, broader support raised mean Dice from 9.10% to 16.36%. Precision rose from 4.89% to 10.62%, while recall fell from 83.15% to 38.57%. The wider model removed many extra predictions but also lost marked tissue.
+
+### Evidence
+
+artifacts/reports/native01/results.json contains the field-level counts. Phase 4 defines the exact tied-score training sweep. All test fields use the threshold chosen from the training regions.
+
+## 2026-12-16 · Original benchmark | Adding frozen image features
+
+The next question was whether image features learned before this study could distinguish the membrane from adjacent dark structures. The encoder-only method E reached 40.41% mean Dice. Concatenating W with E reached 41.04%. The 0.63 percentage point mean difference hides two regional reversals.
+
+### What changed
+
+The team held the sampled coordinates and logistic head recipe fixed. The frozen ViT-S/14 operates on reflected tiles of 448 pixels with 224-pixel cores and a 112-pixel border. Only the 18 by 18 token neighborhood needed by each core is cached. This avoids materializing a full-resolution feature vector for each pixel.
+
+### Counterexamples
+
+W+E gained 1.48 points over E in T01, 2.48 in T24 and 1.40 in T40, using the rounded published values. It lost 0.46 in T28 and 1.75 in T32. These released outer results describe the baseline. Follow-ups must be authorized independently within each development search.
+
+### Recovery and cost
+
+The first machine stopped at its disk reserve after three committed fits. The controller resumed from the ledger and finished all 20 fits. The recorded worker total was 285.04 wall seconds and 281.97 CPU seconds, excluding frozen feature extraction. The longest head optimization took 136 iterations.
+
+### Evidence
+
+artifacts/reports/native02/ contains receipts, fitted numeric states, result tables and explanatory summaries. The detailed history is in docs/progress/native02-and-agent-boundary.md. The saved benchmark measures agreement with supplied drawings. It cannot establish a challenge-wide rank.
+
+## 2026-12-16 · 19:59 ET | Moving the experiment to Windows
+
+The checkout lacked the original machine’s local data, frozen tokens and full score maps. The first task was to make the same input and model identities verifiable before scoring anything on the new host.
+
+### Problems encountered
+
+Git line-ending conversion changed the working-tree bytes of the original documents and encoder source. Each original was checked against Git and the recorded digests before restoring the exact bytes. Checkout attributes now preserve them. Unix-only file locks and process accounting also prevented test collection on Windows.
+
+### Repairs
+
+The controller now uses OS-owned locks and scopes stale-worker recovery to the study. Python’s HTTPS client failed certificate-chain validation on this machine. The Windows downloader uses the system trust store and still checks every downloaded array or weight file against the pinned digest.
+
+### Evidence
+
+All 22 NeXus files passed verification. The export includes nine drawn fields and four repeat acquisitions. The official checkpoint and nine newly extracted feature caches passed their checks. The local inventory is .nomad/inputs/nomad/verified-inventory.json. Changes 10e9f0e and f165866 preserve checkout bytes and add Windows support.
+
+## 2026-12-16 · 20:03 ET | Reproducing the saved models
+
+Run transfer01 regenerated 36 field-method predictions from the 20 saved heads. All four mean Dice values matched the original report to two decimal places. The comparison used the saved thresholds and did not spend another fit.
+
+### Reproduction contract
+
+Each receipt must match the method, fold, exact training set, validation set and saved-state digest. The inference path reads the clean native array, computes a finite float32 map, and writes the score artifact before opening its validation drawing. The monitor renders reduced previews. Scores use all 2048 by 2048 pixels.
+
+### What differed
+
+Twenty-four comparisons had identical counts and metrics. Twelve encoder-based results differed slightly. The largest absolute Dice change was about 0.00117 percentage points on T11 with E. We did not isolate the numerical cause. Treat this as a successful aggregate reproduction with small field differences.
+
+### Inspect
+
+Select transfer01 in the monitor, then choose the T01 group and compare E with W+E on T11. Read the original, prediction and error layer side by side. The field differences live in artifacts/reports/transfer01/differences.json. Revision 3fc1f38 adds the reproduction command.
+
+## 2026-12-16 · 20:06 ET | Starting independent regional searches
+
+Run inner01 reserves a different outer group in each of five searches. Within each search four folds alternate the validation group. L, W, E and W+E use the other three regions for fitting and threshold calibration. The opening comparison therefore requires 80 real fits.
+
+### A concrete split
+
+With T01 sealed and T24 validating, the held-out field is T26. Training uses T28, T38, T39, T44 and T46. We checked that the four method receipts contain identical training coordinates. The sampling rule draws 4,096 painted and 4,096 unmarked pixels per training field, using the field number as the seed.
+
+### Guardrails
+
+The evaluator rejects missing or foreign fields, incorrect shapes, nonfinite predictions and mismatched partitions. Mechanism analysis checks the receipt and map digests and requires complete paired folds. The worker runs trusted built-in operators. Windows isolation for arbitrary submitted code remains unverified, so the full adaptive launch is still blocked.
+
+### Evidence
+
+Revision 4d10300 introduced the native development controller. The local ledger is .nomad/inner01/ledger.sqlite. Each job key records its phase, sealed group, validation fold, method and seed offset. The development panels omit paired mean changes until all four validation folds are present.
+
+## 2026-12-16 · 20:12 ET | Testing whether smoothing helps
+
+With T01 sealed, 50 nm smoothing reduced W+E Dice by 2.62 points and faint-site reach by 14.04 points. At 100 nm the Dice loss grew to 7.79 points. Both scales lost recovery. This search gave no support for using either smoothed W+E map to recover more of the marked course.
+
+### Controlled comparison
+
+Gaussian widths are expressed in nanometres and converted using each image’s calibrated pitch. Each transformed map gets its own threshold from training fields only. The unmodified score map is retained. At 2% selected area, recovery measures selected reference skeleton pixels and faint-site reach measures the lowest contrast quarter of eligible profile sites.
+
+### Why Dice alone can mislead
+
+For W, the 50 nm map gained 0.16 Dice points but lost 4.40 recall points, 5.91 faint-site reach points and 7.40 route-preference points. The score improvement coexisted with worse local evidence for review. The placement gate asks whether recovery or faint-site reach improved while placement error increased in at least two regions.
+
+### Evidence
+
+Results are saved by sealed group and parent in .nomad/inner01/smoothing/. Raw profile records retain site IDs. The entry below at 20:20 documents a correction to placement pairing. The Dice and recall figures above were unaffected.
+
+## 2026-12-16 · 20:14 ET | Testing magnification without changing the tissue
+
+W+E beat E in three development regions of the T01 search and lost in T32. That sign change opened the digital sampling probe. The question was whether changing pixel pitch on the same image could reproduce the relative loss.
+
+### Intervention and controls
+
+Fine fields at about 3.377 nm per pixel were integrated over output pixel cells at approximately 5.510 nm. The actual pitch follows from the field extent. The model sees either the original input, the coarser grid, or the coarse image mapped back to the original grid. Score maps return to original pixel centres before evaluation. The identity path must reproduce the original map exactly.
+
+### Finding
+
+In the T01 search the W+E advantage over E increased after coarsening in both eligible regions. In the T24 search the relative loss in T40 persisted after returning to the original grid. That observation is consistent with lost image information. Neither search showed two regions with a loss specific to the coarse working grid.
+
+### Evidence
+
+Revision cd18051 adds the probe. Per-field scores, identity checks, realized pitch and fold effects are in .nomad/inner01/sampling/. Digital resampling does not recreate a different microscope acquisition.
+
+## 2026-12-16 · 20:16 ET | Checking the source of recognition gains
+
+The evaluator compares low-contrast losses against the same reference normals. A missed location may have a strong response outside the allowed corridor, or the response may have fallen below the area cutoff. Those explanations call for different next experiments.
+
+### Discriminators
+
+The main corridor extends 100 nm to each side. The diagnostic extends 250 nm without changing the original reach score. The evaluator rechecks losses at 1%, 2% and 4% selected area. It also checks bent routes, low-overlap reflections, a shifted partition and straight chords.
+
+### Negative controls
+
+The constant map checks fractional tie handling and route ties. Separate controls use distance from image centre, intensity and low gradient. A half-field shift of the complete map checks spatial dependence. A second control rolls only the encoder contribution of W+E after verifying exact reconstruction of the unshifted prediction.
+
+### Decision
+
+In T01, W lost route preference against L in T32 even after the geometry checks. That is one development region. It did not meet the two-region rule for a directional refit. The records under mechanisms/ and controls/ preserve the competing explanations. Revisions 79396d6 and 3f4d8bd implement these tests.
+
+## 2026-12-16 · 20:20 ET | Correcting the placement comparison
+
+The first calculation compared median error on the sites reached by each method separately. That mixed changes in site selection with changes in placement. Phase 5 requires both medians to use exactly the same sites.
+
+### Correction
+
+The analysis was stopped, and the affected results were set aside. The revised evaluator matches site IDs, checks identical reference contrast, keeps jointly reached sites and subtracts the two medians. With no common site, the error is unavailable. The field stays in the denominator policy and no zero is imputed.
+
+### Effect on interpretation
+
+For T01 with W+E at 50 nm, the estimated error change fell from 0.648 to 0.054 contrast units. At 100 nm it fell from 3.249 to 2.398. No placement test was triggered in the first two searches after correction. The corrected reports retain the previous result digest and shared-site counts. Revision 7ad9af8 includes a regression test.
+
+## 2026-12-16 · 20:21 ET | Comparing repeated acquisitions
+
+All four translated pairs matched the expected counts of eligible original and reflected routes. W+E reached the same reference sites at substantially different rates across pairs. Separate reporting matters because the image content and registration differ.
+
+### Joint reach
+
+T11 to T13 reached 24 of 238 shared sites. T17 to T18 reached 39 of 270. T26 to T25 reached 316 of 652. T44 to T45 reached 112 of 607. The four eligible route counts were 3, 3, 8 and 9. Each route table distinguishes two original choices, two reflections and every combination involving ties.
+
+### Limits
+
+The four translations span three overlap groups. Registration error contributes to all paired contrast differences. These figures measure repeatability under the registered views and do not diagnose anatomical disruption.
+
+### Evidence
+
+The repeat evaluator reuses each frozen head and threshold. It computes reach on the fixed-area maps. The local score maps and four JSON reports live under .nomad/transfer01/repeats/.
+
+## 2026-12-16 · 20:25 ET | Evaluating ten review positions per field
+
+Across nine fields the evaluator defined 55 low-contrast target intervals. W+E retrieved 11 of them using contrast order and 11 using score order. A chain-diverse first pass retrieved 10. These are pooled target counts, separate from the field-level Q10 values and the segmentation score.
+
+### How the list is formed
+
+The proposal stage thins pixels strictly above the 2% cutoff, walks chains and samples every 100 nm. It estimates local directions, rejects insufficient support and chooses admitted profile positions. It seals the proposed coordinates, normals, flanks and orderings before the scoring stage reads the drawing.
+
+### What counts
+
+The evaluator matches each proposal to the nearest unused eligible interval within 100 nm of its middle section. A high-contrast match or unmatched proposal still consumes a slot. Prefixes are scored at five, ten and twenty positions. A missed interval cannot be interpreted as an anatomical gap.
+
+### Consequence
+
+The pooled counts give no evidence that contrast sorting alone improved W+E retrieval over score sorting. Determine where targets first disappear before changing tracing or ranking. The development and fixed comparisons are stored separately. Revision d51045f adds the review worklists and deterministic matching.
