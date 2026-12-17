@@ -530,6 +530,11 @@ class Handler(BaseHTTPRequestHandler):
             elif request.path.removeprefix('/api') in METHOD_PAGES and request.path.startswith('/api/'):
                 path = METHOD_PAGES[request.path.removeprefix('/api')]
                 payload = dict(markdown=(PROJECT/path).read_text(encoding='utf-8'),source=path,pages=METHOD_PAGES)
+                if Path(path).name=='protocol.md':
+                    figures = (PROJECT/path).with_name('figures.md')
+                    if figures.is_file():
+                        payload['figures'] = dict(source=figures.relative_to(PROJECT).as_posix(),
+                                                  markdown=figures.read_text(encoding='utf-8'))
                 self.respond(json.dumps(payload).encode(), 'application/json')
             elif request.path == '/api/challenge':
                 try:

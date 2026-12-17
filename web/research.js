@@ -530,6 +530,7 @@ function serialQuestion(summary){
 function evidenceQuestion(summary){
   summary.id='evidenceQuestion';
   const result=thread.outcome?.results;
+  const design=thread.registration?.design;
   const row=el('div',null,'metricRow');
   summary.append(el('small',thread.method));
   if(result&&thread.effects.length){
@@ -537,7 +538,12 @@ function evidenceQuestion(summary){
     row.append(metric('Parent Dice',pct(effect.parent.dice)),metric('New Dice',pct(effect.candidate.dice)),
       metric('Change',delta(effect.delta.dice),tone(effect.delta.dice)),
       metric('Relative',delta(effect.relative,'%'),tone(effect.relative)));
-  }else if(result&&thread.registration.design.operator==='native-boundary'){
+  }else if(result&&design?.operator==='pairing-pilot'){
+    const {forecast,measurement}=result;
+    row.append(metric('Training cutoffs',measurement.timing.units.matched_arm_grids),
+      metric('Fits projected',forecast.fits),metric('Time with margin',(forecast.request.wall_seconds/3600).toFixed(2)+' h'),
+      metric('Storage with margin',(forecast.request.bytes/1e9).toFixed(2)+' GB'));
+  }else if(result&&design?.operator==='native-boundary'){
     const v=result.metrics[result.candidate];
     row.append(metric('Common sites',result.common+' / '+result.total),
       metric('Intensity error',v.mae==null?'Unavailable':v.mae.toFixed(2)),
@@ -545,9 +551,9 @@ function evidenceQuestion(summary){
   }
   if(row.childElementCount)summary.append(row);
   trialProgress(summary);
-  if(result)summary.append(el('p',thread.decision));
+  if(result||thread.observations)summary.append(el('p',thread.decision));
   const question=details('Why was this comparison opened?');
-  question.open=!result;
+  question.open=!result&&!thread.observations;
   for(const line of thread.criterion)question.append(el('p',line));
   for(const id of thread.related){
     const t=topics[id];
@@ -572,12 +578,18 @@ function findings(){
   summary.append(title(thread.title, thread.status));
   if(thread.source_check){
     const review=thread.source_check;
-    summary.append(prose('Next investigation · '+review.label,review.reason));
+    if(thread.prerequisite){
+      const earlier=details('Earlier input decision · '+review.label);
+      earlier.append(el('p',review.reason));
+      summary.append(earlier);
+    }else summary.append(prose('Next investigation · '+review.label,review.reason));
   }
   if(thread.prerequisite){
     const checked=topics[thread.prerequisite.trial];
-    summary.append(prose('Reassessment',thread.prerequisite.verdict),
-      link(checked.title+' →',route(checked.area,'findings',checked.id)));
+    const assessment=thread.prerequisite.assessment;
+    summary.append(prose('Reassessment',thread.prerequisite.verdict));
+    if(assessment)summary.append(prose('Investigator decision · '+assessment.action,assessment.next));
+    summary.append(link(checked.title+' →',route(checked.area,'findings',checked.id)));
   }
   if(thread.trigger)scoredQuestion(summary);
   if(thread.criterion)evidenceQuestion(summary);

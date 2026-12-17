@@ -89,6 +89,16 @@ async function load(){
   const article=$('brief');
   $('source').href=repo+data.source;
   article.innerHTML=readerFor(data).render(data.markdown);
+  if(data.figures){
+    const figure=document.createElement('section');
+    figure.className='studyFigures';
+    figure.innerHTML=readerFor({...data.figures,pages:data.pages}).render(data.figures.markdown);
+    const source=document.createElement('a');
+    source.href=repo+data.figures.source;
+    source.textContent='Figure source';
+    figure.append(source);
+    article.append(figure);
+  }
   const title=active?.textContent||article.querySelector('h1')?.textContent||'Research map';
   document.title=title+' · INTERPLANE';
   if(!active){

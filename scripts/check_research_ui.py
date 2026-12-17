@@ -235,6 +235,13 @@ def inspect(url, output):
                     assert page.locator('#alert').is_hidden()
                     assert page.locator('#brief h1').inner_text()==doc['markdown'].splitlines()[0].removeprefix('# ')
                     diagrams=len(re.findall(r'^```mermaid\s*$',doc['markdown'],re.M))
+                    if 'figures' in doc:
+                        figures=doc['figures']
+                        assert figures['source']==doc['source'].removesuffix('protocol.md')+'figures.md'
+                        count=len(re.findall(r'^```mermaid\s*$',figures['markdown'],re.M))
+                        assert count>0 and page.locator('#brief .studyFigures .diagram svg').count()==count
+                        assert page.get_by_role('link',name='Figure source').get_attribute('href').endswith('/'+figures['source'])
+                        diagrams+=count
                     assert page.locator('#brief .diagram svg').count()==diagrams
                     if route.startswith('/method/studies/'):
                         assert diagrams>0 and page.locator('#brief .diagram svg .node').count()>0
