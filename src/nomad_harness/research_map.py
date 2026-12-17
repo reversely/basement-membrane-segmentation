@@ -557,5 +557,9 @@ def _research(version):
             raise ValueError('Missing journal entry or related question for '+key)
     comparison = measured(config['studies'],topics)
     diagnostics(config['studies'],topics)
+    from .implementation_records import ranked
+    scores = board(topics,comparison)['fixed_results']
+    scores.extend(ranked(topics,comparison))
+    scores.sort(key=lambda r:(-r['candidate']['dice'],r['trial'],r['arm']))
     return dict(config,entries=entries,comparison=comparison,review=review,cycles=cycles,
-                **board(topics,comparison))
+                fixed_results=scores,best_fixed=next((r for r in scores if r['supported']),None))

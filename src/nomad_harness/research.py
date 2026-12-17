@@ -94,6 +94,8 @@ def _sources(identifier, brief, submission):
 
 
 class ResearchStore:
+    evidence_scope = 'development'
+
     def __init__(self, path):
         Path(path).parent.mkdir(parents=True, exist_ok=True)
         self.db = sqlite3.connect(path, timeout=30)
@@ -113,17 +115,23 @@ class ResearchStore:
             self.db.execute('INSERT INTO searches VALUES(?,?)', (search, canonical(budget)))
 
     def publish_evidence(self, identifier, search, payload, visibility='development'):
-        if visibility not in ('development', 'sealed'):
+        if visibility not in (self.evidence_scope, 'sealed'):
             raise ValueError('Invalid evidence visibility')
         with self.db:
             self.db.execute('INSERT INTO evidence VALUES(?,?,?,?)', (identifier, search, visibility, canonical(payload)))
+
+    def split_count(self,brief):
+        if brief['family'] not in tuple('DBSGNMTV'):
+            raise ValueError('Incomplete scientific brief')
+        return 4
 
     def add_brief(self, identifier, search, brief, reservation):
         checked_cost(reservation)
         required = {'question', 'family', 'parent_hash', 'parent_files', 'write_scope', 'evidence_ids',
                     'arms', 'implementations', 'comparisons', 'splits', 'predictions', 'contract', 'priority'}
-        if set(brief) != required or brief['family'] not in tuple('DBSGNMTV'):
+        if set(brief) != required:
             raise ValueError('Incomplete scientific brief')
+        count = self.split_count(brief)
         arms, splits = brief['arms'], brief['splits']
         roles = brief['implementations']
         control = _control(brief)
@@ -132,8 +140,8 @@ class ResearchStore:
                 or set(roles.values()) != expected or len(arms)!=len(expected)
                 or any(not name or '/' in name for name in [*arms, *splits])):
             raise ValueError('Each arm must explicitly bind an implementation')
-        if not brief['comparisons'] or len(splits) != 4 or len(set(splits)) != 4:
-            raise ValueError('A brief must reserve all four splits and matched controls')
+        if not brief['comparisons'] or len(splits) != count or len(set(splits)) != count:
+            raise ValueError('A brief must reserve all splits and matched controls')
         for pair in brief['comparisons']:
             if len(pair) != 2 or pair[0] == pair[1] or not set(pair) <= set(brief['arms']):
                 raise ValueError('Invalid matched comparison')
@@ -141,7 +149,7 @@ class ResearchStore:
                 raise ValueError('Matched arms require distinct implementations')
         if {arm for pair in brief['comparisons'] for arm in pair} != set(arms):
             raise ValueError('Each arm must participate in a comparison')
-        if reservation['fits'] != 4*len(brief['arms']):
+        if reservation['fits'] != count*len(brief['arms']):
             raise ValueError('Reservation does not cover every arm and split')
         for name in brief['parent_files']:
             checked_path(name)
@@ -220,7 +228,7 @@ class AgentSession:
 
     def inspect(self, evidence_id):
         row = self.store.db.execute('SELECT * FROM evidence WHERE id=?', (evidence_id,)).fetchone()
-        if not row or row['search'] != self.search or row['visibility'] != 'development':
+        if not row or row['search'] != self.search or row['visibility'] != self.store.evidence_scope:
             raise PermissionError('Evidence is unavailable in this search')
         return {'id': evidence_id, 'digest': digest(json.loads(row['payload'])), 'evidence': json.loads(row['payload'])}
 

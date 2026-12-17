@@ -194,11 +194,24 @@ disk-reserve stop/resume. No fitted result was lost.
   The visible Edge check covered masks, thread filtering, proposals, inclusion
   and exclusion reasons, and layouts down to 390 pixels wide.
 
-## Exact unfinished point
+## Implementation agents
 
-`coding_agent.py` and `scripts/check_coding_agent.py` are a **prototype**, not a
-working end-to-end research backend. Four bounded Codex integration attempts were
-made. No candidate was successfully submitted or fitted:
+On Windows the fixed-study controller received two real source revisions
+through the scoped research API. The
+[weakest-quarter](../progress/threads/loss-five-encoder-depth.md) and
+[skeleton-recall](../progress/threads/loss-five-nonlinear-head.md) submissions
+each passed four submitted tests. A separate worker checked the loss
+and gradients on complete training observations, reordered and empty
+drawings, a short slice and a tied subset. Each study reserved ten jobs.
+The first zero-weight fits reproduced the original model states.
+An accepted submission has no numerical performance claim until all five
+folds have passed the evaluation barrier.
+
+## Original macOS adapter
+
+The file-editing path in `coding_agent.py` and `scripts/check_coding_agent.py`
+remains a prototype. Four bounded macOS integration attempts ended before
+submission.
 
 1. `agentcheck01` and `02`: startup failed at managed-preference synchronization.
 2. `agentcheck03`: preference access worked; shell PTY creation and file edits

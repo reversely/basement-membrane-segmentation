@@ -1,0 +1,169 @@
+"""The chain from a diagnostic to code and independent admission, with no fabricated scores."""
+from . import fixed_coding, implementation_design, loss_cycle
+from .data import MARKED
+from .fixed_board import paired
+from .research import revision_digest
+from .trial_control import PUBLIC, digest, read, slug, source
+from .trial_records import points
+
+
+def attach(root,program,topics,by_area,append):
+    from .cycle_records import checked_result, fixed
+    program['implementations'] = []
+    for path in sorted((root/'implementations').glob('*/screening.json')):
+        folder = path.parent
+        parent = slug(folder.name)
+        screening = read(path)
+        q = screening['question']
+        if q!=implementation_design.question(root,parent):
+            raise ValueError('Changed implementation eligibility for '+parent)
+        history = dict(screening=screening)
+        program['implementations'].append(history)
+        diagnostic = q['source']
+        name = 'loss-'+parent
+        title = ('Train on the lowest-scoring quarter of the centerline' if q['factor']=='depth' else
+                 'Reward coverage of each complete training centerline')
+        append(screening['completed'],'Eligibility','Implementation review · '+diagnostic,
+               [parent,diagnostic],[diagnostic],[q['interpretation_text']['next_experiment'],q['reason']],
+               root.name+'-implementation-'+parent,path)
+        path = folder/'assignment.json'
+        if not path.is_file():
+            continue
+        assignment = history['assignment'] = read(path)
+        v = assignment['decision']
+        if q!=assignment['question'] or digest(v)!=assignment['response_digest']:
+            raise ValueError('Unbound operator assignment')
+        implementation_design.validate_choice(q,v)
+        family = v['operator']
+        if family=='defer':
+            append(assignment['completed'],'Deferred','Defer implementation · '+parent,[parent,diagnostic],
+                   [diagnostic],[v['reason'],v['risk']],root.name+'-defer-'+parent,path)
+            continue
+        row = dict(id=name,area=q['area'],title=title,method=family,prior=parent,related=[parent,diagnostic],
+                   prediction=v['prediction'],control=v['control'],status='Assigned',decision=v['reason'],
+                   next='Submit the objective and tests for independent review.',effects=[],proposals=[])
+        if name in topics:
+            raise ValueError('Duplicate loss implementation thread')
+        topics[name] = row
+        by_area[q['area']]['threads'].append(row)
+        for thread in row['related']:
+            topics[thread]['related'].append(name)
+        tags = [name,diagnostic,parent]
+        append(assignment['completed'],'Implementation assigned',title,tags,[diagnostic],
+               [v['reason'],q['proposal']['change'],v['control'],v['prediction'],v['risk'],v['reject_if'],
+                f"{q['fits']} fits reserved. Source IDs · "+', '.join(v['citations'])],
+               root.name+'-assigned-'+parent,path)
+        path = folder/'submission.json'
+        if not path.is_file():
+            continue
+        submission = read(path)
+        key = fixed_coding.scope(assignment)
+        brief,_,_ = fixed_coding.brief(root,assignment)
+        rev = revision_digest(key+'-objective',brief,submission['patch'],submission['tests'])
+        if submission['revision']!=rev or submission['scope']!=key:
+            raise ValueError('Incorrect scoped source revision')
+        history['submission'] = {k:submission[k] for k in ('completed','revision','turn','usage')}
+        row.update(status='Submitted',decision='An implementation agent submitted a candidate and tests.',
+                   next='Check values and gradients on real training observations in isolated processes.')
+        append(submission['completed'],'Source submitted',title+' · submitted',tags,[diagnostic],
+               [row['decision'],f"Revision {rev} covers the change, tests and complete authorization.",
+                row['next']],root.name+'-submitted-'+parent,path)
+        path = folder/'validation.json'
+        if not path.is_file():
+            continue
+        validation = history['validation'] = read(path)
+        design = implementation_design.design(root,assignment,validation)
+        if validation['submission']!=digest(submission) or rev!=design['revision']:
+            raise ValueError('Changed build verification')
+        processes = validation['processes']
+        tests = processes['tests']['passed']
+        checks = processes['unchanged']['checks']+processes['penalty']['checks']
+        n = sum(x['count'] for x in validation['inputs']['fields'])
+        summary = (f"{tests} agent tests passed. Independent checks covered {len(checks)} value and gradient "
+                   f"comparisons using {n:,} real training logits and their subsets.")
+        row.update(status='Validated',decision=summary,next='Fit both arms in all five regions and seal predictions.')
+        append(validation['completed'],'Independent checks',title+' · ready to fit',tags,[diagnostic],
+               [summary,f"Maximum absolute gradient error {max(x['gradient_error'] for x in checks):.3g}. "
+                'The unchanged function and candidate ran separately from the submitted tests.',
+                'No test score is an efficacy measurement. '+row['next']],root.name+'-validated-'+parent,path)
+        job = folder/'job.json'
+        if not job.is_file():
+            continue
+        target = PUBLIC/name
+        hist = history['job'] = read(job)
+        reg = read(target/'registration.json')
+        if (hist['registration']!=digest(reg) or hist['name']!=name or reg['design']!=design
+                or design!=read(target/'design.json') or reg['protocol']!=source(target/'protocol.md')
+                or reg['parent']!=digest(read(PUBLIC/parent/'registration.json'))
+                or reg['parent_result']!=read(PUBLIC/parent/'results.json')['result_digest']):
+            raise ValueError('Unbound objective registration')
+        row.update(trial=name,registration=dict(design=design,identity=digest(reg)),status='Registered')
+        append(hist['created'],'Controlled fit',title+' · five regions',tags,[name],
+               [v['prediction'],v['control'],v['reject_if'],
+                'The zero-weight fit must reproduce the parent before the supplied objective can be compared.'],
+               root.name+'-fit-'+parent,job)
+        result = checked_result(name,digest(reg))
+        if not result:
+            continue
+        row['outcome'] = result
+        r = result['results']
+        fixed(row,r)
+        primary = r['candidate']
+        e = r['comparisons'][r['control']]['estimate']
+        delta = ', '.join(g+' '+points(x['delta']['dice']) for g,x in e['regions'].items())
+        decision = (points(e['delta']['dice'])+f" against zero weight ({e['relative']:+.2%} relative).")
+        row['next'] = 'Check the original rejection rule and the cost in missed length.'
+        append(result['completed'],'Measured result','Result · '+title,tags,[name],
+               [row['decision'],decision,'Regional changes against zero weight · '+delta,
+                'Longest missed stretch change against zero weight · '+', '.join(
+                   f"{f} {x['extra'][primary]-x['extra'][r['control']]:+.1f} nm" for f,x in r['fields'].items())],
+               root.name+'-outcome-'+parent,target/'results.json')
+        path = folder/'report.json'
+        if path.is_file():
+            report = history['report'] = read(path)
+            review = report['review']
+            if (report['registration']!=digest(reg) or report['outcome']!=digest(r)
+                    or report['packet']!=digest(loss_cycle.packet(assignment,reg,r))
+                    or report['response_digest']!=digest(review)):
+                raise ValueError('Changed objective interpretation')
+            row['next'] = review['next_experiment']
+            append(report['completed'],'Investigator',title+' · '+review['mechanism'],tags,[name],
+                [review[k] for k in ('finding','regional_risk','reasoning','next_experiment','control','reject_if')],
+                root.name+'-review-'+parent,path)
+
+
+def ranked(topics,archive):
+    """Extend the frozen ranking policy with independently bound objective trials."""
+    for t in topics.values():
+        if 'outcome' not in t or 'registration' not in t:
+            continue
+        d = t['registration']['design']
+        if d['operator']!='fixed-loss':
+            continue
+        r = t['outcome']['results']
+        a,ref = r['candidate'],r['reference']
+        if (a!='overlap-penalty' or ref!='overlap-archive' or r['control']!='overlap-unchanged'
+               or d['search']!='all' or d['study']!=archive['run'] or d['parent']!='W+E'
+               or set(r['fields'])!=set(MARKED)):
+            raise ValueError('Unexpected primary objective comparison')
+        for field,v in r['fields'].items():
+            counts = v['metrics']
+            if (counts['overlap-parent']['whole']!=counts[r['control']]['whole']
+                    or any(counts[ref]['whole'][m]!=archive['fields'][field]['changed'][m]
+                           for m in ('painted','predicted','intersection'))
+                    or any(k['whole']['painted']!=counts[ref]['whole']['painted'] for k in counts.values())):
+                raise ValueError('Inconsistent original drawing or reference prediction')
+        controls = {}
+        for k in (ref,'overlap-linear','overlap-parent',r['control']):
+            result = paired(r['fields'],a,k)
+            if result!=r['comparisons'][k]['estimate']:
+                raise ValueError('Training effect does not match field counts')
+            controls[k] = result['delta']['dice']
+        effect = r['comparisons'][ref]
+        estimate = effect['estimate']
+        if (r['prediction_met']!=(min(controls.values())>0) or r['mask_gain']!=(controls[ref]>0)
+                or estimate['parent']!=archive['estimate']['candidate']):
+            raise ValueError('Unsupported training effect')
+        yield dict(trial=t['id'],title=t['title'],arm=a,completed=t['outcome']['completed'],
+                   controls=controls,supported=r['prediction_met'],primary=True,reference=estimate['parent'],
+                   diagnostics=effect['metrics'],**{k:v for k,v in estimate.items() if k!='parent'})

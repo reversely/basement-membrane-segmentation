@@ -1,0 +1,50 @@
+# Reward coverage of each complete training centerline
+
+[Research map](../research-map.md) · Classifier and optimization · [Open in the dashboard](http://127.0.0.1:8765/research?area=classifier&thread=loss-five-nonlinear-head)
+
+**Registered** · 4 agent tests passed. Independent checks covered 12 value and gradient comparisons using 10,309 real training logits and their subsets.
+
+## What would distinguish the explanations?
+
+Direct centerline supervision should shorten mean omissions and improve faint reach and route preference.
+
+Pair unit-weight tanh with zero-weight tanh using identical clean inputs, folds, seeds, initialization, features, sampling, AdamW updates, grids, calibration and decision rules. Retain the fresh logistic refit with full-batch logistic loss and require L-BFGS convergence. Preserve both architectures.
+
+[Trial protocol](../experiments/loss-five-nonlinear-head/protocol.md) · [Matched inputs](../experiments/loss-five-nonlinear-head/registration.json)
+
+## Next decision
+
+Fit both arms in all five regions and seal predictions.
+
+[Screened literature and proposals](../literature/classifier/README.md) · [Screening decisions](../literature/classifier/screening.json)
+
+## Worklog
+
+### Reward coverage of each complete training centerline
+
+2026-12-17 · 06:45 UTC · Implementation assigned · [Full entry](../cycles/journal.md#model-investigations-assigned-five-nonlinear-head)
+
+The operator exactly implements the prospective tanh penalty at fixed unit weight. Each update averages 1 − mean sigmoid foreground probability over each nonempty drawing skeleton, giving every eligible drawing equal weight across the complete training batch. Binary skeletons are obtained by thinning original training drawings only. Clean training fields and existing drawings suffice. Persistent omissions motivate this experiment, but the continuity benefit remains untested.
+
+### Reward coverage of each complete training centerline · submitted
+
+2026-12-17 · 06:46 UTC · Source submitted · [Full entry](../cycles/journal.md#model-investigations-submitted-five-nonlinear-head)
+
+An implementation agent submitted a candidate and tests.
+
+### Reward coverage of each complete training centerline · ready to fit
+
+2026-12-17 · 06:46 UTC · Independent checks · [Full entry](../cycles/journal.md#model-investigations-validated-five-nonlinear-head)
+
+4 agent tests passed. Independent checks covered 12 value and gradient comparisons using 10,309 real training logits and their subsets.
+
+### Reward coverage of each complete training centerline · five regions
+
+2026-12-17 · 06:50 UTC · Controlled fit · [Full entry](../cycles/journal.md#model-investigations-fit-five-nonlinear-head)
+
+Direct centerline supervision should shorten mean omissions and improve faint reach and route preference.
+
+## Related questions
+
+- [Five regions · Does nonlinear feature mixing help?](five-nonlinear-head.md)
+- [Match training recall · overlap-tanh](match-five-nonlinear-head.md)

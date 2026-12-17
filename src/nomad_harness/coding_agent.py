@@ -18,6 +18,79 @@ from .isolation import sandbox_command
 from .research import canonical, digest
 
 
+def source_turn(lane,session,row,check_source):
+    """Exchange one scoped revision through the investigator channel and the research API.
+
+    The prompt does not include the bearer token. An interrupted publication can recover
+    the exact accepted answer from the turn ledger after the database commit.
+    """
+    from .investigator import choice, record, string
+    from .research import revision_digest
+
+    brief = json.loads(row['payload'])
+    budget = json.loads(row['reservation'])
+    task = 'implement-'+session.search
+    if row['state']=='ready':
+        leased = session.lease_next(session.search,lease_seconds=lane.limits['turn_seconds']*
+                                   lane.limits['attempts_per_review']+120)
+        if leased.get('brief_id')!=row['id']:
+            raise ValueError('Implementation brief unavailable')
+        token = leased['lease']
+    elif row['state']=='leased':
+        token = row['token']
+        session._leased(token)
+    elif row['state'] in ('submitted','accepted') and task in lane.state['attempts']:
+        token = None
+    else:
+        raise ValueError('No active source lease for '+row['state'])
+    evidence = [session.inspect(i) for i in brief['evidence_ids']]
+    packet = dict(brief=brief,observations=evidence,reserved=budget)
+    prompt = (
+        'You are the implementation agent for one authorized fixed lung TEM objective. Read the '
+        'observations and implement the exact contract. Return complete UTF-8 Python texts in source '
+        '(penalty.py) and tests (tests/test_penalty.py). No fences, shell or tools. Import only torch '
+        'in the source and torch, pytest or from penalty import penalty in tests. Define only penalty(fields) '
+        'in the source. Use ordinary pytest functions requesting training_logits. Test the value, finite '
+        'and correct gradients, empty drawings and all-empty input. Do not construct artificial examples. '
+        'Use the real logits and their slices only, cloning before requires_grad_(True). A trusted '
+        'separate process will run your tests and independently check values and gradients. Do not run '
+        'code or claim a result. Return blocked with a concrete cause and no code if impossible. '
+        'On submission leave cause empty. No filesystem, environment, device or network access.\n'+
+        canonical(packet))
+    schema = record(action=choice(['submit','blocked']),source=string,tests=string,cause=string)
+    def validate(v):
+        if v['action']=='blocked':
+            if v['source'] or v['tests'] or not 0<len(v['cause'].strip())<=2000:
+                raise ValueError('Invalid implementation blocker')
+            return
+        if v['cause'] or v['source']==brief['parent_files']['penalty.py']:
+            raise ValueError('No source change')
+        try:
+            check_source(v['source'])
+            check_source(v['tests'],test=True)
+        except SyntaxError as error:
+            raise ValueError('Invalid Python source') from error
+
+    answer,_ = lane.turn(task,prompt,schema,validate)
+    response = answer['response']
+    if response['action']=='blocked':
+        if token:
+            session.report_blocker(token,response['cause'],brief['evidence_ids'])
+        raise ValueError(response['cause'])
+    patch,tests = {'penalty.py':response['source']},{'tests/test_penalty.py':response['tests']}
+    estimate = dict(budget,agent_tokens=sum(answer['usage'][k] for k in ('input_tokens','output_tokens')))
+    revision = revision_digest(row['id'],brief,patch,tests)
+    if token:
+        received = session.submit(token,patch,tests,estimate)
+        if received['revision']!=revision:
+            raise ValueError('Implementation revision changed at submission')
+    elif revision!=row['revision']:
+        raise ValueError('Recovered answer does not match submitted revision')
+    return dict(scope=session.search,revision=revision,patch=patch,tests=tests,estimate=estimate,
+                evidence=[e['digest'] for e in evidence],response_digest=answer['response_digest'],
+                turn=answer['request'],usage=answer['usage'],completed=answer['ended'])
+
+
 _PROCESS_PROBE = """
 import os
 import subprocess

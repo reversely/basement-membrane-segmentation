@@ -1,0 +1,77 @@
+{
+  "question": {
+    "parent": "five-encoder-depth",
+    "area": "representation",
+    "factor": "depth",
+    "source": "match-five-encoder-depth",
+    "policy": "a827177d8e0076003e132c68a45ef82d825d91173b98ec2fbffd284953c88c37",
+    "review": "1da755d8e4c70a9b4b29b3a7cf451eb093e50579433c8a327cd5caeac36dffda",
+    "interpretation": "1f2312a86c157741f03a3174690be0097b1564f17992050c935f1d2140a5d578",
+    "proposal": {
+      "action": "propose",
+      "sources": [
+        "2404.18539v2",
+        "2101.02877v1",
+        "2109.12363v1"
+      ],
+      "change": "Train the middle model with one additional skeleton-weighted positive loss. Skeletonize training drawings, select the lowest-scoring quarter of annotated skeleton pixels per batch using detached current probabilities, and add their mean negative log probability with fixed coefficient one. Skip empty batches for this term.",
+      "control": "Train the identical middle model with its original loss alone using identical initialization, clean inputs, folds, batches, optimizer, update budget and threshold protocol. Retain the fresh logistic reference.",
+      "prediction": "Targeted positive gradients shorten omissions and improve faint reach, especially in T28 and T32. Report T40 separately and check for false bridges and precision loss.",
+      "reject_if": "Reject if equally weighted mean validation Dice gain is nonpositive against either active control or refit, or mean omission length fails to decrease. Reject the recurrent-loss explanation if neither T28 nor T32 improves in recall.",
+      "labels": "Existing training drawings only. Derive skeletons within each training fold. No additional annotations or validation-derived training targets.",
+      "cost": "One additional training arm, cached skeleton masks and per-batch pixel selection. No extra inference parameters or passes."
+    },
+    "available": {
+      "weakest-quarter": {
+        "parent": "depth",
+        "activation": "logistic",
+        "objective": "Mean negative log sigmoid probability for the lowest scoring quarter of the full training skeleton batch",
+        "weight": 1,
+        "control_weight": 0
+      }
+    },
+    "trigger": "overlap-late/recall",
+    "recurring": {
+      "T28": -0.11829771055851912,
+      "T32": -0.10993293831465889,
+      "T40": -0.00952862995113865
+    },
+    "interpretation_text": {
+      "finding": "The registered support decision passes. Fold-specific training recall targets from the fresh logistic refit ranged from 0.720838 to 0.778177. Absolute residuals were below 0.000000681 for both models and zero for the refit. Yet validation recall increased by 0.02917 versus matched late and 0.06110 versus the refit. Equally weighted mean Dice increased by 0.01609 and 0.02104 respectively, precision by 0.00869 and 0.01318, and omission length decreased by 185.94 and 488.22 nm. Both Dice requirements, the late precision requirement and mean omission safety pass.",
+      "counterexample": "Against matched late, T28 lost 0.07015 Dice, 0.01204 precision and 0.10562 recall, with omissions 272.38 nm longer. T32 gained 0.00969 Dice despite losing 0.05673 recall. Against the refit, T40 lost 0.03665 Dice and 0.12463 recall.",
+      "interpretation": "The original conservative-operating-point explanation remains plausible but incomplete. Relative to original middle, threshold adjustment raised recall 0.04325, reduced precision 0.02775 and improved Dice only 0.00422. Equal-area R, F and P remained unchanged because threshold adjustment preserves score ordering. Against matched late, R rose 0.02215 while faint reach F fell 0.00483. Material validation recall drift prevents attributing the surviving advantage to better ranking at equal recall. These same five regions provide no independent confirmation or new benchmark winner.",
+      "method": "retain",
+      "next_experiment": "Retain the screened proposal as an untested hypothesis. T28 omission harm, recurring T28/T32 recall deficits against late and weaker mean faint reach still justify targeting difficult skeleton positives. Keep the lowest-scoring quarter per batch using detached probabilities, mean negative log probability with coefficient one, and skip empty batches. Use training drawings only.",
+      "control": "Keep original-loss middle with identical initialization, clean inputs, folds, batches, optimizer, update budget and threshold protocol. Retain the fresh logistic reference. Report T40 separately, faint reach, false bridges and precision loss.",
+      "reject_if": "Reject if mean validation Dice gain is nonpositive against either control or mean omission length fails to decrease. Reject the recurrent-loss explanation if neither T28 nor T32 improves in recall."
+    },
+    "eligible": true,
+    "fits": 10,
+    "reason": "Eligible for a scoped feasibility assessment."
+  },
+  "decision": {
+    "operator": "weakest-quarter",
+    "data": "available",
+    "equivalence": "exact",
+    "citations": [
+      "2404.18539v2",
+      "2101.02877v1",
+      "2109.12363v1"
+    ],
+    "reason": "Thin the original training drawings within each fold. At each update, select the lowest-scoring quarter of annotated skeleton pixels using detached current sigmoid probabilities. Add their mean negative log probability to the middle logistic loss with coefficient one, skipping empty skeleton batches. Each update covers the complete training skeleton batch, so the available operator matches exactly. Preserve the architecture and require L-BFGS convergence. The recurring recall deficits and weaker faint reach motivate this untested hypothesis. Validation recall drift limits the prior ranking interpretation.",
+    "risk": "Changes in membership at the quarter cutoff make the objective nonsmooth and may prevent L-BFGS convergence. Emphasizing difficult positives may also introduce false bridges and reduce precision.",
+    "prediction": "Targeted positive gradients should shorten omissions and improve faint reach, especially in T28 and T32. Report T40 separately and assess false bridges and precision loss.",
+    "control": "Pair the weight-one middle model with the identical original-loss middle model at weight zero. Match initialization, seeds, clean inputs, folds, features, grids, batches, optimizer, ordinary updates, update budget, calibration and threshold protocol. Retain the fresh logistic refit as the second control.",
+    "reject_if": "Reject if equally weighted mean validation Dice gain is nonpositive against either the active control or the fresh logistic refit, or if mean omission length fails to decrease. Reject the recurrent-loss explanation if neither T28 nor T32 improves in recall."
+  },
+  "response_digest": "b53b2a2e0f62607b7ea959fdbc051705b151ed5f0bdfa0d7a769c7df503429ec",
+  "turn": "6eec8c4dc66f5f8ee3342fe9cb1d5ce5f6f05d5f2c74d22b698180c2c935742b",
+  "usage": {
+    "input_tokens": 11081,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 338,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T06:43:50.902839+00:00"
+}

@@ -172,7 +172,29 @@ known implementation. No external coding model authored this run.
 [Dispatch](../src/nomad_harness/role_dispatch.py) handles the numeric
 workers. [Evaluation](../src/nomad_harness/operator_evidence.py) and
 [the contrast probe](../src/nomad_harness/operator_probe.py) consume their
-outputs. The external coding adapter has yet to complete an end-to-end
-submission. The full five-search controller still needs complete family
+outputs. Two external agents have since completed scoped Windows submissions
+for the fixed comparative studies below. The full five-search controller still needs complete family
 coverage, resource charging, immutable decisions and joint release of the
 outer comparison. See [open work](handoff/NEXT.md).
+
+## How a measured loss becomes code
+
+The tanh readout raised five-region Dice, but its longest missed stretches grew.
+The responsible investigator compared training recall before deciding whether
+to retain a new objective. The following chain is replayable from the repository.
+
+| Stage | Evidence and action |
+|---|---|
+| Identify a recurring miss | [Screening](progress/cycles/model-investigations/continuations/five-nonlinear-head/screening.json) ties the comparison to the exact field measurements. A gain must beat all three controls. |
+| Ask the investigator | [Two Valency searches and screening](progress/cycles/model-investigations/continuations/five-nonlinear-head/review.json) separate a change to the cutoff from a change to training. |
+| Test the simple alternative | [Matched recall](progress/threads/match-five-nonlinear-head.md) uses the original logits. The investigator retains the objective after comparing omissions and route choice. |
+| Authorize one change | [Assignment](progress/cycles/model-investigations/implementations/five-nonlinear-head/assignment.json) binds the source IDs, proposed mechanism, operator, risk and matched control. |
+| Lease and submit | [The coding agent](../src/nomad_harness/coding_agent.py) receives the authorized source and observations. Its [response](progress/cycles/model-investigations/implementations/five-nonlinear-head/submission.json) contains the module, tests, scope, revision, budget and token charge. No local path, shell, weights or raw drawings enter the prompt. |
+| Independently validate | [The receipt](progress/cycles/model-investigations/implementations/five-nonlinear-head/validation.json) records separate protected processes for submitted tests, unchanged behavior and the new function. The controller compares values and derivatives against independent calculations. |
+| Train and score | [Registration](progress/experiments/loss-five-nonlinear-head/registration.json) reserves five paired fits. Every worker can receive only its own training inputs and authorized source. The trusted scorer reconstructs both grids. The investigator receives the results after all predictions have been sealed. |
+
+The separate [middle-layer comparison](progress/threads/loss-five-encoder-depth.md)
+uses a different revision and optimizer. The [course study](progress/threads/match-five-course-weighting.md)
+had no retained proposal. It received no implementation lease. A successful
+build is evidence of executable code. The actual effect belongs to the
+released comparison and its registered hypothesis.

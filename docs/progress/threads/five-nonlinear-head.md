@@ -104,6 +104,36 @@ overlap-tanh reached 45.79% on the five studied regions. It had the highest Dice
 
 The nonlinear head increased the longest missed length relative to identity in all four affected groups. A CoFi-style component filter could aggravate this loss by deleting fragmented foreground proposals and making their pixels eligible for negative prompts. On identical coarse predictions, compare the original filter, bypassed filtering and filtering with rejected pixels excluded from negative sampling. Hold the decoder and sampling seeds fixed. Predict shorter omissions when rejected foreground is protected, particularly where negative prompts previously occupied missed intervals.
 
+### Implementation review · match-five-nonlinear-head
+
+2026-12-17 · 06:45 UTC · Eligibility · [Full entry](../cycles/journal.md#model-investigations-implementation-five-nonlinear-head)
+
+Retain the screened proposal unchanged as a prospective hypothesis. Persistent omissions justify testing whether direct centerline supervision helps. Add unit-weight 1 − mean(p over S) to tanh training, using existing training-drawing skeletons only and skipping empty skeletons. Fixed skeletons may penalize valid displaced routes or encourage excess foreground.
+
+### Reward coverage of each complete training centerline
+
+2026-12-17 · 06:45 UTC · Implementation assigned · [Full entry](../cycles/journal.md#model-investigations-assigned-five-nonlinear-head)
+
+The operator exactly implements the prospective tanh penalty at fixed unit weight. Each update averages 1 − mean sigmoid foreground probability over each nonempty drawing skeleton, giving every eligible drawing equal weight across the complete training batch. Binary skeletons are obtained by thinning original training drawings only. Clean training fields and existing drawings suffice. Persistent omissions motivate this experiment, but the continuity benefit remains untested.
+
+### Reward coverage of each complete training centerline · submitted
+
+2026-12-17 · 06:46 UTC · Source submitted · [Full entry](../cycles/journal.md#model-investigations-submitted-five-nonlinear-head)
+
+An implementation agent submitted a candidate and tests.
+
+### Reward coverage of each complete training centerline · ready to fit
+
+2026-12-17 · 06:46 UTC · Independent checks · [Full entry](../cycles/journal.md#model-investigations-validated-five-nonlinear-head)
+
+4 agent tests passed. Independent checks covered 12 value and gradient comparisons using 10,309 real training logits and their subsets.
+
+### Reward coverage of each complete training centerline · five regions
+
+2026-12-17 · 06:50 UTC · Controlled fit · [Full entry](../cycles/journal.md#model-investigations-fit-five-nonlinear-head)
+
+Direct centerline supervision should shorten mean omissions and improve faint reach and route preference.
+
 ## Related questions
 
 - [Does nonlinear feature mixing help?](nonlinear-head.md)
@@ -111,3 +141,4 @@ The nonlinear head increased the longest missed length relative to identity in a
 - [Five regions · Which combinations transfer?](five-joint-t28-0.md)
 - [Match training recall · overlap-tanh](match-five-nonlinear-head.md)
 - [What does CoFi remove before prompting?](cofi.md)
+- [Reward coverage of each complete training centerline](loss-five-nonlinear-head.md)

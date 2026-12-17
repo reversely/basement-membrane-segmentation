@@ -41,8 +41,10 @@ matrix separate from the sealed adaptive decisions.
 
 The [built-in API path](../RESEARCH_API.md) completed local and global
 brightness training, independent measurement and frozen contrast replay.
-Integrate that path into prospective scheduling. An external coding agent
-still needs a successful submission. Diagnose the shell and file-edit
+Integrate that path into prospective scheduling. The two external fixed
+objective submissions now need complete five-region evaluations.
+Keep those results separate from prospective adaptive decisions.
+Diagnose the shell and file-edit
 failure in `agentcheck04` before another macOS attempt. Keep coding backend
 capability in preflight. A failed implementation and a negative scientific
 result require different outcomes.

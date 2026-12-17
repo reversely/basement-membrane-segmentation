@@ -1,0 +1,40 @@
+{
+  "operator": "fixed-loss",
+  "proposal": "loss-five-encoder-depth",
+  "cycle": "model-investigations",
+  "area": "representation",
+  "source_trial": "five-encoder-depth",
+  "diagnostic": "match-five-encoder-depth",
+  "study": "overlap01",
+  "search": "all",
+  "seed_offset": 0,
+  "parent": "W+E",
+  "factor": "depth",
+  "policy": "a827177d8e0076003e132c68a45ef82d825d91173b98ec2fbffd284953c88c37",
+  "assignment": "892d6f2dc5830e802bdc95211b56efff8ba0bacc100c87ddf61b744be1a6cb48",
+  "validation": "41a542132cad3769aba185ab2df958e6fe4b74e5769d97b755f6b9309483619f",
+  "revision": "ef60bb7fd8960404005afe7ed02433cd9b01fd913adf41e470e750b3c0b32e2f",
+  "objective": "weakest-quarter",
+  "recipe": {
+    "parent": "depth",
+    "activation": "logistic",
+    "objective": "Mean negative log sigmoid probability for the lowest scoring quarter of the full training skeleton batch",
+    "weight": 1,
+    "control_weight": 0
+  },
+  "arms": [
+    "unchanged",
+    "penalty"
+  ],
+  "primary": "penalty",
+  "control": "unchanged",
+  "limits": {
+    "max_cpu_hours": 30,
+    "max_seconds": 21600,
+    "max_gb": 28,
+    "max_attempts": 2,
+    "build_seconds": 180,
+    "fit_seconds": 1800,
+    "max_fits": 10
+  }
+}

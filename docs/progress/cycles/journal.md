@@ -919,3 +919,149 @@ Retain the screened proposal as an untested hypothesis. T28 omission harm, recur
 Keep original-loss middle with identical initialization, clean inputs, folds, batches, optimizer, update budget and threshold protocol. Retain the fresh logistic reference. Report T40 separately, faint reach, false bridges and precision loss.
 
 Reject if mean validation Dice gain is nonpositive against either control or mean omission length fails to decrease. Reject the recurrent-loss explanation if neither T28 nor T32 improves in recall.
+
+<a id="model-investigations-implementation-five-encoder-depth"></a>
+
+## 2026-12-17 · 06:43 UTC | Implementation review · match-five-encoder-depth
+
+Eligibility · [five-encoder-depth](../threads/five-encoder-depth.md) · [match-five-encoder-depth](../threads/match-five-encoder-depth.md) · [Source](../cycles/model-investigations/implementations/five-encoder-depth/screening.json)
+
+Retain the screened proposal as an untested hypothesis. T28 omission harm, recurring T28/T32 recall deficits against late and weaker mean faint reach still justify targeting difficult skeleton positives. Keep the lowest-scoring quarter per batch using detached probabilities, mean negative log probability with coefficient one, and skip empty batches. Use training drawings only.
+
+Eligible for a scoped feasibility assessment.
+
+<a id="model-investigations-assigned-five-encoder-depth"></a>
+
+## 2026-12-17 · 06:43 UTC | Train on the lowest-scoring quarter of the centerline
+
+Implementation assigned · [loss-five-encoder-depth](../threads/loss-five-encoder-depth.md) · [match-five-encoder-depth](../threads/match-five-encoder-depth.md) · [five-encoder-depth](../threads/five-encoder-depth.md) · [Source](../cycles/model-investigations/implementations/five-encoder-depth/assignment.json)
+
+Thin the original training drawings within each fold. At each update, select the lowest-scoring quarter of annotated skeleton pixels using detached current sigmoid probabilities. Add their mean negative log probability to the middle logistic loss with coefficient one, skipping empty skeleton batches. Each update covers the complete training skeleton batch, so the available operator matches exactly. Preserve the architecture and require L-BFGS convergence. The recurring recall deficits and weaker faint reach motivate this untested hypothesis. Validation recall drift limits the prior ranking interpretation.
+
+Train the middle model with one additional skeleton-weighted positive loss. Skeletonize training drawings, select the lowest-scoring quarter of annotated skeleton pixels per batch using detached current probabilities, and add their mean negative log probability with fixed coefficient one. Skip empty batches for this term.
+
+Pair the weight-one middle model with the identical original-loss middle model at weight zero. Match initialization, seeds, clean inputs, folds, features, grids, batches, optimizer, ordinary updates, update budget, calibration and threshold protocol. Retain the fresh logistic refit as the second control.
+
+Targeted positive gradients should shorten omissions and improve faint reach, especially in T28 and T32. Report T40 separately and assess false bridges and precision loss.
+
+Changes in membership at the quarter cutoff make the objective nonsmooth and may prevent L-BFGS convergence. Emphasizing difficult positives may also introduce false bridges and reduce precision.
+
+Reject if equally weighted mean validation Dice gain is nonpositive against either the active control or the fresh logistic refit, or if mean omission length fails to decrease. Reject the recurrent-loss explanation if neither T28 nor T32 improves in recall.
+
+10 fits reserved. Source IDs · 2404.18539v2, 2101.02877v1, 2109.12363v1
+
+<a id="model-investigations-submitted-five-encoder-depth"></a>
+
+## 2026-12-17 · 06:44 UTC | Train on the lowest-scoring quarter of the centerline · submitted
+
+Source submitted · [loss-five-encoder-depth](../threads/loss-five-encoder-depth.md) · [match-five-encoder-depth](../threads/match-five-encoder-depth.md) · [five-encoder-depth](../threads/five-encoder-depth.md) · [Source](../cycles/model-investigations/implementations/five-encoder-depth/submission.json)
+
+An implementation agent submitted a candidate and tests.
+
+Revision ef60bb7fd8960404005afe7ed02433cd9b01fd913adf41e470e750b3c0b32e2f covers the change, tests and complete authorization.
+
+Check values and gradients on real training observations in isolated processes.
+
+<a id="model-investigations-validated-five-encoder-depth"></a>
+
+## 2026-12-17 · 06:45 UTC | Train on the lowest-scoring quarter of the centerline · ready to fit
+
+Independent checks · [loss-five-encoder-depth](../threads/loss-five-encoder-depth.md) · [match-five-encoder-depth](../threads/match-five-encoder-depth.md) · [five-encoder-depth](../threads/five-encoder-depth.md) · [Source](../cycles/model-investigations/implementations/five-encoder-depth/validation.json)
+
+4 agent tests passed. Independent checks covered 12 value and gradient comparisons using 10,309 real training logits and their subsets.
+
+Maximum absolute gradient error 1.73e-18. The unchanged function and candidate ran separately from the submitted tests.
+
+No test score is an efficacy measurement. Fit both arms in all five regions and seal predictions.
+
+<a id="model-investigations-implementation-five-nonlinear-head"></a>
+
+## 2026-12-17 · 06:45 UTC | Implementation review · match-five-nonlinear-head
+
+Eligibility · [five-nonlinear-head](../threads/five-nonlinear-head.md) · [match-five-nonlinear-head](../threads/match-five-nonlinear-head.md) · [Source](../cycles/model-investigations/implementations/five-nonlinear-head/screening.json)
+
+Retain the screened proposal unchanged as a prospective hypothesis. Persistent omissions justify testing whether direct centerline supervision helps. Add unit-weight 1 − mean(p over S) to tanh training, using existing training-drawing skeletons only and skipping empty skeletons. Fixed skeletons may penalize valid displaced routes or encourage excess foreground.
+
+Eligible for a scoped feasibility assessment.
+
+<a id="model-investigations-assigned-five-nonlinear-head"></a>
+
+## 2026-12-17 · 06:45 UTC | Reward coverage of each complete training centerline
+
+Implementation assigned · [loss-five-nonlinear-head](../threads/loss-five-nonlinear-head.md) · [match-five-nonlinear-head](../threads/match-five-nonlinear-head.md) · [five-nonlinear-head](../threads/five-nonlinear-head.md) · [Source](../cycles/model-investigations/implementations/five-nonlinear-head/assignment.json)
+
+The operator exactly implements the prospective tanh penalty at fixed unit weight. Each update averages 1 − mean sigmoid foreground probability over each nonempty drawing skeleton, giving every eligible drawing equal weight across the complete training batch. Binary skeletons are obtained by thinning original training drawings only. Clean training fields and existing drawings suffice. Persistent omissions motivate this experiment, but the continuity benefit remains untested.
+
+In a separate prospective training experiment, add one skeleton recall penalty to the existing tanh objective. For each training drawing skeleton S and predicted foreground probabilities p, add 1 − mean(p over S), with unit weight fixed beforehand. Skip empty skeletons.
+
+Pair unit-weight tanh with zero-weight tanh using identical clean inputs, folds, seeds, initialization, features, sampling, AdamW updates, grids, calibration and decision rules. Retain the fresh logistic refit with full-batch logistic loss and require L-BFGS convergence. Preserve both architectures.
+
+Direct centerline supervision should shorten mean omissions and improve faint reach and route preference.
+
+Fixed centerlines may penalize valid displaced routes and encourage excess foreground, reducing precision even if skeleton recall improves.
+
+Reject if mean omission length fails to decrease against zero-weight tanh, faint reach or route preference worsens against that control, or mean validation Dice gain is not strictly positive against each of zero-weight tanh and the fresh logistic refit.
+
+10 fits reserved. Source IDs · 2404.03010v2, 2404.18539v2, 2610.22210v1, 2509.03154v1
+
+<a id="model-investigations-submitted-five-nonlinear-head"></a>
+
+## 2026-12-17 · 06:46 UTC | Reward coverage of each complete training centerline · submitted
+
+Source submitted · [loss-five-nonlinear-head](../threads/loss-five-nonlinear-head.md) · [match-five-nonlinear-head](../threads/match-five-nonlinear-head.md) · [five-nonlinear-head](../threads/five-nonlinear-head.md) · [Source](../cycles/model-investigations/implementations/five-nonlinear-head/submission.json)
+
+An implementation agent submitted a candidate and tests.
+
+Revision e92bd0b376a2f0d775ed00f9efc4daab63c7d31e880dd3203c45dea1605cf0a2 covers the change, tests and complete authorization.
+
+Check values and gradients on real training observations in isolated processes.
+
+<a id="model-investigations-validated-five-nonlinear-head"></a>
+
+## 2026-12-17 · 06:46 UTC | Reward coverage of each complete training centerline · ready to fit
+
+Independent checks · [loss-five-nonlinear-head](../threads/loss-five-nonlinear-head.md) · [match-five-nonlinear-head](../threads/match-five-nonlinear-head.md) · [five-nonlinear-head](../threads/five-nonlinear-head.md) · [Source](../cycles/model-investigations/implementations/five-nonlinear-head/validation.json)
+
+4 agent tests passed. Independent checks covered 12 value and gradient comparisons using 10,309 real training logits and their subsets.
+
+Maximum absolute gradient error 8.67e-19. The unchanged function and candidate ran separately from the submitted tests.
+
+No test score is an efficacy measurement. Fit both arms in all five regions and seal predictions.
+
+<a id="model-investigations-implementation-five-course-weighting"></a>
+
+## 2026-12-17 · 06:46 UTC | Implementation review · match-five-course-weighting
+
+Eligibility · [five-course-weighting](../threads/five-course-weighting.md) · [match-five-course-weighting](../threads/match-five-course-weighting.md) · [Source](../cycles/model-investigations/implementations/five-course-weighting/screening.json)
+
+None. Defer the screened hard-alternative route-ranking loss. Persistent route failures justify the concern, but the completed comparison supplies no evidence that hard alternative selection addresses their cause or preserves faint reach. The screened connectivity precedents remain indirect.
+
+The interpreting investigator did not retain this proposal.
+
+<a id="model-investigations-fit-five-encoder-depth"></a>
+
+## 2026-12-17 · 06:50 UTC | Train on the lowest-scoring quarter of the centerline · five regions
+
+Controlled fit · [loss-five-encoder-depth](../threads/loss-five-encoder-depth.md) · [match-five-encoder-depth](../threads/match-five-encoder-depth.md) · [five-encoder-depth](../threads/five-encoder-depth.md) · [Source](../cycles/model-investigations/implementations/five-encoder-depth/job.json)
+
+Targeted positive gradients should shorten omissions and improve faint reach, especially in T28 and T32. Report T40 separately and assess false bridges and precision loss.
+
+Pair the weight-one middle model with the identical original-loss middle model at weight zero. Match initialization, seeds, clean inputs, folds, features, grids, batches, optimizer, ordinary updates, update budget, calibration and threshold protocol. Retain the fresh logistic refit as the second control.
+
+Reject if equally weighted mean validation Dice gain is nonpositive against either the active control or the fresh logistic refit, or if mean omission length fails to decrease. Reject the recurrent-loss explanation if neither T28 nor T32 improves in recall.
+
+The zero-weight fit must reproduce the parent before the supplied objective can be compared.
+
+<a id="model-investigations-fit-five-nonlinear-head"></a>
+
+## 2026-12-17 · 06:50 UTC | Reward coverage of each complete training centerline · five regions
+
+Controlled fit · [loss-five-nonlinear-head](../threads/loss-five-nonlinear-head.md) · [match-five-nonlinear-head](../threads/match-five-nonlinear-head.md) · [five-nonlinear-head](../threads/five-nonlinear-head.md) · [Source](../cycles/model-investigations/implementations/five-nonlinear-head/job.json)
+
+Direct centerline supervision should shorten mean omissions and improve faint reach and route preference.
+
+Pair unit-weight tanh with zero-weight tanh using identical clean inputs, folds, seeds, initialization, features, sampling, AdamW updates, grids, calibration and decision rules. Retain the fresh logistic refit with full-batch logistic loss and require L-BFGS convergence. Preserve both architectures.
+
+Reject if mean omission length fails to decrease against zero-weight tanh, faint reach or route preference worsens against that control, or mean validation Dice gain is not strictly positive against each of zero-weight tanh and the fresh logistic refit.
+
+The zero-weight fit must reproduce the parent before the supplied objective can be compared.

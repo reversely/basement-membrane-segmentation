@@ -11,9 +11,10 @@ being tested against it. The Windows entry point is `.\nomad.cmd desk --open`.
 It attaches a single psmux workspace. Check its Trials view before starting work.
 
 **Start with the [research API walkthrough](../RESEARCH_API.md)** to see
-what the controller, worker and evaluator each do on a real field. A built-in
-revision produced eight isolated fits and 12 verified predictions. The
-external coding adapter and the complete five-search loop remain open.
+what the controller, worker and evaluator each do on a real field.
+Two externally authored [objectives](../progress/cycles/model-investigations/implementation.md)
+passed the independent build checks and entered controlled training on Windows.
+The complete five-search adaptive comparison remains open.
 
 **For the science**, [CURRENT](CURRENT.md) separates the fixed benchmark,
 development experiments and unreleased adaptive comparison. The

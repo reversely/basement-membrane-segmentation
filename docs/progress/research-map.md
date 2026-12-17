@@ -44,6 +44,7 @@ How much spatial information survives the frozen encoder, and at which depth?
 | [Second draw · Which transformer block follows the drawing?](threads/encoder-depth-repeat.md) | Supported | Middle changed Dice by +2.008 pp against the parent (+5.42% relative) and +3.139 pp against late. Route preference changed by +3.222 pp against the parent and +3.985 pp against late. |
 | [Five regions · Which transformer block follows the drawing?](threads/five-encoder-depth.md) | Supported | 45.29% Dice across all five studied regions. +1.701 pp against archived overlap (+3.90% relative). Precision +4.159 pp, recall +1.754 pp. Dice increased in 4 of five regions. |
 | [Match training recall · overlap-middle](threads/match-five-encoder-depth.md) | Supported | Validation Dice 45.71%, +1.609 pp against the matched control (+3.65% relative). Held-out recall changed by +2.917 pp. This is a threshold diagnostic. |
+| [Train on the lowest-scoring quarter of the centerline](threads/loss-five-encoder-depth.md) | Registered | 4 agent tests passed. Independent checks covered 12 value and gradient comparisons using 10,309 real training logits and their subsets. |
 
 [Area review](literature/representation/README.md) · 6 searches · 43 distinct IDs · 17 retained abstracts · [2 open proposals](literature/agenda.md#representation)
 
@@ -59,6 +60,7 @@ Is the linear readout limiting the usefulness of existing features?
 | [Five regions · Does nonlinear feature mixing help?](threads/five-nonlinear-head.md) | Supported | 45.79% Dice across all five studied regions. +2.205 pp against archived overlap (+5.06% relative). Precision +5.543 pp, recall -0.505 pp. Dice increased in 4 of five regions. |
 | [Second draw · Does nonlinear feature mixing help?](threads/nonlinear-head-repeat.md) | Supported | Tanh changed Dice by +2.320 pp against the parent (+6.26% relative) and +0.979 pp against identity. Dice increased in 3 of 4 regions versus the original classifier. Recall changed by -1.600 pp. |
 | [Match training recall · overlap-tanh](threads/match-five-nonlinear-head.md) | Supported | Validation Dice 45.43%, +0.317 pp against the matched control (+0.70% relative). Held-out recall changed by -2.961 pp. This is a threshold diagnostic. |
+| [Reward coverage of each complete training centerline](threads/loss-five-nonlinear-head.md) | Registered | 4 agent tests passed. Independent checks covered 12 value and gradient comparisons using 10,309 real training logits and their subsets. |
 
 [Area review](literature/classifier/README.md) · 6 searches · 44 distinct IDs · 20 retained abstracts · [2 open proposals](literature/agenda.md#classifier)
 

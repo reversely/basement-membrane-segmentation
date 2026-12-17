@@ -106,6 +106,37 @@ Validation Dice 45.71%, +1.609 pp against the matched control (+3.65% relative).
 
 The registered support decision passes. Fold-specific training recall targets from the fresh logistic refit ranged from 0.720838 to 0.778177. Absolute residuals were below 0.000000681 for both models and zero for the refit. Yet validation recall increased by 0.02917 versus matched late and 0.06110 versus the refit. Equally weighted mean Dice increased by 0.01609 and 0.02104 respectively, precision by 0.00869 and 0.01318, and omission length decreased by 185.94 and 488.22 nm. Both Dice requirements, the late precision requirement and mean omission safety pass.
 
+### Implementation review · match-five-encoder-depth
+
+2026-12-17 · 06:43 UTC · Eligibility · [Full entry](../cycles/journal.md#model-investigations-implementation-five-encoder-depth)
+
+Retain the screened proposal as an untested hypothesis. T28 omission harm, recurring T28/T32 recall deficits against late and weaker mean faint reach still justify targeting difficult skeleton positives. Keep the lowest-scoring quarter per batch using detached probabilities, mean negative log probability with coefficient one, and skip empty batches. Use training drawings only.
+
+### Train on the lowest-scoring quarter of the centerline
+
+2026-12-17 · 06:43 UTC · Implementation assigned · [Full entry](../cycles/journal.md#model-investigations-assigned-five-encoder-depth)
+
+Thin the original training drawings within each fold. At each update, select the lowest-scoring quarter of annotated skeleton pixels using detached current sigmoid probabilities. Add their mean negative log probability to the middle logistic loss with coefficient one, skipping empty skeleton batches. Each update covers the complete training skeleton batch, so the available operator matches exactly. Preserve the architecture and require L-BFGS convergence. The recurring recall deficits and weaker faint reach motivate this untested hypothesis. Validation recall drift limits the prior ranking interpretation.
+
+### Train on the lowest-scoring quarter of the centerline · submitted
+
+2026-12-17 · 06:44 UTC · Source submitted · [Full entry](../cycles/journal.md#model-investigations-submitted-five-encoder-depth)
+
+An implementation agent submitted a candidate and tests.
+
+### Train on the lowest-scoring quarter of the centerline · ready to fit
+
+2026-12-17 · 06:45 UTC · Independent checks · [Full entry](../cycles/journal.md#model-investigations-validated-five-encoder-depth)
+
+4 agent tests passed. Independent checks covered 12 value and gradient comparisons using 10,309 real training logits and their subsets.
+
+### Train on the lowest-scoring quarter of the centerline · five regions
+
+2026-12-17 · 06:50 UTC · Controlled fit · [Full entry](../cycles/journal.md#model-investigations-fit-five-encoder-depth)
+
+Targeted positive gradients should shorten omissions and improve faint reach, especially in T28 and T32. Report T40 separately and assess false bridges and precision loss.
+
 ## Related questions
 
 - [Five regions · Which transformer block follows the drawing?](five-encoder-depth.md)
+- [Train on the lowest-scoring quarter of the centerline](loss-five-encoder-depth.md)

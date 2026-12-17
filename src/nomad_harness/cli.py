@@ -259,6 +259,8 @@ def main():
             from .transfer_trial import run as controlled
         elif operator=='match-rate':
             from .match_trial import run as controlled
+        elif operator=='fixed-loss':
+            from .loss_trial import run as controlled
         elif operator=='five-region':
             from .five_policy import operator as fixed_worker
             controlled = fixed_worker(design)

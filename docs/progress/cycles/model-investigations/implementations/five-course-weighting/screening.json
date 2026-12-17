@@ -1,0 +1,46 @@
+{
+  "question": {
+    "parent": "five-course-weighting",
+    "area": "morphology",
+    "factor": "course",
+    "source": "match-five-course-weighting",
+    "policy": "a827177d8e0076003e132c68a45ef82d825d91173b98ec2fbffd284953c88c37",
+    "review": "72eef6d423efec20f6048a8dbe384910db5d870f43d8ce09ce5f1e45c4c6563a",
+    "interpretation": "9f690363d1723fb98d5dcc1fc7943636a896a784257be1d3b7dfa5dea9984d19",
+    "proposal": {
+      "action": "propose",
+      "sources": [
+        "1709.02974v4",
+        "2509.03154v1",
+        "2501.01022v3",
+        "1909.09872v2"
+      ],
+      "change": "Add one differentiable route-ranking loss to the existing aligned model. Sample endpoint pairs along training drawing skeletons. Within a bounded corridor compare the drawn path with the highest-scoring length-matched alternative crossing confirmed background. Penalize failure of the drawn path's soft-minimum foreground logit to exceed the alternative's by a fixed margin using softplus. Skip ambiguous crossings. This adapts connectivity and repulsion principles without changing inference.",
+      "control": "Train the same model with identical initialization, batches, endpoints, candidate counts, loss weight, margin and update budget, replacing hardest alternative selection with uniform sampling among eligible alternatives. Retain the logistic refit reference.",
+      "prediction": "Hard alternatives should improve equal-area P in the three recurrent regions, preserve faint reach and shorten omissions without sacrificing mean Dice.",
+      "reject_if": "Reject if mean P gain across T01, T32 and T40 is nonpositive against the active control, faint reach declines on average, or five-region mean Dice gain is nonpositive against either active control or refit.",
+      "labels": "Clean images and existing training drawings only. Derive skeletons and eligible background from training masks. Exclude unlabeled pixels and validation drawings from mining.",
+      "cost": "Additional training-time skeleton extraction, bounded candidate search and path scoring. No new annotations, inference parameters or postprocessing. Fix search budget and loss settings before evaluation."
+    },
+    "available": {},
+    "trigger": "overlap-archive/P",
+    "recurring": {
+      "T01": -0.02209595959595963,
+      "T32": -0.0357142857142857,
+      "T40": -0.026315789473684237
+    },
+    "interpretation_text": {
+      "finding": "Training precision was matched to the fresh logistic refit separately in each fold. Targets were T01 0.607960, T24 0.536167, T28 0.529009, T32 0.594273 and T40 0.524254. Ref it residuals were zero, and absolute residuals for aligned and permuted arms were below 0.000000316. Validation precision nevertheless increased by 0.004594 against permutations and 0.004106 against refit, with recall gains of 0.009494 and 0.004340. Mean Dice gained 0.008203 and 0.005214 respectively, satisfying the fixed overlap support criterion against both controls. Dice also gained 0.005401 against archive but declined 0.000779 against the original aligned operating point. This sensitivity analysis cannot select a new benchmark winner.",
+      "counterexample": "In T32 against refit, Dice rose 0.007311 and precision rose 0.007491 while recall fell 0.012337 and omissions worsened by 1.377 nm. In T40, Dice fell 0.000385 against refit despite omissions shortening by 18.549 nm.",
+      "interpretation": "The overlap advantage survives training precision matching. Validation precision drift greatly exceeds training residuals, leaving operating-point attribution unresolved. A single target cannot establish improved ranking or isolate calibration. The original uniform route-recovery mechanism remains contradicted. Equal-area P declined 0.006562 against permutations and 0.016825 against both refit and archive. F declined against all three. Threshold changes left all equal-area diagnostics unchanged against the original aligned arm, preserving the previous regional route failures. These five reused regions provide no independent confirmation.",
+      "method": "defer",
+      "next_experiment": "None. Defer the screened hard-alternative route-ranking loss. Persistent route failures justify the concern, but the completed comparison supplies no evidence that hard alternative selection addresses their cause or preserves faint reach. The screened connectivity precedents remain indirect.",
+      "control": "The proposed uniform-alternative active control remains appropriate for isolating hard selection. Neither loss variant was evaluated here.",
+      "reject_if": "The registered overlap rejection condition was not met. Uniform route recovery fails independently. The proposed loss's rejection criteria remain unevaluated."
+    },
+    "eligible": false,
+    "fits": 10,
+    "reason": "The interpreting investigator did not retain this proposal."
+  },
+  "completed": "2026-12-17T06:46:54.419525+00:00"
+}

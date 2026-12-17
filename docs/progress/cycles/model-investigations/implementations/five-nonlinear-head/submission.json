@@ -1,0 +1,30 @@
+{
+  "scope": "fixed-6b2df8bf27d79f0b3bf7a409",
+  "revision": "e92bd0b376a2f0d775ed00f9efc4daab63c7d31e880dd3203c45dea1605cf0a2",
+  "patch": {
+    "penalty.py": "import torch\n\n\ndef penalty(fields):\n    losses = [1.0 - field.sigmoid().mean() for field in fields if field.numel()]\n    if not losses:\n        return torch.cat(fields).sum()\n    result = torch.stack(losses).mean()\n    for field in fields:\n        if not field.numel():\n            result = result + field.sum()\n    return result\n"
+  },
+  "tests": {
+    "tests/test_penalty.py": "import torch\nfrom penalty import penalty\n\n\ndef test_value(training_logits):\n    fields = tuple(x.clone() for x in training_logits)\n    result = penalty(fields)\n    expected = sum(1.0 - torch.sigmoid(x).sum() / x.numel() for x in training_logits) / len(fields)\n    assert result.ndim == 0\n    assert result.dtype == fields[0].dtype\n    torch.testing.assert_close(result, expected)\n    for field, original in zip(fields, training_logits):\n        torch.testing.assert_close(field, original, rtol=0, atol=0)\n\n\ndef test_gradients(training_logits):\n    fields = tuple(x.clone().requires_grad_(True) for x in training_logits)\n    result = penalty(fields)\n    gradients = torch.autograd.grad(result, fields)\n    for x, gradient in zip(training_logits, gradients):\n        p = torch.sigmoid(x)\n        expected = -p * (1.0 - p) / (len(fields) * x.numel())\n        assert torch.isfinite(gradient).all()\n        torch.testing.assert_close(gradient, expected)\n\n\ndef test_empty_drawings(training_logits):\n    original = tuple(training_logits)\n    slices = (original[0][:0], original[0][:1], original[-1], original[-1][:0])\n    fields = tuple(x.clone().requires_grad_(True) for x in slices)\n    result = penalty(fields)\n    expected = ((1.0 - slices[1].sigmoid().mean()) + (1.0 - slices[2].sigmoid().mean())) / 2.0\n    torch.testing.assert_close(result, expected)\n    gradients = torch.autograd.grad(result, fields)\n    for x, gradient in zip(slices, gradients):\n        assert torch.isfinite(gradient).all()\n        if x.numel():\n            p = x.sigmoid()\n            torch.testing.assert_close(gradient, -p * (1.0 - p) / (2 * x.numel()))\n        else:\n            assert gradient.shape == x.shape\n\n\ndef test_all_empty(training_logits):\n    fields = tuple(x[:0].clone().requires_grad_(True) for x in training_logits)\n    result = penalty(fields)\n    assert result.ndim == 0\n    assert result.dtype == fields[0].dtype\n    assert result.requires_grad\n    assert result.item() == 0.0\n    gradients = torch.autograd.grad(result, fields)\n    for field, gradient in zip(fields, gradients):\n        assert gradient.shape == field.shape\n        assert gradient.dtype == field.dtype\n        assert torch.isfinite(gradient).all()\n"
+  },
+  "estimate": {
+    "agent_tokens": 11494,
+    "cpu_seconds": 108000,
+    "fits": 10,
+    "storage_bytes": 28000000000,
+    "wall_seconds": 21600
+  },
+  "evidence": [
+    "79dcefcfbe738c6958e9f8fe4f84f948d1018c243ad62af94b7b109d668efcdb"
+  ],
+  "response_digest": "ed89b6c46fc165c7118bbbba263d6eef1f24e0e51b2acc4e76c2d575893c2230",
+  "turn": "78f76d9e9f6bf68fd9e93f48116ac5622aa4b8ecd240f2f5d2af01ca487c84d0",
+  "usage": {
+    "input_tokens": 10765,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 729,
+    "reasoning_output_tokens": 15
+  },
+  "completed": "2026-12-17T06:46:08.481454+00:00"
+}

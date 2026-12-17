@@ -92,6 +92,12 @@ Validation Dice 44.13%, +0.820 pp against the matched control (+1.89% relative).
 
 Training precision was matched to the fresh logistic refit separately in each fold. Targets were T01 0.607960, T24 0.536167, T28 0.529009, T32 0.594273 and T40 0.524254. Ref it residuals were zero, and absolute residuals for aligned and permuted arms were below 0.000000316. Validation precision nevertheless increased by 0.004594 against permutations and 0.004106 against refit, with recall gains of 0.009494 and 0.004340. Mean Dice gained 0.008203 and 0.005214 respectively, satisfying the fixed overlap support criterion against both controls. Dice also gained 0.005401 against archive but declined 0.000779 against the original aligned operating point. This sensitivity analysis cannot select a new benchmark winner.
 
+### Implementation review · match-five-course-weighting
+
+2026-12-17 · 06:46 UTC · Eligibility · [Full entry](../cycles/journal.md#model-investigations-implementation-five-course-weighting)
+
+None. Defer the screened hard-alternative route-ranking loss. Persistent route failures justify the concern, but the completed comparison supplies no evidence that hard alternative selection addresses their cause or preserves faint reach. The screened connectivity precedents remain indirect.
+
 ## Related questions
 
 - [Recover long missed stretches](course-weighting.md)
