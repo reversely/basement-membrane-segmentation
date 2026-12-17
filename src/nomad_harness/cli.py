@@ -125,7 +125,7 @@ def main():
                              ("agent-backend", str), ("encoder-checkpoint", str),
                              ("encoder-sha256", str)):
             p.add_argument("--" + option, type=kind)
-    for name in ("status", "logs", "pause", "resume", "stop", "replay", "_supervise"):
+    for name in ("investigate", "status", "logs", "pause", "resume", "stop", "replay", "_supervise"):
         p = sub.add_parser(name)
         p.add_argument("--id", required=True)
         if name == "status":
@@ -141,6 +141,8 @@ def main():
     confirm.add_argument("--id", required=True)
     review = sub.add_parser("review", help="Score label-free review lists")
     review.add_argument("--id", required=True)
+    trace = sub.add_parser("trace", help="Locate losses in sealed review worklists")
+    trace.add_argument("--id", required=True)
     repeat = sub.add_parser("repeats", help="Evaluate the four repeat acquisitions")
     repeat.add_argument("--id", required=True)
     repeat.add_argument("--encoder-checkpoint", type=Path,
@@ -169,12 +171,18 @@ def main():
     args = parser.parse_args()
     if args.id and not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", args.id):
         parser.error("ID must contain only letters, digits, _ or -")
+    if args.command == "investigate":
+        from .workflow import execute
+        return execute(args.id)
     if args.command == "confirm":
         from .confirmation import confirm
         return confirm(args.id)
     if args.command == "review":
         from .review import evaluate
         return evaluate(args.id)
+    if args.command == "trace":
+        from .retrieval import trace
+        return trace(args.id)
     if args.command == "repeats":
         from .repeats import evaluate
         return evaluate(args.id, args.encoder_checkpoint)
@@ -268,6 +276,14 @@ def main():
             return subprocess.call([sys.executable, '-m', 'nomad_harness.native_benchmark', '--id', args.id])
         return launch(args.id, config, True)
     elif args.command == "replay":
+        if json.loads((root/'config.json').read_text()).get('scope')=='development':
+            from .workflow import replay_development
+            try:
+                result = replay_development(root,ledger)
+                print(json.dumps(result,sort_keys=True))
+                return 0 if result['complete'] else 2
+            finally:
+                ledger.close()
         rebuilt = replay_decisions(ledger)
         locked = {r["search"]: r["selected"] for r in ledger.decisions()}
         print(json.dumps({"id": args.id, "decisions_rebuilt": rebuilt,

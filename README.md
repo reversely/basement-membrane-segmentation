@@ -11,6 +11,25 @@ Use the [Windows reproduction guide](docs/progress/windows-reproduction.md)
 for data preparation, saved-model inference and image review. See
 [Operations](docs/handoff/OPERATIONS.md) for the real development commands.
 
+Read the [chronological worklog](docs/progress/research-journal.md) for the
+research questions, measurements, counterexamples and corrections. The
+[portable evidence](artifacts/reports/inner01/) includes all 80 first-draw
+receipts, the mechanistic comparisons and 144 field-level review worklists.
+
+After input and feature preparation, run the monitor and the built-in
+investigation in separate visible consoles. Use a new ID for new computation.
+
+```powershell
+.\nomad.cmd monitor --open
+.\nomad.cmd investigate --id lung_dev01
+```
+
+The [overview](http://127.0.0.1:8765/) shows progress and recent findings.
+The [worklog](http://127.0.0.1:8765/journal) supports search and deep links.
+The [monitor](http://127.0.0.1:8765/monitor) opens the challenge, paired outcomes,
+image overlays and ranked review locations. A fresh clone has the written
+evidence. Regenerate the score maps for interactive image inspection.
+
 ## Study profile
 
 ```sh

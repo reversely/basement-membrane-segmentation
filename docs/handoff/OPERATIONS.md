@@ -2,12 +2,31 @@
 
 ## Windows runtime
 
-See [reproduction commands](../progress/windows-reproduction.md). After preparing
-the frozen cache, run these in separate visible PowerShell consoles.
+See [reproduction commands](../progress/windows-reproduction.md). Run
+` .\nomad.cmd monitor --open` in its own visible console. Visit the overview at
+http://127.0.0.1:8765/, the journal at /journal and the lab monitor at /monitor.
+The [journal source](../progress/research-journal.md) is ordered oldest first.
+Append dated entries with a concrete observation, interpretation, next action
+and evidence path. The page refreshes from disk without rebuilding.
+
+After preparing the frozen cache, ` .\nomad.cmd investigate --id lung_dev01`
+sequences trusted built-in development, mechanism analysis, alignment controls,
+resampling, smoothing, worklists, retrieval diagnostics, confirmation and decision replay in a visible
+console. It requires the default input, weight and cache paths. Workflow status
+is in workflow.jsonl in the run directory. This entry point does not launch any
+untrusted candidate or release outer scores. The original inner01 run invoked
+these components separately. For individual steps use the order below.
 
 ```powershell
 .\nomad.cmd develop --id inner01
+.\nomad.cmd mechanisms --id inner01
+.\nomad.cmd controls --id inner01
+.\nomad.cmd sampling --id inner01
 .\nomad.cmd smoothing --id inner01
+.\nomad.cmd review --id inner01
+.\nomad.cmd trace --id inner01
+.\nomad.cmd confirm --id inner01
+.\nomad.cmd replay --id inner01
 .\nomad.cmd status --id inner01 --json
 ```
 
@@ -16,6 +35,14 @@ The smoothing analysis waits for four matched folds. Its comparison records
 are under `.nomad/inner01/smoothing/<sealed group>/<parent>/`. Each record
 retains the parent digests and all field, region and mean differences. These
 are development scores only. No outer decision is released by these commands.
+
+For a regenerated benchmark, ` .\nomad.cmd repeats --id transfer01` evaluates
+all four translated acquisitions. ` .\nomad.cmd review --id transfer01` seals
+and scores proposals on the nine drawn fields. Export portable records with
+`$env:PYTHONPATH='src'` and
+`uv run --locked --extra encoder --python 3.13 python scripts/export_development.py --id inner01`.
+The exporter also accepts transfer01. It verifies committed artifacts and
+proposal hashes and excludes machine paths, raw images and authentication data.
 
 ## macOS runtime
 

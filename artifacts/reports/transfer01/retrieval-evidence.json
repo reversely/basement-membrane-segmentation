@@ -1,0 +1,6122 @@
+{
+  "T01/T01/E/T05.json": {
+    "receipt_hash": "c21d05c8681249a335ea80b2af8585616d367e9ae86302e4d08b9b51e4c320e1",
+    "targets": {
+      "route:10:1000:0:14": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "budget",
+            "Q20": "budget",
+            "Q5": "budget",
+            "first_nearby": 26,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "budget",
+            "Q20": "budget",
+            "Q5": "budget",
+            "first_nearby": 22,
+            "matched": null
+          },
+          "score": {
+            "Q10": "budget",
+            "Q20": "budget",
+            "Q5": "budget",
+            "first_nearby": 88,
+            "matched": null
+          }
+        },
+        "selected": true
+      },
+      "route:10:1000:0:2": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "tracing",
+            "Q20": "tracing",
+            "Q5": "tracing",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "tracing",
+            "Q20": "tracing",
+            "Q5": "tracing",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "tracing",
+            "Q20": "tracing",
+            "Q5": "tracing",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": true
+      },
+      "route:10:1000:0:4": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:10:1000:0:5": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:11:1000:0:5": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:11:1000:0:6": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:11:1000:0:7": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:11:1000:0:8": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:11:1000:0:9": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "tracing",
+            "Q20": "tracing",
+            "Q5": "tracing",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "tracing",
+            "Q20": "tracing",
+            "Q5": "tracing",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "tracing",
+            "Q20": "tracing",
+            "Q5": "tracing",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": true
+      },
+      "route:13:1000:0:1": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:14:1000:0:0": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:16:1000:0:1": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": true
+      },
+      "route:16:1000:0:2": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "tracing",
+            "Q20": "tracing",
+            "Q5": "tracing",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "tracing",
+            "Q20": "tracing",
+            "Q5": "tracing",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "tracing",
+            "Q20": "tracing",
+            "Q5": "tracing",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": true
+      },
+      "route:19:1000:0:1": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:20:1000:0:1": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "budget",
+            "Q20": "budget",
+            "Q5": "budget",
+            "first_nearby": 36,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "budget",
+            "Q20": "budget",
+            "Q5": "budget",
+            "first_nearby": 30,
+            "matched": null
+          },
+          "score": {
+            "Q10": "budget",
+            "Q20": "budget",
+            "Q5": "budget",
+            "first_nearby": 79,
+            "matched": null
+          }
+        },
+        "selected": true
+      },
+      "route:22:1000:0:1": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:3:1000:0:1": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "budget",
+            "Q20": "budget",
+            "Q5": "budget",
+            "first_nearby": 68,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "budget",
+            "Q20": "budget",
+            "Q5": "budget",
+            "first_nearby": 118,
+            "matched": null
+          },
+          "score": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": true
+      },
+      "route:6:1000:0:0": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:6:1000:0:10": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "budget",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 11,
+            "matched": 11
+          }
+        },
+        "selected": true
+      },
+      "route:6:1000:0:4": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": true
+      },
+      "route:6:1000:0:5": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "budget",
+            "Q20": "budget",
+            "Q5": "budget",
+            "first_nearby": 46,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "budget",
+            "Q20": "budget",
+            "Q5": "budget",
+            "first_nearby": 115,
+            "matched": null
+          },
+          "score": {
+            "Q10": "budget",
+            "Q20": "budget",
+            "Q5": "budget",
+            "first_nearby": 65,
+            "matched": null
+          }
+        },
+        "selected": true
+      },
+      "route:6:1000:0:6": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "budget",
+            "Q20": "budget",
+            "Q5": "budget",
+            "first_nearby": 24,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "budget",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 20,
+            "matched": 20
+          },
+          "score": {
+            "Q10": "budget",
+            "Q20": "budget",
+            "Q5": "budget",
+            "first_nearby": 38,
+            "matched": null
+          }
+        },
+        "selected": true
+      },
+      "route:6:1000:0:7": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "tracing",
+            "Q20": "tracing",
+            "Q5": "tracing",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "tracing",
+            "Q20": "tracing",
+            "Q5": "tracing",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "tracing",
+            "Q20": "tracing",
+            "Q5": "tracing",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": true
+      },
+      "route:6:1000:0:8": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "budget",
+            "Q20": "budget",
+            "Q5": "budget",
+            "first_nearby": 27,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "budget",
+            "Q20": "budget",
+            "Q5": "budget",
+            "first_nearby": 23,
+            "matched": null
+          },
+          "score": {
+            "Q10": "budget",
+            "Q20": "budget",
+            "Q5": "budget",
+            "first_nearby": 25,
+            "matched": null
+          }
+        },
+        "selected": true
+      }
+    }
+  },
+  "T01/T01/E/T11.json": {
+    "receipt_hash": "beb657fd2abaab489a4fb3ffb254e53b5be1346d510435348018be768b329d37",
+    "targets": {
+      "route:11:1000:0:5": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:11:1000:0:6": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:12:1000:0:1": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "budget",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 20,
+            "matched": 20
+          }
+        },
+        "selected": true
+      },
+      "route:6:1000:0:1": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "budget",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 13,
+            "matched": 13
+          },
+          "diverse": {
+            "Q10": "budget",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 12,
+            "matched": 12
+          },
+          "score": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": true
+      },
+      "route:7:1000:0:0": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "budget",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 11,
+            "matched": 11
+          },
+          "diverse": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": true
+      }
+    }
+  },
+  "T01/T01/E/T17.json": {
+    "receipt_hash": "598640e7cbfb852957b6a111cb984ccc11d060c6afbd455cd1160d697f565307",
+    "targets": {
+      "route:2:1000:0:0": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "retrieved",
+            "first_nearby": 1,
+            "matched": 1
+          }
+        },
+        "selected": true
+      },
+      "route:2:1000:0:1": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "retrieved",
+            "first_nearby": 5,
+            "matched": 5
+          },
+          "diverse": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "retrieved",
+            "first_nearby": 5,
+            "matched": 5
+          },
+          "score": {
+            "Q10": "budget",
+            "Q20": "budget",
+            "Q5": "budget",
+            "first_nearby": 24,
+            "matched": null
+          }
+        },
+        "selected": true
+      }
+    }
+  },
+  "T01/T01/L/T05.json": {
+    "receipt_hash": "c96887a6cefa868b65fc4529ee62f49f4e9bac4c7180a49e6981ead1fb4cd8bc",
+    "targets": {
+      "route:10:1000:0:14": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:10:1000:0:2": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:10:1000:0:4": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:10:1000:0:5": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:11:1000:0:5": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:11:1000:0:6": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:11:1000:0:7": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:11:1000:0:8": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:11:1000:0:9": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:13:1000:0:1": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "tracing",
+            "Q20": "tracing",
+            "Q5": "tracing",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "tracing",
+            "Q20": "tracing",
+            "Q5": "tracing",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "tracing",
+            "Q20": "tracing",
+            "Q5": "tracing",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": true
+      },
+      "route:14:1000:0:0": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:16:1000:0:1": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:16:1000:0:2": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:19:1000:0:1": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:20:1000:0:1": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:22:1000:0:1": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:3:1000:0:1": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:6:1000:0:0": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:6:1000:0:10": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:6:1000:0:4": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:6:1000:0:5": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:6:1000:0:6": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:6:1000:0:7": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:6:1000:0:8": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      }
+    }
+  },
+  "T01/T01/L/T11.json": {
+    "receipt_hash": "cf5d4bd24504afd8f48080c6bbb3a2a727668eb5e1a1a0059d0631a69174a5bd",
+    "targets": {
+      "route:11:1000:0:5": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:11:1000:0:6": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:12:1000:0:1": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:6:1000:0:1": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:7:1000:0:0": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      }
+    }
+  },
+  "T01/T01/L/T17.json": {
+    "receipt_hash": "1d24f0e28c0cd54cc67b15b76d51158093bf008bb676b720750809eaa46d4e38",
+    "targets": {
+      "route:2:1000:0:0": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "tracing",
+            "Q20": "tracing",
+            "Q5": "tracing",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "tracing",
+            "Q20": "tracing",
+            "Q5": "tracing",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "tracing",
+            "Q20": "tracing",
+            "Q5": "tracing",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": true
+      },
+      "route:2:1000:0:1": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "tracing",
+            "Q20": "tracing",
+            "Q5": "tracing",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "tracing",
+            "Q20": "tracing",
+            "Q5": "tracing",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "tracing",
+            "Q20": "tracing",
+            "Q5": "tracing",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": true
+      }
+    }
+  },
+  "T01/T01/W+E/T05.json": {
+    "receipt_hash": "644f69edd5f8cf3872b22e14ba28abdaf77b1e382a455ba2261f6acfe8b47b51",
+    "targets": {
+      "route:10:1000:0:14": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "budget",
+            "Q20": "budget",
+            "Q5": "budget",
+            "first_nearby": 43,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "budget",
+            "Q20": "budget",
+            "Q5": "budget",
+            "first_nearby": 37,
+            "matched": null
+          },
+          "score": {
+            "Q10": "budget",
+            "Q20": "budget",
+            "Q5": "budget",
+            "first_nearby": 77,
+            "matched": null
+          }
+        },
+        "selected": true
+      },
+      "route:10:1000:0:2": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:10:1000:0:4": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:10:1000:0:5": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:11:1000:0:5": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:11:1000:0:6": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:11:1000:0:7": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:11:1000:0:8": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:11:1000:0:9": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": true
+      },
+      "route:13:1000:0:1": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:14:1000:0:0": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:16:1000:0:1": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "budget",
+            "Q20": "budget",
+            "Q5": "budget",
+            "first_nearby": 73,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "budget",
+            "Q20": "budget",
+            "Q5": "budget",
+            "first_nearby": 123,
+            "matched": null
+          },
+          "score": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": true
+      },
+      "route:16:1000:0:2": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "tracing",
+            "Q20": "tracing",
+            "Q5": "tracing",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "tracing",
+            "Q20": "tracing",
+            "Q5": "tracing",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "tracing",
+            "Q20": "tracing",
+            "Q5": "tracing",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": true
+      },
+      "route:19:1000:0:1": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:20:1000:0:1": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "budget",
+            "Q20": "budget",
+            "Q5": "budget",
+            "first_nearby": 31,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "budget",
+            "Q20": "budget",
+            "Q5": "budget",
+            "first_nearby": 27,
+            "matched": null
+          },
+          "score": {
+            "Q10": "budget",
+            "Q20": "budget",
+            "Q5": "budget",
+            "first_nearby": 89,
+            "matched": null
+          }
+        },
+        "selected": true
+      },
+      "route:22:1000:0:1": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:3:1000:0:1": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": true
+      },
+      "route:6:1000:0:0": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:6:1000:0:10": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "budget",
+            "Q20": "budget",
+            "Q5": "budget",
+            "first_nearby": 52,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "budget",
+            "Q20": "budget",
+            "Q5": "budget",
+            "first_nearby": 117,
+            "matched": null
+          },
+          "score": {
+            "Q10": "budget",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 16,
+            "matched": 16
+          }
+        },
+        "selected": true
+      },
+      "route:6:1000:0:4": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "budget",
+            "Q20": "budget",
+            "Q5": "budget",
+            "first_nearby": 44,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "budget",
+            "Q20": "budget",
+            "Q5": "budget",
+            "first_nearby": 114,
+            "matched": null
+          },
+          "score": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": true
+      },
+      "route:6:1000:0:5": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "budget",
+            "Q20": "budget",
+            "Q5": "budget",
+            "first_nearby": 38,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "budget",
+            "Q20": "budget",
+            "Q5": "budget",
+            "first_nearby": 33,
+            "matched": null
+          },
+          "score": {
+            "Q10": "budget",
+            "Q20": "budget",
+            "Q5": "budget",
+            "first_nearby": 58,
+            "matched": null
+          }
+        },
+        "selected": true
+      },
+      "route:6:1000:0:6": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "budget",
+            "Q20": "budget",
+            "Q5": "budget",
+            "first_nearby": 22,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "budget",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 19,
+            "matched": 19
+          },
+          "score": {
+            "Q10": "budget",
+            "Q20": "budget",
+            "Q5": "budget",
+            "first_nearby": 46,
+            "matched": null
+          }
+        },
+        "selected": true
+      },
+      "route:6:1000:0:7": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "tracing",
+            "Q20": "tracing",
+            "Q5": "tracing",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "tracing",
+            "Q20": "tracing",
+            "Q5": "tracing",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "tracing",
+            "Q20": "tracing",
+            "Q5": "tracing",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": true
+      },
+      "route:6:1000:0:8": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "budget",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 20,
+            "matched": 20
+          },
+          "diverse": {
+            "Q10": "budget",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 17,
+            "matched": 17
+          },
+          "score": {
+            "Q10": "budget",
+            "Q20": "budget",
+            "Q5": "budget",
+            "first_nearby": 24,
+            "matched": null
+          }
+        },
+        "selected": true
+      }
+    }
+  },
+  "T01/T01/W+E/T11.json": {
+    "receipt_hash": "ff3dd4c5976ae9c2afd260387e95ef6594fa312a3c9922afd61d76aea3e95eb5",
+    "targets": {
+      "route:11:1000:0:5": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:11:1000:0:6": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:12:1000:0:1": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "budget",
+            "Q20": "budget",
+            "Q5": "budget",
+            "first_nearby": 26,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "budget",
+            "Q20": "budget",
+            "Q5": "budget",
+            "first_nearby": 25,
+            "matched": null
+          },
+          "score": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": true
+      },
+      "route:6:1000:0:1": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "budget",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 13,
+            "matched": 13
+          },
+          "diverse": {
+            "Q10": "budget",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 13,
+            "matched": 13
+          },
+          "score": {
+            "Q10": "budget",
+            "Q20": "budget",
+            "Q5": "budget",
+            "first_nearby": 27,
+            "matched": null
+          }
+        },
+        "selected": true
+      },
+      "route:7:1000:0:0": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "retrieved",
+            "first_nearby": 4,
+            "matched": 4
+          },
+          "diverse": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "retrieved",
+            "first_nearby": 4,
+            "matched": 4
+          },
+          "score": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "retrieved",
+            "first_nearby": 2,
+            "matched": 2
+          }
+        },
+        "selected": true
+      }
+    }
+  },
+  "T01/T01/W+E/T17.json": {
+    "receipt_hash": "adbbeb421da604c2f126f0a19c7e5ec05f5b7b4ea6a42a30dc2448669f874215",
+    "targets": {
+      "route:2:1000:0:0": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "retrieved",
+            "first_nearby": 1,
+            "matched": 1
+          }
+        },
+        "selected": true
+      },
+      "route:2:1000:0:1": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "retrieved",
+            "first_nearby": 5,
+            "matched": 5
+          },
+          "diverse": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "retrieved",
+            "first_nearby": 5,
+            "matched": 5
+          },
+          "score": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "retrieved",
+            "first_nearby": 4,
+            "matched": 4
+          }
+        },
+        "selected": true
+      }
+    }
+  },
+  "T01/T01/W/T05.json": {
+    "receipt_hash": "8129a1204c6264efb8f1ce450405ea4198381b42fbc1832a27e41e4320a7500b",
+    "targets": {
+      "route:10:1000:0:14": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:10:1000:0:2": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:10:1000:0:4": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:10:1000:0:5": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:11:1000:0:5": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:11:1000:0:6": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:11:1000:0:7": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:11:1000:0:8": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:11:1000:0:9": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:13:1000:0:1": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:14:1000:0:0": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:16:1000:0:1": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:16:1000:0:2": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:19:1000:0:1": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:20:1000:0:1": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:22:1000:0:1": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:3:1000:0:1": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:6:1000:0:0": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:6:1000:0:10": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:6:1000:0:4": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:6:1000:0:5": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:6:1000:0:6": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:6:1000:0:7": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:6:1000:0:8": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      }
+    }
+  },
+  "T01/T01/W/T11.json": {
+    "receipt_hash": "0280b1ee2ac54c6b5c7d9fe2d98d4d5e84bb7bac0a2ecfd08088592d923f5572",
+    "targets": {
+      "route:11:1000:0:5": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "tracing",
+            "Q20": "tracing",
+            "Q5": "tracing",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "tracing",
+            "Q20": "tracing",
+            "Q5": "tracing",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "tracing",
+            "Q20": "tracing",
+            "Q5": "tracing",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": true
+      },
+      "route:11:1000:0:6": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": true
+      },
+      "route:12:1000:0:1": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:6:1000:0:1": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:7:1000:0:0": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      }
+    }
+  },
+  "T01/T01/W/T17.json": {
+    "receipt_hash": "55072e95eeefa3d8a6ae52c7f3a9bc75a7e437c8ff392335c985977416d74790",
+    "targets": {
+      "route:2:1000:0:0": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:2:1000:0:1": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      }
+    }
+  },
+  "T24/T24/E/T26.json": {
+    "receipt_hash": "8f81ff757ca73fdeb27e4e4c824992dff115816d84f307617bfae49626557fb6",
+    "targets": {
+      "route:0:1000:0:1": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "retrieved",
+            "first_nearby": 3,
+            "matched": 3
+          },
+          "diverse": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "retrieved",
+            "first_nearby": 3,
+            "matched": 3
+          },
+          "score": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "retrieved",
+            "first_nearby": 1,
+            "matched": 1
+          }
+        },
+        "selected": true
+      },
+      "route:0:1000:0:2": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 7,
+            "matched": 7
+          },
+          "diverse": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 7,
+            "matched": 7
+          },
+          "score": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 9,
+            "matched": 9
+          }
+        },
+        "selected": true
+      },
+      "route:0:1000:0:3": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "budget",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 17,
+            "matched": 17
+          }
+        },
+        "selected": true
+      },
+      "route:2:1000:0:0": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": true
+      }
+    }
+  },
+  "T24/T24/L/T26.json": {
+    "receipt_hash": "10c730ca374eb80fbe2d388fac2867f9361de47926e4f542d4f9387c5d3dccc1",
+    "targets": {
+      "route:0:1000:0:1": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:0:1000:0:2": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:0:1000:0:3": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:2:1000:0:0": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      }
+    }
+  },
+  "T24/T24/W+E/T26.json": {
+    "receipt_hash": "a7cb661cbe6ea786847f477ecb2b750eea357fc3994098237e4e109cee402aaf",
+    "targets": {
+      "route:0:1000:0:1": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "retrieved",
+            "first_nearby": 3,
+            "matched": 3
+          },
+          "diverse": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "retrieved",
+            "first_nearby": 3,
+            "matched": 3
+          },
+          "score": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "retrieved",
+            "first_nearby": 1,
+            "matched": 1
+          }
+        },
+        "selected": true
+      },
+      "route:0:1000:0:2": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 6,
+            "matched": 6
+          },
+          "diverse": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 6,
+            "matched": 6
+          },
+          "score": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "retrieved",
+            "first_nearby": 5,
+            "matched": 5
+          }
+        },
+        "selected": true
+      },
+      "route:0:1000:0:3": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "budget",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 14,
+            "matched": 14
+          }
+        },
+        "selected": true
+      },
+      "route:2:1000:0:0": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": true
+      }
+    }
+  },
+  "T24/T24/W/T26.json": {
+    "receipt_hash": "6bcfe079ecbcc4d1c9f5b3e59912fc0136876ba980a7ba5f2c42b718c33a6e66",
+    "targets": {
+      "route:0:1000:0:1": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "budget",
+            "Q20": "budget",
+            "Q5": "budget",
+            "first_nearby": 21,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "budget",
+            "Q20": "budget",
+            "Q5": "budget",
+            "first_nearby": 21,
+            "matched": null
+          },
+          "score": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 8,
+            "matched": 8
+          }
+        },
+        "selected": true
+      },
+      "route:0:1000:0:2": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "budget",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 17,
+            "matched": 17
+          },
+          "diverse": {
+            "Q10": "budget",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 17,
+            "matched": 17
+          },
+          "score": {
+            "Q10": "budget",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 14,
+            "matched": 14
+          }
+        },
+        "selected": true
+      },
+      "route:0:1000:0:3": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "budget",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 20,
+            "matched": 20
+          },
+          "diverse": {
+            "Q10": "budget",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 20,
+            "matched": 20
+          },
+          "score": {
+            "Q10": "budget",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 16,
+            "matched": 16
+          }
+        },
+        "selected": true
+      },
+      "route:2:1000:0:0": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      }
+    }
+  },
+  "T28/T28/E/T28.json": {
+    "receipt_hash": "8deca212dfec0420acf137178793f8acaddb348cd8e186db744109c7305d6a6a",
+    "targets": {
+      "route:0:1000:0:10": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "budget",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 13,
+            "matched": 13
+          },
+          "diverse": {
+            "Q10": "budget",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 13,
+            "matched": 13
+          },
+          "score": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "retrieved",
+            "first_nearby": 2,
+            "matched": 2
+          }
+        },
+        "selected": true
+      },
+      "route:0:1000:0:4": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "budget",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 14,
+            "matched": 14
+          },
+          "diverse": {
+            "Q10": "budget",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 14,
+            "matched": 14
+          },
+          "score": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 10,
+            "matched": 10
+          }
+        },
+        "selected": true
+      },
+      "route:0:1000:0:8": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "retrieved",
+            "first_nearby": 3,
+            "matched": 3
+          },
+          "diverse": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "retrieved",
+            "first_nearby": 3,
+            "matched": 3
+          },
+          "score": {
+            "Q10": "budget",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 13,
+            "matched": 13
+          }
+        },
+        "selected": true
+      },
+      "route:0:1000:0:9": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "budget",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 15,
+            "matched": 15
+          },
+          "diverse": {
+            "Q10": "budget",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 15,
+            "matched": 15
+          },
+          "score": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "retrieved",
+            "first_nearby": 4,
+            "matched": 4
+          }
+        },
+        "selected": true
+      },
+      "route:1:1000:0:9": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "budget",
+            "Q20": "budget",
+            "Q5": "budget",
+            "first_nearby": 28,
+            "matched": null
+          }
+        },
+        "selected": true
+      },
+      "route:2:1000:0:0": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:2:1000:0:2": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      }
+    }
+  },
+  "T28/T28/L/T28.json": {
+    "receipt_hash": "1d6256bb6f04fbfea9310d3ed6fc4eb7e5a38a9cb87a5557fff67da36d6af65e",
+    "targets": {
+      "route:0:1000:0:10": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:0:1000:0:4": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:0:1000:0:8": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:0:1000:0:9": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:1:1000:0:9": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:2:1000:0:0": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:2:1000:0:2": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      }
+    }
+  },
+  "T28/T28/W+E/T28.json": {
+    "receipt_hash": "ba9f642e87ca2a6aaf53208a9572be9aa89cfcdc9d0b96df468b95deef04fe71",
+    "targets": {
+      "route:0:1000:0:10": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "retrieved",
+            "first_nearby": 2,
+            "matched": 2
+          }
+        },
+        "selected": true
+      },
+      "route:0:1000:0:4": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "retrieved",
+            "first_nearby": 2,
+            "matched": 2
+          },
+          "diverse": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "retrieved",
+            "first_nearby": 2,
+            "matched": 2
+          },
+          "score": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 8,
+            "matched": 8
+          }
+        },
+        "selected": true
+      },
+      "route:0:1000:0:8": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "retrieved",
+            "first_nearby": 4,
+            "matched": 4
+          },
+          "diverse": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "retrieved",
+            "first_nearby": 4,
+            "matched": 4
+          },
+          "score": {
+            "Q10": "budget",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 18,
+            "matched": 18
+          }
+        },
+        "selected": true
+      },
+      "route:0:1000:0:9": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": true
+      },
+      "route:1:1000:0:9": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "retrieved",
+            "first_nearby": 5,
+            "matched": 5
+          },
+          "diverse": {
+            "Q10": "budget",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 18,
+            "matched": 18
+          },
+          "score": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": true
+      },
+      "route:2:1000:0:0": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:2:1000:0:2": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      }
+    }
+  },
+  "T28/T28/W/T28.json": {
+    "receipt_hash": "34ef9090fb39f7d2897459954fabec5f2986bacb75df714cac3c71c0648a7248",
+    "targets": {
+      "route:0:1000:0:10": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:0:1000:0:4": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:0:1000:0:8": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:0:1000:0:9": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:1:1000:0:9": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:2:1000:0:0": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:2:1000:0:2": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      }
+    }
+  },
+  "T32/T32/E/T38.json": {
+    "receipt_hash": "38dda94c18bfb18b3a406c67456aae15b6cec21f07d5f48914f551c9009987a9",
+    "targets": {
+      "route:1:1000:0:2": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 10,
+            "matched": 10
+          },
+          "diverse": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 10,
+            "matched": 10
+          },
+          "score": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "retrieved",
+            "first_nearby": 3,
+            "matched": 3
+          }
+        },
+        "selected": true
+      },
+      "route:1:1000:0:5": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": true
+      },
+      "route:2:1000:0:4": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "budget",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 17,
+            "matched": 17
+          },
+          "diverse": {
+            "Q10": "budget",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 17,
+            "matched": 17
+          },
+          "score": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 9,
+            "matched": 9
+          }
+        },
+        "selected": true
+      }
+    }
+  },
+  "T32/T32/E/T39.json": {
+    "receipt_hash": "8a68295c996d7c0a80956695d621a173dedfd208410663a7e50a564ef62f60f4",
+    "targets": {
+      "route:0:1000:0:0": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "budget",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 11,
+            "matched": 11
+          },
+          "diverse": {
+            "Q10": "budget",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 13,
+            "matched": 13
+          },
+          "score": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "retrieved",
+            "first_nearby": 4,
+            "matched": 4
+          }
+        },
+        "selected": true
+      },
+      "route:2:1000:0:0": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "budget",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 12,
+            "matched": 12
+          },
+          "diverse": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 9,
+            "matched": 9
+          },
+          "score": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": true
+      },
+      "route:4:1000:0:1": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "budget",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 11,
+            "matched": 11
+          }
+        },
+        "selected": true
+      },
+      "route:4:1000:0:3": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "retrieved",
+            "first_nearby": 2,
+            "matched": 2
+          },
+          "diverse": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "retrieved",
+            "first_nearby": 2,
+            "matched": 2
+          },
+          "score": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": true
+      }
+    }
+  },
+  "T32/T32/L/T38.json": {
+    "receipt_hash": "15409313b4f96559d6c1fc3c766a1ff3289f51844db84b99f58708ca4d3eb003",
+    "targets": {
+      "route:1:1000:0:2": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:1:1000:0:5": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:2:1000:0:4": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      }
+    }
+  },
+  "T32/T32/L/T39.json": {
+    "receipt_hash": "ae93d4cc2b76416f8634b47994bf19e09ffec3b735c0199242ac2c2d99e4ed24",
+    "targets": {
+      "route:0:1000:0:0": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:2:1000:0:0": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:4:1000:0:1": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "tracing",
+            "Q20": "tracing",
+            "Q5": "tracing",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "tracing",
+            "Q20": "tracing",
+            "Q5": "tracing",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "tracing",
+            "Q20": "tracing",
+            "Q5": "tracing",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": true
+      },
+      "route:4:1000:0:3": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "budget",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 15,
+            "matched": 15
+          },
+          "diverse": {
+            "Q10": "budget",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 15,
+            "matched": 15
+          },
+          "score": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": true
+      }
+    }
+  },
+  "T32/T32/W+E/T38.json": {
+    "receipt_hash": "ee52e43068a7eaee3329836f36c43d58f6df28ecd8ee06d95c626c295a8803dd",
+    "targets": {
+      "route:1:1000:0:2": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "budget",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 13,
+            "matched": 13
+          },
+          "diverse": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "retrieved",
+            "first_nearby": 5,
+            "matched": 5
+          }
+        },
+        "selected": true
+      },
+      "route:1:1000:0:5": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "budget",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 14,
+            "matched": 14
+          }
+        },
+        "selected": true
+      },
+      "route:2:1000:0:4": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "budget",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 12,
+            "matched": 12
+          },
+          "diverse": {
+            "Q10": "budget",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 11,
+            "matched": 11
+          },
+          "score": {
+            "Q10": "budget",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 11,
+            "matched": 11
+          }
+        },
+        "selected": true
+      }
+    }
+  },
+  "T32/T32/W+E/T39.json": {
+    "receipt_hash": "4a7977922508684159080ddee456a1b5365668368f72d446b6932cf40ec813a6",
+    "targets": {
+      "route:0:1000:0:0": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "budget",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 17,
+            "matched": 17
+          },
+          "diverse": {
+            "Q10": "budget",
+            "Q20": "budget",
+            "Q5": "budget",
+            "first_nearby": 32,
+            "matched": null
+          },
+          "score": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "retrieved",
+            "first_nearby": 3,
+            "matched": 3
+          }
+        },
+        "selected": true
+      },
+      "route:2:1000:0:0": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "tracing",
+            "Q20": "tracing",
+            "Q5": "tracing",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "tracing",
+            "Q20": "tracing",
+            "Q5": "tracing",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "tracing",
+            "Q20": "tracing",
+            "Q5": "tracing",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": true
+      },
+      "route:4:1000:0:1": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "retrieved",
+            "first_nearby": 3,
+            "matched": 3
+          },
+          "diverse": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "retrieved",
+            "first_nearby": 3,
+            "matched": 3
+          },
+          "score": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": true
+      },
+      "route:4:1000:0:3": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "retrieved",
+            "first_nearby": 2,
+            "matched": 2
+          },
+          "diverse": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "retrieved",
+            "first_nearby": 2,
+            "matched": 2
+          },
+          "score": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": true
+      }
+    }
+  },
+  "T32/T32/W/T38.json": {
+    "receipt_hash": "f0b4c4e4889e5b97385e158e414a9d7850d187bfd61f4e398dc71bf97f5d36e0",
+    "targets": {
+      "route:1:1000:0:2": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:1:1000:0:5": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:2:1000:0:4": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "budget",
+            "Q20": "budget",
+            "Q5": "budget",
+            "first_nearby": 26,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "budget",
+            "Q20": "budget",
+            "Q5": "budget",
+            "first_nearby": 26,
+            "matched": null
+          },
+          "score": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": true
+      }
+    }
+  },
+  "T32/T32/W/T39.json": {
+    "receipt_hash": "ee28e4b6f7a7c5f4e0c8edbf8fe29627085b8275e522ee31d681c22eae736f98",
+    "targets": {
+      "route:0:1000:0:0": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:2:1000:0:0": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "tracing",
+            "Q20": "tracing",
+            "Q5": "tracing",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "tracing",
+            "Q20": "tracing",
+            "Q5": "tracing",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "tracing",
+            "Q20": "tracing",
+            "Q5": "tracing",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": true
+      },
+      "route:4:1000:0:1": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:4:1000:0:3": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      }
+    }
+  },
+  "T40/T40/E/T44.json": {
+    "receipt_hash": "aae6407dabe0a95141d333dccae43ffcb703c22635a7f21854c05267628f7ace",
+    "targets": {
+      "route:0:1000:0:0": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "tracing",
+            "Q20": "tracing",
+            "Q5": "tracing",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "tracing",
+            "Q20": "tracing",
+            "Q5": "tracing",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "tracing",
+            "Q20": "tracing",
+            "Q5": "tracing",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": true
+      },
+      "route:5:1000:0:3": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "tracing",
+            "Q20": "tracing",
+            "Q5": "tracing",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "tracing",
+            "Q20": "tracing",
+            "Q5": "tracing",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "tracing",
+            "Q20": "tracing",
+            "Q5": "tracing",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": true
+      },
+      "route:5:1000:0:7": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:5:1000:0:8": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "retrieved",
+            "first_nearby": 2,
+            "matched": 2
+          },
+          "diverse": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "retrieved",
+            "first_nearby": 2,
+            "matched": 2
+          },
+          "score": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "retrieved",
+            "first_nearby": 2,
+            "matched": 2
+          }
+        },
+        "selected": true
+      }
+    }
+  },
+  "T40/T40/E/T46.json": {
+    "receipt_hash": "090afc63a3d81915b3f69b5d07ef2429a0c8e2f16c3a4c529c8779c15ee17550",
+    "targets": {
+      "route:0:1000:0:0": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "retrieved",
+            "first_nearby": 1,
+            "matched": 1
+          },
+          "diverse": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "retrieved",
+            "first_nearby": 1,
+            "matched": 1
+          },
+          "score": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": true
+      },
+      "route:3:1000:0:0": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 6,
+            "matched": 6
+          },
+          "diverse": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 6,
+            "matched": 6
+          },
+          "score": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": true
+      }
+    }
+  },
+  "T40/T40/L/T44.json": {
+    "receipt_hash": "5fe461ba6d0aeccecd0676063cd5b49c5f315c90ea03cb06218b0ef391db21f3",
+    "targets": {
+      "route:0:1000:0:0": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:5:1000:0:3": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:5:1000:0:7": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:5:1000:0:8": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      }
+    }
+  },
+  "T40/T40/L/T46.json": {
+    "receipt_hash": "01b128ea439b11387aeddf9f0cc62033cb8cd4e0dea22d96a850cc5386d7bd9a",
+    "targets": {
+      "route:0:1000:0:0": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": true
+      },
+      "route:3:1000:0:0": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": true
+      }
+    }
+  },
+  "T40/T40/W+E/T44.json": {
+    "receipt_hash": "fb9e279fdcd7131c7d4c5827ec64e638eecf34f708f509fab21dca52d0b53dfb",
+    "targets": {
+      "route:0:1000:0:0": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "tracing",
+            "Q20": "tracing",
+            "Q5": "tracing",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "tracing",
+            "Q20": "tracing",
+            "Q5": "tracing",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "tracing",
+            "Q20": "tracing",
+            "Q5": "tracing",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": true
+      },
+      "route:5:1000:0:3": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "tracing",
+            "Q20": "tracing",
+            "Q5": "tracing",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "tracing",
+            "Q20": "tracing",
+            "Q5": "tracing",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "tracing",
+            "Q20": "tracing",
+            "Q5": "tracing",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": true
+      },
+      "route:5:1000:0:7": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:5:1000:0:8": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "retrieved",
+            "first_nearby": 2,
+            "matched": 2
+          },
+          "diverse": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "retrieved",
+            "first_nearby": 2,
+            "matched": 2
+          },
+          "score": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "retrieved",
+            "first_nearby": 4,
+            "matched": 4
+          }
+        },
+        "selected": true
+      }
+    }
+  },
+  "T40/T40/W+E/T46.json": {
+    "receipt_hash": "2f44808ad3f18f393436c096464849cf4c7d94d0a177a2fb04e5237d8b83f5b3",
+    "targets": {
+      "route:0:1000:0:0": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "retrieved",
+            "first_nearby": 1,
+            "matched": 1
+          },
+          "diverse": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "retrieved",
+            "first_nearby": 1,
+            "matched": 1
+          },
+          "score": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "budget",
+            "first_nearby": 10,
+            "matched": 10
+          }
+        },
+        "selected": true
+      },
+      "route:3:1000:0:0": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "suppression",
+            "Q20": "suppression",
+            "Q5": "suppression",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": true
+      }
+    }
+  },
+  "T40/T40/W/T44.json": {
+    "receipt_hash": "4ee8cd515d8193694af68d88bd9fd906a5af0b63ae5f3c8ec2e0d81936d4a743",
+    "targets": {
+      "route:0:1000:0:0": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:5:1000:0:3": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:5:1000:0:7": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      },
+      "route:5:1000:0:8": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      }
+    }
+  },
+  "T40/T40/W/T46.json": {
+    "receipt_hash": "e731d41f4332b6b9dc255d893c2067b3d2dd81b8be574e1d8afca822baa25d88",
+    "targets": {
+      "route:0:1000:0:0": {
+        "generated": true,
+        "orders": {
+          "contrast": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "retrieved",
+            "first_nearby": 1,
+            "matched": 1
+          },
+          "diverse": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "retrieved",
+            "first_nearby": 1,
+            "matched": 1
+          },
+          "score": {
+            "Q10": "retrieved",
+            "Q20": "retrieved",
+            "Q5": "retrieved",
+            "first_nearby": 1,
+            "matched": 1
+          }
+        },
+        "selected": true
+      },
+      "route:3:1000:0:0": {
+        "generated": false,
+        "orders": {
+          "contrast": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "diverse": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          },
+          "score": {
+            "Q10": "search",
+            "Q20": "search",
+            "Q5": "search",
+            "first_nearby": null,
+            "matched": null
+          }
+        },
+        "selected": false
+      }
+    }
+  }
+}

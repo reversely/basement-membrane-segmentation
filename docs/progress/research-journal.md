@@ -207,3 +207,23 @@ Each pair must cover all four folds. The second seed adds 10,000 to the field nu
 ### Limits
 
 The comparisons cover the implemented built-in candidates. This stage does not certify the untrusted coding-agent boundary or every Phase 5 mechanism. A second-draw gain over W is different from beating W+E on an independent test. The monitor keeps outer selection sealed.
+
+## 2026-12-16 · 20:40 ET | Where faint stretches disappear
+
+With W+E, 80 faint targets were close to a valid proposal but lost to suppression or the ten-position budget. Another 77 had no selected pixel nearby. Changing the ranking alone leaves that second group out of reach.
+
+### How the counts were checked
+
+The 144 development worklists use 55 distinct low-contrast intervals. Each is evaluated in four different training contexts per method. The 220 observations per method overlap and cannot be treated as independent examples. These are counts of interval appearances, separate from the field-level Q10 fraction.
+
+For each appearance the evaluator checked the strict 2% pixel selection and then the full proposal pool within 100 nm of the middle polyline. It continued greedy 500 nm suppression to exhaustion to separate removal by a neighbor from a low rank. Every first twenty had to reproduce the sealed list exactly. The counts of assignments at five, ten and twenty had to reproduce the original evaluator for each ordering.
+
+### What the interventions changed
+
+In contrast order W+E retrieved 45 of 220. Of the other 175, the first loss was search for 77, tracing for 18, suppression for 37 and ranking for 43. None was lost to a competing assignment in the first ten. E alone retrieved 38. Every interval E retrieved and W+E lost was suppressed or ranked outside the budget. None of those reversals implicated tracing.
+
+The chain-diverse first pass retrieved 44 with W+E. It gained no targets on balance in any of the five searches at ten slots. Score order retrieved 47, but the apparent advantage varied sharply. With T01 sealed it retrieved eleven against five in contrast order. With T32 sealed it retrieved seven against eleven. There is no consistent winner here. Review ordering leaves the segmentation map unchanged.
+
+### Evidence and next decision
+
+The per-interval record in artifacts/reports/inner01/retrieval-evidence.json preserves the first surviving rank and assigned rank separately. The paired losses support examining the review budget. They give no evidence for changing the tangent estimator to explain losses from adding W to E. Keep the failed ranking test visible alongside the successful segmentation comparisons.

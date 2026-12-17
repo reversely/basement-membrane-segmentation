@@ -2,6 +2,8 @@ import numpy as np
 
 from nomad_harness.proposals import ordered, suppress
 from nomad_harness.review import assign, distances
+from nomad_harness.retrieval import survivors, nearby
+from scipy.spatial import cKDTree
 
 
 def test_distance_to_segment_and_prefix_competition():
@@ -25,3 +27,13 @@ def test_ranking_keeps_pool_and_suppresses_in_physical_units():
     assert [i['score'] for i in suppress(pool,'contrast',5)]==[0,2]
     assert [i['score'] for i in suppress(pool,'score',5)]==[3,1]
     assert len(pool)==4
+    for mode in ('score','contrast','diverse'):
+        assert survivors(pool, mode, 5)==suppress(pool, mode, 5)
+    assert survivors([], 'score', 5)==[]
+
+
+def test_middle_polyline_includes_exact_radius_and_repeated_vertices():
+    line = np.array([[0.,0.],[0.,0.],[0.,100.]])
+    points = cKDTree([[20.,50.],[20.001,50.],[0.,120.],[0.,121.]])
+    assert sorted(nearby(points,line,5))==[0,2]
+    assert nearby(cKDTree(np.empty((0,2))),line,5)==[]

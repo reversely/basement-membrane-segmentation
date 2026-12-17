@@ -56,6 +56,13 @@ def export(run_id):
         review[path.relative_to(root/'review').as_posix()] = result
     if review:
         save(target/'review-evidence.json',review)
+    trace = root/'retrieval.json'
+    if trace.exists():
+        stages = json.loads(trace.read_text())
+        if stages.keys()!=review.keys() or any(
+                item['receipt_hash']!=sha256(root/'review'/key) for key,item in stages.items()):
+            raise ValueError('Stale retrieval evidence')
+        save(target/'retrieval-evidence.json',stages)
     print(run_id,len(review),'image worklists, exported to',target)
 
 
