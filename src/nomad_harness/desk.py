@@ -29,6 +29,32 @@ PANE = ROOT / 'scripts' / 'nomad_pane.py'
 VIEWS = ('Overview', 'Research', 'Journal', 'Monitor', 'Jobs', 'Trials')
 
 
+def microscopy_urls():
+    """Find live microscopy desks for this checkout without assuming the default port."""
+    addresses = set()
+    for process in psutil.process_iter(['name']):
+        if not (process.info['name'] or '').lower().startswith('python'):
+            continue
+        try:
+            args = process.cmdline()
+            if '-m' not in args:
+                continue
+            position = args.index('-m')+1
+            if args[position:position+2]!=['microscopy','desk'] or Path(process.cwd()).resolve()!=ROOT.resolve():
+                continue
+            for socket in process.net_connections(kind='tcp'):
+                if socket.status!=psutil.CONN_LISTEN:
+                    continue
+                host,port = socket.laddr
+                if host in ('127.0.0.1','0.0.0.0'):
+                    addresses.add(f'http://127.0.0.1:{port}/')
+                elif host in ('::1','::'):
+                    addresses.add(f'http://[::1]:{port}/')
+        except (OSError,psutil.Error):
+            continue
+    return sorted(addresses)
+
+
 def _timings(db, root, identity):
     """A Windows reader can briefly encounter a sample pending replacement."""
     until = time.monotonic()+0.5

@@ -18,6 +18,7 @@ a:hover{text-decoration:underline}
 .site-nav{gap:6px;margin:0;flex-wrap:wrap}
 .site-nav a{color:var(--muted);font-size:14px;padding:8px 12px;border-bottom:2px solid transparent;white-space:nowrap}
 .site-nav a:hover,.site-nav a[aria-current]{color:var(--accent);border-color:var(--accent);text-decoration:none}
+.site-nav a.microscopy{color:var(--accent);background:var(--tint);border-radius:4px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 small,figcaption{color:var(--muted);font-size:13px}
 .dashboard-heading{display:flex;justify-content:space-between;align-items:end;gap:12px 24px;margin:28px 0;flex-wrap:wrap}

@@ -184,9 +184,22 @@ const activeStates=new Set(['active','running','starting','analyzing']);
 const attentionStates=new Set(['blocked','failed','interrupted','paused']);
 let work=[], previousWork='', view='recent', selectedOutput;
 let imageData, imageSignature='', lastImageCheck=0;
+let profileTopic;
+
+function profileLink(){
+  const anchor=$('openProfiles');
+  anchor.hidden=!profileTopic||!imageData;
+  if(anchor.hidden)return;
+  const {area,thread,profiles}=profileTopic;
+  const field=$('imageField').value;
+  const known=profiles.includes(field);
+  anchor.textContent=known?'Compare '+field+' profiles':'Compare profile placement';
+  anchor.href='/research?'+new URLSearchParams({area,thread,...(known?{field}:{})})+'#profiles';
+}
 
 function showImagePreviews(){
   const field=$('imageField').value;
+  profileLink();
   const fixed=imageData.fixed[field], development=imageData.development[field], trial=imageData.trials[field];
   const overlap='/research?'+new URLSearchParams({area:'context',thread:'overlap',field})+'#fields';
   const best=imageData.best_fixed, bestField=imageData.best_fixed_images[field];
@@ -460,6 +473,9 @@ async function refresh(){
     if(journal)readJournal(data);
     else{
       $('agentUnavailable').hidden=activity.available;
+      profileTopic=Object.values(data.trial_topics||{}).filter(t=>t.profiles?.length)
+        .sort((a,b)=>b.released.localeCompare(a.released))[0];
+      profileLink();
       refreshImagePreviews();
       const next=collectWork(data,activity.agents);
       const signature=JSON.stringify(next);

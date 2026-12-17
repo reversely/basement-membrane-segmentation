@@ -384,6 +384,9 @@ def overview():
             trial_topics[name] = dict(area=area['id'], thread=topic['id'], title=topic['title'], status=topic['status'],
                                       published=bool(topic.get('outcome')), effect=result.get('delta'),
                                       comparison=result.get('name'))
+            if topic.get('registration',{}).get('design',{}).get('operator')=='directional-continuity' and topic.get('outcome'):
+                trial_topics[name].update(profiles=sorted(topic['outcome']['results']['fields']),
+                                          released=topic['outcome']['completed'])
     areas = [dict(id=a['id'], title=a['title'], question=a['question'], lead=a['lead'],
                   threads=[{k:t[k] for k in ('id','title','status','entries')} for t in a['threads']],
                   included=a['literature']['counts'].get('included',0) if a['literature'] else None,
@@ -478,6 +481,21 @@ class Handler(BaseHTTPRequestHandler):
                 import os
                 self.respond(json.dumps(dict(service='nomad',session=SESSION if os.getenv('NOMAD_DESK_MEMBER')
                                              else None)).encode(), 'application/json')
+            elif request.path == '/microscopy':
+                from .desk import microscopy_urls
+                targets = microscopy_urls()
+                if len(targets)==1:
+                    self.send_response(303)
+                    self.send_header('Cache-Control','no-store')
+                    self.send_header('Location',targets[0])
+                    self.end_headers()
+                    return
+                links = ''.join(f'<p><a href="{url}">{url}</a></p>' for url in targets)
+                info = links or '<p>No local microscopy desk is running for this checkout.</p><code>nomad microscopy desk --open</code>'
+                self.respond(('<!doctype html><meta charset="utf-8"><title>Microscopy</title>'
+                              '<link rel="stylesheet" href="/overview.css"><main class="shell">'
+                              '<h1>Microscopy</h1>'+info+'<p><a href="/">Research dashboard</a></p></main>').encode(),
+                             'text/html',200 if targets else 503)
             elif request.path == '/api/overview':
                 self.respond(json.dumps(overview()).encode(), 'application/json')
             elif request.path == '/api/research':

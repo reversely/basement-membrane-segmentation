@@ -13,8 +13,13 @@ The desktop app also accepts imports on an empty workspace.
 .\nomad.cmd microscopy desk --open
 ```
 
-Use [the microscopy desk](http://127.0.0.1:8766/) in the browser. Ctrl+C stops
-the foreground server. On Unix the equivalent prefix is `./nomad microscopy`.
+Use [the microscopy desk](http://127.0.0.1:8766/) in the browser. **Microscopy ↗**
+in the [research dashboard](http://127.0.0.1:8765/) finds the live local desk
+for this checkout, including a custom port. It lists the addresses when
+multiple desks are running. **Compare profiles** beside the dashboard field
+selector opens the latest released profile comparison. It keeps the selected
+field when the comparison includes it. Ctrl+C stops the microscopy foreground
+server. On Unix the equivalent prefix is `./nomad microscopy`.
 The runtime is pinned in `microscopy/uv.lock`. Keep the entire
 `.nomad/microscopy` directory on persistent local storage or set
 `MICROSCOPY_ROOT` for every command. Back up the directory while stopped.

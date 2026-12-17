@@ -14,6 +14,8 @@ def inspect(url, output):
         page = browser.new_page(viewport=dict(width=1440, height=1000))
         errors = []
         page.on('pageerror', lambda e: errors.append(str(e)))
+        page.on('response', lambda r: errors.append(f'{r.status} {r.url}')
+                if r.status >= 400 and '/api/' in r.url else None)
         page.set_default_timeout(12000)
 
         def snapshot(name):
@@ -37,6 +39,8 @@ def inspect(url, output):
                 .every(image=>image.complete && image.naturalWidth>0)""")
             assert not page.locator('#currentWork .unconfirmed, #currentWork .superseded').count()
             assert page.locator('#currentBreakdown').inner_text()
+            assert page.get_by_role('link',name='Microscopy').get_attribute('href')=='/microscopy'
+            snapshot('dashboard-links')
             page.locator('#work-heading').evaluate("(header)=>header.scrollIntoView({block:'start'})")
             snapshot('overview')
             page.locator('#workFilters [data-view="active"]').click()
@@ -84,9 +88,17 @@ def inspect(url, output):
             profiles = page.evaluate("""() => Object.entries(data.native_images || {})
                 .filter(([, cards]) => Object.keys(cards).length)
                 .map(([id]) => [id, topics[id].area])""")
-            for name,area in profiles:
-                page.goto(url+'/research?area='+area+'&thread='+name+'#profiles')
-                page.wait_for_selector('#profiles img')
+            if profiles:
+                page.goto(url+'/')
+                page.locator('#imageField').select_option('T26')
+                page.locator('#openProfiles').click()
+                assert 'field=T26' in page.url
+                assert any('thread='+name+'&' in page.url for name,_ in profiles),page.url
+            for name,area in sorted(profiles,key=lambda item:'thread='+item[0]+'&' not in page.url):
+                if 'thread='+name+'&' not in page.url:
+                    page.goto(url+'/research?area='+area+'&thread='+name+'#profiles')
+                page.wait_for_selector('#profiles img, #alert:not([hidden]), #profiles .image-missing')
+                assert page.locator('#profiles img').count()==2,(page.url,errors,page.locator('#alert').inner_text())
                 page.get_by_label('Training draw').select_option(index=1)
                 page.get_by_label('Compare with',exact=True).select_option('shuffled')
                 page.get_by_label('Field',exact=True).select_option('T46')
@@ -144,7 +156,19 @@ def inspect(url, output):
             page.locator('#filter').fill('T17')
             assert page.locator('details:visible').count()
             snapshot('thread')
+            desk=page.request.get(url+'/microscopy',max_redirects=0)
+            if desk.status==303:
+                page.get_by_role('link',name='Microscopy').click()
+                page.wait_for_url(desk.headers['location'])
+                page.wait_for_selector('#collections',state='attached')
+                print('microscopy',page.title(),flush=True)
+            else:
+                assert desk.status in (200,503)
             assert not errors,errors
+        except Exception:
+            print('Failure at',page.url,errors,flush=True)
+            page.screenshot(path=str(output/'failure.png'))
+            raise
         finally:
             browser.close()
 
