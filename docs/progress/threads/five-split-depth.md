@@ -259,6 +259,24 @@ The controlled protocol addresses a distinct attribution question. The released 
 
 100 reserved fits and 69,120 updates. Ten fixed schedules.
 
+### Do opposing tips recover more marked membrane than intensity alone?
+
+2026-12-17 · 19:39 UTC · Evidence review · [Full entry](../cycles/journal.md#five-directional-gaps-screening)
+
+All five exclusion folds have bounded marked omissions in training and evaluation on both grids.
+
+### Assess Do opposing tips recover more marked membrane than intensity alone?
+
+2026-12-17 · 19:39 UTC · Investigator · [Full entry](../cycles/journal.md#five-directional-gaps-assignment)
+
+Admit the controlled exploratory comparison. Endpoint direction adds a distinct test beyond depth mixing and native contrast. Late averaging reached 52.30% overlap Dice, gaining 3.497 percentage points over the middle head while increasing mean longest omission by 71.34 nm. T28 lost 396.44 nm on the original grid and 174.80 nm on overlap. T32 and T40 also lost extent on both grids. The audit resolved assignment provenance and confirmed registered inputs, training separation and bounded misses throughout, including 50/47 held T28 spans. Frozen late averaging and equal-budget intensity-only correction adequately control the comparison. Preserve the shared training-only increment, calibration and prediction lock.
+
+### Opposing endpoints and native contrast
+
+2026-12-17 · 19:39 UTC · Registration · [Full entry](../cycles/journal.md#five-directional-gaps-registration)
+
+Opposing aligned tips will preferentially recover marked internal gaps beyond intensity alone, strictly shortening mean regional, T28 and every leave-one-region-out mean longest omission against both controls on both grids, while preserving overlap Dice and matched-training-recall held recall.
+
 ## Related questions
 
 - [Can centerline supervision improve the joint classifier?](centerline-joint-t28-0.md)
@@ -267,3 +285,4 @@ The controlled protocol addresses a distinct attribution question. The released 
 - [Does averaging two depths beat two heads at one depth?](five-depth-pairing.md)
 - [Do the same two frozen heads produce measurable internal omissions in both training and held fields?](late-gap-inventory.md)
 - [Can annotated local references recover the correct course?](five-local-references.md)
+- [Do opposing tips recover more marked membrane than intensity alone?](five-directional-gaps.md)

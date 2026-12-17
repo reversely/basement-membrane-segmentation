@@ -18,9 +18,12 @@ comparison needs its own allowance.
   Keep anatomical boundary accuracy unresolved.
 - [The late-average omission follow-up](../progress/maps/depth-readouts-result.md)
   passed the [prerequisite review](../progress/cycles/omission-check/assessment.json).
-  Test tangent-guided recovery against unchanged late averaging and an
-  intensity-only correction with the same pixel budget. Fit one strength
-  on training data. Require matched training recall within 0.000001.
+  The [registered comparison](../progress/cycles/late-correction/protocol.md)
+  tests tangent-guided recovery against unchanged late averaging and an
+  intensity-only correction with the same pixel budget. Review the
+  changes in marked coverage requiring a raised logit separately from
+  those explained by calibration alone. Check both grids and every
+  exclusion mean. A training recall residual above 0.000001 fails the test.
 
 The [difficulty review](../progress/cycles/difficulty-check/assessment.json)
 closed the 105-fit comparison as infeasible. Retain the bound alongside

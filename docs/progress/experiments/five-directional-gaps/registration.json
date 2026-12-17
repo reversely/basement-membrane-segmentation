@@ -1,0 +1,215 @@
+{
+  "design": {
+    "operator": "directional-gaps",
+    "cycle": "late-correction",
+    "branch": "interruptions",
+    "assignment": "703fd1e010d0c44e77d1221ff1d40047c169d1ebb6054286f86f6ad7c1df9ea6",
+    "screening": "b596bab30d89249509b0b981c4d174c9c1c57921b420536651d758544d9b8d3c",
+    "area": "representation",
+    "proposal": "five-directional-gaps",
+    "primary": "directional",
+    "controls": [
+      "late",
+      "intensity"
+    ],
+    "arms": [
+      "late",
+      "directional",
+      "intensity"
+    ],
+    "grids": [
+      "original",
+      "overlap"
+    ],
+    "limits": {
+      "max_attempts": 2,
+      "max_fits": 5,
+      "max_cpu_hours": 12,
+      "max_seconds": 14400,
+      "max_gb": 8
+    },
+    "fits": 5,
+    "target": "T28",
+    "inputs": {
+      "assessment": "49ff00160f2e2a6cf92744e6689de282e0bcff226ecd7e93302bc8b0964ed037",
+      "review": "5210e005676f66f21f1b44b49b0b62536251dac4f3b00eb08a1c9eb300e7254c",
+      "inputs": "a4b1df4fe8d59e3d9923098c774811dab2f98726eeed4fdfa6c026092e63d313",
+      "evidence": "Reconstruct the missing assignment record wherever needed to reproduce the frozen inputs."
+    },
+    "source_trial": "five-split-depth",
+    "panel": "c48f6ad2f58b724a6262a6da0f94bdf18c2e38599f6c86e3cf0352cf9ee06dd2",
+    "outcome": "7673fe15641eb3a4642fa50713bb462ce75c0367db303a73a1bc4976cc5900cb",
+    "inventory": "late-gap-inventory",
+    "registration": "cd4bd9b211499b95370aa490feaccb4f61e426f18385e0e23e61432961dd00c0",
+    "result": "b06b55c25735c09b8c5bfad698ab87058472b4342e91938f22dbb18d08f8b5c6",
+    "assessment": "49ff00160f2e2a6cf92744e6689de282e0bcff226ecd7e93302bc8b0964ed037",
+    "study": "overlap01",
+    "search": "all",
+    "seed_offset": 0
+  },
+  "inputs": {
+    "T01": {
+      "head": "4ef33c1242c955737460c217022684b4a6e09a5442abfab464fac5ba3cc58ba7",
+      "parent": "515aec73958e14251529249e15983df515ec8b96d3a47f2cc29ab8b02f1ee122",
+      "parent_threshold": 2.8186511993408203,
+      "test": [
+        "T05",
+        "T11",
+        "T17"
+      ],
+      "train": [
+        "T26",
+        "T28",
+        "T38",
+        "T39",
+        "T44",
+        "T46"
+      ],
+      "coordinate_digest": "a230c1a17f29be19b56f23f22c421ea6cb8e2f15f8c704f5abf4293e5fc7f430"
+    },
+    "T24": {
+      "head": "de292ca053282e60fa51951da4267020abba4164b27e150b75e1dc5ca0ebf45f",
+      "parent": "23f5351ae5aa55d9be1a97d963ea97ac508d134a938d21c41e87688cdc44b862",
+      "parent_threshold": 2.7727537155151367,
+      "test": [
+        "T26"
+      ],
+      "train": [
+        "T05",
+        "T11",
+        "T17",
+        "T28",
+        "T38",
+        "T39",
+        "T44",
+        "T46"
+      ],
+      "coordinate_digest": "7f64721b74544f5724c1552944d97fead8de6344d20f0a673c9b3222d892b67c"
+    },
+    "T28": {
+      "head": "655c1e2e43df6f30a1d22ab61be09d4ad6412055a2fb28057ae8d0cff383b96e",
+      "parent": "986187879a766058a2c08d36441278c8d7a9e3b5842774f4706271687854a396",
+      "parent_threshold": 3.0041637420654297,
+      "test": [
+        "T28"
+      ],
+      "train": [
+        "T05",
+        "T11",
+        "T17",
+        "T26",
+        "T38",
+        "T39",
+        "T44",
+        "T46"
+      ],
+      "coordinate_digest": "4354cd52970fa788069e8e84f7596c55c5acea8600523b56221a3e769bbdd69f"
+    },
+    "T32": {
+      "head": "7223b3034dbbd174da8ab81c314f8d16bbbb9f8fa6c301e2d0ab4a4102fa8eed",
+      "parent": "9963de771fcb4bc152d3afd07a99f1422d59555f10f9b3e315502ef6f7fb3c8b",
+      "parent_threshold": 2.8100757598876953,
+      "test": [
+        "T38",
+        "T39"
+      ],
+      "train": [
+        "T05",
+        "T11",
+        "T17",
+        "T26",
+        "T28",
+        "T44",
+        "T46"
+      ],
+      "coordinate_digest": "420ded1833f7128f67698ed886923c9fd6bfc03c3b17c0970616558beb5473c7"
+    },
+    "T40": {
+      "head": "17aa24abff0aa87e28e171416f37b0bf91a4a7b503b3eaa25ff262b7900b0f48",
+      "parent": "4083cf064822285dcedb42e8557f9d18e8267d443945125b58a693617bd567cd",
+      "parent_threshold": 2.887362480163574,
+      "test": [
+        "T44",
+        "T46"
+      ],
+      "train": [
+        "T05",
+        "T11",
+        "T17",
+        "T26",
+        "T28",
+        "T38",
+        "T39"
+      ],
+      "coordinate_digest": "6bf23d8649cbf8cd3a0044d5401ba4cccaab92f4d631cadf907472f564521286"
+    }
+  },
+  "encoder": "af2348d52df19383212be389fcd00605a898d947914f6f134fc67948102d35e2",
+  "sources": {
+    "transfer_trial.py": "076017fb1172f247116b9b5e7592e62bf709581079222fb0ebad987046cd8e27",
+    "course_trial.py": "7d58a779494346f23715b862950f7bd0ba9ff3bf2959a4a39ca15f96ec0571bd",
+    "course_weights.py": "e272d8e01b3310e0403b4b83f80153fe153ebcba8789df14497bb25a61e12257",
+    "example_trial.py": "c6c79777daf0f693a5e1648d452ad78be13f70b8ecefc40da7213c9c903c8bbf",
+    "factor_trial.py": "d7c5c55b89faff506f1de7aa280dd09877718041a552ae5ecfce11e6e2227c20",
+    "five_depth.py": "8d661d3f1a74aee6cd4fe2b69ddbaf528d1654d0cbc35e3796f7bb0e6d55b892",
+    "five_models.py": "282c8e0f43508bbb3821f703413888bd0385d668b61beef8de80d76e6886efe7",
+    "five_trial.py": "010d1cbdd03a3499d3f0aed47a5203ff5345e501f43fe084ece28e93dcdb90d0",
+    "fixed_board.py": "400e1351f1868dd5b20aeac30bc5dbb622be30173abee331aff3ad4a959b98bd",
+    "grid_features.py": "eb99b5a4e1a0d6af85d69e1f1c0997f9bddc70a631269406319d1239d3fd6d3f",
+    "head_models.py": "1268cdfccb8a92c7df47158bf2f7eb33363acb848bb706093a906be9a74c307d",
+    "head_trial.py": "9954876a9a0aa848527c15ccd34ba58ce566b20683e277345ee724667f0e5a5f",
+    "map_evidence.py": "1c82f00d8ac09955e850fa279094e4bca6c16e9cd6a5fea23bd77cc42b77120f",
+    "matrix_design.py": "3b4529199d309c232aa965d9b67de1d5a00c3388dc7cf5013da1baab0ed5d914",
+    "matrix_operator.py": "d9e4604d998573091ecd91f87aba651a6bcd798332f4ce576a761b0d9fe4e84c",
+    "matrix_trial.py": "9883fbe2c2aaa793fde3f4c6806273dedbe17c40064bd654bc1dc529202e3b7f",
+    "proposals.py": "bee6f6e7bf8f3db4338486eab3ff79d4457cc48c1e4a657e83600192c3328ff1",
+    "transfer_design.py": "7dc6a8f53532ee9712edeed14ef1c5f78f600fe1ab584f8fcd8a05cafbeff528",
+    "transfer_measure.py": "08ccb1386b0ae2bd4685baa34032df21fff85b7f2ccfe14fead9cafce1592efa",
+    "trial_measure.py": "92423e3f4f2960c336740b8f015ee3e9b11e55f1a2bb6a4a4034cff45f641436",
+    "loss_trial.py": "c283c51f10ae022472cdeaf8b3921a3f3d0083db10ab1192675f561b6aeb3ee1",
+    "loss_fit_worker.py": "a4714a125da65b47b212d4a931a3d4819da3392a50cb2b16b0236ab5dbc5e788",
+    "loss_inputs.py": "d263076692237967c338c6f5c1ae0ea7592b57bda0c77cf0e3a95db19c769912",
+    "loss_fitting.py": "59ca59d9c524d3645ce995523878ab320dd0aca2606c56a3bc6e9ee7093df842",
+    "geometry.py": "829b6af9c1620123015fd9f3c6f139aee267666e36782d2d85b19cad9d75259c",
+    "role_dispatch.py": "54887489310a47d9bf1665e2e444880e53b9a105270092b57b6aaa09ffddf23d",
+    "tensor_boundary.py": "c506d301b83e4d3d8e2e2bd8edf2e359ea75a8dc639f498cbd39dd96221a4b6e",
+    "loss_transport.py": "80ef00e9b4e4cd4a725e18daf39029c2aa6bc1ea157609c9b45e313551f7c9a5",
+    "role_numeric.py": "f38fe73f0b81cf1a214612c16ab402b96d7f9ce2f07d715823c4d1f63ec1379d",
+    "objective_trial.py": "bbbeb8036767565e6498194fa80f041114cd7ce72315149f1d2d7c26c3535b86",
+    "objective_design.py": "447a5c2ace1a53c67b6149276a8e395b501410af6f0803718aea371658990bed",
+    "objective_measure.py": "5e366cd15d937dfda5ea447b17b34cf38a488d1d46e99300c1f87dac30bdcbe6",
+    "objective_fitting.py": "9d682a080cc485d640fd231819f838e3c7e3761f59a6a9a58335de42ee3793cc",
+    "objective_worker.py": "f2c8c12af598108dca8d21cd249c431996231377889bec7a74633be9a6abf7f7",
+    "fixed_coding.py": "01afd9a5ca1018c836d73cadbde10c1f266c67fe9bf3afb934e0fbd929c26dc0",
+    "paired_grids.py": "77a9e9867011b23a54bc1928d6c5a1afbb7336dc54dd2d9a88807b98952017ad",
+    "loss_validation.py": "62145bf1e7b296a09b6082fada40a17842b33c23270cc9a6b7e0c096b96b9495",
+    "encoder.py": "b42f1c7c539562121bfa006b21eeafc46c5e0df6af2be2b406814e97640fc703",
+    "frontier_trial.py": "0710742e02bba5c444fbc08a64fcc13aa12a7025a221b15c56d9553a90416837",
+    "frontier_worker.py": "38aac03552a1bb88ab1c4ce9e63af69fded5e926077aee77f20a1a6a91fee08a",
+    "frontier_design.py": "2a9a836521bf9565bd54b88baef436aad17db1a7f0ad3d0fe03ac3577aa1a912",
+    "frontier_fitting.py": "c1c0e92f0c5c4b73e184a6516baf5b84b010d8c628de5039f7659ebc833e4fc0",
+    "frontier_measure.py": "ba8b4d35f159024460c9e123b4c02b7e4a4a001bd8e129baeb7623751bc23add",
+    "frontier_models.py": "3f6f3c6c990affb14d970b764ed50cfe579a0f40c92dcf1fc9084c164132ddc0",
+    "frontier_prediction.py": "62a2b336213e86e4a3adb29514cec8fe2138596f2c829092ebfe29de02279b12",
+    "frontier_weights.py": "ee4d22a7fc72ad843e990bf41bed45ec7acafb32f9948f7b9b95f3915a8dfd4c",
+    "matched_rate.py": "11cc7a12b3866b9cebdc27788aef5cfc9e728017108a78cfb730d16594952aac",
+    "metrics.py": "a75e10f447c83a379b88b7ecf8fe2d887efd5e3e1e77b012221d376aaf486553",
+    "prerequisites.py": "42d936ca1862f4205f1030384749807f91b253481647227b8c2c176fb5ef8396",
+    "verified_panel.py": "5b94f92cb12e2ea8bc5eada67d11ed62646bc0970933a4fc33550bd5a5135676",
+    "successor.py": "19305e1cde17a20a48062942f9e58fae69d47f9b10eb68872fcf4aab1418d9b6",
+    "gap_inventory.py": "f97d037c4b8dbcb36e9f324dcc026762824578022f70467c0833eeaf89271788",
+    "internal_gaps.py": "f4fe03f98726ede27fb117314f4ed43b35cd7bf9b842f1e3b973eb338d45d749",
+    "interruption_trial.py": "d69407dccbe1dc638dce43bdde877d5624f518201bf748321c29d2fdf2cf843f",
+    "directional_gaps.py": "852ba8602325d4ff4f47fb3f393edb8c0c411ddccb9ce55ba42956544adf1d68",
+    "interruption_assessment.py": "ab86a342a451bc9160763205b700b42bd5fd9aec2ac2a9ad33b4ac063e02fb0c",
+    "interruption_design.py": "99061cb63c1cbd7b7ec7c0ad339f625e5fbd5d2f8d4dbec11284922dcf173aaf",
+    "interruption_fit.py": "3291c617cd380a8c6ef383ea88211f0ed39e2a919b24ab6b26f1fcf532a52226",
+    "interruption_training.py": "5f8435fffcace2b3f2ada382e66490ea8cf47f8f175e19f17f1105ecd98b9c68",
+    "paired_scoring.py": "5e5133321812be671256f8218fcb91afcf886e80e5ead2f343fbeb9acedd518c",
+    "evidence_design.py": "74abe9916612778e25d3b9f5df49cfe442de824603b6efb2b729f76497bb35b5",
+    "prerequisite_cycle.py": "65c7d326e44b43d5f6c935133049c72c97969f693a1c9a668885d37a4f159636",
+    "comparisons.py": "a44582429f9400b3429b0a021da63bcfb668107d681a87586d3ee9e1e4eefc77"
+  },
+  "protocol": "052c96816d68e7933f42d051d30177aea3c5ee53f597de54e6ae952755d66c21",
+  "controller": "e1f7905487c7a60373ddd962699d7fd8b2f3544084339c8ebca26a1650f24148"
+}

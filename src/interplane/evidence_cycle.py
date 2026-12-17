@@ -13,6 +13,13 @@ def ready(parent,plan):
     return parent.name==plan['policy']['predecessor']
 
 
+def definition(plan):
+    """Every experiment has one owner for both its screening and registered design."""
+    from . import interruption_design
+    branch, = plan['policy']['experiments']
+    return interruption_design if branch==interruption_design.BRANCH else design
+
+
 def admit(cycle,folder,spec,screen):
     task = 'admit-'+spec['trial']
     path = folder/'assignment.json'
@@ -43,7 +50,12 @@ def admit(cycle,folder,spec,screen):
 
 def register(cycle,folder,entry,item):
     from nomad_harness.cycle_runner import freeze_text
-    d = design.authorized(cycle.public)
+    from . import interruption_design
+    controller = definition(cycle.plan)
+    d = controller.authorized(cycle.public)
+    fits = d['limits']['max_fits']
+    if fits!=cycle.plan['limits'].get('additional_fits',0) or cycle.used.get('fits',0) not in (0,fits):
+        raise ValueError('The entire experiment requires a separate training allowance')
     trial = d['proposal']
     path = PUBLIC/trial
     pin(path/'design.json',d)
@@ -51,16 +63,30 @@ def register(cycle,folder,entry,item):
     link = '../../cycles/'+cycle.name
     text = protocol.replace('](plan.json)',']('+link+'/plan.json)')
     freeze_text(path/'protocol.md',text+'\n[Signed admission]('+link+'/'+folder.name+'/assignment.json)\n')
-    evidence_trial.run(trial,'register')
+    if controller is interruption_design:
+        from . import interruption_trial
+        interruption_trial.run(trial,'register')
+    else:
+        evidence_trial.run(trial,'register')
     identity = digest(read(path/'registration.json'))
     receipt = folder/'registration.json'
     pin(receipt,dict(name=trial,assignment=digest(item),registration=identity,
                      completed=read(receipt)['completed'] if receipt.exists() else stamp()))
     entry.update(job=trial,registration=identity,receipt=digest(read(receipt)))
-    cycle.log('registered independent comparison',trial=trial,arms=d['arms'],fits=0)
+    if fits:
+        cycle.used['fits'] = fits
+    cycle.log('registered independent comparison',trial=trial,arms=d['arms'],fits=fits)
 
 
 def measurement(branch,r):
+    if branch=='interruptions':
+        from . import interruption_assessment
+        packet = interruption_assessment.evidence(r['summary'])
+        packet['fits'] = {g:dict(strength=x['strength'],gain=x['gain'],counts=x['counts'])
+                          for g,x in r['fits'].items()}
+        packet['selected_per_arm'] = {f:{k:dict(pixels=x['counts']['directional'],overlap=x['shared_pixels'])
+                                            for k,x in rows.items()} for f,rows in r['proposals'].items()}
+        return packet
     if branch=='boundaries':
         keys = ('candidate','controls','prediction_met','failures','unresolved','total','common',
                 'metrics','coverage','comparisons')
@@ -123,12 +149,13 @@ def advance(cycle):
     if state['errors']:
         cycle.status('blocked',reason='Evidence trial has exhausted its dispatch allowance')
         return
-    _,branch,spec = design.specification(cycle.public)
+    controller = definition(cycle.plan)
+    _,branch,spec = controller.specification(cycle.public)
     folder = cycle.public/branch
     entry = state.setdefault('evidence',{})
     if 'registration' not in entry:
         path = folder/'screening.json'
-        q = design.question(cycle.public)
+        q = controller.question(cycle.public)
         screen = dict(question=q,completed=read(path)['completed'] if path.exists() else stamp())
         pin(path,screen)
         entry['screening'] = digest(screen)
@@ -151,11 +178,12 @@ def advance(cycle):
     if not release:
         dispatch(cycle,active_trials(include_studies=True),only={name:entry['registration']})
         return
-    if reg['design']!=design.authorized(cycle.public):
+    if reg['design']!=controller.authorized(cycle.public):
         raise ValueError('Different registered evidence')
     item = interpret(cycle,folder,name,release)
     entry.update(outcome=release['result_digest'],interpretation=digest(item))
-    subject = 'lung TEM '+('apparent edge measurement' if branch=='boundaries' else 'reference-based recognition')
+    subject = 'lung TEM '+dict(boundaries='apparent edge measurement',references='reference-based recognition',
+                               interruptions='directional recovery of marked omissions against intensity alone')[branch]
     report = refinement_cycle.review(cycle,folder,dict(parent=name),item,subject=subject)
     fusion_cycle.confirm_turn(state,'research-'+name,report)
     entry.update(action=report['review']['action'],report=digest(report))

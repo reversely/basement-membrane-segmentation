@@ -41,8 +41,13 @@ replayed all 14 jobs. Every region has bounded marked misses in training
 and evaluation on both grids. T28 had 50 on the original grid and 47
 on overlap. The [independent reassessment](../progress/cycles/omission-check/assessment.json)
 resolved the apparent missing assignment. All 15 trained models retained
-the signed weights. A new directional comparison must distinguish
-intensity effects from the additional evidence supplied by tangents.
+the signed weights. The [independent admission](../progress/cycles/late-correction/interruptions/assignment.json)
+at 19:39 UTC accepted the [directional comparison](../progress/threads/five-directional-gaps.md).
+The controller reserved one scalar fit per excluded region, then queued
+the work at the three-run limit. Unchanged averaging and intensity alone
+are both required controls. The two interventions share the same number
+of selected pixels. A longer or equal mean omission length fails the
+claim even if Dice rises. No gain from the correction has been measured.
 
 The [recognition study](../progress/maps/reference-recognition.md) follows
 precision gains accompanied by losses in recall and route preference in
@@ -97,7 +102,9 @@ at 15:58 UTC. Two ranking assessments followed smoothing. The first
 grid-shift assessment finished at 16:35 UTC. Local and global brightness
 cost measurements followed. The controller completed T01 confirmation and
 started T24 benchmarks by 17:04 UTC. T24 entered adaptive sampling cost
-measurements by 17:30 UTC. The outer comparison remains sealed.
+measurements by 17:30 UTC. The T28 sampling assessment finished at
+19:24 UTC. The controller selected smoothing. The outer comparison
+remains sealed.
 The [current reserve](../progress/maps/study-timing.md) is 145 protected
 fits, 10.19 elapsed hours, 9.39 CPU hours and 60.12 GB. The figure excludes
 adaptive experiments and is a projection. No outer score has been released.

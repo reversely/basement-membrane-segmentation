@@ -7,6 +7,14 @@ from . import boundary, evidence_design as design, evidence_cycle
 
 
 def statement(q):
+    if q['branch']=='interruptions':
+        prior = q['proposed']
+        counts = q['counts'][q['target']]['evaluation']
+        lines = ['All five exclusion folds have bounded marked omissions in training and evaluation on both grids.',
+                 q['target']+' · '+', '.join(str(n)+' on '+grid for grid,n in counts.items())+'.',
+                 'The signed routing audit recovered both unchanged heads. No examples changed weights.',
+                 'Each training fold sets one physical rule and fits one shared strength.']
+        return 'Opposing endpoints and native contrast',prior['prediction'],prior['control'],lines
     if q['branch']=='boundaries':
         effects = [f"{name} · at matched recall, direction versus shuffle changed Dice by "
                    f"{points(v['dice'])} and contrast error by {v['error']:+.3f} grey levels."
@@ -101,15 +109,58 @@ def measured_reference(t,reg,r):
     return [recovery+failed,*lines]
 
 
+def measured_interruptions(t,reg,r):
+    from . import interruption_assessment, interruption_trial
+    order = [f for fold in reg['inputs'].values() for f in fold['test']]
+    summary = interruption_assessment.summarize(r['evaluations'],order)
+    trained = {g:dict(fit=row,policy=r['policies'][g],proposals=r['training_proposals'][g],
+                      calibration={k:v['calibration'][g] for k,v in summary['grids'].items()})
+               for g,row in r['fits'].items()}
+    if (summary!=r['summary'] or r['prediction_met']!=summary['prediction_met']
+            or interruption_trial.require_seal(trained,r['predictions'])!=r['barrier']
+            or r['proposals']!={f:v['proposals'] for f,v in r['predictions'].items()}):
+        raise ValueError('The exclusion scores or paired-area barrier did not reproduce')
+    for f,rows in r['evaluations'].items():
+        for grid,row in rows.items():
+            if row['products']!=r['predictions'][f]['products'][grid]:
+                raise ValueError('The public score used a different prediction product')
+    packet = interruption_assessment.evidence(summary)
+    lines,rows = [],[]
+    for grid in ('original','overlap'):
+        for rival in ('intensity','late'):
+            control = grid+'-'+rival
+            stats = summary['grids'][grid]['comparisons'][control]
+            note = packet['grids'][grid]['controls'][rival]
+            t['effects'].append(dict(name='Direction vs '+rival,scope='Five regions · '+grid.capitalize(),
+                                     trial=t['id'],run=t['id'],evidence='results.json',
+                                     diagnostic=stats['metrics'],**stats['estimate']))
+            lines.append(grid.capitalize()+' vs '+rival+' · '+note['display']+
+                         f" ({note['relative_dice']:+.4%} relative Dice).")
+            for g,omission in note['regions_nm'].items():
+                rows.append([grid,rival,g,points(note['regional_dice'][g]),f'{omission:+.3f}',
+                             f"{note['without_nm'][g]:+.3f}"])
+    n = len(summary['failed'])
+    decision = f'{n} conditions failed. ' if n else 'All registered conditions passed. '
+    lines.append(decision+'Marked omissions do not establish anatomical continuity.')
+    if n:
+        lines.append('Failed conditions · '+', '.join(summary['failed']))
+    t.update(status='Supported' if r['prediction_met'] else 'Discard',decision=decision+lines[3],
+             observations=dict(run=t['id'],source='experiments/'+t['id']+'/results.json',rows=rows,
+                    columns=['Grid','Control','Region','Dice Δ','Omission Δ (nm)','Mean without region (nm)'],
+                    note='Each omission difference must be negative. Ties fail. Keep the unchanged and equal-area controls separate.'))
+    return lines
+
+
 def attach(root,program,topics,by_area,append):
     if program['plan']['policy'].get('kind')!=design.KIND:
         return False
-    plan,branch,spec = design.specification(root)
+    controller = evidence_cycle.definition(program['plan'])
+    plan,branch,spec = controller.specification(root)
     folder = root/branch
     if not (folder/'screening.json').is_file():
         return True
     screen = read(folder/'screening.json')
-    q = design.question(root)
+    q = controller.question(root)
     name = spec['trial']
     if screen['question']!=q or name in topics:
         raise ValueError('Different trigger or duplicate study')
@@ -146,7 +197,7 @@ def attach(root,program,topics,by_area,append):
     receipt = records['registration'] = read(folder/'registration.json')
     path = PUBLIC/name
     reg = read(path/'registration.json')
-    d = design.authorized(root)
+    d = controller.authorized(root)
     if (receipt['registration']!=digest(reg) or receipt['assignment']!=digest(item)
             or receipt['name']!=name or d!=reg['design'] or d!=read(path/'design.json')
             or reg['protocol']!=source(path/'protocol.md')):
@@ -159,10 +210,12 @@ def attach(root,program,topics,by_area,append):
     if not release:
         return True
     t['outcome'] = release
-    measure = measured_boundary if branch=='boundaries' else measured_reference
+    measure = dict(boundaries=measured_boundary,references=measured_reference,interruptions=measured_interruptions)[branch]
     lines = measure(t,reg,release['results'])
     cost = release['cost']
-    lines.append(f"{cost['elapsed_seconds']/60:.1f} minutes across {cost['attempts']} attempts. No new fits.")
+    fits = d['limits']['max_fits']
+    training = f'{fits} training-only strengths.' if fits else 'No new fits.'
+    lines.append(f"{cost['elapsed_seconds']/60:.1f} minutes across {cost['attempts']} attempts. "+training)
     append(release['completed'],'Measured result',t['title'],tags,[name],lines,name+'-result',path/'results.json')
     if not (folder/'interpretation.json').is_file():
         return True

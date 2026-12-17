@@ -30,6 +30,31 @@ all epoch permutations on both systems. The Windows wheel that produced
 the signed initialization must reproduce it exactly. A foreign wheel
 must fail the parent runtime check before any byte replay.
 
+## Inspect the registered interruption comparison
+
+The [study](../progress/cycles/late-correction/protocol.md) follows the
+[assignment review](../progress/cycles/omission-check/assessment.json).
+The shared supervisor handles admission, reservation of five training
+fits, dispatch and reassessment. A capacity wait is visible in the
+overview queue. Avoid dispatching another copy. The stages contain five
+strength fits, nine field predictions and eighteen grid assessments.
+The entire set of field predictions must be committed before opening
+the held drawings for assessment.
+
+```powershell
+.\interplane.cmd submit test -q -rs tests/test_interruption_design.py tests/test_directional_gaps.py tests/test_interruption_fit.py tests/test_interruption_assessment.py
+.\interplane.cmd submit trial --id five-directional-gaps replay
+```
+
+Use the second command after publication. Each prediction directory
+holds two compressed evidence files and six score and proposal pairs.
+The evidence files contain predicted tips, local chords, profile
+measurements, exclusions and both selections. The published record
+retains their hashes, fit curve identity, calibration residuals, a
+common prediction digest and the evaluation receipt for each field
+and grid. Revisit the [research map](../progress/maps/directional-gaps.md)
+before interpreting a bounded mark as evidence of an anatomical gap.
+
 ## Validate reference and profile inputs
 
 Use the attached desk. The first command checks training exclusions,

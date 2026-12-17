@@ -1,0 +1,48 @@
+{
+  "operator": "directional-gaps",
+  "cycle": "late-correction",
+  "branch": "interruptions",
+  "assignment": "703fd1e010d0c44e77d1221ff1d40047c169d1ebb6054286f86f6ad7c1df9ea6",
+  "screening": "b596bab30d89249509b0b981c4d174c9c1c57921b420536651d758544d9b8d3c",
+  "area": "representation",
+  "proposal": "five-directional-gaps",
+  "primary": "directional",
+  "controls": [
+    "late",
+    "intensity"
+  ],
+  "arms": [
+    "late",
+    "directional",
+    "intensity"
+  ],
+  "grids": [
+    "original",
+    "overlap"
+  ],
+  "limits": {
+    "max_attempts": 2,
+    "max_fits": 5,
+    "max_cpu_hours": 12,
+    "max_seconds": 14400,
+    "max_gb": 8
+  },
+  "fits": 5,
+  "target": "T28",
+  "inputs": {
+    "assessment": "49ff00160f2e2a6cf92744e6689de282e0bcff226ecd7e93302bc8b0964ed037",
+    "review": "5210e005676f66f21f1b44b49b0b62536251dac4f3b00eb08a1c9eb300e7254c",
+    "inputs": "a4b1df4fe8d59e3d9923098c774811dab2f98726eeed4fdfa6c026092e63d313",
+    "evidence": "Reconstruct the missing assignment record wherever needed to reproduce the frozen inputs."
+  },
+  "source_trial": "five-split-depth",
+  "panel": "c48f6ad2f58b724a6262a6da0f94bdf18c2e38599f6c86e3cf0352cf9ee06dd2",
+  "outcome": "7673fe15641eb3a4642fa50713bb462ce75c0367db303a73a1bc4976cc5900cb",
+  "inventory": "late-gap-inventory",
+  "registration": "cd4bd9b211499b95370aa490feaccb4f61e426f18385e0e23e61432961dd00c0",
+  "result": "b06b55c25735c09b8c5bfad698ab87058472b4342e91938f22dbb18d08f8b5c6",
+  "assessment": "49ff00160f2e2a6cf92744e6689de282e0bcff226ecd7e93302bc8b0964ed037",
+  "study": "overlap01",
+  "search": "all",
+  "seed_offset": 0
+}

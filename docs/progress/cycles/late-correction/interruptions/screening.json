@@ -1,0 +1,91 @@
+{
+  "question": {
+    "name": "five-directional-gaps",
+    "branch": "interruptions",
+    "source_trial": "five-split-depth",
+    "panel": "c48f6ad2f58b724a6262a6da0f94bdf18c2e38599f6c86e3cf0352cf9ee06dd2",
+    "outcome": "7673fe15641eb3a4642fa50713bb462ce75c0367db303a73a1bc4976cc5900cb",
+    "inventory": "late-gap-inventory",
+    "registration": "cd4bd9b211499b95370aa490feaccb4f61e426f18385e0e23e61432961dd00c0",
+    "result": "b06b55c25735c09b8c5bfad698ab87058472b4342e91938f22dbb18d08f8b5c6",
+    "assessment": "49ff00160f2e2a6cf92744e6689de282e0bcff226ecd7e93302bc8b0964ed037",
+    "assignment": "b51ba86c6e8a43be68ddbece35d77b5c2646c1eaa25002bb8e32458ed9034946",
+    "eligible": true,
+    "target": "T28",
+    "proposed": {
+      "prediction": "Directional correction will reduce mean regional drawn omission and T28 omission on both grids while preserving overlap Dice and evaluation recall at matched training recall. Gains should concentrate in marked gaps with aligned endpoints.",
+      "change": "Keep the signed masks and frozen constant late ensemble. Identify short interruptions between predicted endpoints. Within each gap, increase foreground scores only where opposing endpoint tangents agree with the connecting direction and the clean image supports a continuous intensity profile. Fit one correction strength on training drawings. Freeze gap length, tangent window and intensity criterion using training data before evaluation. Do not refit depth mixing or repeat the split.",
+      "control": "Compare paired results against unchanged late averaging and an otherwise identical intensity-only correction with the same training-selected pixel budget. Use identical frozen predictions, masks and physical distances on both grids. Calibrate each arm exclusively on training drawings under the registered operating rule and separately match training recall within 0.000001. Report all five regions and leave-one-region-out omission differences.",
+      "reject_if": "Close if, against either control on either grid, candidate-minus-control mean regional omission or T28 omission is ≥0 nm, overlap Dice is <0 difference, or matched-training-recall evaluation recall is <0 difference. Also close if any leave-one-region-out mean omission difference is ≥0 nm. No post hoc reversal or threshold rescue.",
+      "prerequisites": "Verify frozen prediction provenance, training/evaluation separation, drawing registration, physical pixel scales and signed masks. Reconstruct the missing assignment record wherever needed to reproduce the frozen inputs. Confirm that marked internal gaps exist in training and evaluation, including T28, before fitting. Defer if these checks fail. Independent complete tracing with adjudicated junctions is required for subsequent connectivity or efficacy claims."
+    },
+    "prior": {
+      "action": "investigate",
+      "source": "verified",
+      "finding": "The supplied audit resolves the assignment concern. All fifteen routed fits retained their recorded parent weights. Both original classifier state hashes are recorded per fold. Late averaging uses the two parent logits before thresholding. No reassignment or reconstruction is needed. The audit confirms frozen provenance, separated training and evaluation, calibration, registered drawings, physical scales and signed masks. Distinct bounded marked omissions occur in every fold and partition on both grids. T28 has 50 original and 47 overlap held spans, with training coverage confirmed. The acquired images and drawings support investigating intensity profiles, training-only correction and calibration. The controls are derivable from the frozen inputs.",
+      "counterexample": "Intensity alone may explain any improvement. Constant late averaging already beat the split by 0.00531 Dice and 0.03230 precision. T28 lost 308.82 nm despite improved precision, matched-recall Dice fell 0.03168, and reversed assignment slightly improved Dice. Late averaging itself increased mean longest omission by 71.34 nm versus the middle readout. None establishes a directional advantage.",
+      "limitation": "The inventory establishes eligibility only. Bounded marked omissions need not be short, directionally aligned, intensity-supported or anatomically continuous. They provide no evidence of a real anatomical interruption. The nine reused drawings cannot establish independent efficacy, connectivity, false-bridge rates or noise robustness.",
+      "next": "Register a separate controlled protocol for the exact proposed correction. The completed audit authorizes no fit. Preserve frozen inputs, training-only parameter selection and calibration, unchanged late averaging and the equal-budget intensity-only control. Match training recall within 0.000001. Against either control on either grid, close for nonnegative mean regional, T28 or any leave-one-region-out omission difference, negative overlap Dice difference or negative matched-training-recall evaluation recall difference. Preserve every failure without threshold rescue."
+    },
+    "evidence": "ba0152e0f5af460c8dd00899542168c6eed963235d00957e0cea201a60a859a8",
+    "counts": {
+      "T01": {
+        "training": {
+          "original": 83,
+          "overlap": 91
+        },
+        "evaluation": {
+          "original": 118,
+          "overlap": 129
+        }
+      },
+      "T24": {
+        "training": {
+          "original": 252,
+          "overlap": 221
+        },
+        "evaluation": {
+          "original": 31,
+          "overlap": 20
+        }
+      },
+      "T28": {
+        "training": {
+          "original": 257,
+          "overlap": 227
+        },
+        "evaluation": {
+          "original": 50,
+          "overlap": 47
+        }
+      },
+      "T32": {
+        "training": {
+          "original": 167,
+          "overlap": 158
+        },
+        "evaluation": {
+          "original": 43,
+          "overlap": 38
+        }
+      },
+      "T40": {
+        "training": {
+          "original": 226,
+          "overlap": 193
+        },
+        "evaluation": {
+          "original": 51,
+          "overlap": 49
+        }
+      }
+    },
+    "plan": "014b1d589eb9bf7b7026ec44b15516af342f6546d931fce659e18b63d84059d9",
+    "protocol": "af24d1517eea2c817e337095176c9bfba2b6017d01f2826677a372124ec615cb",
+    "method": "360a1c252375bb050066bbbc769f886c8c3c566e0a1a49b9f5d7e71545fc51bb",
+    "study": "overlap01",
+    "search": "all",
+    "seed_offset": 0
+  },
+  "completed": "2026-12-17T19:39:32.755264+00:00"
+}

@@ -2940,3 +2940,45 @@ Registration · [five-depth-pairing](../threads/five-depth-pairing.md) · [five-
 500 training cutoffs and 900 sealed planes.
 
 The original schedule contributes no estimate. All outer groups must finish before scoring.
+
+<a id="five-directional-gaps-screening"></a>
+
+## 2026-12-17 · 19:39 UTC | Do opposing tips recover more marked membrane than intensity alone?
+
+Evidence review · [five-directional-gaps](../threads/five-directional-gaps.md) · [five-split-depth](../threads/five-split-depth.md) · [late-gap-inventory](../threads/late-gap-inventory.md) · [Source](../cycles/late-correction/interruptions/screening.json)
+
+All five exclusion folds have bounded marked omissions in training and evaluation on both grids.
+
+T28 · 50 on original, 47 on overlap.
+
+The signed routing audit recovered both unchanged heads. No examples changed weights.
+
+Each training fold sets one physical rule and fits one shared strength.
+
+<a id="five-directional-gaps-assignment"></a>
+
+## 2026-12-17 · 19:39 UTC | Assess Do opposing tips recover more marked membrane than intensity alone?
+
+Investigator · [five-directional-gaps](../threads/five-directional-gaps.md) · [five-split-depth](../threads/five-split-depth.md) · [late-gap-inventory](../threads/late-gap-inventory.md) · [Source](../cycles/late-correction/interruptions/assignment.json)
+
+Admit the controlled exploratory comparison. Endpoint direction adds a distinct test beyond depth mixing and native contrast. Late averaging reached 52.30% overlap Dice, gaining 3.497 percentage points over the middle head while increasing mean longest omission by 71.34 nm. T28 lost 396.44 nm on the original grid and 174.80 nm on overlap. T32 and T40 also lost extent on both grids. The audit resolved assignment provenance and confirmed registered inputs, training separation and bounded misses throughout, including 50/47 held T28 spans. Frozen late averaging and equal-budget intensity-only correction adequately control the comparison. Preserve the shared training-only increment, calibration and prediction lock.
+
+Opposing aligned tips will preferentially recover marked internal gaps beyond intensity alone, strictly shortening mean regional, T28 and every leave-one-region-out mean longest omission against both controls on both grids, while preserving overlap Dice and matched-training-recall held recall.
+
+Intensity alone may select the same useful pixels. The earlier split lost 308.82 nm on T28 despite improved precision, and matched-recall Dice fell 0.03168. Late averaging beat the split by 0.00531 Dice and 0.03230 precision, while reversed assignment slightly improved Dice. A dark straight chord can also join unrelated fragments while missing a curved marked chain.
+
+Close on any training recall residual above 0.000001 in absolute value, any nonnegative candidate-minus-control omission difference for the mean, T28 or any leave-one-region-out mean on either grid, any negative held recall difference at matched training recall on either grid, or any negative overlap Dice difference against either control. Retain terminal and whole-chain misses, null interventions and all failures without threshold rescue.
+
+The inventory establishes bounded marked misses without establishing directional support or recoverability. Nine reused acquisitions across five regions permit exploratory comparison only. They cannot establish generalization, true anatomical boundaries, connectivity, false-bridge rates or acquisition robustness. No directional gain has yet been measured.
+
+<a id="five-directional-gaps-registration"></a>
+
+## 2026-12-17 · 19:39 UTC | Opposing endpoints and native contrast
+
+Registration · [five-directional-gaps](../threads/five-directional-gaps.md) · [five-split-depth](../threads/five-split-depth.md) · [late-gap-inventory](../threads/late-gap-inventory.md) · [Source](../cycles/late-correction/interruptions/registration.json)
+
+Opposing aligned tips will preferentially recover marked internal gaps beyond intensity alone, strictly shortening mean regional, T28 and every leave-one-region-out mean longest omission against both controls on both grids, while preserving overlap Dice and matched-training-recall held recall.
+
+Compare paired results against unchanged late averaging and an otherwise identical intensity-only correction with the same training-selected pixel budget. Use identical frozen predictions, masks and physical distances on both grids. Calibrate each arm exclusively on training drawings under the registered operating rule and separately match training recall within 0.000001. Report all five regions and leave-one-region-out omission differences.
+
+Close on any training recall residual above 0.000001 in absolute value, any nonnegative candidate-minus-control omission difference for the mean, T28 or any leave-one-region-out mean on either grid, any negative held recall difference at matched training recall on either grid, or any negative overlap Dice difference against either control. Retain terminal and whole-chain misses, null interventions and all failures without threshold rescue.

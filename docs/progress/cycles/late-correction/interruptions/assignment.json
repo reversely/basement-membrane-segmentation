@@ -1,0 +1,23 @@
+{
+  "response_digest": "0d076c0aaf9e4f09c5701957376e524253a9f4d6bd351ea609b07b2ef8504067",
+  "turn": "67ddcfdadba10e31bb2a269b80128f00efe20d9023ca11f4eec55906ab2140bc",
+  "usage": {
+    "input_tokens": 15153,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 442,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T19:39:45.241304+00:00",
+  "screening": "b596bab30d89249509b0b981c4d174c9c1c57921b420536651d758544d9b8d3c",
+  "review": {
+    "action": "compare",
+    "fit": "exact",
+    "data": "available",
+    "reason": "Admit the controlled exploratory comparison. Endpoint direction adds a distinct test beyond depth mixing and native contrast. Late averaging reached 52.30% overlap Dice, gaining 3.497 percentage points over the middle head while increasing mean longest omission by 71.34 nm. T28 lost 396.44 nm on the original grid and 174.80 nm on overlap. T32 and T40 also lost extent on both grids. The audit resolved assignment provenance and confirmed registered inputs, training separation and bounded misses throughout, including 50/47 held T28 spans. Frozen late averaging and equal-budget intensity-only correction adequately control the comparison. Preserve the shared training-only increment, calibration and prediction lock.",
+    "prediction": "Opposing aligned tips will preferentially recover marked internal gaps beyond intensity alone, strictly shortening mean regional, T28 and every leave-one-region-out mean longest omission against both controls on both grids, while preserving overlap Dice and matched-training-recall held recall.",
+    "counterexample": "Intensity alone may select the same useful pixels. The earlier split lost 308.82 nm on T28 despite improved precision, and matched-recall Dice fell 0.03168. Late averaging beat the split by 0.00531 Dice and 0.03230 precision, while reversed assignment slightly improved Dice. A dark straight chord can also join unrelated fragments while missing a curved marked chain.",
+    "falsifier": "Close on any training recall residual above 0.000001 in absolute value, any nonnegative candidate-minus-control omission difference for the mean, T28 or any leave-one-region-out mean on either grid, any negative held recall difference at matched training recall on either grid, or any negative overlap Dice difference against either control. Retain terminal and whole-chain misses, null interventions and all failures without threshold rescue.",
+    "limitation": "The inventory establishes bounded marked misses without establishing directional support or recoverability. Nine reused acquisitions across five regions permit exploratory comparison only. They cannot establish generalization, true anatomical boundaries, connectivity, false-bridge rates or acquisition robustness. No directional gain has yet been measured."
+  }
+}

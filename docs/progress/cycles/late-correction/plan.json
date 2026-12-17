@@ -1,0 +1,56 @@
+{
+  "id": "late-correction",
+  "purpose": "Do opposing tips recover more marked membrane than intensity alone?",
+  "seeds": [
+    "five-split-depth",
+    "late-gap-inventory"
+  ],
+  "policy": {
+    "kind": "paired-evidence",
+    "predecessor": "model-investigations",
+    "experiments": {
+      "interruptions": {
+        "trial": "five-directional-gaps",
+        "operator": "directional-gaps",
+        "area": "representation",
+        "title": "Do opposing tips recover more marked membrane than intensity alone?",
+        "evidence": "directional-gaps.md",
+        "primary": "directional",
+        "controls": [
+          "late",
+          "intensity"
+        ],
+        "resolution": {
+          "assessment": "49ff00160f2e2a6cf92744e6689de282e0bcff226ecd7e93302bc8b0964ed037",
+          "review": "5210e005676f66f21f1b44b49b0b62536251dac4f3b00eb08a1c9eb300e7254c",
+          "inputs": "a4b1df4fe8d59e3d9923098c774811dab2f98726eeed4fdfa6c026092e63d313",
+          "evidence": "Reconstruct the missing assignment record wherever needed to reproduce the frozen inputs."
+        },
+        "limits": {
+          "max_attempts": 2,
+          "max_fits": 5,
+          "max_cpu_hours": 12,
+          "max_seconds": 14400,
+          "max_gb": 8
+        }
+      }
+    }
+  },
+  "limits": {
+    "active_investigators": 1,
+    "active_trials": 3,
+    "turns": 6,
+    "attempts_per_review": 2,
+    "max_output_tokens": 3500,
+    "max_input_tokens": 24000,
+    "max_response_chars": 14500,
+    "turn_seconds": 240,
+    "output_tokens": 21000,
+    "input_tokens": 144000,
+    "max_seconds": 86400,
+    "searches": 2,
+    "hits_per_search": 6,
+    "dispatch_attempts": 2,
+    "additional_fits": 5
+  }
+}

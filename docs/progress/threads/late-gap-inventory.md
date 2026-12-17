@@ -65,6 +65,25 @@ Internal omissions were verified in both partitions on both grids.
 
 The supplied audit resolves the assignment concern. All fifteen routed fits retained their recorded parent weights. Both original classifier state hashes are recorded per fold. Late averaging uses the two parent logits before thresholding. No reassignment or reconstruction is needed. The audit confirms frozen provenance, separated training and evaluation, calibration, registered drawings, physical scales and signed masks. Distinct bounded marked omissions occur in every fold and partition on both grids. T28 has 50 original and 47 overlap held spans, with training coverage confirmed. The acquired images and drawings support investigating intensity profiles, training-only correction and calibration. The controls are derivable from the frozen inputs.
 
+### Do opposing tips recover more marked membrane than intensity alone?
+
+2026-12-17 · 19:39 UTC · Evidence review · [Full entry](../cycles/journal.md#five-directional-gaps-screening)
+
+All five exclusion folds have bounded marked omissions in training and evaluation on both grids.
+
+### Assess Do opposing tips recover more marked membrane than intensity alone?
+
+2026-12-17 · 19:39 UTC · Investigator · [Full entry](../cycles/journal.md#five-directional-gaps-assignment)
+
+Admit the controlled exploratory comparison. Endpoint direction adds a distinct test beyond depth mixing and native contrast. Late averaging reached 52.30% overlap Dice, gaining 3.497 percentage points over the middle head while increasing mean longest omission by 71.34 nm. T28 lost 396.44 nm on the original grid and 174.80 nm on overlap. T32 and T40 also lost extent on both grids. The audit resolved assignment provenance and confirmed registered inputs, training separation and bounded misses throughout, including 50/47 held T28 spans. Frozen late averaging and equal-budget intensity-only correction adequately control the comparison. Preserve the shared training-only increment, calibration and prediction lock.
+
+### Opposing endpoints and native contrast
+
+2026-12-17 · 19:39 UTC · Registration · [Full entry](../cycles/journal.md#five-directional-gaps-registration)
+
+Opposing aligned tips will preferentially recover marked internal gaps beyond intensity alone, strictly shortening mean regional, T28 and every leave-one-region-out mean longest omission against both controls on both grids, while preserving overlap Dice and matched-training-recall held recall.
+
 ## Related questions
 
 - [Can one head use two depths without losing T40?](five-split-depth.md)
+- [Do opposing tips recover more marked membrane than intensity alone?](five-directional-gaps.md)
