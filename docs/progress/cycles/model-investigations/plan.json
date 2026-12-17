@@ -1,0 +1,45 @@
+{
+  "id": "model-investigations",
+  "purpose": "Improve segmentation on held-out development regions while preserving measurable tissue courses and useful review sites.",
+  "seeds": [
+    "course-weighting",
+    "example-selection",
+    "nonlinear-head",
+    "encoder-depth",
+    "encoder-alignment"
+  ],
+  "policy": {
+    "replicate": [
+      "course",
+      "examples",
+      "head",
+      "depth",
+      "intensity"
+    ],
+    "cross": [
+      [
+        "course",
+        "examples"
+      ]
+    ],
+    "second_draw": 10000,
+    "stop_after_confirmation": true
+  },
+  "limits": {
+    "active_investigators": 1,
+    "active_trials": 3,
+    "turns": 28,
+    "attempts_per_review": 2,
+    "max_output_tokens": 2500,
+    "max_input_tokens": 18000,
+    "max_response_chars": 9000,
+    "turn_seconds": 160,
+    "output_tokens": 45000,
+    "input_tokens": 390000,
+    "additional_fits": 96,
+    "max_seconds": 43200,
+    "searches": 10,
+    "hits_per_search": 8,
+    "dispatch_attempts": 2
+  }
+}

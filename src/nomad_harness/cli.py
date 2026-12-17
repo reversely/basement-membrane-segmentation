@@ -122,6 +122,9 @@ def main():
     trial = sub.add_parser("trial",help="Run a registered exploratory comparison through all matched stages")
     trial.add_argument("--id", required=True)
     trial.add_argument("action",choices=("register","execute","replay"))
+    cycle = sub.add_parser("cycle",help="Review sealed comparisons and supervise the registered research queue")
+    cycle.add_argument("--id",required=True)
+    cycle.add_argument("action",choices=("review","run","status"))
     brief = sub.add_parser("research-brief", help="Prepare a bounded area review for a literature worker")
     brief.add_argument("--thread",required=True)
     brief.add_argument("--round",required=True)
@@ -240,10 +243,16 @@ def main():
     if args.command == "diagnose":
         from .diagnose import execute
         return execute(args.id,args.action)
+    if args.command == "cycle":
+        from .cycle import run
+        return run(args.id,args.action)
     if args.command == "trial":
         from .trial_control import PUBLIC,read,slug
-        operator = read(PUBLIC/slug(args.id)/'design.json')['operator']
-        if operator=='contributors':
+        design = read(PUBLIC/slug(args.id)/'design.json')
+        operator = design['operator']
+        if 'repeat_of' in design:
+            from .repeat_trial import run as controlled
+        elif operator=='contributors':
             from .edge_trial import run as controlled
         elif operator in ('intensity','course'):
             from .fit_trial import run as controlled

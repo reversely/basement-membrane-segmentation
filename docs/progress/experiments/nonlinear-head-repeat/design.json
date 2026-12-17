@@ -1,0 +1,23 @@
+{
+  "proposal": "nonlinear-head-repeat",
+  "area": "classifier",
+  "operator": "head",
+  "study": "inner01",
+  "search": "T28",
+  "parent": "W+E",
+  "seed_offset": 10000,
+  "arms": [
+    "identity",
+    "tanh"
+  ],
+  "limits": {
+    "max_fits": 8,
+    "max_cpu_hours": 4,
+    "max_seconds": 7200,
+    "max_gb": 8,
+    "max_attempts": 2
+  },
+  "repeat_of": "nonlinear-head",
+  "decision": "836be2667aa7b2bc4643895192c7e2d047ab2f440105cf32380d3bcd06af2b92",
+  "cycle": "model-investigations"
+}

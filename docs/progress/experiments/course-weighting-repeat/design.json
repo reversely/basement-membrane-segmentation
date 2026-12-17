@@ -1,0 +1,23 @@
+{
+  "proposal": "course-weighting-repeat",
+  "area": "morphology",
+  "operator": "course",
+  "study": "inner01",
+  "search": "T28",
+  "parent": "W+E",
+  "seed_offset": 10000,
+  "arms": [
+    "permuted",
+    "course"
+  ],
+  "limits": {
+    "max_fits": 8,
+    "max_cpu_hours": 4,
+    "max_seconds": 7200,
+    "max_gb": 8,
+    "max_attempts": 2
+  },
+  "repeat_of": "course-weighting",
+  "decision": "6702b25420f2af6942e98bb9f77c1f149618913b6c55e08f21cb65f6dd59ca10",
+  "cycle": "model-investigations"
+}

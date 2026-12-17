@@ -1,0 +1,162 @@
+"""Controller transitions from completed decisions to matched, finite jobs."""
+import time
+
+from . import desk, repeat_trial, score_review
+from .cycle import pin
+from .trial_control import PUBLIC, digest, read, slug
+
+
+def freeze_text(path,body):
+    if path.exists():
+        if path.read_text(encoding='utf-8')!=body:
+            raise ValueError('Registered text changed '+str(path))
+    else:
+        with path.open('x',encoding='utf-8',newline='\n') as f:
+            f.write(body)
+
+
+def decision(cycle,parent):
+    result = read(cycle.public/'decisions'/(parent+'.json'))
+    plan,measured = score_review.outcome(parent)
+    if (cycle.state['decisions'][parent]!=digest(result) or result['trial']!=parent
+            or result['controller']!=cycle.identity or result['registration']!=digest(plan)
+            or result['outcome']!=measured['result_digest']):
+        raise ValueError('Unbound successor decision for '+parent)
+    packet,pointers = score_review.packet(parent,result['history'],result['options'])
+    verified = score_review.validate(packet,pointers,result['decision'])
+    if verified!=result['evidence']:
+        raise ValueError('Changed investigator evidence')
+    return result
+
+
+def repeat(cycle,parent,record):
+    previous,prior = score_review.outcome(parent)
+    d = previous['design']
+    policy = cycle.plan['policy']
+    if (not prior['results']['prediction_met'] or d['seed_offset'] or d['operator'] not in policy['replicate']):
+        raise ValueError('The comparison is ineligible for a repeat')
+    name = slug(parent+'-repeat')
+    design = dict(d,proposal=name,repeat_of=parent,decision=digest(record),
+                  seed_offset=policy['second_draw'],cycle=cycle.name)
+    fits = design['limits']['max_fits']
+    if cycle.used['fits']+fits>cycle.limits['additional_fits']:
+        raise RuntimeError('Insufficient remaining fits to cover both arms')
+    folder = PUBLIC/name
+    pin(folder/'design.json',design)
+    text = (PUBLIC/parent/'protocol.md').read_text(encoding='utf-8')
+    # Preserve the original as an immutable source. Name exactly the authorized difference.
+    lines = ['# Independent training draw for '+parent,'',
+             f"[Original protocol](../{parent}/protocol.md) · [Original scores](../{parent}/results.json) · "
+             f"[Decision](../../cycles/{cycle.name}/decisions/{parent}.json)",'',
+             '## Why repeat it?','',record['decision']['rationale'],'',
+             '## Locked comparison','',
+             f"Apply the original design to the same images, excluding {d['search']}. "
+             f"Change only the training-coordinate draw to the numeric field seed plus {design['seed_offset']}. "
+             'Use the corresponding archived parent maps and cutoffs. Recompute training-dependent weights '
+             'on those rows. Keep the same rules for calibration, validation, averaging and acceptance. '
+             'The new draw measures sensitivity to training coordinates on already studied fields.','',
+             '## What to inspect','',record['decision']['next_experiment'],'',
+             '## Decision criterion','',score_review.reading(previous)[0]['reject'],'',
+             'The original registered endpoints and controls decide support. Field-level observations '
+             'explain a failure or motivate another study. They cannot change that decision.','',
+             'Original protocol digest '+previous['protocol']+'.','']
+    if digest(text)!=previous['protocol']:
+        raise ValueError('Changed parent protocol')
+    freeze_text(folder/'protocol.md','\n'.join(lines))
+    repeat_trial.run(name,'register')
+    return name,fits
+
+
+def enqueue_successor(cycle,parent):
+    record = decision(cycle,parent)
+    action = record['decision']['action']
+    if action=='replicate':
+        name,fits = repeat(cycle,parent,record)
+    elif action=='research':
+        from .cycle_literature import investigate
+        name,fits = investigate(cycle,parent,record)
+    elif action=='close':
+        name,fits = None,0
+    else:
+        raise ValueError('No registered successor transition')
+    if name:
+        if name in cycle.state['trials']:
+            raise ValueError('Duplicate successor '+name)
+        cycle.state['trials'][name] = digest(read(PUBLIC/name/'registration.json'))
+        cycle.used['fits'] += fits
+    cycle.state['successors'][parent] = name
+    cycle.log('transition',parent=parent,action=action,successor=name,additional_fits=fits)
+
+
+def active_trials():
+    return {r['trial_id'] for r in desk.command_history()
+            if r.get('trial_id') and r['status'] in ('running','starting')}
+
+
+def dispatch(cycle,running):
+    room = cycle.limits['active_trials']-len(running)
+    if room<=0:
+        return
+    state = cycle.state
+    for name in list(state['trials']):
+        if (name in state['errors'] or name in running or (PUBLIC/name/'results.json').exists()
+                or name in state['decisions']):
+            continue
+        if state['trials'][name]!=digest(read(PUBLIC/name/'registration.json')):
+            raise ValueError('Changed pending registration for '+name)
+        attempts = state['dispatches'].get(name,0)
+        if attempts>=cycle.limits['dispatch_attempts']:
+            state['errors'][name] = 'Numeric dispatch allowance exhausted'
+            cycle.log('blocked trial',trial=name)
+            continue
+        state['dispatches'][name] = attempts+1
+        cycle.log('dispatch',trial=name,attempt=attempts+1)
+        if desk.dispatch(['trial','--id',name,'execute'],wait=False):
+            cycle.log('trial command failed',trial=name)
+            continue
+        room -= 1
+        if room==0:
+            return
+
+
+def advance(cycle):
+    state = cycle.state
+    state.setdefault('successors',{})
+    state.pop('agent',None)
+    idle = None
+    while cycle.limits_ok():
+        if (cycle.local/'pause').exists():
+            cycle.status('paused')
+            return
+        for name in list(state['decisions']):
+            if name in state['successors'] or name in state['errors']:
+                continue
+            try:
+                enqueue_successor(cycle,name)
+            except Exception as error:
+                state['errors'][name] = str(error)[:600]
+                cycle.log('blocked transition',trial=name,reason=state['errors'][name])
+        running = active_trials()
+        dispatch(cycle,running)
+        ready = cycle.ready()
+        if ready:
+            name = ready[0]
+            try:
+                cycle.review(name)
+            except Exception as error:
+                attempts = len(state['attempts'].get('evaluate-'+name,[]))
+                if not attempts or attempts>=cycle.limits['attempts_per_review']:
+                    state['errors'][name] = str(error)[:600]
+                    cycle.log('blocked investigation',trial=name,reason=state['errors'][name])
+                else:
+                    cycle.log('review needs another attempt',trial=name,reason=str(error)[:500])
+            continue
+        pending = sorted(set(state['trials'])-state['errors'].keys()-state['successors'].keys())
+        if not pending:
+            cycle.status('blocked' if state['errors'] else 'complete',errors=state['errors'],used=cycle.used)
+            return
+        if pending!=idle:
+            idle = pending
+            cycle.log('waiting for matched conclusions',trials=pending)
+        time.sleep(3)
+    cycle.status('exhausted',reason='Elapsed time limit')

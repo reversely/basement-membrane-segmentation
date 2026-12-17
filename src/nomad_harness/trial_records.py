@@ -25,7 +25,8 @@ def attach(topic, ideas):
             or plan['protocol']!=digest((directory/'protocol.md').read_text(encoding='utf-8'))):
         raise ValueError('Trial registration and proposal disagree for '+identifier)
     idea.update(stage='registered',stage_label='Registered',result_thread=topic['id'])
-    topic['proposals'].append(identifier)
+    if identifier not in topic['proposals']:
+        topic['proposals'].append(identifier)
     topic['registration'] = dict(design=design,identity=digest(plan))
     path = directory/'results.json'
     if not path.exists():
@@ -89,9 +90,14 @@ def training(topic,design,result):
         topic['observations'] = dict(run=design['study'],evidence='grid-interventions.json',rows=rows,
             columns=['Region','vs uniform (nm)','vs permutation (nm)'],
             note='Negative values indicate shorter missed stretches. These are model omissions along the drawing.')
+    elif design['operator']=='head':
+        second = (f"Dice increased in {parent['wins']} of {len(parent['regions'])} regions versus the original "
+                  f"classifier. Recall changed by {points(parent['delta']['recall'])}.")
     else:
-        second = (f"Faint reach changed by {points(gains['parent']['metrics']['F'])} against the parent "
-                  f"and {points(gains[control]['metrics']['F'])} against {control}.")
+        key,label = {'depth':('P','Route preference'),'examples':('precision','Precision'),
+                     'intensity':('F','Faint reach')}[design['operator']]
+        second = (f"{label} changed by {points(gains['parent']['metrics'][key])} against the parent "
+                  f"and {points(gains[control]['metrics'][key])} against {control}.")
     topic['decision'] = first+second
     topic['status'] = ('Supported' if result['prediction_met'] else 'Mixed'
                        if result['mask_gain'] or result['mechanism_gain'] or benefit>0 else 'Discard')

@@ -1,0 +1,94 @@
+{
+  "trial": "example-selection",
+  "cycle": "model-investigations",
+  "controller": "fe277e64984dd6d029b260a4b71e766694e7b626cf52a03dbe4730c330f4b64a",
+  "history": [
+    {
+      "thread": "course-weighting",
+      "action": "replicate",
+      "rationale": "Equal centreline weighting merits one independent pixel draw. Equal-region Dice rose from 39.35% to 39.78%, gaining 0.43 percentage points over W+E and 0.64 over permuted weights. Mean longest missed runs shortened by 15.38 and 23.06 nm respectively. Both comparisons support the geometry prediction. The modest effect and substantial field reversals make replication worthwhile before combining interventions."
+    }
+  ],
+  "options": {
+    "replicate": "Repeat all arms, original controls and the same decision rule with an independent training pixel draw. Decide if the result warrants the cost before combining.",
+    "research": "Commission a focused Valency review addressing a distinct residual or failed mechanism, then design a controlled intervention. Supply the public query.",
+    "close": "Close this direction with the reason, including a condition to reopen it. Separate insufficient evidence, falsification and diminishing returns."
+  },
+  "registration": "0fd98aeef8d4ffa57349e26ae0fc0fa725e287843c7ae14d2dffae4671f925a3",
+  "outcome": "588e44b92b3b1ea3be1b1b4ebc822bd1c17b641be300b28040f5793a5b053b79",
+  "decision": {
+    "action": "replicate",
+    "rationale": "Score-based weighting merits one independent training-pixel draw. Equal-region Dice increased by 0.279 percentage points over uniform W+E and 0.779 over permuted weights. Precision improved by 0.208 and 0.653 points respectively, meeting both predictions. Dice improved over W+E in all four regions and six of eight fields. The gain is modest, but its regional breadth and superiority to both controls justify replication before combining interventions. Costs include a 0.362-point reduction in faint reach and 0.104 fewer Q10 hits against W+E. Recall was nearly unchanged overall despite substantial regional reversals.",
+    "alternative": "Permutation itself reduced Dice by 0.500 percentage points relative to W+E, explaining much of the apparent advantage over permutation. The smaller uniform-controlled gain remains. Region 2 lost 1.229 Dice points against permutation, while region 4 gained 2.667 points and accounted for most of the aggregate advantage. Images 1 and 8 lost Dice against W+E. A competing explanation is suppression of plausible unpainted membrane or displaced predictions. Improved measured precision cannot establish that high-scoring unmarked tissue is background. The faint-reach and review-hit costs make that uncertainty consequential.",
+    "evidence": [
+      "vs.parent.delta.dice = 0.00279",
+      "vs.permuted.delta.dice = 0.0077945",
+      "vs.parent.delta.precision = 0.002081",
+      "vs.permuted.delta.precision = 0.0065344",
+      "vs.parent.delta.F = -0.0036233",
+      "vs.parent.delta.Q10 = -0.1041667",
+      "region4.image8.parent.dice = 0.3932812",
+      "region4.image8.hard.dice = 0.3886031"
+    ],
+    "sources": [
+      "38116763",
+      "2305.08462v1",
+      "2206.06665v3",
+      "2302.08050v1",
+      "41868213"
+    ],
+    "next_experiment": "Repeat all three arms using an independent training-pixel draw from the same images. Refit the scoring model for that draw and apply the original expected two-row selection weights. Preserve the original representation, fitting procedure, evaluation grid and equal-region aggregation. Report paired field and region results, separately auditing changed unmarked predictions, missed paint, faint reach and review hits. Assess replication before combining with centreline weighting. This measures sensitivity to pixel sampling within the development images.",
+    "prediction": "On the independent draw, hard weighting will exceed both uniform and permuted weighting in equal-region Dice and precision.",
+    "matched_control": "Use the draw-specific uniform W+E parent and a within-field permutation of the hard weights. Hold training coordinates and class mass fixed across arms within the draw.",
+    "reject_if": "Stop advancement if replicated Dice fails to exceed either control. A precision loss against either control leaves the precision prediction unsupported, and a tie fails to confirm it. If both predictions replicate, assess recurrent faint-reach and review-hit costs before deciding whether combination is warranted.",
+    "query": ""
+  },
+  "evidence": {
+    "vs.parent.delta.dice": {
+      "path": "/results/comparisons/parent/metrics/dice",
+      "value": 0.0027899585209320427
+    },
+    "vs.permuted.delta.dice": {
+      "path": "/results/comparisons/permuted/metrics/dice",
+      "value": 0.007794518289040807
+    },
+    "vs.parent.delta.precision": {
+      "path": "/results/comparisons/parent/metrics/precision",
+      "value": 0.0020809919389955453
+    },
+    "vs.permuted.delta.precision": {
+      "path": "/results/comparisons/permuted/metrics/precision",
+      "value": 0.006534400505147907
+    },
+    "vs.parent.delta.F": {
+      "path": "/results/comparisons/parent/metrics/F",
+      "value": -0.0036232567893402256
+    },
+    "vs.parent.delta.Q10": {
+      "path": "/results/comparisons/parent/metrics/Q10",
+      "value": -0.10416666666666666
+    },
+    "region4.image8.parent.dice": {
+      "path": "/results/fields/T46/metrics/parent/whole/dice",
+      "value": 0.39328116702902544
+    },
+    "region4.image8.hard.dice": {
+      "path": "/results/fields/T46/metrics/hard/whole/dice",
+      "value": 0.38860310224817
+    }
+  },
+  "turn": {
+    "started": "2026-12-17T05:11:56.769128+00:00",
+    "ended": "2026-12-17T05:12:13.365804+00:00",
+    "elapsed_seconds": 16.596705800038762,
+    "usage": {
+      "input_tokens": 12949,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 634,
+      "reasoning_output_tokens": 0
+    },
+    "request": "884961fe8bfd33deb088ff7e0551f566dba65acec4d7b8d817b5458183595be4",
+    "response_digest": "811f9d402e9963da17ce4bfa92046854589adb135c943c6e02bec32d8a7a223b"
+  }
+}

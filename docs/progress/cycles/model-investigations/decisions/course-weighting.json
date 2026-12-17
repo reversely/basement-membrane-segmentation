@@ -1,0 +1,87 @@
+{
+  "trial": "course-weighting",
+  "cycle": "model-investigations",
+  "controller": "fe277e64984dd6d029b260a4b71e766694e7b626cf52a03dbe4730c330f4b64a",
+  "history": [],
+  "options": {
+    "replicate": "Repeat all arms, original controls and the same decision rule with an independent training pixel draw. Decide if the result warrants the cost before combining.",
+    "research": "Commission a focused Valency review addressing a distinct residual or failed mechanism, then design a controlled intervention. Supply the public query.",
+    "close": "Close this direction with the reason, including a condition to reopen it. Separate insufficient evidence, falsification and diminishing returns."
+  },
+  "registration": "976add587a9805468cfaa8857a86c2e9d2badaacc26972170a673958ea2c9f16",
+  "outcome": "18f459d1aa59d53db958ebeeede648160f5b8535457cf49bdcdc93d4848d126c",
+  "decision": {
+    "action": "replicate",
+    "rationale": "Equal centreline weighting merits one independent pixel draw. Equal-region Dice rose from 39.35% to 39.78%, gaining 0.43 percentage points over W+E and 0.64 over permuted weights. Mean longest missed runs shortened by 15.38 and 23.06 nm respectively. Both comparisons support the geometry prediction. The modest effect and substantial field reversals make replication worthwhile before combining interventions.",
+    "alternative": "Random redistribution of positive weights could alter classifier calibration and increase recall. The matched permutation performed worse on both primary endpoints, weakening that explanation. Against W+E, recall rose 0.88 percentage points while precision fell 0.04 points. Against permutation, both improved, although profile error increased by 0.0413. Sampling sensitivity remains plausible after one draw.",
+    "evidence": [
+      "vs.parent.delta.dice = 0.0042546",
+      "vs.permuted.delta.dice = 0.0063547",
+      "vs.parent.missed_nm = -15.380775",
+      "vs.permuted.missed_nm = -23.0598664",
+      "vs.parent.region2.missed_nm = -94.3711137",
+      "vs.parent.region4.missed_nm = 74.9072554",
+      "region4.image8.parent.missed_nm = 485.8734913",
+      "region4.image8.course.missed_nm = 637.6096636"
+    ],
+    "sources": [
+      "2404.18539v2",
+      "2404.03010v2",
+      "7103257",
+      "43083645"
+    ],
+    "next_experiment": "Repeat all three arms with an independent training-pixel draw from the same development images. Preserve the original evaluation and equal-region aggregation. Report Dice, precision, recall, longest missed runs and shared-site endpoints. Inspect actual bends and changed predictions outside drawings, treating unmarked tissue as unknown. Examine image 8 specifically, where missed length increased 151.74 nm and precision fell 2.55 percentage points despite higher recall. Check whether region 2 again dominates missed-length improvement. In region 3, image 5 shortened misses despite slightly lower Dice, while image 6 improved Dice without shortening misses. Region 1 also lost a little Dice.",
+    "prediction": "Course weighting will again increase equal-region Dice and shorten mean longest missed runs against both comparators. Recovery and route preference should improve directionally. These data cannot establish that apparent gaps require anatomical reconnection.",
+    "matched_control": "Use qualifying W+E with uniform weights and a seeded within-field permutation of inverse-occupancy positive weights. Share training rows, classifier, scaling, features, tile geometry and total class weights across arms. Recompute occupancy for the new draw.",
+    "reject_if": "Reject replication if either comparator matches or exceeds course Dice or if course fails to shorten missed runs against either comparator. Recall alone is insufficient. If both endpoints replicate but the image 8 deterioration persists, withhold combination pending review of that localized cost and profile error.",
+    "query": ""
+  },
+  "evidence": {
+    "vs.parent.delta.dice": {
+      "path": "/results/comparisons/parent/metrics/dice",
+      "value": 0.004254644217964604
+    },
+    "vs.permuted.delta.dice": {
+      "path": "/results/comparisons/permuted/metrics/dice",
+      "value": 0.0063547440246924354
+    },
+    "vs.parent.missed_nm": {
+      "path": "/results/omission_mean_nm/parent",
+      "value": -15.380774991567785
+    },
+    "vs.permuted.missed_nm": {
+      "path": "/results/omission_mean_nm/permuted",
+      "value": -23.059866376962987
+    },
+    "vs.parent.region2.missed_nm": {
+      "path": "/results/omission_regions_nm/parent/T24",
+      "value": -94.3711136568511
+    },
+    "vs.parent.region4.missed_nm": {
+      "path": "/results/omission_regions_nm/parent/T40",
+      "value": 74.90725544758072
+    },
+    "region4.image8.parent.missed_nm": {
+      "path": "/results/fields/T46/extra/parent",
+      "value": 485.8734913075431
+    },
+    "region4.image8.course.missed_nm": {
+      "path": "/results/fields/T46/extra/course",
+      "value": 637.6096635995787
+    }
+  },
+  "turn": {
+    "started": "2026-12-17T05:07:43.216981+00:00",
+    "ended": "2026-12-17T05:07:58.476079+00:00",
+    "elapsed_seconds": 15.259130500024185,
+    "usage": {
+      "input_tokens": 13489,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 617,
+      "reasoning_output_tokens": 0
+    },
+    "request": "f5a33e5640e4cf995f8524affbb80b8ad5d14250ed36901d05b74728d13b9740",
+    "response_digest": "f5a9fbf11251ead89f48bf4ed6204fa832d07d5096b0c42e8613734d2424afd4"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "registration": "976add587a9805468cfaa8857a86c2e9d2badaacc26972170a673958ea2c9f16",
+  "result_digest": "18f459d1aa59d53db958ebeeede648160f5b8535457cf49bdcdc93d4848d126c",
+  "thread": "course-weighting",
+  "action": "replicate",
+  "rationale": "The registered overlap comparison improved Dice and shortened mean longest omissions against both controls. Two of four regions lost Dice against uniform. T46 lost precision and length despite better recall. The small positive stride interaction offers weak grounds for stacking another change before checking dependence on training samples.",
+  "alternatives": [
+    "A different draw may change which training sites are represented and reverse the gain.",
+    "A lower cutoff or broader response could increase recall without recovering the intended course.",
+    "A single permutation may overstate the benefit of assigning weights by location."
+  ],
+  "next": "Repeat the eight matched course and permuted fits using the archived second draw with seed offset 10000. Exclude T28. Reuse the corresponding uniform heads and maps. Verify identical rows, features and unweighted scaling for each fold. Calibrate the 224 and 112 pixel strides independently on training fields. Compare course with both controls on overlap first. Then report original-grid contrasts, stride interactions and paired changes in T46 and T39.",
+  "forecast": "On draw two the overlapping course arm will raise equal-region Dice and shorten the mean longest omission against both overlapping controls. Both grid contrasts should have positive Dice changes. The strength of the interaction is uncertain.",
+  "decline": "If either overlap control matches or exceeds course Dice, decline advancement. If either matches or improves on its omission length, the mechanism fails replication even with a Dice gain. Do not replace the primary comparison with an original-grid win. Preserve any repeated T46 loss as an unresolved regional cost.",
+  "sources": [
+    "29993396",
+    "38544244",
+    "2609.04454v1",
+    "43083645"
+  ],
+  "evidence": [
+    {
+      "path": "/results/mask_gain",
+      "value": true
+    },
+    {
+      "path": "/results/mechanism_gain",
+      "value": true
+    },
+    {
+      "path": "/results/comparisons/parent/estimate/delta/dice",
+      "value": 0.0042546442179646204
+    },
+    {
+      "path": "/results/comparisons/permuted/estimate/delta/dice",
+      "value": 0.006354744024692438
+    },
+    {
+      "path": "/results/omission_mean_nm/parent",
+      "value": -15.380774991567785
+    },
+    {
+      "path": "/results/omission_mean_nm/permuted",
+      "value": -23.059866376962987
+    },
+    {
+      "path": "/results/interactions/course",
+      "value": 0.0007423830459157288
+    },
+    {
+      "path": "/results/interactions/course_vs_permuted",
+      "value": 0.0017329768948252666
+    },
+    {
+      "path": "/results/omission_regions_nm/parent/T40",
+      "value": 74.90725544758072
+    },
+    {
+      "path": "/results/fields/T46/extra/course",
+      "value": 637.6096635995787
+    },
+    {
+      "path": "/results/fields/T46/extra/parent",
+      "value": 485.8734913075431
+    },
+    {
+      "path": "/results/fields/T46/metrics/course/whole/dice",
+      "value": 0.45685099567462367
+    },
+    {
+      "path": "/results/fields/T46/metrics/parent/whole/dice",
+      "value": 0.46634392393320967
+    },
+    {
+      "path": "/results/comparisons/parent/estimate/regions/T01/delta/dice",
+      "value": -0.0005031276442511723
+    },
+    {
+      "path": "/results/grid_effects/course/delta/dice",
+      "value": 0.021482484228312504
+    }
+  ]
+}
