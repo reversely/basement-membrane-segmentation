@@ -72,6 +72,40 @@ def paired(rows, candidate, parent):
     return {'regions': effects, 'mean': average}
 
 
+def shared_errors(left, right):
+    """Subtract the two medians over identical reached sites."""
+    if [r['id'] for r in left] != [r['id'] for r in right]:
+        raise ValueError('Mismatched site identities')
+    pairs = [(a,b) for a,b in zip(left,right) if a['reached'] and b['reached']]
+    if any(a['reference_contrast'] != b['reference_contrast'] for a,b in pairs):
+        raise ValueError('Reference contrast changed')
+    result = {'eligible':len(left),'shared':len(pairs),
+              'shared_fraction':len(pairs)/len(left) if left else None}
+    for key, measure_value in [('Err',lambda r:abs(r['placed_contrast']-r['reference_contrast'])),
+                               ('displacement_nm',lambda r:abs(r['displacement_nm']))]:
+        result[key] = (float(np.median([measure_value(a) for a,_ in pairs]) -
+                             np.median([measure_value(b) for _,b in pairs])) if pairs else None)
+    return result
+
+
+def paired_profiles(fields, directory, key):
+    result = paired(fields,key,'raw')
+    sites = {}
+    for fold, region in fields.items():
+        for field in region:
+            with gzip.open(directory/f'{field}.json.gz','rt') as stream:
+                records = json.load(stream)
+            sites[field] = shared_errors(records[key],records['raw'])
+        for metric in ('Err','displacement_nm'):
+            values = [sites[field][metric] for field in region]
+            result['regions'][fold][metric] = mean(values) if None not in values else None
+    for metric in ('Err','displacement_nm'):
+        values = [v[metric] for v in result['regions'].values()]
+        result['mean'][metric] = mean(values) if None not in values else None
+    result['shared_sites'] = sites
+    return result
+
+
 def placement_trigger(effects):
     return [region for region, values in effects.items()
             if values['Err'] is not None and values['Err'] > 0
@@ -127,9 +161,14 @@ def analyze(root, config, search, method, jobs, directory):
                 fields[fold][field] = arms
                 with gzip.open(directory/f'{field}.json.gz', 'wt') as output:
                     json.dump(sites, output)
+    return compare_scales(root,config,search,method,directory,fields,parents,started,cpu)
+
+
+def compare_scales(root,config,search,method,directory,fields,parents,started,cpu):
+    splits = {}
     for scale in SCALES:
         key = str(scale)
-        effect = paired(fields, key, 'raw')
+        effect = paired_profiles(fields, directory, key)
         triggers = placement_trigger(effect['regions'])
         decision = dict(smoothing=effect, triggering_regions=triggers, placement=None)
         if len(triggers) >= 2:
@@ -185,7 +224,25 @@ def investigate(study_id):
                             if not event or json.loads(event[0])['receipt_hash'] != digest_bytes(job['receipt'].encode()):
                                 raise ValueError('Unverified parent receipt')
                         target.mkdir(parents=True, exist_ok=True)
-                        result = analyze(root, config, search, method, jobs, target)
+                        previous = root/'superseded-unpaired-placement'/search/method
+                        if (previous/'comparison.json').exists():
+                            started, cpu = time.monotonic(), time.process_time()
+                            old = json.loads((previous/'comparison.json').read_text())
+                            for job in jobs:
+                                source = old['sources'][job['fold']]
+                                if source['score']!=job['artifact_hash'] or source['job']!=job['key']:
+                                    raise ValueError('Previous map identity changed')
+                            for region in old['fields'].values():
+                                for field in region:
+                                    original = previous/f'{field}.json.gz'
+                                    (target/original.name).write_bytes(original.read_bytes())
+                            result = compare_scales(root,config,search,method,target,old['fields'],
+                                                    old['sources'],started,cpu)
+                            result['previous_result'] = sha256(previous/'comparison.json')
+                            result['cpu_seconds'] += old['cpu_seconds']
+                            result['wall_seconds'] += old['wall_seconds']
+                        else:
+                            result = analyze(root, config, search, method, jobs, target)
                         write_record(path, result)
                         print(search, method, result['scales'], flush=True)
                 if not pending:

@@ -41,3 +41,17 @@ def test_placement_trigger_and_search_invariants():
     for name in ('R', 'F', 'P', 'dice', 'reached'):
         with pytest.raises(ValueError, match='changed search'):
             check_invariants(before, {**before, name:.3})
+
+
+def test_placement_compares_only_common_sites():
+    from nomad_harness.smoothing import shared_errors
+    def site(i, value):
+        return dict(id=i, reached=value is not None, placed_contrast=value,
+                    reference_contrast=0, displacement_nm=value)
+    a = [site(1,2),site(2,100)]
+    b = [site(1,3),site(2,None)]
+    result = shared_errors(a,b)
+    assert result['Err']==-1 and result['shared_fraction']==.5
+    assert shared_errors([site(1,None)],b[:1])['Err'] is None
+    with pytest.raises(ValueError,match='identities'):
+        shared_errors(a,b[::-1])
