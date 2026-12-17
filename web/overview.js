@@ -183,7 +183,7 @@ function stateLabel(state){
 const activeStates=new Set(['active','running','starting','analyzing']);
 const attentionStates=new Set(['blocked','failed','interrupted','paused']);
 let work=[], previousWork='', view='recent', selectedOutput;
-let imageData, imageSignature='', lastImageCheck=0;
+let imageData, imageSignature='', lastImageCheck=0, imageRequest;
 let profileTopic;
 let workspace, activity, verified, verifying=false;
 
@@ -268,18 +268,31 @@ function showImagePreviews(){
   }));
 }
 
-async function refreshImagePreviews(revision){
-  if(Date.now()-lastImageCheck<15000)return;
-  lastImageCheck=Date.now();
-  try{
-    const response=await fetch('/api/image-overview',{cache:'no-store'});
+function loadImageIndex(revision){
+  if(!revision||revision!==workspace?.revision||Date.now()-lastImageCheck<15000)return;
+  if(imageRequest?.revision===revision)return imageRequest;
+  const result=fetch('/api/image-overview',{cache:'no-store'}).then(response=>{
     if(!response.ok)throw Error();
-    const next=await response.json();
-    if(next.revision!==revision||workspace?.revision!==revision)return;
+    return response.json();
+  }).catch(()=>null);
+  imageRequest={revision,result};
+  return imageRequest;
+}
+
+async function refreshImagePreviews(revision){
+  const request=loadImageIndex(revision);
+  if(!request)return;
+  try{
+    const next=await request.result;
+    if(request!==imageRequest)return;
+    imageRequest=undefined;
+    if(!next)throw Error();
+    if(next.revision!==revision||workspace?.revision!==revision||verified?.revision!==revision)return;
     const signature=JSON.stringify(next);
-    if(signature===imageSignature)return;
     const fields=Object.keys(next.fixed);
     if(!fields.length)throw Error();
+    lastImageCheck=Date.now();
+    if(signature===imageSignature)return;
     const select=$('imageField');
     const requested=select.value||new URLSearchParams(location.search).get('field');
     select.replaceChildren(...fields.map(field=>option(field,field)));
@@ -515,6 +528,7 @@ async function refreshAgents(){
 
 function clearResults(){
   verified=profileTopic=imageData=undefined;
+  imageRequest=undefined;
   imageSignature='';
   lastImageCheck=0;
   $('verification').textContent='Verifying research results and previous attempts…';
@@ -531,6 +545,9 @@ async function verifyResults(){
   if(verifying)return;
   verifying=true;
   try{
+    // Fetch both indexes together. Wait to display the image shelf until
+    // the monitor and both verified replies identify one publication.
+    if(!imageData)loadImageIndex(workspace.revision);
     const response=await fetch('/api/overview',{cache:'no-store'});
     if(!response.ok)throw Error();
     const data=await response.json();

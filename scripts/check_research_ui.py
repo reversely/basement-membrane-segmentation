@@ -34,6 +34,13 @@ def inspect(url, output):
                 document.querySelector('#workspace')?.childElementCount>0""")
             assert page.locator('#alert').is_hidden(),page.locator('#alert').inner_text()
 
+        def verified_images():
+            # Publishing a new paper or trial invalidates both indexes. The
+            # live desk can already be visible during the independent replay.
+            page.wait_for_function("""() => !!workspace?.revision && verified?.revision===workspace.revision
+                && imageData?.revision===workspace.revision""",timeout=60000)
+            page.wait_for_selector('#imagePreviews img')
+
         def snapshot(name):
             text = page.locator('body').inner_text()
             if re.search(r' \? |\ufffd|\u00c3|\u00c2|\u00e2\u20ac', text):
@@ -70,9 +77,7 @@ def inspect(url, output):
             assert len(pending)==1
             pending[0].continue_()
             page.unroute('**/api/overview',hold)
-            page.wait_for_function("""() => !!workspace?.revision && verified?.revision===workspace.revision
-                && imageData?.revision===workspace.revision""",timeout=60000)
-            page.wait_for_selector('#imagePreviews img')
+            verified_images()
             assert page.evaluate('() => verified.revision===workspace.revision && imageData.revision===workspace.revision')
             assert outputs.get_attribute('aria-pressed')=='true'
             after = outputs.bounding_box()
@@ -132,7 +137,7 @@ def inspect(url, output):
             snapshot('challenge-inputs')
             field=next(f['field'] for f in source['study']['fields'] if f['marked'])
             page.locator('#calibrations').get_by_text(field,exact=True).click()
-            page.wait_for_selector('#imagePreviews img')
+            verified_images()
             assert page.locator('#imageField').input_value()==field
             page.wait_for_selector('#workLanes')
             page.locator('#work-heading').evaluate("(header)=>header.scrollIntoView({block:'start'})")
