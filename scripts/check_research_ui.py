@@ -38,12 +38,16 @@ def inspect(url, output):
             page.get_by_role('link', name='Research map', exact=True).click()
             page.wait_for_selector('.reading .resultCard')
             snapshot('context')
-            if page.locator('.fieldGrid button').count():
-                page.locator('.fieldGrid button').last.click()
-                page.locator('.gallery').scroll_into_view_if_needed()
-                page.wait_for_function("Array.from(document.querySelectorAll('.gallery img')).filter(i=>i.naturalWidth>0).length===3")
-                assert page.locator('a[download]').get_attribute('href').endswith('layer=mask')
-                snapshot('masks')
+            page.goto(url+'/research?area=context&thread=overlap#fields')
+            page.wait_for_selector('.field-matrix tbody tr')
+            page.get_by_label('Field', exact=True).select_option('T17')
+            assert page.locator('.field-matrix tbody tr').count() == 2
+            assert page.locator('.field-matrix tbody tr').first.get_attribute('data-field') == 'T17'
+            if page.locator('.field-matrix img').count():
+                page.wait_for_function("""Array.from(document.querySelectorAll('.field-matrix img'))
+                    .filter(i=>i.naturalWidth>0).length===10""")
+                assert page.locator('a[download]').first.get_attribute('href').endswith('layer=mask')
+            snapshot('masks')
             page.goto(url+'/research?area=robustness&thread=interaction')
             page.wait_for_selector('.factorCard')
             assert page.locator('.factorLine').count() == 4

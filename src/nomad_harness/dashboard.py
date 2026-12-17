@@ -252,11 +252,11 @@ def image_bytes(study_id, key, field, layer):
     return png(rgb[::stride, ::stride])
 
 
-def overlap_image(field, layer):
+def overlap_image(field, layer, preview=False):
     """Render only the public fixed comparison bound to its archived score digests."""
     from .grid_inference import verified_score
     study = research()['comparison']
-    if field not in study['fields'] or layer not in ('original','overlap','changes','mask','image'):
+    if field not in study['fields'] or layer not in ('original','overlap','changes','mask','image','reference'):
         raise ValueError('Unknown field or layer')
     root = PROJECT/'.nomad'/study['run']
     archive = PROJECT/'artifacts'/'reports'/study['run']/'comparison.json'
@@ -267,17 +267,23 @@ def overlap_image(field, layer):
         raise ValueError('Unbound comparison')
     config = json.loads((root/'config.json').read_text())
     image, truth, _ = study_field(field, Path(config['data_root']))
-    rgb = np.repeat(image[..., None], 3, axis=-1)
+    stride = max(1, (image.shape[0]+511)//512) if preview else 1
+    grid = np.s_[::stride, ::stride]
+    rgb = np.repeat(image[grid][..., None], 3, axis=-1)
+    truth = truth[grid]
     if layer == 'image':
         return png(rgb)
-    changed = verified_score(root, field, source['fields'][field]) >= source['threshold']
+    if layer == 'reference':
+        rgb[truth] = [37,230,169]
+        return png(rgb)
+    changed = verified_score(root, field, source['fields'][field])[grid] >= source['threshold']
     if layer == 'mask':
         return png(np.repeat(changed[..., None], 3, axis=-1).astype(np.uint8)*255)
     original = root/'objects'/(source['fold']['parent']+'.npz')
     if hashlib.sha256(original.read_bytes()).hexdigest() != original.stem:
         raise ValueError('Changed archived grid scores')
     with np.load(original, allow_pickle=False) as scores:
-        before = scores[field] >= source['fold']['parent_threshold']
+        before = scores[field][grid] >= source['fold']['parent_threshold']
     if layer == 'changes':
         rgb[changed & ~before & truth] = [37,230,169]
         rgb[before & ~changed & truth] = [255,162,44]
@@ -446,7 +452,7 @@ class Handler(BaseHTTPRequestHandler):
                 self.respond(json.dumps(dict(payload, images=available),allow_nan=False).encode(), 'application/json')
             elif request.path == '/api/overlap':
                 q = parse_qs(request.query)
-                self.respond(overlap_image(q['field'][0], q['layer'][0]), 'image/png')
+                self.respond(overlap_image(q['field'][0], q['layer'][0], preview=q.get('preview')==['1']), 'image/png')
             elif request.path == '/api/journey':
                 self.respond(json.dumps(journey()).encode(), 'application/json')
             elif request.path == '/figure.jpg':

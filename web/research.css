@@ -1,5 +1,5 @@
 body{font-size:15px}
-.mapHeading,#areas,#tabs,#question,.flow,.reading,.metricRow,.fieldGrid,.gallery,.legend,.paperTools{display:flex;gap:14px}
+.mapHeading,#areas,#tabs,#question,.flow,.reading,.metricRow,.legend,.paperTools{display:flex;gap:14px}
 .mapHeading,#question{justify-content:space-between;align-items:center}
 .mapHeading{margin:36px 0 18px;flex-wrap:wrap}.mapHeading h1{margin:0}
 #areas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
@@ -44,13 +44,21 @@ tr:last-child td{border:0}
 .timeline li:last-child{padding-bottom:0}.timeline small{display:block;margin:0 0 3px}
 .related{display:flex;gap:14px;flex-wrap:wrap;padding:6px 0}
 #fields{scroll-margin-top:20px}
-.fieldGrid{flex-wrap:wrap;gap:6px;margin:14px 0}
-.fieldGrid button{flex:1;font-size:14px;font-weight:600;padding:8px;border-color:var(--line)}
-.fieldGrid button small{display:block;font-size:12px;font-weight:500}
-.fieldGrid [aria-pressed=true]{background:var(--ink);color:white}.fieldGrid [aria-pressed=true] small{color:var(--on-dark)}
-.gallery{gap:10px;margin:12px 0}
-.gallery figure{min-width:0;flex:1}.gallery img{aspect-ratio:1;cursor:zoom-in}
-.gallery figcaption{font-weight:600;color:var(--ink)}
+.comparison-controls{display:flex;flex-wrap:wrap;gap:10px 16px;margin:14px 0}
+.comparison-controls label{display:grid;gap:4px;font-size:13px;font-weight:600}
+.comparison-controls select{margin:0;font-weight:400;max-width:100%}
+.field-viewport{overflow-x:auto}
+.field-matrix{min-width:705px;table-layout:fixed}
+.field-matrix th:first-child{width:130px}
+.field-matrix th,.field-matrix td{text-align:left;vertical-align:top;white-space:normal;padding:5px}
+.field-matrix th[scope=col]{background:var(--paper);color:var(--ink);font-size:13px}
+.field-matrix img,.image-missing{display:block;width:100%;aspect-ratio:1;background:var(--paper)}
+.field-matrix img{object-fit:contain;cursor:zoom-in}
+.image-missing{padding:10px;color:var(--muted);font-size:12px}
+.field-score strong,.field-score small{display:block;font-variant-numeric:tabular-nums;line-height:1.4}
+.field-score a{display:inline-block;margin-top:5px;font-size:12px}
+.comparison-legends .legend{margin:8px 0}
+#fields details{margin:10px 0 0;padding:10px 0 0;border:0;border-top:1px solid var(--line)}
 .legend{flex-wrap:wrap;gap:5px 16px;font-size:13px;color:var(--muted);margin:12px 0}
 .legend span:before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;background:var(--chip)}
 .paperTools{flex-wrap:wrap;align-items:center;margin-bottom:16px}
@@ -72,7 +80,6 @@ details pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,m
   #areas a{font-size:14px;padding:12px}#areas small{font-size:12px}
   #question h2{font-size:23px}#tabs{gap:16px}#tabs a{font-size:13px}
   .resultCard{padding:16px}.resultCard h2{font-size:21px}
-  .gallery{display:grid;grid-template-columns:1fr 1fr}.gallery figure:last-child{grid-column:1/-1}
   .flow{grid-template-columns:1fr}.metricRow{gap:8px}.metricRow div{padding:10px}.metricRow strong{font-size:20px}
-  .thread{font-size:14px}.thread small{font-size:12px}.fieldGrid button{min-width:66px}
+  .thread{font-size:14px}.thread small{font-size:12px}
 }

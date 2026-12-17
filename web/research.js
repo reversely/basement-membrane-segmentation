@@ -74,58 +74,152 @@ function matrix(effects){
 
 function comparison(){
   const result=data.comparison;
-  const node=el('section',null,'resultCard'),choose=el('div',null,'fieldGrid'),description=el('div');
+  const node=el('section',null,'resultCard');
   node.id='fields';
-  node.append(title('What changed in each image?'),el('p','Fixed comparison on the same five regions. Choose a field to see its Dice change and the pixels responsible.'));
-  function show(field){
-    const record=result.fields[field], d=record.delta;
-    for(const b of choose.children)b.setAttribute('aria-pressed',String(b.value===field));
+  node.append(title('Compare fields'));
+  const fields=Object.keys(result.fields);
+  const ordered=[...fields].sort((a,b)=>result.fields[a].delta.dice-result.fields[b].delta.dice);
+  const primary=el('select'),secondary=el('select');
+  const choice=(value,label)=>{
+    const option=el('option',label);
+    option.value=value;
+    return option;
+  };
+  for(const field of fields){
+    const label=field+' ('+delta(result.fields[field].delta.dice)+' Dice)';
+    primary.append(choice(field,label));
+  }
+  primary.value=fields.includes(params.get('field'))?params.get('field'):ordered[0];
+
+  function compareOptions(selected){
+    secondary.replaceChildren(choice('','No second field'));
+    for(const field of fields.filter(field=>field!==primary.value)){
+      secondary.append(choice(field,field+' ('+delta(result.fields[field].delta.dice)+' Dice)'));
+    }
+    secondary.value=fields.includes(selected)&&selected!==primary.value?selected:'';
+  }
+  const requested=params.get('compareField');
+  compareOptions(requested??ordered.findLast(field=>field!==primary.value));
+  const controls=el('div',null,'comparison-controls');
+  for(const [label,control] of [['Field',primary],['Compare with',secondary]]){
+    const wrapper=el('label',label);
+    control.setAttribute('aria-label',label);
+    wrapper.append(control);
+    controls.append(wrapper);
+  }
+  node.append(controls);
+
+  const layers=[['image','Original image'],['reference','Reference drawing'],['original','W+E'],
+                ['overlap','Overlapping tiles'],['changes','Pixel changes']];
+  const table=el('table',null,'field-matrix'),head=el('thead'),body=el('tbody');
+  const header=el('tr');
+  for(const label of ['Field',...layers.map(([,label])=>label)]){
+    const cell=el('th',label);
+    cell.scope='col';
+    header.append(cell);
+  }
+  head.append(header);
+  table.append(head,body);
+  const viewport=el('div',null,'field-viewport');
+  viewport.tabIndex=0;
+  viewport.setAttribute('role','region');
+  viewport.setAttribute('aria-label','Field comparison image grid');
+  viewport.append(table);
+  node.append(viewport);
+
+  function renderRow(field){
+    const record=result.fields[field],d=record.delta;
     const group=Object.keys(result.groups).find(g=>result.groups[g].test.includes(field));
-    const summary=el('div',null,'metricRow');
-    summary.append(metric('Original Dice',pct(record.parent.dice)),metric('Overlap Dice',pct(record.changed.dice)),
-      metric('Precision Δ',delta(d.precision),tone(d.precision)),metric('Recall Δ',delta(d.recall),tone(d.recall)));
-    description.replaceChildren(el('strong',field+' · '+group+' held out'),summary);
-    const n=x=>record[x].toLocaleString();
-    description.append(el('p',n('recovered')+' marked pixels recovered, '+n('lost')+' lost. Outside the drawings, '+n('new_unmarked')+' predictions appeared and '+n('removed_unmarked')+' disappeared.'));
-    if(!data.images){
-      description.append(el('p','Image layers require the local saved score arrays for '+result.run+'.'));
-      return;
+    const base='/api/overlap?field='+encodeURIComponent(field)+'&layer=';
+    const row=el('tr'),summary=el('th',null,'field-score');
+    row.dataset.field=field;
+    summary.scope='row';
+    summary.append(el('strong',field),el('small',group+' held out'),
+      el('strong','Dice '+delta(d.dice),tone(d.dice)),
+      el('small',pct(record.parent.dice)+' → '+pct(record.changed.dice)),
+      el('small','Precision '+delta(d.precision),tone(d.precision)),
+      el('small','Recall '+delta(d.recall),tone(d.recall)));
+    if(data.images){
+      const download=link('Download mask',base+'mask');
+      download.download=result.run+'-'+field+'-overlap.png';
+      summary.append(download);
     }
-    const gallery=el('div',null,'gallery'),base='/api/overlap?field='+encodeURIComponent(field)+'&layer=';
-    for(const [layer,label] of [['original','W+E'],['overlap','Overlapping tiles'],['changes','Changes only']]){
-      const f=el('figure'),img=el('img'),a=ref('',base+layer);
-      img.alt=field+' · '+label;
-      img.loading='lazy';
-      img.src=base+layer;
-      img.onerror=()=>{a.replaceChildren(el('span','Layer unavailable'));};
-      a.append(img); f.append(a,el('figcaption',label));gallery.append(f);
+    row.append(summary);
+    for(const [layer,label] of layers){
+      const cell=el('td');
+      if(!data.images){
+        cell.append(el('span','Image unavailable','image-missing'));
+      }else{
+        const img=el('img'),a=ref('',base+layer);
+        a.setAttribute('aria-label','Open '+field+' '+label.toLowerCase()+' at native resolution');
+        img.alt=field+' '+label.toLowerCase();
+        img.src=base+layer+'&preview=1';
+        img.onerror=()=>a.replaceWith(el('span','Image unavailable','image-missing'));
+        a.append(img);
+        cell.append(a);
+      }
+      row.append(cell);
     }
-    const legend=el('div',null,'legend');
-    for(const [colour,label] of [['#25e6a9','Marked and predicted'],['#ffa22c','Marked and missed'],
-       ['#ea558a','Predicted outside drawing'],['#5896ff','Removed outside drawing']]){
-      const chip=el('span',label);
-      chip.style.setProperty('--chip',colour);
-      legend.append(chip);
-    }
-    const actions=el('div',null,'row'),download=link('Download binary mask ↓',base+'mask');
-    download.download=result.run+'-'+field+'-overlap.png';
-    actions.append(ref('Open clean image ↗',base+'image'),download);
-    description.append(gallery,legend,el('p','In the changes view, green marks recovered pixels and orange marks lost pixels. Pink and blue show additions and removals outside the drawing. Open an image for the native resolution.'),actions);
+    return row;
   }
-  for(const [field,record] of Object.entries(result.fields)){
-    const b=el('button',field);
-    b.value=field;b.append(el('small',delta(record.delta.dice),tone(record.delta.dice)));
-    b.onclick=()=>{
-      const url=new URL(location.href);
-      url.searchParams.set('field',field);url.hash='fields';
-      history.replaceState({},'',url);
-      show(field);
-    };
-    choose.append(b);
+
+  function render(){
+    const existing=new Map([...body.rows].map(row=>[row.dataset.field,row]));
+    body.replaceChildren(...[primary.value,secondary.value].filter(Boolean)
+      .map(field=>existing.get(field)||renderRow(field)));
   }
-  const initial=params.get('field');
-  show(Object.hasOwn(result.fields,initial)?initial:Object.keys(result.fields).sort((a,b)=>result.fields[a].delta.dice-result.fields[b].delta.dice)[0]);
-  node.append(choose,description);
+  function select(){
+    const url=new URL(location.href);
+    url.searchParams.set('field',primary.value);
+    url.searchParams.set('compareField',secondary.value);
+    url.hash='fields';
+    history.replaceState({},'',url);
+    render();
+  }
+  let selectedField=primary.value;
+  primary.onchange=()=>{
+    const second=secondary.value;
+    compareOptions(second===primary.value?selectedField:second);
+    selectedField=primary.value;
+    select();
+  };
+  secondary.onchange=select;
+  render();
+
+  const legends=el('div',null,'comparison-legends');
+  for(const [label,colors] of [
+    ['Predictions',[['#25e6a9','Agreement'],['#ffa22c','Missed drawing'],['#ea558a','Outside drawing']]],
+    ['Pixel changes',[['#25e6a9','Recovered'],['#ffa22c','Lost'],['#ea558a','Added outside drawing'],['#5896ff','Removed outside drawing']]]
+  ]){
+    const row=el('div',null,'legend');
+    row.append(el('strong',label));
+    for(const [color,text] of colors){
+      const chip=el('span',text);
+      chip.style.setProperty('--chip',color);
+      row.append(chip);
+    }
+    legends.append(row);
+  }
+  node.append(legends);
+  const detailsNode=details('Pixel counts by field');
+  const counts=el('table'),countHeader=el('tr'),countBody=el('tbody');
+  for(const name of ['Field','Recovered','Lost','Added outside drawing','Removed outside drawing']){
+    const cell=el('th',name);
+    cell.scope='col';
+    countHeader.append(cell);
+  }
+  for(const field of fields){
+    const row=el('tr'),label=el('th',field),record=result.fields[field];
+    label.scope='row';
+    row.append(label,...['recovered','lost','new_unmarked','removed_unmarked'].map(key=>el('td',record[key].toLocaleString())));
+    countBody.append(row);
+  }
+  const countHead=el('thead'),countWrap=el('div',null,'scroll');
+  countHead.append(countHeader);
+  counts.append(countHead,countBody);
+  countWrap.append(counts);
+  detailsNode.append(countWrap);
+  node.append(detailsNode);
   return node;
 }
 
