@@ -643,5 +643,72 @@
     "method": "W+E",
     "search": "T40",
     "seed_offset": 10000
+  },
+  "results.json": {
+    "T01": {
+      "challenger": "E",
+      "mean": 0.1945235978682549,
+      "reason": "Positive second draw",
+      "regions": {
+        "T24": 0.18584144285714493,
+        "T28": 0.27961536004066045,
+        "T32": 0.1717270317328147,
+        "T40": 0.14091055684239956
+      },
+      "replayed_field": "T26",
+      "selected": "E"
+    },
+    "T24": {
+      "challenger": "W+E",
+      "mean": 0.20941488706856118,
+      "reason": "Positive second draw",
+      "regions": {
+        "T01": 0.23092532199643204,
+        "T28": 0.26650589051409107,
+        "T32": 0.20674471435856,
+        "T40": 0.13348362140516162
+      },
+      "replayed_field": "T05",
+      "selected": "W+E"
+    },
+    "T28": {
+      "challenger": "W+E",
+      "mean": 0.20220278934720678,
+      "reason": "Positive second draw",
+      "regions": {
+        "T01": 0.21767191734711777,
+        "T24": 0.23796092381222717,
+        "T32": 0.1907265735993933,
+        "T40": 0.16245174263008894
+      },
+      "replayed_field": "T05",
+      "selected": "W+E"
+    },
+    "T32": {
+      "challenger": "W+E",
+      "mean": 0.24073685943992965,
+      "reason": "Positive second draw",
+      "regions": {
+        "T01": 0.20059202687737981,
+        "T24": 0.2936464374185424,
+        "T28": 0.3296010898567622,
+        "T40": 0.13910788360703416
+      },
+      "replayed_field": "T05",
+      "selected": "W+E"
+    },
+    "T40": {
+      "challenger": "W+E",
+      "mean": 0.24187907672446413,
+      "reason": "Positive second draw",
+      "regions": {
+        "T01": 0.2352603776840874,
+        "T24": 0.3110885931262298,
+        "T28": 0.21668262805493277,
+        "T32": 0.20448470803260654
+      },
+      "replayed_field": "T05",
+      "selected": "W+E"
+    }
   }
 }

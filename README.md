@@ -14,7 +14,8 @@ for data preparation, saved-model inference and image review. See
 Read the [chronological worklog](docs/progress/research-journal.md) for the
 research questions, measurements, counterexamples and corrections. The
 [portable evidence](artifacts/reports/inner01/) includes all 80 first-draw
-receipts, the mechanistic comparisons and 144 field-level review worklists.
+receipts, 40 paired confirmation fits, the mechanistic comparisons and 144
+field-level review worklists with per-interval retrieval traces.
 
 After input and feature preparation, run the monitor and the built-in
 investigation in separate visible consoles. Use a new ID for new computation.

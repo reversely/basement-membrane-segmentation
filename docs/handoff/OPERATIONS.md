@@ -17,6 +17,11 @@ is in workflow.jsonl in the run directory. This entry point does not launch any
 untrusted candidate or release outer scores. The original inner01 run invoked
 these components separately. For individual steps use the order below.
 
+On the completed inner01 ledger the visible investigation ran through replay
+successfully. It skipped the completed confirmation, reconstructed the five
+decisions and regenerated identical interval traces. All 120 fits remained at
+one attempt each. A new ID running the whole sequence from scratch is untested.
+
 ```powershell
 .\nomad.cmd develop --id inner01
 .\nomad.cmd mechanisms --id inner01

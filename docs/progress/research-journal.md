@@ -227,3 +227,27 @@ The chain-diverse first pass retrieved 44 with W+E. It gained no targets on bala
 ### Evidence and next decision
 
 The per-interval record in artifacts/reports/inner01/retrieval-evidence.json preserves the first surviving rank and assigned rank separately. The paired losses support examining the review budget. They give no evidence for changing the tangent estimator to explain losses from adding W to E. Keep the failed ranking test visible alongside the successful segmentation comparisons.
+
+## 2026-12-16 · 20:44 ET | All five challengers beat W on a fresh sample
+
+The 40 confirmation fits finished. Each challenger beat W in each of its four development regions. Mean Dice gains ranged from 19.45 to 24.19 percentage points. The strongest reproduced five-region benchmark remains W+E at 41.04% Dice.
+
+### What was held constant
+
+Each search set one region aside. Within the remaining four, each validation region took its turn while the other three supplied training pixels and threshold calibration. The second draw changed the random seed by 10,000. Training coordinates matched across the two arms of every pair and differed from the original draw. Fields count equally within region, then regions count equally. The twenty comparisons reuse tissue across searches.
+
+### Results by sealed region
+
+T01 sealed · E reached 36.88% Dice against 17.43% for W. Precision reached 32.52% and recall 49.23%. On the first draw E led W+E by only 0.068 percentage points. The second draw compared E with W, so it leaves the narrow head-to-head difference unresolved.
+
+T24 sealed · W+E reached 33.74% Dice against 12.80% for W. Precision reached 32.56% and recall 45.54%. Its smallest regional gain was 13.35 percentage points in T40.
+
+T28 sealed · W+E reached 37.05% Dice against 16.83% for W. Precision reached 32.20% and recall 49.72%. This search had the largest mean recall improvement, 12.13 percentage points.
+
+T32 sealed · W+E reached 42.40% Dice against 18.33% for W. Precision reached 43.37% and recall 46.07%. That 42.40% uses a different set of validation regions from the five-region benchmark. It cannot establish a new record.
+
+T40 sealed · W+E reached 37.93% Dice against 13.74% for W. Precision reached 36.34% and recall 47.53%. The smallest gain across its four regions was 20.45 percentage points in T32.
+
+### What remains open
+
+The saved first-draw model reproduced its prediction exactly on T26 for the T01 search and on T05 for each other search. The portable confirmation receipts and evidence under artifacts/reports/inner01 allow the partitions, coordinate digests, decision rule and regional gains to be checked without the local image store. No adaptive outer score has been released. A claim of improvement over the fixed benchmark still requires a controlled challenger and an independently evaluated, locked procedure.

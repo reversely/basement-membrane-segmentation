@@ -109,8 +109,12 @@ function live(runs){
   const development=latest.scope==='development';
   const confirming=latest.confirmations?.length>0;
   const confirmed=latest.confirmations?.reduce((count,item)=>count+item.done,0)||0;
+  const finished=latest.state==='complete';
+  const heading=confirming?(finished?'Second training draw verified':'Checking the second training draw'):
+    development?(finished?'First training draw complete':'Testing how well each method transfers'):
+    (finished?'Native predictions complete':'Regenerating native predictions');
   text.append(create('div',latest.id+' · '+latest.state,'eyebrow'),
-    create('h3',confirming?'Checking the second training draw':development?'Testing how well each method transfers':'Regenerating native predictions'),
+    create('h3',heading),
     create('p',latest.reason||(development?groups+' of '+latest.groups.length+' searches have all four methods across all four validation regions.':'Restoring saved models and thresholds.')));
   if(latest.active.length){
     const [,search,fold,method]=latest.active[0].split('/');

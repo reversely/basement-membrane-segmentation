@@ -2,10 +2,13 @@
 
 16 December 2026, Toronto. Windows transfer01 regenerated 36 field-method
 outputs from 20 saved heads. [Reproduction and UI evidence](../progress/windows-reproduction.md).
-Real development run inner01 is underway. In the first T01 search, the T24
-validation fold had identical training coordinates across L, W, E and W+E.
+Real development run inner01 committed all 80 first-draw fits. Each search
+used identical training coordinates across L, W, E and W+E within each fold.
 The trusted controller runs the inner comparisons without releasing outer scores.
 The separate smoothing analysis recalibrates changed maps on training fields.
+All 40 second-draw fits committed. E advanced with T01 sealed and W+E with
+each other region sealed. All 20 regional Dice effects against W were positive.
+These are development results. There are no adaptive outer locks or scores.
 The full agent-directed research loop remains incomplete.
 
 ## Results that actually ran
@@ -45,7 +48,10 @@ disk-reserve stop/resume. No fitted result was lost.
 - Exact tied-score threshold calibration using equally weighted regions.
 - Explanatory equal-area recovery, route preference, profile reach, placement
   error, bias identity, continuity and distance records. Real route inventories
-  reproduce 510/238/105/213. Review retrieval and repeat scoring remain absent.
+  reproduce 510/238/105/213. Repeat scoring covers four acquisitions in transfer01.
+  Retrieval traces cover 144 development and 36 benchmark field-method lists.
+  Each list has three orderings and three review budgets. See the
+  [journal](../progress/research-journal.md) and [evidence](../../artifacts/reports/inner01/).
 - Scoped implementation-agent calls in `research.py`; independent candidate
   array validation in `candidate_build.py`; tested macOS numeric isolation in
   `isolation.py`. Tests reject foreign/sealed evidence, forbidden edits, stale
@@ -80,6 +86,6 @@ continues to reject a full adaptive launch.
 
 ## Verification and history
 
-Windows with pinned PyTorch 2.9.1 CPU passed 54 tests, with six macOS-specific
+Windows with pinned PyTorch 2.9.1 CPU passed 68 tests, with six macOS-specific
 boundary tests skipped. Live Codex implementation and independent candidate
 execution remain unverified here. Full adaptive study launch is blocked.

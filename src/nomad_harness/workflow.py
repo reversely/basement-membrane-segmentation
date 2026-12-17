@@ -7,7 +7,8 @@ import time
 from .data import GROUPS
 from .engine import root_for, verify_committed_artifacts
 from .ledger import Ledger
-from .supervision import lock_controller
+from .provenance import verify_runtime
+from .supervision import controller_running, lock_controller
 
 
 def replay_development(root, ledger):
@@ -20,6 +21,7 @@ def replay_development(root, ledger):
     config = json.loads((root/'config.json').read_text())
     if config.get('scope') != 'development':
         raise ValueError('Replay requires a development ledger')
+    verify_runtime(config['runtime'])
     location = root/'confirmation'
     results = location/'results.json'
     recorded = json.loads(results.read_text()) if results.is_file() else {}
@@ -64,8 +66,14 @@ def execute(study_id):
     root.mkdir(parents=True,exist_ok=True)
     with (root/'workflow.lock').open('a+b') as lock:
         lock_controller(lock)
+        if controller_running(root):
+            raise SystemExit('Another controller is active for this study.')
+        stages = ['develop','mechanisms','controls','sampling','smoothing','review','trace']
+        if not (root/'confirmation'/'results.json').exists():
+            stages.append('confirm')
+        stages.append('replay')
         with (root/'workflow.jsonl').open('a',encoding='utf-8') as history:
-            for stage in ('develop','mechanisms','controls','sampling','smoothing','review','trace','confirm','replay'):
+            for stage in stages:
                 print('Starting',stage,flush=True)
                 started = time.time()
                 history.write(json.dumps(dict(stage=stage,event='started',at=started))+'\n')

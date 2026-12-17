@@ -1,7 +1,7 @@
 # Next work
 
-Check the real development ledger and smoothing comparisons first. Validate
-the fixed-area and placement evidence before promoting any further intervention.
+Read the [development journal](../progress/research-journal.md) and replay
+inner01 before promoting any further intervention. Preserve its source identities.
 Keep held-out results out of all development decisions.
 
 ## 1. Finish one integrated agent-to-evidence path
@@ -49,11 +49,12 @@ follow-ups from the already released `native02` outer scores.
 | G: encoder grid | Fixed-origin DINO cache | 7/14-pixel origin shifts, seam/interior evidence, overlap inference |
 | N: feature count | Alignment discriminator | Real 384-channel matched expansion and its prerequisite tests |
 | M: placement | Training-calibrated smoothing and conditional placement checks | Full Q10, controls and integrated scheduling |
-| T: tracing | Reference thinning/chains | Label-free proposal worker and tensor fallback at rejected positions |
-| V: ranking | None beyond geometry utilities | Fixed proposal pool, chain-diverse ordering, suppression, Q5/Q10/Q20 |
+| T: tracing | Label-free proposals and per-interval loss stages | Tensor fallback at positions rejected solely for insufficient tangent support when triggered |
+| V: ranking | Fixed proposal pool, chain-diverse ordering, suppression, Q5/Q10/Q20 | Integrate paired stage losses into scheduling and replay |
 
-Finish repeat-view scoring and review retrieval before treating their triggers as
-available. Missing measurements are not zeros. Keep Dice/precision/recall first;
+Repeat-view scores exist for transfer01. Keep them out of development decisions.
+Use only repeats from within each evaluation group for adaptive comparisons.
+Missing measurements are not zeros. Keep Dice/precision/recall first;
 do not turn faintness or a review ranking into the sole research objective.
 
 ## 3. Connect supervision, budgets, replay and GUI
