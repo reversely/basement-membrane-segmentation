@@ -80,8 +80,10 @@ testable alternatives. The [representation map](../progress/maps/frontier-repres
 isolates the precision and recall trade-off between two depths. The
 [sampling map](../progress/maps/frontier-sampling.md) follows seven fields
 where emphasis on hard examples costs recall. Both give article screening,
-matched controls, rejection rules and cost estimates. Treat them as proposed
-reused-field experiments pending controller admission. A new specimen
+matched controls, rejection rules and cost estimates. Follow the
+[scheduled comparisons](../progress/cycles/shared-readouts/protocol.md)
+from depth to sampling. Keep the combination conditional on both signed
+primary changes beating their controls. A new specimen
 comparison still needs independent material.
 
 Keep those results separate from prospective adaptive decisions.
@@ -116,9 +118,9 @@ do not turn faintness or a review ranking into the sole research objective.
 
 ## 3. Monitor supervision, budgets, replay and GUI
 
-- Follow the grid shifts in `lung01` through the
+- Follow brightness timing in `lung01` through the
   [scheduler](../progress/maps/study-policy.md) decision. Sampling,
-  smoothing and the first two ranking comparisons finished for T01.
+  smoothing, two ranking comparisons and grid shifts finished for T01.
   Timing grants and efficacy comparisons count separately.
 - The [localization decision](../progress/maps/directional-continuity.md)
   rejected the filter. Keep the perturbation proposal deferred. New

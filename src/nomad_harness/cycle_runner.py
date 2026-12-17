@@ -105,7 +105,7 @@ def active_trials(*, include_studies=False):
 def publish(cycle):
     """Only the controller writes generated pages. A failed export does not invalidate a fit."""
     state = cycle.state
-    allowed = ('decisions','successors',*SCOPES,'proposals','errors','trials','paired','localization')
+    allowed = ('decisions','successors',*SCOPES,'proposals','errors','trials','paired','localization','readouts')
     public = {k:state[k] for k in allowed if k in state}
     released = {f.parent.name:f.stat().st_mtime_ns for f in PUBLIC.glob('*/results.json')}
     version = digest(dict(study=public,results=released))
@@ -162,8 +162,8 @@ def dispatch(cycle,running,*,only=None):
 
 def advance(cycle,*,resume=False):
     """One workspace lock and investigator slot across independently funded questions."""
-    from . import directional_cycle, replication_cycle
-    owners = {m.design.KIND:m for m in (replication_cycle,directional_cycle)}
+    from . import directional_cycle, frontier_cycle, replication_cycle
+    owners = {m.design.KIND:m for m in (replication_cycle,directional_cycle,frontier_cycle)}
     own = owners.get(cycle.plan['policy'].get('kind'))
     if own:
         while own.step(cycle):

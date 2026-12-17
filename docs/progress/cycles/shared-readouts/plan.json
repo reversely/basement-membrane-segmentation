@@ -1,0 +1,68 @@
+{
+  "id": "shared-readouts",
+  "purpose": "Test whether two distinct changes to the best supported joint classifier recover missed marks while preserving five-region Dice. Cross them only after both outperform their controls.",
+  "seeds": [
+    "centerline-joint-t28-0"
+  ],
+  "policy": {
+    "kind": "joint-readouts",
+    "predecessor": "model-investigations",
+    "scope": "fixed-exploratory",
+    "recurrence": 2,
+    "grids": [
+      "original",
+      "overlap"
+    ],
+    "grid": "overlap",
+    "experiments": {
+      "representation": {
+        "trial": "five-split-depth",
+        "area": "representation",
+        "primary": "split",
+        "title": "Can one head use two depths without losing T40?",
+        "targets": [
+          "T38",
+          "T46"
+        ],
+        "rescue": "T46"
+      },
+      "sampling": {
+        "trial": "five-local-ranking",
+        "area": "examples",
+        "primary": "spatial",
+        "title": "Can local ranks recover recall without losing the T40 gain?",
+        "protect": "T40"
+      },
+      "interaction": {
+        "trial": "five-split-ranking",
+        "area": "classifier",
+        "primary": "combined",
+        "title": "Do separate depth projections and local ranks reinforce each other?"
+      }
+    }
+  },
+  "limits": {
+    "active_investigators": 1,
+    "active_trials": 3,
+    "turns": 18,
+    "attempts_per_review": 2,
+    "max_output_tokens": 3500,
+    "max_input_tokens": 24000,
+    "max_response_chars": 14500,
+    "turn_seconds": 240,
+    "output_tokens": 63000,
+    "input_tokens": 432000,
+    "max_seconds": 86400,
+    "searches": 6,
+    "hits_per_search": 6,
+    "dispatch_attempts": 2,
+    "additional_fits": 30
+  },
+  "comparison": {
+    "max_cpu_hours": 24,
+    "max_seconds": 21600,
+    "max_gb": 24,
+    "max_attempts": 2,
+    "fit_seconds": 1200
+  }
+}

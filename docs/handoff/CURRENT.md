@@ -8,7 +8,8 @@ assessed all 16 T01-excluded benchmark jobs at 15:43 UTC. It measured
 candidate costs and admitted the first sampling experiment at 15:53 UTC.
 The 18 sampling calls finished and the controller selected smoothing
 at 15:58 UTC. Two ranking assessments followed smoothing. The first
-grid-shift comparison opened at 16:17 UTC. The outer comparison remains sealed.
+grid-shift assessment finished at 16:35 UTC. Local and global brightness
+cost measurements followed. The outer comparison remains sealed.
 The [current reserve](../progress/maps/study-timing.md) is 145 protected
 fits, 10.19 elapsed hours, 9.39 CPU hours and 60.12 GB. The figure excludes
 adaptive experiments and is a projection. No outer score has been released.
@@ -40,6 +41,12 @@ supervision gained 0.866 Dice points and shortened the longest omission by
 59.18 nm on average. T40 worsened on three of five draws. The
 [training map](../progress/maps/replication-fit.md) explains the intervals
 and exceptions. The separate joint classifier retains its own fixed score.
+
+The [joint classifier follow-ups](../progress/cycles/shared-readouts/protocol.md)
+opened from paired removal effects. The [investigator decision](../progress/cycles/shared-readouts/representation/assignment.json)
+authorized the 15-fit split-depth comparison on the nine reused drawings.
+The controller dispatched [five-split-depth](../progress/experiments/five-split-depth/registration.json)
+at 16:35 UTC. Its primary and controls are fixed. No score has been released.
 
 The [activity view](http://127.0.0.1:8765/) tracks active sessions
 independently of numeric trials and the [adaptive study](http://127.0.0.1:8765/monitor?run=lung01).

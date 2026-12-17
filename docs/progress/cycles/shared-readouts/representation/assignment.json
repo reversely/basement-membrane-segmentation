@@ -1,0 +1,23 @@
+{
+  "response_digest": "4cd6a5646429a287db9cbf2244e90424446732d84a392e332bfc8124348e302e",
+  "turn": "fe94b4497ac85ee5c980fb6c05fc41a8717821d20edb5d3119e7423e9778d2bb",
+  "usage": {
+    "input_tokens": 18797,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 450,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T16:35:45.165103+00:00",
+  "screening": "b81046a5f140d9205b8a88fce674184e3889bc2f073a8a5b39b717b8db1437f2",
+  "review": {
+    "action": "compare",
+    "fit": "exact",
+    "data": "available",
+    "reason": "Admit the registered 15-fit comparison. Block 6 raises mean Dice by 1.417 points with centerline supervision and 2.054 without it, while recall falls in T24, T32 and T40 under both objectives. T46 particularly motivates preserving separate projections because block 12 improves both precision and recall there. The two frozen depths, matched training evidence and released heads support the exact intervention. Five fits each for split, reversed assignment and early averaging distinguish routing, initialization sensitivity and premature mixing. The frozen late ensemble adds no fits. This is an informative use of the budget on the reused panel.",
+    "prediction": "The fixed 8+8 split will beat the parent and every required comparator on unrounded equal-region overlap Dice. Against the parent, T38 and T46 recall will increase under both calibration rules, T46 Dice will improve, and neither T32 nor T40 will lose regional Dice. Reversed assignment will retain a positive gain over the parent.",
+    "counterexample": "Block 6 already wins T44 by 9.088 Dice points and T38 by 2.260 despite losing 12.886 recall points on T38. Earlier depth fusion improved T40 while damaging T24. The earlier T32 recall deficit also nearly disappeared after training-recall matching. Complementarity may therefore be a calibration or precision trade-off, and halving block 6 capacity could erase genuine gains.",
+    "falsifier": "A tie or loss against any required comparator defeats advancement. Failure of either field's recall gain under either calibration, failure to improve T46 Dice, or a regional Dice loss in T32 or T40 defeats the recovery prediction. A nonpositive reversed-assignment gain defeats assignment stability. Keep these findings separate and never substitute the reversal.",
+    "limitation": "Equal parameter count leaves extra feature information and scaler statistics uncontrolled. Raw early averaging may obscure useful coordinates, while late averaging has twice the fitted parameters and may benefit from ensembling. The split is additive and cannot select depth adaptively. The literature offers indirect motivation only. Reused drawings and incomplete markings limit conclusions to exploratory agreement on this panel."
+  }
+}

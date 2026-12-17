@@ -1,0 +1,86 @@
+{
+  "operator": "joint-readouts",
+  "proposal": "five-split-depth",
+  "area": "representation",
+  "title": "Can one head use two depths without losing T40?",
+  "cycle": "shared-readouts",
+  "guard": {
+    "targets": [
+      "T38",
+      "T46"
+    ],
+    "rescue": "T46"
+  },
+  "source_trial": "centerline-joint-t28-0",
+  "parent": "W+E",
+  "study": "overlap01",
+  "search": "all",
+  "factor": "head",
+  "sites": "centerline",
+  "seed_offset": 0,
+  "recipe": {
+    "parent": "head",
+    "activation": "tanh",
+    "objective": "Mean of one minus mean sigmoid probability over each nonempty training drawing skeleton",
+    "weight": 1,
+    "control_weight": 0
+  },
+  "revision": "e92bd0b376a2f0d775ed00f9efc4daab63c7d31e880dd3203c45dea1605cf0a2",
+  "grids": [
+    "original",
+    "overlap"
+  ],
+  "authority": "c1c2ba77aa6d0de19efe20b1c5236c84a947bad7a22ff65793e9ab7756ef043a",
+  "commission": "b51ba86c6e8a43be68ddbece35d77b5c2646c1eaa25002bb8e32458ed9034946",
+  "limits": {
+    "max_cpu_hours": 24,
+    "max_seconds": 21600,
+    "max_gb": 24,
+    "max_attempts": 2,
+    "fit_seconds": 1200,
+    "max_fits": 15
+  },
+  "branch": "representation",
+  "baseline": "centerline-course-depth-examples-head",
+  "alternate": "centerline-course-examples-head",
+  "primary": "split",
+  "models": {
+    "split": {
+      "routing": "split",
+      "assignment": "parent"
+    },
+    "reversed": {
+      "routing": "reversed",
+      "assignment": "parent"
+    },
+    "early": {
+      "routing": "early",
+      "assignment": "parent"
+    }
+  },
+  "arms": [
+    "split",
+    "reversed",
+    "early",
+    "late"
+  ],
+  "controls": [
+    "centerline-course-depth-examples-head",
+    "archive",
+    "linear",
+    "head",
+    "centerline",
+    "course-depth-examples-head",
+    "centerline-depth-examples-head",
+    "centerline-course-examples-head",
+    "centerline-course-depth-head",
+    "reversed",
+    "early",
+    "late"
+  ],
+  "diagnostics": [
+    "reversed"
+  ],
+  "prior": {},
+  "fits": 15
+}

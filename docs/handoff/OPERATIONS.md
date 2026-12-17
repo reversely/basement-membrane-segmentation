@@ -103,6 +103,15 @@ work remains. Review `errors`, `five.errors`, `matrix.errors`, `transfer.errors`
 Compare with the [published table](../progress/five-region.md) after
 the next publication event.
 
+The attached controller also supervises child investigations. Use
+`.\nomad.cmd cycle --id shared-readouts status` for the
+[joint classifier comparisons](../progress/cycles/shared-readouts/protocol.md).
+Read `readouts` for each branch's reservation, registration and disposition.
+The parent may have finished its own comparisons while its process
+continues to supervise children. Check Jobs before resuming the parent.
+Use `.\nomad.cmd submit trial --id five-split-depth replay` only after its
+release. Replay verifies the registered measurements without new training.
+
 ### Returning after an interrupted Windows session
 
 If `psmux list-sessions` has no server and localhost is down, use

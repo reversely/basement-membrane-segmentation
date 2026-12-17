@@ -228,6 +228,9 @@ def attach(areas,topics):
         from . import directional_records, replication_records
         if any(m.attach(root,program,topics,by_area,append) for m in (replication_records,directional_records)):
             continue
+        # A child inherits the parent's published seeds. Only the owner records their original results.
+        if plan['policy'].get('predecessor'):
+            continue
         for name in list(plan['seeds'])+[k for k,_ in records]:
             topic = topics[name]
             if 'outcome' not in topic:
@@ -255,7 +258,7 @@ def local_status(programs):
         state = read(path)
         active = state.get('agent')
         row = {k:state[k] for k in ('id','status','started','used','dispatches','successors','errors','five','matrix',
-                                  'transfer','publication_error')
+                                  'transfer','publication_error','readouts')
                if k in state}
         row['limits'] = p['plan']['limits']
         row['allocations'] = {name:{k:state[name][k] for k in ('limits','used','entries','errors')}

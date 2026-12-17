@@ -282,6 +282,8 @@ def main():
             from .replication_trial import run as controlled
         elif operator=='directional-continuity':
             from .directional_trial import run as controlled
+        elif operator=='joint-readouts':
+            from .frontier_trial import run as controlled
         elif operator=='five-combinations':
             from .transfer_trial import run as controlled
         elif operator=='match-rate':
