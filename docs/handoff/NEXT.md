@@ -19,12 +19,15 @@ comparison needs its own allowance.
 - [Straight-path recovery](../progress/maps/directional-gaps-result.md)
   failed every omission check. The [successor review](../progress/cycles/late-correction/interruptions/followup/review.json)
   asks whether alternative curved routes can reach internal misses
-  before ordering them by contrast or directional evidence. Check the
-  shared candidate set on both grids first. Retain all abstentions.
-- The [orientation proposal](../progress/maps/orientation.md) tests
+  before ordering them by contrast or directional evidence. The
+  [admitted census](../progress/cycles/route-opportunity/protocol.md)
+  measures availability on both grids. Retain all abstentions and check
+  whether one field accounts for every choice.
+- The [orientation comparison](../progress/cycles/axis-exchange/protocol.md) tests
   whether an exact transpose gives complementary recognition on the same
-  acquired tissue. Reproduce the score trigger, seek independent
-  admission and require the average to beat both individual views.
+  acquired tissue. The trigger reproduced and the investigator admitted
+  the comparison. Require byte-exact replay of acquired scores, both
+  individual views and the common cutoff before judging the mean.
 
 The [difficulty review](../progress/cycles/difficulty-check/assessment.json)
 closed the 105-fit comparison as infeasible. Retain the bound alongside

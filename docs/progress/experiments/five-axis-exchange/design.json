@@ -1,0 +1,51 @@
+{
+  "operator": "axis-exchange",
+  "cycle": "axis-exchange",
+  "branch": "orientation",
+  "assignment": "57a500d99928d1238351aa199322fd31d5ca1e2ee088fa7e619e805b8d214399",
+  "screening": "2250cb731b98537eaa331e8f32da32291b989cc452220665c4d2207887d901d7",
+  "area": "representation",
+  "proposal": "five-axis-exchange",
+  "primary": "mean",
+  "controls": [
+    "acquired",
+    "transpose"
+  ],
+  "arms": [
+    "acquired",
+    "transpose",
+    "mean"
+  ],
+  "grids": [
+    "original",
+    "overlap"
+  ],
+  "limits": {
+    "max_attempts": 2,
+    "max_fits": 0,
+    "max_cpu_hours": 32,
+    "max_seconds": 18000,
+    "max_gb": 16
+  },
+  "fits": 0,
+  "settings": {
+    "view_batch": 1,
+    "report_views": 50
+  },
+  "source_trial": "five-split-depth",
+  "panel": "c48f6ad2f58b724a6262a6da0f94bdf18c2e38599f6c86e3cf0352cf9ee06dd2",
+  "outcome": "7673fe15641eb3a4642fa50713bb462ce75c0367db303a73a1bc4976cc5900cb",
+  "models": "centerline-joint-t28-0",
+  "heads": {
+    "6": "centerline-course-depth-examples-head",
+    "12": "centerline-course-examples-head"
+  },
+  "losses": [
+    "T01",
+    "T28"
+  ],
+  "study": "overlap01",
+  "parent": "W+E",
+  "search": "all",
+  "seed_offset": 0
+}

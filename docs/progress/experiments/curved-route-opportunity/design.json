@@ -1,0 +1,41 @@
+{
+  "operator": "route-census",
+  "cycle": "route-opportunity",
+  "branch": "opportunity",
+  "assignment": "7abc78d2de2cb5b1ceb5dbea85a4c9300c678565989152936d75f28ea00cffe4",
+  "screening": "29aef65c366a072376668d5597eb7f90bb1b70f7be59659ba800a6ffc3b4863c",
+  "area": "representation",
+  "proposal": "curved-route-opportunity",
+  "primary": "curved",
+  "controls": [
+    "late"
+  ],
+  "arms": [
+    "curved",
+    "late"
+  ],
+  "grids": [
+    "original",
+    "overlap"
+  ],
+  "settings": {},
+  "limits": {
+    "max_attempts": 2,
+    "max_fits": 0,
+    "max_cpu_hours": 0.5,
+    "max_seconds": 1800,
+    "max_gb": 2
+  },
+  "fits": 0,
+  "source_trial": "five-directional-gaps",
+  "panel": "8db56de97282df62aaf3bb7dcac26766671d49c814db11125642439709894cb8",
+  "outcome": "ddd436cce2229e223bbe9eecbfd59193bd81fa82988ae52b1f71d8811f1a7386",
+  "review": "96cf5ffbf86076b829d38bc7f41a658f2f537d9d9d680c6f7750db2a5c97089a",
+  "inputs": "589b942e6bce82a8e3543b6f64672daf0d44b207aca37f0328e284b39881cb2d",
+  "study": "overlap01",
+  "search": "all",
+  "seed_offset": 0,
+  "inventory": "late-gap-inventory",
+  "registration": "cd4bd9b211499b95370aa490feaccb4f61e426f18385e0e23e61432961dd00c0",
+  "result": "b06b55c25735c09b8c5bfad698ab87058472b4342e91938f22dbb18d08f8b5c6"
+}

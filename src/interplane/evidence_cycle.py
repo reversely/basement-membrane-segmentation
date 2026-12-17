@@ -15,8 +15,12 @@ def ready(parent,plan):
 
 def definition(plan):
     """Every experiment has one owner for both its screening and registered design."""
-    from . import interruption_design, selector_design
+    from . import interruption_design, orientation_design, route_design, selector_design
     branch, = plan['policy']['experiments']
+    if branch==route_design.BRANCH:
+        return route_design
+    if branch==orientation_design.BRANCH:
+        return orientation_design
     if branch==selector_design.BRANCH:
         return selector_design
     return interruption_design if branch==interruption_design.BRANCH else design
@@ -52,7 +56,7 @@ def admit(cycle,folder,spec,screen):
 
 def register(cycle,folder,entry,item):
     from nomad_harness.cycle_runner import freeze_text
-    from . import interruption_design, selector_design
+    from . import interruption_design, orientation_design, route_design, selector_design
     controller = definition(cycle.plan)
     d = controller.authorized(cycle.public)
     fits = d['limits']['max_fits']
@@ -71,6 +75,12 @@ def register(cycle,folder,entry,item):
     elif controller is selector_design:
         from . import selector_trial
         selector_trial.run(trial,'register')
+    elif controller is orientation_design:
+        from . import orientation_trial
+        orientation_trial.run(trial,'register')
+    elif controller is route_design:
+        from . import route_trial
+        route_trial.run(trial,'register')
     else:
         evidence_trial.run(trial,'register')
     identity = digest(read(path/'registration.json'))
@@ -84,6 +94,12 @@ def register(cycle,folder,entry,item):
 
 
 def measurement(branch,r):
+    if branch=='opportunity':
+        from .route_trial import evidence
+        return evidence(r)
+    if branch=='orientation':
+        from .orientation_assessment import evidence
+        return evidence(r)
     if branch=='selection':
         s = r['summary']
         packet = {k:v for k,v in s.items() if k!='fields'}
@@ -197,6 +213,8 @@ def advance(cycle):
     item = interpret(cycle,folder,name,release)
     entry.update(outcome=release['result_digest'],interpretation=digest(item))
     subject = 'lung TEM '+dict(boundaries='apparent edge measurement',references='reference-based recognition',
+                               opportunity='choice between equal-area curved continuations of interrupted membranes',
+                               orientation='axis sensitivity and complementary recognition under frozen test-time views',
                                selection='ranking hidden membrane windows by visible flanks under a fixed review budget',
                                interruptions='directional recovery of marked omissions against intensity alone')[branch]
     report = refinement_cycle.review(cycle,folder,dict(parent=name),item,subject=subject)

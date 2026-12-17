@@ -1,0 +1,79 @@
+{
+  "question": {
+    "name": "curved-route-opportunity",
+    "branch": "opportunity",
+    "plan": "fe5e3449fa99570d38b3ab3b16925f677bde0378c63c5cc0d4ca527e9999173d",
+    "protocol": "e7d98e6f0e1d1aa26719b840e0da11eb434a5311518d3217e189a0b2e7872daf",
+    "method": "360a1c252375bb050066bbbc769f886c8c3c566e0a1a49b9f5d7e71545fc51bb",
+    "evidence": "352d09227be67c18e8494f9843b91ecacbacb7f0cb2ec099b3994bef4d44ec4e",
+    "source_trial": "five-directional-gaps",
+    "panel": "8db56de97282df62aaf3bb7dcac26766671d49c814db11125642439709894cb8",
+    "outcome": "ddd436cce2229e223bbe9eecbfd59193bd81fa82988ae52b1f71d8811f1a7386",
+    "review": "96cf5ffbf86076b829d38bc7f41a658f2f537d9d9d680c6f7750db2a5c97089a",
+    "inputs": "589b942e6bce82a8e3543b6f64672daf0d44b207aca37f0328e284b39881cb2d",
+    "eligible": true,
+    "omission_delta_nm": {
+      "original": {
+        "T01": 0.0,
+        "T24": 0.0,
+        "T28": 0.0,
+        "T32": 0.0,
+        "T40": 0.0
+      },
+      "overlap": {
+        "T01": 0.0,
+        "T24": 0.0,
+        "T28": 0.0,
+        "T32": 0.0,
+        "T40": 0.0
+      }
+    },
+    "failed": [
+      "original/T28/directional/training_recall",
+      "original/T28/intensity/training_recall",
+      "original/late/region_mean_nm",
+      "original/late/T28_nm",
+      "original/late/without_T01",
+      "original/late/without_T24",
+      "original/late/without_T28",
+      "original/late/without_T32",
+      "original/late/without_T40",
+      "original/late/matched_recall",
+      "original/intensity/region_mean_nm",
+      "original/intensity/T28_nm",
+      "original/intensity/without_T01",
+      "original/intensity/without_T24",
+      "original/intensity/without_T28",
+      "original/intensity/without_T32",
+      "original/intensity/without_T40",
+      "overlap/late/region_mean_nm",
+      "overlap/late/T28_nm",
+      "overlap/late/without_T01",
+      "overlap/late/without_T24",
+      "overlap/late/without_T28",
+      "overlap/late/without_T32",
+      "overlap/late/without_T40",
+      "overlap/intensity/region_mean_nm",
+      "overlap/intensity/T28_nm",
+      "overlap/intensity/without_T01",
+      "overlap/intensity/without_T24",
+      "overlap/intensity/without_T28",
+      "overlap/intensity/without_T32",
+      "overlap/intensity/without_T40",
+      "overlap/intensity/matched_recall"
+    ],
+    "proposed": {
+      "change": "Generate a shared set of curved paths between frozen prediction endpoints using a fixed spatial corridor and curvature bound independent of drawings and image orientation. Rank paths by native transverse ridge contrast alone or by the identical score plus agreement between successive path tangents and local image orientations. Keep candidate generation identical. This isolates distributed orientation scoring from the prior straight-chord intervention.",
+      "control": "Freeze baseline predictions, endpoint eligibility, candidate lengths, overlap handling and per-image budgets. Fit score weights and recall calibration using training regions only. Evaluate paired held regions on both grids. Include shuffled orientation fields as a specificity control. Report candidate coverage before ranking, abstentions, terminal and whole-chain misses, and unchanged cases. Retain frozen late averaging as a descriptive reference.",
+      "prerequisites": "Verify access to aligned clean images, drawings, frozen predictions, physical pixel scales and region assignments. Before scoring, verify that shared candidates reach marked internal misses and permit competing routes on both grids. If absent, defer the ranking test and report proposal failure. Independent acquisitions and blinded anatomical adjudication of proposed connections are required before claiming generalization or unchanged false-bridge frequency.",
+      "limitation": "The abstracts establish no isolated directional advantage in lung TEM. Closed organelles, neuronal tissue and 3D tomograms differ in geometry, imaging and evaluation. No external effect size transfers. Nine reused incomplete drawings across five regions support an exploratory marked-pixel comparison only. Unmarked pixels cannot establish false bridges or anatomical absence."
+    },
+    "study": "overlap01",
+    "search": "all",
+    "seed_offset": 0,
+    "inventory": "late-gap-inventory",
+    "registration": "cd4bd9b211499b95370aa490feaccb4f61e426f18385e0e23e61432961dd00c0",
+    "result": "b06b55c25735c09b8c5bfad698ab87058472b4342e91938f22dbb18d08f8b5c6"
+  },
+  "completed": "2026-12-17T20:43:17.525168+00:00"
+}

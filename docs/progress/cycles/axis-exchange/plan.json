@@ -1,0 +1,54 @@
+{
+  "id": "axis-exchange",
+  "purpose": "Does a transposed view add recognition beyond either orientation alone?",
+  "seeds": [
+    "five-split-depth"
+  ],
+  "policy": {
+    "kind": "paired-evidence",
+    "predecessor": "model-investigations",
+    "experiments": {
+      "orientation": {
+        "trial": "five-axis-exchange",
+        "operator": "axis-exchange",
+        "area": "representation",
+        "title": "Does a transposed view add recognition beyond either orientation alone?",
+        "evidence": "orientation.md",
+        "primary": "mean",
+        "controls": [
+          "acquired",
+          "transpose"
+        ],
+        "depth_evidence": "depth-pairing",
+        "settings": {
+          "view_batch": 1,
+          "report_views": 50
+        },
+        "limits": {
+          "max_attempts": 2,
+          "max_fits": 0,
+          "max_cpu_hours": 32,
+          "max_seconds": 18000,
+          "max_gb": 16
+        }
+      }
+    }
+  },
+  "limits": {
+    "active_investigators": 1,
+    "active_trials": 3,
+    "turns": 6,
+    "attempts_per_review": 2,
+    "max_output_tokens": 3500,
+    "max_input_tokens": 24000,
+    "max_response_chars": 14500,
+    "turn_seconds": 240,
+    "output_tokens": 21000,
+    "input_tokens": 144000,
+    "max_seconds": 86400,
+    "searches": 2,
+    "hits_per_search": 6,
+    "dispatch_attempts": 2,
+    "additional_fits": 0
+  }
+}

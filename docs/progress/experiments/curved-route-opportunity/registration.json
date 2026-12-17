@@ -1,0 +1,259 @@
+{
+  "design": {
+    "operator": "route-census",
+    "cycle": "route-opportunity",
+    "branch": "opportunity",
+    "assignment": "7abc78d2de2cb5b1ceb5dbea85a4c9300c678565989152936d75f28ea00cffe4",
+    "screening": "29aef65c366a072376668d5597eb7f90bb1b70f7be59659ba800a6ffc3b4863c",
+    "area": "representation",
+    "proposal": "curved-route-opportunity",
+    "primary": "curved",
+    "controls": [
+      "late"
+    ],
+    "arms": [
+      "curved",
+      "late"
+    ],
+    "grids": [
+      "original",
+      "overlap"
+    ],
+    "settings": {},
+    "limits": {
+      "max_attempts": 2,
+      "max_fits": 0,
+      "max_cpu_hours": 0.5,
+      "max_seconds": 1800,
+      "max_gb": 2
+    },
+    "fits": 0,
+    "source_trial": "five-directional-gaps",
+    "panel": "8db56de97282df62aaf3bb7dcac26766671d49c814db11125642439709894cb8",
+    "outcome": "ddd436cce2229e223bbe9eecbfd59193bd81fa82988ae52b1f71d8811f1a7386",
+    "review": "96cf5ffbf86076b829d38bc7f41a658f2f537d9d9d680c6f7750db2a5c97089a",
+    "inputs": "589b942e6bce82a8e3543b6f64672daf0d44b207aca37f0328e284b39881cb2d",
+    "study": "overlap01",
+    "search": "all",
+    "seed_offset": 0,
+    "inventory": "late-gap-inventory",
+    "registration": "cd4bd9b211499b95370aa490feaccb4f61e426f18385e0e23e61432961dd00c0",
+    "result": "b06b55c25735c09b8c5bfad698ab87058472b4342e91938f22dbb18d08f8b5c6"
+  },
+  "inputs": {
+    "T05": {
+      "original": {
+        "field": "T05",
+        "fold": "T01",
+        "grid": "original",
+        "prediction": "f53b8fbb47f2fd95af699df89386195bc3ae67c7c6d203ac518bb197c3172f27",
+        "map": "fbf29e0cbfc120e23930a95c942b5a1d90ed9dd6865d319460dda380dbe43ff2",
+        "inventory": "591b7bde7b8519f8392e277fd6d2c50b7590bec52d6d7d74dbcb0a7d6b55e644",
+        "threshold": 2.6911966800689697,
+        "pitch_nm": 15.6100340973353
+      },
+      "overlap": {
+        "field": "T05",
+        "fold": "T01",
+        "grid": "overlap",
+        "prediction": "f53b8fbb47f2fd95af699df89386195bc3ae67c7c6d203ac518bb197c3172f27",
+        "map": "409d65c81294847b2a23a64192bf40fd0bddec2e7261c36cd30f61048ce1a9bf",
+        "inventory": "f36dfe6dbb5ef1bb686dc88a7799df427003f741264dc477108824f66d825a82",
+        "threshold": 2.5783891677856445,
+        "pitch_nm": 15.6100340973353
+      }
+    },
+    "T11": {
+      "original": {
+        "field": "T11",
+        "fold": "T01",
+        "grid": "original",
+        "prediction": "83c7b7e9dc6ae844bebe39121266140c495f26602e06d0668ffc99e44d8870c3",
+        "map": "64c88ddf5204049b869b9b635b0786dfc2fd0485ee4d85cf2f0e4eb2d7328d42",
+        "inventory": "6dea44a85d81d9f18955648795e2f9e55026c93969da01ca6f618b6fd3854df3",
+        "threshold": 2.6911966800689697,
+        "pitch_nm": 5.51034327145317
+      },
+      "overlap": {
+        "field": "T11",
+        "fold": "T01",
+        "grid": "overlap",
+        "prediction": "83c7b7e9dc6ae844bebe39121266140c495f26602e06d0668ffc99e44d8870c3",
+        "map": "a0f53d880007d5ba99ab4dfbf72d79b9e07d5515c1c763ccd83db45a69be6c6d",
+        "inventory": "a90c21d17369b47aa8c4736117d421a5c754abe8e251441d95f5fbce133873a4",
+        "threshold": 2.5783891677856445,
+        "pitch_nm": 5.51034327145317
+      }
+    },
+    "T17": {
+      "original": {
+        "field": "T17",
+        "fold": "T01",
+        "grid": "original",
+        "prediction": "f8a2baaba89bb0f1b1c27e8999f16a6fb7b12f2fa1a7bc4b0f9dd9b06e7bbdef",
+        "map": "a757363de24b177c394632318da6b5b2d7ddb2338dcf108db4ce1ff3fcdddfbb",
+        "inventory": "11bad551cd1057efc5f57ba92316c81b7aef5690807e23e7c9e5df82e3a6ef85",
+        "threshold": 2.6911966800689697,
+        "pitch_nm": 3.37704955200024
+      },
+      "overlap": {
+        "field": "T17",
+        "fold": "T01",
+        "grid": "overlap",
+        "prediction": "f8a2baaba89bb0f1b1c27e8999f16a6fb7b12f2fa1a7bc4b0f9dd9b06e7bbdef",
+        "map": "e114b871bdeb3ed4d416e9d6abd86f791cf730367454b0823b1d63c4a17bea9e",
+        "inventory": "8f4c36dbf4249f8ade5da34b6df4a6a5bbafd19386c0dedce13b5a03aa4bd803",
+        "threshold": 2.5783891677856445,
+        "pitch_nm": 3.37704955200024
+      }
+    },
+    "T26": {
+      "original": {
+        "field": "T26",
+        "fold": "T24",
+        "grid": "original",
+        "prediction": "d3af781fce5e4c69771962b29e3b3ded4a15d99ee30b08aa534b974dc7c301df",
+        "map": "67748200b7fb1eb863a562bc163b1378729de0edad419f2bf64085c0be069e02",
+        "inventory": "7065bb09475ebd5fddf4b3dba02c04e5f404cf75c737c57006ea973d178da6db",
+        "threshold": 2.718871593475342,
+        "pitch_nm": 3.37704955200024
+      },
+      "overlap": {
+        "field": "T26",
+        "fold": "T24",
+        "grid": "overlap",
+        "prediction": "d3af781fce5e4c69771962b29e3b3ded4a15d99ee30b08aa534b974dc7c301df",
+        "map": "4eb5d17f439ace93e476727de506b0a742804e4bdc9db51f637b8539a625c527",
+        "inventory": "56a771d98a3a6803225768a5c70d53badb07598cec61dbccfc76efe1d660ba39",
+        "threshold": 2.6829240322113037,
+        "pitch_nm": 3.37704955200024
+      }
+    },
+    "T28": {
+      "original": {
+        "field": "T28",
+        "fold": "T28",
+        "grid": "original",
+        "prediction": "5bda2f844e803562c37d67391f1c4f28d19ccbcdc97c3e61e1b35ce545cd5e35",
+        "map": "37afbfa44381ed40f6541c6664bbff44c367d4e634bf63c4217a3456c82dac1c",
+        "inventory": "5b3b01b1e29a9e8d399d1ca55308e55e04d0b8cd8aacfc53939c44456c2766fa",
+        "threshold": 2.8880414962768555,
+        "pitch_nm": 5.51034327145317
+      },
+      "overlap": {
+        "field": "T28",
+        "fold": "T28",
+        "grid": "overlap",
+        "prediction": "5bda2f844e803562c37d67391f1c4f28d19ccbcdc97c3e61e1b35ce545cd5e35",
+        "map": "f7ae4a8e88a099d27d6d567315633eb871711e35ed6500d8306cdc25df17a7b6",
+        "inventory": "bc0a6d247d133b5f6c31813a57e829e28b57be96378aed8fc812516e3440cabf",
+        "threshold": 2.7120494842529297,
+        "pitch_nm": 5.51034327145317
+      }
+    },
+    "T38": {
+      "original": {
+        "field": "T38",
+        "fold": "T32",
+        "grid": "original",
+        "prediction": "f298a0716fd54721ee9919c1f2e7ddcdc87c8b43f8963ca4750ca4ac836b1bf9",
+        "map": "1c9f4550095c4013679929930dfdfa5aca4a33f15f8d5da7af2a760a1257fd04",
+        "inventory": "4875a1de04cd747098f0a88c61c0b32b46fdad2d99b3b7e3df2a6cce73dcab6a",
+        "threshold": 2.6221985816955566,
+        "pitch_nm": 5.51034327145317
+      },
+      "overlap": {
+        "field": "T38",
+        "fold": "T32",
+        "grid": "overlap",
+        "prediction": "f298a0716fd54721ee9919c1f2e7ddcdc87c8b43f8963ca4750ca4ac836b1bf9",
+        "map": "cdc77e10d56fc21fecda6d1bc6860947127af6fd7385cbdc39d20a2ed6455985",
+        "inventory": "47b91307f836b4e0590d9b0bbff5f6449d13977381f353f07e9b6812c26fd8aa",
+        "threshold": 2.539827346801758,
+        "pitch_nm": 5.51034327145317
+      }
+    },
+    "T39": {
+      "original": {
+        "field": "T39",
+        "fold": "T32",
+        "grid": "original",
+        "prediction": "a8e9339e997e46e0420362009dc8122e22460c15c02c5f14e911f336ceca57be",
+        "map": "af6d9a2600e83bf118b3832c9bf3c44a174bd7864d1466bfd6ddcdae6df6e147",
+        "inventory": "2c0a4cbd35671213deb67e0e2acded4bfdffea23fbc5f26b9dad91a502e035ef",
+        "threshold": 2.6221985816955566,
+        "pitch_nm": 5.51034327145317
+      },
+      "overlap": {
+        "field": "T39",
+        "fold": "T32",
+        "grid": "overlap",
+        "prediction": "a8e9339e997e46e0420362009dc8122e22460c15c02c5f14e911f336ceca57be",
+        "map": "1c1a33ccecea432d3ff94f1bc907808776ef2cf8469a8a982109b37bb76f1b60",
+        "inventory": "5d8bf1b4f3935771b15117a628c3dc2a4a2a1b3a389ad10af7c22bebe1befd8a",
+        "threshold": 2.539827346801758,
+        "pitch_nm": 5.51034327145317
+      }
+    },
+    "T44": {
+      "original": {
+        "field": "T44",
+        "fold": "T40",
+        "grid": "original",
+        "prediction": "2248d424392bcbf959ef735bab508f169dd8ef1ae08ce0ca6162391b7d970d46",
+        "map": "67ccdce2857030990a788b9af8f907e6db32f87b6a2fd10fb7b86e888ec0427a",
+        "inventory": "c44560d057f310b6b88a2401efaa4303751dd4591dd9f76373431e3a064647e0",
+        "threshold": 2.982198715209961,
+        "pitch_nm": 3.37704955200024
+      },
+      "overlap": {
+        "field": "T44",
+        "fold": "T40",
+        "grid": "overlap",
+        "prediction": "2248d424392bcbf959ef735bab508f169dd8ef1ae08ce0ca6162391b7d970d46",
+        "map": "5b0b7571f4f2ef455181e3a7e0c2da0d646640cac95ba574c8a4e1e1db47bc89",
+        "inventory": "e6bce75ff7986240ec1b1c8cb397f2fe5fd6fb0e183335e8b126bfc6033a47e4",
+        "threshold": 2.8096108436584473,
+        "pitch_nm": 3.37704955200024
+      }
+    },
+    "T46": {
+      "original": {
+        "field": "T46",
+        "fold": "T40",
+        "grid": "original",
+        "prediction": "54b890ae82fa7460e07c39f0f22413d16f4c1d80ccd2a3451a085b010cfee8cc",
+        "map": "bbce6332696f7a8ff557653ae31611ee61f524f9584be840442658436320d5b1",
+        "inventory": "062c416e546585f7f10e6f138cd559424df0d2038e31509afb408176d74425b8",
+        "threshold": 2.982198715209961,
+        "pitch_nm": 3.37704955200024
+      },
+      "overlap": {
+        "field": "T46",
+        "fold": "T40",
+        "grid": "overlap",
+        "prediction": "54b890ae82fa7460e07c39f0f22413d16f4c1d80ccd2a3451a085b010cfee8cc",
+        "map": "0a9ba38445e2796507a133d713761c54bbf333e64cd5f3c6f229d6fd5f7e2906",
+        "inventory": "f81da229d6101a96213d459676d841d352a8c1883edd48a871f0732a2078a83a",
+        "threshold": 2.8096108436584473,
+        "pitch_nm": 3.37704955200024
+      }
+    }
+  },
+  "manifest": "9f85d76db6f390284c5dc1bc4b4974f51e3a367536f10cb6c97cf147f7be2de2",
+  "protocol": "1dd79df9e6e6b23bf42c11c4c1fa5152336c97501492ab6bfffab86352ac76c2",
+  "controller": "e1f7905487c7a60373ddd962699d7fd8b2f3544084339c8ebca26a1650f24148",
+  "sources": {
+    "route_trial.py": "5c06c8604892d20e2f86cae63e45908d09c52eb4142ae27e1ae1ac9b798a2479",
+    "route_design.py": "64a9e688b6df53e7fb9d8d47e1f1b4841f8dda55ce2b336addfb6862e9ce4a55",
+    "curved_routes.py": "28c8b742626844ad1861a62193bb5e5df5a55a977a1eb1e09da91754028bb1ed",
+    "directional_gaps.py": "852ba8602325d4ff4f47fb3f393edb8c0c411ddccb9ce55ba42956544adf1d68",
+    "geometry.py": "829b6af9c1620123015fd9f3c6f139aee267666e36782d2d85b19cad9d75259c",
+    "data.py": "37a198085fe80e8f9161c5898b0a9cd4795f94f3ea2acaea212dfe32c2eb29e8",
+    "matrix_trial.py": "9883fbe2c2aaa793fde3f4c6806273dedbe17c40064bd654bc1dc529202e3b7f",
+    "interruption_assessment.py": "ab86a342a451bc9160763205b700b42bd5fd9aec2ac2a9ad33b4ac063e02fb0c",
+    "internal_gaps.py": "f4fe03f98726ede27fb117314f4ed43b35cd7bf9b842f1e3b973eb338d45d749",
+    "evidence_design.py": "74abe9916612778e25d3b9f5df49cfe442de824603b6efb2b729f76497bb35b5",
+    "successor.py": "19305e1cde17a20a48062942f9e58fae69d47f9b10eb68872fcf4aab1418d9b6"
+  }
+}

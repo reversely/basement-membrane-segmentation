@@ -126,7 +126,26 @@ The prior directional claim remains closed. Every regional longest omission was 
 
 The curved paths are candidate model outputs constrained by observed prediction endpoints. They do not insert anatomy or fabricate image examples. Ranking uses acquired image information and derived orientation scores, with shuffled fields as an allowed control. The test depends on candidate coverage of annotated misses. Independent acquisitions and blinded adjudication are required only for subsequent biological claims.
 
+### Can equally sized bends reach different marked misses?
+
+2026-12-17 · 20:43 UTC · Evidence review · [Full entry](../cycles/journal.md#curved-route-opportunity-screening)
+
+Straight correction failed 32 conditions.
+
+### Assess Can equally sized bends reach different marked misses?
+
+2026-12-17 · 20:43 UTC · Investigator · [Full entry](../cycles/journal.md#curved-route-opportunity-assignment)
+
+Admit the controlled geometry census only. The earlier directional method changed longest omission by 0 nm against intensity in all five regions on both grids. It gained zero original and two overlap chain sites against late averaging, with no advantage over intensity. Both T28 comparisons abstained. Original T28 training recall failed for both methods, and region means, T28, leave-one-region-out and some matched-recall criteria failed. These results motivate testing whether equal-cost curved choices can reach different misses. The released T28 replay found 87 original and 75 overlap matched contests, with 86 and 111 differential sites respectively. Mirrored alternatives control endpoints, digital length and added area. The full census remains necessary.
+
+### Count competing routes through missed marks
+
+2026-12-17 · 20:43 UTC · Registration · [Full entry](../cycles/journal.md#curved-route-opportunity-registration)
+
+Across the nine frozen fields, at least one distinct marked internal missed site on each grid will be reached by exactly one member of a matched pair. Seal all 18 geometry records before opening drawings. Retain zero opportunities, exclusions, abstentions and regional concentration.
+
 ## Related questions
 
 - [Can one head use two depths without losing T40?](five-split-depth.md)
 - [Do the same two frozen heads produce measurable internal omissions in both training and held fields?](late-gap-inventory.md)
+- [Can equally sized bends reach different marked misses?](curved-route-opportunity.md)

@@ -4,7 +4,7 @@ from statistics import mean
 import pytest
 
 from interplane import (boundary, evidence_cycle, evidence_design as design, evidence_records,
-                        interruption_design, selector_design)
+                        interruption_design, orientation_design, route_design, selector_design)
 from nomad_harness.cycle_records import PROGRAMS, checked_result, ordered_programs
 from nomad_harness.data import GROUPS, MARKED
 from nomad_harness.trial_control import PUBLIC, digest, read, source
@@ -12,6 +12,8 @@ from nomad_harness.trial_control import PUBLIC, digest, read, source
 
 PLANS = [p for p,plan in ordered_programs() if plan['policy'].get('kind')==design.KIND]
 OPERATORS = {**design.OPERATORS,interruption_design.BRANCH:interruption_design.OPERATOR,
+             orientation_design.BRANCH:orientation_design.OPERATOR,
+             route_design.BRANCH:route_design.OPERATOR,
              selector_design.BRANCH:selector_design.OPERATOR}
 
 
@@ -45,6 +47,18 @@ def test_reconstruct_condition_from_published_counts(folder):
     assert all(evidence_records.statement(q))
     seed = plan['seeds'][0]
     r = read(PUBLIC/seed/'results.json')['results']
+    if branch==route_design.BRANCH:
+        assert q['outcome']==digest(r) and not r['prediction_met']
+        assert q['failed']==r['summary']['failed'] and q['review']==spec['source_review']
+        assert min(delta for grid in q['omission_delta_nm'].values() for delta in grid.values())>=0
+        return
+    if branch==orientation_design.BRANCH:
+        assert q['source_trial']==seed and q['outcome']==digest(r)
+        assert set(q['by_region'])==set(GROUPS) and len(q['joint_gains'])>len(GROUPS)//2
+        assert q['losses']==sorted(set.intersection(
+            *[{g for g,v in d['regions'].items() if v['recall']<0} for d in q['against_middle'].values()]))
+        assert all(v['omission_nm']>0 and v['delta']['dice']>0 for v in q['against_middle'].values())
+        return
     if branch==selector_design.BRANCH:
         assert q['source_trial']==seed and q['outcome']==digest(r)
         assert set(q['prior']['regions'])==set(GROUPS)
@@ -125,6 +139,17 @@ def test_registered_decision_and_independent_release(folder):
         assert set(packet['fits'])==set(GROUPS)
         assert set(packet['selected_per_arm'])==set(MARKED)
         assert r['barrier']==digest(r['predictions'])
+    elif branch==orientation_design.BRANCH:
+        lines = evidence_records.measured_orientation(t,reg,r)
+        assert set(r['fields'])==set(r['features'])==set(MARKED)
+        assert len(t['effects'])==len(d['controls'])*len(d['grids'])
+        assert r['barrier']==digest(r['predictions'])
+        assert packet['prediction_met']==all(r['checks'].values())
+        assert all(set(row['controls'])==set(d['controls']) for row in packet['grids'].values())
+    elif branch==route_design.BRANCH:
+        lines = evidence_records.measured_opportunity(t,reg,r)
+        assert not t['effects'] and packet['eligible']==r['prediction_met']
+        assert all(len(x)==len(d['grids']) for x in r['evaluations'].values())
     else:
         lines = evidence_records.measured_boundary(t,reg,r)
         assert packet['total']==reg['inputs']['count'] and r['seal']==digest(r['predictions'])

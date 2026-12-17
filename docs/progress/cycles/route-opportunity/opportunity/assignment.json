@@ -1,0 +1,23 @@
+{
+  "response_digest": "70326f6eb8ac29ab0c5c5edc053a4a7d2fb6bd36b05592ef9e367ad240bbc48d",
+  "turn": "01c21c62cf072103feec88d9f37ddd3cf8ff9f7fd55fc2e13b3ff0eddcb03fcd",
+  "usage": {
+    "input_tokens": 12259,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 388,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T20:43:29.055724+00:00",
+  "screening": "29aef65c366a072376668d5597eb7f90bb1b70f7be59659ba800a6ffc3b4863c",
+  "review": {
+    "action": "compare",
+    "fit": "exact",
+    "data": "available",
+    "reason": "Admit the controlled geometry census only. The earlier directional method changed longest omission by 0 nm against intensity in all five regions on both grids. It gained zero original and two overlap chain sites against late averaging, with no advantage over intensity. Both T28 comparisons abstained. Original T28 training recall failed for both methods, and region means, T28, leave-one-region-out and some matched-recall criteria failed. These results motivate testing whether equal-cost curved choices can reach different misses. The released T28 replay found 87 original and 75 overlap matched contests, with 86 and 111 differential sites respectively. Mirrored alternatives control endpoints, digital length and added area. The full census remains necessary.",
+    "prediction": "Across the nine frozen fields, at least one distinct marked internal missed site on each grid will be reached by exactly one member of a matched pair. Seal all 18 geometry records before opening drawings. Retain zero opportunities, exclusions, abstentions and regional concentration.",
+    "counterexample": "T28 alone could satisfy both thresholds while every other region offers no differential coverage. Even there, alternatives reached only 9 of 50 original and 12 of 47 overlap internal spans. Conflicting routes could make much of their combined coverage unattainable.",
+    "falsifier": "Zero differential sites on either grid in the complete authenticated census fails the opportunity criterion and defers ranking. Missing required fields or unverifiable frozen inputs also preclude a complete decision.",
+    "limitation": "The T28 replay already supports the minimum prediction. The census establishes the distribution of potential coverage only. No fitting, ranking or mask changes are admitted. Scoring requires separate review with contrast-only, added-orientation and shuffled-orientation controls. Nine reused incomplete drawings cannot establish segmentation improvement, generalization, true anatomical boundaries or false-bridge frequency."
+  }
+}

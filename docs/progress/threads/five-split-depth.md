@@ -313,10 +313,29 @@ Close the directional recovery claim under the signed decision. On the original 
 
 The prior directional claim remains closed. Every regional longest omission was unchanged on both grids. The only two newly covered chain sites against late averaging had no advantage against intensity alone. Focal abstention despite numerous bounded misses also implicates proposal coverage. The strongest alternative is that contrast and thresholding explain apparent recovery, consistent with the bundled gap-closing method in 25143802. Curved extraction (26956730), orientation correlation (17116405) and anisotropic voting (24625523) motivate testing whether orientation along a path adds information once curved routes are equally available to both arms. Ridge modeling (23085430) motivates a competitive local contrast score.
 
+### Does a transposed view add recognition beyond either orientation alone?
+
+2026-12-17 · 20:42 UTC · Evidence review · [Full entry](../cycles/journal.md#five-axis-exchange-screening)
+
+Overlap changed Dice by +1.610 pp and recall by +2.002 pp.
+
+### Assess Does a transposed view add recognition beyond either orientation alone?
+
+2026-12-17 · 20:42 UTC · Investigator · [Full entry](../cycles/journal.md#five-axis-exchange-assignment)
+
+All three admission gates pass. Overlap improves equal-region Dice by 1.610 points and recall by 2.002 points, with joint gains in all five regions. Against block 6, the late average gains 2.578 and 3.497 Dice points while increasing mean omission by 165.052 and 71.335 nm on original and overlap grids respectively. T01 and T28 lose recall on both grids. T32 also loses 0.226 precision points with overlap. These persistent failures motivate testing orientation complementarity independently of grid placement and depth averaging. The nine fields, five exclusions, frozen heads, acquired and transpose controls, and shared-cutoff evaluation support the controlled exploratory comparison. Retain the prescribed 3,249 additional encoder passes and all existing limits.
+
+### Test a second orientation on the same pixels
+
+2026-12-17 · 20:43 UTC · Registration · [Full entry](../cycles/journal.md#five-axis-exchange-registration)
+
+The completed-logit mean will strictly outperform both individual orientations in equal-region overlap Dice, with distributed gains against acquired that survive the shared cutoff and original-grid comparison, without lower overlap recall or longer mean chain omissions.
+
 ## Related questions
 
 - [Can centerline supervision improve the joint classifier?](centerline-joint-t28-0.md)
 - [Do separate depth projections and local ranks reinforce each other?](five-split-ranking.md)
+- [Does a transposed view add recognition beyond either orientation alone?](five-axis-exchange.md)
 - [Can visible flanks rank hidden TEM windows that contain a marked course?](censored-tem-ranking.md)
 - [How much work does an independent pairing cost?](depth-pair-cost.md)
 - [Does averaging two depths beat two heads at one depth?](five-depth-pairing.md)

@@ -3152,3 +3152,89 @@ Source decision · [five-directional-gaps](../threads/five-directional-gaps.md) 
 The curved paths are candidate model outputs constrained by observed prediction endpoints. They do not insert anatomy or fabricate image examples. Ranking uses acquired image information and derived orientation scores, with shuffled fields as an allowed control. The test depends on candidate coverage of annotated misses. Independent acquisitions and blinded adjudication are required only for subsequent biological claims.
 
 Use only supplied acquisitions, their annotations and verifiable products derived from those observations. Never create artificial training or test material, introduce competing anatomy, simulate an acquisition, supply missing labels or substitute another dataset. Ranking a score map, assigning weights, withholding observed data and shuffling an existing control are allowed. A virtual section must trace to acquired contours. Additional evidence needed only for a later biological claim is not a dependency of an exploratory measurement.
+
+<a id="five-axis-exchange-screening"></a>
+
+## 2026-12-17 · 20:42 UTC | Does a transposed view add recognition beyond either orientation alone?
+
+Evidence review · [five-axis-exchange](../threads/five-axis-exchange.md) · [five-split-depth](../threads/five-split-depth.md) · [Source](../cycles/axis-exchange/orientation/screening.json)
+
+Overlap changed Dice by +1.610 pp and recall by +2.002 pp.
+
+Both rose in T01, T24, T28, T32, T40.
+
+Against block 6 the average lost recall on both grids in T01, T28.
+
+Original vs block 6 · Dice +2.578 pp · Longest omission +165.05 nm.
+
+Overlap vs block 6 · Dice +3.497 pp · Longest omission +71.34 nm.
+
+<a id="five-axis-exchange-assignment"></a>
+
+## 2026-12-17 · 20:42 UTC | Assess Does a transposed view add recognition beyond either orientation alone?
+
+Investigator · [five-axis-exchange](../threads/five-axis-exchange.md) · [five-split-depth](../threads/five-split-depth.md) · [Source](../cycles/axis-exchange/orientation/assignment.json)
+
+All three admission gates pass. Overlap improves equal-region Dice by 1.610 points and recall by 2.002 points, with joint gains in all five regions. Against block 6, the late average gains 2.578 and 3.497 Dice points while increasing mean omission by 165.052 and 71.335 nm on original and overlap grids respectively. T01 and T28 lose recall on both grids. T32 also loses 0.226 precision points with overlap. These persistent failures motivate testing orientation complementarity independently of grid placement and depth averaging. The nine fields, five exclusions, frozen heads, acquired and transpose controls, and shared-cutoff evaluation support the controlled exploratory comparison. Retain the prescribed 3,249 additional encoder passes and all existing limits.
+
+The completed-logit mean will strictly outperform both individual orientations in equal-region overlap Dice, with distributed gains against acquired that survive the shared cutoff and original-grid comparison, without lower overlap recall or longer mean chain omissions.
+
+T28 gains 2.475 Dice points from overlap yet remains 0.176 points below block 6 on overlap, loses 2.156 recall points and adds 174.799 nm of omission. Both orientations could miss the same weak structures, while recalibration or a stronger transpose alone produces an apparent aggregate improvement.
+
+Reject the forecast if any of the eight signed conditions fails, including a tie against either individual orientation, gains in fewer than three regions, any nonpositive leave-one-region-out gain, failure on the original grid or shared cutoff, lower recall, or increased omission. Missing results, changed inputs or inexact replay stop the comparison unresolved.
+
+Admission relies on the supplied released measurements. Exact archival replay remains required. The trigger was formulated after inspecting prior outcomes. Reusing the same tissue permits exploratory assessment of agreement with drawings only. It cannot establish independent generalization, true anatomical boundaries or calibrated biological uncertainty.
+
+<a id="five-axis-exchange-registration"></a>
+
+## 2026-12-17 · 20:43 UTC | Test a second orientation on the same pixels
+
+Registration · [five-axis-exchange](../threads/five-axis-exchange.md) · [five-split-depth](../threads/five-split-depth.md) · [Source](../cycles/axis-exchange/orientation/registration.json)
+
+The completed-logit mean will strictly outperform both individual orientations in equal-region overlap Dice, with distributed gains against acquired that survive the shared cutoff and original-grid comparison, without lower overlap recall or longer mean chain omissions.
+
+Compare the mean with each orientation alone, then freeze the acquired cutoff.
+
+Reject the forecast if any of the eight signed conditions fails, including a tie against either individual orientation, gains in fewer than three regions, any nonpositive leave-one-region-out gain, failure on the original grid or shared cutoff, lower recall, or increased omission. Missing results, changed inputs or inexact replay stop the comparison unresolved.
+
+<a id="curved-route-opportunity-screening"></a>
+
+## 2026-12-17 · 20:43 UTC | Can equally sized bends reach different marked misses?
+
+Evidence review · [curved-route-opportunity](../threads/curved-route-opportunity.md) · [five-directional-gaps](../threads/five-directional-gaps.md) · [Source](../cycles/route-opportunity/opportunity/screening.json)
+
+Straight correction failed 32 conditions.
+
+No regional mean longest omission improved against intensity alone on either grid.
+
+Generate both routes without the image or drawing and seal every field before measuring.
+
+A mark reached by only one route establishes an opportunity to choose. No mask changes.
+
+<a id="curved-route-opportunity-assignment"></a>
+
+## 2026-12-17 · 20:43 UTC | Assess Can equally sized bends reach different marked misses?
+
+Investigator · [curved-route-opportunity](../threads/curved-route-opportunity.md) · [five-directional-gaps](../threads/five-directional-gaps.md) · [Source](../cycles/route-opportunity/opportunity/assignment.json)
+
+Admit the controlled geometry census only. The earlier directional method changed longest omission by 0 nm against intensity in all five regions on both grids. It gained zero original and two overlap chain sites against late averaging, with no advantage over intensity. Both T28 comparisons abstained. Original T28 training recall failed for both methods, and region means, T28, leave-one-region-out and some matched-recall criteria failed. These results motivate testing whether equal-cost curved choices can reach different misses. The released T28 replay found 87 original and 75 overlap matched contests, with 86 and 111 differential sites respectively. Mirrored alternatives control endpoints, digital length and added area. The full census remains necessary.
+
+Across the nine frozen fields, at least one distinct marked internal missed site on each grid will be reached by exactly one member of a matched pair. Seal all 18 geometry records before opening drawings. Retain zero opportunities, exclusions, abstentions and regional concentration.
+
+T28 alone could satisfy both thresholds while every other region offers no differential coverage. Even there, alternatives reached only 9 of 50 original and 12 of 47 overlap internal spans. Conflicting routes could make much of their combined coverage unattainable.
+
+Zero differential sites on either grid in the complete authenticated census fails the opportunity criterion and defers ranking. Missing required fields or unverifiable frozen inputs also preclude a complete decision.
+
+The T28 replay already supports the minimum prediction. The census establishes the distribution of potential coverage only. No fitting, ranking or mask changes are admitted. Scoring requires separate review with contrast-only, added-orientation and shuffled-orientation controls. Nine reused incomplete drawings cannot establish segmentation improvement, generalization, true anatomical boundaries or false-bridge frequency.
+
+<a id="curved-route-opportunity-registration"></a>
+
+## 2026-12-17 · 20:43 UTC | Count competing routes through missed marks
+
+Registration · [curved-route-opportunity](../threads/curved-route-opportunity.md) · [five-directional-gaps](../threads/five-directional-gaps.md) · [Source](../cycles/route-opportunity/opportunity/registration.json)
+
+Across the nine frozen fields, at least one distinct marked internal missed site on each grid will be reached by exactly one member of a matched pair. Seal all 18 geometry records before opening drawings. Retain zero opportunities, exclusions, abstentions and regional concentration.
+
+Keep predictions, endpoints, length and added area fixed. Count reach before ranking.
+
+Zero differential sites on either grid in the complete authenticated census fails the opportunity criterion and defers ranking. Missing required fields or unverifiable frozen inputs also preclude a complete decision.

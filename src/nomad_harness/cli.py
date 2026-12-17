@@ -279,6 +279,10 @@ def main():
             from interplane.interruption_trial import run as controlled
         elif operator=='censored-ranking':
             from interplane.selector_trial import run as controlled
+        elif operator=='axis-exchange':
+            from interplane.orientation_trial import run as controlled
+        elif operator=='route-census':
+            from interplane.route_trial import run as controlled
         elif operator in ('native-boundary','reference-recognition'):
             from interplane.evidence_trial import run as controlled
         elif operator=='serial-transfer':

@@ -34,6 +34,10 @@ question about recognition. Does transposing the same encoder window
 add useful information after restoring its axes? The
 [screening notes](../literature/orientation/README.md) include evidence
 for benefit and for harm.
+Both [the orientation comparison](../cycles/axis-exchange/protocol.md)
+and [the curved-route census](../cycles/route-opportunity/protocol.md)
+have independent admissions. The [geometry map](curved-routes.md)
+shows why a pair can be informative even when neither route is chosen.
 
 Three investigations follow the results on 17 December.
 

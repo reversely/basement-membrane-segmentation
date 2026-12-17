@@ -42,6 +42,30 @@ the real journal request, inspects live counts, selects Outputs, resumes
 the request and checks that both the result revision and control position
 remain correct.
 
+## Inspect the orientation and curved-route decisions
+
+The supervisor reads the [orientation](../progress/cycles/axis-exchange/plan.json)
+and [route opportunity](../progress/cycles/route-opportunity/plan.json)
+plans on startup. The dashboard reports a capacity wait while the three
+numeric slots are occupied. Keep the running supervisor attached.
+Opening a second dispatcher would duplicate ownership of the same jobs.
+
+The [orientation panel](http://127.0.0.1:8765/research?area=representation&thread=five-axis-exchange)
+uses nine label-free feature banks, five regional calibration jobs,
+nine sealed predictions and 18 assessments. The [route census](http://127.0.0.1:8765/research?area=representation&thread=curved-route-opportunity)
+seals 18 geometry records before the 18 corresponding coverage checks.
+It retains endpoint pairs, rejected choices and contacts in the local
+compressed records. The public results count distinct marks.
+
+Run the first command against the source releases. The replay commands
+require the respective study to have finished.
+
+```powershell
+.\interplane.cmd submit test -q -rs tests/test_orientation.py tests/test_route_census.py tests/test_curved_routes.py tests/test_evidence_cycles.py
+.\interplane.cmd submit trial --id five-axis-exchange replay
+.\interplane.cmd submit trial --id curved-route-opportunity replay
+```
+
 ## Inspect the registered interruption comparison
 
 The [study](../progress/cycles/late-correction/protocol.md) follows the

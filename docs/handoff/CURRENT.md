@@ -114,6 +114,17 @@ The controller started context ranking at 20:21:51. The
 requires evidence that competing curved paths can reach misses before
 testing how to rank them.
 
+Two independent decisions followed under the same supervisor. At 20:43:01
+UTC the investigator commissioned the [orientation comparison](../progress/threads/five-axis-exchange.md).
+It holds crops, classifiers and exclusions fixed and requires the mean
+to beat each individual view. At 20:43:29 a second review commissioned
+the [route census](../progress/threads/curved-route-opportunity.md).
+The [T28 geometry check](../progress/maps/curved-routes.md) reached 9
+of 50 original spans and 12 of 47 overlap spans across competing routes.
+Those choices can conflict and no segmentation changed. At 20:43:49
+the supervisor reported both trials queued with three occupied slots.
+Neither study has a fitting allowance.
+
 The [prospective study](../progress/maps/live-study.md) began in the
 attached workspace at 15:22 UTC with the built-in backend. The controller
 assessed all 16 T01-excluded benchmark jobs at 15:43 UTC. It measured

@@ -1,0 +1,23 @@
+{
+  "response_digest": "a21ed0451202024158f26c3a3c3b3706ecb0f21ac4d74a6ef7bfbc5ba0a42616",
+  "turn": "9860ca80ef9010f179a897cfb029bbc5e1335b37a8a6cbdc8dffbbb580b082bb",
+  "usage": {
+    "input_tokens": 14541,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 422,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T20:42:54.960812+00:00",
+  "screening": "2250cb731b98537eaa331e8f32da32291b989cc452220665c4d2207887d901d7",
+  "review": {
+    "action": "compare",
+    "fit": "exact",
+    "data": "available",
+    "reason": "All three admission gates pass. Overlap improves equal-region Dice by 1.610 points and recall by 2.002 points, with joint gains in all five regions. Against block 6, the late average gains 2.578 and 3.497 Dice points while increasing mean omission by 165.052 and 71.335 nm on original and overlap grids respectively. T01 and T28 lose recall on both grids. T32 also loses 0.226 precision points with overlap. These persistent failures motivate testing orientation complementarity independently of grid placement and depth averaging. The nine fields, five exclusions, frozen heads, acquired and transpose controls, and shared-cutoff evaluation support the controlled exploratory comparison. Retain the prescribed 3,249 additional encoder passes and all existing limits.",
+    "prediction": "The completed-logit mean will strictly outperform both individual orientations in equal-region overlap Dice, with distributed gains against acquired that survive the shared cutoff and original-grid comparison, without lower overlap recall or longer mean chain omissions.",
+    "counterexample": "T28 gains 2.475 Dice points from overlap yet remains 0.176 points below block 6 on overlap, loses 2.156 recall points and adds 174.799 nm of omission. Both orientations could miss the same weak structures, while recalibration or a stronger transpose alone produces an apparent aggregate improvement.",
+    "falsifier": "Reject the forecast if any of the eight signed conditions fails, including a tie against either individual orientation, gains in fewer than three regions, any nonpositive leave-one-region-out gain, failure on the original grid or shared cutoff, lower recall, or increased omission. Missing results, changed inputs or inexact replay stop the comparison unresolved.",
+    "limitation": "Admission relies on the supplied released measurements. Exact archival replay remains required. The trigger was formulated after inspecting prior outcomes. Reusing the same tissue permits exploratory assessment of agreement with drawings only. It cannot establish independent generalization, true anatomical boundaries or calibrated biological uncertainty."
+  }
+}

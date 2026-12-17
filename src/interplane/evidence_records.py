@@ -7,6 +7,25 @@ from . import boundary, evidence_design as design, evidence_cycle
 
 
 def statement(q):
+    if q['branch']=='opportunity':
+        return ('Count competing routes through missed marks',
+                'At least one equal-area pair should cover different marked internal pixels on each grid.',
+                'Keep predictions, endpoints, length and added area fixed. Count reach before ranking.',
+                [f"Straight correction failed {len(q['failed'])} conditions.",
+                 'No regional mean longest omission improved against intensity alone on either grid.',
+                 'Generate both routes without the image or drawing and seal every field before measuring.',
+                 'A mark reached by only one route establishes an opportunity to choose. No mask changes.'])
+    if q['branch']=='orientation':
+        delta = q['grid_change']
+        lines = [f"Overlap changed Dice by {points(delta['dice'])} and recall by {points(delta['recall'])}.",
+                 'Both rose in '+', '.join(q['joint_gains'])+'.',
+                 'Against block 6 the average lost recall on both grids in '+', '.join(q['losses'])+'.']
+        for grid,v in q['against_middle'].items():
+            lines.append(grid.capitalize()+' vs block 6 · Dice '+points(v['delta']['dice'])+
+                         f" · Longest omission {v['omission_nm']:+.2f} nm.")
+        return ('Test a second orientation on the same pixels',
+                'Averaging both orientations should improve recognition without losing marked coverage.',
+                'Compare the mean with each orientation alone, then freeze the acquired cutoff.',lines)
     if q['branch']=='selection':
         w = q['baseline']
         return ('Rank censored TEM windows using opposing flanks',
@@ -193,6 +212,70 @@ def measured_selection(t,reg,result):
     return lines
 
 
+def measured_opportunity(t,reg,r):
+    from . import route_trial
+    s = route_trial.validate(r)
+    rows,lines = [],[]
+    for grid,result in s['grids'].items():
+        lines.append(f"{grid.capitalize()} · {result['competing']:,} competing pairs reached "
+                     f"{result['reached_spans']:,} of {result['spans']:,} bounded spans. "
+                     f"{result['differential_sites']:,} marked pixels could distinguish the two routes "
+                     f"across {len(result['regions'])} regions.")
+        for f,values in sorted(r['evaluations'].items()):
+            v = values[grid]
+            p = r['predictions'][f][grid]
+            source = reg['inputs'][f][grid]
+            if p['input']!=digest(source) or v['inventory']!=source['inventory'] or v['result']!=reg['design']['result']:
+                raise ValueError('Different frozen route opportunity source')
+            rows.append([grid,v['fold'],f,*[str(v[k]) for k in ('nearby','competing','spans','reached_spans',
+                                                                 'reached_sites','differential_sites')]])
+    verdict = ('Both grids permit a ranking comparison.' if s['eligible'] else s['reason'])
+    lines.append(verdict+' These are possible contacts. No segmentation has changed.')
+    t.update(status='Supported' if s['eligible'] else 'Discard',decision=' '.join(lines),
+             observations=dict(run=t['id'],source='experiments/'+t['id']+'/results.json',rows=rows,
+                  columns=['Grid','Region','Field','Tip pairs','Choices','Spans','Reached','Pixels','Different'],
+                  note='Different counts marked internal pixels reached by exactly one route in a pair. '
+                       'Alternative paths can overlap. Their union is an upper bound on reach.'))
+    return lines
+
+
+def measured_orientation(t,reg,r):
+    from . import orientation_trial
+    d = reg['design']
+    _,previous = design.parent(d['source_trial'])
+    checked = orientation_trial.release(d,previous,r['features'],r['training'],r['predictions'],
+                                        r['barrier'],r['evaluations'],reg['models']['encoder_digest'])
+    if checked!=r:
+        raise ValueError('Different orientation evidence or decision after replay')
+    packet = evidence_cycle.measurement(d['branch'],r)
+    lines,rows = [],[]
+    for grid in d['grids']:
+        for arm in reversed(d['controls']):
+            info = packet['grids'][grid]
+            x = info['controls'][arm]
+            stats = r['grids'][grid]['comparisons'][grid+'-'+arm]
+            t['effects'].append(dict(name='Mean vs '+arm,scope='Five regions · '+grid.capitalize(),
+                trial=t['id'],run=t['id'],evidence='results.json',diagnostic=stats['metrics'],**stats['estimate']))
+            loss = ' Precision fell.' if x['delta']['precision']<0 else ''
+            lines.append(f"{grid.capitalize()} vs {arm} · {info['mean']['dice']:.4%} Dice "
+                         f"({points(x['delta']['dice'])}, {x['relative_dice']:+.3%} relative) · "
+                         f"Shared cutoff {points(x['shared']['dice'])} · Longest miss {x['omission_nm']:+.2f} nm."+loss)
+            for g,v in x['regions'].items():
+                rows.append([grid,arm,g,points(v['dice']),points(v['precision']),points(v['recall']),
+                             f"{x['by_region_nm'][g]:+.2f}",points(x['without'][g])])
+    verdict = 'Failed · '+', '.join(r['failed'])+'.' if r['failed'] else 'All registered conditions passed.'
+    t.update(status='Supported' if r['prediction_met'] else 'Discard',decision=lines[-1]+' '+verdict,
+             observations=dict(run=t['id'],source='experiments/'+t['id']+'/results.json',rows=rows,
+                columns=['Grid','Control','Region','Dice Δ','Precision Δ','Recall Δ','Omission Δ (nm)','Dice Δ without'],
+                note='All changes compare the mean to one orientation. The last column omits the named region.'))
+    lines.append(verdict)
+    for grid,v in packet['grids'].items():
+        lines.append(grid.capitalize()+' · Recall against block 6 · '+
+                     ' · '.join(g+' '+points(v['recall_against_middle'][g]) for g in d['losses'])+'.')
+    lines.append('This measures sensitivity to one axis exchange on the existing drawings.')
+    return lines
+
+
 def attach(root,program,topics,by_area,append):
     if program['plan']['policy'].get('kind')!=design.KIND:
         return False
@@ -252,7 +335,8 @@ def attach(root,program,topics,by_area,append):
     if not release:
         return True
     t['outcome'] = release
-    measure = dict(boundaries=measured_boundary,references=measured_reference,
+    measure = dict(boundaries=measured_boundary,references=measured_reference,orientation=measured_orientation,
+                   opportunity=measured_opportunity,
                    interruptions=measured_interruptions,selection=measured_selection)[branch]
     lines = measure(t,reg,release['results'])
     cost = release['cost']
@@ -286,16 +370,20 @@ def attach(root,program,topics,by_area,append):
 
 def ranked(topics,archive):
     for t in topics.values():
-        if 'outcome' not in t or t.get('registration',{}).get('design',{}).get('operator')!='reference-recognition':
+        if 'outcome' not in t or t.get('registration',{}).get('design',{}).get('operator') not in (
+                'reference-recognition','axis-exchange'):
             continue
         d = t['registration']['design']
         r = t['outcome']['results']
-        _,precedent = design.parent(d['latest'])
+        exchange = d['operator']=='axis-exchange'
+        _,precedent = design.parent(d['source_trial'] if exchange else d['latest'])
+        controls = ({r['reference']:r['reference'],r['control']:'overlap-late'} if exchange else
+                    {k:k for k in (r['reference'],r['control'],'overlap-'+d['alternate'],'overlap-late')})
         for f,row in r['fields'].items():
             old = precedent['fields'][f]
             for k in ('metrics','thresholds','extra'):
-                for control in (r['reference'],r['control'],'overlap-'+d['alternate'],'overlap-late'):
-                    if row[k][control]!=old[k][control]:
+                for control,source_label in controls.items():
+                    if row[k][control]!=old[k][source_label]:
                         raise ValueError('A verified comparator changed')
         scores = {k:v['estimate']['delta']['dice'] for k,v in r['comparisons'].items()}
         ref = r['comparisons'][r['reference']]
