@@ -17,6 +17,10 @@ The [encoder replay](../progress/maps/encoder-triggers.md) recovered
 two grid questions. With T28 excluded both shifts reduced route preference
 near seams in T32, permitting overlapping cores. No recorded search met
 the training rule for a matched nonlinear expansion.
+The [placement assessment](../progress/maps/placement-triggers.md)
+replayed 20 smoothing decisions. None authorized M. With T32 excluded,
+100 nm smoothing improved recovery and faint reach for W in T01. Two
+fields lacked shared sites, so the effect on profile error is unresolved.
 The [tracing and ranking replay](../progress/maps/review-triggers.md)
 recovered 255 added tensor proposals for E with T24 excluded. Ten-slot
 retrieval tied, twenty-slot retrieval improved by 3.125 points and

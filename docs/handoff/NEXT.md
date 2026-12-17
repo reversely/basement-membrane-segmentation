@@ -78,7 +78,7 @@ follow-ups from the already released `native02` outer scores.
 | S · Sampling | Area averaging, identity and round-trip probes and [fixed-pitch refit operator](../progress/maps/pitch-control.md) | Authorize both arms only after grid-specific losses in two distinct regions. None qualified in the earlier probe |
 | G · Encoder grid | [Retrieval, geometry and displacement checks](../progress/maps/encoder-triggers.md), 7/14-pixel shifts and conditional overlap | Integrate signed actions and finalist selection into prospective searches |
 | N · Feature count | [Survival and recurrence policy](../progress/maps/encoder-triggers.md) and [384-channel expansion](../progress/maps/capacity-control.md) | No recorded positive recurrence. Bind the matched refit only on eligible evidence |
-| M: placement | Training-calibrated smoothing and conditional placement checks | Integrate the completed Q10 and placement evidence into scheduling |
+| M · Placement | [Private smoothing and worklist assessment](../progress/maps/placement-triggers.md) checks shared sites and first net review loss | Dispatch only with a complete M authorization. No real positive M record is available yet |
 | T · Tracing | Label-free proposals, per-interval loss stages, tensor additions and [both trigger paths](../progress/maps/review-triggers.md) | Bind the field-specific authorization to its private search |
 | V · Ranking | Sealed proposal pool, chain-diverse ordering, suppression and [paired replay](../progress/maps/review-triggers.md) at Q5/Q10/Q20 | Route the verified stage losses through the private scheduler |
 
