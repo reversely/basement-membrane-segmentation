@@ -16,6 +16,7 @@ Each question follows a measured problem and a screened area review. The decisio
 | [Training proposal · overlap-tanh](#method-five-nonlinear-head) | Future protocol | Retain · Retain the screened proposal unchanged as a prospective hypothesis. Persistent omissions justify testing whether direct centerline supervision helps. Add unit-weight 1 − mean(p over S) to tanh training, using existing training-drawing skeletons only and skipping empty skeletons. Fixed skeletons may penalize valid displaced routes or encourage excess foreground. |
 | [Emphasize high-scoring unmarked training pixels](#example-selection) | Measured | Hard changed Dice by +0.279 pp against the parent (+0.75% relative) and +0.779 pp against permuted. Precision changed by +0.208 pp against the parent and +0.653 pp against permuted. |
 | [Development proposal · example-selection-repeat](#method-example-selection-repeat) | Deferred | The screened prior requires a blinded, independent audit of unmarked training locations with positive, negative and unresolved judgments. No such adjudications are available. |
+| [Prompting · recognition](#method-cofi-lung) | Future protocol | Close the negative-protection intervention. Its 64.6 nm mean omission improvement accompanied a 0.0020 Dice loss and depended on one group. No source negative occupied rejected annotated foreground. Coarse recall of 0.1032 motivates testing recognition before pruning. Multiscale EM representation learning and aligned intermediate features provide a plausible intervention (2308.09917v3, 32863491). Resolution-sensitive membrane transfer supplies indirect motivation (2305.02569v1). |
 | [Check whether the seam moves when cores overlap](#moving-seam) | Measured | The old jump fell and a new jump appeared halfway between the original joins. Their combined excess declined 12.98%. Every validation field showed partial redistribution. The simple seam-repair explanation failed. |
 | [Test the reliability of central versus peripheral core predictions](#core-weighting) | Withheld | With T28 excluded, central predictions lost 2.11 percentage points of marked coverage and removed 0.27 points of unmarked predictions. All four regions showed a trade-off, even without reflected inputs. The controller withheld both weighting arms. |
 | [Compare central and peripheral predictions before blending](#unblended-core-errors) | Measured | With T28 excluded, central predictions lost 2.11 percentage points of marked coverage and removed 0.27 points of unmarked predictions. All four regions showed a trade-off, even without reflected inputs. The controller withheld both weighting arms. |
@@ -30,7 +31,7 @@ Each question follows a measured problem and a screened area review. The decisio
 
 ## Encoder and learned features
 
-Test whether directional continuity improves localization along drawn membrane profiles at fixed marked-region recall. TEM continuity enhancement and directional context motivate this mechanism (19169423, 22003676). Perceptual and connectivity studies motivate separate structural evaluation (37505461, 30483069). None establishes efficacy in lung TEM.
+The included abstracts provide indirect methodological support. None establishes an aligned-gating advantage in lung TEM. The observed Dice gains justify testing whether complementary representations alone explain the improvement.
 
 <a id="encoder-depth"></a>
 
@@ -258,7 +259,27 @@ Three distinct relevant studies support treating unmarked pixels as potentially 
 
 ## Few-shot segmentation and automatic prompts
 
-Authorize a controlled transfer experiment. Phase 2 already established CoFi’s renal Dice increase from 56.30% to 74.54%, GBMSeg’s sensitivity to prompt selection and the physical-scale concern. New implementation evidence identifies original SAM ViT-H despite the SAM 2 description, native-resolution filtering, width OR height eligibility and rejected pixels becoming negative candidates. The drawing audit removed 17.6–37.7% in T01 images and nothing in the other four groups. Against identity, tanh gained 0.00578 Dice while longest omissions increased by 28–141 nm in those four groups. This motivates a continuity test without establishing filter causation.
+Close the negative-protection intervention. Its 64.6 nm mean omission improvement accompanied a 0.0020 Dice loss and depended on one group. No source negative occupied rejected annotated foreground. Coarse recall of 0.1032 motivates testing recognition before pruning. Multiscale EM representation learning and aligned intermediate features provide a plausible intervention (2308.09917v3, 32863491). Resolution-sensitive membrane transfer supplies indirect motivation (2305.02569v1).
+
+<a id="method-cofi-lung"></a>
+
+### Prompting · recognition
+
+[Can protecting rejected foreground shorten missed stretches?](../threads/cofi-lung.md)
+
+**Future protocol** · Clean TEM and partial binary drawings support an exploratory paired training test if enough independent support groups exist. Restrict scoring to the established annotation protocol, exclude unknown pixels from supervised negatives, and retain physical calibration for omission lengths. Verify group identities, calibration, support availability and valid scoring regions before registration. Defer confirmatory promotion pending independent unseen groups and adjudicated evaluation regions. Defer thickness-specific and cross-domain causal claims because the required measurements and source-domain evidence are absent.
+
+**Prediction** · Multiscale fusion increases coarse recall on drawn membrane sites and shortens final mean longest annotated omissions without reducing Dice. Improvement should persist under unpruned decoding and across support draws.
+
+**Matched comparison** · Use the identical three-branch head supplied with the deepest encoder map in every branch. Match branch input widths through fixed channel selection or padding in both arms. Hold encoder, trainable parameter count, support images, crops, augmentation, loss, updates, threshold, evaluation fields and random seeds fixed. Apply identical original pruning, prompting and frozen decoding to both arms. Also decode both arms unpruned using the same prompting rules. Keep archive and prior tanh predictions as fixed references.
+
+**Measurement** · Train the coarse recognizer with a feature-fusion head that bilinearly aligns shallow, intermediate and deep encoder maps to the prediction grid, projects each to equal width and concatenates them before classification. Prespecify repeated group-disjoint support draws and paired initialization seeds. Change only the feature inputs to the head.
+
+**When to reject** · Reject advancement unless paired group-level 95% confidence intervals favor higher coarse recall and shorter final omissions, with a Dice difference lower bound of at least zero, in both decoding paths. Average repeated draws within groups before inference. Reject the stability claim if fewer than half the draws improve both recall and continuity. Recall gains without continuity gains refute the proposed downstream benefit. Retain the archive if the candidate fails either archive safeguard on Dice or omissions.
+
+**Cost and data** · The abstracts establish neither a lung benefit nor scale mismatch as the cause of failure. One previous support draw cannot distinguish unstable sampling from systematic recognition failure. Partial drawings cannot establish whole-field precision or true membrane thickness.
+
+[Yinda Chen et al.](papers.md#prompting-2308-09917v3) · [Dietlmeier, Julia et al.](papers.md#prompting-32863491) · [Yuxiang An et al.](papers.md#prompting-2305-02569v1)
 
 <a id="context"></a>
 

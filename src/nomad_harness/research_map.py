@@ -166,12 +166,13 @@ def score_rounds(area):
     followups.extend((DOCS/'cycles').glob('*/refinements/*/followup/review.json'))
     followups.extend((DOCS/'cycles').glob('*/specificity/*/review.json'))
     followups.extend((DOCS/'cycles').glob('*/objective-matrix/*/review.json'))
+    followups.extend((DOCS/'cycles').glob('*/fusion-controls/*/review.json'))
     for review in sorted(followups):
         record = read(review)
         folder = review.parent
         branch = folder.parent.name
         original = branch=='references'
-        control = branch in ('specificity','objective-matrix')
+        control = branch in ('specificity','objective-matrix','fusion-controls')
         transfer = folder.name=='followup'
         if transfer:
             root = folder.parents[2]
@@ -192,6 +193,8 @@ def score_rounds(area):
             q = read(folder/'screening.json')['question']
             if branch=='objective-matrix':
                 s = dict(area=q['area'],source=folder.name,candidate=q['plan']['primary'])
+            elif branch=='fusion-controls':
+                s = dict(area=q['area'],source='controls-'+q['draws'][0]['trial'],candidate='block 6 and 9')
             else:
                 s = dict(area=q['area'],source='foreground-'+q['implementation'],candidate='foreground')
             v = record['review']

@@ -1,0 +1,5082 @@
+{
+  "registration": "e83361dc6424df6a51d5e882367cd9ff7bec9c377bab5836dcc15b52496ca3ca",
+  "completed": "2026-12-17T13:19:55.445286+00:00",
+  "cost": {
+    "cpu_seconds": 19081.296875,
+    "elapsed_seconds": 5054.489761700035,
+    "storage": 1868006367,
+    "attempts": 24,
+    "jobs": {
+      "committed": 23
+    }
+  },
+  "result_digest": "eb3c54a7bded3a4aa2fea3785e5044996f4b17b848856b3c67b54410c74600d3",
+  "results": {
+    "candidate": "protected",
+    "control": "source",
+    "fields": {
+      "T05": {
+        "extra": {
+          "area": 3848.167525267363,
+          "coarse": 3816.79161538322,
+          "extent": 3943.494101565893,
+          "overlap-archive": 1388.786944565206,
+          "overlap-tanh": 1358.9174351728004,
+          "protected": 3943.494101565893,
+          "source": 3943.494101565893,
+          "unpruned": 3943.494101565893
+        },
+        "metrics": {
+          "area": {
+            "whole": {
+              "F": null,
+              "P": null,
+              "Q10": null,
+              "R": null,
+              "dice": 0.014785953344322894,
+              "intersection": 888,
+              "painted": 61658,
+              "precision": 0.015190912823320104,
+              "predicted": 58456,
+              "recall": 0.01440202406824743
+            }
+          },
+          "coarse": {
+            "whole": {
+              "F": 0.013262599469496022,
+              "P": 0.546875,
+              "Q10": null,
+              "R": 0.034724485129117966,
+              "dice": 0.01529169023927585,
+              "intersection": 919,
+              "painted": 61658,
+              "pixels": 4194304,
+              "precision": 0.015699203935904883,
+              "predicted": 58538,
+              "recall": 0.014904797430990302,
+              "routes": 96,
+              "sites": 377,
+              "skeleton": 6134
+            }
+          },
+          "extent": {
+            "whole": {
+              "F": null,
+              "P": null,
+              "Q10": null,
+              "R": null,
+              "dice": 0.0,
+              "intersection": 0,
+              "painted": 61658,
+              "precision": 0.0,
+              "predicted": 14952,
+              "recall": 0.0
+            }
+          },
+          "overlap-archive": {
+            "whole": {
+              "F": 0.2625994694960212,
+              "P": 0.6614583333333334,
+              "Q10": 0.0,
+              "R": 0.22220410406589508,
+              "dice": 0.19103541833255758,
+              "intersection": 24010,
+              "painted": 61658,
+              "pixels": 4194304,
+              "precision": 0.12656226114733618,
+              "predicted": 189709,
+              "recall": 0.3894060786921405,
+              "routes": 96,
+              "sites": 377,
+              "skeleton": 6134
+            }
+          },
+          "overlap-tanh": {
+            "whole": {
+              "F": 0.363395225464191,
+              "P": 0.640625,
+              "Q10": 0.0,
+              "R": 0.28611019253730774,
+              "dice": 0.23412538194288676,
+              "intersection": 23485,
+              "painted": 61658,
+              "pixels": 4194304,
+              "precision": 0.16900425299184663,
+              "predicted": 138961,
+              "recall": 0.3808913685166564,
+              "routes": 96,
+              "sites": 377,
+              "skeleton": 6134
+            }
+          },
+          "protected": {
+            "whole": {
+              "F": 0.0,
+              "P": 0.4947916666666667,
+              "Q10": 0.0,
+              "R": 0.0,
+              "dice": 0.0,
+              "intersection": 0,
+              "painted": 61658,
+              "pixels": 4194304,
+              "precision": 0.0,
+              "predicted": 291703,
+              "recall": 0.0,
+              "routes": 96,
+              "sites": 377,
+              "skeleton": 6134
+            }
+          },
+          "source": {
+            "whole": {
+              "F": 0.0,
+              "P": 0.4635416666666667,
+              "Q10": 0.0,
+              "R": 0.0,
+              "dice": 0.0,
+              "intersection": 0,
+              "painted": 61658,
+              "pixels": 4194304,
+              "precision": 0.0,
+              "predicted": 345069,
+              "recall": 0.0,
+              "routes": 96,
+              "sites": 377,
+              "skeleton": 6134
+            }
+          },
+          "unpruned": {
+            "whole": {
+              "F": 0.0,
+              "P": 0.4947916666666667,
+              "Q10": 0.0,
+              "R": 0.0,
+              "dice": 0.0,
+              "intersection": 0,
+              "painted": 61658,
+              "pixels": 4194304,
+              "precision": 0.0,
+              "predicted": 305949,
+              "recall": 0.0,
+              "routes": 96,
+              "sites": 377,
+              "skeleton": 6134
+            }
+          }
+        },
+        "stages": {
+          "absent": 6060,
+          "decoder": {
+            "protected": {
+              "lost_after_retention": 0,
+              "reached": 0,
+              "regained_after_rejection": 0
+            },
+            "source": {
+              "lost_after_retention": 0,
+              "reached": 0,
+              "regained_after_rejection": 0
+            },
+            "unpruned": {
+              "lost_after_retention": 0,
+              "reached": 0,
+              "regained_after_rejection": 0
+            }
+          },
+          "lost_area": 1,
+          "lost_extent": 73,
+          "retained": 0,
+          "signed": {
+            "protected": {
+              "negative": 20,
+              "negative_near_miss": 20,
+              "negative_on_drawing": 0,
+              "negative_rejected": 0,
+              "negative_rejected_marked": 0,
+              "positive": 20,
+              "positive_on_drawing": 0
+            },
+            "source": {
+              "negative": 20,
+              "negative_near_miss": 20,
+              "negative_on_drawing": 0,
+              "negative_rejected": 0,
+              "negative_rejected_marked": 0,
+              "positive": 20,
+              "positive_on_drawing": 0
+            },
+            "unpruned": {
+              "negative": 20,
+              "negative_near_miss": 20,
+              "negative_on_drawing": 1,
+              "negative_rejected": 0,
+              "negative_rejected_marked": 0,
+              "positive": 20,
+              "positive_on_drawing": 0
+            }
+          },
+          "sites": 6134
+        },
+        "thresholds": {
+          "area": 0.5000000596046448,
+          "coarse": 0.5000000596046448,
+          "extent": 0.8000000715255737,
+          "overlap-archive": 2.733938217163086,
+          "overlap-tanh": 2.5297694206237793,
+          "protected": 1.401298464324817e-45,
+          "source": 1.401298464324817e-45,
+          "unpruned": 1.401298464324817e-45
+        }
+      },
+      "T11": {
+        "extra": {
+          "area": 1721.3962664807896,
+          "coarse": 1721.3962664807896,
+          "extent": 1966.5831005661198,
+          "overlap-archive": 449.68083206122645,
+          "overlap-tanh": 499.3216912517666,
+          "protected": 666.1258801710898,
+          "source": 666.1258801710898,
+          "unpruned": 849.0923053270216
+        },
+        "metrics": {
+          "area": {
+            "whole": {
+              "F": null,
+              "P": null,
+              "Q10": null,
+              "R": null,
+              "dice": 0.13283521660716258,
+              "intersection": 7218,
+              "painted": 63571,
+              "precision": 0.16002660458929166,
+              "predicted": 45105,
+              "recall": 0.1135423384876752
+            }
+          },
+          "coarse": {
+            "whole": {
+              "F": 0.27208480565371024,
+              "P": 0.6363636363636364,
+              "Q10": null,
+              "R": 0.16740834712982178,
+              "dice": 0.13115766903494266,
+              "intersection": 7218,
+              "painted": 63571,
+              "pixels": 4194304,
+              "precision": 0.15524249919346167,
+              "predicted": 46495,
+              "recall": 0.1135423384876752,
+              "routes": 22,
+              "sites": 283,
+              "skeleton": 4719
+            }
+          },
+          "extent": {
+            "whole": {
+              "F": null,
+              "P": null,
+              "Q10": null,
+              "R": null,
+              "dice": 0.08628511710825598,
+              "intersection": 3509,
+              "painted": 63571,
+              "precision": 0.19753433911281243,
+              "predicted": 17764,
+              "recall": 0.05519812493117931
+            }
+          },
+          "overlap-archive": {
+            "whole": {
+              "F": 0.6537102473498233,
+              "P": 0.8181818181818182,
+              "Q10": 0.2,
+              "R": 0.589531660079956,
+              "dice": 0.4827445159933152,
+              "intersection": 41307,
+              "painted": 63571,
+              "pixels": 4194304,
+              "precision": 0.3840261056311185,
+              "predicted": 107563,
+              "recall": 0.6497774142297589,
+              "routes": 22,
+              "sites": 283,
+              "skeleton": 4719
+            }
+          },
+          "overlap-tanh": {
+            "whole": {
+              "F": 0.696113074204947,
+              "P": 0.9090909090909091,
+              "Q10": 0.2,
+              "R": 0.6081966757774353,
+              "dice": 0.49413314771540795,
+              "intersection": 39754,
+              "painted": 63571,
+              "pixels": 4194304,
+              "precision": 0.40843290559214246,
+              "predicted": 97333,
+              "recall": 0.6253480360541757,
+              "routes": 22,
+              "sites": 283,
+              "skeleton": 4719
+            }
+          },
+          "protected": {
+            "whole": {
+              "F": 0.0353356890459364,
+              "P": 0.5454545454545454,
+              "Q10": 0.0,
+              "R": 0.00699300691485405,
+              "dice": 0.08449516812366725,
+              "intersection": 37584,
+              "painted": 63571,
+              "pixels": 4194304,
+              "precision": 0.04549889715050809,
+              "predicted": 826042,
+              "recall": 0.5912129744694908,
+              "routes": 22,
+              "sites": 283,
+              "skeleton": 4719
+            }
+          },
+          "source": {
+            "whole": {
+              "F": 0.0353356890459364,
+              "P": 0.5454545454545454,
+              "Q10": 0.0,
+              "R": 0.00699300691485405,
+              "dice": 0.08449516812366725,
+              "intersection": 37584,
+              "painted": 63571,
+              "pixels": 4194304,
+              "precision": 0.04549889715050809,
+              "predicted": 826042,
+              "recall": 0.5912129744694908,
+              "routes": 22,
+              "sites": 283,
+              "skeleton": 4719
+            }
+          },
+          "unpruned": {
+            "whole": {
+              "F": 0.07773851590106007,
+              "P": 0.6818181818181818,
+              "Q10": 0.0,
+              "R": 0.006781097501516342,
+              "dice": 0.08879493845297784,
+              "intersection": 30160,
+              "painted": 63571,
+              "pixels": 4194304,
+              "precision": 0.04898115622162999,
+              "predicted": 615747,
+              "recall": 0.4744301646977395,
+              "routes": 22,
+              "sites": 283,
+              "skeleton": 4719
+            }
+          }
+        },
+        "stages": {
+          "absent": 4168,
+          "decoder": {
+            "protected": {
+              "lost_after_retention": 30,
+              "reached": 2784,
+              "regained_after_rejection": 234
+            },
+            "source": {
+              "lost_after_retention": 30,
+              "reached": 2784,
+              "regained_after_rejection": 234
+            },
+            "unpruned": {
+              "lost_after_retention": 38,
+              "reached": 2235,
+              "regained_after_rejection": 210
+            }
+          },
+          "lost_area": 0,
+          "lost_extent": 264,
+          "retained": 287,
+          "signed": {
+            "protected": {
+              "negative": 20,
+              "negative_near_miss": 9,
+              "negative_on_drawing": 0,
+              "negative_rejected": 0,
+              "negative_rejected_marked": 0,
+              "positive": 20,
+              "positive_on_drawing": 4
+            },
+            "source": {
+              "negative": 20,
+              "negative_near_miss": 9,
+              "negative_on_drawing": 0,
+              "negative_rejected": 0,
+              "negative_rejected_marked": 0,
+              "positive": 20,
+              "positive_on_drawing": 4
+            },
+            "unpruned": {
+              "negative": 20,
+              "negative_near_miss": 10,
+              "negative_on_drawing": 0,
+              "negative_rejected": 0,
+              "negative_rejected_marked": 0,
+              "positive": 20,
+              "positive_on_drawing": 6
+            }
+          },
+          "sites": 4719
+        },
+        "thresholds": {
+          "area": 0.5000000596046448,
+          "coarse": 0.5000000596046448,
+          "extent": 0.8000000715255737,
+          "overlap-archive": 2.733938217163086,
+          "overlap-tanh": 2.5297694206237793,
+          "protected": 1.401298464324817e-45,
+          "source": 1.401298464324817e-45,
+          "unpruned": 1.401298464324817e-45
+        }
+      },
+      "T17": {
+        "extra": {
+          "area": 1821.0346607520914,
+          "coarse": 1821.0346607520914,
+          "extent": 1838.386181753841,
+          "overlap-archive": 1181.7502873573396,
+          "overlap-tanh": 988.5887585990512,
+          "protected": 1344.1135181398386,
+          "source": 1344.1135181398386,
+          "unpruned": 1297.3928131997548
+        },
+        "metrics": {
+          "area": {
+            "whole": {
+              "F": null,
+              "P": null,
+              "Q10": null,
+              "R": null,
+              "dice": 0.056553764600733504,
+              "intersection": 1835,
+              "painted": 45318,
+              "precision": 0.09373722926031876,
+              "predicted": 19576,
+              "recall": 0.04049163687717905
+            }
+          },
+          "coarse": {
+            "whole": {
+              "F": 0.12307692307692308,
+              "P": 0.6666666666666666,
+              "Q10": null,
+              "R": 0.15357598662376404,
+              "dice": 0.05551269834066948,
+              "intersection": 1835,
+              "painted": 45318,
+              "pixels": 4194304,
+              "precision": 0.08825085365267157,
+              "predicted": 20793,
+              "recall": 0.04049163687717905,
+              "routes": 9,
+              "sites": 195,
+              "skeleton": 3132
+            }
+          },
+          "extent": {
+            "whole": {
+              "F": null,
+              "P": null,
+              "Q10": null,
+              "R": null,
+              "dice": 0.03518957345971564,
+              "intersection": 891,
+              "painted": 45318,
+              "precision": 0.16741826381059752,
+              "predicted": 5322,
+              "recall": 0.01966106182973653
+            }
+          },
+          "overlap-archive": {
+            "whole": {
+              "F": 0.6358974358974359,
+              "P": 0.7777777777777778,
+              "Q10": 0.5,
+              "R": 0.4696679413318634,
+              "dice": 0.2655200691504688,
+              "intersection": 11980,
+              "painted": 45318,
+              "pixels": 4194304,
+              "precision": 0.26669634906500445,
+              "predicted": 44920,
+              "recall": 0.26435411977580653,
+              "routes": 9,
+              "sites": 195,
+              "skeleton": 3132
+            }
+          },
+          "overlap-tanh": {
+            "whole": {
+              "F": 0.7589743589743589,
+              "P": 0.7777777777777778,
+              "Q10": 1.0,
+              "R": 0.5833333134651184,
+              "dice": 0.30935939144000874,
+              "intersection": 12790,
+              "painted": 45318,
+              "pixels": 4194304,
+              "precision": 0.34226230297840454,
+              "predicted": 37369,
+              "recall": 0.28222781234829425,
+              "routes": 9,
+              "sites": 195,
+              "skeleton": 3132
+            }
+          },
+          "protected": {
+            "whole": {
+              "F": 0.3641025641025641,
+              "P": 0.2222222222222222,
+              "Q10": 1.0,
+              "R": 0.10919540375471115,
+              "dice": 0.057042976444802045,
+              "intersection": 3084,
+              "painted": 45318,
+              "pixels": 4194304,
+              "precision": 0.04909967999235803,
+              "predicted": 62811,
+              "recall": 0.06805242949821264,
+              "routes": 9,
+              "sites": 195,
+              "skeleton": 3132
+            }
+          },
+          "source": {
+            "whole": {
+              "F": 0.3641025641025641,
+              "P": 0.2222222222222222,
+              "Q10": 1.0,
+              "R": 0.10919540375471115,
+              "dice": 0.057042976444802045,
+              "intersection": 3084,
+              "painted": 45318,
+              "pixels": 4194304,
+              "precision": 0.04909967999235803,
+              "predicted": 62811,
+              "recall": 0.06805242949821264,
+              "routes": 9,
+              "sites": 195,
+              "skeleton": 3132
+            }
+          },
+          "unpruned": {
+            "whole": {
+              "F": 0.39487179487179486,
+              "P": 0.4444444444444444,
+              "Q10": 1.0,
+              "R": 0.10919540375471115,
+              "dice": 0.045659144472654074,
+              "intersection": 2257,
+              "painted": 45318,
+              "pixels": 4194304,
+              "precision": 0.04215146138761789,
+              "predicted": 53545,
+              "recall": 0.0498036100445739,
+              "routes": 9,
+              "sites": 195,
+              "skeleton": 3132
+            }
+          }
+        },
+        "stages": {
+          "absent": 3009,
+          "decoder": {
+            "protected": {
+              "lost_after_retention": 64,
+              "reached": 226,
+              "regained_after_rejection": 0
+            },
+            "source": {
+              "lost_after_retention": 64,
+              "reached": 226,
+              "regained_after_rejection": 0
+            },
+            "unpruned": {
+              "lost_after_retention": 64,
+              "reached": 148,
+              "regained_after_rejection": 0
+            }
+          },
+          "lost_area": 0,
+          "lost_extent": 59,
+          "retained": 64,
+          "signed": {
+            "protected": {
+              "negative": 20,
+              "negative_near_miss": 17,
+              "negative_on_drawing": 0,
+              "negative_rejected": 0,
+              "negative_rejected_marked": 0,
+              "positive": 20,
+              "positive_on_drawing": 0
+            },
+            "source": {
+              "negative": 20,
+              "negative_near_miss": 17,
+              "negative_on_drawing": 0,
+              "negative_rejected": 0,
+              "negative_rejected_marked": 0,
+              "positive": 20,
+              "positive_on_drawing": 0
+            },
+            "unpruned": {
+              "negative": 20,
+              "negative_near_miss": 18,
+              "negative_on_drawing": 0,
+              "negative_rejected": 0,
+              "negative_rejected_marked": 0,
+              "positive": 20,
+              "positive_on_drawing": 0
+            }
+          },
+          "sites": 3132
+        },
+        "thresholds": {
+          "area": 0.5000000596046448,
+          "coarse": 0.5000000596046448,
+          "extent": 0.8000000715255737,
+          "overlap-archive": 2.733938217163086,
+          "overlap-tanh": 2.5297694206237793,
+          "protected": 1.401298464324817e-45,
+          "source": 1.401298464324817e-45,
+          "unpruned": 1.401298464324817e-45
+        }
+      },
+      "T26": {
+        "extra": {
+          "area": 3876.3361334881715,
+          "coarse": 3876.3361334881715,
+          "extent": 3890.3906047786613,
+          "overlap-archive": 798.768299666928,
+          "overlap-tanh": 908.9098609956593,
+          "protected": 2351.1535516851263,
+          "source": 2293.067730849359,
+          "unpruned": 2291.708911044485
+        },
+        "metrics": {
+          "area": {
+            "whole": {
+              "F": null,
+              "P": null,
+              "Q10": null,
+              "R": null,
+              "dice": 0.20907272717627148,
+              "intersection": 19705,
+              "painted": 136871,
+              "precision": 0.3816727357248005,
+              "predicted": 51628,
+              "recall": 0.14396767759423107
+            }
+          },
+          "coarse": {
+            "whole": {
+              "F": 0.13861386138613863,
+              "P": 0.7647058823529411,
+              "Q10": null,
+              "R": 0.18879710137844086,
+              "dice": 0.20879912686891378,
+              "intersection": 19705,
+              "painted": 136871,
+              "pixels": 4194304,
+              "precision": 0.37985542168674696,
+              "predicted": 51875,
+              "recall": 0.14396767759423107,
+              "routes": 17,
+              "sites": 303,
+              "skeleton": 4963
+            }
+          },
+          "extent": {
+            "whole": {
+              "F": null,
+              "P": null,
+              "Q10": null,
+              "R": null,
+              "dice": 0.15654965623769573,
+              "intersection": 12922,
+              "painted": 136871,
+              "precision": 0.45799957467923724,
+              "predicted": 28214,
+              "recall": 0.09441006495166981
+            }
+          },
+          "overlap-archive": {
+            "whole": {
+              "F": 0.759075907590759,
+              "P": 0.9411764705882353,
+              "Q10": 0.5,
+              "R": 0.5327423214912415,
+              "dice": 0.5792139936392549,
+              "intersection": 76491,
+              "painted": 136871,
+              "pixels": 4194304,
+              "precision": 0.6011127788823488,
+              "predicted": 127249,
+              "recall": 0.5588546879908819,
+              "routes": 17,
+              "sites": 303,
+              "skeleton": 4963
+            }
+          },
+          "overlap-tanh": {
+            "whole": {
+              "F": 0.7161716171617162,
+              "P": 0.9411764705882353,
+              "Q10": 0.75,
+              "R": 0.5629659295082092,
+              "dice": 0.6234060477871982,
+              "intersection": 86948,
+              "painted": 136871,
+              "pixels": 4194304,
+              "precision": 0.6119909343018427,
+              "predicted": 142074,
+              "recall": 0.6352550942127989,
+              "routes": 17,
+              "sites": 303,
+              "skeleton": 4963
+            }
+          },
+          "protected": {
+            "whole": {
+              "F": 0.1551155115511551,
+              "P": 0.5294117647058824,
+              "Q10": 0.0,
+              "R": 0.08563368767499924,
+              "dice": 0.2480593471113658,
+              "intersection": 63416,
+              "painted": 136871,
+              "pixels": 4194304,
+              "precision": 0.1693685801733854,
+              "predicted": 374426,
+              "recall": 0.4633267821525378,
+              "routes": 17,
+              "sites": 303,
+              "skeleton": 4963
+            }
+          },
+          "source": {
+            "whole": {
+              "F": 0.1485148514851485,
+              "P": 0.5882352941176471,
+              "Q10": 0.0,
+              "R": 0.0936933308839798,
+              "dice": 0.2647058236797325,
+              "intersection": 66346,
+              "painted": 136871,
+              "pixels": 4194304,
+              "precision": 0.18206415850278532,
+              "predicted": 364410,
+              "recall": 0.4847338004398302,
+              "routes": 17,
+              "sites": 303,
+              "skeleton": 4963
+            }
+          },
+          "unpruned": {
+            "whole": {
+              "F": 0.16831683168316833,
+              "P": 0.5294117647058824,
+              "Q10": 0.25,
+              "R": 0.08502921462059021,
+              "dice": 0.2523346405439501,
+              "intersection": 62607,
+              "painted": 136871,
+              "pixels": 4194304,
+              "precision": 0.17422241763623866,
+              "predicted": 359351,
+              "recall": 0.4574161071373775,
+              "routes": 17,
+              "sites": 303,
+              "skeleton": 4963
+            }
+          }
+        },
+        "stages": {
+          "absent": 4179,
+          "decoder": {
+            "protected": {
+              "lost_after_retention": 0,
+              "reached": 2394,
+              "regained_after_rejection": 371
+            },
+            "source": {
+              "lost_after_retention": 0,
+              "reached": 2473,
+              "regained_after_rejection": 371
+            },
+            "unpruned": {
+              "lost_after_retention": 0,
+              "reached": 2350,
+              "regained_after_rejection": 371
+            }
+          },
+          "lost_area": 0,
+          "lost_extent": 371,
+          "retained": 413,
+          "signed": {
+            "protected": {
+              "negative": 20,
+              "negative_near_miss": 6,
+              "negative_on_drawing": 0,
+              "negative_rejected": 0,
+              "negative_rejected_marked": 0,
+              "positive": 20,
+              "positive_on_drawing": 9
+            },
+            "source": {
+              "negative": 20,
+              "negative_near_miss": 7,
+              "negative_on_drawing": 0,
+              "negative_rejected": 0,
+              "negative_rejected_marked": 0,
+              "positive": 20,
+              "positive_on_drawing": 9
+            },
+            "unpruned": {
+              "negative": 20,
+              "negative_near_miss": 8,
+              "negative_on_drawing": 1,
+              "negative_rejected": 0,
+              "negative_rejected_marked": 0,
+              "positive": 20,
+              "positive_on_drawing": 10
+            }
+          },
+          "sites": 4963
+        },
+        "thresholds": {
+          "area": 0.5000000596046448,
+          "coarse": 0.5000000596046448,
+          "extent": 0.8000000715255737,
+          "overlap-archive": 2.9746761322021484,
+          "overlap-tanh": 2.6125216484069824,
+          "protected": 1.401298464324817e-45,
+          "source": 1.401298464324817e-45,
+          "unpruned": 1.401298464324817e-45
+        }
+      },
+      "T28": {
+        "extra": {
+          "area": 5075.964777589369,
+          "coarse": 5075.964777589369,
+          "extent": 6646.585671892057,
+          "overlap-archive": 1946.200842596811,
+          "overlap-tanh": 1695.776136454319,
+          "protected": 6646.585671892057,
+          "source": 6646.585671892057,
+          "unpruned": 3074.364589569404
+        },
+        "metrics": {
+          "area": {
+            "whole": {
+              "F": null,
+              "P": null,
+              "Q10": null,
+              "R": null,
+              "dice": 0.11489434944162642,
+              "intersection": 11348,
+              "painted": 168338,
+              "precision": 0.3886301369863014,
+              "predicted": 29200,
+              "recall": 0.0674119925388207
+            }
+          },
+          "coarse": {
+            "whole": {
+              "F": 0.19571865443425077,
+              "P": 0.3548387096774194,
+              "Q10": null,
+              "R": 0.11185933649539948,
+              "dice": 0.11489434944162642,
+              "intersection": 11348,
+              "painted": 168338,
+              "pixels": 4194304,
+              "precision": 0.3886301369863014,
+              "predicted": 29200,
+              "recall": 0.0674119925388207,
+              "routes": 31,
+              "sites": 327,
+              "skeleton": 5346
+            }
+          },
+          "extent": {
+            "whole": {
+              "F": null,
+              "P": null,
+              "Q10": null,
+              "R": null,
+              "dice": 0.0,
+              "intersection": 0,
+              "painted": 168338,
+              "precision": null,
+              "predicted": 0,
+              "recall": 0.0
+            }
+          },
+          "overlap-archive": {
+            "whole": {
+              "F": 0.6666666666666666,
+              "P": 0.7741935483870968,
+              "Q10": 0.14285714285714285,
+              "R": 0.4588477313518524,
+              "dice": 0.4965602279647828,
+              "intersection": 66044,
+              "painted": 168338,
+              "pixels": 4194304,
+              "precision": 0.6762091985092353,
+              "predicted": 97668,
+              "recall": 0.39232971759198754,
+              "routes": 31,
+              "sites": 327,
+              "skeleton": 5346
+            }
+          },
+          "overlap-tanh": {
+            "whole": {
+              "F": 0.6758409785932722,
+              "P": 0.7741935483870968,
+              "Q10": 0.5714285714285714,
+              "R": 0.5072951912879944,
+              "dice": 0.5223937466083202,
+              "intersection": 67866,
+              "painted": 168338,
+              "pixels": 4194304,
+              "precision": 0.7417940954650286,
+              "predicted": 91489,
+              "recall": 0.403153179911844,
+              "routes": 31,
+              "sites": 327,
+              "skeleton": 5346
+            }
+          },
+          "protected": {
+            "whole": {
+              "F": 0.1345565749235474,
+              "P": 0.45161290322580644,
+              "Q10": 0.0,
+              "R": 0.04358398914337158,
+              "dice": 0.001834290856233128,
+              "intersection": 159,
+              "painted": 168338,
+              "pixels": 4194304,
+              "precision": 0.03163549542379626,
+              "predicted": 5026,
+              "recall": 0.000944528270503392,
+              "routes": 31,
+              "sites": 327,
+              "skeleton": 5346
+            }
+          },
+          "source": {
+            "whole": {
+              "F": 0.11926605504587157,
+              "P": 0.5161290322580645,
+              "Q10": 0.0,
+              "R": 0.017957352101802826,
+              "dice": 0.00020334157996407633,
+              "intersection": 18,
+              "painted": 168338,
+              "pixels": 4194304,
+              "precision": 0.002068014705882353,
+              "predicted": 8704,
+              "recall": 0.00010692772873623306,
+              "routes": 31,
+              "sites": 327,
+              "skeleton": 5346
+            }
+          },
+          "unpruned": {
+            "whole": {
+              "F": 0.2691131498470948,
+              "P": 0.6451612903225806,
+              "Q10": 0.2857142857142857,
+              "R": 0.15899738669395447,
+              "dice": 0.26773175198395394,
+              "intersection": 76752,
+              "painted": 168338,
+              "pixels": 4194304,
+              "precision": 0.1895054961334479,
+              "predicted": 405012,
+              "recall": 0.4559398353312977,
+              "routes": 31,
+              "sites": 327,
+              "skeleton": 5346
+            }
+          }
+        },
+        "stages": {
+          "absent": 4878,
+          "decoder": {
+            "protected": {
+              "lost_after_retention": 0,
+              "reached": 0,
+              "regained_after_rejection": 0
+            },
+            "source": {
+              "lost_after_retention": 0,
+              "reached": 0,
+              "regained_after_rejection": 0
+            },
+            "unpruned": {
+              "lost_after_retention": 0,
+              "reached": 2737,
+              "regained_after_rejection": 468
+            }
+          },
+          "lost_area": 0,
+          "lost_extent": 468,
+          "retained": 0,
+          "signed": {
+            "protected": {
+              "negative": 20,
+              "negative_near_miss": 20,
+              "negative_on_drawing": 2,
+              "negative_rejected": 0,
+              "negative_rejected_marked": 0,
+              "positive": 0,
+              "positive_on_drawing": 0
+            },
+            "source": {
+              "negative": 20,
+              "negative_near_miss": 20,
+              "negative_on_drawing": 1,
+              "negative_rejected": 0,
+              "negative_rejected_marked": 0,
+              "positive": 0,
+              "positive_on_drawing": 0
+            },
+            "unpruned": {
+              "negative": 20,
+              "negative_near_miss": 8,
+              "negative_on_drawing": 1,
+              "negative_rejected": 0,
+              "negative_rejected_marked": 0,
+              "positive": 20,
+              "positive_on_drawing": 13
+            }
+          },
+          "sites": 5346
+        },
+        "thresholds": {
+          "area": 0.5000000596046448,
+          "coarse": 0.5000000596046448,
+          "extent": 0.8000000715255737,
+          "overlap-archive": 2.937814712524414,
+          "overlap-tanh": 2.527820110321045,
+          "protected": 1.401298464324817e-45,
+          "source": 1.401298464324817e-45,
+          "unpruned": 1.401298464324817e-45
+        }
+      },
+      "T38": {
+        "extra": {
+          "area": 1984.753950463739,
+          "coarse": 1984.753950463739,
+          "extent": 4983.365474163737,
+          "overlap-archive": 323.8879188771237,
+          "overlap-tanh": 389.39295272828446,
+          "protected": 3426.2439795309015,
+          "source": 4192.536990499534,
+          "unpruned": 2542.669249016755
+        },
+        "metrics": {
+          "area": {
+            "whole": {
+              "F": null,
+              "P": null,
+              "Q10": null,
+              "R": null,
+              "dice": 0.13790075846092542,
+              "intersection": 10209,
+              "painted": 36682,
+              "precision": 0.09165836183909284,
+              "predicted": 111381,
+              "recall": 0.2783108881740363
+            }
+          },
+          "coarse": {
+            "whole": {
+              "F": 0.3987730061349693,
+              "P": 0.42857142857142855,
+              "Q10": null,
+              "R": 0.20450350642204285,
+              "dice": 0.13714861460957178,
+              "intersection": 10209,
+              "painted": 36682,
+              "pixels": 4194304,
+              "precision": 0.09099498186161346,
+              "predicted": 112193,
+              "recall": 0.2783108881740363,
+              "routes": 14,
+              "sites": 163,
+              "skeleton": 2709
+            }
+          },
+          "extent": {
+            "whole": {
+              "F": null,
+              "P": null,
+              "Q10": null,
+              "R": null,
+              "dice": 0.04986034486738533,
+              "intersection": 1080,
+              "painted": 36682,
+              "precision": 0.16267510167193855,
+              "predicted": 6639,
+              "recall": 0.02944223324791451
+            }
+          },
+          "overlap-archive": {
+            "whole": {
+              "F": 0.7975460122699386,
+              "P": 0.7142857142857143,
+              "Q10": 0.0,
+              "R": 0.6987818479537964,
+              "dice": 0.3064508400180175,
+              "intersection": 31976,
+              "painted": 36682,
+              "pixels": 4194304,
+              "precision": 0.18590265342666448,
+              "predicted": 172004,
+              "recall": 0.8717081947549207,
+              "routes": 14,
+              "sites": 163,
+              "skeleton": 2709
+            }
+          },
+          "overlap-tanh": {
+            "whole": {
+              "F": 0.7730061349693251,
+              "P": 0.7142857142857143,
+              "Q10": 0.0,
+              "R": 0.6578072905540466,
+              "dice": 0.3197472453197944,
+              "intersection": 30513,
+              "painted": 36682,
+              "pixels": 4194304,
+              "precision": 0.19791146424517594,
+              "predicted": 154175,
+              "recall": 0.8318248732348291,
+              "routes": 14,
+              "sites": 163,
+              "skeleton": 2709
+            }
+          },
+          "protected": {
+            "whole": {
+              "F": 0.08588957055214724,
+              "P": 0.6428571428571429,
+              "Q10": 0.0,
+              "R": 0.1070505753159523,
+              "dice": 0.06939832927989849,
+              "intersection": 6563,
+              "painted": 36682,
+              "pixels": 4194304,
+              "precision": 0.04304792139474478,
+              "predicted": 152458,
+              "recall": 0.17891608963524344,
+              "routes": 14,
+              "sites": 163,
+              "skeleton": 2709
+            }
+          },
+          "source": {
+            "whole": {
+              "F": 0.09815950920245399,
+              "P": 0.5714285714285714,
+              "Q10": 0.0,
+              "R": 0.10594315081834793,
+              "dice": 0.06992805582723798,
+              "intersection": 5827,
+              "painted": 36682,
+              "pixels": 4194304,
+              "precision": 0.04483169840353914,
+              "predicted": 129975,
+              "recall": 0.15885175290333134,
+              "routes": 14,
+              "sites": 163,
+              "skeleton": 2709
+            }
+          },
+          "unpruned": {
+            "whole": {
+              "F": 0.12269938650306748,
+              "P": 0.5714285714285714,
+              "Q10": 0.0,
+              "R": 0.09708379209041595,
+              "dice": 0.06729846836527484,
+              "intersection": 17714,
+              "painted": 36682,
+              "pixels": 4194304,
+              "precision": 0.03616954807462598,
+              "predicted": 489749,
+              "recall": 0.48290714791996076,
+              "routes": 14,
+              "sites": 163,
+              "skeleton": 2709
+            }
+          }
+        },
+        "stages": {
+          "absent": 1900,
+          "decoder": {
+            "protected": {
+              "lost_after_retention": 0,
+              "reached": 491,
+              "regained_after_rejection": 208
+            },
+            "source": {
+              "lost_after_retention": 0,
+              "reached": 431,
+              "regained_after_rejection": 211
+            },
+            "unpruned": {
+              "lost_after_retention": 0,
+              "reached": 1342,
+              "regained_after_rejection": 481
+            }
+          },
+          "lost_area": 0,
+          "lost_extent": 730,
+          "retained": 79,
+          "signed": {
+            "protected": {
+              "negative": 20,
+              "negative_near_miss": 18,
+              "negative_on_drawing": 0,
+              "negative_rejected": 0,
+              "negative_rejected_marked": 0,
+              "positive": 20,
+              "positive_on_drawing": 2
+            },
+            "source": {
+              "negative": 20,
+              "negative_near_miss": 17,
+              "negative_on_drawing": 0,
+              "negative_rejected": 0,
+              "negative_rejected_marked": 0,
+              "positive": 20,
+              "positive_on_drawing": 2
+            },
+            "unpruned": {
+              "negative": 20,
+              "negative_near_miss": 13,
+              "negative_on_drawing": 0,
+              "negative_rejected": 0,
+              "negative_rejected_marked": 0,
+              "positive": 20,
+              "positive_on_drawing": 2
+            }
+          },
+          "sites": 2709
+        },
+        "thresholds": {
+          "area": 0.5000000596046448,
+          "coarse": 0.5000000596046448,
+          "extent": 0.8000000715255737,
+          "overlap-archive": 2.7810935974121094,
+          "overlap-tanh": 2.5955686569213867,
+          "protected": 1.401298464324817e-45,
+          "source": 1.401298464324817e-45,
+          "unpruned": 1.401298464324817e-45
+        }
+      },
+      "T39": {
+        "extra": {
+          "area": 4075.8349704608513,
+          "coarse": 3795.974416015373,
+          "extent": 4776.666746836612,
+          "overlap-archive": 1506.2140864843761,
+          "overlap-tanh": 1705.0267151038731,
+          "protected": 4776.666746836612,
+          "source": 4776.666746836612,
+          "unpruned": 1519.9994466673772
+        },
+        "metrics": {
+          "area": {
+            "whole": {
+              "F": null,
+              "P": null,
+              "Q10": null,
+              "R": null,
+              "dice": 0.03860493873421516,
+              "intersection": 4121,
+              "painted": 55943,
+              "precision": 0.026156277570087524,
+              "predicted": 157553,
+              "recall": 0.07366426541300967
+            }
+          },
+          "coarse": {
+            "whole": {
+              "F": 0.05982905982905983,
+              "P": 0.45,
+              "Q10": null,
+              "R": 0.0477815717458725,
+              "dice": 0.04298036882807853,
+              "intersection": 4624,
+              "painted": 55943,
+              "pixels": 4194304,
+              "precision": 0.029040665724603548,
+              "predicted": 159225,
+              "recall": 0.08265556012369733,
+              "routes": 20,
+              "sites": 234,
+              "skeleton": 4102
+            }
+          },
+          "extent": {
+            "whole": {
+              "F": null,
+              "P": null,
+              "Q10": null,
+              "R": null,
+              "dice": 0.0,
+              "intersection": 0,
+              "painted": 55943,
+              "precision": null,
+              "predicted": 0,
+              "recall": 0.0
+            }
+          },
+          "overlap-archive": {
+            "whole": {
+              "F": 0.6410256410256411,
+              "P": 0.75,
+              "Q10": 0.5,
+              "R": 0.4831789433956146,
+              "dice": 0.35934642264507455,
+              "intersection": 29668,
+              "painted": 55943,
+              "pixels": 4194304,
+              "precision": 0.2717372388462983,
+              "predicted": 109179,
+              "recall": 0.5303255098939993,
+              "routes": 20,
+              "sites": 234,
+              "skeleton": 4102
+            }
+          },
+          "overlap-tanh": {
+            "whole": {
+              "F": 0.6709401709401709,
+              "P": 0.9,
+              "Q10": 0.5,
+              "R": 0.49097999930381775,
+              "dice": 0.3723003591688765,
+              "intersection": 27728,
+              "painted": 55943,
+              "pixels": 4194304,
+              "precision": 0.29811207156065883,
+              "predicted": 93012,
+              "recall": 0.49564735534383214,
+              "routes": 20,
+              "sites": 234,
+              "skeleton": 4102
+            }
+          },
+          "protected": {
+            "whole": {
+              "F": 0.0,
+              "P": 0.3,
+              "Q10": 0.0,
+              "R": 0.0,
+              "dice": 0.0,
+              "intersection": 0,
+              "painted": 55943,
+              "pixels": 4194304,
+              "precision": 0.0,
+              "predicted": 362759,
+              "recall": 0.0,
+              "routes": 20,
+              "sites": 234,
+              "skeleton": 4102
+            }
+          },
+          "source": {
+            "whole": {
+              "F": 0.0,
+              "P": 0.45,
+              "Q10": 0.0,
+              "R": 0.0,
+              "dice": 0.0,
+              "intersection": 0,
+              "painted": 55943,
+              "pixels": 4194304,
+              "precision": 0.0,
+              "predicted": 610701,
+              "recall": 0.0,
+              "routes": 20,
+              "sites": 234,
+              "skeleton": 4102
+            }
+          },
+          "unpruned": {
+            "whole": {
+              "F": 0.28205128205128205,
+              "P": 0.65,
+              "Q10": 0.25,
+              "R": 0.049244269728660583,
+              "dice": 0.063977687777594,
+              "intersection": 21081,
+              "painted": 55943,
+              "pixels": 4194304,
+              "precision": 0.034956257005843455,
+              "predicted": 603068,
+              "recall": 0.3768299876660172,
+              "routes": 20,
+              "sites": 234,
+              "skeleton": 4102
+            }
+          }
+        },
+        "stages": {
+          "absent": 3752,
+          "decoder": {
+            "protected": {
+              "lost_after_retention": 0,
+              "reached": 0,
+              "regained_after_rejection": 0
+            },
+            "source": {
+              "lost_after_retention": 0,
+              "reached": 0,
+              "regained_after_rejection": 0
+            },
+            "unpruned": {
+              "lost_after_retention": 0,
+              "reached": 1563,
+              "regained_after_rejection": 55
+            }
+          },
+          "lost_area": 59,
+          "lost_extent": 291,
+          "retained": 0,
+          "signed": {
+            "protected": {
+              "negative": 20,
+              "negative_near_miss": 20,
+              "negative_on_drawing": 0,
+              "negative_rejected": 0,
+              "negative_rejected_marked": 0,
+              "positive": 0,
+              "positive_on_drawing": 0
+            },
+            "source": {
+              "negative": 20,
+              "negative_near_miss": 20,
+              "negative_on_drawing": 1,
+              "negative_rejected": 1,
+              "negative_rejected_marked": 0,
+              "positive": 0,
+              "positive_on_drawing": 0
+            },
+            "unpruned": {
+              "negative": 20,
+              "negative_near_miss": 12,
+              "negative_on_drawing": 0,
+              "negative_rejected": 0,
+              "negative_rejected_marked": 0,
+              "positive": 20,
+              "positive_on_drawing": 0
+            }
+          },
+          "sites": 4102
+        },
+        "thresholds": {
+          "area": 0.5000000596046448,
+          "coarse": 0.5000000596046448,
+          "extent": 0.8000000715255737,
+          "overlap-archive": 2.7810935974121094,
+          "overlap-tanh": 2.5955686569213867,
+          "protected": 1.401298464324817e-45,
+          "source": 1.401298464324817e-45,
+          "unpruned": 1.401298464324817e-45
+        }
+      },
+      "T44": {
+        "extra": {
+          "area": 2018.288140959269,
+          "coarse": 2018.288140959269,
+          "extent": 3542.578176199151,
+          "overlap-archive": 688.2907592095772,
+          "overlap-tanh": 785.0980916801763,
+          "protected": 2776.7078254493135,
+          "source": 2772.7196501301873,
+          "unpruned": 1592.2904366203286
+        },
+        "metrics": {
+          "area": {
+            "whole": {
+              "F": null,
+              "P": null,
+              "Q10": null,
+              "R": null,
+              "dice": 0.10252309222441375,
+              "intersection": 15256,
+              "painted": 174224,
+              "precision": 0.12364349566810118,
+              "predicted": 123387,
+              "recall": 0.08756543300578566
+            }
+          },
+          "coarse": {
+            "whole": {
+              "F": 0.14749262536873156,
+              "P": 0.3684210526315789,
+              "Q10": null,
+              "R": 0.06921866536140442,
+              "dice": 0.10170971795820541,
+              "intersection": 15256,
+              "painted": 174224,
+              "pixels": 4194304,
+              "precision": 0.1213036806157418,
+              "predicted": 125767,
+              "recall": 0.08756543300578566,
+              "routes": 19,
+              "sites": 339,
+              "skeleton": 5721
+            }
+          },
+          "extent": {
+            "whole": {
+              "F": null,
+              "P": null,
+              "Q10": null,
+              "R": null,
+              "dice": 0.028861373244374988,
+              "intersection": 2881,
+              "painted": 174224,
+              "precision": 0.11333595594020457,
+              "predicted": 25420,
+              "recall": 0.016536183304251998
+            }
+          },
+          "overlap-archive": {
+            "whole": {
+              "F": 0.39233038348082594,
+              "P": 0.7894736842105263,
+              "Q10": 0.25,
+              "R": 0.34259745478630066,
+              "dice": 0.4749122340797516,
+              "intersection": 84887,
+              "painted": 174224,
+              "pixels": 4194304,
+              "precision": 0.4632027545413372,
+              "predicted": 183261,
+              "recall": 0.487229084397098,
+              "routes": 19,
+              "sites": 339,
+              "skeleton": 5721
+            }
+          },
+          "overlap-tanh": {
+            "whole": {
+              "F": 0.4336283185840708,
+              "P": 0.7368421052631579,
+              "Q10": 0.25,
+              "R": 0.37213772535324097,
+              "dice": 0.4893749374148463,
+              "intersection": 80637,
+              "painted": 174224,
+              "pixels": 4194304,
+              "precision": 0.5191434843909944,
+              "predicted": 155327,
+              "recall": 0.46283520066121775,
+              "routes": 19,
+              "sites": 339,
+              "skeleton": 5721
+            }
+          },
+          "protected": {
+            "whole": {
+              "F": 0.14749262536873156,
+              "P": 0.47368421052631576,
+              "Q10": 0.0,
+              "R": 0.0,
+              "dice": 0.045264533409613956,
+              "intersection": 13925,
+              "painted": 174224,
+              "pixels": 4194304,
+              "precision": 0.031572527253269485,
+              "predicted": 441048,
+              "recall": 0.07992584259344293,
+              "routes": 19,
+              "sites": 339,
+              "skeleton": 5721
+            }
+          },
+          "source": {
+            "whole": {
+              "F": 0.16224188790560473,
+              "P": 0.42105263157894735,
+              "Q10": 0.0,
+              "R": 0.0,
+              "dice": 0.03485010826134512,
+              "intersection": 12490,
+              "painted": 174224,
+              "pixels": 4194304,
+              "precision": 0.023020495429076967,
+              "predicted": 542560,
+              "recall": 0.07168931949673983,
+              "routes": 19,
+              "sites": 339,
+              "skeleton": 5721
+            }
+          },
+          "unpruned": {
+            "whole": {
+              "F": 0.1504424778761062,
+              "P": 0.3157894736842105,
+              "Q10": 0.0,
+              "R": 0.01555672101676464,
+              "dice": 0.11763361465011576,
+              "intersection": 45293,
+              "painted": 174224,
+              "pixels": 4194304,
+              "precision": 0.07601473537581083,
+              "predicted": 595845,
+              "recall": 0.25996992377628797,
+              "routes": 19,
+              "sites": 339,
+              "skeleton": 5721
+            }
+          }
+        },
+        "stages": {
+          "absent": 5172,
+          "decoder": {
+            "protected": {
+              "lost_after_retention": 22,
+              "reached": 605,
+              "regained_after_rejection": 48
+            },
+            "source": {
+              "lost_after_retention": 16,
+              "reached": 529,
+              "regained_after_rejection": 55
+            },
+            "unpruned": {
+              "lost_after_retention": 0,
+              "reached": 1738,
+              "regained_after_rejection": 249
+            }
+          },
+          "lost_area": 0,
+          "lost_extent": 452,
+          "retained": 97,
+          "signed": {
+            "protected": {
+              "negative": 20,
+              "negative_near_miss": 18,
+              "negative_on_drawing": 1,
+              "negative_rejected": 0,
+              "negative_rejected_marked": 0,
+              "positive": 20,
+              "positive_on_drawing": 3
+            },
+            "source": {
+              "negative": 20,
+              "negative_near_miss": 19,
+              "negative_on_drawing": 0,
+              "negative_rejected": 0,
+              "negative_rejected_marked": 0,
+              "positive": 20,
+              "positive_on_drawing": 3
+            },
+            "unpruned": {
+              "negative": 20,
+              "negative_near_miss": 12,
+              "negative_on_drawing": 0,
+              "negative_rejected": 0,
+              "negative_rejected_marked": 0,
+              "positive": 20,
+              "positive_on_drawing": 3
+            }
+          },
+          "sites": 5721
+        },
+        "thresholds": {
+          "area": 0.5000000596046448,
+          "coarse": 0.5000000596046448,
+          "extent": 0.8000000715255737,
+          "overlap-archive": 2.7135963439941406,
+          "overlap-tanh": 2.680053234100342,
+          "protected": 1.401298464324817e-45,
+          "source": 1.401298464324817e-45,
+          "unpruned": 1.401298464324817e-45
+        }
+      },
+      "T46": {
+        "extra": {
+          "area": 1289.79475618093,
+          "coarse": 1289.79475618093,
+          "extent": 2304.749089981653,
+          "overlap-archive": 779.9555671451527,
+          "overlap-tanh": 985.953884193077,
+          "protected": 2304.749089981653,
+          "source": 2304.749089981653,
+          "unpruned": 15.442545871121036
+        },
+        "metrics": {
+          "area": {
+            "whole": {
+              "F": null,
+              "P": null,
+              "Q10": null,
+              "R": null,
+              "dice": 0.04956755809693707,
+              "intersection": 4668,
+              "painted": 103547,
+              "precision": 0.05504587155963303,
+              "predicted": 84802,
+              "recall": 0.045080977720262295
+            }
+          },
+          "coarse": {
+            "whole": {
+              "F": 0.21052631578947367,
+              "P": 0.8,
+              "Q10": null,
+              "R": 0.036640726029872894,
+              "dice": 0.053185912405280464,
+              "intersection": 5022,
+              "painted": 103547,
+              "pixels": 4194304,
+              "precision": 0.05887456037514654,
+              "predicted": 85300,
+              "recall": 0.04849971510521792,
+              "routes": 10,
+              "sites": 190,
+              "skeleton": 3084
+            }
+          },
+          "extent": {
+            "whole": {
+              "F": null,
+              "P": null,
+              "Q10": null,
+              "R": null,
+              "dice": 0.0,
+              "intersection": 0,
+              "painted": 103547,
+              "precision": 0.0,
+              "predicted": 5323,
+              "recall": 0.0
+            }
+          },
+          "overlap-archive": {
+            "whole": {
+              "F": 0.8,
+              "P": 0.8,
+              "Q10": 1.0,
+              "R": 0.4578469395637512,
+              "dice": 0.44010589354100804,
+              "intersection": 42808,
+              "painted": 103547,
+              "pixels": 4194304,
+              "precision": 0.47047962368664,
+              "predicted": 90988,
+              "recall": 0.4134161298733908,
+              "routes": 10,
+              "sites": 190,
+              "skeleton": 3084
+            }
+          },
+          "overlap-tanh": {
+            "whole": {
+              "F": 0.7894736842105263,
+              "P": 0.8,
+              "Q10": 1.0,
+              "R": 0.5278858542442322,
+              "dice": 0.41432981993556156,
+              "intersection": 30799,
+              "painted": 103547,
+              "pixels": 4194304,
+              "precision": 0.682571694517087,
+              "predicted": 45122,
+              "recall": 0.29743980994137925,
+              "routes": 10,
+              "sites": 190,
+              "skeleton": 3084
+            }
+          },
+          "protected": {
+            "whole": {
+              "F": 0.10526315789473684,
+              "P": 0.4,
+              "Q10": 0.0,
+              "R": 0.004539559129625559,
+              "dice": 0.0,
+              "intersection": 0,
+              "painted": 103547,
+              "pixels": 4194304,
+              "precision": 0.0,
+              "predicted": 1282,
+              "recall": 0.0,
+              "routes": 10,
+              "sites": 190,
+              "skeleton": 3084
+            }
+          },
+          "source": {
+            "whole": {
+              "F": 0.09473684210526316,
+              "P": 0.4,
+              "Q10": 0.0,
+              "R": 0.0038910505827516317,
+              "dice": 0.0,
+              "intersection": 0,
+              "painted": 103547,
+              "pixels": 4194304,
+              "precision": 0.0,
+              "predicted": 1346,
+              "recall": 0.0,
+              "routes": 10,
+              "sites": 190,
+              "skeleton": 3084
+            }
+          },
+          "unpruned": {
+            "whole": {
+              "F": 0.042105263157894736,
+              "P": 0.5,
+              "Q10": 0.0,
+              "R": 0.012321660295128822,
+              "dice": 0.1313735883169714,
+              "intersection": 101001,
+              "painted": 103547,
+              "pixels": 4194304,
+              "precision": 0.07042971462998965,
+              "predicted": 1434068,
+              "recall": 0.9754121316889914,
+              "routes": 10,
+              "sites": 190,
+              "skeleton": 3084
+            }
+          }
+        },
+        "stages": {
+          "absent": 2967,
+          "decoder": {
+            "protected": {
+              "lost_after_retention": 0,
+              "reached": 0,
+              "regained_after_rejection": 0
+            },
+            "source": {
+              "lost_after_retention": 0,
+              "reached": 0,
+              "regained_after_rejection": 0
+            },
+            "unpruned": {
+              "lost_after_retention": 0,
+              "reached": 3045,
+              "regained_after_rejection": 117
+            }
+          },
+          "lost_area": 7,
+          "lost_extent": 110,
+          "retained": 0,
+          "signed": {
+            "protected": {
+              "negative": 20,
+              "negative_near_miss": 20,
+              "negative_on_drawing": 2,
+              "negative_rejected": 0,
+              "negative_rejected_marked": 0,
+              "positive": 0,
+              "positive_on_drawing": 0
+            },
+            "source": {
+              "negative": 20,
+              "negative_near_miss": 20,
+              "negative_on_drawing": 2,
+              "negative_rejected": 0,
+              "negative_rejected_marked": 0,
+              "positive": 0,
+              "positive_on_drawing": 0
+            },
+            "unpruned": {
+              "negative": 20,
+              "negative_near_miss": 0,
+              "negative_on_drawing": 1,
+              "negative_rejected": 0,
+              "negative_rejected_marked": 0,
+              "positive": 20,
+              "positive_on_drawing": 0
+            }
+          },
+          "sites": 3084
+        },
+        "thresholds": {
+          "area": 0.5000000596046448,
+          "coarse": 0.5000000596046448,
+          "extent": 0.8000000715255737,
+          "overlap-archive": 2.7135963439941406,
+          "overlap-tanh": 2.680053234100342,
+          "protected": 1.401298464324817e-45,
+          "source": 1.401298464324817e-45,
+          "unpruned": 1.401298464324817e-45
+        }
+      }
+    },
+    "reference": "overlap-archive",
+    "comparisons": {
+      "coarse": {
+        "estimate": {
+          "parent": {
+            "dice": 0.11170529381654752,
+            "precision": 0.20099800437778942,
+            "recall": 0.10324167852054038
+          },
+          "candidate": {
+            "dice": 0.07088089016703565,
+            "precision": 0.053969431793762165,
+            "recall": 0.16268948223865712
+          },
+          "delta": {
+            "dice": -0.04082440364951187,
+            "precision": -0.14702857258402724,
+            "recall": 0.05944780371811674
+          },
+          "regions": {
+            "T01": {
+              "parent": {
+                "dice": 0.06732068587162933,
+                "precision": 0.08639751892734604,
+                "recall": 0.05631292426528152
+              },
+              "candidate": {
+                "dice": 0.0471793815228231,
+                "precision": 0.03153285904762204,
+                "recall": 0.21975513465590116
+              },
+              "delta": {
+                "dice": -0.020141304348806233,
+                "precision": -0.054864659879724,
+                "recall": 0.16344221039061962
+              }
+            },
+            "T24": {
+              "parent": {
+                "dice": 0.20879912686891378,
+                "precision": 0.37985542168674696,
+                "recall": 0.14396767759423107
+              },
+              "candidate": {
+                "dice": 0.2480593471113658,
+                "precision": 0.1693685801733854,
+                "recall": 0.4633267821525378
+              },
+              "delta": {
+                "dice": 0.039260220242452015,
+                "precision": -0.21048684151336156,
+                "recall": 0.31935910455830674
+              }
+            },
+            "T28": {
+              "parent": {
+                "dice": 0.11489434944162642,
+                "precision": 0.3886301369863014,
+                "recall": 0.0674119925388207
+              },
+              "candidate": {
+                "dice": 0.001834290856233128,
+                "precision": 0.03163549542379626,
+                "recall": 0.000944528270503392
+              },
+              "delta": {
+                "dice": -0.1130600585853933,
+                "precision": -0.35699464156250516,
+                "recall": -0.0664674642683173
+              }
+            },
+            "T32": {
+              "parent": {
+                "dice": 0.09006449171882516,
+                "precision": 0.06001782379310851,
+                "recall": 0.18048322414886683
+              },
+              "candidate": {
+                "dice": 0.034699164639949244,
+                "precision": 0.02152396069737239,
+                "recall": 0.08945804481762172
+              },
+              "delta": {
+                "dice": -0.05536532707887592,
+                "precision": -0.03849386309573612,
+                "recall": -0.09102517933124511
+              }
+            },
+            "T40": {
+              "parent": {
+                "dice": 0.07744781518174293,
+                "precision": 0.09008912049544417,
+                "recall": 0.0680325740555018
+              },
+              "candidate": {
+                "dice": 0.022632266704806978,
+                "precision": 0.015786263626634742,
+                "recall": 0.039962921296721465
+              },
+              "delta": {
+                "dice": -0.054815548476935955,
+                "precision": -0.07430285686880943,
+                "recall": -0.02806965275878033
+              }
+            }
+          },
+          "fields": 9,
+          "relative": -0.3654652546418917,
+          "wins": 1
+        },
+        "metrics": {
+          "dice": -0.04082440364951187,
+          "precision": -0.14702857258402724,
+          "recall": 0.05944780371811674,
+          "R": -0.07491121293666463,
+          "F": -0.057328722869907846,
+          "P": -0.08991155551414713,
+          "Q10": null,
+          "displacement_nm": null
+        },
+        "omissions_nm": 334.9440308018934,
+        "region_omissions": {
+          "T01": -468.4963475797599,
+          "T24": -1525.1825818030452,
+          "T28": 1570.6208943026877,
+          "T32": 1211.0911799442006,
+          "T40": 886.6870091453837
+        }
+      },
+      "area": {
+        "estimate": {
+          "parent": {
+            "dice": 0.11126471237870998,
+            "precision": 0.20164129165077388,
+            "recall": 0.1019671570867932
+          },
+          "candidate": {
+            "dice": 0.07088089016703565,
+            "precision": 0.053969431793762165,
+            "recall": 0.16268948223865712
+          },
+          "delta": {
+            "dice": -0.04038382221167433,
+            "precision": -0.1476718598570117,
+            "recall": 0.06072232515186392
+          },
+          "regions": {
+            "T01": {
+              "parent": {
+                "dice": 0.06805831151740632,
+                "precision": 0.08965158222431018,
+                "recall": 0.056145333144367225
+              },
+              "candidate": {
+                "dice": 0.0471793815228231,
+                "precision": 0.03153285904762204,
+                "recall": 0.21975513465590116
+              },
+              "delta": {
+                "dice": -0.020878929994583226,
+                "precision": -0.058118723176688133,
+                "recall": 0.16360980151153393
+              }
+            },
+            "T24": {
+              "parent": {
+                "dice": 0.20907272717627148,
+                "precision": 0.3816727357248005,
+                "recall": 0.14396767759423107
+              },
+              "candidate": {
+                "dice": 0.2480593471113658,
+                "precision": 0.1693685801733854,
+                "recall": 0.4633267821525378
+              },
+              "delta": {
+                "dice": 0.03898661993509431,
+                "precision": -0.21230415555141507,
+                "recall": 0.31935910455830674
+              }
+            },
+            "T28": {
+              "parent": {
+                "dice": 0.11489434944162642,
+                "precision": 0.3886301369863014,
+                "recall": 0.0674119925388207
+              },
+              "candidate": {
+                "dice": 0.001834290856233128,
+                "precision": 0.03163549542379626,
+                "recall": 0.000944528270503392
+              },
+              "delta": {
+                "dice": -0.1130600585853933,
+                "precision": -0.35699464156250516,
+                "recall": -0.0664674642683173
+              }
+            },
+            "T32": {
+              "parent": {
+                "dice": 0.0882528485975703,
+                "precision": 0.058907319704590184,
+                "recall": 0.175987576793523
+              },
+              "candidate": {
+                "dice": 0.034699164639949244,
+                "precision": 0.02152396069737239,
+                "recall": 0.08945804481762172
+              },
+              "delta": {
+                "dice": -0.05355368395762105,
+                "precision": -0.037383359007217794,
+                "recall": -0.08652953197590128
+              }
+            },
+            "T40": {
+              "parent": {
+                "dice": 0.07604532516067541,
+                "precision": 0.0893446836138671,
+                "recall": 0.06632320536302398
+              },
+              "candidate": {
+                "dice": 0.022632266704806978,
+                "precision": 0.015786263626634742,
+                "recall": 0.039962921296721465
+              },
+              "delta": {
+                "dice": -0.05341305845586844,
+                "precision": -0.07355841998723237,
+                "recall": -0.026360284066302517
+              }
+            }
+          },
+          "fields": 9,
+          "relative": -0.36295265002097465,
+          "wins": 1
+        },
+        "metrics": {
+          "dice": -0.04038382221167433,
+          "precision": -0.1476718598570117,
+          "recall": 0.06072232515186392,
+          "R": null,
+          "F": null,
+          "P": null,
+          "Q10": null,
+          "displacement_nm": null
+        },
+        "omissions_nm": 304.86624803173606,
+        "region_omissions": {
+          "T01": -478.9549842078077,
+          "T24": -1525.1825818030452,
+          "T28": 1570.6208943026877,
+          "T32": 1071.1609027214618,
+          "T40": 886.6870091453837
+        }
+      },
+      "extent": {
+        "estimate": {
+          "parent": {
+            "dice": 0.04728041576324662,
+            "precision": null,
+            "recall": 0.028470467096278335
+          },
+          "candidate": {
+            "dice": 0.07088089016703565,
+            "precision": 0.053969431793762165,
+            "recall": 0.16268948223865712
+          },
+          "delta": {
+            "dice": 0.023600474403789033,
+            "precision": null,
+            "recall": 0.13421901514237877
+          },
+          "regions": {
+            "T01": {
+              "parent": {
+                "dice": 0.04049156352265721,
+                "precision": 0.12165086764113665,
+                "recall": 0.02495306225363861
+              },
+              "candidate": {
+                "dice": 0.0471793815228231,
+                "precision": 0.03153285904762204,
+                "recall": 0.21975513465590116
+              },
+              "delta": {
+                "dice": 0.006687818000165886,
+                "precision": -0.09011800859351461,
+                "recall": 0.19480207240226255
+              }
+            },
+            "T24": {
+              "parent": {
+                "dice": 0.15654965623769573,
+                "precision": 0.45799957467923724,
+                "recall": 0.09441006495166981
+              },
+              "candidate": {
+                "dice": 0.2480593471113658,
+                "precision": 0.1693685801733854,
+                "recall": 0.4633267821525378
+              },
+              "delta": {
+                "dice": 0.09150969087367006,
+                "precision": -0.28863099450585183,
+                "recall": 0.368916717200868
+              }
+            },
+            "T28": {
+              "parent": {
+                "dice": 0.0,
+                "precision": null,
+                "recall": 0.0
+              },
+              "candidate": {
+                "dice": 0.001834290856233128,
+                "precision": 0.03163549542379626,
+                "recall": 0.000944528270503392
+              },
+              "delta": {
+                "dice": 0.001834290856233128,
+                "precision": null,
+                "recall": 0.000944528270503392
+              }
+            },
+            "T32": {
+              "parent": {
+                "dice": 0.024930172433692666,
+                "precision": null,
+                "recall": 0.014721116623957255
+              },
+              "candidate": {
+                "dice": 0.034699164639949244,
+                "precision": 0.02152396069737239,
+                "recall": 0.08945804481762172
+              },
+              "delta": {
+                "dice": 0.009768992206256578,
+                "precision": null,
+                "recall": 0.07473692819366447
+              }
+            },
+            "T40": {
+              "parent": {
+                "dice": 0.014430686622187494,
+                "precision": 0.056667977970102285,
+                "recall": 0.008268091652125999
+              },
+              "candidate": {
+                "dice": 0.022632266704806978,
+                "precision": 0.015786263626634742,
+                "recall": 0.039962921296721465
+              },
+              "delta": {
+                "dice": 0.008201580082619484,
+                "precision": -0.040881714343467546,
+                "recall": 0.03169482964459547
+              }
+            }
+          },
+          "fields": 9,
+          "relative": 0.4991596208029718,
+          "wins": 5
+        },
+        "metrics": {
+          "dice": 0.023600474403789033,
+          "precision": null,
+          "recall": 0.13421901514237877,
+          "R": null,
+          "F": null,
+          "P": null,
+          "Q10": null,
+          "displacement_nm": null
+        },
+        "omissions_nm": -659.7952540909099,
+        "region_omissions": {
+          "T01": -598.2432946696775,
+          "T24": -1539.237053093535,
+          "T28": 0.0,
+          "T32": -778.560747316418,
+          "T40": -382.9351753749188
+        }
+      },
+      "unpruned": {
+        "estimate": {
+          "parent": {
+            "dice": 0.15100521994495186,
+            "precision": 0.10057811610318082,
+            "recall": 0.42713202591501503
+          },
+          "candidate": {
+            "dice": 0.07088089016703565,
+            "precision": 0.053969431793762165,
+            "recall": 0.16268948223865712
+          },
+          "delta": {
+            "dice": -0.08012432977791621,
+            "precision": -0.046608684309418655,
+            "recall": -0.2644425436763579
+          },
+          "regions": {
+            "T01": {
+              "parent": {
+                "dice": 0.044818027641877305,
+                "precision": 0.030377539203082626,
+                "recall": 0.17474459158077113
+              },
+              "candidate": {
+                "dice": 0.0471793815228231,
+                "precision": 0.03153285904762204,
+                "recall": 0.21975513465590116
+              },
+              "delta": {
+                "dice": 0.002361353880945792,
+                "precision": 0.001155319844539416,
+                "recall": 0.04501054307513003
+              }
+            },
+            "T24": {
+              "parent": {
+                "dice": 0.2523346405439501,
+                "precision": 0.17422241763623866,
+                "recall": 0.4574161071373775
+              },
+              "candidate": {
+                "dice": 0.2480593471113658,
+                "precision": 0.1693685801733854,
+                "recall": 0.4633267821525378
+              },
+              "delta": {
+                "dice": -0.004275293432584315,
+                "precision": -0.0048538374628532555,
+                "recall": 0.005910675015160294
+              }
+            },
+            "T28": {
+              "parent": {
+                "dice": 0.26773175198395394,
+                "precision": 0.1895054961334479,
+                "recall": 0.4559398353312977
+              },
+              "candidate": {
+                "dice": 0.001834290856233128,
+                "precision": 0.03163549542379626,
+                "recall": 0.000944528270503392
+              },
+              "delta": {
+                "dice": -0.26589746112772084,
+                "precision": -0.15787000070965163,
+                "recall": -0.45499530706079433
+              }
+            },
+            "T32": {
+              "parent": {
+                "dice": 0.06563807807143442,
+                "precision": 0.03556290254023472,
+                "recall": 0.429868567792989
+              },
+              "candidate": {
+                "dice": 0.034699164639949244,
+                "precision": 0.02152396069737239,
+                "recall": 0.08945804481762172
+              },
+              "delta": {
+                "dice": -0.030938913431485172,
+                "precision": -0.014038941842862328,
+                "recall": -0.3404105229753673
+              }
+            },
+            "T40": {
+              "parent": {
+                "dice": 0.12450360148354359,
+                "precision": 0.07322222500290024,
+                "recall": 0.6176910277326397
+              },
+              "candidate": {
+                "dice": 0.022632266704806978,
+                "precision": 0.015786263626634742,
+                "recall": 0.039962921296721465
+              },
+              "delta": {
+                "dice": -0.10187133477873661,
+                "precision": -0.0574359613762655,
+                "recall": -0.5777281064359183
+              }
+            }
+          },
+          "fields": 9,
+          "relative": -0.5306063578936219,
+          "wins": 1
+        },
+        "metrics": {
+          "dice": -0.08012432977791621,
+          "precision": -0.046608684309418655,
+          "recall": -0.2644425436763579,
+          "R": -0.029209288473551472,
+          "F": -0.06029502176334257,
+          "P": -0.08468307049801106,
+          "Q10": -0.13214285714285715,
+          "displacement_nm": null
+        },
+        "omissions_nm": 1478.6466929405588,
+        "region_omissions": {
+          "T01": -45.415240071949334,
+          "T24": 59.44464064064141,
+          "T28": 3572.221082322653,
+          "T32": 2070.1210153416905,
+          "T40": 1736.8619664697585
+        }
+      },
+      "source": {
+        "estimate": {
+          "parent": {
+            "dice": 0.07289552576536225,
+            "precision": 0.049918225834519554,
+            "recall": 0.16397327980490065
+          },
+          "candidate": {
+            "dice": 0.07088089016703565,
+            "precision": 0.053969431793762165,
+            "recall": 0.16268948223865712
+          },
+          "delta": {
+            "dice": -0.0020146355983265973,
+            "precision": 0.004051205959242611,
+            "recall": -0.0012837975662435275
+          },
+          "regions": {
+            "T01": {
+              "parent": {
+                "dice": 0.0471793815228231,
+                "precision": 0.03153285904762204,
+                "recall": 0.21975513465590116
+              },
+              "candidate": {
+                "dice": 0.0471793815228231,
+                "precision": 0.03153285904762204,
+                "recall": 0.21975513465590116
+              },
+              "delta": {
+                "dice": 0.0,
+                "precision": 0.0,
+                "recall": 0.0
+              }
+            },
+            "T24": {
+              "parent": {
+                "dice": 0.2647058236797325,
+                "precision": 0.18206415850278532,
+                "recall": 0.4847338004398302
+              },
+              "candidate": {
+                "dice": 0.2480593471113658,
+                "precision": 0.1693685801733854,
+                "recall": 0.4633267821525378
+              },
+              "delta": {
+                "dice": -0.016646476568366708,
+                "precision": -0.01269557832939991,
+                "recall": -0.021407018287292412
+              }
+            },
+            "T28": {
+              "parent": {
+                "dice": 0.00020334157996407633,
+                "precision": 0.002068014705882353,
+                "recall": 0.00010692772873623306
+              },
+              "candidate": {
+                "dice": 0.001834290856233128,
+                "precision": 0.03163549542379626,
+                "recall": 0.000944528270503392
+              },
+              "delta": {
+                "dice": 0.0016309492762690515,
+                "precision": 0.02956748071791391,
+                "recall": 0.0008376005417671589
+              }
+            },
+            "T32": {
+              "parent": {
+                "dice": 0.03496402791361899,
+                "precision": 0.02241584920176957,
+                "recall": 0.07942587645166567
+              },
+              "candidate": {
+                "dice": 0.034699164639949244,
+                "precision": 0.02152396069737239,
+                "recall": 0.08945804481762172
+              },
+              "delta": {
+                "dice": -0.0002648632736697437,
+                "precision": -0.0008918885043971807,
+                "recall": 0.010032168365956051
+              }
+            },
+            "T40": {
+              "parent": {
+                "dice": 0.01742505413067256,
+                "precision": 0.011510247714538483,
+                "recall": 0.035844659748369916
+              },
+              "candidate": {
+                "dice": 0.022632266704806978,
+                "precision": 0.015786263626634742,
+                "recall": 0.039962921296721465
+              },
+              "delta": {
+                "dice": 0.00520721257413442,
+                "precision": 0.004276015912096259,
+                "recall": 0.00411826154835155
+              }
+            }
+          },
+          "fields": 9,
+          "relative": -0.027637301153590022,
+          "wins": 2
+        },
+        "metrics": {
+          "dice": -0.0020146355983265973,
+          "precision": 0.004051205959242611,
+          "recall": -0.0012837975662435275,
+          "R": 0.003688992070965469,
+          "F": 0.00272894744896586,
+          "P": -0.025178583317877232,
+          "Q10": 0.0,
+          "displacement_nm": null
+        },
+        "omissions_nm": -64.6133193977972,
+        "region_omissions": {
+          "T01": 0.0,
+          "T24": 58.08582083576721,
+          "T28": 0.0,
+          "T32": -383.1465054843163,
+          "T40": 1.9940876595630925
+        }
+      },
+      "overlap-archive": {
+        "estimate": {
+          "parent": {
+            "dice": 0.4358563835809488,
+            "precision": 0.44641560358464144,
+            "recall": 0.5074072805216951
+          },
+          "candidate": {
+            "dice": 0.07088089016703565,
+            "precision": 0.053969431793762165,
+            "recall": 0.16268948223865712
+          },
+          "delta": {
+            "dice": -0.36497549341391317,
+            "precision": -0.39244617179087926,
+            "recall": -0.34471779828303806
+          },
+          "regions": {
+            "T01": {
+              "parent": {
+                "dice": 0.3131000011587805,
+                "precision": 0.25909490528115303,
+                "recall": 0.43451253756590197
+              },
+              "candidate": {
+                "dice": 0.0471793815228231,
+                "precision": 0.03153285904762204,
+                "recall": 0.21975513465590116
+              },
+              "delta": {
+                "dice": -0.2659206196359574,
+                "precision": -0.227562046233531,
+                "recall": -0.2147574029100008
+              }
+            },
+            "T24": {
+              "parent": {
+                "dice": 0.5792139936392549,
+                "precision": 0.6011127788823488,
+                "recall": 0.5588546879908819
+              },
+              "candidate": {
+                "dice": 0.2480593471113658,
+                "precision": 0.1693685801733854,
+                "recall": 0.4633267821525378
+              },
+              "delta": {
+                "dice": -0.33115464652788906,
+                "precision": -0.4317441987089634,
+                "recall": -0.09552790583834408
+              }
+            },
+            "T28": {
+              "parent": {
+                "dice": 0.4965602279647828,
+                "precision": 0.6762091985092353,
+                "recall": 0.39232971759198754
+              },
+              "candidate": {
+                "dice": 0.001834290856233128,
+                "precision": 0.03163549542379626,
+                "recall": 0.000944528270503392
+              },
+              "delta": {
+                "dice": -0.4947259371085497,
+                "precision": -0.644573703085439,
+                "recall": -0.39138518932148414
+              }
+            },
+            "T32": {
+              "parent": {
+                "dice": 0.332898631331546,
+                "precision": 0.22881994613648138,
+                "recall": 0.70101685232446
+              },
+              "candidate": {
+                "dice": 0.034699164639949244,
+                "precision": 0.02152396069737239,
+                "recall": 0.08945804481762172
+              },
+              "delta": {
+                "dice": -0.29819946669159675,
+                "precision": -0.207295985439109,
+                "recall": -0.6115588075068382
+              }
+            },
+            "T40": {
+              "parent": {
+                "dice": 0.4575090638103798,
+                "precision": 0.4668411891139886,
+                "recall": 0.4503226071352444
+              },
+              "candidate": {
+                "dice": 0.022632266704806978,
+                "precision": 0.015786263626634742,
+                "recall": 0.039962921296721465
+              },
+              "delta": {
+                "dice": -0.4348767971055728,
+                "precision": -0.4510549254873538,
+                "recall": -0.41035968583852295
+              }
+            }
+          },
+          "fields": 9,
+          "relative": -0.8373755832490374,
+          "wins": 0
+        },
+        "metrics": {
+          "dice": -0.36497549341391317,
+          "precision": -0.39244617179087926,
+          "recall": -0.34471779828303806,
+          "R": -0.43723699998420973,
+          "F": -0.5332910258256089,
+          "P": -0.33692084104997316,
+          "Q10": -0.2835714285714286,
+          "displacement_nm": null
+        },
+        "omissions_nm": 2444.723642997117,
+        "region_omissions": {
+          "T01": 977.8384786310162,
+          "T24": 1552.3852520181983,
+          "T28": 4700.384829295246,
+          "T32": 3186.404360503007,
+          "T40": 1806.6052945381184
+        }
+      },
+      "overlap-tanh": {
+        "estimate": {
+          "parent": {
+            "dice": 0.4579097231362318,
+            "precision": 0.5018441748622587,
+            "recall": 0.5023541932043295
+          },
+          "candidate": {
+            "dice": 0.07088089016703565,
+            "precision": 0.053969431793762165,
+            "recall": 0.16268948223865712
+          },
+          "delta": {
+            "dice": -0.38702883296919616,
+            "precision": -0.44787474306849656,
+            "recall": -0.3396647109656724
+          },
+          "regions": {
+            "T01": {
+              "parent": {
+                "dice": 0.34587264036610116,
+                "precision": 0.30656648718746454,
+                "recall": 0.42948907230637545
+              },
+              "candidate": {
+                "dice": 0.0471793815228231,
+                "precision": 0.03153285904762204,
+                "recall": 0.21975513465590116
+              },
+              "delta": {
+                "dice": -0.2986932588432781,
+                "precision": -0.2750336281398425,
+                "recall": -0.2097339376504743
+              }
+            },
+            "T24": {
+              "parent": {
+                "dice": 0.6234060477871982,
+                "precision": 0.6119909343018427,
+                "recall": 0.6352550942127989
+              },
+              "candidate": {
+                "dice": 0.2480593471113658,
+                "precision": 0.1693685801733854,
+                "recall": 0.4633267821525378
+              },
+              "delta": {
+                "dice": -0.3753467006758324,
+                "precision": -0.4426223541284573,
+                "recall": -0.1719283120602611
+              }
+            },
+            "T28": {
+              "parent": {
+                "dice": 0.5223937466083202,
+                "precision": 0.7417940954650286,
+                "recall": 0.403153179911844
+              },
+              "candidate": {
+                "dice": 0.001834290856233128,
+                "precision": 0.03163549542379626,
+                "recall": 0.000944528270503392
+              },
+              "delta": {
+                "dice": -0.5205594557520871,
+                "precision": -0.7101586000412323,
+                "recall": -0.4022086516413406
+              }
+            },
+            "T32": {
+              "parent": {
+                "dice": 0.3460238022443355,
+                "precision": 0.2480117679029174,
+                "recall": 0.6637361142893307
+              },
+              "candidate": {
+                "dice": 0.034699164639949244,
+                "precision": 0.02152396069737239,
+                "recall": 0.08945804481762172
+              },
+              "delta": {
+                "dice": -0.3113246376043862,
+                "precision": -0.226487807205545,
+                "recall": -0.5742780694717089
+              }
+            },
+            "T40": {
+              "parent": {
+                "dice": 0.4518523786752039,
+                "precision": 0.6008575894540407,
+                "recall": 0.38013750530129853
+              },
+              "candidate": {
+                "dice": 0.022632266704806978,
+                "precision": 0.015786263626634742,
+                "recall": 0.039962921296721465
+              },
+              "delta": {
+                "dice": -0.4292201119703969,
+                "precision": -0.585071325827406,
+                "recall": -0.34017458400457706
+              }
+            }
+          },
+          "fields": 9,
+          "relative": -0.8452077198064912,
+          "wins": 0
+        },
+        "metrics": {
+          "dice": -0.38702883296919616,
+          "precision": -0.44787474306849656,
+          "recall": -0.3396647109656724,
+          "R": -0.4726942137038956,
+          "F": -0.547911357711238,
+          "P": -0.35132940032695353,
+          "Q10": -0.4526190476190476,
+          "displacement_nm": null
+        },
+        "omissions_nm": 2427.6272860249614,
+        "region_omissions": {
+          "T01": 1035.6352049510676,
+          "T24": 1442.243690689467,
+          "T28": 4950.809535437738,
+          "T32": 3054.2455292676777,
+          "T40": 1655.2024697788565
+        }
+      }
+    },
+    "stage_scores": {
+      "coarse": {
+        "parent": {
+          "dice": 0.4358563835809488,
+          "precision": 0.44641560358464144,
+          "recall": 0.5074072805216951
+        },
+        "candidate": {
+          "dice": 0.11170529381654752,
+          "precision": 0.20099800437778942,
+          "recall": 0.10324167852054038
+        },
+        "delta": {
+          "dice": -0.32415108976440127,
+          "precision": -0.24541759920685202,
+          "recall": -0.40416560200115476
+        },
+        "regions": {
+          "T01": {
+            "parent": {
+              "dice": 0.3131000011587805,
+              "precision": 0.25909490528115303,
+              "recall": 0.43451253756590197
+            },
+            "candidate": {
+              "dice": 0.06732068587162933,
+              "precision": 0.08639751892734604,
+              "recall": 0.05631292426528152
+            },
+            "delta": {
+              "dice": -0.2457793152871512,
+              "precision": -0.172697386353807,
+              "recall": -0.37819961330062046
+            }
+          },
+          "T24": {
+            "parent": {
+              "dice": 0.5792139936392549,
+              "precision": 0.6011127788823488,
+              "recall": 0.5588546879908819
+            },
+            "candidate": {
+              "dice": 0.20879912686891378,
+              "precision": 0.37985542168674696,
+              "recall": 0.14396767759423107
+            },
+            "delta": {
+              "dice": -0.3704148667703411,
+              "precision": -0.22125735719560186,
+              "recall": -0.4148870103966508
+            }
+          },
+          "T28": {
+            "parent": {
+              "dice": 0.4965602279647828,
+              "precision": 0.6762091985092353,
+              "recall": 0.39232971759198754
+            },
+            "candidate": {
+              "dice": 0.11489434944162642,
+              "precision": 0.3886301369863014,
+              "recall": 0.0674119925388207
+            },
+            "delta": {
+              "dice": -0.38166587852315637,
+              "precision": -0.28757906152293394,
+              "recall": -0.32491772505316685
+            }
+          },
+          "T32": {
+            "parent": {
+              "dice": 0.332898631331546,
+              "precision": 0.22881994613648138,
+              "recall": 0.70101685232446
+            },
+            "candidate": {
+              "dice": 0.09006449171882516,
+              "precision": 0.06001782379310851,
+              "recall": 0.18048322414886683
+            },
+            "delta": {
+              "dice": -0.24283413961272085,
+              "precision": -0.16880212234337288,
+              "recall": -0.5205336281755931
+            }
+          },
+          "T40": {
+            "parent": {
+              "dice": 0.4575090638103798,
+              "precision": 0.4668411891139886,
+              "recall": 0.4503226071352444
+            },
+            "candidate": {
+              "dice": 0.07744781518174293,
+              "precision": 0.09008912049544417,
+              "recall": 0.0680325740555018
+            },
+            "delta": {
+              "dice": -0.3800612486286369,
+              "precision": -0.37675206861854443,
+              "recall": -0.38229003307974263
+            }
+          }
+        },
+        "fields": 9,
+        "relative": -0.7437107771629063,
+        "wins": 0
+      },
+      "area": {
+        "parent": {
+          "dice": 0.4358563835809488,
+          "precision": 0.44641560358464144,
+          "recall": 0.5074072805216951
+        },
+        "candidate": {
+          "dice": 0.11126471237870998,
+          "precision": 0.20164129165077388,
+          "recall": 0.1019671570867932
+        },
+        "delta": {
+          "dice": -0.3245916712022388,
+          "precision": -0.24477431193386756,
+          "recall": -0.40544012343490193
+        },
+        "regions": {
+          "T01": {
+            "parent": {
+              "dice": 0.3131000011587805,
+              "precision": 0.25909490528115303,
+              "recall": 0.43451253756590197
+            },
+            "candidate": {
+              "dice": 0.06805831151740632,
+              "precision": 0.08965158222431018,
+              "recall": 0.056145333144367225
+            },
+            "delta": {
+              "dice": -0.24504168964137418,
+              "precision": -0.16944332305684284,
+              "recall": -0.37836720442153476
+            }
+          },
+          "T24": {
+            "parent": {
+              "dice": 0.5792139936392549,
+              "precision": 0.6011127788823488,
+              "recall": 0.5588546879908819
+            },
+            "candidate": {
+              "dice": 0.20907272717627148,
+              "precision": 0.3816727357248005,
+              "recall": 0.14396767759423107
+            },
+            "delta": {
+              "dice": -0.3701412664629834,
+              "precision": -0.21944004315754834,
+              "recall": -0.4148870103966508
+            }
+          },
+          "T28": {
+            "parent": {
+              "dice": 0.4965602279647828,
+              "precision": 0.6762091985092353,
+              "recall": 0.39232971759198754
+            },
+            "candidate": {
+              "dice": 0.11489434944162642,
+              "precision": 0.3886301369863014,
+              "recall": 0.0674119925388207
+            },
+            "delta": {
+              "dice": -0.38166587852315637,
+              "precision": -0.28757906152293394,
+              "recall": -0.32491772505316685
+            }
+          },
+          "T32": {
+            "parent": {
+              "dice": 0.332898631331546,
+              "precision": 0.22881994613648138,
+              "recall": 0.70101685232446
+            },
+            "candidate": {
+              "dice": 0.0882528485975703,
+              "precision": 0.058907319704590184,
+              "recall": 0.175987576793523
+            },
+            "delta": {
+              "dice": -0.24464578273397572,
+              "precision": -0.1699126264318912,
+              "recall": -0.5250292755309369
+            }
+          },
+          "T40": {
+            "parent": {
+              "dice": 0.4575090638103798,
+              "precision": 0.4668411891139886,
+              "recall": 0.4503226071352444
+            },
+            "candidate": {
+              "dice": 0.07604532516067541,
+              "precision": 0.0893446836138671,
+              "recall": 0.06632320536302398
+            },
+            "delta": {
+              "dice": -0.3814637386497044,
+              "precision": -0.3774965055001215,
+              "recall": -0.3839994017722204
+            }
+          }
+        },
+        "fields": 9,
+        "relative": -0.7447216180142386,
+        "wins": 0
+      },
+      "extent": {
+        "parent": {
+          "dice": 0.4358563835809488,
+          "precision": 0.44641560358464144,
+          "recall": 0.5074072805216951
+        },
+        "candidate": {
+          "dice": 0.04728041576324662,
+          "precision": null,
+          "recall": 0.028470467096278335
+        },
+        "delta": {
+          "dice": -0.3885759678177022,
+          "precision": null,
+          "recall": -0.47893681342541683
+        },
+        "regions": {
+          "T01": {
+            "parent": {
+              "dice": 0.3131000011587805,
+              "precision": 0.25909490528115303,
+              "recall": 0.43451253756590197
+            },
+            "candidate": {
+              "dice": 0.04049156352265721,
+              "precision": 0.12165086764113665,
+              "recall": 0.02495306225363861
+            },
+            "delta": {
+              "dice": -0.2726084376361233,
+              "precision": -0.1374440376400164,
+              "recall": -0.40955947531226333
+            }
+          },
+          "T24": {
+            "parent": {
+              "dice": 0.5792139936392549,
+              "precision": 0.6011127788823488,
+              "recall": 0.5588546879908819
+            },
+            "candidate": {
+              "dice": 0.15654965623769573,
+              "precision": 0.45799957467923724,
+              "recall": 0.09441006495166981
+            },
+            "delta": {
+              "dice": -0.4226643374015591,
+              "precision": -0.14311320420311158,
+              "recall": -0.4644446230392121
+            }
+          },
+          "T28": {
+            "parent": {
+              "dice": 0.4965602279647828,
+              "precision": 0.6762091985092353,
+              "recall": 0.39232971759198754
+            },
+            "candidate": {
+              "dice": 0.0,
+              "precision": null,
+              "recall": 0.0
+            },
+            "delta": {
+              "dice": -0.4965602279647828,
+              "precision": null,
+              "recall": -0.39232971759198754
+            }
+          },
+          "T32": {
+            "parent": {
+              "dice": 0.332898631331546,
+              "precision": 0.22881994613648138,
+              "recall": 0.70101685232446
+            },
+            "candidate": {
+              "dice": 0.024930172433692666,
+              "precision": null,
+              "recall": 0.014721116623957255
+            },
+            "delta": {
+              "dice": -0.30796845889785335,
+              "precision": null,
+              "recall": -0.6862957357005027
+            }
+          },
+          "T40": {
+            "parent": {
+              "dice": 0.4575090638103798,
+              "precision": 0.4668411891139886,
+              "recall": 0.4503226071352444
+            },
+            "candidate": {
+              "dice": 0.014430686622187494,
+              "precision": 0.056667977970102285,
+              "recall": 0.008268091652125999
+            },
+            "delta": {
+              "dice": -0.4430783771881923,
+              "precision": -0.4101732111438863,
+              "recall": -0.4420545154831184
+            }
+          }
+        },
+        "fields": 9,
+        "relative": -0.8915229475938936,
+        "wins": 0
+      },
+      "unpruned": {
+        "parent": {
+          "dice": 0.4358563835809488,
+          "precision": 0.44641560358464144,
+          "recall": 0.5074072805216951
+        },
+        "candidate": {
+          "dice": 0.15100521994495186,
+          "precision": 0.10057811610318082,
+          "recall": 0.42713202591501503
+        },
+        "delta": {
+          "dice": -0.28485116363599694,
+          "precision": -0.3458374874814606,
+          "recall": -0.08027525460668011
+        },
+        "regions": {
+          "T01": {
+            "parent": {
+              "dice": 0.3131000011587805,
+              "precision": 0.25909490528115303,
+              "recall": 0.43451253756590197
+            },
+            "candidate": {
+              "dice": 0.044818027641877305,
+              "precision": 0.030377539203082626,
+              "recall": 0.17474459158077113
+            },
+            "delta": {
+              "dice": -0.2682819735169032,
+              "precision": -0.22871736607807042,
+              "recall": -0.25976794598513087
+            }
+          },
+          "T24": {
+            "parent": {
+              "dice": 0.5792139936392549,
+              "precision": 0.6011127788823488,
+              "recall": 0.5588546879908819
+            },
+            "candidate": {
+              "dice": 0.2523346405439501,
+              "precision": 0.17422241763623866,
+              "recall": 0.4574161071373775
+            },
+            "delta": {
+              "dice": -0.32687935309530475,
+              "precision": -0.42689036124611013,
+              "recall": -0.10143858085350438
+            }
+          },
+          "T28": {
+            "parent": {
+              "dice": 0.4965602279647828,
+              "precision": 0.6762091985092353,
+              "recall": 0.39232971759198754
+            },
+            "candidate": {
+              "dice": 0.26773175198395394,
+              "precision": 0.1895054961334479,
+              "recall": 0.4559398353312977
+            },
+            "delta": {
+              "dice": -0.22882847598082884,
+              "precision": -0.4867037023757874,
+              "recall": 0.06361011773931019
+            }
+          },
+          "T32": {
+            "parent": {
+              "dice": 0.332898631331546,
+              "precision": 0.22881994613648138,
+              "recall": 0.70101685232446
+            },
+            "candidate": {
+              "dice": 0.06563807807143442,
+              "precision": 0.03556290254023472,
+              "recall": 0.429868567792989
+            },
+            "delta": {
+              "dice": -0.2672605532601116,
+              "precision": -0.19325704359624665,
+              "recall": -0.271148284531471
+            }
+          },
+          "T40": {
+            "parent": {
+              "dice": 0.4575090638103798,
+              "precision": 0.4668411891139886,
+              "recall": 0.4503226071352444
+            },
+            "candidate": {
+              "dice": 0.12450360148354359,
+              "precision": 0.07322222500290024,
+              "recall": 0.6176910277326397
+            },
+            "delta": {
+              "dice": -0.33300546232683625,
+              "precision": -0.3936189641110883,
+              "recall": 0.16736842059739532
+            }
+          }
+        },
+        "fields": 9,
+        "relative": -0.6535436312660851,
+        "wins": 0
+      },
+      "source": {
+        "parent": {
+          "dice": 0.4358563835809488,
+          "precision": 0.44641560358464144,
+          "recall": 0.5074072805216951
+        },
+        "candidate": {
+          "dice": 0.07289552576536225,
+          "precision": 0.049918225834519554,
+          "recall": 0.16397327980490065
+        },
+        "delta": {
+          "dice": -0.36296085781558657,
+          "precision": -0.3964973777501219,
+          "recall": -0.34343400071679453
+        },
+        "regions": {
+          "T01": {
+            "parent": {
+              "dice": 0.3131000011587805,
+              "precision": 0.25909490528115303,
+              "recall": 0.43451253756590197
+            },
+            "candidate": {
+              "dice": 0.0471793815228231,
+              "precision": 0.03153285904762204,
+              "recall": 0.21975513465590116
+            },
+            "delta": {
+              "dice": -0.2659206196359574,
+              "precision": -0.227562046233531,
+              "recall": -0.2147574029100008
+            }
+          },
+          "T24": {
+            "parent": {
+              "dice": 0.5792139936392549,
+              "precision": 0.6011127788823488,
+              "recall": 0.5588546879908819
+            },
+            "candidate": {
+              "dice": 0.2647058236797325,
+              "precision": 0.18206415850278532,
+              "recall": 0.4847338004398302
+            },
+            "delta": {
+              "dice": -0.31450816995952235,
+              "precision": -0.4190486203795635,
+              "recall": -0.07412088755105167
+            }
+          },
+          "T28": {
+            "parent": {
+              "dice": 0.4965602279647828,
+              "precision": 0.6762091985092353,
+              "recall": 0.39232971759198754
+            },
+            "candidate": {
+              "dice": 0.00020334157996407633,
+              "precision": 0.002068014705882353,
+              "recall": 0.00010692772873623306
+            },
+            "delta": {
+              "dice": -0.4963568863848187,
+              "precision": -0.674141183803353,
+              "recall": -0.3922227898632513
+            }
+          },
+          "T32": {
+            "parent": {
+              "dice": 0.332898631331546,
+              "precision": 0.22881994613648138,
+              "recall": 0.70101685232446
+            },
+            "candidate": {
+              "dice": 0.03496402791361899,
+              "precision": 0.02241584920176957,
+              "recall": 0.07942587645166567
+            },
+            "delta": {
+              "dice": -0.29793460341792705,
+              "precision": -0.20640409693471182,
+              "recall": -0.6215909758727943
+            }
+          },
+          "T40": {
+            "parent": {
+              "dice": 0.4575090638103798,
+              "precision": 0.4668411891139886,
+              "recall": 0.4503226071352444
+            },
+            "candidate": {
+              "dice": 0.01742505413067256,
+              "precision": 0.011510247714538483,
+              "recall": 0.035844659748369916
+            },
+            "delta": {
+              "dice": -0.44008400967970723,
+              "precision": -0.45533094139945013,
+              "recall": -0.4144779473868745
+            }
+          }
+        },
+        "fields": 9,
+        "relative": -0.8327533368527025,
+        "wins": 0
+      },
+      "protected": {
+        "parent": {
+          "dice": 0.4358563835809488,
+          "precision": 0.44641560358464144,
+          "recall": 0.5074072805216951
+        },
+        "candidate": {
+          "dice": 0.07088089016703565,
+          "precision": 0.053969431793762165,
+          "recall": 0.16268948223865712
+        },
+        "delta": {
+          "dice": -0.36497549341391317,
+          "precision": -0.39244617179087926,
+          "recall": -0.34471779828303806
+        },
+        "regions": {
+          "T01": {
+            "parent": {
+              "dice": 0.3131000011587805,
+              "precision": 0.25909490528115303,
+              "recall": 0.43451253756590197
+            },
+            "candidate": {
+              "dice": 0.0471793815228231,
+              "precision": 0.03153285904762204,
+              "recall": 0.21975513465590116
+            },
+            "delta": {
+              "dice": -0.2659206196359574,
+              "precision": -0.227562046233531,
+              "recall": -0.2147574029100008
+            }
+          },
+          "T24": {
+            "parent": {
+              "dice": 0.5792139936392549,
+              "precision": 0.6011127788823488,
+              "recall": 0.5588546879908819
+            },
+            "candidate": {
+              "dice": 0.2480593471113658,
+              "precision": 0.1693685801733854,
+              "recall": 0.4633267821525378
+            },
+            "delta": {
+              "dice": -0.33115464652788906,
+              "precision": -0.4317441987089634,
+              "recall": -0.09552790583834408
+            }
+          },
+          "T28": {
+            "parent": {
+              "dice": 0.4965602279647828,
+              "precision": 0.6762091985092353,
+              "recall": 0.39232971759198754
+            },
+            "candidate": {
+              "dice": 0.001834290856233128,
+              "precision": 0.03163549542379626,
+              "recall": 0.000944528270503392
+            },
+            "delta": {
+              "dice": -0.4947259371085497,
+              "precision": -0.644573703085439,
+              "recall": -0.39138518932148414
+            }
+          },
+          "T32": {
+            "parent": {
+              "dice": 0.332898631331546,
+              "precision": 0.22881994613648138,
+              "recall": 0.70101685232446
+            },
+            "candidate": {
+              "dice": 0.034699164639949244,
+              "precision": 0.02152396069737239,
+              "recall": 0.08945804481762172
+            },
+            "delta": {
+              "dice": -0.29819946669159675,
+              "precision": -0.207295985439109,
+              "recall": -0.6115588075068382
+            }
+          },
+          "T40": {
+            "parent": {
+              "dice": 0.4575090638103798,
+              "precision": 0.4668411891139886,
+              "recall": 0.4503226071352444
+            },
+            "candidate": {
+              "dice": 0.022632266704806978,
+              "precision": 0.015786263626634742,
+              "recall": 0.039962921296721465
+            },
+            "delta": {
+              "dice": -0.4348767971055728,
+              "precision": -0.4510549254873538,
+              "recall": -0.41035968583852295
+            }
+          }
+        },
+        "fields": 9,
+        "relative": -0.8373755832490374,
+        "wins": 0
+      }
+    },
+    "mask_gain": false,
+    "prediction_met": false,
+    "guards": {
+      "source": -0.0020146355983265973,
+      "unpruned": -0.08012432977791621
+    },
+    "mechanism": false,
+    "threshold_rule": "strict above for native probabilities and logits",
+    "fits": {
+      "T01": {
+        "action": "fit",
+        "cpu_seconds": 3631.46875,
+        "epochs": [
+          {
+            "bce": 0.4541047215461731,
+            "soft_dice": 0.9557248950004578,
+            "total": 0.6045907934506735
+          },
+          {
+            "bce": 0.1827709972858429,
+            "soft_dice": 0.9899779160817465,
+            "total": 0.4249330759048462
+          },
+          {
+            "bce": 0.13306222607692084,
+            "soft_dice": 0.9883151650428772,
+            "total": 0.38963810602823895
+          },
+          {
+            "bce": 0.12311301628748576,
+            "soft_dice": 0.9752764503161112,
+            "total": 0.37876205643018085
+          },
+          {
+            "bce": 0.11856658508380254,
+            "soft_dice": 0.9766713380813599,
+            "total": 0.37599801023801166
+          },
+          {
+            "bce": 0.11153646806875865,
+            "soft_dice": 0.9711514115333557,
+            "total": 0.36942095557848614
+          },
+          {
+            "bce": 0.11323377738396327,
+            "soft_dice": 0.9560766418774923,
+            "total": 0.3660866419474284
+          },
+          {
+            "bce": 0.10740119715531667,
+            "soft_dice": 0.9483702778816223,
+            "total": 0.35969191789627075
+          },
+          {
+            "bce": 0.10424692680438359,
+            "soft_dice": 0.9354965686798096,
+            "total": 0.35362182060877484
+          },
+          {
+            "bce": 0.1063317358493805,
+            "soft_dice": 0.9141352772712708,
+            "total": 0.34867281715075177
+          },
+          {
+            "bce": 0.09250297645727794,
+            "soft_dice": 0.8922251065572103,
+            "total": 0.33241962393124896
+          },
+          {
+            "bce": 0.09126787135998408,
+            "soft_dice": 0.8912715713183085,
+            "total": 0.33126898606618244
+          },
+          {
+            "bce": 0.08580865090092023,
+            "soft_dice": 0.8461633721987406,
+            "total": 0.31391507387161255
+          },
+          {
+            "bce": 0.08203207949797313,
+            "soft_dice": 0.8380315701166788,
+            "total": 0.30883194009462994
+          },
+          {
+            "bce": 0.08624619121352832,
+            "soft_dice": 0.83454563220342,
+            "total": 0.3107360303401947
+          },
+          {
+            "bce": 0.0933839740852515,
+            "soft_dice": 0.8043830990791321,
+            "total": 0.3066837191581726
+          },
+          {
+            "bce": 0.08266989141702652,
+            "soft_dice": 0.8123385707537333,
+            "total": 0.30157049496968585
+          },
+          {
+            "bce": 0.08476193497578303,
+            "soft_dice": 0.8079820672671,
+            "total": 0.3017279803752899
+          },
+          {
+            "bce": 0.08787290255228679,
+            "soft_dice": 0.778649648030599,
+            "total": 0.2951059242089589
+          },
+          {
+            "bce": 0.07964501529932022,
+            "soft_dice": 0.8016411264737447,
+            "total": 0.29624385635058087
+          },
+          {
+            "bce": 0.08919838319222133,
+            "soft_dice": 0.75344318151474,
+            "total": 0.28847184777259827
+          },
+          {
+            "bce": 0.07730509837468465,
+            "soft_dice": 0.7677842179934183,
+            "total": 0.28444884220759076
+          },
+          {
+            "bce": 0.10505733887354533,
+            "soft_dice": 0.7717816034952799,
+            "total": 0.30507461229960126
+          },
+          {
+            "bce": 0.08264375229676564,
+            "soft_dice": 0.8413991928100586,
+            "total": 0.31027039885520935
+          },
+          {
+            "bce": 0.07000636557737987,
+            "soft_dice": 0.8018831213315328,
+            "total": 0.2895694077014923
+          },
+          {
+            "bce": 0.08515937998890877,
+            "soft_dice": 0.7473074992497762,
+            "total": 0.28380383054415387
+          },
+          {
+            "bce": 0.08364665259917577,
+            "soft_dice": 0.7656307419141134,
+            "total": 0.28824188311894733
+          },
+          {
+            "bce": 0.07927207152048747,
+            "soft_dice": 0.7367827494939169,
+            "total": 0.27652527888615924
+          },
+          {
+            "bce": 0.07555125405391057,
+            "soft_dice": 0.700519065062205,
+            "total": 0.26304160555203754
+          },
+          {
+            "bce": 0.061654023826122284,
+            "soft_dice": 0.6586519082387289,
+            "total": 0.24075340231259665
+          },
+          {
+            "bce": 0.07519373049338658,
+            "soft_dice": 0.6906455357869467,
+            "total": 0.2598292777935664
+          },
+          {
+            "bce": 0.10156247019767761,
+            "soft_dice": 0.6623611450195312,
+            "total": 0.26980207363764447
+          },
+          {
+            "bce": 0.066501850883166,
+            "soft_dice": 0.7316496968269348,
+            "total": 0.2660462160905202
+          },
+          {
+            "bce": 0.05779079472025236,
+            "soft_dice": 0.6925948858261108,
+            "total": 0.2482320268948873
+          },
+          {
+            "bce": 0.094426895181338,
+            "soft_dice": 0.6906112432479858,
+            "total": 0.2732822100321452
+          },
+          {
+            "bce": 0.07396997014681499,
+            "soft_dice": 0.6515941222508749,
+            "total": 0.24725721776485443
+          },
+          {
+            "bce": 0.05989669760068258,
+            "soft_dice": 0.6637254556020101,
+            "total": 0.24104534089565277
+          },
+          {
+            "bce": 0.06756678471962611,
+            "soft_dice": 0.6237370570500692,
+            "total": 0.23441787560780844
+          },
+          {
+            "bce": 0.055569298565387726,
+            "soft_dice": 0.5957175493240356,
+            "total": 0.21761377155780792
+          },
+          {
+            "bce": 0.05272443468372027,
+            "soft_dice": 0.5961386760075887,
+            "total": 0.21574871242046356
+          },
+          {
+            "bce": 0.06606110682090123,
+            "soft_dice": 0.5869877537091573,
+            "total": 0.2223391036192576
+          },
+          {
+            "bce": 0.060865030934413276,
+            "soft_dice": 0.521011233329773,
+            "total": 0.19890890022118887
+          },
+          {
+            "bce": 0.06352551902333896,
+            "soft_dice": 0.562842071056366,
+            "total": 0.21332049369812012
+          },
+          {
+            "bce": 0.0666262408097585,
+            "soft_dice": 0.5677072008450826,
+            "total": 0.21695053080717722
+          },
+          {
+            "bce": 0.07635149608055751,
+            "soft_dice": 0.566427985827128,
+            "total": 0.22337445120016733
+          },
+          {
+            "bce": 0.058076428870360054,
+            "soft_dice": 0.5420424938201904,
+            "total": 0.20326625307401022
+          },
+          {
+            "bce": 0.04344581253826618,
+            "soft_dice": 0.5316442648569742,
+            "total": 0.18990535537401834
+          },
+          {
+            "bce": 0.08590682844320933,
+            "soft_dice": 0.6454249421755472,
+            "total": 0.25376226504643756
+          },
+          {
+            "bce": 0.0806448111931483,
+            "soft_dice": 0.5822554032007853,
+            "total": 0.23112799227237701
+          },
+          {
+            "bce": 0.0649052585164706,
+            "soft_dice": 0.6200682520866394,
+            "total": 0.23145416378974915
+          },
+          {
+            "bce": 0.05681288242340088,
+            "soft_dice": 0.5962040026982626,
+            "total": 0.2186302294333776
+          },
+          {
+            "bce": 0.061744824051856995,
+            "soft_dice": 0.5597146352132162,
+            "total": 0.21113576491673788
+          },
+          {
+            "bce": 0.05370330189665159,
+            "soft_dice": 0.5576118230819702,
+            "total": 0.2048758715391159
+          },
+          {
+            "bce": 0.05042589083313942,
+            "soft_dice": 0.5063259601593018,
+            "total": 0.1871959219376246
+          },
+          {
+            "bce": 0.059101284792025886,
+            "soft_dice": 0.5190585454305013,
+            "total": 0.19708847006162009
+          },
+          {
+            "bce": 0.07433002193768819,
+            "soft_dice": 0.5181432366371155,
+            "total": 0.2074739933013916
+          },
+          {
+            "bce": 0.05380414550503095,
+            "soft_dice": 0.4921175440152486,
+            "total": 0.18529816965262094
+          },
+          {
+            "bce": 0.06739859282970428,
+            "soft_dice": 0.5057057539621989,
+            "total": 0.19889075309038162
+          },
+          {
+            "bce": 0.04989626879493395,
+            "soft_dice": 0.4718707203865051,
+            "total": 0.17648860812187195
+          },
+          {
+            "bce": 0.05847453325986862,
+            "soft_dice": 0.5014118552207947,
+            "total": 0.19135573506355286
+          }
+        ],
+        "fitted_state_hash": "b49e95bd9b28fce615b646bfd82650f80d8727491eead4f0e1c9532eb25fcc6a",
+        "group": "T01",
+        "held_out": [
+          "T05",
+          "T11",
+          "T17"
+        ],
+        "seed": 3290593215,
+        "train": [
+          "T28",
+          "T38",
+          "T46"
+        ],
+        "updates": 180,
+        "worker_seconds": 934.2045239000581
+      },
+      "T24": {
+        "action": "fit",
+        "cpu_seconds": 3630.96875,
+        "epochs": [
+          {
+            "bce": 0.4946741114060084,
+            "soft_dice": 0.9675318400065104,
+            "total": 0.6365314324696859
+          },
+          {
+            "bce": 0.10978409399588902,
+            "soft_dice": 0.9941913485527039,
+            "total": 0.375106285015742
+          },
+          {
+            "bce": 0.09281916171312332,
+            "soft_dice": 0.9845033288002014,
+            "total": 0.3603244225184123
+          },
+          {
+            "bce": 0.09179526567459106,
+            "soft_dice": 0.9788251717885336,
+            "total": 0.35790425539016724
+          },
+          {
+            "bce": 0.08880158017079036,
+            "soft_dice": 0.9762339989344279,
+            "total": 0.3550313214461009
+          },
+          {
+            "bce": 0.08631987869739532,
+            "soft_dice": 0.9660132924715678,
+            "total": 0.35022791226704914
+          },
+          {
+            "bce": 0.08230734864870708,
+            "soft_dice": 0.9711957375208536,
+            "total": 0.3489738702774048
+          },
+          {
+            "bce": 0.08754367381334305,
+            "soft_dice": 0.9504519899686178,
+            "total": 0.346416175365448
+          },
+          {
+            "bce": 0.08432130143046379,
+            "soft_dice": 0.9646066427230835,
+            "total": 0.34840692083040875
+          },
+          {
+            "bce": 0.0795605480670929,
+            "soft_dice": 0.9561110536257426,
+            "total": 0.34252570072809857
+          },
+          {
+            "bce": 0.07594929387172063,
+            "soft_dice": 0.9462423324584961,
+            "total": 0.33703721563021344
+          },
+          {
+            "bce": 0.07257068281372388,
+            "soft_dice": 0.9380507270495096,
+            "total": 0.33221471309661865
+          },
+          {
+            "bce": 0.06985492755969365,
+            "soft_dice": 0.9102403124173483,
+            "total": 0.32197055220603943
+          },
+          {
+            "bce": 0.06049281110366186,
+            "soft_dice": 0.8649909098943075,
+            "total": 0.3018422524134318
+          },
+          {
+            "bce": 0.06245550264914831,
+            "soft_dice": 0.8353982170422872,
+            "total": 0.294338325659434
+          },
+          {
+            "bce": 0.06763983890414238,
+            "soft_dice": 0.8069198131561279,
+            "total": 0.2894238432248433
+          },
+          {
+            "bce": 0.07049097120761871,
+            "soft_dice": 0.7890874544779459,
+            "total": 0.2860699196656545
+          },
+          {
+            "bce": 0.0629677784939607,
+            "soft_dice": 0.7645543615023295,
+            "total": 0.2734437584877014
+          },
+          {
+            "bce": 0.06318760911623637,
+            "soft_dice": 0.7466706037521362,
+            "total": 0.2682325094938278
+          },
+          {
+            "bce": 0.07376817365487416,
+            "soft_dice": 0.782121499379476,
+            "total": 0.28627418478329975
+          },
+          {
+            "bce": 0.06953843683004379,
+            "soft_dice": 0.7239153583844503,
+            "total": 0.26585152248541516
+          },
+          {
+            "bce": 0.06768733635544777,
+            "soft_dice": 0.728512724240621,
+            "total": 0.2659349590539932
+          },
+          {
+            "bce": 0.05856381356716156,
+            "soft_dice": 0.7048832575480143,
+            "total": 0.25245964527130127
+          },
+          {
+            "bce": 0.0627099300424258,
+            "soft_dice": 0.6622291008631388,
+            "total": 0.2425656815369924
+          },
+          {
+            "bce": 0.08222333838542302,
+            "soft_dice": 0.6583789587020874,
+            "total": 0.2550700306892395
+          },
+          {
+            "bce": 0.07015325998266538,
+            "soft_dice": 0.6348848342895508,
+            "total": 0.23957273860772452
+          },
+          {
+            "bce": 0.06385229155421257,
+            "soft_dice": 0.6967127720514933,
+            "total": 0.25371043384075165
+          },
+          {
+            "bce": 0.05811561271548271,
+            "soft_dice": 0.6644856333732605,
+            "total": 0.24002662301063538
+          },
+          {
+            "bce": 0.06081689894199371,
+            "soft_dice": 0.671235998471578,
+            "total": 0.24394263327121735
+          },
+          {
+            "bce": 0.0593922920525074,
+            "soft_dice": 0.641236424446106,
+            "total": 0.23394554356733957
+          },
+          {
+            "bce": 0.06329964473843575,
+            "soft_dice": 0.620602567990621,
+            "total": 0.23049053053061166
+          },
+          {
+            "bce": 0.05408704156676928,
+            "soft_dice": 0.6324549714724222,
+            "total": 0.2275974303483963
+          },
+          {
+            "bce": 0.0674465037882328,
+            "soft_dice": 0.652814527352651,
+            "total": 0.2430569181839625
+          },
+          {
+            "bce": 0.06784893075625102,
+            "soft_dice": 0.6222039063771566,
+            "total": 0.23415542642275491
+          },
+          {
+            "bce": 0.07253241787354152,
+            "soft_dice": 0.7264792720476786,
+            "total": 0.2687164843082428
+          },
+          {
+            "bce": 0.08435163274407387,
+            "soft_dice": 0.6516967217127482,
+            "total": 0.2545551558335622
+          },
+          {
+            "bce": 0.08729298164447148,
+            "soft_dice": 0.6623333891232809,
+            "total": 0.2598051130771637
+          },
+          {
+            "bce": 0.05256195987264315,
+            "soft_dice": 0.6740556557973226,
+            "total": 0.23901007076104483
+          },
+          {
+            "bce": 0.057135497530301414,
+            "soft_dice": 0.7110583186149597,
+            "total": 0.2533123542865117
+          },
+          {
+            "bce": 0.05775724103053411,
+            "soft_dice": 0.6527527173360189,
+            "total": 0.23625588913758597
+          },
+          {
+            "bce": 0.06017695491512617,
+            "soft_dice": 0.6312256256739298,
+            "total": 0.23149156073729196
+          },
+          {
+            "bce": 0.058365402122338615,
+            "soft_dice": 0.5969974398612976,
+            "total": 0.21995502710342407
+          },
+          {
+            "bce": 0.05966029937068621,
+            "soft_dice": 0.6100684205691019,
+            "total": 0.22478274007638296
+          },
+          {
+            "bce": 0.061878565698862076,
+            "soft_dice": 0.5686303575833639,
+            "total": 0.21390410761038461
+          },
+          {
+            "bce": 0.05537999297181765,
+            "soft_dice": 0.5632909536361694,
+            "total": 0.20775329073270163
+          },
+          {
+            "bce": 0.056140253941218056,
+            "soft_dice": 0.5619333585103353,
+            "total": 0.2078782021999359
+          },
+          {
+            "bce": 0.053327783942222595,
+            "soft_dice": 0.5733932256698608,
+            "total": 0.2093474268913269
+          },
+          {
+            "bce": 0.052895694971084595,
+            "soft_dice": 0.548486332098643,
+            "total": 0.20157289505004883
+          },
+          {
+            "bce": 0.052239873756965004,
+            "soft_dice": 0.5515064398447672,
+            "total": 0.20201984544595084
+          },
+          {
+            "bce": 0.05300802240769068,
+            "soft_dice": 0.5564446846644083,
+            "total": 0.20403903226057687
+          },
+          {
+            "bce": 0.04909477879603704,
+            "soft_dice": 0.5518452922503153,
+            "total": 0.1999199390411377
+          },
+          {
+            "bce": 0.05631012593706449,
+            "soft_dice": 0.5631874402364095,
+            "total": 0.2083733230829239
+          },
+          {
+            "bce": 0.046649293353160225,
+            "soft_dice": 0.5357357064882914,
+            "total": 0.1933752248684565
+          },
+          {
+            "bce": 0.05344641829530398,
+            "soft_dice": 0.5156601270039877,
+            "total": 0.19211053848266602
+          },
+          {
+            "bce": 0.060372517754634224,
+            "soft_dice": 0.5745040575663248,
+            "total": 0.2146119922399521
+          },
+          {
+            "bce": 0.05008821561932564,
+            "soft_dice": 0.5437417030334473,
+            "total": 0.19818426668643951
+          },
+          {
+            "bce": 0.05406347413857778,
+            "soft_dice": 0.5265462398529053,
+            "total": 0.19580831130345663
+          },
+          {
+            "bce": 0.04950813949108124,
+            "soft_dice": 0.5252102812131246,
+            "total": 0.19221879045168558
+          },
+          {
+            "bce": 0.042567205925782524,
+            "soft_dice": 0.5065889954566956,
+            "total": 0.18177374949057898
+          },
+          {
+            "bce": 0.04789587358633677,
+            "soft_dice": 0.525719940662384,
+            "total": 0.1912431021531423
+          }
+        ],
+        "fitted_state_hash": "b8ef93a69d1250a89f5f0d8b8767b71d3d23b965db9531205dde3eb10bac99e4",
+        "group": "T24",
+        "held_out": [
+          "T26"
+        ],
+        "seed": 1547273344,
+        "train": [
+          "T39",
+          "T11",
+          "T46"
+        ],
+        "updates": 180,
+        "worker_seconds": 928.3208116000751
+      },
+      "T28": {
+        "action": "fit",
+        "cpu_seconds": 3594.1875,
+        "epochs": [
+          {
+            "bce": 0.4357777511080106,
+            "soft_dice": 0.970424234867096,
+            "total": 0.5961717069149017
+          },
+          {
+            "bce": 0.09048949927091599,
+            "soft_dice": 0.9893252452214559,
+            "total": 0.36014023423194885
+          },
+          {
+            "bce": 0.09110532452662785,
+            "soft_dice": 0.9905046621958414,
+            "total": 0.3609251280625661
+          },
+          {
+            "bce": 0.08614266415437062,
+            "soft_dice": 0.9826786518096924,
+            "total": 0.355103462934494
+          },
+          {
+            "bce": 0.08436556905508041,
+            "soft_dice": 0.9809008240699768,
+            "total": 0.35332616170247394
+          },
+          {
+            "bce": 0.08303636064132054,
+            "soft_dice": 0.9789867599805196,
+            "total": 0.35182149211565655
+          },
+          {
+            "bce": 0.0786348208785057,
+            "soft_dice": 0.9730986952781677,
+            "total": 0.346973995367686
+          },
+          {
+            "bce": 0.07516597211360931,
+            "soft_dice": 0.962348202864329,
+            "total": 0.341320663690567
+          },
+          {
+            "bce": 0.07596404229601224,
+            "soft_dice": 0.9605029622713724,
+            "total": 0.34132572015126544
+          },
+          {
+            "bce": 0.07658982525269191,
+            "soft_dice": 0.9476943413416544,
+            "total": 0.3379211922486623
+          },
+          {
+            "bce": 0.07464297612508138,
+            "soft_dice": 0.9576559265454611,
+            "total": 0.3395468791325887
+          },
+          {
+            "bce": 0.0778511439760526,
+            "soft_dice": 0.9327832659085592,
+            "total": 0.3343307872613271
+          },
+          {
+            "bce": 0.06718577196200688,
+            "soft_dice": 0.9389262398084005,
+            "total": 0.3287079334259033
+          },
+          {
+            "bce": 0.06867401177684467,
+            "soft_dice": 0.9219424923261007,
+            "total": 0.3246545692284902
+          },
+          {
+            "bce": 0.07185581574837367,
+            "soft_dice": 0.9021209677060446,
+            "total": 0.32093536853790283
+          },
+          {
+            "bce": 0.06537964815894763,
+            "soft_dice": 0.895082692305247,
+            "total": 0.31429057319959003
+          },
+          {
+            "bce": 0.06851888199647267,
+            "soft_dice": 0.8719691832860311,
+            "total": 0.309553990761439
+          },
+          {
+            "bce": 0.06588466217120488,
+            "soft_dice": 0.857887844244639,
+            "total": 0.3034856418768565
+          },
+          {
+            "bce": 0.07911776378750801,
+            "soft_dice": 0.8302449981371561,
+            "total": 0.3044559458891551
+          },
+          {
+            "bce": 0.06085591266552607,
+            "soft_dice": 0.8227156201998392,
+            "total": 0.28941382964452106
+          },
+          {
+            "bce": 0.07373332853118579,
+            "soft_dice": 0.803695023059845,
+            "total": 0.2927218476931254
+          },
+          {
+            "bce": 0.06699955339233081,
+            "soft_dice": 0.8164201378822327,
+            "total": 0.2918257415294647
+          },
+          {
+            "bce": 0.05841537316640218,
+            "soft_dice": 0.7853188117345175,
+            "total": 0.276486411690712
+          },
+          {
+            "bce": 0.06012945994734764,
+            "soft_dice": 0.7552055517832438,
+            "total": 0.268652285138766
+          },
+          {
+            "bce": 0.06586797038714091,
+            "soft_dice": 0.7240175207455953,
+            "total": 0.2633128414551417
+          },
+          {
+            "bce": 0.07018993174036343,
+            "soft_dice": 0.7718166708946228,
+            "total": 0.2806779642899831
+          },
+          {
+            "bce": 0.09486453359325726,
+            "soft_dice": 0.8684197664260864,
+            "total": 0.3269311189651489
+          },
+          {
+            "bce": 0.07295641799767812,
+            "soft_dice": 0.7918813228607178,
+            "total": 0.2886339028676351
+          },
+          {
+            "bce": 0.06467448671658833,
+            "soft_dice": 0.8211897810300192,
+            "total": 0.2916290958722432
+          },
+          {
+            "bce": 0.06949155156811078,
+            "soft_dice": 0.7621252735455831,
+            "total": 0.2772816816965739
+          },
+          {
+            "bce": 0.06239550312360128,
+            "soft_dice": 0.7382901906967163,
+            "total": 0.26516391336917877
+          },
+          {
+            "bce": 0.0681954820950826,
+            "soft_dice": 0.7635146379470825,
+            "total": 0.27679123481114704
+          },
+          {
+            "bce": 0.05923026924331983,
+            "soft_dice": 0.7698601484298706,
+            "total": 0.2724192390839259
+          },
+          {
+            "bce": 0.06464580943187077,
+            "soft_dice": 0.7521207729975382,
+            "total": 0.2708883086840312
+          },
+          {
+            "bce": 0.07175196955601375,
+            "soft_dice": 0.7361361583073934,
+            "total": 0.2710672269264857
+          },
+          {
+            "bce": 0.06726980209350586,
+            "soft_dice": 0.7459989587465922,
+            "total": 0.270888552069664
+          },
+          {
+            "bce": 0.06239626929163933,
+            "soft_dice": 0.7620257337888082,
+            "total": 0.2722851137320201
+          },
+          {
+            "bce": 0.06708544492721558,
+            "soft_dice": 0.7636163632074991,
+            "total": 0.27604474623998004
+          },
+          {
+            "bce": 0.05310153837005297,
+            "soft_dice": 0.7154858311017355,
+            "total": 0.25181683401266736
+          },
+          {
+            "bce": 0.05332562451561292,
+            "soft_dice": 0.7108152906099955,
+            "total": 0.25057252248128253
+          },
+          {
+            "bce": 0.0570494569838047,
+            "soft_dice": 0.6794285972913107,
+            "total": 0.24376320838928223
+          },
+          {
+            "bce": 0.06236286833882332,
+            "soft_dice": 0.6725059549013773,
+            "total": 0.24540579815705618
+          },
+          {
+            "bce": 0.056394110123316445,
+            "soft_dice": 0.6961870988210043,
+            "total": 0.24833200871944427
+          },
+          {
+            "bce": 0.049694144477446876,
+            "soft_dice": 0.6477298537890116,
+            "total": 0.22910486161708832
+          },
+          {
+            "bce": 0.050214480608701706,
+            "soft_dice": 0.6539145112037659,
+            "total": 0.23132449885209402
+          },
+          {
+            "bce": 0.04726027945677439,
+            "soft_dice": 0.6138646403948466,
+            "total": 0.21724159022172293
+          },
+          {
+            "bce": 0.05778040488560995,
+            "soft_dice": 0.6130597392717997,
+            "total": 0.22436420619487762
+          },
+          {
+            "bce": 0.059732068330049515,
+            "soft_dice": 0.6084012190500895,
+            "total": 0.22433282434940338
+          },
+          {
+            "bce": 0.04342040543754896,
+            "soft_dice": 0.5998723904291788,
+            "total": 0.21035601198673248
+          },
+          {
+            "bce": 0.05341319118936857,
+            "soft_dice": 0.6266266306241354,
+            "total": 0.22537723183631897
+          },
+          {
+            "bce": 0.06533366069197655,
+            "soft_dice": 0.6085045337677002,
+            "total": 0.2282849301894506
+          },
+          {
+            "bce": 0.05104387427369753,
+            "soft_dice": 0.6180332899093628,
+            "total": 0.2211407075325648
+          },
+          {
+            "bce": 0.04256261885166168,
+            "soft_dice": 0.6325454711914062,
+            "total": 0.2195574790239334
+          },
+          {
+            "bce": 0.046879311402638756,
+            "soft_dice": 0.5877000292142233,
+            "total": 0.20912552873293558
+          },
+          {
+            "bce": 0.057627785950899124,
+            "soft_dice": 0.6101176937421163,
+            "total": 0.2233747641245524
+          },
+          {
+            "bce": 0.06008397415280342,
+            "soft_dice": 0.6041191021601359,
+            "total": 0.22329452137152353
+          },
+          {
+            "bce": 0.0453038215637207,
+            "soft_dice": 0.6125236948331197,
+            "total": 0.21546978751818338
+          },
+          {
+            "bce": 0.043247953057289124,
+            "soft_dice": 0.6079272429148356,
+            "total": 0.2126517395178477
+          },
+          {
+            "bce": 0.048560681442419686,
+            "soft_dice": 0.596086323261261,
+            "total": 0.21281838417053223
+          },
+          {
+            "bce": 0.043322412918011345,
+            "soft_dice": 0.569579025109609,
+            "total": 0.2011994073788325
+          }
+        ],
+        "fitted_state_hash": "0a15ba09a3a5434a45ac5b230ee5570631ea5fa5ba2e4edfc1e6d3602e76ee2a",
+        "group": "T28",
+        "held_out": [
+          "T28"
+        ],
+        "seed": 1193940678,
+        "train": [
+          "T46",
+          "T17",
+          "T39"
+        ],
+        "updates": 180,
+        "worker_seconds": 922.6789859000128
+      },
+      "T32": {
+        "action": "fit",
+        "cpu_seconds": 3280.578125,
+        "epochs": [
+          {
+            "bce": 0.33871682981650036,
+            "soft_dice": 0.9485360781351725,
+            "total": 0.5216626127560934
+          },
+          {
+            "bce": 0.16124951839447021,
+            "soft_dice": 0.9899322589238485,
+            "total": 0.40985435247421265
+          },
+          {
+            "bce": 0.13256573180357614,
+            "soft_dice": 0.9717428684234619,
+            "total": 0.38431888818740845
+          },
+          {
+            "bce": 0.13417152563730875,
+            "soft_dice": 0.9573467572530111,
+            "total": 0.3811241090297699
+          },
+          {
+            "bce": 0.13332106421391168,
+            "soft_dice": 0.9718462427457174,
+            "total": 0.38487863540649414
+          },
+          {
+            "bce": 0.12795369078715643,
+            "soft_dice": 0.9417468110720316,
+            "total": 0.3720916410287221
+          },
+          {
+            "bce": 0.11496475835641225,
+            "soft_dice": 0.9300007025400797,
+            "total": 0.3594755530357361
+          },
+          {
+            "bce": 0.11285469929377238,
+            "soft_dice": 0.9292917251586914,
+            "total": 0.35778580109278363
+          },
+          {
+            "bce": 0.13094390432039896,
+            "soft_dice": 0.8837934136390686,
+            "total": 0.35679876804351807
+          },
+          {
+            "bce": 0.10895561923583348,
+            "soft_dice": 0.8871978322664896,
+            "total": 0.3424282968044281
+          },
+          {
+            "bce": 0.10093335062265396,
+            "soft_dice": 0.9064552783966064,
+            "total": 0.3425899346669515
+          },
+          {
+            "bce": 0.11165244380633037,
+            "soft_dice": 0.8541132013003031,
+            "total": 0.33439068992932636
+          },
+          {
+            "bce": 0.10329515486955643,
+            "soft_dice": 0.8443932135899862,
+            "total": 0.32562458515167236
+          },
+          {
+            "bce": 0.0916887844602267,
+            "soft_dice": 0.8431642651557922,
+            "total": 0.3171314299106598
+          },
+          {
+            "bce": 0.1016233613093694,
+            "soft_dice": 0.8240474263827006,
+            "total": 0.3183505932490031
+          },
+          {
+            "bce": 0.10011460383733113,
+            "soft_dice": 0.8145959774653116,
+            "total": 0.31445903579394024
+          },
+          {
+            "bce": 0.10115323960781097,
+            "soft_dice": 0.7678000529607137,
+            "total": 0.30114729205767315
+          },
+          {
+            "bce": 0.09647956242163976,
+            "soft_dice": 0.7686234712600708,
+            "total": 0.2981227437655131
+          },
+          {
+            "bce": 0.09268572678168614,
+            "soft_dice": 0.7505686084429423,
+            "total": 0.29005059599876404
+          },
+          {
+            "bce": 0.08559223016103108,
+            "soft_dice": 0.7617142001787821,
+            "total": 0.28842883308728534
+          },
+          {
+            "bce": 0.09267531335353851,
+            "soft_dice": 0.7101569970448812,
+            "total": 0.27791981895764667
+          },
+          {
+            "bce": 0.0881000484029452,
+            "soft_dice": 0.6961135864257812,
+            "total": 0.2705041170120239
+          },
+          {
+            "bce": 0.08759659777084987,
+            "soft_dice": 0.6624786456425985,
+            "total": 0.26006122430165607
+          },
+          {
+            "bce": 0.08746970941623051,
+            "soft_dice": 0.6991899808247884,
+            "total": 0.27098579208056134
+          },
+          {
+            "bce": 0.08893837283054988,
+            "soft_dice": 0.6763013998667399,
+            "total": 0.26514728864034015
+          },
+          {
+            "bce": 0.08064253876606624,
+            "soft_dice": 0.6848998864491781,
+            "total": 0.2619197467962901
+          },
+          {
+            "bce": 0.08937188982963562,
+            "soft_dice": 0.627891739209493,
+            "total": 0.250927855571111
+          },
+          {
+            "bce": 0.0794878900051117,
+            "soft_dice": 0.6509319742520651,
+            "total": 0.2509211152791977
+          },
+          {
+            "bce": 0.08727619051933289,
+            "soft_dice": 0.6399783889452616,
+            "total": 0.2530868550141652
+          },
+          {
+            "bce": 0.08652169505755107,
+            "soft_dice": 0.6823733647664388,
+            "total": 0.2652771969636281
+          },
+          {
+            "bce": 0.09222827603419621,
+            "soft_dice": 0.6784495313962301,
+            "total": 0.26809465885162354
+          },
+          {
+            "bce": 0.08147535969813664,
+            "soft_dice": 0.635844886302948,
+            "total": 0.24778621892134348
+          },
+          {
+            "bce": 0.0731913298368454,
+            "soft_dice": 0.6518612504005432,
+            "total": 0.24679230650266012
+          },
+          {
+            "bce": 0.08799517899751663,
+            "soft_dice": 0.6347080071767172,
+            "total": 0.25200903912385303
+          },
+          {
+            "bce": 0.08808172245820363,
+            "soft_dice": 0.606829305489858,
+            "total": 0.2437059978644053
+          },
+          {
+            "bce": 0.0740588108698527,
+            "soft_dice": 0.6042533914248148,
+            "total": 0.23311719298362732
+          },
+          {
+            "bce": 0.09009426832199097,
+            "soft_dice": 0.5928743680318197,
+            "total": 0.2409283071756363
+          },
+          {
+            "bce": 0.0700095718105634,
+            "soft_dice": 0.5566765467325846,
+            "total": 0.21600967148939768
+          },
+          {
+            "bce": 0.07228750735521317,
+            "soft_dice": 0.6332069834073385,
+            "total": 0.24056335786978403
+          },
+          {
+            "bce": 0.08921476205190022,
+            "soft_dice": 0.5856239795684814,
+            "total": 0.2381375382343928
+          },
+          {
+            "bce": 0.0690810816983382,
+            "soft_dice": 0.5826175411542257,
+            "total": 0.2231420228878657
+          },
+          {
+            "bce": 0.07671642179290454,
+            "soft_dice": 0.5861107508341471,
+            "total": 0.22953472038110098
+          },
+          {
+            "bce": 0.08689410984516144,
+            "soft_dice": 0.6095863580703735,
+            "total": 0.24370179573694864
+          },
+          {
+            "bce": 0.06764234354098637,
+            "soft_dice": 0.5482727487881979,
+            "total": 0.21183147033055624
+          },
+          {
+            "bce": 0.07650805016358693,
+            "soft_dice": 0.5827672878901163,
+            "total": 0.22838582595189413
+          },
+          {
+            "bce": 0.06763872504234314,
+            "soft_dice": 0.535588284333547,
+            "total": 0.20802359779675803
+          },
+          {
+            "bce": 0.06857455025116603,
+            "soft_dice": 0.5471017162005106,
+            "total": 0.21213270723819733
+          },
+          {
+            "bce": 0.06002272665500641,
+            "soft_dice": 0.5141769647598267,
+            "total": 0.19626900553703308
+          },
+          {
+            "bce": 0.06781045223275821,
+            "soft_dice": 0.5181403954823812,
+            "total": 0.20290944476922354
+          },
+          {
+            "bce": 0.059007794906695686,
+            "soft_dice": 0.4997841715812683,
+            "total": 0.19124071300029755
+          },
+          {
+            "bce": 0.06425880268216133,
+            "soft_dice": 0.5182473063468933,
+            "total": 0.2004553625981013
+          },
+          {
+            "bce": 0.0661541000008583,
+            "soft_dice": 0.4619806210199992,
+            "total": 0.18490206201871237
+          },
+          {
+            "bce": 0.05819443240761757,
+            "soft_dice": 0.4844595392545064,
+            "total": 0.18607397377490997
+          },
+          {
+            "bce": 0.07440154006083806,
+            "soft_dice": 0.5497690836588541,
+            "total": 0.2170118143161138
+          },
+          {
+            "bce": 0.09474689016739528,
+            "soft_dice": 0.5541272759437561,
+            "total": 0.2325610121091207
+          },
+          {
+            "bce": 0.07280812909205754,
+            "soft_dice": 0.5424322485923767,
+            "total": 0.2136953721443812
+          },
+          {
+            "bce": 0.054007443288962044,
+            "soft_dice": 0.5160656770070394,
+            "total": 0.1926249216000239
+          },
+          {
+            "bce": 0.050225658963123955,
+            "soft_dice": 0.5216933886210123,
+            "total": 0.19166598717371622
+          },
+          {
+            "bce": 0.06065273036559423,
+            "soft_dice": 0.4882080356280009,
+            "total": 0.1889193207025528
+          },
+          {
+            "bce": 0.06781844546397527,
+            "soft_dice": 0.49260155359903973,
+            "total": 0.19525338212649027
+          }
+        ],
+        "fitted_state_hash": "8c34224724cf0a2029731c73bd670a7474b1d5c1c9a09dd2040f3758ced25c88",
+        "group": "T32",
+        "held_out": [
+          "T38",
+          "T39"
+        ],
+        "seed": 2413654365,
+        "train": [
+          "T28",
+          "T26",
+          "T11"
+        ],
+        "updates": 180,
+        "worker_seconds": 845.9492396999995
+      },
+      "T40": {
+        "action": "fit",
+        "cpu_seconds": 3401.5625,
+        "epochs": [
+          {
+            "bce": 0.33655544618765515,
+            "soft_dice": 0.9706724087397257,
+            "total": 0.5267905493577322
+          },
+          {
+            "bce": 0.1282349812487761,
+            "soft_dice": 0.9963202277819315,
+            "total": 0.38866057991981506
+          },
+          {
+            "bce": 0.09697914744416873,
+            "soft_dice": 0.9841301242510477,
+            "total": 0.36312445998191833
+          },
+          {
+            "bce": 0.10140721996625264,
+            "soft_dice": 0.9742257793744405,
+            "total": 0.36325278878211975
+          },
+          {
+            "bce": 0.09832324956854184,
+            "soft_dice": 0.9865316152572632,
+            "total": 0.364785760641098
+          },
+          {
+            "bce": 0.0910601516564687,
+            "soft_dice": 0.9701123436292013,
+            "total": 0.3547758261362712
+          },
+          {
+            "bce": 0.08821805318196614,
+            "soft_dice": 0.965334395567576,
+            "total": 0.3513529698053996
+          },
+          {
+            "bce": 0.08405488977829616,
+            "soft_dice": 0.949646790822347,
+            "total": 0.3437324861685435
+          },
+          {
+            "bce": 0.08545173704624176,
+            "soft_dice": 0.95494544506073,
+            "total": 0.3462998569011688
+          },
+          {
+            "bce": 0.07529716442028682,
+            "soft_dice": 0.9373781482378641,
+            "total": 0.3339214622974396
+          },
+          {
+            "bce": 0.08313059061765671,
+            "soft_dice": 0.9372040430704752,
+            "total": 0.33935263752937317
+          },
+          {
+            "bce": 0.07474325969815254,
+            "soft_dice": 0.9166167378425598,
+            "total": 0.32730530699094135
+          },
+          {
+            "bce": 0.0672985389828682,
+            "soft_dice": 0.9095397194226583,
+            "total": 0.31997090578079224
+          },
+          {
+            "bce": 0.07858078926801682,
+            "soft_dice": 0.8804596265157064,
+            "total": 0.3191444476445516
+          },
+          {
+            "bce": 0.08661845078070958,
+            "soft_dice": 0.9161323308944702,
+            "total": 0.3354726235071818
+          },
+          {
+            "bce": 0.07139536738395691,
+            "soft_dice": 0.8577010830243429,
+            "total": 0.307287077109019
+          },
+          {
+            "bce": 0.07988968243201573,
+            "soft_dice": 0.8459430932998657,
+            "total": 0.3097057243188222
+          },
+          {
+            "bce": 0.0771980732679367,
+            "soft_dice": 0.8427881002426147,
+            "total": 0.3068750997384389
+          },
+          {
+            "bce": 0.07595469802618027,
+            "soft_dice": 0.8393507599830627,
+            "total": 0.3049735228220622
+          },
+          {
+            "bce": 0.08911892026662827,
+            "soft_dice": 0.8434003988901774,
+            "total": 0.31540338198343915
+          },
+          {
+            "bce": 0.07329022015134494,
+            "soft_dice": 0.8450322151184082,
+            "total": 0.30481282869974774
+          },
+          {
+            "bce": 0.0797179142634074,
+            "soft_dice": 0.8330224355061849,
+            "total": 0.3057092825571696
+          },
+          {
+            "bce": 0.07485883682966232,
+            "soft_dice": 0.8045531511306763,
+            "total": 0.2937671442826589
+          },
+          {
+            "bce": 0.06384434054295222,
+            "soft_dice": 0.817473034063975,
+            "total": 0.2899329562981923
+          },
+          {
+            "bce": 0.06344197938839595,
+            "soft_dice": 0.7728605270385742,
+            "total": 0.27626755833625793
+          },
+          {
+            "bce": 0.0736519421140353,
+            "soft_dice": 0.769155224164327,
+            "total": 0.28230294585227966
+          },
+          {
+            "bce": 0.06698076923688252,
+            "soft_dice": 0.736894448598226,
+            "total": 0.26795488099257153
+          },
+          {
+            "bce": 0.05909905334313711,
+            "soft_dice": 0.746303379535675,
+            "total": 0.26526035865147907
+          },
+          {
+            "bce": 0.06320881843566895,
+            "soft_dice": 0.7312829295794169,
+            "total": 0.26363105575243634
+          },
+          {
+            "bce": 0.07336382567882538,
+            "soft_dice": 0.7046622435251871,
+            "total": 0.26275335748990375
+          },
+          {
+            "bce": 0.06581862891713779,
+            "soft_dice": 0.7001765767733256,
+            "total": 0.256126011411349
+          },
+          {
+            "bce": 0.061227019876241684,
+            "soft_dice": 0.6975487073262533,
+            "total": 0.25212352971235913
+          },
+          {
+            "bce": 0.05879154056310654,
+            "soft_dice": 0.6897100607554117,
+            "total": 0.2480671008427938
+          },
+          {
+            "bce": 0.06435143202543259,
+            "soft_dice": 0.7020573616027832,
+            "total": 0.2556632111469905
+          },
+          {
+            "bce": 0.06016551827390989,
+            "soft_dice": 0.7005136211713155,
+            "total": 0.2522699584563573
+          },
+          {
+            "bce": 0.07437368233998616,
+            "soft_dice": 0.7014637986818949,
+            "total": 0.262500728170077
+          },
+          {
+            "bce": 0.05503229424357414,
+            "soft_dice": 0.6886667410532633,
+            "total": 0.24512264132499695
+          },
+          {
+            "bce": 0.06430776541431744,
+            "soft_dice": 0.661158819993337,
+            "total": 0.24336308240890503
+          },
+          {
+            "bce": 0.06685188164313634,
+            "soft_dice": 0.6547419428825378,
+            "total": 0.2432189087073008
+          },
+          {
+            "bce": 0.06531322126587231,
+            "soft_dice": 0.7115626533826193,
+            "total": 0.25918805599212646
+          },
+          {
+            "bce": 0.0697049784163634,
+            "soft_dice": 0.7222465872764587,
+            "total": 0.26546746492385864
+          },
+          {
+            "bce": 0.06635406985878944,
+            "soft_dice": 0.7333214282989502,
+            "total": 0.26644428571065265
+          },
+          {
+            "bce": 0.06447934980193774,
+            "soft_dice": 0.7081288894017538,
+            "total": 0.2575742204984029
+          },
+          {
+            "bce": 0.06035636489590009,
+            "soft_dice": 0.6712967753410339,
+            "total": 0.24363849560419717
+          },
+          {
+            "bce": 0.05578507483005524,
+            "soft_dice": 0.6231188972791036,
+            "total": 0.22598522901535034
+          },
+          {
+            "bce": 0.06264495228727658,
+            "soft_dice": 0.665673037370046,
+            "total": 0.24355338017145792
+          },
+          {
+            "bce": 0.06380526100595792,
+            "soft_dice": 0.6258447368939718,
+            "total": 0.23241710662841797
+          },
+          {
+            "bce": 0.06244052201509476,
+            "soft_dice": 0.637101948261261,
+            "total": 0.23483896255493164
+          },
+          {
+            "bce": 0.05670329431692759,
+            "soft_dice": 0.6620621879895529,
+            "total": 0.23831097284952799
+          },
+          {
+            "bce": 0.051116976886987686,
+            "soft_dice": 0.592555046081543,
+            "total": 0.21354840695858002
+          },
+          {
+            "bce": 0.04819827030102412,
+            "soft_dice": 0.6177202661832174,
+            "total": 0.21905487775802612
+          },
+          {
+            "bce": 0.05358973890542984,
+            "soft_dice": 0.5803314646085104,
+            "total": 0.21161226431528726
+          },
+          {
+            "bce": 0.046503420919179916,
+            "soft_dice": 0.5677891373634338,
+            "total": 0.20288914442062378
+          },
+          {
+            "bce": 0.05552643910050392,
+            "soft_dice": 0.5784953236579895,
+            "total": 0.21241712073485056
+          },
+          {
+            "bce": 0.04431940242648125,
+            "soft_dice": 0.5519971251487732,
+            "total": 0.19662272930145264
+          },
+          {
+            "bce": 0.06393138567606609,
+            "soft_dice": 0.559450626373291,
+            "total": 0.21258715788523355
+          },
+          {
+            "bce": 0.047273822128772736,
+            "soft_dice": 0.531668484210968,
+            "total": 0.19259222596883774
+          },
+          {
+            "bce": 0.041052401065826416,
+            "soft_dice": 0.4986767570177714,
+            "total": 0.1783397098382314
+          },
+          {
+            "bce": 0.04444045511384805,
+            "soft_dice": 0.544721245765686,
+            "total": 0.1945246954758962
+          },
+          {
+            "bce": 0.05594328915079435,
+            "soft_dice": 0.5419540405273438,
+            "total": 0.2017465184132258
+          }
+        ],
+        "fitted_state_hash": "8da13482aa8704ed278d27e3e6e376f876460db5a5baf396ed8e9507bc13dd52",
+        "group": "T40",
+        "held_out": [
+          "T44",
+          "T46"
+        ],
+        "seed": 396704896,
+        "train": [
+          "T11",
+          "T38",
+          "T26"
+        ],
+        "updates": 180,
+        "worker_seconds": 868.8347715000018
+      }
+    }
+  }
+}

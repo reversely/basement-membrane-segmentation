@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "scope": "development",
+  "source": "fusion",
+  "blocks": [6, 9],
+  "admit": {
+    "draws": 2,
+    "native": ["gate", "middle", "late"],
+    "matched": ["middle"]
+  },
+  "primary": "adjacent",
+  "reference": "middle",
+  "control": "uniform",
+  "arms": ["middle", "late", "adjacent", "uniform", "shuffled"],
+  "required": ["middle", "late", "uniform", "shuffled"],
+  "matched": ["uniform"],
+  "max_fits": 16,
+  "limits": {
+    "max_cpu_hours": 16,
+    "max_seconds": 14400,
+    "max_gb": 18,
+    "max_attempts": 2
+  },
+  "review": {
+    "turns": 6,
+    "attempts_per_review": 2,
+    "max_output_tokens": 2700,
+    "max_input_tokens": 20800,
+    "max_response_chars": 11000,
+    "turn_seconds": 180,
+    "output_tokens": 16200,
+    "input_tokens": 124800,
+    "max_seconds": 43200,
+    "searches": 2,
+    "hits_per_search": 6
+  }
+}

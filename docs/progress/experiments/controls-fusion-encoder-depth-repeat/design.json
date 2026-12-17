@@ -1,0 +1,44 @@
+{
+  "operator": "secondary-fusion",
+  "proposal": "controls-fusion-encoder-depth-repeat",
+  "reviewed": "encoder-depth-repeat",
+  "source_trial": "fusion-encoder-depth-repeat",
+  "cycle": "model-investigations",
+  "area": "representation",
+  "search": "T28",
+  "study": "inner01",
+  "parent": "W+E",
+  "seed_offset": 10000,
+  "policy": "03f15f57f5cfaae57b6e23eaef3a39b8592306db9c23644596b41840ec6a0123",
+  "assignment": "4500eae5226bb0a272892cc998b541e017a18cbe7b9804ad239952c253136d21",
+  "primary": "adjacent",
+  "reference": "middle",
+  "control": "uniform",
+  "arms": [
+    "middle",
+    "late",
+    "adjacent",
+    "uniform",
+    "shuffled"
+  ],
+  "required": [
+    "middle",
+    "late",
+    "uniform",
+    "shuffled"
+  ],
+  "matched": [
+    "uniform"
+  ],
+  "region": "T40",
+  "fields": [
+    "T44"
+  ],
+  "limits": {
+    "max_cpu_hours": 16,
+    "max_seconds": 14400,
+    "max_gb": 18,
+    "max_attempts": 2,
+    "max_fits": 8
+  }
+}

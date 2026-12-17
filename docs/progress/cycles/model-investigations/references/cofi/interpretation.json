@@ -1,0 +1,27 @@
+{
+  "response_digest": "0c495d0804c34433a082a22da90ca645a05cbf785ca91c3eb71f0beafae0746b",
+  "turn": "f673ae90367d92e554780bb14b7dff99c5a353202730d95ede50b26655ebda17",
+  "usage": {
+    "input_tokens": 15980,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 590,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T13:20:18.070802+00:00",
+  "registration": "e83361dc6424df6a51d5e882367cd9ff7bec9c377bab5836dcc15b52496ca3ca",
+  "outcome": "eb3c54a7bded3a4aa2fea3785e5044996f4b17b848856b3c67b54410c74600d3",
+  "packet": "c4027eb56eacd00dbf0418e7c3607cce3f028753fa904e92ba26a11944df83ff",
+  "hypotheses": {
+    "stage": "recognition",
+    "finding": "Reject promotion. The registered continuity prediction passed directionally, but both Dice safeguards failed. Protected minus source shortened the mean longest omission by 64.6 nm while reducing Dice by 0.0020. Against unpruned decoding, Dice fell by 0.0801 and omissions lengthened by 1478.6 nm.\n\nAll six native stages underperformed the common archive reference (Dice 0.4359). Dice and signed differences from archive were coarse 0.1117 (−0.3242), area 0.1113 (−0.3246), extent 0.0473 (−0.3886), unpruned 0.1510 (−0.2849), source 0.0729 (−0.3630) and protected 0.0709 (−0.3650).\n\nProtected minus coarse, area and extent changed mean longest omissions by +334.9, +304.9 and −659.8 nm respectively. Against the prior tanh model, protected lost 0.3870 Dice and added 2427.6 nm. Against archive, it added 2444.7 nm. Both references outperformed protection on Dice and continuity in every group.",
+    "mechanism": "The proposed negative-sampling mechanism lacks support. Only one source negative occupied rejected foreground, and none occupied rejected annotated foreground. The sole improving group drove the mean continuity gain, shortening omissions by 383.1 nm despite no source negative on rejected annotated foreground. Two groups worsened and two were unchanged. Changes in sampled negative locations remain a competing explanation.\n\nInitial recognition is the strongest bottleneck. Coarse recall was only 0.1032. Area filtering changed little, while extent filtering reduced recall to 0.0285 and eliminated all positive prompts in three fields. Unpruned decoding recovered recall to 0.4271 but precision remained 0.1006.",
+    "counterexample": "In one field, extent filtering removed every remaining annotated proposal. Both filtered decoders reached no annotated sites, while unpruned decoding reached 2737. Elsewhere, all 64 retained sites were lost during decoding, showing that retention alone cannot guarantee recovery.",
+    "risk": "One support draw cannot establish sensitivity to training-image selection or distinguish stable transfer failure from an unfavorable draw. Previously studied fields provide exploratory evidence only. Undefined extent precision limits comparison. The directional continuity result is fragile and does not establish causation.",
+    "question": "Does improving coarse recognition through scale-aware training across repeated support draws recover thin membrane coverage and improve final continuity without sacrificing Dice? Hold prompting and decoding fixed and retain an unpruned control.",
+    "queries": [
+      "few-shot transmission electron microscopy thin membrane segmentation multiscale feature learning foreground recall",
+      "electron microscopy membrane segmentation cross-dataset generalization failure scale variation limited annotations"
+    ]
+  }
+}

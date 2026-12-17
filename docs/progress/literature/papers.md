@@ -1,6 +1,6 @@
 # Reviewed papers by area
 
-61 Valency searches returned 537 records and 395 distinct source IDs. The workers retained 115 distinct IDs for 130 readings across areas. These counts use source IDs, so two versions of a study need separate screening.
+65 Valency searches returned 561 records and 404 distinct source IDs. The workers retained 119 distinct IDs for 137 readings across areas. These counts use source IDs, so two versions of a study need separate screening.
 
 Dates refer to the first availability reported by Valency. Month and year precision are preserved. These readings cover the abstracts. Follow the linked titles for the primary sources.
 
@@ -10,7 +10,7 @@ Dates refer to the first availability reported by Valency. Month and year precis
 
 Does reading a middle transformer block help the same classifier follow membrane bends better than reading late or final tokens?
 
-The strongest counterevidence is that shuffled gating consistently beat contrast gating, uniform fusion nearly tied it, and adjacent-depth fusion won Dice while losing profile fidelity. T44 consistently favored adjacent depth on Dice and T46 reversed. Increased recall also accompanied worse profile error against the middle block. Geometry could reinforce coherent unrelated texture or bridge genuine gaps. Neural EM results cannot establish lung-specific scales, acceptable displacement or effect sizes. Incomplete drawings cannot distinguish unmarked anatomy from false positives.
+At T32, gated 6 + 9 loses 0.0220 and 0.0413 Dice against gated 6 + 12 despite increased recall. T46 reverses direction between draws. The prior gate also retained structural advantages. Training-recall matching leaves validation recall differences. Reused images and uncertain unmarked anatomy limit generalization.
 
 [Review](representation/README.md) · [Queries](representation/queries.json) · [All screening decisions](representation/screening.json)
 
@@ -134,6 +134,18 @@ Lin and colleagues selected and fused transformer features for semantic segmenta
 
 [arxiv 2305.01279v1](representation/searches/dense-layer-probes.json) · [Compare frozen blocks 6, 9 and 12 with a matched linear head](agenda.md#encoder-depth)
 
+<a id="representation-2305-02569v1"></a>
+
+### Yuxiang An et al. · 2023-05-04 · preprint posted
+
+[Unsupervised Domain Adaptation for Neuron Membrane Segmentation based on Structural Features](https://arxiv.org/abs/2305.02569v1)
+
+Screened for the block 6 and 9 follow-up. Structural feature weighting addresses neuronal EM membrane segmentation, providing indirect support for structure-sensitive weighting. Super-resolution and domain adaptation complicate attribution.
+
+**Transfer limit** · At T32, gated 6 + 9 loses 0.0220 and 0.0413 Dice against gated 6 + 12 despite increased recall. T46 reverses direction between draws. The prior gate also retained structural advantages. Training-recall matching leaves validation recall differences. Reused images and uncertain unmarked anatomy limit generalization.
+
+[arxiv 2305.02569v1](../cycles/model-investigations/fusion-controls/encoder-depth-repeat/search-1.json) · [Also reviewed in prompting](#prompting-2305-02569v1) · [Also reviewed in robustness](#robustness-2305-02569v1)
+
 <a id="representation-37505461"></a>
 
 ### Shi, Ruohua et al. · 2023-08-01 · journal issue
@@ -181,6 +193,18 @@ Screened for the overlap-middle follow-up. Foreground and background skeleton er
 **Transfer limit** · Matching training recall tests whether the advantage survives a common training operating point. It cannot fully separate calibration from ranking because validation recall may drift and one operating point cannot establish ranking dominance. Equal-area R, F and P remain invariant under threshold changes alone. These five regions provide no independent validation.
 
 [arxiv 2404.18539v2](../cycles/model-investigations/continuations/five-encoder-depth/search-2.json) · [Training proposal · overlap-middle](agenda.md#method-five-encoder-depth) · [Also reviewed in classifier](#classifier-2404-18539v2) · [Also reviewed in morphology](#morphology-2404-18539v2)
+
+<a id="representation-2509-20280v2"></a>
+
+### Dayu Tan et al. · 2025-09-24 · preprint posted
+
+[HiPerformer: A High-Performance Global-Local Segmentation Model with Modular Hierarchical Fusion Strategy](https://arxiv.org/abs/2509.20280v2)
+
+Screened for the block 6 and 9 follow-up. The excerpt explicitly motivates dynamic layer-wise fusion against simple addition and concatenation. It provides an indirect architectural rationale without a reported matched spatial ablation.
+
+**Transfer limit** · At T32, gated 6 + 9 loses 0.0220 and 0.0413 Dice against gated 6 + 12 despite increased recall. T46 reverses direction between draws. The prior gate also retained structural advantages. Training-recall matching leaves validation recall differences. Reused images and uncertain unmarked anatomy limit generalization.
+
+[arxiv 2509.20280v2](../cycles/model-investigations/fusion-controls/encoder-depth-repeat/search-2.json)
 
 <a id="representation-2602-08505v2"></a>
 
@@ -242,6 +266,18 @@ Screened for the overlap-middle follow-up. Topology projection addresses membran
 
 [arxiv 2609.29717v1](../cycles/model-investigations/continuations/five-encoder-depth/search-2.json)
 
+<a id="representation-41880259"></a>
+
+### Yu, Chunlin et al. · 2026-10 · journal issue
+
+[Rethinking Feature Interactions for Medical Image Segmentation: A Unified Hierarchical Aggregation Framework With Boundary Guidance.](https://pubmed.ncbi.nlm.nih.gov/41880259/)
+
+Screened for the block 6 and 9 follow-up. Dynamic fusion across adjacent encoder stages with boundary guidance directly informs the proposed mechanism and structural concern. Explicit edge supervision limits transfer.
+
+**Transfer limit** · At T32, gated 6 + 9 loses 0.0220 and 0.0413 Dice against gated 6 + 12 despite increased recall. T46 reverses direction between draws. The prior gate also retained structural advantages. Training-recall matching leaves validation recall differences. Reused images and uncertain unmarked anatomy limit generalization.
+
+[pubmed 41880259](../cycles/model-investigations/fusion-controls/encoder-depth-repeat/search-2.json)
+
 <a id="representation-2611-09133v1"></a>
 
 ### Mohammad Sarhangzadeh et al. · 2026-11-06 · preprint posted
@@ -265,6 +301,18 @@ Screened for the overlap-middle follow-up. Hierarchical experts directly motivat
 **Transfer limit** · Matching training recall tests whether the advantage survives a common training operating point. It cannot fully separate calibration from ranking because validation recall may drift and one operating point cannot establish ranking dominance. Equal-area R, F and P remain invariant under threshold changes alone. These five regions provide no independent validation.
 
 [arxiv 2611.32290v1](../cycles/model-investigations/continuations/five-encoder-depth/search-1.json)
+
+<a id="representation-39365717"></a>
+
+### Zhou, Yanfeng et al. · Undated · date basis unavailable
+
+[GobletNet: Wavelet-Based High-Frequency Fusion Network for Semantic Segmentation of Electron Microscopy Images.](https://pubmed.ncbi.nlm.nih.gov/39365717/)
+
+Screened for the block 6 and 9 follow-up. GobletNet uses attention to fuse raw and wavelet-derived features across seven EM datasets. This indirectly supports adaptive fusion, although the branches differ from adjacent encoder blocks.
+
+**Transfer limit** · At T32, gated 6 + 9 loses 0.0220 and 0.0413 Dice against gated 6 + 12 despite increased recall. T46 reverses direction between draws. The prior gate also retained structural advantages. Training-recall matching leaves validation recall differences. Reused images and uncertain unmarked anatomy limit generalization.
+
+[pubmed 39365717](../cycles/model-investigations/fusion-controls/encoder-depth-repeat/search-1.json)
 
 ## Classifier and optimization
 
@@ -344,7 +392,7 @@ Dietlmeier and colleagues interpolated VGG features for each FIB-SEM pixel, sele
 
 **Transfer limit** · Feature selection and boosting changed together. The classifiers, organelles and image formation differ from this trial.
 
-[pubmed 32863491](classifier/searches/microscopy-pixel-classifiers.json) · [Can a shallow nonlinear classifier recover more membrane from the same features?](agenda.md#nonlinear-head)
+[pubmed 32863491](classifier/searches/microscopy-pixel-classifiers.json) · [Can a shallow nonlinear classifier recover more membrane from the same features?](agenda.md#nonlinear-head) · [Also reviewed in prompting](#prompting-32863491)
 
 <a id="classifier-2101-08910v1"></a>
 
@@ -718,9 +766,45 @@ Li and colleagues studied annotation displacement in retinal vessel segmentation
 
 The nonlinear head increased the longest missed length relative to identity in all four affected groups. A CoFi-style component filter could aggravate this loss by deleting fragmented foreground proposals and making their pixels eligible for negative prompts. On identical coarse predictions, compare the original filter, bypassed filtering and filtering with rejected pixels excluded from negative sampling. Hold the decoder and sampling seeds fixed. Predict shorter omissions when rejected foreground is protected, particularly where negative prompts previously occupied missed intervals.
 
-Actual proposal fragmentation remains unknown. The drawing audit cannot establish model behavior. Missing renal weights and support selections preclude reproduction. Reusing five studied groups provides exploratory transfer evidence only, with no independent confirmation.
+The abstracts establish neither a lung benefit nor scale mismatch as the cause of failure. One previous support draw cannot distinguish unstable sampling from systematic recognition failure. Partial drawings cannot establish whole-field precision or true membrane thickness.
 
 [Review](prompting/README.md) · [Queries](../cycles/model-investigations/references/cofi/queries.json) · [All screening decisions](../cycles/model-investigations/references/cofi/review.json)
+
+<a id="prompting-32863491"></a>
+
+### Dietlmeier, Julia et al. · 2019-10-31 · electronic publication
+
+[Few-shot hypercolumn-based mitochondria segmentation in cardiac and outer hair cells in focused ion beam-scanning electron microscopy (FIB-SEM) data.](https://pubmed.ncbi.nlm.nih.gov/32863491/)
+
+Screened for the cofi-lung follow-up. Provides a concrete few-shot EM method combining spatially aligned features from multiple network depths.
+
+**Transfer limit** · The abstracts establish neither a lung benefit nor scale mismatch as the cause of failure. One previous support draw cannot distinguish unstable sampling from systematic recognition failure. Partial drawings cannot establish whole-field precision or true membrane thickness.
+
+[pubmed 32863491](../cycles/model-investigations/references/cofi/followup/search-1.json) · [Prompting · recognition](agenda.md#method-cofi-lung) · [Also reviewed in classifier](#classifier-32863491)
+
+<a id="prompting-2305-02569v1"></a>
+
+### Yuxiang An et al. · 2023-05-04 · preprint posted
+
+[Unsupervised Domain Adaptation for Neuron Membrane Segmentation based on Structural Features](https://arxiv.org/abs/2305.02569v1)
+
+Screened for the cofi-lung follow-up. Connects resolution mismatch with cross-domain EM membrane segmentation, although several adaptation components are combined.
+
+**Transfer limit** · The abstracts establish neither a lung benefit nor scale mismatch as the cause of failure. One previous support draw cannot distinguish unstable sampling from systematic recognition failure. Partial drawings cannot establish whole-field precision or true membrane thickness.
+
+[arxiv 2305.02569v1](../cycles/model-investigations/references/cofi/followup/search-2.json) · [Prompting · recognition](agenda.md#method-cofi-lung) · [Also reviewed in representation](#representation-2305-02569v1) · [Also reviewed in robustness](#robustness-2305-02569v1)
+
+<a id="prompting-2308-09917v3"></a>
+
+### Yinda Chen et al. · 2023-08-19 · preprint posted
+
+[Learning Multiscale Consistency for Self-supervised Electron Microscopy Instance Segmentation](https://arxiv.org/abs/2308.09917v3)
+
+Screened for the cofi-lung follow-up. Describes multiscale feature consistency under limited EM supervision, motivating a recognition-stage test.
+
+**Transfer limit** · The abstracts establish neither a lung benefit nor scale mismatch as the cause of failure. One previous support draw cannot distinguish unstable sampling from systematic recognition failure. Partial drawings cannot establish whole-field precision or true membrane thickness.
+
+[arxiv 2308.09917v3](../cycles/model-investigations/references/cofi/followup/search-1.json) · [Prompting · recognition](agenda.md#method-cofi-lung)
 
 <a id="prompting-2406-16271v1"></a>
 
@@ -1048,7 +1132,7 @@ An and colleagues combined structural feature weighting, resolution adjustment b
 
 **Transfer limit** · Three changes make a resolution-only effect unidentified from the abstract. Neuronal boundaries differ from lung basal lamina. Generating high-frequency structure would compromise the interpretation of a tissue profile.
 
-[arxiv 2305.02569v1](robustness/searches/tem-contrast.json) · [Separate encoder working pitch from loss of fine detail](agenda.md#encoder-pitch)
+[arxiv 2305.02569v1](robustness/searches/tem-contrast.json) · [Separate encoder working pitch from loss of fine detail](agenda.md#encoder-pitch) · [Also reviewed in representation](#representation-2305-02569v1) · [Also reviewed in prompting](#prompting-2305-02569v1)
 
 <a id="robustness-2307-03827v1"></a>
 

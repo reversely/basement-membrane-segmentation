@@ -72,6 +72,28 @@ Authorize a controlled transfer experiment. Phase 2 already established CoFi’s
 
 Protecting rejected foreground from negative sampling will shorten final longest missed lengths versus source filtering, especially where source negatives occupy missed intervals. Lower intermediate coverage can still produce better final masks.
 
+### CoFi · separate the coarse, filtering and decoder effects
+
+2026-12-17 · 13:19 UTC · Measured result · [Full entry](../cycles/journal.md#model-investigations-measured-cofi-lung)
+
+7.09% Dice across all five studied regions. -36.498 pp against archived overlap (-83.74% relative). Precision -39.245 pp, recall -34.472 pp. Dice increased in 0 of five regions. Average longest missed stretch changed by -64.6 nm against the published prompts. The registered protection hypothesis failed.
+
+### CoFi · examine recognition
+
+2026-12-17 · 13:20 UTC · Investigator · [Full entry](../cycles/journal.md#model-investigations-interpreted-cofi-lung)
+
+Reject promotion. The registered continuity prediction passed directionally, but both Dice safeguards failed. Protected minus source shortened the mean longest omission by 64.6 nm while reducing Dice by 0.0020. Against unpruned decoding, Dice fell by 0.0801 and omissions lengthened by 1478.6 nm.
+
+All six native stages underperformed the common archive reference (Dice 0.4359). Dice and signed differences from archive were coarse 0.1117 (−0.3242), area 0.1113 (−0.3246), extent 0.0473 (−0.3886), unpruned 0.1510 (−0.2849), source 0.0729 (−0.3630) and protected 0.0709 (−0.3650).
+
+Protected minus coarse, area and extent changed mean longest omissions by +334.9, +304.9 and −659.8 nm respectively. Against the prior tanh model, protected lost 0.3870 Dice and added 2427.6 nm. Against archive, it added 2444.7 nm. Both references outperformed protection on Dice and continuity in every group.
+
+### CoFi · propose the next intervention
+
+2026-12-17 · 13:20 UTC · Literature review · [Full entry](../cycles/journal.md#model-investigations-followup-cofi-lung)
+
+Close the negative-protection intervention. Its 64.6 nm mean omission improvement accompanied a 0.0020 Dice loss and depended on one group. No source negative occupied rejected annotated foreground. Coarse recall of 0.1032 motivates testing recognition before pruning. Multiscale EM representation learning and aligned intermediate features provide a plausible intervention (2308.09917v3, 32863491). Resolution-sensitive membrane transfer supplies indirect motivation (2305.02569v1).
+
 ## Related questions
 
 - [Five regions · Does nonlinear feature mixing help?](five-nonlinear-head.md)

@@ -1,0 +1,110 @@
+{
+  "response_digest": "e8a4bf3738e73e0319104951fb25565f7b959f2332cb026f182c295075570cd1",
+  "turn": "68218bfc4eb31bc89628b1f4355e14563aa0ee2574323d4d58b5e924e84f0b02",
+  "usage": {
+    "input_tokens": 17083,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 943,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T13:17:13.889419+00:00",
+  "review": {
+    "screening": [
+      {
+        "id": "39365717",
+        "status": "included",
+        "reason": "GobletNet uses attention to fuse raw and wavelet-derived features across seven EM datasets. This indirectly supports adaptive fusion, although the branches differ from adjacent encoder blocks."
+      },
+      {
+        "id": "40012467",
+        "status": "background",
+        "reason": "SEGDC-UNet combines global channel attention with GELU. Its reported EM gains do not isolate spatial assignment or intermediate feature fusion."
+      },
+      {
+        "id": "2004.02134v1",
+        "status": "excluded",
+        "reason": "The intervention combines target reconstruction and adversarial domain adaptation in prediction space without testing feature weighting."
+      },
+      {
+        "id": "2505.14105v3",
+        "status": "background",
+        "reason": "Unequal attribution across neighboring grayscale slices persists despite unchanged segmentation performance. This cautions against interpreting weights alone as mechanism evidence."
+      },
+      {
+        "id": "2305.02569v1",
+        "status": "included",
+        "reason": "Structural feature weighting addresses neuronal EM membrane segmentation, providing indirect support for structure-sensitive weighting. Super-resolution and domain adaptation complicate attribution."
+      },
+      {
+        "id": "35988009",
+        "status": "background",
+        "reason": "Weighted ensembles improve biological EM segmentation across seven datasets, but combine diverse learners rather than intermediate representations within one encoder."
+      },
+      {
+        "id": "2408.09886v4",
+        "status": "background",
+        "reason": "SyncSAM combines synchronized convolutional and transformer branches with a multiscale decoder. Its whole-model results leave spatial weighting unresolved."
+      },
+      {
+        "id": "37501431",
+        "status": "background",
+        "reason": "FM-Unet integrates neighboring processing steps through feedback paths, offering context for complementary features without an equal-weight or spatial control."
+      },
+      {
+        "id": "1901.04949v1",
+        "status": "background",
+        "reason": "Cascade decoder replacement improves hierarchical feature decoding, but changes the decoder architecture and does not isolate spatial fusion."
+      },
+      {
+        "id": "2604.22177v1",
+        "status": "excluded",
+        "reason": "UniME targets missing MRI modalities through heterogeneous encoders and staged pretraining. Its comparison addresses modality availability."
+      },
+      {
+        "id": "2509.20280v2",
+        "status": "included",
+        "reason": "The excerpt explicitly motivates dynamic layer-wise fusion against simple addition and concatenation. It provides an indirect architectural rationale without a reported matched spatial ablation."
+      },
+      {
+        "id": "41880259",
+        "status": "included",
+        "reason": "Dynamic fusion across adjacent encoder stages with boundary guidance directly informs the proposed mechanism and structural concern. Explicit edge supervision limits transfer."
+      }
+    ],
+    "sources": [
+      "39365717",
+      "2305.02569v1",
+      "2509.20280v2",
+      "41880259"
+    ],
+    "finding": "The included abstracts provide indirect methodological support. None establishes an aligned-gating advantage in lung TEM. The observed Dice gains justify testing whether complementary representations alone explain the improvement.",
+    "limitation": "At T32, gated 6 + 9 loses 0.0220 and 0.0413 Dice against gated 6 + 12 despite increased recall. T46 reverses direction between draws. The prior gate also retained structural advantages. Training-recall matching leaves validation recall differences. Reused images and uncertain unmarked anatomy limit generalization.",
+    "action": "compare",
+    "fit": "exact",
+    "data": "available",
+    "reason": "Both draws show positive native gains over gated 6 + 12, block 6 and block 9, with positive matched gains over block 6. The frozen protocol specifies reusable inputs and directly isolates spatial assignment at fixed depths. The new control outcomes remain unknown. Source verification and paired reservation must precede dispatch. Directional continuity supplies no authorization.",
+    "prediction": "Aligned 6 + 9 will strictly outperform both fusion controls on native Dice and uniform averaging at matched training recall on both draws, while preserving membrane profile fidelity.",
+    "control": "Keep the frozen original-grid features, native channels, 384 aligned features, linear head, coordinates, four folds and two draws. Exclude T28. Compare equal averaging and registered within-field seeded permutation of the original gate, preserving its weight distribution. Reuse existing fits and predictions. Fit only the sixteen control models. Use training-only cutoffs and the original block 6 recall target. Seal held-out predictions before scoring. Average fields within regions and weight regions equally. Inspect field-level profile error, route preference, review hits, faint reach, seams, interiors and validation precision–recall curves.",
+    "reject_if": "Either draw ties or loses native Dice against either single block, uniform fusion or shuffled fusion, failing mask eligibility. A nonpositive matched Dice gain against uniform on either draw independently fails the mechanism check. Worse membrane profiles undermine the fidelity prediction even if Dice passes. Structural measurements have no additional frozen numerical eligibility threshold. Passing both checks permits only five-region consideration."
+  },
+  "proposal": "20c32cff374ab09ed840e0bdbd67e4789489fa94597cf9218bb5fca04b17f85a",
+  "searches": [
+    "f35497e12f57c00a7b4d5c8231a07211bdae93b67c6ebf37f4da41dd2052d3d4",
+    "762d91d89db07e4b6ac418638095b73b49c7d0e3121f7c616d2b3b7d607ceed6"
+  ],
+  "abstracts": {
+    "39365717": "c58dacfeaa1c144c9d0a98d7e1310d26689d07595a39c1b863759b1f680d43c0",
+    "40012467": "072391787eb461741d02f8f1677149cfd5d8877fb5201e3d389bc3ee8df02841",
+    "2004.02134v1": "3d37be86b57bc8074f7993bb11fe503247e9e194a9ac782c210761c99a053de8",
+    "2505.14105v3": "3c057e390d2000d9554b79b24afdbccfb39e1fe8b92edbee20ec8236d5d03e3f",
+    "2305.02569v1": "4544ba2361d64ea7a88580249008974eb2ea09162424e43163939bec8603ea52",
+    "35988009": "0c1cef80b816d1e0c92a7f1fcb0326d40569a04287147748b9875c8c22c9c3ab",
+    "2408.09886v4": "02a4e01c5debb49a17a3e30608fdd32dcafa5f4750c0ac5ee8ed1355ccb29afe",
+    "37501431": "3ae54d2d3873af30e85e7b4c2f63fd386282fd5780f76a599600e5db04b3dd81",
+    "1901.04949v1": "5a116a70d7251bbffdefb2f59010def6a2ce64b2d8c0c7583ead6922702f8f54",
+    "2604.22177v1": "230f2c935c16a453e9bda6fee097c3c6f5be635cb2963363ae35a4c0fbf05900",
+    "2509.20280v2": "7ee0c9a08b6c6bc7d97256c1f66156bd6e7cfd1bd22cc1afb29a62193584504b",
+    "41880259": "63fe5cff0b38f8a28584908363d0723dc63cbc3c157ec9a1f2b437e7ae9a1067"
+  }
+}

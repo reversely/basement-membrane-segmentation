@@ -3,7 +3,7 @@ import time
 import subprocess
 import sys
 
-from . import (continuation_cycle, desk, five_policy, implementation_cycle, loss_cycle, matrix_cycle,
+from . import (continuation_cycle, desk, five_policy, fusion_cycle, implementation_cycle, loss_cycle, matrix_cycle,
                objective_cycle, prompt_cycle, reference_cycle, refinement_cycle, repeat_trial, score_review, spatial_cycle,
                specificity_cycle, transfer_cycle)
 from .cycle import SCOPES, pin
@@ -122,7 +122,7 @@ def targets(cycle):
     """Dispatch and completion must use the same ordered set of funded registrations."""
     result = {}
     for owner in (objective_cycle,transfer_cycle,spatial_cycle,matrix_cycle,five_policy,None,
-                  continuation_cycle,loss_cycle,specificity_cycle,prompt_cycle,refinement_cycle):
+                  continuation_cycle,loss_cycle,specificity_cycle,prompt_cycle,refinement_cycle,fusion_cycle):
         jobs = owner.pending(cycle) if owner is not None else cycle.state['trials']
         for name,identity in jobs.items():
             if result.setdefault(name,identity)!=identity:
@@ -188,6 +188,7 @@ def advance(cycle):
         objective_cycle.advance(cycle)
         prompt_cycle.advance(cycle)
         refinement_cycle.advance(cycle)
+        fusion_cycle.advance(cycle)
         spatial_cycle.advance(cycle)
         publish(cycle)
         if (cycle.local/'pause').exists():

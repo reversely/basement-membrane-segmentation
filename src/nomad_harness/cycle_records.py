@@ -213,7 +213,8 @@ def attach(areas,topics):
                    root.name+'-review-'+topic['id'],file)
         matrices(root,program,topics,by_area,append)
         from . import (continuation_records, implementation_records, prompt_records, reference_records,
-                       objective_records, refinement_records, spatial_records, specificity_records, transfer_records)
+                       fusion_records, objective_records, refinement_records, spatial_records, specificity_records,
+                       transfer_records)
         transfer_records.attach(root,program,topics,by_area,append)
         continuation_records.attach(root,program,topics,by_area,append)
         reference_records.attach(root,program,topics,by_area,append)
@@ -222,6 +223,7 @@ def attach(areas,topics):
         specificity_records.attach(root,program,topics,by_area,append)
         objective_records.attach(root,program,topics,by_area,append)
         refinement_records.attach(root,program,topics,by_area,append)
+        fusion_records.attach(root,program,topics,by_area,append)
         spatial_records.attach(root,program,topics,by_area,append)
         for name in list(plan['seeds'])+[k for k,_ in records]:
             topic = topics[name]

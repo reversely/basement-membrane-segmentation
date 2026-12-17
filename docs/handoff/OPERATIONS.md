@@ -25,7 +25,7 @@ queue stops when every transition finishes, time runs out or no authorized
 work remains. Review `errors`, `five.errors`, `matrix.errors`, `transfer.errors`,
 `continuations.errors`, `references.errors`, `implementation.errors`,
 `prompting.errors`, `refinements.errors`, `spatial.errors`, `specificity.errors`,
-`objective-matrix.errors` and
+`objective-matrix.errors`, `fusion-controls.errors` and
 `publication_error` for a blocked branch. The Overview pane follows
 `best_fixed` in the [research feed](http://127.0.0.1:8765/api/research).
 Compare with the [published table](../progress/five-region.md) after
@@ -85,6 +85,15 @@ code only receives grouped logits from training drawings. Model fitting
 runs with a separate restricted identity per invocation. Replays reopen
 the receipts without allocating any fresh fits. The two grids and every
 control must agree on repeated field measurements for publication.
+
+The [adjacent block review](../progress/cycles/model-investigations/fusion-controls.md)
+checks both previous fusion and single-block trials before reserving
+the two draws together. Look for the accepted investigator turn, both
+searches and the paired order in `fusion-controls`. The registered
+controls use new training fits. The gated map belongs to the earlier
+draw. Its image link validates both ledgers, the specific source
+receipt and the published thresholds. Both native and recall-matched
+decisions are required before five-region consideration.
 
 The Trials pane shows the separate research allowance for follow-up
 questions. Its leases use the same single investigator slot. Inspect

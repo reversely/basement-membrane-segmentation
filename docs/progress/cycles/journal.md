@@ -1731,3 +1731,141 @@ Objective alone · overlap-archive +2.464 pp, overlap-linear +2.445 pp, overlap-
 Repeat the paired centerline versus foreground comparison across independently randomized training draws and matched initialization seeds. Prespecify equal-region overlap longest omission as primary, with five-region Dice, original-grid interaction, T40 and all registered secondary metrics retained.
 
 Does depth improve faint reach and continuity at matched precision across both grid spacings without sacrificing route choice or T40-like recall?
+
+<a id="model-investigations-adjacent-encoder-depth-repeat-screen"></a>
+
+## 2026-12-17 · 13:16 UTC | Does spatial weighting improve block 6 and 9 fusion?
+
+Eligibility · [controls-fusion-encoder-depth](../threads/controls-fusion-encoder-depth.md) · [controls-fusion-encoder-depth-repeat](../threads/controls-fusion-encoder-depth-repeat.md) · [fusion-encoder-depth](../threads/fusion-encoder-depth.md) · [fusion-encoder-depth-repeat](../threads/fusion-encoder-depth-repeat.md) · [encoder-depth](../threads/encoder-depth.md) · [encoder-depth-repeat](../threads/encoder-depth-repeat.md) · [Source](../cycles/model-investigations/fusion-controls/encoder-depth-repeat/screening.json)
+
+Gated 6 + 9 beat gated 6 + 12 and both single blocks twice. The gains over block 6 persisted at matched training recall. The paired uniform and shuffled controls are missing.
+
+Offset 0 · against block 6, Dice +1.662 pp (+4.18% relative). Matched training recall +1.602 pp. T01 +2.027 pp, T24 -1.568 pp, T32 -0.270 pp, T40 +6.458 pp.
+
+Offset 10000 · against block 6, Dice +1.867 pp (+4.78% relative). Matched training recall +1.475 pp. T01 +2.813 pp, T24 -3.954 pp, T32 -2.495 pp, T40 +11.103 pp.
+
+<a id="model-investigations-adjacent-encoder-depth-repeat-plan"></a>
+
+## 2026-12-17 · 13:16 UTC | Does spatial weighting improve block 6 and 9 fusion?
+
+Investigator · [controls-fusion-encoder-depth](../threads/controls-fusion-encoder-depth.md) · [controls-fusion-encoder-depth-repeat](../threads/controls-fusion-encoder-depth-repeat.md) · [fusion-encoder-depth](../threads/fusion-encoder-depth.md) · [fusion-encoder-depth-repeat](../threads/fusion-encoder-depth-repeat.md) · [encoder-depth](../threads/encoder-depth.md) · [encoder-depth-repeat](../threads/encoder-depth-repeat.md) · [Source](../cycles/model-investigations/fusion-controls/encoder-depth-repeat/proposal.json)
+
+With blocks 6 and 9 fixed, does spatially aligned gating outperform uniform averaging and spatially shuffled gating on both draws while preserving membrane profile fidelity?
+
+Gated 6 + 9 improved Dice over gated 6 + 12 by 0.0103 and 0.0140, and over block 6 by 0.0166 and 0.0187. Training-recall matching preserved both advantages, although validation recall remained higher. These comparisons support the adjacent representation pair but cannot isolate spatial selection.
+
+Simple averaging could combine complementary intermediate features without requiring spatial alignment. The prior gate lost to shuffled weighting and nearly tied uniform fusion. Those controls used a different depth pair, so repeat them with 6 + 9 under identical training and cutoff policies. A reproducible advantage over both controls would support spatial selection.
+
+T44 gained 0.0510 and 0.0576 Dice over the prior gate, but T46 reversed from −0.0340 to +0.0117. T39 also reversed against block 6. T32 consistently lost Dice against the prior gate despite higher recall. The prior gate retained better profile error, route preference and review hits. Require field-level structural assessment alongside Dice and inspect validation precision–recall curves. Reused fields limit generalization.
+
+Electron microscopy membrane segmentation spatially adaptive weighting of intermediate encoder representations feature fusion spatial attention ablation shuffled weights
+
+Biomedical image segmentation uniform averaging of intermediate encoder features complementary representations multilevel fusion equal weight baseline
+
+<a id="model-investigations-adjacent-encoder-depth-repeat-review"></a>
+
+## 2026-12-17 · 13:17 UTC | Does spatial weighting improve block 6 and 9 fusion? · compare
+
+Valency review · [controls-fusion-encoder-depth](../threads/controls-fusion-encoder-depth.md) · [controls-fusion-encoder-depth-repeat](../threads/controls-fusion-encoder-depth-repeat.md) · [fusion-encoder-depth](../threads/fusion-encoder-depth.md) · [fusion-encoder-depth-repeat](../threads/fusion-encoder-depth-repeat.md) · [encoder-depth](../threads/encoder-depth.md) · [encoder-depth-repeat](../threads/encoder-depth-repeat.md) · [Source](../cycles/model-investigations/fusion-controls/encoder-depth-repeat/review.json)
+
+The included abstracts provide indirect methodological support. None establishes an aligned-gating advantage in lung TEM. The observed Dice gains justify testing whether complementary representations alone explain the improvement.
+
+At T32, gated 6 + 9 loses 0.0220 and 0.0413 Dice against gated 6 + 12 despite increased recall. T46 reverses direction between draws. The prior gate also retained structural advantages. Training-recall matching leaves validation recall differences. Reused images and uncertain unmarked anatomy limit generalization.
+
+Both draws show positive native gains over gated 6 + 12, block 6 and block 9, with positive matched gains over block 6. The frozen protocol specifies reusable inputs and directly isolates spatial assignment at fixed depths. The new control outcomes remain unknown. Source verification and paired reservation must precede dispatch. Directional continuity supplies no authorization.
+
+Aligned 6 + 9 will strictly outperform both fusion controls on native Dice and uniform averaging at matched training recall on both draws, while preserving membrane profile fidelity.
+
+Keep the frozen original-grid features, native channels, 384 aligned features, linear head, coordinates, four folds and two draws. Exclude T28. Compare equal averaging and registered within-field seeded permutation of the original gate, preserving its weight distribution. Reuse existing fits and predictions. Fit only the sixteen control models. Use training-only cutoffs and the original block 6 recall target. Seal held-out predictions before scoring. Average fields within regions and weight regions equally. Inspect field-level profile error, route preference, review hits, faint reach, seams, interiors and validation precision–recall curves.
+
+Either draw ties or loses native Dice against either single block, uniform fusion or shuffled fusion, failing mask eligibility. A nonpositive matched Dice gain against uniform on either draw independently fails the mechanism check. Worse membrane profiles undermine the fidelity prediction even if Dice passes. Structural measurements have no additional frozen numerical eligibility threshold. Passing both checks permits only five-region consideration.
+
+12 works screened. Included IDs · 39365717, 2305.02569v1, 2509.20280v2, 41880259.
+
+<a id="model-investigations-adjacent-encoder-depth-repeat-registered"></a>
+
+## 2026-12-17 · 13:17 UTC | Does spatial weighting improve block 6 and 9 fusion?
+
+Controlled comparison · [controls-fusion-encoder-depth](../threads/controls-fusion-encoder-depth.md) · [controls-fusion-encoder-depth-repeat](../threads/controls-fusion-encoder-depth-repeat.md) · [fusion-encoder-depth](../threads/fusion-encoder-depth.md) · [fusion-encoder-depth-repeat](../threads/fusion-encoder-depth-repeat.md) · [encoder-depth](../threads/encoder-depth.md) · [encoder-depth-repeat](../threads/encoder-depth-repeat.md) · [Source](../cycles/model-investigations/fusion-controls/encoder-depth-repeat/jobs.json)
+
+Aligned 6 + 9 will strictly outperform both fusion controls on native Dice and uniform averaging at matched training recall on both draws, while preserving membrane profile fidelity.
+
+Keep the frozen original-grid features, native channels, 384 aligned features, linear head, coordinates, four folds and two draws. Exclude T28. Compare equal averaging and registered within-field seeded permutation of the original gate, preserving its weight distribution. Reuse existing fits and predictions. Fit only the sixteen control models. Use training-only cutoffs and the original block 6 recall target. Seal held-out predictions before scoring. Average fields within regions and weight regions equally. Inspect field-level profile error, route preference, review hits, faint reach, seams, interiors and validation precision–recall curves.
+
+Reserve 16 fits across two draws. Keep the gated and single-block predictions fixed. Fit uniform and shuffled weighting.
+
+<a id="model-investigations-measured-cofi-lung"></a>
+
+## 2026-12-17 · 13:19 UTC | CoFi · separate the coarse, filtering and decoder effects
+
+Measured result · [cofi-lung](../threads/cofi-lung.md) · [cofi](../threads/cofi.md) · [cofi-coarse](../threads/cofi-coarse.md) · [cofi-prompts](../threads/cofi-prompts.md) · [cofi-decoder](../threads/cofi-decoder.md) · [five-nonlinear-head](../threads/five-nonlinear-head.md) · [Source](../experiments/cofi-lung/results.json)
+
+7.09% Dice across all five studied regions. -36.498 pp against archived overlap (-83.74% relative). Precision -39.245 pp, recall -34.472 pp. Dice increased in 0 of five regions. Average longest missed stretch changed by -64.6 nm against the published prompts. The registered protection hypothesis failed.
+
+The raw coarse mask reached 11.17% Dice.
+
+Unpruned points reached 15.10% Dice, source points 7.29% and protected points 7.09%.
+
+T05 · 6060 of 6134 centerline sites were missing before pruning. Area removed 1, extent removed 73. 0 rejected negatives hit the drawing. The longest miss changed by +0.0 nm after protection.
+
+T11 · 4168 of 4719 centerline sites were missing before pruning. Area removed 0, extent removed 264. 0 rejected negatives hit the drawing. The longest miss changed by +0.0 nm after protection.
+
+T17 · 3009 of 3132 centerline sites were missing before pruning. Area removed 0, extent removed 59. 0 rejected negatives hit the drawing. The longest miss changed by +0.0 nm after protection.
+
+T26 · 4179 of 4963 centerline sites were missing before pruning. Area removed 0, extent removed 371. 0 rejected negatives hit the drawing. The longest miss changed by +58.1 nm after protection.
+
+T28 · 4878 of 5346 centerline sites were missing before pruning. Area removed 0, extent removed 468. 0 rejected negatives hit the drawing. The longest miss changed by +0.0 nm after protection.
+
+T38 · 1900 of 2709 centerline sites were missing before pruning. Area removed 0, extent removed 730. 0 rejected negatives hit the drawing. The longest miss changed by -766.3 nm after protection.
+
+T39 · 3752 of 4102 centerline sites were missing before pruning. Area removed 59, extent removed 291. 0 rejected negatives hit the drawing. The longest miss changed by +0.0 nm after protection.
+
+T44 · 5172 of 5721 centerline sites were missing before pruning. Area removed 0, extent removed 452. 0 rejected negatives hit the drawing. The longest miss changed by +4.0 nm after protection.
+
+T46 · 2967 of 3084 centerline sites were missing before pruning. Area removed 7, extent removed 110. 0 rejected negatives hit the drawing. The longest miss changed by +0.0 nm after protection.
+
+<a id="model-investigations-interpreted-cofi-lung"></a>
+
+## 2026-12-17 · 13:20 UTC | CoFi · examine recognition
+
+Investigator · [cofi-lung](../threads/cofi-lung.md) · [cofi](../threads/cofi.md) · [cofi-coarse](../threads/cofi-coarse.md) · [cofi-prompts](../threads/cofi-prompts.md) · [cofi-decoder](../threads/cofi-decoder.md) · [five-nonlinear-head](../threads/five-nonlinear-head.md) · [Source](../cycles/model-investigations/references/cofi/interpretation.json)
+
+Reject promotion. The registered continuity prediction passed directionally, but both Dice safeguards failed. Protected minus source shortened the mean longest omission by 64.6 nm while reducing Dice by 0.0020. Against unpruned decoding, Dice fell by 0.0801 and omissions lengthened by 1478.6 nm.
+
+All six native stages underperformed the common archive reference (Dice 0.4359). Dice and signed differences from archive were coarse 0.1117 (−0.3242), area 0.1113 (−0.3246), extent 0.0473 (−0.3886), unpruned 0.1510 (−0.2849), source 0.0729 (−0.3630) and protected 0.0709 (−0.3650).
+
+Protected minus coarse, area and extent changed mean longest omissions by +334.9, +304.9 and −659.8 nm respectively. Against the prior tanh model, protected lost 0.3870 Dice and added 2427.6 nm. Against archive, it added 2444.7 nm. Both references outperformed protection on Dice and continuity in every group.
+
+The proposed negative-sampling mechanism lacks support. Only one source negative occupied rejected foreground, and none occupied rejected annotated foreground. The sole improving group drove the mean continuity gain, shortening omissions by 383.1 nm despite no source negative on rejected annotated foreground. Two groups worsened and two were unchanged. Changes in sampled negative locations remain a competing explanation.
+
+Initial recognition is the strongest bottleneck. Coarse recall was only 0.1032. Area filtering changed little, while extent filtering reduced recall to 0.0285 and eliminated all positive prompts in three fields. Unpruned decoding recovered recall to 0.4271 but precision remained 0.1006.
+
+In one field, extent filtering removed every remaining annotated proposal. Both filtered decoders reached no annotated sites, while unpruned decoding reached 2737. Elsewhere, all 64 retained sites were lost during decoding, showing that retention alone cannot guarantee recovery.
+
+One support draw cannot establish sensitivity to training-image selection or distinguish stable transfer failure from an unfavorable draw. Previously studied fields provide exploratory evidence only. Undefined extent precision limits comparison. The directional continuity result is fragile and does not establish causation.
+
+Does improving coarse recognition through scale-aware training across repeated support draws recover thin membrane coverage and improve final continuity without sacrificing Dice? Hold prompting and decoding fixed and retain an unpruned control.
+
+few-shot transmission electron microscopy thin membrane segmentation multiscale feature learning foreground recall
+
+electron microscopy membrane segmentation cross-dataset generalization failure scale variation limited annotations
+
+<a id="model-investigations-followup-cofi-lung"></a>
+
+## 2026-12-17 · 13:20 UTC | CoFi · propose the next intervention
+
+Literature review · [cofi-lung](../threads/cofi-lung.md) · [cofi](../threads/cofi.md) · [cofi-coarse](../threads/cofi-coarse.md) · [cofi-prompts](../threads/cofi-prompts.md) · [cofi-decoder](../threads/cofi-decoder.md) · [five-nonlinear-head](../threads/five-nonlinear-head.md) · [Source](../cycles/model-investigations/references/cofi/followup/review.json)
+
+Close the negative-protection intervention. Its 64.6 nm mean omission improvement accompanied a 0.0020 Dice loss and depended on one group. No source negative occupied rejected annotated foreground. Coarse recall of 0.1032 motivates testing recognition before pruning. Multiscale EM representation learning and aligned intermediate features provide a plausible intervention (2308.09917v3, 32863491). Resolution-sensitive membrane transfer supplies indirect motivation (2305.02569v1).
+
+The abstracts establish neither a lung benefit nor scale mismatch as the cause of failure. One previous support draw cannot distinguish unstable sampling from systematic recognition failure. Partial drawings cannot establish whole-field precision or true membrane thickness.
+
+Train the coarse recognizer with a feature-fusion head that bilinearly aligns shallow, intermediate and deep encoder maps to the prediction grid, projects each to equal width and concatenates them before classification. Prespecify repeated group-disjoint support draws and paired initialization seeds. Change only the feature inputs to the head.
+
+Use the identical three-branch head supplied with the deepest encoder map in every branch. Match branch input widths through fixed channel selection or padding in both arms. Hold encoder, trainable parameter count, support images, crops, augmentation, loss, updates, threshold, evaluation fields and random seeds fixed. Apply identical original pruning, prompting and frozen decoding to both arms. Also decode both arms unpruned using the same prompting rules. Keep archive and prior tanh predictions as fixed references.
+
+Multiscale fusion increases coarse recall on drawn membrane sites and shortens final mean longest annotated omissions without reducing Dice. Improvement should persist under unpruned decoding and across support draws.
+
+Reject advancement unless paired group-level 95% confidence intervals favor higher coarse recall and shorter final omissions, with a Dice difference lower bound of at least zero, in both decoding paths. Average repeated draws within groups before inference. Reject the stability claim if fewer than half the draws improve both recall and continuity. Recall gains without continuity gains refute the proposed downstream benefit. Retain the archive if the candidate fails either archive safeguard on Dice or omissions.
+
+Clean TEM and partial binary drawings support an exploratory paired training test if enough independent support groups exist. Restrict scoring to the established annotation protocol, exclude unknown pixels from supervised negatives, and retain physical calibration for omission lengths. Verify group identities, calibration, support availability and valid scoring regions before registration. Defer confirmatory promotion pending independent unseen groups and adjudicated evaluation regions. Defer thickness-specific and cross-domain causal claims because the required measurements and source-domain evidence are absent.

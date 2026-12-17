@@ -107,8 +107,34 @@ Test whether directional continuity improves localization along drawn membrane p
 
 No five-region training. At least one required paired contrast was nonpositive.
 
+### Does spatial weighting improve block 6 and 9 fusion?
+
+2026-12-17 · 13:16 UTC · Eligibility · [Full entry](../cycles/journal.md#model-investigations-adjacent-encoder-depth-repeat-screen)
+
+Gated 6 + 9 beat gated 6 + 12 and both single blocks twice. The gains over block 6 persisted at matched training recall. The paired uniform and shuffled controls are missing.
+
+### Does spatial weighting improve block 6 and 9 fusion?
+
+2026-12-17 · 13:16 UTC · Investigator · [Full entry](../cycles/journal.md#model-investigations-adjacent-encoder-depth-repeat-plan)
+
+With blocks 6 and 9 fixed, does spatially aligned gating outperform uniform averaging and spatially shuffled gating on both draws while preserving membrane profile fidelity?
+
+### Does spatial weighting improve block 6 and 9 fusion? · compare
+
+2026-12-17 · 13:17 UTC · Valency review · [Full entry](../cycles/journal.md#model-investigations-adjacent-encoder-depth-repeat-review)
+
+The included abstracts provide indirect methodological support. None establishes an aligned-gating advantage in lung TEM. The observed Dice gains justify testing whether complementary representations alone explain the improvement.
+
+### Does spatial weighting improve block 6 and 9 fusion?
+
+2026-12-17 · 13:17 UTC · Controlled comparison · [Full entry](../cycles/journal.md#model-investigations-adjacent-encoder-depth-repeat-registered)
+
+Aligned 6 + 9 will strictly outperform both fusion controls on native Dice and uniform averaging at matched training recall on both draws, while preserving membrane profile fidelity.
+
 ## Related questions
 
 - [Second draw · Which transformer block follows the drawing?](encoder-depth-repeat.md)
 - [Which transformer block follows the drawing?](encoder-depth.md)
 - [Local contrast fusion · offset 0](fusion-encoder-depth.md)
+- [Does spatial weighting improve block 6 and 9 fusion? · offset 0](controls-fusion-encoder-depth.md)
+- [Does spatial weighting improve block 6 and 9 fusion? · offset 10000](controls-fusion-encoder-depth-repeat.md)

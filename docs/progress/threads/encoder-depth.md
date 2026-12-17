@@ -131,6 +131,30 @@ Do not advance. Gated fusion improved Dice over the middle block by 0.63 and 0.4
 
 Test whether directional continuity improves localization along drawn membrane profiles at fixed marked-region recall. TEM continuity enhancement and directional context motivate this mechanism (19169423, 22003676). Perceptual and connectivity studies motivate separate structural evaluation (37505461, 30483069). None establishes efficacy in lung TEM.
 
+### Does spatial weighting improve block 6 and 9 fusion?
+
+2026-12-17 · 13:16 UTC · Eligibility · [Full entry](../cycles/journal.md#model-investigations-adjacent-encoder-depth-repeat-screen)
+
+Gated 6 + 9 beat gated 6 + 12 and both single blocks twice. The gains over block 6 persisted at matched training recall. The paired uniform and shuffled controls are missing.
+
+### Does spatial weighting improve block 6 and 9 fusion?
+
+2026-12-17 · 13:16 UTC · Investigator · [Full entry](../cycles/journal.md#model-investigations-adjacent-encoder-depth-repeat-plan)
+
+With blocks 6 and 9 fixed, does spatially aligned gating outperform uniform averaging and spatially shuffled gating on both draws while preserving membrane profile fidelity?
+
+### Does spatial weighting improve block 6 and 9 fusion? · compare
+
+2026-12-17 · 13:17 UTC · Valency review · [Full entry](../cycles/journal.md#model-investigations-adjacent-encoder-depth-repeat-review)
+
+The included abstracts provide indirect methodological support. None establishes an aligned-gating advantage in lung TEM. The observed Dice gains justify testing whether complementary representations alone explain the improvement.
+
+### Does spatial weighting improve block 6 and 9 fusion?
+
+2026-12-17 · 13:17 UTC · Controlled comparison · [Full entry](../cycles/journal.md#model-investigations-adjacent-encoder-depth-repeat-registered)
+
+Aligned 6 + 9 will strictly outperform both fusion controls on native Dice and uniform averaging at matched training recall on both draws, while preserving membrane profile fidelity.
+
 ## Related questions
 
 - [Frozen features and local context](encoder.md)
@@ -142,3 +166,5 @@ Test whether directional continuity improves localization along drawn membrane p
 - [Which changes work together? · T28 excluded](joint-t28-0.md)
 - [Local contrast fusion · offset 0](fusion-encoder-depth.md)
 - [Local contrast fusion · offset 10000](fusion-encoder-depth-repeat.md)
+- [Does spatial weighting improve block 6 and 9 fusion? · offset 0](controls-fusion-encoder-depth.md)
+- [Does spatial weighting improve block 6 and 9 fusion? · offset 10000](controls-fusion-encoder-depth-repeat.md)

@@ -47,8 +47,10 @@ How much spatial information survives the frozen encoder, and at which depth?
 | [Train on the lowest-scoring quarter of the centerline](threads/loss-five-encoder-depth.md) | Mixed | 44.69% Dice across all five studied regions. +1.108 pp against archived overlap (+2.54% relative). Precision +2.983 pp, recall +2.795 pp. Dice increased in 3 of five regions. -0.592 pp against zero weight (-1.31% relative). Longest omission against zero weight · -48.81 nm with equal region weights. The simple mean across nine fields is -69.94 nm. Negative changes mean shorter omissions. |
 | [Local contrast fusion · offset 0](threads/fusion-encoder-depth.md) | Discard | 40.35% Dice, +0.627 pp versus middle (+1.58% relative). Precision -4.600 pp, recall +3.599 pp. 2 of 4 regions improved. Failed the registered mechanism test. Worse on F, P, Q10, Err. |
 | [Local contrast fusion · offset 10000](threads/fusion-encoder-depth-repeat.md) | Discard | 39.52% Dice, +0.470 pp versus middle (+1.20% relative). Precision -3.634 pp, recall +3.813 pp. 2 of 4 regions improved. Failed the registered mechanism test. Worse on Err. |
+| [Does spatial weighting improve block 6 and 9 fusion? · offset 0](threads/controls-fusion-encoder-depth.md) | Registered | Both draws show positive native gains over gated 6 + 12, block 6 and block 9, with positive matched gains over block 6. The frozen protocol specifies reusable inputs and directly isolates spatial assignment at fixed depths. The new control outcomes remain unknown. Source verification and paired reservation must precede dispatch. Directional continuity supplies no authorization. |
+| [Does spatial weighting improve block 6 and 9 fusion? · offset 10000](threads/controls-fusion-encoder-depth-repeat.md) | Registered | Both draws show positive native gains over gated 6 + 12, block 6 and block 9, with positive matched gains over block 6. The frozen protocol specifies reusable inputs and directly isolates spatial assignment at fixed depths. The new control outcomes remain unknown. Source verification and paired reservation must precede dispatch. Directional continuity supplies no authorization. |
 
-[Area review](literature/representation/README.md) · 8 searches · 54 distinct IDs · 21 retained abstracts · [2 open proposals](literature/agenda.md#representation)
+[Area review](literature/representation/README.md) · 10 searches · 65 distinct IDs · 25 retained abstracts · [2 open proposals](literature/agenda.md#representation)
 
 ## Classifier and optimization
 
@@ -96,12 +98,12 @@ Can a dense model and a point-guided decoder recover missed stretches without ex
 | Thread | Decision | Evidence |
 | --- | --- | --- |
 | [What does CoFi remove before prompting?](threads/cofi.md) | Measured | The two gates removed marked pixels in 3 of 9 fields. Affected regions include T01. T05 lost 17.82%, T11 lost 17.56%, T17 lost 37.71%. |
-| [Can three examples teach a dense coarse mask?](threads/cofi-coarse.md) | Review | The repository specifies the method. Its lung prediction quality is unmeasured. |
-| [Where do the positive and negative points land?](threads/cofi-prompts.md) | Review | The repository specifies the method. Its lung prediction quality is unmeasured. |
-| [Does the prompted decoder improve the coarse mask?](threads/cofi-decoder.md) | Review | The repository specifies the method. Its lung prediction quality is unmeasured. |
-| [Can protecting rejected foreground shorten missed stretches?](threads/cofi-lung.md) | Registered | Three training images for each of five excluded regions. Six paired masks per field. |
+| [Can three examples teach a dense coarse mask?](threads/cofi-coarse.md) | Measured | The raw coarse mask reached 11.17% Dice. |
+| [Where do the positive and negative points land?](threads/cofi-prompts.md) | Measured | Average longest missed stretch changed by -64.6 nm against the published prompts. The registered protection hypothesis failed. |
+| [Does the prompted decoder improve the coarse mask?](threads/cofi-decoder.md) | Measured | Unpruned points reached 15.10% Dice, source points 7.29% and protected points 7.09%. |
+| [Can protecting rejected foreground shorten missed stretches?](threads/cofi-lung.md) | Discard | 7.09% Dice across all five studied regions. -36.498 pp against archived overlap (-83.74% relative). Precision -39.245 pp, recall -34.472 pp. Dice increased in 0 of five regions. Average longest missed stretch changed by -64.6 nm against the published prompts. The registered protection hypothesis failed. |
 
-[Area review](literature/prompting/README.md) · 2 searches · 12 distinct IDs · 3 retained abstracts · [0 open proposals](literature/agenda.md#prompting)
+[Area review](literature/prompting/README.md) · 4 searches · 22 distinct IDs · 6 retained abstracts · [1 open proposals](literature/agenda.md#prompting)
 
 ## Image context and tiling
 

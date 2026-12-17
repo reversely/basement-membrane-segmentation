@@ -26,6 +26,7 @@ The leading candidate must improve on archived overlap and every registered matc
 | [Weakest quarter · overlap-penalty](threads/loss-five-encoder-depth.md) | 44.69% | +1.11 pp | +2.54% | 47.62% | 53.54% | 3/5 | No |
 | [overlap-course](threads/five-course-weighting.md) | 44.20% | +0.62 pp | +1.42% | 45.01% | 51.36% | 4/5 | Yes |
 | [overlap-hard](threads/five-example-selection.md) | 43.54% | -0.042 pp | -0.096% | 44.99% | 50.37% | 3/5 | No |
+| [CoFi · protected](threads/cofi-lung.md) | 7.09% | -36.50 pp | -83.74% | 5.40% | 16.27% | 0/5 | No |
 
 ## Where gains came from
 
@@ -47,6 +48,7 @@ Changes below use archived overlap on the same fields. Recovery measures coverag
 | Weakest quarter · overlap-penalty | +6.11 pp | +5.66 pp | +0.65 pp | +4.74 pp | -1.78 |
 | overlap-course | +0.13 pp | -0.10 pp | -1.68 pp | +3.49 pp | -0.28 |
 | overlap-hard | +0.43 pp | +0.19 pp | +1.21 pp | +14.05 pp | +0.00 |
+| CoFi · protected | -43.72 pp | -53.33 pp | -33.69 pp | -28.36 pp | Unavailable |
 
 ## overlap-course
 
@@ -588,3 +590,41 @@ Centerline minus matched-foreground mean longest omission will be strictly negat
 Positive omission changes mean longer missed stretches along the drawing. The microscope scale converts lengths to nanometres. These values do not measure membrane thickness.
 
 **Next question** · Propose · Repeat the paired centerline versus foreground comparison across independently randomized training draws and matched initialization seeds. Prespecify equal-region overlap longest omission as primary, with five-region Dice, original-grid interaction, T40 and all registered secondary metrics retained.
+
+## CoFi · protected
+
+2026-12-17 13:19:55 UTC · Primary candidate · [Protocol](experiments/cofi-lung/protocol.md) · [All scores](experiments/cofi-lung/results.json)
+
+Protecting rejected foreground from negative sampling will shorten final longest missed lengths versus source filtering, especially where source negatives occupy missed intervals. Lower intermediate coverage can still produce better final masks.
+
+| Control | Control Dice | Dice gain | Relative | Precision change | Recall change | Wins |
+| --- | --- | --- | --- | --- | --- | --- |
+| overlap-archive | 43.59% | -36.50 pp | -83.74% | -39.24 pp | -34.47 pp | 0 |
+| overlap-tanh | 45.79% | -38.70 pp | -84.52% | -44.79 pp | -33.97 pp | 0 |
+| coarse | 11.17% | -4.08 pp | -36.55% | -14.70 pp | +5.94 pp | 1 |
+| source | 7.29% | -0.20 pp | -2.76% | +0.41 pp | -0.13 pp | 2 |
+| unpruned | 15.10% | -8.01 pp | -53.06% | -4.66 pp | -26.44 pp | 1 |
+
+| Region | Archive | Candidate | Dice change | Precision change | Recall change |
+| --- | --- | --- | --- | --- | --- |
+| T01 | 31.31% | 4.72% | -26.59 pp | -22.76 pp | -21.48 pp |
+| T24 | 57.92% | 24.81% | -33.12 pp | -43.17 pp | -9.55 pp |
+| T28 | 49.66% | 0.18% | -49.47 pp | -64.46 pp | -39.14 pp |
+| T32 | 33.29% | 3.47% | -29.82 pp | -20.73 pp | -61.16 pp |
+| T40 | 45.75% | 2.26% | -43.49 pp | -45.11 pp | -41.04 pp |
+
+| Field | Region | Archive | Candidate | Dice change | Precision | Recall | Longest omission change (nm) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| T05 | T01 | 19.10% | 0.00% | -19.10 pp | 0.00% | 0.00% | +2554.7 |
+| T11 | T01 | 48.27% | 8.45% | -39.82 pp | 4.55% | 59.12% | +216.4 |
+| T17 | T01 | 26.55% | 5.70% | -20.85 pp | 4.91% | 6.81% | +162.4 |
+| T26 | T24 | 57.92% | 24.81% | -33.12 pp | 16.94% | 46.33% | +1552.4 |
+| T28 | T28 | 49.66% | 0.18% | -49.47 pp | 3.16% | 0.09% | +4700.4 |
+| T38 | T32 | 30.65% | 6.94% | -23.71 pp | 4.30% | 17.89% | +3102.4 |
+| T39 | T32 | 35.93% | 0.00% | -35.93 pp | 0.00% | 0.00% | +3270.5 |
+| T44 | T40 | 47.49% | 4.53% | -42.96 pp | 3.16% | 7.99% | +2088.4 |
+| T46 | T40 | 44.01% | 0.00% | -44.01 pp | 0.00% | 0.00% | +1524.8 |
+
+Positive omission changes mean longer missed stretches along the drawing. The microscope scale converts lengths to nanometres. These values do not measure membrane thickness.
+
+**Next question** · Propose · Train the coarse recognizer with a feature-fusion head that bilinearly aligns shallow, intermediate and deep encoder maps to the prediction grid, projects each to equal width and concatenates them before classification. Prespecify repeated group-disjoint support draws and paired initialization seeds. Change only the feature inputs to the head.

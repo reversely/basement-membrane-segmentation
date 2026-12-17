@@ -1,0 +1,100 @@
+{
+  "server": "valency",
+  "started": "2026-12-17T13:16:43.434959+00:00",
+  "query": {
+    "id": "search-1",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Electron microscopy membrane segmentation spatially adaptive weighting of intermediate encoder representations feature fusion spatial attention ablation shuffled weights",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  "plan": "20c32cff374ab09ed840e0bdbd67e4789489fa94597cf9218bb5fca04b17f85a",
+  "response_digest": "6761fac83485825d8b1048ea7ca1c7236b184e076ae501c082a077bf53744efb",
+  "papers": [
+    {
+      "id": "39365717",
+      "title": "GobletNet: Wavelet-Based High-Frequency Fusion Network for Semantic Segmentation of Electron Microscopy Images.",
+      "doi": "10.1109/TMI.2024.3474028",
+      "source": "pubmed",
+      "base_id": "39365717",
+      "first_author": "Zhou, Yanfeng",
+      "author_count": 5
+    },
+    {
+      "id": "40012467",
+      "title": "Research on the SEGDC-UNet electron microscope image segmentation algorithm based on channel attention mechanism.",
+      "doi": "10.1111/jmi.13394",
+      "source": "pubmed",
+      "base_id": "40012467",
+      "first_author": "Li, Yue",
+      "author_count": 5,
+      "first_available": {
+        "value": "2025-02-27",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "2004.02134v1",
+      "title": "Adversarial-Prediction Guided Multi-task Adaptation for Semantic Segmentation of Electron Microscopy Images",
+      "doi": "10.1109/JSTSP.2020.3005317",
+      "source": "arxiv",
+      "base_id": "2004.02134",
+      "first_author": "Jiajin Yi",
+      "author_count": 3,
+      "first_available": {
+        "value": "2020-04-05",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2505.14105v3",
+      "title": "Mitigating Pretraining-Induced Attention Asymmetry in 2D+ Electron Microscopy Image Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2505.14105",
+      "first_author": "Zs'ofia Moln'ar",
+      "author_count": 3,
+      "first_available": {
+        "value": "2025-05-20",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2305.02569v1",
+      "title": "Unsupervised Domain Adaptation for Neuron Membrane Segmentation based on Structural Features",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2305.02569",
+      "first_author": "Yuxiang An",
+      "author_count": 3,
+      "first_available": {
+        "value": "2023-05-04",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "35988009",
+      "title": "Weighted average ensemble-based semantic segmentation in biological electron microscopy images.",
+      "doi": "10.1007/s00418-022-02148-3",
+      "source": "pubmed",
+      "base_id": "35988009",
+      "first_author": "Shaga Devan, Kavitha",
+      "author_count": 4,
+      "first_available": {
+        "value": "2022-08-20",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    }
+  ]
+}

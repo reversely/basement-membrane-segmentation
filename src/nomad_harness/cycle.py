@@ -13,7 +13,7 @@ from .trial_control import PUBLIC, digest, read, slug, stamp, write
 PLANS = PUBLIC.parent/'cycles'
 WORK = ROOT/'.nomad'/'cycles'
 ALLOCATIONS = ('continuations','references','implementation','prompting','refinements',
-               'spatial','specificity','objective-matrix')
+               'spatial','specificity','objective-matrix','fusion-controls')
 SCOPES = ('five','matrix','transfer',*ALLOCATIONS)
 
 

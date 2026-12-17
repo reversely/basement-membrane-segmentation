@@ -1,0 +1,735 @@
+{
+  "question": {
+    "parent": "encoder-depth-repeat",
+    "area": "representation",
+    "search": "T28",
+    "region": "T40",
+    "fields": [
+      "T44"
+    ],
+    "policy": "03f15f57f5cfaae57b6e23eaef3a39b8592306db9c23644596b41840ec6a0123",
+    "decision": "03b105361ae225b2e000e72dca8b89f7fca4da88d6c5d3088434ad3835ca1646",
+    "interpretation": "562dd4b2ae19245cc4712203b550b3e9aa4914746c18e9ca086a582aff545c36",
+    "prior": {
+      "finding": "Do not advance. Gated fusion improved Dice over the middle block by 0.63 and 0.47 percentage points and over the final block by 3.07 and 2.48 points. Neither draw established the required mask gain across all controls. Target-region recall and T44 Dice improved over the middle block twice, but route preference declined on the first draw.",
+      "counterexample": "Against adjacent-depth fusion, gated fusion lost T44 Dice by 5.10 and 5.76 points. T46 reversed direction across draws, gaining 3.40 points and then losing 1.17 points. Both fields nevertheless improved over the middle block twice. Aggregate rankings conceal these differences.",
+      "mechanism": "Spatial contrast selection lacks support. Shuffled gating beat the candidate in Dice on both draws under both cutoff policies. Uniform fusion was nearly tied. Adjacent-depth fusion exceeded candidate Dice by 1.03 and 1.40 points under the original policy and 1.33 and 1.59 points after training-recall matching. The proposed depth specificity also failed. Matching left residual validation-recall differences.",
+      "limitation": "The most consequential measured limitation is the loss of profile fidelity accompanying increased recall. Against the middle block, recall rose 3.60 and 3.81 points while precision fell 4.60 and 3.63 points and profile error increased by 0.439 and 0.536. Faint reach, route preference and review hits changed direction across draws. Conversely, the candidate consistently improved profile error, route preference and review hits over adjacent-depth fusion despite inferior Dice. The evidence supports a structural trade-off. It cannot establish whether additional predictions represent unrelated texture or unmarked anatomy. Reused fields limit generalization.",
+      "question": "Would membrane orientation and continuity cues improve profile fidelity at comparable recall? The next experiment should compare geometry-guided weighting with contrast, uniform and shuffled controls, retain adjacent-depth fusion, and measure profile error and field-level reversals alongside Dice. Independent adjudication of additional predictions would distinguish misplaced boundaries from incomplete annotation and determine whether to prioritize spatial selection or annotation coverage.",
+      "queries": [
+        "Transmission electron microscopy membrane segmentation local contrast texture confounding boundary localization error orientation continuity multiscale feature fusion",
+        "Electron microscopy membrane segmentation incomplete annotations apparent false positives unlabeled anatomical structures expert adjudication precision recall bias"
+      ]
+    },
+    "draws": [
+      {
+        "trial": "fusion-encoder-depth",
+        "source_trial": "encoder-depth",
+        "draw": 0,
+        "registration": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+        "outcome": "623cd2d2788b0d6f5cd1e93039b7fb1c2d61d6f4c9c089343ce2fb37871f253c",
+        "single": "a5a44d1c8f69f6b9e59f5d60d40f2fd17444f8e10a8ffc1d50a3782f04aeb4d2",
+        "single_outcome": "538c0a8553696aa9949a450c6015563ba7f1e6699b2a609ef8f4d11dac80951e",
+        "changes": {
+          "gate": {
+            "delta": {
+              "dice": 0.010344203810177088,
+              "precision": 0.02717140732595047,
+              "recall": -0.0010845707024017548
+            },
+            "relative": 0.02563388663887808,
+            "wins": 3,
+            "regions": {
+              "T01": {
+                "dice": 0.03905333641677505,
+                "precision": 0.03364192825632248,
+                "recall": -0.015474409621830165
+              },
+              "T24": {
+                "dice": 0.015851835027316463,
+                "precision": 0.04252152196746234,
+                "recall": -0.03555903003558092
+              },
+              "T32": {
+                "dice": -0.02202480113890537,
+                "precision": -0.04675370233238407,
+                "recall": 0.04996310571684759
+              },
+              "T40": {
+                "dice": 0.008496444935522207,
+                "precision": 0.07927588141240116,
+                "recall": -0.003267948869043469
+              }
+            }
+          },
+          "middle": {
+            "delta": {
+              "dice": 0.016615270687761197,
+              "precision": -0.018825281538454253,
+              "recall": 0.034908554316861906
+            },
+            "relative": 0.04182412462771078,
+            "wins": 2,
+            "regions": {
+              "T01": {
+                "dice": 0.02026545552927994,
+                "precision": 0.03361176238361088,
+                "recall": -0.03010300598493182
+              },
+              "T24": {
+                "dice": -0.015682055309443554,
+                "precision": -0.07230677792127105,
+                "recall": 0.05907752555325818
+              },
+              "T32": {
+                "dice": -0.002700218344461436,
+                "precision": -0.006514077021739062,
+                "recall": 0.03637175700277839
+              },
+              "T40": {
+                "dice": 0.06457790087566972,
+                "precision": -0.03009203359441781,
+                "recall": 0.07428794069634304
+              }
+            }
+          },
+          "late": {
+            "delta": {
+              "dice": 0.05526343554121588,
+              "precision": 0.048059974615719536,
+              "recall": 0.03175046284144012
+            },
+            "relative": 0.15410151992949564,
+            "wins": 4,
+            "regions": {
+              "T01": {
+                "dice": 0.06277852629425723,
+                "precision": 0.016970449093168527,
+                "recall": 0.13436771313935936
+              },
+              "T24": {
+                "dice": 0.038512534898983874,
+                "precision": 0.03723582068643261,
+                "recall": 0.03900022649063717
+              },
+              "T32": {
+                "dice": 0.015218414963544591,
+                "precision": 0.030781329514148192,
+                "recall": -0.10981202906859089
+              },
+              "T40": {
+                "dice": 0.10454426600807776,
+                "precision": 0.10725229916912882,
+                "recall": 0.06344594080435498
+              }
+            }
+          }
+        },
+        "matched": {
+          "gate": {
+            "delta": {
+              "dice": 0.013312046168031721,
+              "precision": 0.024310479412673003,
+              "recall": 0.008881624071526595
+            },
+            "relative": 0.033282186434873774,
+            "wins": 3,
+            "regions": {
+              "T01": {
+                "dice": 0.041655364322562505,
+                "precision": 0.029678133795930595,
+                "recall": 0.003158173139900522
+              },
+              "T24": {
+                "dice": 0.013395885806241292,
+                "precision": 0.038723197906174456,
+                "recall": -0.03016709164103426
+              },
+              "T32": {
+                "dice": -0.01761835234824899,
+                "precision": -0.047841575382121304,
+                "recall": 0.054775988656613483
+              },
+              "T40": {
+                "dice": 0.015815286891572078,
+                "precision": 0.07668216133070827,
+                "recall": 0.007759426130626523
+              }
+            }
+          },
+          "middle": {
+            "delta": {
+              "dice": 0.016021921064790667,
+              "precision": -0.00682774580951484,
+              "recall": 0.015875037393058178
+            },
+            "relative": 0.04033053905542129,
+            "wins": 3,
+            "regions": {
+              "T01": {
+                "dice": 0.0220500415262444,
+                "precision": 0.045222973600088895,
+                "recall": -0.05150790825234269
+              },
+              "T24": {
+                "dice": -0.013357901005619732,
+                "precision": -0.05965298276009123,
+                "recall": 0.04506433064710569
+              },
+              "T32": {
+                "dice": 0.0028145562738395302,
+                "precision": 0.004396204288444949,
+                "recall": 0.010826218415124989
+              },
+              "T40": {
+                "dice": 0.05258098746469847,
+                "precision": -0.017277178366502,
+                "recall": 0.05911750876234456
+              }
+            }
+          }
+        },
+        "fields": {
+          "T05": {
+            "gate": {
+              "dice": 0.17609408181596464,
+              "precision": 0.10781978438228439,
+              "recall": 0.48011612442829804
+            },
+            "middle": {
+              "dice": 0.20579230524192121,
+              "precision": 0.14149519973717192,
+              "recall": 0.3771935515261604
+            },
+            "adjacent": {
+              "dice": 0.23214015846628813,
+              "precision": 0.17396333867236163,
+              "recall": 0.34877874728340197
+            },
+            "late": {
+              "dice": 0.17767185061984533,
+              "precision": 0.13717841225012137,
+              "recall": 0.25208407668104704
+            }
+          },
+          "T11": {
+            "gate": {
+              "dice": 0.3469439513061121,
+              "precision": 0.26708090351167585,
+              "recall": 0.4949426625348036
+            },
+            "middle": {
+              "dice": 0.3763294888480007,
+              "precision": 0.29245899924145324,
+              "recall": 0.5276462537949694
+            },
+            "adjacent": {
+              "dice": 0.3898347052535586,
+              "precision": 0.31638434693957573,
+              "recall": 0.5077000519104623
+            },
+            "late": {
+              "dice": 0.3326814926701641,
+              "precision": 0.2911468599147851,
+              "recall": 0.3880385710465464
+            }
+          },
+          "T17": {
+            "gate": {
+              "dice": 0.38983947427315824,
+              "precision": 0.3616374754642911,
+              "recall": 0.42281212763140474
+            },
+            "middle": {
+              "dice": 0.3871193559677984,
+              "precision": 0.30267446199776094,
+              "recall": 0.5369168983626815
+            },
+            "adjacent": {
+              "dice": 0.40806265292571337,
+              "precision": 0.34711626251528144,
+              "recall": 0.4949688865351516
+            },
+            "late": {
+              "dice": 0.33134859447277903,
+              "precision": 0.3582273286828067,
+              "recall": 0.30822189858334437
+            }
+          },
+          "T26": {
+            "gate": {
+              "dice": 0.5712748312553773,
+              "precision": 0.47979261231016773,
+              "recall": 0.7058617238129333
+            },
+            "middle": {
+              "dice": 0.6028087215921373,
+              "precision": 0.5946209121989011,
+              "recall": 0.6112251682240942
+            },
+            "adjacent": {
+              "dice": 0.5871266662826937,
+              "precision": 0.5223141342776301,
+              "recall": 0.6703026937773524
+            },
+            "late": {
+              "dice": 0.5486141313837098,
+              "precision": 0.48507831359119746,
+              "recall": 0.6313024672867152
+            }
+          },
+          "T38": {
+            "gate": {
+              "dice": 0.3434921142796198,
+              "precision": 0.2273328862850286,
+              "recall": 0.7023880922523309
+            },
+            "middle": {
+              "dice": 0.345544945807069,
+              "precision": 0.23171355498721227,
+              "recall": 0.6792159642331389
+            },
+            "adjacent": {
+              "dice": 0.3226458181551026,
+              "precision": 0.208045477872962,
+              "recall": 0.7183359685949512
+            },
+            "late": {
+              "dice": 0.2886927563768604,
+              "precision": 0.17762595534995979,
+              "recall": 0.7704323646475111
+            }
+          },
+          "T39": {
+            "gate": {
+              "dice": 0.3760484584046078,
+              "precision": 0.3496803344193766,
+              "recall": 0.4067175517937901
+            },
+            "middle": {
+              "dice": 0.3353464612882707,
+              "precision": 0.2648204150959029,
+              "recall": 0.45707237724112043
+            },
+            "adjacent": {
+              "dice": 0.3528451522513143,
+              "precision": 0.27546033816667503,
+              "recall": 0.49069588688486493
+            },
+            "late": {
+              "dice": 0.3563613841024673,
+              "precision": 0.24431720166138085,
+              "recall": 0.6582235489694868
+            }
+          },
+          "T44": {
+            "gate": {
+              "dice": 0.4126759702245388,
+              "precision": 0.6173343394155577,
+              "recall": 0.30992859766737074
+            },
+            "middle": {
+              "dice": 0.3823048168322119,
+              "precision": 0.7475898481228384,
+              "recall": 0.2568188079713472
+            },
+            "adjacent": {
+              "dice": 0.4636281727756021,
+              "precision": 0.6188276780666366,
+              "recall": 0.37066649830103776
+            },
+            "late": {
+              "dice": 0.4015840222619345,
+              "precision": 0.46165318220797136,
+              "recall": 0.35534713931490497
+            }
+          },
+          "T46": {
+            "gate": {
+              "dice": 0.34493920254100646,
+              "precision": 0.4632002214010126,
+              "recall": 0.2747834316783683
+            },
+            "middle": {
+              "dice": 0.26314744405303836,
+              "precision": 0.5516805427073698,
+              "recall": 0.17278144224361883
+            },
+            "adjacent": {
+              "dice": 0.3109798898609875,
+              "precision": 0.6202586455747359,
+              "recall": 0.2075096333066144
+            },
+            "late": {
+              "dice": 0.1639355083584996,
+              "precision": 0.5629285430951436,
+              "recall": 0.0959371106840372
+            }
+          }
+        },
+        "coordinates": {
+          "T01": "62b5899af8e7c90d277f2a2287cfafae8bb67c3ea05c662daf828d97af59c0ec",
+          "T24": "a1aa5a90cacf3052ee2fc7535e7b0871f546852fadec6fe2c7b9dcb484266441",
+          "T32": "d59b49f48ebe9c84df9f95a9e3caa9618ace0c71fc82869606e893af4e3ed12f",
+          "T40": "2972f8cc4ac0fac4e4c153bda22bec180b9d0f9908c7e77a6d2a3a039efcd104"
+        }
+      },
+      {
+        "trial": "fusion-encoder-depth-repeat",
+        "source_trial": "encoder-depth-repeat",
+        "draw": 10000,
+        "registration": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30",
+        "outcome": "2879ed5e984c5157bee66e63c8bc35f72656f173b3749fea2c59e8c15f4308b9",
+        "single": "76c2b44788386103836137a3c233d631ff21387b94bb233d8a1764957f93c838",
+        "single_outcome": "d269b9aed286c7d42956905cdb1fa7308ad06ec5c7d9160d157a44f7f7180332",
+        "changes": {
+          "gate": {
+            "delta": {
+              "dice": 0.013964799705692421,
+              "precision": 0.02069090797380707,
+              "recall": 0.002373047821291885
+            },
+            "relative": 0.03533258692952387,
+            "wins": 3,
+            "regions": {
+              "T01": {
+                "dice": 0.05571561613318626,
+                "precision": 0.04441192212705025,
+                "recall": -0.004324366978024574
+              },
+              "T24": {
+                "dice": 0.006750417010523813,
+                "precision": 0.04117618981207527,
+                "recall": -0.06747959757728084
+              },
+              "T32": {
+                "dice": -0.04130075589107657,
+                "precision": -0.0641186542960758,
+                "recall": 0.05448521253820504
+              },
+              "T40": {
+                "dice": 0.03469392157013623,
+                "precision": 0.061294174252178646,
+                "recall": 0.026810943302267964
+              }
+            }
+          },
+          "middle": {
+            "delta": {
+              "dice": 0.01866672058909702,
+              "precision": -0.01564794820107618,
+              "recall": 0.040499101165047846
+            },
+            "relative": 0.047797620431767926,
+            "wins": 2,
+            "regions": {
+              "T01": {
+                "dice": 0.028130451081036678,
+                "precision": 0.04898132360472379,
+                "recall": -0.03546265423603656
+              },
+              "T24": {
+                "dice": -0.039540195999488215,
+                "precision": -0.09974904407551782,
+                "recall": 0.04402685740587853
+              },
+              "T32": {
+                "dice": -0.024954301110170773,
+                "precision": -0.030355738002206728,
+                "recall": 0.05030936496840066
+              },
+              "T40": {
+                "dice": 0.11103092838501055,
+                "precision": 0.01853166566869613,
+                "recall": 0.10312283652194881
+              }
+            }
+          },
+          "late": {
+            "delta": {
+              "dice": 0.0500568891753021,
+              "precision": 0.053247836015366534,
+              "recall": 0.02588286318288302
+            },
+            "relative": 0.1393773780810819,
+            "wins": 4,
+            "regions": {
+              "T01": {
+                "dice": 0.0661851629907958,
+                "precision": 0.018955720192536385,
+                "recall": 0.13020610161159352
+              },
+              "T24": {
+                "dice": 0.029677945632948455,
+                "precision": 0.03424330354394739,
+                "recall": 0.019273622608149243
+              },
+              "T32": {
+                "dice": 0.015506747331407167,
+                "precision": 0.02490995763986767,
+                "recall": -0.09433972017614889
+              },
+              "T40": {
+                "dice": 0.08885770074605714,
+                "precision": 0.1348823626851146,
+                "recall": 0.0483914486879381
+              }
+            }
+          }
+        },
+        "matched": {
+          "gate": {
+            "delta": {
+              "dice": 0.015914468213980293,
+              "precision": 0.017717970197731803,
+              "recall": 0.010587757161467204
+            },
+            "relative": 0.040872276990610766,
+            "wins": 3,
+            "regions": {
+              "T01": {
+                "dice": 0.058603600203436024,
+                "precision": 0.038863190069669096,
+                "recall": 0.015151395033478343
+              },
+              "T24": {
+                "dice": 0.0026195528903162346,
+                "precision": 0.03145057553054359,
+                "recall": -0.05368558715871141
+              },
+              "T32": {
+                "dice": -0.03027029319569896,
+                "precision": -0.060444332812074286,
+                "recall": 0.0561106095314331
+              },
+              "T40": {
+                "dice": 0.03270501295786776,
+                "precision": 0.061002448002788645,
+                "recall": 0.02477461123966873
+              }
+            }
+          },
+          "middle": {
+            "delta": {
+              "dice": 0.0147485866732332,
+              "precision": -0.001327599373955879,
+              "recall": 0.014992772791746267
+            },
+            "relative": 0.037764927392976655,
+            "wins": 2,
+            "regions": {
+              "T01": {
+                "dice": 0.028775448086147903,
+                "precision": 0.06044260774762589,
+                "recall": -0.05554946706183639
+              },
+              "T24": {
+                "dice": -0.03782165099052692,
+                "precision": -0.09248259338366172,
+                "recall": 0.03604854205785013
+              },
+              "T32": {
+                "dice": -0.013618708274839575,
+                "precision": -0.012596309234967129,
+                "recall": 0.008904318246546361
+              },
+              "T40": {
+                "dice": 0.08165925787215134,
+                "precision": 0.03932589737517944,
+                "recall": 0.07056769792442502
+              }
+            }
+          }
+        },
+        "fields": {
+          "T05": {
+            "gate": {
+              "dice": 0.18182842637185356,
+              "precision": 0.11125748502994012,
+              "recall": 0.4972104187615557
+            },
+            "middle": {
+              "dice": 0.2128860859822595,
+              "precision": 0.15242445685300526,
+              "recall": 0.35284958967206204
+            },
+            "adjacent": {
+              "dice": 0.2583429860391392,
+              "precision": 0.2069706560387606,
+              "recall": 0.3436374841869668
+            },
+            "late": {
+              "dice": 0.18297559675143538,
+              "precision": 0.1527140112663215,
+              "recall": 0.22819423270297448
+            }
+          },
+          "T11": {
+            "gate": {
+              "dice": 0.3520552578640984,
+              "precision": 0.2826542668750238,
+              "recall": 0.4666278649069544
+            },
+            "middle": {
+              "dice": 0.39091691355244085,
+              "precision": 0.3088441954264231,
+              "recall": 0.5323968476191975
+            },
+            "adjacent": {
+              "dice": 0.3960938996914498,
+              "precision": 0.34147091658882234,
+              "recall": 0.4715200327193217
+            },
+            "late": {
+              "dice": 0.32470685987293085,
+              "precision": 0.2980877982061601,
+              "recall": 0.3565462239071275
+            }
+          },
+          "T17": {
+            "gate": {
+              "dice": 0.359578918648538,
+              "precision": 0.37084368991230127,
+              "recall": 0.34897833090604174
+            },
+            "middle": {
+              "dice": 0.37241509850623844,
+              "precision": 0.28977858510481613,
+              "recall": 0.5209850390573282
+            },
+            "adjacent": {
+              "dice": 0.4061725655534598,
+              "precision": 0.34954963557083296,
+              "recall": 0.4846859967341895
+            },
+            "late": {
+              "dice": 0.35437150568729514,
+              "precision": 0.3903222381483251,
+              "recall": 0.3244847521955956
+            }
+          },
+          "T26": {
+            "gate": {
+              "dice": 0.5623239683810005,
+              "precision": 0.4566875262264874,
+              "recall": 0.7315355334585121
+            },
+            "middle": {
+              "dice": 0.6086145813910125,
+              "precision": 0.5976127601140805,
+              "recall": 0.6200290784753527
+            },
+            "adjacent": {
+              "dice": 0.5690743853915243,
+              "precision": 0.49786371603856266,
+              "recall": 0.6640559358812312
+            },
+            "late": {
+              "dice": 0.5393964397585759,
+              "precision": 0.4636204124946153,
+              "recall": 0.644782313273082
+            }
+          },
+          "T38": {
+            "gate": {
+              "dice": 0.3621341132016874,
+              "precision": 0.23741452737669036,
+              "recall": 0.762908238373044
+            },
+            "middle": {
+              "dice": 0.35401261645151855,
+              "precision": 0.23772208715167384,
+              "recall": 0.6930374570634098
+            },
+            "adjacent": {
+              "dice": 0.32519086592706714,
+              "precision": 0.20584119434152426,
+              "recall": 0.7739218145139305
+            },
+            "late": {
+              "dice": 0.2949653210917619,
+              "precision": 0.18052501710153426,
+              "recall": 0.8057630445450085
+            }
+          },
+          "T39": {
+            "gate": {
+              "dice": 0.38204082927525657,
+              "precision": 0.3433699727699129,
+              "recall": 0.4305275012065853
+            },
+            "middle": {
+              "dice": 0.35746941646361374,
+              "precision": 0.2755365804071912,
+              "recall": 0.5087499776558283
+            },
+            "adjacent": {
+              "dice": 0.33638256476772366,
+              "precision": 0.24670599721292735,
+              "recall": 0.5284843501421089
+            },
+            "late": {
+              "dice": 0.33559461494021464,
+              "precision": 0.22220225917318204,
+              "recall": 0.6853225604633287
+            }
+          },
+          "T44": {
+            "gate": {
+              "dice": 0.39917504714016344,
+              "precision": 0.6324312885879307,
+              "recall": 0.2916188355220865
+            },
+            "middle": {
+              "dice": 0.33367014807926176,
+              "precision": 0.7547532362459547,
+              "recall": 0.21417829920102857
+            },
+            "adjacent": {
+              "dice": 0.4568174939467312,
+              "precision": 0.6700963416799858,
+              "recall": 0.34652516300854075
+            },
+            "late": {
+              "dice": 0.4078460821552253,
+              "precision": 0.49029137951880064,
+              "recall": 0.3491367435026173
+            }
+          },
+          "T46": {
+            "gate": {
+              "dice": 0.29826857532379003,
+              "precision": 0.506986768011494,
+              "recall": 0.21128569635044955
+            },
+            "middle": {
+              "dice": 0.21109946075494307,
+              "precision": 0.4701898375204351,
+              "recall": 0.1361024462321458
+            },
+            "adjacent": {
+              "dice": 0.3100139716574948,
+              "precision": 0.5919100634237962,
+              "recall": 0.2100012554685312
+            },
+            "late": {
+              "dice": 0.18126998195688646,
+              "precision": 0.5019503002147522,
+              "recall": 0.11060677759857843
+            }
+          }
+        },
+        "coordinates": {
+          "T01": "e8d12df23605e1043bde7606498b07de63eaebc7a3aa66cc8530b300ddd80c1c",
+          "T24": "3c7436d271c1f3feda3dd2dd5b512b0014973347b8b6ddd9f64150451d529f2d",
+          "T32": "57ace20a3244568e09fd70762b6040352ea56dc86d2c8015cffc966eadf424a9",
+          "T40": "3f9095e0f04eaacf25df2f9e1487402e8b2e1eb1891b59cec38268cf3d92ba38"
+        }
+      }
+    ],
+    "eligible": true,
+    "reason": "Gated 6 + 9 beat gated 6 + 12 and both single blocks twice. The gains over block 6 persisted at matched training recall. The paired uniform and shuffled controls are missing.",
+    "fits": 16
+  },
+  "completed": "2026-12-17T13:16:26.326636+00:00"
+}

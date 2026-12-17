@@ -1,0 +1,105 @@
+{
+  "server": "valency",
+  "started": "2026-12-17T13:20:21.158943+00:00",
+  "query": {
+    "id": "search-1",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "few-shot transmission electron microscopy thin membrane segmentation multiscale feature learning foreground recall",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  "plan": "fe63a724ab1bde015fcaffa26e436b502e055951abe8e4ba52e2044bd0681d76",
+  "response_digest": "46d2d849379c767d4d2527d0841b82857e982b997a0444e20569d5d075051b7d",
+  "papers": [
+    {
+      "id": "2508.11469v1",
+      "title": "CoFi: A Fast Coarse-to-Fine Few-Shot Pipeline for Glomerular Basement Membrane Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2508.11469",
+      "first_author": "Hongjin Fang",
+      "author_count": 6,
+      "first_available": {
+        "value": "2025-08-15",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2308.09917v3",
+      "title": "Learning Multiscale Consistency for Self-supervised Electron Microscopy Instance Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2308.09917",
+      "first_author": "Yinda Chen",
+      "author_count": 6,
+      "first_available": {
+        "value": "2023-08-19",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "32863491",
+      "title": "Few-shot hypercolumn-based mitochondria segmentation in cardiac and outer hair cells in focused ion beam-scanning electron microscopy (FIB-SEM) data.",
+      "doi": "10.1016/j.patrec.2019.10.031",
+      "source": "pubmed",
+      "base_id": "32863491",
+      "first_author": "Dietlmeier, Julia",
+      "author_count": 6,
+      "first_available": {
+        "value": "2019-10-31",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "2404.00667v1",
+      "title": "Weakly-Supervised Cross-Domain Segmentation of Electron Microscopy with Sparse Point Annotation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2404.00667",
+      "first_author": "Dafei Qiu",
+      "author_count": 4,
+      "first_available": {
+        "value": "2024-03-31",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2403.07951v1",
+      "title": "SAMDA: Leveraging SAM on Few-Shot Domain Adaptation for Electronic Microscopy Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2403.07951",
+      "first_author": "Yiran Wang",
+      "author_count": 2,
+      "first_available": {
+        "value": "2024-03-12",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "35722938",
+      "title": "Multi-scale attention network for segmentation of electron dense deposits in glomerular microscopic images.",
+      "doi": "10.1002/jemt.24182",
+      "source": "pubmed",
+      "base_id": "35722938",
+      "first_author": "Yang, Jinyue",
+      "author_count": 5,
+      "first_available": {
+        "value": "2022-06-20",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    }
+  ]
+}

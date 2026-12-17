@@ -96,9 +96,11 @@ On [draw two](../progress/threads/fusion-encoder-depth-repeat.md), the
 6 and 9 (40.92%). The investigator closed promotion of the original gate
 and [proposed directional continuity](../progress/cycles/model-investigations/refinements/encoder-depth-repeat/followup/review.json).
 The [6 and 9 control map](../progress/maps/fusion-controls.md) documents
-the separate comparator gains. Tests reproduced the inputs and verified
-the measurements used in admission. Gated 6 and 9 still needs comparison
-with its own uniform and shuffled controls.
+the separate comparator gains. Gated blocks 6 and 9 gained 1.662 and
+1.867 points over block 6. The [investigator](../progress/cycles/model-investigations/fusion-controls/encoder-depth-repeat/review.json)
+approved 16 fits for uniform mixing and shuffled weights over the same
+blocks on [draw one](../progress/threads/controls-fusion-encoder-depth.md)
+and [draw two](../progress/threads/controls-fusion-encoder-depth-repeat.md).
 The [contour repeat](../progress/threads/contour-nonlinear-head-repeat.md)
 also failed. Changes against untouched tanh were −0.00083 and −0.00487
 Dice points on the two draws. Shuffled bands performed better both times.
@@ -151,9 +153,17 @@ removed 17.82%, 17.56% and 37.71% of the T05, T11 and T17 drawings. No
 marked pixels were removed in the other six images. The concentration
 in T01 does not by itself establish that pitch caused the difference.
 The released inference code uses original SAM ViT-H. The README refers to
-SAM 2. The [registered transfer](../progress/threads/cofi-lung.md) has
-started. Its support draws, six native masks and decision rules were
-fixed before fitting. Results remain pending.
+SAM 2. The [registered transfer](../progress/threads/cofi-lung.md)
+completed all five coarse fits and all nine field evaluations. Dice reached
+11.17% before filtering, 15.10% with unpruned prompts, 7.29% with source
+prompts and 7.09% with protected prompts. Every stage lost against archived
+overlap in every region. Relative to source prompts, protection shortened
+the mean longest omission by 64.6 nm and lost 0.201 Dice points. No sampled
+source negative lay on rejected annotated foreground. The
+[investigator](../progress/cycles/model-investigations/references/cofi/followup/review.json)
+closed the protection question and proposed matched multiscale recognition.
+The proposed test requires a way to distinguish supervised negatives from
+unknown pixels. The existing partial masks do not supply that information.
 
 **Scored investigations now run in the harness.** The [controller journal](../progress/cycles/journal.md)
 tracks each numeric release and bounded Codex decision. Four interventions

@@ -1,0 +1,322 @@
+{
+  "design": {
+    "operator": "secondary-fusion",
+    "proposal": "controls-fusion-encoder-depth",
+    "reviewed": "encoder-depth-repeat",
+    "source_trial": "fusion-encoder-depth",
+    "cycle": "model-investigations",
+    "area": "representation",
+    "search": "T28",
+    "study": "inner01",
+    "parent": "W+E",
+    "seed_offset": 0,
+    "policy": "03f15f57f5cfaae57b6e23eaef3a39b8592306db9c23644596b41840ec6a0123",
+    "assignment": "4500eae5226bb0a272892cc998b541e017a18cbe7b9804ad239952c253136d21",
+    "primary": "adjacent",
+    "reference": "middle",
+    "control": "uniform",
+    "arms": [
+      "middle",
+      "late",
+      "adjacent",
+      "uniform",
+      "shuffled"
+    ],
+    "required": [
+      "middle",
+      "late",
+      "uniform",
+      "shuffled"
+    ],
+    "matched": [
+      "uniform"
+    ],
+    "region": "T40",
+    "fields": [
+      "T44"
+    ],
+    "limits": {
+      "max_cpu_hours": 16,
+      "max_seconds": 14400,
+      "max_gb": 18,
+      "max_attempts": 2,
+      "max_fits": 8
+    }
+  },
+  "inputs": {
+    "T01": {
+      "receipt": {
+        "coordinate_digest": "62b5899af8e7c90d277f2a2287cfafae8bb67c3ea05c662daf828d97af59c0ec",
+        "cpu_seconds": 36.0,
+        "feature_cache_hashes": {
+          "T05": "ab02c09b38eb194237a6748e70ef083780196406610b053e1b8521a3f5ed4f44",
+          "T11": "bb01f5ecf32c022d5a9ecdb946902d042c1ab371befa5a7c3f6ccc71afe5a809",
+          "T17": "264b68ad58c8a901bd23685040dc098a7295bee8b1475ac79e1804fecfeb39c2",
+          "T26": "d451ef053b0a854a251dac8a6c29d9356df88ff49b720a26b1fdf9a6070f294c",
+          "T38": "ff951893be73812e4b71501b0ea8b0e2865ba1b2396bddb41f20c98926552ff5",
+          "T39": "21ca029ece984470ff3325409eee13514256c639b3a5984efa839928488f4f17",
+          "T44": "88f02a26fb36c73d520adb34ad19186e645ded965978248f06ebfcc8cf1913ca",
+          "T46": "074c9ea70b5bed4547bc47d77e82cf2d1aee2a4d43ae7714b8b39e527b349f7d"
+        },
+        "fields": {
+          "T05": {
+            "dice": 0.15012210234728093,
+            "intersection": 16475,
+            "painted": 61658,
+            "precision": 0.10438446429702845,
+            "predicted": 157830,
+            "recall": 0.26719971455447794
+          },
+          "T11": {
+            "dice": 0.3992328528777903,
+            "intersection": 30288,
+            "painted": 63571,
+            "precision": 0.34355716878402903,
+            "predicted": 88160,
+            "recall": 0.47644366141794214
+          },
+          "T17": {
+            "dice": 0.23855355243635026,
+            "intersection": 9084,
+            "painted": 45318,
+            "precision": 0.2945429785026426,
+            "predicted": 30841,
+            "recall": 0.20045015225738116
+          }
+        },
+        "fitted_state_hash": "cf6ec9a62db5beb99ba7893c54d9d9004f2ab11d146fdc348196654162790c67",
+        "fold": "T01",
+        "iterations": 119,
+        "method": "W+E",
+        "receipt_digest": "e9cc5f4eea2b54b86fbaec0fd938d5532619d5ec064b4c53dff85bc470d9bb65",
+        "runtime_digest": "7f5987aa53e4459218b63528412862c759d1586b4ff8ae6ce63a10dcb9adde7c",
+        "seconds": 26.002299800049514,
+        "seed_offset": 0,
+        "threshold": 2.9573116302490234,
+        "train_fields": [
+          "T26",
+          "T38",
+          "T39",
+          "T44",
+          "T46"
+        ],
+        "validation_fields": [
+          "T05",
+          "T11",
+          "T17"
+        ],
+        "wall_seconds": 24.032615400035866
+      },
+      "archive": "9ffd7c9e3dd483c0a19b969a98bbc2174b0ae4a759ac39ce5d69b766f8848363"
+    },
+    "T24": {
+      "receipt": {
+        "coordinate_digest": "a1aa5a90cacf3052ee2fc7535e7b0871f546852fadec6fe2c7b9dcb484266441",
+        "cpu_seconds": 52.5,
+        "feature_cache_hashes": {
+          "T05": "ab02c09b38eb194237a6748e70ef083780196406610b053e1b8521a3f5ed4f44",
+          "T11": "bb01f5ecf32c022d5a9ecdb946902d042c1ab371befa5a7c3f6ccc71afe5a809",
+          "T17": "264b68ad58c8a901bd23685040dc098a7295bee8b1475ac79e1804fecfeb39c2",
+          "T26": "d451ef053b0a854a251dac8a6c29d9356df88ff49b720a26b1fdf9a6070f294c",
+          "T38": "ff951893be73812e4b71501b0ea8b0e2865ba1b2396bddb41f20c98926552ff5",
+          "T39": "21ca029ece984470ff3325409eee13514256c639b3a5984efa839928488f4f17",
+          "T44": "88f02a26fb36c73d520adb34ad19186e645ded965978248f06ebfcc8cf1913ca",
+          "T46": "074c9ea70b5bed4547bc47d77e82cf2d1aee2a4d43ae7714b8b39e527b349f7d"
+        },
+        "fields": {
+          "T26": {
+            "dice": 0.5397396963123644,
+            "intersection": 87087,
+            "painted": 136871,
+            "precision": 0.4686405243530342,
+            "predicted": 185829,
+            "recall": 0.6362706490052678
+          }
+        },
+        "fitted_state_hash": "cef2ede03b0f81bf5ca953a7f7e8e29174f577950beb1439505083c5a6c885eb",
+        "fold": "T24",
+        "iterations": 131,
+        "method": "W+E",
+        "receipt_digest": "a731df0120ba147eb959d4a81ea1d7bd8e6773ea278c79c17126e89179e47bfc",
+        "runtime_digest": "7f5987aa53e4459218b63528412862c759d1586b4ff8ae6ce63a10dcb9adde7c",
+        "seconds": 38.04183480003849,
+        "seed_offset": 0,
+        "threshold": 2.9653358459472656,
+        "train_fields": [
+          "T05",
+          "T11",
+          "T17",
+          "T38",
+          "T39",
+          "T44",
+          "T46"
+        ],
+        "validation_fields": [
+          "T26"
+        ],
+        "wall_seconds": 35.47312640002929
+      },
+      "archive": "9e3aa73c42d6597323b458a792a53c08cda3588b242c4f3fb925570819abf99d"
+    },
+    "T32": {
+      "receipt": {
+        "coordinate_digest": "d59b49f48ebe9c84df9f95a9e3caa9618ace0c71fc82869606e893af4e3ed12f",
+        "cpu_seconds": 38.421875,
+        "feature_cache_hashes": {
+          "T05": "ab02c09b38eb194237a6748e70ef083780196406610b053e1b8521a3f5ed4f44",
+          "T11": "bb01f5ecf32c022d5a9ecdb946902d042c1ab371befa5a7c3f6ccc71afe5a809",
+          "T17": "264b68ad58c8a901bd23685040dc098a7295bee8b1475ac79e1804fecfeb39c2",
+          "T26": "d451ef053b0a854a251dac8a6c29d9356df88ff49b720a26b1fdf9a6070f294c",
+          "T38": "ff951893be73812e4b71501b0ea8b0e2865ba1b2396bddb41f20c98926552ff5",
+          "T39": "21ca029ece984470ff3325409eee13514256c639b3a5984efa839928488f4f17",
+          "T44": "88f02a26fb36c73d520adb34ad19186e645ded965978248f06ebfcc8cf1913ca",
+          "T46": "074c9ea70b5bed4547bc47d77e82cf2d1aee2a4d43ae7714b8b39e527b349f7d"
+        },
+        "fields": {
+          "T38": {
+            "dice": 0.2875410578774493,
+            "intersection": 25387,
+            "painted": 36682,
+            "precision": 0.18146792663226063,
+            "predicted": 139898,
+            "recall": 0.6920833106155607
+          },
+          "T39": {
+            "dice": 0.26966765383349783,
+            "intersection": 20488,
+            "painted": 55943,
+            "precision": 0.21340110616934183,
+            "predicted": 96007,
+            "recall": 0.36622991258960014
+          }
+        },
+        "fitted_state_hash": "2571fe68f32b032c63b01bed62b5059d23bd3630cbd159e2c26ddb073d970a85",
+        "fold": "T32",
+        "iterations": 113,
+        "method": "W+E",
+        "receipt_digest": "0bcdeca282319767f0a0d2874bd2384ef6a868d35a8ed8c57282840a19093f03",
+        "runtime_digest": "7f5987aa53e4459218b63528412862c759d1586b4ff8ae6ce63a10dcb9adde7c",
+        "seconds": 27.939497499959543,
+        "seed_offset": 0,
+        "threshold": 2.8829269409179688,
+        "train_fields": [
+          "T05",
+          "T11",
+          "T17",
+          "T26",
+          "T44",
+          "T46"
+        ],
+        "validation_fields": [
+          "T38",
+          "T39"
+        ],
+        "wall_seconds": 26.29281490005087
+      },
+      "archive": "894357e253e052fefbda807d5bec7c400d61be932dc22cae0e09bf41e590f092"
+    },
+    "T40": {
+      "receipt": {
+        "coordinate_digest": "2972f8cc4ac0fac4e4c153bda22bec180b9d0f9908c7e77a6d2a3a039efcd104",
+        "cpu_seconds": 38.9375,
+        "feature_cache_hashes": {
+          "T05": "ab02c09b38eb194237a6748e70ef083780196406610b053e1b8521a3f5ed4f44",
+          "T11": "bb01f5ecf32c022d5a9ecdb946902d042c1ab371befa5a7c3f6ccc71afe5a809",
+          "T17": "264b68ad58c8a901bd23685040dc098a7295bee8b1475ac79e1804fecfeb39c2",
+          "T26": "d451ef053b0a854a251dac8a6c29d9356df88ff49b720a26b1fdf9a6070f294c",
+          "T38": "ff951893be73812e4b71501b0ea8b0e2865ba1b2396bddb41f20c98926552ff5",
+          "T39": "21ca029ece984470ff3325409eee13514256c639b3a5984efa839928488f4f17",
+          "T44": "88f02a26fb36c73d520adb34ad19186e645ded965978248f06ebfcc8cf1913ca",
+          "T46": "074c9ea70b5bed4547bc47d77e82cf2d1aee2a4d43ae7714b8b39e527b349f7d"
+        },
+        "fields": {
+          "T44": {
+            "dice": 0.42717024235200635,
+            "intersection": 68812,
+            "painted": 174224,
+            "precision": 0.4650967881475073,
+            "predicted": 147952,
+            "recall": 0.39496280650197446
+          },
+          "T46": {
+            "dice": 0.39328116702902544,
+            "intersection": 39253,
+            "painted": 103547,
+            "precision": 0.40858323531554785,
+            "predicted": 96071,
+            "recall": 0.37908389427023476
+          }
+        },
+        "fitted_state_hash": "7bbc2abc3738400fd8f4b6f45dd519baa6835d038994634a7691ddacbf36b103",
+        "fold": "T40",
+        "iterations": 118,
+        "method": "W+E",
+        "receipt_digest": "65c1d5730dbffeabed22da1a8e5efe9c1b04df4d2765178c8dc9f139574f7d2f",
+        "runtime_digest": "7f5987aa53e4459218b63528412862c759d1586b4ff8ae6ce63a10dcb9adde7c",
+        "seconds": 25.18860910006333,
+        "seed_offset": 0,
+        "threshold": 3.147825241088867,
+        "train_fields": [
+          "T05",
+          "T11",
+          "T17",
+          "T26",
+          "T38",
+          "T39"
+        ],
+        "validation_fields": [
+          "T44",
+          "T46"
+        ],
+        "wall_seconds": 23.672481000074185
+      },
+      "archive": "ce422073fe887978c8d559cb4caa642beaad5daea63994776172ca7831ec19f6"
+    }
+  },
+  "encoder": "af2348d52df19383212be389fcd00605a898d947914f6f134fc67948102d35e2",
+  "protocol": "c4322aa5a10b15078776875e7ae73a70dcf55bfadc6c961a9eb3ceb14081ad71",
+  "controller": "e1f7905487c7a60373ddd962699d7fd8b2f3544084339c8ebca26a1650f24148",
+  "sources": {
+    "secondary_fusion.py": "98c731a5f1819a9c15ee8669fbad9a5badf9ed7a5dbfe36518d25571f830357e",
+    "fusion_trial.py": "19daa7b8e0e6410f5b9c30b7cb6c0cd27e756d61e91803066ff0d083e0b5aabe",
+    "refinement_trial.py": "eb403750a102f5f85bf2bcad0c50453467f9796a2b2a92387cf913e200cce080",
+    "fusion_features.py": "c7cb973ada60bc5b17214d41b00517982a839683d661d5fdce7800a17fb7de04",
+    "comparisons.py": "a44582429f9400b3429b0a021da63bcfb668107d681a87586d3ee9e1e4eefc77",
+    "contour_decisions.py": "cbb68c5bc477b7af6637689191db02c1db5b0be58caa187890f148993966d482",
+    "grid_features.py": "eb99b5a4e1a0d6af85d69e1f1c0997f9bddc70a631269406319d1239d3fd6d3f",
+    "grid_evaluation.py": "e52ba2b95f530c1ad0a8fc580881d1336c8cda11f5ad72a6236e45e36cb383b2",
+    "depth_features.py": "d0dc962863012feee8a74f094207c8fcc7ff5d8986e2e71aef4c54fd1c6f80b0",
+    "encoder.py": "b42f1c7c539562121bfa006b21eeafc46c5e0df6af2be2b406814e97640fc703",
+    "map_evidence.py": "1c82f00d8ac09955e850fa279094e4bca6c16e9cd6a5fea23bd77cc42b77120f",
+    "matrix_trial.py": "9883fbe2c2aaa793fde3f4c6806273dedbe17c40064bd654bc1dc529202e3b7f",
+    "methods.py": "644907c94d7834c3bb2ac6d33bf6dc7f69207f9b7e5be5bc087fdbc760881557",
+    "metrics.py": "a75e10f447c83a379b88b7ecf8fe2d887efd5e3e1e77b012221d376aaf486553",
+    "model_state.py": "9246ca58a610a375ecd3acb7542b1d0fc7b8a6ea44128905fb867ce11e015e98",
+    "proposals.py": "bee6f6e7bf8f3db4338486eab3ff79d4457cc48c1e4a657e83600192c3328ff1",
+    "refinement_design.py": "e79a4b410912eac16f9719871d789d913c9f98e799149bcb0fd1732358d2ffaa",
+    "score_review.py": "e7ef120c69b2c92873a57f7bb7b01cb758260a3284b6662422a13730924e42a7",
+    "trial_measure.py": "92423e3f4f2960c336740b8f015ee3e9b11e55f1a2bb6a4a4034cff45f641436"
+  },
+  "parent": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+  "outcome": "623cd2d2788b0d6f5cd1e93039b7fb1c2d61d6f4c9c089343ce2fb37871f253c",
+  "single": "a5a44d1c8f69f6b9e59f5d60d40f2fd17444f8e10a8ffc1d50a3782f04aeb4d2",
+  "single_outcome": "538c0a8553696aa9949a450c6015563ba7f1e6699b2a609ef8f4d11dac80951e",
+  "draws": {
+    "fusion-encoder-depth": "623cd2d2788b0d6f5cd1e93039b7fb1c2d61d6f4c9c089343ce2fb37871f253c",
+    "fusion-encoder-depth-repeat": "2879ed5e984c5157bee66e63c8bc35f72656f173b3749fea2c59e8c15f4308b9"
+  },
+  "blocks": {
+    "middle": 6,
+    "late": 9
+  },
+  "anchor": "middle",
+  "new": [
+    "uniform",
+    "shuffled"
+  ],
+  "reused": [
+    "middle",
+    "late",
+    "adjacent"
+  ]
+}

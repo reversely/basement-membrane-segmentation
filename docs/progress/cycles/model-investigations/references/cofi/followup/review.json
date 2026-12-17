@@ -1,0 +1,89 @@
+{
+  "response_digest": "aae580d14bbbfa49adf910268b03467c4714ef5b7718c8085f120320bd85040a",
+  "turn": "8acd2111a2e71d1043a4255922b9857e3c63427030fba2d810b1b7b19e95ff47",
+  "usage": {
+    "input_tokens": 13642,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 967,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T13:20:55.609816+00:00",
+  "review": {
+    "action": "propose",
+    "screening": [
+      {
+        "id": "2508.11469v1",
+        "status": "background",
+        "reason": "Describes the renal coarse-to-fine pipeline already investigated. Its truncated abstract supplies no independent scale intervention."
+      },
+      {
+        "id": "2308.09917v3",
+        "status": "included",
+        "reason": "Describes multiscale feature consistency under limited EM supervision, motivating a recognition-stage test."
+      },
+      {
+        "id": "32863491",
+        "status": "included",
+        "reason": "Provides a concrete few-shot EM method combining spatially aligned features from multiple network depths."
+      },
+      {
+        "id": "2404.00667v1",
+        "status": "excluded",
+        "reason": "Truncated abstract relies on instance centers and counting, which partial membrane drawings cannot supply reliably."
+      },
+      {
+        "id": "2403.07951v1",
+        "status": "background",
+        "reason": "Truncated abstract describes a different embedding adaptation architecture without isolating scale."
+      },
+      {
+        "id": "35722938",
+        "status": "background",
+        "reason": "Describes multiscale skip connections for deposits, but the truncated abstract lacks evaluation results and combines attention with scale."
+      },
+      {
+        "id": "2004.02134v1",
+        "status": "background",
+        "reason": "Source-supervised adversarial adaptation requires a separate labeled source domain and tests a different mechanism."
+      },
+      {
+        "id": "1810.09734v2",
+        "status": "background",
+        "reason": "Reports reconstruction-based transfer across EM domains, but does not isolate multiscale recognition."
+      },
+      {
+        "id": "2305.02569v1",
+        "status": "included",
+        "reason": "Connects resolution mismatch with cross-domain EM membrane segmentation, although several adaptation components are combined."
+      },
+      {
+        "id": "2210.13109v4",
+        "status": "excluded",
+        "reason": "Truncated instance-segmentation study requires sparse object points and count supervision unavailable for continuous membranes."
+      },
+      {
+        "id": "10.64898/2026.07.13.738355v1",
+        "status": "background",
+        "reason": "Combines multiple kernels with volumetric supervision propagation and refinement. Serial volumes are unavailable."
+      }
+    ],
+    "sources": [
+      "2308.09917v3",
+      "32863491",
+      "2305.02569v1"
+    ],
+    "finding": "Close the negative-protection intervention. Its 64.6 nm mean omission improvement accompanied a 0.0020 Dice loss and depended on one group. No source negative occupied rejected annotated foreground. Coarse recall of 0.1032 motivates testing recognition before pruning. Multiscale EM representation learning and aligned intermediate features provide a plausible intervention (2308.09917v3, 32863491). Resolution-sensitive membrane transfer supplies indirect motivation (2305.02569v1).",
+    "limitation": "The abstracts establish neither a lung benefit nor scale mismatch as the cause of failure. One previous support draw cannot distinguish unstable sampling from systematic recognition failure. Partial drawings cannot establish whole-field precision or true membrane thickness.",
+    "change": "Train the coarse recognizer with a feature-fusion head that bilinearly aligns shallow, intermediate and deep encoder maps to the prediction grid, projects each to equal width and concatenates them before classification. Prespecify repeated group-disjoint support draws and paired initialization seeds. Change only the feature inputs to the head.",
+    "control": "Use the identical three-branch head supplied with the deepest encoder map in every branch. Match branch input widths through fixed channel selection or padding in both arms. Hold encoder, trainable parameter count, support images, crops, augmentation, loss, updates, threshold, evaluation fields and random seeds fixed. Apply identical original pruning, prompting and frozen decoding to both arms. Also decode both arms unpruned using the same prompting rules. Keep archive and prior tanh predictions as fixed references.",
+    "prediction": "Multiscale fusion increases coarse recall on drawn membrane sites and shortens final mean longest annotated omissions without reducing Dice. Improvement should persist under unpruned decoding and across support draws.",
+    "reject_if": "Reject advancement unless paired group-level 95% confidence intervals favor higher coarse recall and shorter final omissions, with a Dice difference lower bound of at least zero, in both decoding paths. Average repeated draws within groups before inference. Reject the stability claim if fewer than half the draws improve both recall and continuity. Recall gains without continuity gains refute the proposed downstream benefit. Retain the archive if the candidate fails either archive safeguard on Dice or omissions.",
+    "prerequisites": "Clean TEM and partial binary drawings support an exploratory paired training test if enough independent support groups exist. Restrict scoring to the established annotation protocol, exclude unknown pixels from supervised negatives, and retain physical calibration for omission lengths. Verify group identities, calibration, support availability and valid scoring regions before registration. Defer confirmatory promotion pending independent unseen groups and adjudicated evaluation regions. Defer thickness-specific and cross-domain causal claims because the required measurements and source-domain evidence are absent."
+  },
+  "interpretation": "fe63a724ab1bde015fcaffa26e436b502e055951abe8e4ba52e2044bd0681d76",
+  "searches": [
+    "da237ed0a3145bc1cb79cbc8e98f1a34aca6dd8a023dd3d650151f22793b7e6d",
+    "5d9f758cbbf4d0a0c9712d7ff5a4545ff225e3e2b1eb1ff4094e00757612d681"
+  ]
+}

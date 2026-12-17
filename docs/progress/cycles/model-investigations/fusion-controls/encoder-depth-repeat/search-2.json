@@ -1,0 +1,105 @@
+{
+  "server": "valency",
+  "started": "2026-12-17T13:16:47.304156+00:00",
+  "query": {
+    "id": "search-2",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Biomedical image segmentation uniform averaging of intermediate encoder features complementary representations multilevel fusion equal weight baseline",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  "plan": "20c32cff374ab09ed840e0bdbd67e4789489fa94597cf9218bb5fca04b17f85a",
+  "response_digest": "9bec80f6f7d9bdca596534b176ce8863c6e9852f2d8bd60ce4b20961e3a6d7fc",
+  "papers": [
+    {
+      "id": "2408.09886v4",
+      "title": "Improved Baselines with Synchronized Encoding for Universal Medical Image Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2408.09886",
+      "first_author": "Sihan Yang",
+      "author_count": 6,
+      "first_available": {
+        "value": "2024-08-19",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "37501431",
+      "title": "FM-Unet: Biomedical image segmentation based on feedback mechanism Unet.",
+      "doi": "10.3934/mbe.2023535",
+      "source": "pubmed",
+      "base_id": "37501431",
+      "first_author": "Yuan, Lei",
+      "author_count": 3,
+      "first_available": {
+        "value": "2023-05-15",
+        "precision": "day",
+        "basis": "journal_issue"
+      }
+    },
+    {
+      "id": "1901.04949v1",
+      "title": "Cascade Decoder: A Universal Decoding Method for Biomedical Image Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "1901.04949",
+      "first_author": "Peixian Liang",
+      "author_count": 6,
+      "first_available": {
+        "value": "2019-01-15",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2604.22177v1",
+      "title": "Uni-Encoder Meets Multi-Encoders: Representation Before Fusion for Brain Tumor Segmentation with Missing Modalities",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2604.22177",
+      "first_author": "Peibo Song",
+      "author_count": 8,
+      "first_available": {
+        "value": "2026-04-24",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2509.20280v2",
+      "title": "HiPerformer: A High-Performance Global-Local Segmentation Model with Modular Hierarchical Fusion Strategy",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2509.20280",
+      "first_author": "Dayu Tan",
+      "author_count": 6,
+      "first_available": {
+        "value": "2025-09-24",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "41880259",
+      "title": "Rethinking Feature Interactions for Medical Image Segmentation: A Unified Hierarchical Aggregation Framework With Boundary Guidance.",
+      "doi": "10.1109/JBHI.2026.3677486",
+      "source": "pubmed",
+      "base_id": "41880259",
+      "first_author": "Yu, Chunlin",
+      "author_count": 5,
+      "first_available": {
+        "value": "2026-10",
+        "precision": "month",
+        "basis": "journal_issue"
+      }
+    }
+  ]
+}

@@ -71,7 +71,8 @@ def test_five_region_preview_tracks_recorded_release():
         image_progress.trial_overlay(project,name,field,preview=True,arm=record['results']['reference'])
 
 
-def test_fixed_combination_preview_uses_recorded_non_primary_arm():
+@pytest.mark.parametrize('operator',['five-combinations','objective-matrix'])
+def test_fixed_combination_preview_uses_recorded_non_primary_arm(operator):
     from nomad_harness import image_progress
 
     project = dashboard.PROJECT
@@ -83,7 +84,7 @@ def test_fixed_combination_preview_uses_recorded_non_primary_arm():
         if not result.get('cases'):
             continue
         design = image_progress.read(path.with_name('registration.json'))['design']
-        if design['operator']!='five-combinations':
+        if design['operator']!=operator:
             continue
         arm = next((key for key in result['cases'] if key!=result['candidate']),None)
         if arm is None:
@@ -98,10 +99,12 @@ def test_fixed_combination_preview_uses_recorded_non_primary_arm():
 @pytest.mark.parametrize('name, field, arms', [
     ('loss-five-encoder-depth','T46',('overlap-penalty',)),
     ('loss-five-nonlinear-head-layout','T46',('overlap-penalty',)),
-    ('foreground-five-nonlinear-head','T46',('overlap-foreground',)),
+    ('foreground-five-nonlinear-head-grids','T46',('overlap-foreground',)),
     ('cofi-lung','T46',('coarse','area','extent','unpruned','source','protected')),
     ('contour-nonlinear-head','T46',('contour-tanh',)),
     ('fusion-encoder-depth','T46',('gate',)),
+    ('controls-fusion-encoder-depth','T46',('adjacent',)),
+    ('controls-fusion-encoder-depth-repeat','T46',('adjacent',)),
 ])
 def test_preview_tracks_new_published_arms(name, field, arms):
     from nomad_harness import image_progress

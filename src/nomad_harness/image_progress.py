@@ -15,7 +15,7 @@ from .valency import digest
 
 OVERLAP_OPERATORS = ('five-region','five-combinations','fixed-loss','refinement-transfer','site-control',
                      'objective-matrix')
-FIELD_PREDICTION_OPERATORS = ('prompt-transfer','refinement','refinement-transfer')
+FIELD_PREDICTION_OPERATORS = ('prompt-transfer','refinement','refinement-transfer','secondary-fusion')
 
 
 def read(path):
@@ -68,7 +68,8 @@ def released_case(design, record, arm=None):
 def candidate_format(design, record, arm=None):
     candidate,_ = released_case(design,record,arm)
     operator, search = design.get('operator'), design.get('search')
-    native_scope = (operator=='prompt-transfer' and search=='all') or (operator=='refinement' and search in GROUPS)
+    native_scope = (operator=='prompt-transfer' and search=='all') or (
+        operator in ('refinement','secondary-fusion') and search in GROUPS)
     if native_scope and candidate in design['arms']:
         return candidate,candidate+'.npy'
     if operator in OVERLAP_OPERATORS and search=='all':
@@ -150,13 +151,7 @@ def trial_previews(project):
     return previews
 
 
-def trial_overlay(project, name, field, preview, arm=None):
-    root, design, record, identity = release(project,name)
-    label,_ = released_case(design,record,arm)
-    metrics = candidate_fields(design,record,label)
-    if field not in metrics:
-        raise PermissionError('Field is outside the published comparison')
-    candidate, filename = candidate_format(design,record,label)
+def prediction_receipt(root, design, identity, field, candidate):
     fold = MARKED[field]['group']
     method = prediction_method(design,candidate,field)
     matches = [row for row in score_rows(root,identity) if row[1:3]==(fold,method)]
@@ -174,7 +169,43 @@ def trial_overlay(project, name, field, preview, arm=None):
     if (sha256(receipt_path)!=receipt_hash or read(receipt_path)!=receipt
             or receipt['registration']!=identity or receipt['key']!=key):
         raise ValueError('Changed prediction receipt')
-    score_path = attempt_dir/'artifacts'/filename
+    return receipt,receipt_hash,attempt_dir/'artifacts'
+
+
+def trial_overlay(project, name, field, preview, arm=None):
+    root, design, record, identity = release(project,name)
+    label,_ = released_case(design,record,arm)
+    metrics = candidate_fields(design,record,label)
+    if field not in metrics:
+        raise PermissionError('Field is outside the published comparison')
+    candidate, filename = candidate_format(design,record,label)
+    receipt,_,directory = prediction_receipt(root,design,identity,field,candidate)
+    if design['operator']=='secondary-fusion':
+        # This draw fitted only the missing controls. The tested gate belongs to the earlier released pair.
+        row = record['results']['fields'][field]
+        link = row['applied']['sources'][candidate]
+        prior,old,release_record,registration = release(project,design['source_trial'])
+        registration_record = read(project/'docs'/'progress'/'experiments'/name/'registration.json')
+        previous = release_record['results']['fields'][field]
+        source_receipt,h,directory = prediction_receipt(prior,old,registration,field,candidate)
+        model = release_record['results']['fits'][MARKED[field]['group']]['arms'][candidate]
+        if (old['operator']!='refinement' or old['proposal']!=design['source_trial']
+                or digest(registration_record)!=identity or registration_record['parent']!=registration
+                or registration_record['outcome']!=release_record['result_digest']
+                or any(old[k]!=design[k] for k in ('study','search','seed_offset'))
+                or candidate not in old['arms'] or link['trial']!=old['proposal']
+                or link['registration']!=registration or link['fold']!=MARKED[field]['group']
+                or link['method']!=field or link['product']!=filename
+                or link['receipt_sha256']!=h or link['receipt_digest']!=digest(source_receipt)
+                or link['sha256']!=source_receipt['products'][filename]
+                or link['fitted_state_hash']!=receipt['result']['fitted_state_hashes'][candidate]
+                or link['fitted_state_hash']!=model['fitted_state_hash']
+                or source_receipt['result']!=previous['applied']
+                or row['thresholds'][candidate]!=receipt['result']['thresholds'][candidate]
+                or any(previous[k][candidate]!=row[k][candidate] for k in ('metrics','thresholds'))):
+            raise ValueError('Different gated prediction or original receipt')
+        receipt = source_receipt
+    score_path = directory/filename
     if sha256(score_path)!=receipt['products'].get(filename):
         raise ValueError('Changed prediction artifact')
     if not re.fullmatch(r'[A-Za-z0-9_-]{1,64}',design['study']):
