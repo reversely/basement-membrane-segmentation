@@ -441,6 +441,9 @@ class Handler(BaseHTTPRequestHandler):
                 self.respond(json.dumps(journey()).encode(), 'application/json')
             elif request.path == '/figure.jpg':
                 self.respond((PROJECT/'.nomad/figure1_lung_basal_lamina.jpg').read_bytes(), 'image/jpeg')
+            elif request.path == '/api/agent-activity':
+                from .agent_activity import agent_activity
+                self.respond(json.dumps(agent_activity(PROJECT)).encode(), 'application/json')
             elif request.path == '/api/agents':
                 self.respond(json.dumps(read_agents()).encode(), 'application/json')
             elif request.path == '/api/runs':

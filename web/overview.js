@@ -15,7 +15,7 @@ const inspect = id => '/monitor?run='+encodeURIComponent(id);
 const mean = values => values.reduce((a,b)=>a+b,0)/values.length;
 const percent = x => x == null ? 'Unavailable' : (100*x).toFixed(2)+'%';
 const clock = timestamp => new Date(timestamp*1000).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'});
-let previousJournal='', previousActivity='', entries=[], archive, topics={};
+let previousJournal='', previousActivity='', previousAgents='', entries=[], archive, topics={};
 $('overview').hidden=journal;
 $('journal').hidden=!journal;
 document.querySelector('nav a[href="'+location.pathname+'"]').setAttribute('aria-current','page');
@@ -240,6 +240,37 @@ function stateLabel(state){
   const key=state.toLowerCase().replaceAll(' ','-');
   return create('span',state.replace(/^./,c=>c.toUpperCase()),'task-state '+key);
 }
+async function refreshAgentActivity(){
+  let activity;
+  try{
+    const response=await fetch('/api/agent-activity',{cache:'no-store'});
+    if(response.ok)activity=await response.json();
+  }catch{}
+  const {available=false,agents=[]}=activity||{};
+  const signature=JSON.stringify([available,agents.map(({seen,...agent})=>agent)]);
+  if(signature===previousAgents)return;
+  previousAgents=signature;
+  const active=agents.filter(agent=>agent.state==='active');
+  const recent=agents.filter(agent=>agent.state!=='active');
+  const count=active.length;
+  const summary=available?(count?count+' active Codex '+(count===1?'turn':'turns'):'No active Codex turns'):
+    'Agent activity is unavailable on this host.';
+  if($('agentSummary').textContent!==summary)$('agentSummary').textContent=summary;
+  const rowFor=agent=>{
+    const row=create('article',undefined,'agent-row'), identity=create('div'), state=create('div');
+    identity.append(create('strong',agent.name+(agent.role?' · '+agent.role:'')),
+      create('small',agent.parent?'Worker for '+agent.parent:agent.kind==='worker'?'Research worker':'Workspace session'));
+    state.append(stateLabel(agent.state),create('small',agent.state==='active'?'Started '+clock(agent.changed):
+      agent.state==='unconfirmed'?'Last activity '+clock(agent.seen):clock(agent.changed)));
+    row.append(identity,state);
+    return row;
+  };
+  $('agentActivity').hidden=!count;
+  $('agentActivity').replaceChildren(...active.map(rowFor));
+  $('agentHistory').hidden=!recent.length;
+  $('agentHistory').querySelector('summary').textContent='Recent agent turns · '+recent.length;
+  $('agentHistoryRows').replaceChildren(...recent.map(rowFor));
+}
 function meter(label,done,total){
   const row=create('div',undefined,'phase-meter');
   row.append(create('span',label),create('strong',total?done+' / '+total:'Pending'));
@@ -265,7 +296,9 @@ function renderActivity({runs,trials=[],commands=[]}){
   $('currentLink').href=inspected?inspect(inspected.id):'/monitor';
   const leased=runs.reduce((sum,run)=>sum+run.active.length,0);
   const state=liveRuns.length||liveTrials.length||liveCommands.length?'Work in progress':'No active jobs reported';
-  const summary=state+' · '+liveTrials.length+' running trials · '+leased+' leased run jobs · '+liveCommands.length+' other workspace commands';
+  const count=(total,label)=>total+' '+label+(total===1?'':'s');
+  const summary=[state,count(liveTrials.length,'running trial'),count(leased,'leased run job'),
+    count(liveCommands.length,'other workspace command')].join(' · ');
   if($('activitySummary').textContent!==summary)$('activitySummary').textContent=summary;
   const rows=[];
   const priority={running:0,starting:0,blocked:1,failed:1};
@@ -360,6 +393,7 @@ async function refresh(){
     if(data.entries)readJournal(data);
     if(!journal){
       renderActivity(data);
+      refreshAgentActivity();
       archive=data.archives.at(-1);
       chart();
     }

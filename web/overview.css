@@ -32,7 +32,13 @@ figure img{width:100%;display:block;background:#dae0de}figcaption{margin-top:7px
 .sectionTitle{justify-content:space-between;margin:36px 0 14px;gap:10px;flex-wrap:wrap}
 .sectionTitle a{font-size:14px}
 .card,details{background:white;border:1px solid var(--line);padding:24px}
-#activitySummary{padding:10px 0;font-size:14px;color:var(--muted)}
+#activitySummary,#agentSummary{padding:10px 0;font-size:14px;color:var(--muted)}
+.agent-rows{border-bottom:1px solid var(--line)}
+.agent-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,175px);align-items:start;gap:8px 16px;border-top:1px solid var(--line);padding:9px 0}
+.agent-row small{display:block}
+#agentHistory{padding:10px 0;background:transparent;border:0}
+#agentHistory summary{font-size:14px;color:var(--accent)}
+#agentHistoryRows{margin-top:10px}
 .activity-rows{border-bottom:1px solid var(--line)}
 .activity-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:8px 24px;border-top:1px solid var(--line);padding:12px 0}
 .activity-row h3{font-size:17px;margin:0 0 3px;overflow-wrap:anywhere}
@@ -40,7 +46,7 @@ figure img{width:100%;display:block;background:#dae0de}figcaption{margin-top:7px
 .activity-row>.task-state{justify-self:start}
 .task-meters{display:grid;gap:6px}
 .task-state{color:var(--muted);font-size:13px;line-height:1.3}
-.task-state.running,.task-state.starting,.task-state.analyzing{color:var(--accent);font-weight:650}
+.task-state.running,.task-state.active,.task-state.starting,.task-state.analyzing{color:var(--accent);font-weight:650}
 .task-state.blocked,.task-state.failed{color:#9c302a;font-weight:650}
 .phase-meter{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 10px;font-size:13px}
 .phase-meter progress{grid-column:1/-1}
