@@ -31,13 +31,11 @@ def inspect(url, output):
 
         try:
             page.goto(url+'/')
-            page.wait_for_selector('#effectOverview .big')
-            if page.locator('#historyBox').is_visible():
-                page.locator('#historyBox summary').click()
-                page.wait_for_selector('#deskHistory .run')
-                page.locator('#historyBox summary').click()
+            page.wait_for_selector('#workLanes')
             snapshot('overview')
-            page.locator('#areaCards a').first.click()
+            page.locator('#workFilters [data-view="outputs"]').click()
+            page.get_by_role('link', name='Masks and differences for Fixed W+E overlap comparison').wait_for()
+            page.get_by_role('link', name='Research map', exact=True).click()
             page.wait_for_selector('.reading .resultCard')
             snapshot('context')
             if page.locator('.fieldGrid button').count():
@@ -71,8 +69,9 @@ def inspect(url, output):
             page.wait_for_selector('#worklogIndex button')
             snapshot('journal')
             page.locator('#worklogIndex button').first.click()
-            page.locator('#expand').click()
-            assert page.locator('details[open]:visible').count()
+            if page.locator('#expand').inner_text() == 'Expand all':
+                page.locator('#expand').click()
+            assert page.locator('#entries details[open]:visible').count()
             page.locator('#clear').click()
             page.locator('#filter').fill('T17')
             assert page.locator('details:visible').count()

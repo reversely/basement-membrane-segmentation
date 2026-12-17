@@ -333,13 +333,23 @@ def overview():
             continue
     text = (PROJECT/'docs/progress/research-journal.md').read_text(encoding='utf-8')
     record = live_trials(research())
+    trial_topics = {}
+    for area in record['areas']:
+        for topic in area['threads']:
+            if not (name := topic.get('trial')):
+                continue
+            effects = [effect for effect in topic['effects'] if effect.get('trial')==name]
+            result = effects[-1] if effects else {}
+            trial_topics[name] = dict(area=area['id'], thread=topic['id'], title=topic['title'], status=topic['status'],
+                                      published=bool(topic.get('outcome')), effect=result.get('delta'),
+                                      comparison=result.get('name'))
     areas = [dict(id=a['id'], title=a['title'], question=a['question'], lead=a['lead'],
                   threads=[{k:t[k] for k in ('id','title','status','entries')} for t in a['threads']],
                   included=a['literature']['counts'].get('included',0) if a['literature'] else None,
                   proposals=len(a['literature']['proposals']) if a['literature'] else 0) for a in record['areas']]
     from .desk import command_history
     return dict(runs=sorted(runs,key=lambda r:r['started']), journal=text, entries=record['entries'],
-                commands=command_history(PROJECT/'.nomad'/'desk'),trials=record['trials'],
+                commands=command_history(PROJECT/'.nomad'/'desk'),trials=record['trials'],trial_topics=trial_topics,
                 areas=areas, comparison=record['comparison']['estimate'], **journey())
 
 
@@ -443,7 +453,9 @@ class Handler(BaseHTTPRequestHandler):
                 self.respond((PROJECT/'.nomad/figure1_lung_basal_lamina.jpg').read_bytes(), 'image/jpeg')
             elif request.path == '/api/agent-activity':
                 from .agent_activity import agent_activity
-                self.respond(json.dumps(agent_activity(PROJECT)).encode(), 'application/json')
+                output_for = parse_qs(request.query).get('output', [None])[0]
+                activity = agent_activity(PROJECT, output_for=output_for)
+                self.respond(json.dumps(activity).encode(), 'application/json')
             elif request.path == '/api/agents':
                 self.respond(json.dumps(read_agents()).encode(), 'application/json')
             elif request.path == '/api/runs':

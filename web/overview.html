@@ -19,34 +19,40 @@
   <section id="overview">
     <div class="dashboard-heading">
       <h1>AI-Powered Basement Membrane Segmentation and Quantification</h1>
-      <div class="dashboard-links"><a href="/monitor#scores">Image scores</a><a href="#findings">Measured changes</a><a href="/journal">Decision log</a></div>
+      <a href="/research?area=context&amp;thread=overlap#fields">Compare overlap masks</a>
     </div>
-    <div class="sectionTitle"><h2>Agent activity</h2><a href="/monitor#agents">Implementation ledger</a></div>
-    <div id="agentSummary" role="status">Loading agent activity</div>
-    <div id="agentActivity" class="agent-rows" hidden></div>
-    <details id="agentHistory" hidden><summary>Recent agent turns</summary><div id="agentHistoryRows"></div></details>
-    <div class="sectionTitle"><h2 id="activity">Numeric jobs and workspace commands</h2><a href="/monitor" id="currentLink">Open run monitor</a></div>
-    <div id="activitySummary" role="status"></div>
-    <div id="live" class="activity-rows"></div>
-    <div class="sectionTitle"><h2 id="findings">Measured changes</h2></div>
-    <div id="effectOverview" class="card"></div>
-    <div id="trialOutcomes" hidden></div>
-    <div class="sectionTitle"><h2>Research threads</h2><a href="/research">Open research map</a></div>
-    <div id="areaCards"></div>
-    <div class="sectionTitle"><h2>Recent worklog entries</h2><a href="/journal">Open worklog</a></div>
-    <div id="updates"></div>
-    <div class="sectionTitle"><h2>Fixed benchmark</h2><a href="/monitor#scores">Compare image scores</a></div>
-    <div class="card bench">
-      <div><div class="big" id="best">—</div><h3>Fixed benchmark mean Dice</h3>
-        <p id="baseline"></p><p>Each region has equal weight. Scores measure agreement with the supplied drawings.</p></div>
-      <div><label for="metric">Compare methods by</label>
-        <select id="metric"><option value="dice">Dice</option><option value="precision">Precision</option><option value="recall">Recall</option></select>
-        <div id="chart"></div></div>
-    </div>
-    <div class="sectionTitle"><h2>Local runs</h2><small>Oldest first</small></div>
-    <div id="runs" class="card"></div>
-    <details id="historyBox" hidden><summary>Workspace commands</summary><div id="deskHistory"></div></details>
-    <details id="analysisHistory" hidden><summary>Analysis history</summary><div id="analyses"></div></details>
+    <section class="workboard" aria-labelledby="work-heading">
+      <h2 id="work-heading">Activity and outputs</h2>
+      <div class="work-filters" id="workFilters" role="group" aria-label="Filter activity">
+        <button type="button" data-view="recent" aria-pressed="true">Recent</button>
+        <button type="button" data-view="active" aria-pressed="false"><strong id="activeCount">&mdash;</strong>In progress</button>
+        <button type="button" data-view="attention" aria-pressed="false"><strong id="attentionCount">&mdash;</strong>Needs attention</button>
+        <button type="button" data-view="outputs" aria-pressed="false"><strong id="outputCount">&mdash;</strong>Outputs</button>
+      </div>
+      <div id="workLanes" class="work-lanes" hidden>
+        <section aria-labelledby="current-heading">
+          <h3 id="current-heading">Current work</h3>
+          <ul id="currentWork" class="work-rows"></ul>
+          <p id="currentEmpty" hidden>Nothing is running or needs attention.</p>
+        </section>
+        <section aria-labelledby="outputs-heading">
+          <h3 id="outputs-heading">Latest outputs</h3>
+          <ul id="recentOutputs" class="work-rows"></ul>
+          <p id="outputsEmpty" hidden>No outputs are available yet.</p>
+        </section>
+      </div>
+      <div id="workTable" hidden>
+        <div class="work-columns" aria-hidden="true"><span>Work</span><span>Status</span><span>Output</span></div>
+        <ul id="workRows" class="work-rows"></ul>
+      </div>
+      <p id="workEmpty" role="status">Loading workspace activity</p>
+      <p id="agentUnavailable" hidden>Agent activity is unavailable on this host.</p>
+    </section>
+    <dialog id="outputDialog" aria-labelledby="outputTitle">
+      <form method="dialog"><button>Close</button></form>
+      <h2 id="outputTitle"></h2>
+      <pre id="outputText"></pre>
+    </dialog>
   </section>
   <section id="journal" hidden>
     <h1>Research worklog</h1>

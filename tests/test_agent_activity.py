@@ -49,6 +49,9 @@ def test_agent_activity_scopes_turns_and_observes_completion(tmp_path, monkeypat
     result = agent_activity(project, home)
     assert next(a for a in result['agents'] if a['id']=='child')['state']=='finished'
     assert 'Private transcript text' not in json.dumps(result)
+    assert agent_activity(project, home, output_for='child') == {
+        'output': 'Private transcript text', 'truncated': False}
+    assert agent_activity(project, home, output_for='unrelated') == {}
 
 
 def test_missing_local_codex_store_reports_unavailable(tmp_path):
