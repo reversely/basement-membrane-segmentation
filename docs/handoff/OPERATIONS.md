@@ -33,15 +33,23 @@ different calibration or another modality by copying the first collection
 in the next import. Each collection supports one serial stack. Keep original
 uploads separately. The store retains pixel arrays, filenames and hashes.
 
-Select **Profile** and drag across an image. Drag an endpoint to adjust it.
-Use **Raw** to inspect the underlying image, **Validation** to verify native
-arrays and inspect provenance, and the correspondence control below the images
-to inspect overlap. Arrow keys step serial planes. **Save revision** records
-the views and notes. **History** reopens or exports an exact revision as JSON.
-The graph exports the currently plotted samples as CSV.
+Open a raw acquisition or a completed interval in **Collection**.
+**Run morphology analysis** explicitly commissions collection processing.
+The status control opens run history, pause, resume, cancel and ZIP export.
+**Profile** draws a sampling line. **Region** draws an editable rectangle.
+**Save revision** records native views and notes. **History** reopens or
+exports a revision. The intensity graph exports CSV.
 
-Run the numerical checks and the real browser test after importing the lung
-collection. The browser test uses an isolated temporary database and hard
+Select **Investigate in 3D** from a TEM interval or **Create virtual section**
+from a tracked serial patch. Drag the geometry to orbit and the gold handles
+to adjust the slab. Escape restores the saved cut. **Save trial** branches
+a comparison. **Judgments** shows cited trials and decisions. Use
+**Correct intercept** to commission a revised run from a completed one.
+Open that run and choose **Compare revisions** to inspect earlier evidence.
+
+Back up older installations before first launch. The [migration record](../progress/microscopy-ui.md)
+explains the separate recovery archive. Run the browser check after a
+completed mixed analysis with multiple eligible patches. The browser test uses an isolated temporary database and hard
 links on the same volume. Windows uses installed Edge. Unix requires
 Playwright Chromium and remains untested.
 

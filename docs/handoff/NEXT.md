@@ -4,9 +4,10 @@
 
 Validate the T11–T17 transform with independent local landmarks before enabling
 linked navigation. Establish serial drift, spacing and trace support before
-quantifying depth. The browser currently supports independent raw planes and
-manual profile placement. Automated morphometry, simulation, agent operation,
-deployment testing and the 30-minute performance study remain open.
+quantifying depth. The [UI verification record](../progress/microscopy-ui.md)
+tracks remaining interaction and replay work, including arbitrary contour
+tracing, targetless trial commits, group commissioning and live concurrency.
+Deployment and the 30-minute performance study are still open.
 
 ## Segmentation study
 

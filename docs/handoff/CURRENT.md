@@ -13,11 +13,11 @@ adaptive experiments and is a projection. No outer score has been released.
 
 The [microscopy workspace](OPERATIONS.md#microscopy-workspace) runs separately
 on port 8766. The lung subset includes 13 TEM fields and seven SBF-SEM planes.
-The Windows Edge check exercised T11, T17 and 0028 profiles, a server restart
-with a 0029 draft, two saved revisions, native export and a new SEM import.
-The example lines sample greyscale intensity. Their lengths describe the
-sampling window. The T17 footprint is an exploratory estimate and the
-serial cut step remains unverified.
+The [interface checks and screenshots](../progress/microscopy-ui.md) cover
+project startup, migration, the 23-interval and six-patch run, native profiles,
+virtual sectioning, independent branches, review and restart in Edge.
+The live desk uses an assumed serial step. Treat virtual matches as unpaired
+mask comparisons and inspect the independent drawing overlap.
 
 The [localization protocol](../progress/cycles/profile-localization/protocol.md)
 addresses a signed proposal after the depth controls failed. Both source
