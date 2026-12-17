@@ -580,3 +580,25 @@ References used for the macOS integration diagnosis:
 [Codex terminal sandbox rules](https://github.com/openai/codex/blob/main/codex-rs/sandboxing/src/seatbelt_base_policy.sbpl).
 These explain platform requirements; successful numeric-worker tests alone do
 not prove a working coding-agent boundary.
+
+## Commission and audit a microscopy comparison
+
+Use the collection ID returned by import and the batch ID returned by
+submit. The [join record](../progress/microscopy-join.md) includes tested
+IDs, export format, evidence limits and recovery checks.
+
+```powershell
+.\nomad.cmd microscopy submit --collection $collection --offline
+.\nomad.cmd microscopy status --collection $collection --batch $batch
+.\nomad.cmd microscopy replay --collection $collection --batch $batch
+.\nomad.cmd microscopy report --collection $collection --batch $batch
+.\nomad.cmd microscopy export --collection $collection --batch $batch
+```
+
+Use `pause`, `resume` or `cancel` with the same two IDs. Resume a lost worker
+on the same code and data. Omit `--offline` to request local Ollama
+`qwen3-vl:2b` proposals. The desk and numerical replay work offline.
+Use `--portable` for the W and local contrast control. By default, available
+released TEM predictions are verified before use. Check the stored plan for
+the actual mapping. Keep the workspace, source archives and model receipts
+together when moving installations.

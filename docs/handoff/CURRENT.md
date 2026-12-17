@@ -489,3 +489,11 @@ Windows. The probe verified an output grant, private read/write denial, source
 write denial and failure to connect to a reachable loopback listener. The
 candidate build now uses measured crops of a permitted real micrograph.
 Full study dispatch and the coding backend still require end-to-end verification.
+
+## Virtual section evidence
+
+The [microscopy join](../progress/microscopy-join.md) compares unpaired
+intervals and reconstructed serial patches. Withholding a patch and changing
+one contour both changed the leading T05-width candidate. Neither changed
+interruption review order. Only one serial face has a drawing and overlap
+there was weak. Keep mask widths separate from biological thickness.

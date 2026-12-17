@@ -148,3 +148,12 @@ bounded budgets, correct global release, replay and no surviving workers.
 The monitored real run and GUI supplement this deliverable; they do not replace
 it. Update CURRENT with observed results and retain failure evidence when a
 candidate or integration step is corrected.
+
+## Microscopy validation
+
+Start with the [observed limitations](../progress/microscopy-join.md).
+Verify serial identity and step size, audit local trace selection against
+independent annotations and calibrate boundary uncertainty. Obtain blinded
+interruption review before evaluating benefit. Retain the same eligible
+locations and budget across policies. Keep simulated and acquired evidence
+separate when extending the bounded agent and testing recovery.

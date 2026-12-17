@@ -1,0 +1,1194 @@
+{
+  "orders": {
+    "TEM": [
+      "P08",
+      "P10",
+      "P04",
+      "P06",
+      "P09",
+      "P11",
+      "P00",
+      "P02",
+      "P05",
+      "P07",
+      "P01",
+      "P03"
+    ],
+    "baseline": [
+      "P08",
+      "P10",
+      "P04",
+      "P06",
+      "P09",
+      "P11",
+      "P00",
+      "P02",
+      "P05",
+      "P07",
+      "P01",
+      "P03"
+    ],
+    "shuffled": [
+      "P08",
+      "P10",
+      "P04",
+      "P09",
+      "P11",
+      "P00",
+      "P02",
+      "P05",
+      "P01",
+      "P03",
+      "P06",
+      "P07"
+    ],
+    "learned": [
+      "P08",
+      "P10",
+      "P04",
+      "P06",
+      "P00",
+      "P02",
+      "P09",
+      "P11",
+      "P05",
+      "P07",
+      "P01",
+      "P03"
+    ]
+  },
+  "budget": 3,
+  "seed": 107,
+  "recall": {
+    "TEM": 0.5,
+    "baseline": 0.5,
+    "shuffled": 0.5,
+    "learned": 0.5
+  },
+  "continuous": {
+    "P00": true,
+    "P01": false,
+    "P02": true,
+    "P03": false,
+    "P04": true,
+    "P05": false,
+    "P06": true,
+    "P07": false,
+    "P08": true,
+    "P09": false,
+    "P10": true,
+    "P11": false
+  },
+  "positives": 6,
+  "eligible": 12,
+  "source_poses": [
+    {
+      "angle": -5,
+      "slab": 0,
+      "pixel": 5,
+      "depth": 35,
+      "tilt": 0,
+      "shift": 0,
+      "along": 0
+    },
+    {
+      "angle": 0,
+      "slab": 0,
+      "pixel": 5,
+      "depth": 35,
+      "tilt": 0,
+      "shift": 0,
+      "along": 0
+    },
+    {
+      "angle": 5,
+      "slab": 0,
+      "pixel": 5,
+      "depth": 35,
+      "tilt": 0,
+      "shift": 0,
+      "along": 0
+    }
+  ],
+  "query": {
+    "angle": 2.5,
+    "slab": 0,
+    "pixel": 5,
+    "depth": 35,
+    "tilt": 0,
+    "shift": 0,
+    "along": 0
+  },
+  "cases": [
+    {
+      "name": "P00",
+      "target": "P00",
+      "kind": "gap",
+      "search": "P00",
+      "separation": 50,
+      "orders": {
+        "baseline": [
+          "P00",
+          "P07",
+          "P02",
+          "P05",
+          "P04",
+          "P11",
+          "P06",
+          "P09",
+          "P03",
+          "P01",
+          "P08",
+          "P10"
+        ],
+        "learned": [
+          "P00",
+          "P04",
+          "P08",
+          "P03",
+          "P07",
+          "P11",
+          "P02",
+          "P06",
+          "P10",
+          "P01",
+          "P05",
+          "P09"
+        ],
+        "refined": [
+          "P00",
+          "P07",
+          "P02",
+          "P05",
+          "P04",
+          "P11",
+          "P06",
+          "P09",
+          "P03",
+          "P01",
+          "P08",
+          "P10"
+        ]
+      },
+      "votes": {
+        "baseline": {
+          "continuous": 2,
+          "unknown": 1,
+          "conflicting": 0,
+          "total": 3
+        },
+        "learned": {
+          "continuous": 3,
+          "unknown": 0,
+          "conflicting": 0,
+          "total": 3
+        },
+        "refined": {
+          "continuous": 2,
+          "unknown": 1,
+          "conflicting": 0,
+          "total": 3
+        }
+      },
+      "eligible": 12,
+      "trial": "P00",
+      "decision": {
+        "status": "offline"
+      },
+      "followup": null,
+      "positions": {
+        "TEM": 7,
+        "baseline": 7,
+        "shuffled": 6,
+        "learned": 5,
+        "refined": 7
+      }
+    },
+    {
+      "name": "P01",
+      "target": "P01",
+      "kind": "gap",
+      "search": "P01",
+      "separation": 30,
+      "orders": {
+        "baseline": [
+          "P01",
+          "P03",
+          "P05",
+          "P02",
+          "P07",
+          "P00",
+          "P09",
+          "P06",
+          "P11",
+          "P04",
+          "P10",
+          "P08"
+        ],
+        "learned": [
+          "P01",
+          "P05",
+          "P09",
+          "P02",
+          "P06",
+          "P10",
+          "P03",
+          "P07",
+          "P11",
+          "P00",
+          "P04",
+          "P08"
+        ],
+        "refined": [
+          "P01",
+          "P03",
+          "P05",
+          "P02",
+          "P07",
+          "P00",
+          "P09",
+          "P06",
+          "P11",
+          "P04",
+          "P10",
+          "P08"
+        ]
+      },
+      "votes": {
+        "baseline": {
+          "continuous": 0,
+          "unknown": 3,
+          "conflicting": 0,
+          "total": 3
+        },
+        "learned": {
+          "continuous": 0,
+          "unknown": 3,
+          "conflicting": 0,
+          "total": 3
+        },
+        "refined": {
+          "continuous": 0,
+          "unknown": 3,
+          "conflicting": 0,
+          "total": 3
+        }
+      },
+      "eligible": 12,
+      "trial": "P01",
+      "decision": {
+        "status": "offline"
+      },
+      "followup": null,
+      "positions": {
+        "TEM": 11,
+        "baseline": 11,
+        "shuffled": 9,
+        "learned": 11,
+        "refined": 11
+      }
+    },
+    {
+      "name": "P02",
+      "target": "P02",
+      "kind": "gap",
+      "search": "P02",
+      "separation": 50,
+      "orders": {
+        "baseline": [
+          "P02",
+          "P05",
+          "P07",
+          "P00",
+          "P06",
+          "P09",
+          "P11",
+          "P04",
+          "P01",
+          "P03",
+          "P10",
+          "P08"
+        ],
+        "learned": [
+          "P02",
+          "P06",
+          "P10",
+          "P01",
+          "P03",
+          "P05",
+          "P07",
+          "P09",
+          "P11",
+          "P00",
+          "P04",
+          "P08"
+        ],
+        "refined": [
+          "P02",
+          "P05",
+          "P07",
+          "P00",
+          "P06",
+          "P09",
+          "P11",
+          "P04",
+          "P01",
+          "P03",
+          "P10",
+          "P08"
+        ]
+      },
+      "votes": {
+        "baseline": {
+          "continuous": 1,
+          "unknown": 2,
+          "conflicting": 0,
+          "total": 3
+        },
+        "learned": {
+          "continuous": 3,
+          "unknown": 0,
+          "conflicting": 0,
+          "total": 3
+        },
+        "refined": {
+          "continuous": 1,
+          "unknown": 2,
+          "conflicting": 0,
+          "total": 3
+        }
+      },
+      "eligible": 12,
+      "trial": "P02",
+      "decision": {
+        "status": "offline"
+      },
+      "followup": null,
+      "positions": {
+        "TEM": 8,
+        "baseline": 8,
+        "shuffled": 7,
+        "learned": 6,
+        "refined": 8
+      }
+    },
+    {
+      "name": "P03",
+      "target": "P03",
+      "kind": "gap",
+      "search": "P03",
+      "separation": 30,
+      "orders": {
+        "baseline": [
+          "P03",
+          "P01",
+          "P07",
+          "P00",
+          "P02",
+          "P05",
+          "P11",
+          "P04",
+          "P06",
+          "P09",
+          "P08",
+          "P10"
+        ],
+        "learned": [
+          "P03",
+          "P07",
+          "P11",
+          "P00",
+          "P02",
+          "P04",
+          "P06",
+          "P08",
+          "P10",
+          "P01",
+          "P05",
+          "P09"
+        ],
+        "refined": [
+          "P03",
+          "P01",
+          "P07",
+          "P00",
+          "P02",
+          "P05",
+          "P11",
+          "P04",
+          "P06",
+          "P09",
+          "P08",
+          "P10"
+        ]
+      },
+      "votes": {
+        "baseline": {
+          "continuous": 0,
+          "unknown": 3,
+          "conflicting": 0,
+          "total": 3
+        },
+        "learned": {
+          "continuous": 0,
+          "unknown": 3,
+          "conflicting": 0,
+          "total": 3
+        },
+        "refined": {
+          "continuous": 0,
+          "unknown": 3,
+          "conflicting": 0,
+          "total": 3
+        }
+      },
+      "eligible": 12,
+      "trial": "P03",
+      "decision": {
+        "status": "offline"
+      },
+      "followup": null,
+      "positions": {
+        "TEM": 12,
+        "baseline": 12,
+        "shuffled": 10,
+        "learned": 12,
+        "refined": 12
+      }
+    },
+    {
+      "name": "P04",
+      "target": "P04",
+      "kind": "gap",
+      "search": "P04",
+      "separation": 70,
+      "orders": {
+        "baseline": [
+          "P04",
+          "P11",
+          "P06",
+          "P09",
+          "P08",
+          "P10",
+          "P00",
+          "P07",
+          "P02",
+          "P05",
+          "P03",
+          "P01"
+        ],
+        "learned": [
+          "P00",
+          "P04",
+          "P08",
+          "P03",
+          "P07",
+          "P11",
+          "P02",
+          "P06",
+          "P10",
+          "P01",
+          "P05",
+          "P09"
+        ],
+        "refined": [
+          "P04",
+          "P11",
+          "P06",
+          "P09",
+          "P08",
+          "P10",
+          "P00",
+          "P07",
+          "P02",
+          "P05",
+          "P03",
+          "P01"
+        ]
+      },
+      "votes": {
+        "baseline": {
+          "continuous": 2,
+          "unknown": 1,
+          "conflicting": 0,
+          "total": 3
+        },
+        "learned": {
+          "continuous": 3,
+          "unknown": 0,
+          "conflicting": 0,
+          "total": 3
+        },
+        "refined": {
+          "continuous": 2,
+          "unknown": 1,
+          "conflicting": 0,
+          "total": 3
+        }
+      },
+      "eligible": 12,
+      "trial": "P04",
+      "decision": {
+        "status": "offline"
+      },
+      "followup": null,
+      "positions": {
+        "TEM": 3,
+        "baseline": 3,
+        "shuffled": 3,
+        "learned": 3,
+        "refined": 3
+      }
+    },
+    {
+      "name": "P05",
+      "target": "P05",
+      "kind": "gap",
+      "search": "P05",
+      "separation": 50,
+      "orders": {
+        "baseline": [
+          "P05",
+          "P02",
+          "P07",
+          "P00",
+          "P09",
+          "P06",
+          "P11",
+          "P04",
+          "P01",
+          "P03",
+          "P10",
+          "P08"
+        ],
+        "learned": [
+          "P01",
+          "P05",
+          "P09",
+          "P02",
+          "P06",
+          "P10",
+          "P03",
+          "P07",
+          "P11",
+          "P00",
+          "P04",
+          "P08"
+        ],
+        "refined": [
+          "P05",
+          "P02",
+          "P07",
+          "P00",
+          "P09",
+          "P06",
+          "P11",
+          "P04",
+          "P01",
+          "P03",
+          "P10",
+          "P08"
+        ]
+      },
+      "votes": {
+        "baseline": {
+          "continuous": 1,
+          "unknown": 2,
+          "conflicting": 0,
+          "total": 3
+        },
+        "learned": {
+          "continuous": 0,
+          "unknown": 3,
+          "conflicting": 0,
+          "total": 3
+        },
+        "refined": {
+          "continuous": 1,
+          "unknown": 2,
+          "conflicting": 0,
+          "total": 3
+        }
+      },
+      "eligible": 12,
+      "trial": "P05",
+      "decision": {
+        "status": "offline"
+      },
+      "followup": null,
+      "positions": {
+        "TEM": 9,
+        "baseline": 9,
+        "shuffled": 8,
+        "learned": 9,
+        "refined": 9
+      }
+    },
+    {
+      "name": "P06",
+      "target": "P06",
+      "kind": "gap",
+      "search": "P06",
+      "separation": 70,
+      "orders": {
+        "baseline": [
+          "P06",
+          "P09",
+          "P11",
+          "P04",
+          "P10",
+          "P08",
+          "P02",
+          "P05",
+          "P07",
+          "P00",
+          "P01",
+          "P03"
+        ],
+        "learned": [
+          "P02",
+          "P06",
+          "P10",
+          "P01",
+          "P03",
+          "P05",
+          "P07",
+          "P09",
+          "P11",
+          "P00",
+          "P04",
+          "P08"
+        ],
+        "refined": [
+          "P06",
+          "P09",
+          "P11",
+          "P04",
+          "P10",
+          "P08",
+          "P02",
+          "P05",
+          "P07",
+          "P00",
+          "P01",
+          "P03"
+        ]
+      },
+      "votes": {
+        "baseline": {
+          "continuous": 1,
+          "unknown": 2,
+          "conflicting": 0,
+          "total": 3
+        },
+        "learned": {
+          "continuous": 3,
+          "unknown": 0,
+          "conflicting": 0,
+          "total": 3
+        },
+        "refined": {
+          "continuous": 1,
+          "unknown": 2,
+          "conflicting": 0,
+          "total": 3
+        }
+      },
+      "eligible": 12,
+      "trial": "P06",
+      "decision": {
+        "status": "offline"
+      },
+      "followup": null,
+      "positions": {
+        "TEM": 4,
+        "baseline": 4,
+        "shuffled": 11,
+        "learned": 4,
+        "refined": 4
+      }
+    },
+    {
+      "name": "P07",
+      "target": "P07",
+      "kind": "gap",
+      "search": "P07",
+      "separation": 50,
+      "orders": {
+        "baseline": [
+          "P07",
+          "P00",
+          "P02",
+          "P05",
+          "P11",
+          "P04",
+          "P06",
+          "P09",
+          "P03",
+          "P01",
+          "P08",
+          "P10"
+        ],
+        "learned": [
+          "P03",
+          "P07",
+          "P11",
+          "P00",
+          "P02",
+          "P04",
+          "P06",
+          "P08",
+          "P10",
+          "P01",
+          "P05",
+          "P09"
+        ],
+        "refined": [
+          "P07",
+          "P00",
+          "P02",
+          "P05",
+          "P11",
+          "P04",
+          "P06",
+          "P09",
+          "P03",
+          "P01",
+          "P08",
+          "P10"
+        ]
+      },
+      "votes": {
+        "baseline": {
+          "continuous": 2,
+          "unknown": 1,
+          "conflicting": 0,
+          "total": 3
+        },
+        "learned": {
+          "continuous": 0,
+          "unknown": 3,
+          "conflicting": 0,
+          "total": 3
+        },
+        "refined": {
+          "continuous": 2,
+          "unknown": 1,
+          "conflicting": 0,
+          "total": 3
+        }
+      },
+      "eligible": 12,
+      "trial": "P07",
+      "decision": {
+        "status": "offline"
+      },
+      "followup": null,
+      "positions": {
+        "TEM": 10,
+        "baseline": 10,
+        "shuffled": 12,
+        "learned": 10,
+        "refined": 10
+      }
+    },
+    {
+      "name": "P08",
+      "target": "P08",
+      "kind": "gap",
+      "search": "P08",
+      "separation": 90,
+      "orders": {
+        "baseline": [
+          "P08",
+          "P10",
+          "P04",
+          "P11",
+          "P06",
+          "P09",
+          "P00",
+          "P07",
+          "P02",
+          "P05",
+          "P03",
+          "P01"
+        ],
+        "learned": [
+          "P00",
+          "P04",
+          "P08",
+          "P03",
+          "P07",
+          "P11",
+          "P02",
+          "P06",
+          "P10",
+          "P01",
+          "P05",
+          "P09"
+        ],
+        "refined": [
+          "P08",
+          "P10",
+          "P04",
+          "P11",
+          "P06",
+          "P09",
+          "P00",
+          "P07",
+          "P02",
+          "P05",
+          "P03",
+          "P01"
+        ]
+      },
+      "votes": {
+        "baseline": {
+          "continuous": 3,
+          "unknown": 0,
+          "conflicting": 0,
+          "total": 3
+        },
+        "learned": {
+          "continuous": 3,
+          "unknown": 0,
+          "conflicting": 0,
+          "total": 3
+        },
+        "refined": {
+          "continuous": 3,
+          "unknown": 0,
+          "conflicting": 0,
+          "total": 3
+        }
+      },
+      "eligible": 12,
+      "trial": "P08",
+      "decision": {
+        "status": "offline"
+      },
+      "followup": null,
+      "positions": {
+        "TEM": 1,
+        "baseline": 1,
+        "shuffled": 1,
+        "learned": 1,
+        "refined": 1
+      }
+    },
+    {
+      "name": "P09",
+      "target": "P09",
+      "kind": "gap",
+      "search": "P09",
+      "separation": 70,
+      "orders": {
+        "baseline": [
+          "P09",
+          "P06",
+          "P11",
+          "P04",
+          "P10",
+          "P08",
+          "P05",
+          "P02",
+          "P07",
+          "P00",
+          "P01",
+          "P03"
+        ],
+        "learned": [
+          "P01",
+          "P05",
+          "P09",
+          "P02",
+          "P06",
+          "P10",
+          "P03",
+          "P07",
+          "P11",
+          "P00",
+          "P04",
+          "P08"
+        ],
+        "refined": [
+          "P09",
+          "P06",
+          "P11",
+          "P04",
+          "P10",
+          "P08",
+          "P05",
+          "P02",
+          "P07",
+          "P00",
+          "P01",
+          "P03"
+        ]
+      },
+      "votes": {
+        "baseline": {
+          "continuous": 1,
+          "unknown": 2,
+          "conflicting": 0,
+          "total": 3
+        },
+        "learned": {
+          "continuous": 0,
+          "unknown": 3,
+          "conflicting": 0,
+          "total": 3
+        },
+        "refined": {
+          "continuous": 1,
+          "unknown": 2,
+          "conflicting": 0,
+          "total": 3
+        }
+      },
+      "eligible": 12,
+      "trial": "P09",
+      "decision": {
+        "status": "offline"
+      },
+      "followup": null,
+      "positions": {
+        "TEM": 5,
+        "baseline": 5,
+        "shuffled": 4,
+        "learned": 7,
+        "refined": 5
+      }
+    },
+    {
+      "name": "P10",
+      "target": "P10",
+      "kind": "gap",
+      "search": "P10",
+      "separation": 90,
+      "orders": {
+        "baseline": [
+          "P10",
+          "P08",
+          "P06",
+          "P09",
+          "P11",
+          "P04",
+          "P02",
+          "P05",
+          "P07",
+          "P00",
+          "P01",
+          "P03"
+        ],
+        "learned": [
+          "P02",
+          "P06",
+          "P10",
+          "P01",
+          "P03",
+          "P05",
+          "P07",
+          "P09",
+          "P11",
+          "P00",
+          "P04",
+          "P08"
+        ],
+        "refined": [
+          "P10",
+          "P08",
+          "P06",
+          "P09",
+          "P11",
+          "P04",
+          "P02",
+          "P05",
+          "P07",
+          "P00",
+          "P01",
+          "P03"
+        ]
+      },
+      "votes": {
+        "baseline": {
+          "continuous": 3,
+          "unknown": 0,
+          "conflicting": 0,
+          "total": 3
+        },
+        "learned": {
+          "continuous": 3,
+          "unknown": 0,
+          "conflicting": 0,
+          "total": 3
+        },
+        "refined": {
+          "continuous": 3,
+          "unknown": 0,
+          "conflicting": 0,
+          "total": 3
+        }
+      },
+      "eligible": 12,
+      "trial": "P10",
+      "decision": {
+        "status": "offline"
+      },
+      "followup": null,
+      "positions": {
+        "TEM": 2,
+        "baseline": 2,
+        "shuffled": 2,
+        "learned": 2,
+        "refined": 2
+      }
+    },
+    {
+      "name": "P11",
+      "target": "P11",
+      "kind": "gap",
+      "search": "P11",
+      "separation": 70,
+      "orders": {
+        "baseline": [
+          "P11",
+          "P04",
+          "P06",
+          "P09",
+          "P08",
+          "P10",
+          "P07",
+          "P00",
+          "P02",
+          "P05",
+          "P03",
+          "P01"
+        ],
+        "learned": [
+          "P03",
+          "P07",
+          "P11",
+          "P00",
+          "P02",
+          "P04",
+          "P06",
+          "P08",
+          "P10",
+          "P01",
+          "P05",
+          "P09"
+        ],
+        "refined": [
+          "P11",
+          "P04",
+          "P06",
+          "P09",
+          "P08",
+          "P10",
+          "P07",
+          "P00",
+          "P02",
+          "P05",
+          "P03",
+          "P01"
+        ]
+      },
+      "votes": {
+        "baseline": {
+          "continuous": 2,
+          "unknown": 1,
+          "conflicting": 0,
+          "total": 3
+        },
+        "learned": {
+          "continuous": 0,
+          "unknown": 3,
+          "conflicting": 0,
+          "total": 3
+        },
+        "refined": {
+          "continuous": 2,
+          "unknown": 1,
+          "conflicting": 0,
+          "total": 3
+        }
+      },
+      "eligible": 12,
+      "trial": "P11",
+      "decision": {
+        "status": "offline"
+      },
+      "followup": null,
+      "positions": {
+        "TEM": 6,
+        "baseline": 6,
+        "shuffled": 5,
+        "learned": 8,
+        "refined": 6
+      }
+    }
+  ],
+  "evidence": {
+    "P00": [
+      "continuous",
+      "continuous",
+      "continuous"
+    ],
+    "P01": [
+      "unknown",
+      "unknown",
+      "unknown"
+    ],
+    "P02": [
+      "continuous",
+      "continuous",
+      "continuous"
+    ],
+    "P03": [
+      "unknown",
+      "unknown",
+      "unknown"
+    ],
+    "P04": [
+      "continuous",
+      "continuous",
+      "continuous"
+    ],
+    "P05": [
+      "unknown",
+      "unknown",
+      "unknown"
+    ],
+    "P06": [
+      "continuous",
+      "continuous",
+      "continuous"
+    ],
+    "P07": [
+      "unknown",
+      "unknown",
+      "unknown"
+    ],
+    "P08": [
+      "continuous",
+      "continuous",
+      "continuous"
+    ],
+    "P09": [
+      "unknown",
+      "unknown",
+      "unknown"
+    ],
+    "P10": [
+      "continuous",
+      "continuous",
+      "continuous"
+    ],
+    "P11": [
+      "unknown",
+      "unknown",
+      "unknown"
+    ]
+  }
+}

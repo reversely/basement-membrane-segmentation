@@ -1,0 +1,7022 @@
+{
+  "portable": {
+    "batch": "d85f6da1-0147-4591-a8dd-9a1d8de269dc",
+    "parent": null,
+    "workspace": "2b46778b35936775efa4d2d1",
+    "operator": "fe52176cf62794a5859896ccbd5448647a71826b53bf008cbb301b855bdda583",
+    "pool": "632e42eed92747419d26dcc99e2b2b31d3670f0e3c7e588d089bd77963cce7fd",
+    "predictions": 20,
+    "masks": {
+      "T05": {
+        "dice": 0.009826630550302211,
+        "precision": 0.005905589183240311,
+        "recall": 0.02924194751694833,
+        "drawing": "cfda6f117be8aa8ee1a24077889c70b7fdaed316f0198b0d7a8e0cc4e62f6171-2048x2048-1",
+        "prediction": "a7ee850090c744c17069ddf232f38de044813627bc5d96721df9a36ab5a5504d"
+      },
+      "T11": {
+        "dice": 0.02768209431953404,
+        "precision": 0.016738564889518227,
+        "recall": 0.07995784241242075,
+        "drawing": "a891f4e34762be82b094af9f11c6f30221e8c705de18572cfd25e6aa3c140917-2048x2048-1",
+        "prediction": "41a2b1408e2c2035c7ff651590aa6d0a646410337363dc17bb750423a21cbb5f"
+      },
+      "T17": {
+        "dice": 0.009637308936233045,
+        "precision": 0.005530299327043717,
+        "recall": 0.03744648925371817,
+        "drawing": "ec9d7ec8333d529ca380f70e900158cda2a4a47fc74c74b02f9c4b1edb193c8a-2048x2048-1",
+        "prediction": "33d3015593f656e6ecf6126ef7a011fecbb04a92be75cf791fd254dc03da751f"
+      },
+      "T26": {
+        "dice": 0.17028879532195565,
+        "precision": 0.12345808895084295,
+        "recall": 0.274360529257476,
+        "drawing": "c45a1a04cef4e4c28d8f3c778e4500e626e3dce45c9e8436d4bf967ce01b7bbf-2048x2048-1",
+        "prediction": "71f83984d98c5ad02ce699b9d2cd6ab6a60f2dcc354edf2a24538f67d55f03c4"
+      },
+      "T28": {
+        "dice": 0.06128411661487072,
+        "precision": 0.04757247137905682,
+        "recall": 0.08610058335016454,
+        "drawing": "b9de744d17f4a6360c5f086570ab2b06b8453e5ce5d4c475f2a1e12149c15e3b-2048x2048-1",
+        "prediction": "3f742fbce320e045cc63337003d6157090d438501fda96a0fb4df78bd6411f55"
+      },
+      "T38": {
+        "dice": 0.021381456941852287,
+        "precision": 0.011996444018259366,
+        "recall": 0.09822256147429256,
+        "drawing": "40361f31550f3cc0037305406c4e39805c82086a212f6cb434b65ac9c0f65eba-2048x2048-1",
+        "prediction": "64a7fca22b382fa1154774d032f0564c777981f8a674b759c4dfefb318a82fd5"
+      },
+      "T39": {
+        "dice": 0.11223761404448014,
+        "precision": 0.06649068846241522,
+        "recall": 0.35975904045188856,
+        "drawing": "7f1efe3c26421b2ae1cb945720c660395c0c86c0bc9ea4be7feeb1d98c0940d1-2048x2048-1",
+        "prediction": "b2b1911343571ab67fe1813e5084abfb6478af94b8f78cdb5825d3237fa17469"
+      },
+      "T44": {
+        "dice": 0.06240417980000376,
+        "precision": 0.049090939006532074,
+        "recall": 0.08562540178161447,
+        "drawing": "af853cb5ccb18041c192c0c311154b7e160eb47dad0b8f847aa7a1709f68f8e1-2048x2048-1",
+        "prediction": "08d5ae0bd79d3c33f11fc27c316d383072e8208abad904cc3037f8763e384b82"
+      },
+      "T46": {
+        "dice": 0.21751341543450567,
+        "precision": 0.14497862663677505,
+        "recall": 0.4352999121172028,
+        "drawing": "817defa1c2960600c7985eb23a620c1147a6bd4ac60dd5ce8ae8644688056726-2048x2048-1",
+        "prediction": "1f27f7e55500b9057a35319ce015c3eae80efbe35c5932df256227920fda5de2"
+      },
+      "0031": {
+        "dice": 0.09263401460487611,
+        "precision": 0.05079812326649388,
+        "recall": 0.5250515865148078,
+        "drawing": "b12e369ee39a37b81fba94d1a3bfbdabf816e4e34d97aa90ae5f99661fa9d415-4638x4068-1",
+        "prediction": "95cdd40863d780e79d4a3b0302f14ab143c7a242bd14ed13a444cc330504ccb5"
+      }
+    },
+    "region_dice": {
+      "T01": 0.0157153446020231,
+      "T24": 0.17028879532195565,
+      "T28": 0.06128411661487072,
+      "T32": 0.06680953549316622,
+      "T40": 0.13995879761725472
+    },
+    "mean_region_dice": 0.09081131792985407,
+    "drawing_contact": {
+      "T05-width": {
+        "common_rows": 0,
+        "marked_rows": 0,
+        "predicted_rows": 21
+      },
+      "T05-gap": {
+        "common_rows": 0,
+        "marked_rows": 21,
+        "predicted_rows": 16
+      },
+      "T11-width": {
+        "common_rows": 0,
+        "marked_rows": 0,
+        "predicted_rows": 21
+      },
+      "T11-gap": {
+        "common_rows": 15,
+        "marked_rows": 21,
+        "predicted_rows": 19
+      },
+      "T17-width": {
+        "common_rows": 0,
+        "marked_rows": 0,
+        "predicted_rows": 21
+      },
+      "T26-width": {
+        "common_rows": 21,
+        "marked_rows": 21,
+        "predicted_rows": 21
+      },
+      "T26-gap": {
+        "common_rows": 15,
+        "marked_rows": 21,
+        "predicted_rows": 20
+      },
+      "T28-width": {
+        "common_rows": 21,
+        "marked_rows": 21,
+        "predicted_rows": 21
+      },
+      "T28-gap": {
+        "common_rows": 0,
+        "marked_rows": 21,
+        "predicted_rows": 18
+      },
+      "T38-width": {
+        "common_rows": 0,
+        "marked_rows": 0,
+        "predicted_rows": 21
+      },
+      "T38-gap": {
+        "common_rows": 0,
+        "marked_rows": 0,
+        "predicted_rows": 16
+      },
+      "T39-width": {
+        "common_rows": 0,
+        "marked_rows": 0,
+        "predicted_rows": 21
+      },
+      "T39-gap": {
+        "common_rows": 13,
+        "marked_rows": 21,
+        "predicted_rows": 13
+      },
+      "T44-width": {
+        "common_rows": 0,
+        "marked_rows": 21,
+        "predicted_rows": 21
+      },
+      "T44-gap": {
+        "common_rows": 0,
+        "marked_rows": 21,
+        "predicted_rows": 20
+      },
+      "T46-width": {
+        "common_rows": 0,
+        "marked_rows": 0,
+        "predicted_rows": 21
+      }
+    },
+    "cases": {
+      "T05-width": {
+        "search": "af91f3c4-2eaf-43f5-89fa-1ac4b22cdad2",
+        "target": "0254ecf6-0861-400d-b4bd-73d942e26912",
+        "orders": {
+          "baseline": [
+            "S04",
+            "S02",
+            "S03",
+            "S01",
+            "S06",
+            "S05"
+          ],
+          "learned": [
+            "S04",
+            "S02",
+            "S01",
+            "S03",
+            "S06",
+            "S05"
+          ],
+          "refined": [
+            "S04",
+            "S02",
+            "S03",
+            "S01",
+            "S06",
+            "S05"
+          ]
+        },
+        "lead": {
+          "id": "042d3afc-645d-4fb4-b845-7268c39803ab",
+          "source": "S04",
+          "pose": {
+            "along": 0,
+            "angle": 5,
+            "depth": 0,
+            "pixel": 15.6100340973353,
+            "shift": 0,
+            "slab": 80,
+            "tilt": 0
+          },
+          "projection": "fbe511b2af386652630d8f561e1d8e9d43762350450789cdaa2d2dc9eb29afe3",
+          "measured": 21,
+          "median_abs_nm": 0.0,
+          "iou": null,
+          "exclusion": null
+        },
+        "choice": {
+          "action": "refine_left",
+          "expected": "width error decreases",
+          "source": "S04"
+        },
+        "agent": "requested",
+        "followup": {
+          "id": "c02dd3df-2316-4908-b460-f1afdfb1a7fe",
+          "source": "S04",
+          "pose": {
+            "along": 0,
+            "angle": 2.5,
+            "depth": 0,
+            "pixel": 15.6100340973353,
+            "shift": 0,
+            "slab": 80,
+            "tilt": 0
+          },
+          "projection": "f147f5f7ff6313fd90850e58d7087744fe6bf391a48030aec693fa02a08fa212",
+          "measured": 21,
+          "median_abs_nm": 15.610034097335301,
+          "iou": null,
+          "exclusion": null
+        },
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": null
+      },
+      "T05-gap": {
+        "search": "a571102c-6c48-420e-a95e-1b1b5cc9ab60",
+        "target": "dca3aeac-08d6-47a6-a249-3c72a6b05944",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "46bebf69-02c1-44bd-ad55-f7e95cf90afe",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 5,
+            "depth": 0,
+            "pixel": 15.6100340973353,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "e04ea5b545cf425a4afdcc38b84f8b6e7b1fc83818bc568ab796cdec0d2798ed",
+          "measured": 14,
+          "median_abs_nm": 101.46522163267944,
+          "iou": 0.0,
+          "exclusion": null
+        },
+        "choice": {
+          "action": "refine_right",
+          "expected": "width error decreases",
+          "source": "S06"
+        },
+        "agent": "requested",
+        "followup": {
+          "id": "d035bbce-72d9-412f-83cb-102584729687",
+          "source": "S06",
+          "pose": {
+            "along": 0,
+            "angle": -17.5,
+            "depth": 0,
+            "pixel": 15.6100340973353,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "c05f23dfcbd0a19b2ec5f561775b08eb40b4474c7e67999935c8ee9c0f5671de",
+          "measured": 14,
+          "median_abs_nm": 280.98061375203537,
+          "iou": 0.0,
+          "exclusion": null
+        },
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": 50
+      },
+      "T11-width": {
+        "search": "d459e809-5893-4ad8-8c4e-dd0e5e826dc8",
+        "target": "cfb2e906-db85-4c26-b06d-8eb60c56f9c7",
+        "orders": {
+          "baseline": [
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03",
+            "S05"
+          ],
+          "learned": [
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03",
+            "S05"
+          ],
+          "refined": [
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03",
+            "S05"
+          ]
+        },
+        "lead": {
+          "id": "0f696ac8-8d80-4574-ae07-cce4ef02ed16",
+          "source": "S06",
+          "pose": {
+            "along": 0,
+            "angle": 5,
+            "depth": 0,
+            "pixel": 5.51034327145317,
+            "shift": 0,
+            "slab": 80,
+            "tilt": 0
+          },
+          "projection": "416435802c004e655eced3fccb1b17fc256896985528a763412ada9c23dd8d9b",
+          "measured": 21,
+          "median_abs_nm": 5.510343271453223,
+          "iou": null,
+          "exclusion": null
+        },
+        "choice": {
+          "action": "refine_left",
+          "expected": "width error decreases",
+          "source": "S06"
+        },
+        "agent": "requested",
+        "followup": {
+          "id": "2885696d-d92c-4687-91df-6d4b5f4d83fa",
+          "source": "S06",
+          "pose": {
+            "along": 0,
+            "angle": 2.5,
+            "depth": 0,
+            "pixel": 5.51034327145317,
+            "shift": 0,
+            "slab": 80,
+            "tilt": 0
+          },
+          "projection": "1dec3410e8af975464ab23b8609fa2b5b50aa5bfa3c56928fe021e5070b95726",
+          "measured": 21,
+          "median_abs_nm": 16.5310298143595,
+          "iou": null,
+          "exclusion": null
+        },
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": null
+      },
+      "T11-gap": {
+        "search": "73e5cfec-c8bc-4de3-8d3d-70046a2c9517",
+        "target": "fc367ea2-841e-4169-8e60-f88858b7f9e6",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "14e9dbd6-fc21-4e28-b62d-46d198a70d10",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 10,
+            "depth": 0,
+            "pixel": 5.51034327145317,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "a39fd004db020255ff84df1505727baaf9e86bb3978ed051106e3afc001b31b6",
+          "measured": 19,
+          "median_abs_nm": 154.28961160068874,
+          "iou": 0.0,
+          "exclusion": null
+        },
+        "choice": {
+          "action": "refine_right",
+          "expected": "width error decreases",
+          "source": "S06"
+        },
+        "agent": "requested",
+        "followup": {
+          "id": "57efb570-ef6b-4fdf-af0d-b584bf9434d7",
+          "source": "S06",
+          "pose": {
+            "along": 0,
+            "angle": -17.5,
+            "depth": 0,
+            "pixel": 5.51034327145317,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "ea00715c30010b1ebf883b1c80cd49d44230f03ee67ca8f10bc7cdb1ed56c3e4",
+          "measured": 19,
+          "median_abs_nm": 303.0688799299244,
+          "iou": 0.0,
+          "exclusion": null
+        },
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": 20
+      },
+      "T13-width": {
+        "search": "e5cb3668-d57c-4705-bafd-47c8367af790",
+        "target": "804554fb-8e16-42e0-bf4b-0d6303213034",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "638b7881-40bd-4446-a6d3-f1ac9fb09526",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 10,
+            "depth": 0,
+            "pixel": 5.51034327145317,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "a39fd004db020255ff84df1505727baaf9e86bb3978ed051106e3afc001b31b6",
+          "measured": 20,
+          "median_abs_nm": 101.94135052188363,
+          "iou": null,
+          "exclusion": null
+        },
+        "choice": {
+          "action": "refine_left",
+          "expected": "width error decreases",
+          "source": "S05"
+        },
+        "agent": "requested",
+        "followup": {
+          "id": "aa51aedd-9c5a-408e-911e-ea3a1a8aa0ac",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 7.5,
+            "depth": 0,
+            "pixel": 5.51034327145317,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "98ca995e4f4fa58fae25ae9d5aad449d2f22ad0ea6954a6ac5dfa1854ac814b5",
+          "measured": 20,
+          "median_abs_nm": 104.69652215761022,
+          "iou": null,
+          "exclusion": null
+        },
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": null
+      },
+      "T13-gap": {
+        "search": "d759e3f2-124e-47cc-bf87-6017e529c082",
+        "target": "29ef5a96-c929-4147-b7ac-fa60464e2224",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "6cfaa2b7-84e8-4244-b1f6-9c4172d05dca",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 5,
+            "depth": 0,
+            "pixel": 5.51034327145317,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "b7fa53f77d065436d4ae2662a06179872e73462f00839faca3df63e9582417ed",
+          "measured": 15,
+          "median_abs_nm": 121.22755197196973,
+          "iou": 0.0,
+          "exclusion": null
+        },
+        "choice": {
+          "action": "refine_right",
+          "expected": "width error decreases",
+          "source": "S06"
+        },
+        "agent": "requested",
+        "followup": {
+          "id": "ae1b36db-f793-4f19-90f5-f7f43991db86",
+          "source": "S06",
+          "pose": {
+            "along": 0,
+            "angle": -17.5,
+            "depth": 0,
+            "pixel": 5.51034327145317,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "ea00715c30010b1ebf883b1c80cd49d44230f03ee67ca8f10bc7cdb1ed56c3e4",
+          "measured": 15,
+          "median_abs_nm": 281.0275068441117,
+          "iou": 0.0,
+          "exclusion": null
+        },
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": 60
+      },
+      "T17-width": {
+        "search": "9ef4c4b9-e308-48cf-a065-23ac976f9429",
+        "target": "d89c0c00-c428-4ec8-907b-cc551e7044f1",
+        "orders": {
+          "baseline": [
+            "S06",
+            "S05",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "learned": [
+            "S06",
+            "S05",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "refined": [
+            "S06",
+            "S05",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "deae62b5-0af5-4d70-b379-d5f2b227cb65",
+          "source": "S06",
+          "pose": {
+            "along": 0,
+            "angle": -20,
+            "depth": 0,
+            "pixel": 3.37704955200024,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "2e0cb778393167b1aade81c1b742e7635f21b5015e8203d80d89696743965558",
+          "measured": 20,
+          "median_abs_nm": 145.21313073601033,
+          "iou": null,
+          "exclusion": null
+        },
+        "choice": {
+          "action": "refine_right",
+          "expected": "width error decreases",
+          "source": "S05"
+        },
+        "agent": "requested",
+        "followup": {
+          "id": "76f9a8bf-fe3f-4146-9da0-7f90fde8a74f",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 12.5,
+            "depth": 0,
+            "pixel": 3.37704955200024,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "5172f4e0407b236b4e5a43c98877acaf35838fa280c984df974150b643af9a76",
+          "measured": 0,
+          "median_abs_nm": null,
+          "iou": null,
+          "exclusion": "under 17 measured widths"
+        },
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": null
+      },
+      "T18-width": {
+        "search": "525f7438-975b-4361-b62f-13b0586363b0",
+        "target": "c3c442a6-51a8-48a3-b1d2-36a6631c2b2b",
+        "orders": {
+          "baseline": [
+            "S06",
+            "S02",
+            "S01",
+            "S04",
+            "S03",
+            "S05"
+          ],
+          "learned": [
+            "S02",
+            "S06",
+            "S01",
+            "S04",
+            "S03",
+            "S05"
+          ],
+          "refined": [
+            "S06",
+            "S02",
+            "S01",
+            "S04",
+            "S03",
+            "S05"
+          ]
+        },
+        "lead": {
+          "id": "39c163fd-32fc-4189-8f5b-36acf8362bbb",
+          "source": "S06",
+          "pose": {
+            "along": 0,
+            "angle": 15,
+            "depth": 0,
+            "pixel": 3.37704955200024,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "c636665985cab99ff9e2e255018e339ce5a990f399e1bfa256aecf59bafd1ca8",
+          "measured": 21,
+          "median_abs_nm": 6.754099104000488,
+          "iou": null,
+          "exclusion": null
+        },
+        "choice": {
+          "action": "refine_left",
+          "expected": "width error decreases",
+          "source": "S06"
+        },
+        "agent": "requested",
+        "followup": {
+          "id": "19577f67-2d2a-4273-96da-ed9f5afa284d",
+          "source": "S06",
+          "pose": {
+            "along": 0,
+            "angle": 12.5,
+            "depth": 0,
+            "pixel": 3.37704955200024,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "9a1bd9a7c0989928519ce0acc0be6de564ad25c26db85e900b932c8b69cb37da",
+          "measured": 21,
+          "median_abs_nm": 16.885247760001164,
+          "iou": null,
+          "exclusion": null
+        },
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": null
+      },
+      "T25-width": {
+        "search": "0f22ed4c-eb92-44eb-9a5d-5ad9bde2d69c",
+        "target": "9d1ca2b6-2f4b-44cc-b835-fb1596e54cfb",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "acca2cc1-692e-49ac-836b-c4bfa5c6e3f7",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 10,
+            "depth": 0,
+            "pixel": 3.37704955200024,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "7e939ada268e94b91eec00651c06f6848f663de36d1526b5311616e2e9c3d3a6",
+          "measured": 21,
+          "median_abs_nm": 94.55738745600672,
+          "iou": null,
+          "exclusion": null
+        },
+        "choice": {
+          "action": "refine_right",
+          "expected": "width error decreases",
+          "source": "S06"
+        },
+        "agent": "requested",
+        "followup": {
+          "id": "57cc20e1-8d93-4a9d-9ffe-ff2da34a1e9e",
+          "source": "S06",
+          "pose": {
+            "along": 0,
+            "angle": -17.5,
+            "depth": 0,
+            "pixel": 3.37704955200024,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "ad645ad3d09ed2ad0b6f57d34d58765fbb0ab1c1e483162aa925d140dbca6e8c",
+          "measured": 21,
+          "median_abs_nm": 283.67216236802017,
+          "iou": null,
+          "exclusion": null
+        },
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": null
+      },
+      "T25-gap": {
+        "search": "02a67001-8ccd-4af4-91a1-2f250e805367",
+        "target": "64019edb-9b4f-46f4-9ad5-045d85bd520b",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "8c3c9408-958d-46af-9b00-97c1c55e2024",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 10,
+            "depth": 0,
+            "pixel": 3.37704955200024,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "7e939ada268e94b91eec00651c06f6848f663de36d1526b5311616e2e9c3d3a6",
+          "measured": 20,
+          "median_abs_nm": 123.26230864800877,
+          "iou": 0.0,
+          "exclusion": null
+        },
+        "choice": {
+          "action": "refine_right",
+          "expected": "width error decreases",
+          "source": "S06"
+        },
+        "agent": "requested",
+        "followup": {
+          "id": "ddab7a80-e6b9-4b00-a99d-7f4c4411e414",
+          "source": "S06",
+          "pose": {
+            "along": 0,
+            "angle": -17.5,
+            "depth": 0,
+            "pixel": 3.37704955200024,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "ad645ad3d09ed2ad0b6f57d34d58765fbb0ab1c1e483162aa925d140dbca6e8c",
+          "measured": 20,
+          "median_abs_nm": 283.67216236802017,
+          "iou": 0.0,
+          "exclusion": null
+        },
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": 10
+      },
+      "T26-width": {
+        "search": "34c8730f-96f6-46d3-8ee0-c937cb0d393a",
+        "target": "bf026333-a2fa-448d-a07e-98d286082397",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "4e993f32-4a8c-431b-b32b-c8730e330920",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 10,
+            "depth": 0,
+            "pixel": 3.37704955200024,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "7e939ada268e94b91eec00651c06f6848f663de36d1526b5311616e2e9c3d3a6",
+          "measured": 17,
+          "median_abs_nm": 124.95083342400889,
+          "iou": null,
+          "exclusion": null
+        },
+        "choice": {
+          "action": "refine_left",
+          "expected": "width error decreases",
+          "source": "S05"
+        },
+        "agent": "requested",
+        "followup": {
+          "id": "c5238d67-2345-487c-8c10-9ee153cb8ca2",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 7.5,
+            "depth": 0,
+            "pixel": 3.37704955200024,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "e8d068c5ee262b3bc27800e8ab4170cbe091825f2748a46b9a5a3f1ac6172276",
+          "measured": 17,
+          "median_abs_nm": 131.70493252800935,
+          "iou": null,
+          "exclusion": null
+        },
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": null
+      },
+      "T26-gap": {
+        "search": "cf555238-f399-472a-9c89-e2c2f0778a2f",
+        "target": "ea12957b-da3f-4590-9c5e-faea0ead1797",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "d6c9044d-df07-49ab-966d-ef1e038667f6",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 10,
+            "depth": 0,
+            "pixel": 3.37704955200024,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "7e939ada268e94b91eec00651c06f6848f663de36d1526b5311616e2e9c3d3a6",
+          "measured": 20,
+          "median_abs_nm": 141.83608118401008,
+          "iou": 0.0,
+          "exclusion": null
+        },
+        "choice": {
+          "action": "refine_right",
+          "expected": "width error decreases",
+          "source": "S06"
+        },
+        "agent": "requested",
+        "followup": {
+          "id": "cbe160a6-7bb3-44d2-8695-c3fd25dbe017",
+          "source": "S06",
+          "pose": {
+            "along": 0,
+            "angle": -17.5,
+            "depth": 0,
+            "pixel": 3.37704955200024,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "ad645ad3d09ed2ad0b6f57d34d58765fbb0ab1c1e483162aa925d140dbca6e8c",
+          "measured": 20,
+          "median_abs_nm": 303.93445968002163,
+          "iou": 0.0,
+          "exclusion": null
+        },
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": 10
+      },
+      "T28-width": {
+        "search": "1277edbc-ef71-4f1c-851e-3fbca6051bf0",
+        "target": "d65ddcb4-84c2-46f3-9c87-7af014d11e3b",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "36bc92b4-9f29-401c-88f6-6c4669a6d9eb",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 10,
+            "depth": 0,
+            "pixel": 5.51034327145317,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "a39fd004db020255ff84df1505727baaf9e86bb3978ed051106e3afc001b31b6",
+          "measured": 21,
+          "median_abs_nm": 110.2068654290634,
+          "iou": null,
+          "exclusion": null
+        },
+        "choice": {
+          "action": "refine_left",
+          "expected": "width error decreases",
+          "source": "S05"
+        },
+        "agent": "requested",
+        "followup": {
+          "id": "c5ff6555-fff7-4e28-b4dc-59652de63b6c",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 7.5,
+            "depth": 0,
+            "pixel": 5.51034327145317,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "98ca995e4f4fa58fae25ae9d5aad449d2f22ad0ea6954a6ac5dfa1854ac814b5",
+          "measured": 21,
+          "median_abs_nm": 110.2068654290634,
+          "iou": null,
+          "exclusion": null
+        },
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": null
+      },
+      "T28-gap": {
+        "search": "cce4257d-f3b2-41a5-8dac-89d9b08a879a",
+        "target": "72a45fe8-48dc-40eb-8ccc-bfbc14bc962a",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "63a3f7f9-5144-481d-bdb9-ae37aef6c341",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 10,
+            "depth": 0,
+            "pixel": 5.51034327145317,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "a39fd004db020255ff84df1505727baaf9e86bb3978ed051106e3afc001b31b6",
+          "measured": 18,
+          "median_abs_nm": 135.00341015060266,
+          "iou": 0.0,
+          "exclusion": null
+        },
+        "choice": {
+          "action": "refine_right",
+          "expected": "width error decreases",
+          "source": "S06"
+        },
+        "agent": "requested",
+        "followup": {
+          "id": "e6076ba9-785b-4046-89e2-c41d2065703d",
+          "source": "S06",
+          "pose": {
+            "along": 0,
+            "angle": -17.5,
+            "depth": 0,
+            "pixel": 5.51034327145317,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "ea00715c30010b1ebf883b1c80cd49d44230f03ee67ca8f10bc7cdb1ed56c3e4",
+          "measured": 18,
+          "median_abs_nm": 308.57922320137754,
+          "iou": 0.0,
+          "exclusion": null
+        },
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": 30
+      },
+      "T38-width": {
+        "search": "a29e9fb9-9ca8-42a8-9992-23397578bac2",
+        "target": "1b580ac2-de6d-4129-9de5-8dc6d9687208",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "5757f32a-a714-4bbb-8c77-d84382eb7ae2",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": -5,
+            "depth": 0,
+            "pixel": 5.51034327145317,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "5181a7098128eb7efdb9826237ceab35a8bdcc831f49c4f774dbdfe2e7caa746",
+          "measured": 18,
+          "median_abs_nm": 19.28620145008611,
+          "iou": null,
+          "exclusion": null
+        },
+        "choice": {
+          "action": "refine_left",
+          "expected": "width error decreases",
+          "source": "S05"
+        },
+        "agent": "requested",
+        "followup": {
+          "id": "f84d4585-038d-4345-83ac-65fbb1bb6f1a",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": -7.5,
+            "depth": 0,
+            "pixel": 5.51034327145317,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "45a5fc2b6682c523414e7d808e141099fa08a711ae4850081ec01292fce2e48b",
+          "measured": 18,
+          "median_abs_nm": 33.06205962871903,
+          "iou": null,
+          "exclusion": null
+        },
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": null
+      },
+      "T38-gap": {
+        "search": "fcfebc10-8366-4a41-8ed0-ef0fd87a7df2",
+        "target": "ee698d47-ec3c-42ab-bb77-f345ad15e29f",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "c573b010-0ad2-4a51-b084-ccd28906b8e7",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 10,
+            "depth": 0,
+            "pixel": 5.51034327145317,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "a39fd004db020255ff84df1505727baaf9e86bb3978ed051106e3afc001b31b6",
+          "measured": 16,
+          "median_abs_nm": 132.24823851487608,
+          "iou": 0.0,
+          "exclusion": null
+        },
+        "choice": {
+          "action": "refine_right",
+          "expected": "width error decreases",
+          "source": "S05"
+        },
+        "agent": "requested",
+        "followup": {
+          "id": "9a594e6f-2945-4493-8dd6-fbee8bdcdaf8",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 12.5,
+            "depth": 0,
+            "pixel": 5.51034327145317,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "be14bef5211ada3b4725b67006f936d13b904dcd7814a8f70ea70a3b42f36f7e",
+          "measured": 0,
+          "median_abs_nm": null,
+          "iou": null,
+          "exclusion": "under 17 supported rows"
+        },
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": 40
+      },
+      "T39-width": {
+        "search": "bcf8d1b1-aac2-4d0f-844f-bd56fb6cb709",
+        "target": "4f66677d-3757-45a3-9499-5dcb796d026a",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "d194b3b6-6646-4ab4-8334-402dee37f9e0",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 10,
+            "depth": 0,
+            "pixel": 5.51034327145317,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "a39fd004db020255ff84df1505727baaf9e86bb3978ed051106e3afc001b31b6",
+          "measured": 17,
+          "median_abs_nm": 93.67583561470389,
+          "iou": null,
+          "exclusion": null
+        },
+        "choice": {
+          "action": "refine_left",
+          "expected": "width error decreases",
+          "source": "S05"
+        },
+        "agent": "requested",
+        "followup": {
+          "id": "6d6e5ae8-813f-43df-9af4-3bcec3cab33b",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 7.5,
+            "depth": 0,
+            "pixel": 5.51034327145317,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "98ca995e4f4fa58fae25ae9d5aad449d2f22ad0ea6954a6ac5dfa1854ac814b5",
+          "measured": 17,
+          "median_abs_nm": 93.67583561470389,
+          "iou": null,
+          "exclusion": null
+        },
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": null
+      },
+      "T39-gap": {
+        "search": "1ab55c13-527c-45ba-aa38-57f81b9eaf72",
+        "target": "a8282f0b-3019-41f0-aee6-9b3ab7be26a1",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "e8ce1b10-3871-423e-b1b3-7b8505f430df",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 5,
+            "depth": 0,
+            "pixel": 5.51034327145317,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "b7fa53f77d065436d4ae2662a06179872e73462f00839faca3df63e9582417ed",
+          "measured": 9,
+          "median_abs_nm": 154.28961160068874,
+          "iou": 0.0,
+          "exclusion": null
+        },
+        "choice": {
+          "action": "refine_left",
+          "expected": "width error decreases",
+          "source": "S05"
+        },
+        "agent": "requested",
+        "followup": {
+          "id": "3c953228-39d2-4648-a967-5985d4d709e9",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 2.5,
+            "depth": 0,
+            "pixel": 5.51034327145317,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "f516ef008a5dbaa5d28be64a193404b41072d1bd85ef6ac1a4f5e614ae1f9783",
+          "measured": 9,
+          "median_abs_nm": 165.31029814359508,
+          "iou": 0.0,
+          "exclusion": null
+        },
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": 80
+      },
+      "T44-width": {
+        "search": "fe951f45-a0e4-4b31-9b5e-e707cfab2510",
+        "target": "ad7e699b-82b6-4624-9c51-1f869d1f4be4",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "8f1ea028-5928-4eaa-9e6c-dcdcd5ecb59c",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 10,
+            "depth": 0,
+            "pixel": 3.37704955200024,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "7e939ada268e94b91eec00651c06f6848f663de36d1526b5311616e2e9c3d3a6",
+          "measured": 18,
+          "median_abs_nm": 126.63935820000901,
+          "iou": null,
+          "exclusion": null
+        },
+        "choice": {
+          "action": "refine_left",
+          "expected": "width error decreases",
+          "source": "S05"
+        },
+        "agent": "requested",
+        "followup": {
+          "id": "a5542521-1bbe-4e52-8e17-611bbe587f78",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 7.5,
+            "depth": 0,
+            "pixel": 3.37704955200024,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "e8d068c5ee262b3bc27800e8ab4170cbe091825f2748a46b9a5a3f1ac6172276",
+          "measured": 18,
+          "median_abs_nm": 133.39345730400947,
+          "iou": null,
+          "exclusion": null
+        },
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": null
+      },
+      "T44-gap": {
+        "search": "d6395166-22f7-4bef-a357-cf266f2b9a46",
+        "target": "8f69ada3-66c4-4856-b1fe-c8bee11738ce",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "a3050502-c729-4fcb-bcce-3dc1e194ad55",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 10,
+            "depth": 0,
+            "pixel": 3.37704955200024,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "7e939ada268e94b91eec00651c06f6848f663de36d1526b5311616e2e9c3d3a6",
+          "measured": 20,
+          "median_abs_nm": 140.14755640800996,
+          "iou": 0.0,
+          "exclusion": null
+        },
+        "choice": {
+          "action": "refine_right",
+          "expected": "width error decreases",
+          "source": "S06"
+        },
+        "agent": "requested",
+        "followup": {
+          "id": "c1f20776-bdbf-4cd0-b25a-a13941fb42a6",
+          "source": "S06",
+          "pose": {
+            "along": 0,
+            "angle": -17.5,
+            "depth": 0,
+            "pixel": 3.37704955200024,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "ad645ad3d09ed2ad0b6f57d34d58765fbb0ab1c1e483162aa925d140dbca6e8c",
+          "measured": 20,
+          "median_abs_nm": 297.18036057602114,
+          "iou": 0.0,
+          "exclusion": null
+        },
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": 10
+      },
+      "T45-width": {
+        "search": "cbbce50e-2cdc-45a6-afc0-286383217717",
+        "target": "487fd2a6-2f6b-47e3-970e-f43bcfd54c87",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "be3f403f-2bf6-45ef-bbe2-91318de94603",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 10,
+            "depth": 0,
+            "pixel": 3.37704955200024,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "7e939ada268e94b91eec00651c06f6848f663de36d1526b5311616e2e9c3d3a6",
+          "measured": 19,
+          "median_abs_nm": 43.90164417600312,
+          "iou": null,
+          "exclusion": null
+        },
+        "choice": {
+          "action": "refine_right",
+          "expected": "width error decreases",
+          "source": "S05"
+        },
+        "agent": "requested",
+        "followup": {
+          "id": "17d693d6-69e2-40ea-8910-48e0f0cfeb96",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 12.5,
+            "depth": 0,
+            "pixel": 3.37704955200024,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "5172f4e0407b236b4e5a43c98877acaf35838fa280c984df974150b643af9a76",
+          "measured": 0,
+          "median_abs_nm": null,
+          "iou": null,
+          "exclusion": "under 17 measured widths"
+        },
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": null
+      },
+      "T45-gap": {
+        "search": "ef08e10a-a109-4b03-8bd3-31d181350e15",
+        "target": "8a3c3d98-cedb-4e8a-a7df-5b489742d410",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "ef498cd6-5086-4e57-932b-3966605613e2",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 10,
+            "depth": 0,
+            "pixel": 3.37704955200024,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "7e939ada268e94b91eec00651c06f6848f663de36d1526b5311616e2e9c3d3a6",
+          "measured": 19,
+          "median_abs_nm": 131.70493252800935,
+          "iou": 0.0,
+          "exclusion": null
+        },
+        "choice": {
+          "action": "refine_right",
+          "expected": "width error decreases",
+          "source": "S05"
+        },
+        "agent": "requested",
+        "followup": {
+          "id": "c969a834-bd57-4010-a90e-2348adf8d682",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 12.5,
+            "depth": 0,
+            "pixel": 3.37704955200024,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "5172f4e0407b236b4e5a43c98877acaf35838fa280c984df974150b643af9a76",
+          "measured": 0,
+          "median_abs_nm": null,
+          "iou": null,
+          "exclusion": "under 17 supported rows"
+        },
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": 10
+      },
+      "T46-width": {
+        "search": "fe7280a6-9f7b-422c-af88-21d2ec424612",
+        "target": "e031e96d-7d81-4c3c-9671-354c3cdede6b",
+        "orders": {
+          "baseline": [
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03",
+            "S05"
+          ],
+          "learned": [
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03",
+            "S05"
+          ],
+          "refined": [
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03",
+            "S05"
+          ]
+        },
+        "lead": {
+          "id": "d73a378f-191c-4a5a-9793-67ec2217b015",
+          "source": "S06",
+          "pose": {
+            "along": 0,
+            "angle": -25,
+            "depth": 0,
+            "pixel": 3.37704955200024,
+            "shift": 0,
+            "slab": 80,
+            "tilt": 0
+          },
+          "projection": "d91af7de7c4bd9a401dae9f8d456abc083d21fdfb25fa0880142024a77096063",
+          "measured": 20,
+          "median_abs_nm": 10.131148656000732,
+          "iou": null,
+          "exclusion": null
+        },
+        "choice": {
+          "action": "refine_left",
+          "expected": "width error decreases",
+          "source": "S06"
+        },
+        "agent": "requested",
+        "followup": {
+          "id": "15001a7d-43fa-4852-ac1b-3326e9913fef",
+          "source": "S06",
+          "pose": {
+            "along": 0,
+            "angle": -27.5,
+            "depth": 0,
+            "pixel": 3.37704955200024,
+            "shift": 0,
+            "slab": 80,
+            "tilt": 0
+          },
+          "projection": "f6a69a53bf3cba72ec9a3b0a0b706b7eeee7d9f801a8f74c8658794f418c62b4",
+          "measured": 0,
+          "median_abs_nm": null,
+          "iou": null,
+          "exclusion": "under 17 measured widths"
+        },
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": null
+      }
+    },
+    "review": {
+      "budget": 2,
+      "orders": {
+        "TEM": [
+          "T39-gap",
+          "T13-gap",
+          "T05-gap",
+          "T38-gap",
+          "T28-gap",
+          "T11-gap",
+          "T25-gap",
+          "T26-gap",
+          "T44-gap",
+          "T45-gap"
+        ],
+        "baseline": [
+          "T39-gap",
+          "T13-gap",
+          "T05-gap",
+          "T38-gap",
+          "T28-gap",
+          "T11-gap",
+          "T25-gap",
+          "T26-gap",
+          "T44-gap",
+          "T45-gap"
+        ],
+        "learned": [
+          "T39-gap",
+          "T13-gap",
+          "T05-gap",
+          "T38-gap",
+          "T28-gap",
+          "T11-gap",
+          "T25-gap",
+          "T26-gap",
+          "T44-gap",
+          "T45-gap"
+        ],
+        "refined": [
+          "T39-gap",
+          "T13-gap",
+          "T05-gap",
+          "T38-gap",
+          "T28-gap",
+          "T11-gap",
+          "T25-gap",
+          "T26-gap",
+          "T44-gap",
+          "T45-gap"
+        ],
+        "shuffled": [
+          "T39-gap",
+          "T13-gap",
+          "T05-gap",
+          "T38-gap",
+          "T28-gap",
+          "T11-gap",
+          "T25-gap",
+          "T26-gap",
+          "T44-gap",
+          "T45-gap"
+        ]
+      },
+      "outcomes": null,
+      "reason": "No independent blinded TEM outcomes",
+      "seed": 107
+    },
+    "simulation": {
+      "held_out": [
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "0",
+          "query": -17.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "0",
+          "query": 7.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "0",
+          "query": 22.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "1",
+          "query": -17.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "1",
+          "query": 7.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "1",
+          "query": 22.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "2",
+          "query": -17.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "2",
+          "query": 7.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "2",
+          "query": 22.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "3",
+          "query": -17.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "3",
+          "query": 7.5
+        },
+        {
+          "baseline": 1,
+          "learned": 2,
+          "parent": "3",
+          "query": 22.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "4",
+          "query": -17.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "4",
+          "query": 7.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "4",
+          "query": 22.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "5",
+          "query": -17.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "5",
+          "query": 7.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "5",
+          "query": 22.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "6",
+          "query": -17.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "6",
+          "query": 7.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "6",
+          "query": 22.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "7",
+          "query": -17.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "7",
+          "query": 7.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "7",
+          "query": 22.5
+        }
+      ],
+      "model": {
+        "coef": [
+          -2.4738170014834173,
+          0.0,
+          -1.7482119500363453,
+          0.0
+        ],
+        "features": [
+          "width_nm",
+          "gap_fraction",
+          "turn_radians",
+          "support_fraction"
+        ],
+        "intercept": -2.756577834641314,
+        "mean": [
+          6.015625,
+          0.0,
+          0.2085790082115467,
+          0.0
+        ],
+        "scale": [
+          5.116839603313911,
+          1.0,
+          0.08797175805955433,
+          1.0
+        ],
+        "test_seed": 107,
+        "train_seed": 41,
+        "training_pairs": 192
+      },
+      "top1": {
+        "baseline": 24,
+        "learned": 23
+      }
+    },
+    "usage": {
+      "cpu_s": 36.421875,
+      "device": "CPU",
+      "elapsed_s": 539.2448577999967,
+      "price": null,
+      "rss": 175579136
+    },
+    "discovery": {
+      "denominator": 78,
+      "profiles": 13,
+      "groups": [],
+      "counterexamples": [],
+      "motion": {
+        "S01": {
+          "centre_nm": [
+            37.5,
+            null,
+            null,
+            22.5,
+            -15.0,
+            null,
+            122.5
+          ],
+          "excursion_nm": 137.5
+        },
+        "S02": {
+          "centre_nm": [
+            60.0,
+            85.0,
+            -55.0,
+            0.0,
+            25.0,
+            -65.0,
+            -20.0
+          ],
+          "excursion_nm": 150.0
+        },
+        "S03": {
+          "centre_nm": [
+            25.0,
+            15.0,
+            10.0,
+            2.5,
+            32.5,
+            -12.5,
+            2.5
+          ],
+          "excursion_nm": 45.0
+        },
+        "S04": {
+          "centre_nm": [
+            5.0,
+            35.0,
+            -75.0,
+            7.5,
+            62.5,
+            -60.0,
+            0.0
+          ],
+          "excursion_nm": 137.5
+        },
+        "S05": {
+          "centre_nm": [
+            null,
+            null,
+            null,
+            -7.5,
+            -30.0,
+            -77.5,
+            -112.5
+          ],
+          "excursion_nm": 105.0
+        },
+        "S06": {
+          "centre_nm": [
+            5.0,
+            40.0,
+            -85.0,
+            -7.5,
+            5.0,
+            -60.0,
+            -30.0
+          ],
+          "excursion_nm": 125.0
+        }
+      },
+      "method": "Exploratory \u00b7 median profile residual \u2264 coarser pitch, central lateral excursion differs by \u226535 nm",
+      "batch": "d85f6da1-0147-4591-a8dd-9a1d8de269dc"
+    }
+  },
+  "released": {
+    "batch": "58fef141-8142-4fce-ac0e-cfa1bd37e592",
+    "parent": null,
+    "workspace": "2b46778b35936775efa4d2d1",
+    "operator": "8ea9e0aad5d14b83f1d45e60f5464dd875c0c151a26bc3720e75988cfec42940",
+    "pool": "941882baead8b19841c823ab4ebf5f3d19f43150b9c0365d38e8de43be602139",
+    "predictions": 20,
+    "masks": {
+      "T05": {
+        "dice": 0.19103541833255758,
+        "precision": 0.12656226114733618,
+        "recall": 0.3894060786921405,
+        "drawing": "cfda6f117be8aa8ee1a24077889c70b7fdaed316f0198b0d7a8e0cc4e62f6171-2048x2048-1",
+        "prediction": "0636f429811e88194251844a0a27933f6192e187d9583b39bffdf5b911c07335"
+      },
+      "T11": {
+        "dice": 0.4827445159933152,
+        "precision": 0.3840261056311185,
+        "recall": 0.6497774142297589,
+        "drawing": "a891f4e34762be82b094af9f11c6f30221e8c705de18572cfd25e6aa3c140917-2048x2048-1",
+        "prediction": "c96935faa81805effb9bd920632c4f7e88ecaa13fb8727d07220cf05450a5857"
+      },
+      "T17": {
+        "dice": 0.2655200691504688,
+        "precision": 0.26669634906500445,
+        "recall": 0.26435411977580653,
+        "drawing": "ec9d7ec8333d529ca380f70e900158cda2a4a47fc74c74b02f9c4b1edb193c8a-2048x2048-1",
+        "prediction": "4f277796fe75b81f5c585ab3ad729651b1a2971b7eab614d42564eeadf138772"
+      },
+      "T26": {
+        "dice": 0.5792139936392549,
+        "precision": 0.6011127788823488,
+        "recall": 0.5588546879908819,
+        "drawing": "c45a1a04cef4e4c28d8f3c778e4500e626e3dce45c9e8436d4bf967ce01b7bbf-2048x2048-1",
+        "prediction": "14d77d1acd3588c8339e14a440d1876f0d6cedc1b9b89f3711b5d4b0dd350db7"
+      },
+      "T28": {
+        "dice": 0.4965602279647828,
+        "precision": 0.6762091985092353,
+        "recall": 0.39232971759198754,
+        "drawing": "b9de744d17f4a6360c5f086570ab2b06b8453e5ce5d4c475f2a1e12149c15e3b-2048x2048-1",
+        "prediction": "c37ee2ce4435b0799ff5a4d05120c833b9bbe87c123ce0a21957f4b71f2504fd"
+      },
+      "T38": {
+        "dice": 0.3064508400180175,
+        "precision": 0.18590265342666448,
+        "recall": 0.8717081947549207,
+        "drawing": "40361f31550f3cc0037305406c4e39805c82086a212f6cb434b65ac9c0f65eba-2048x2048-1",
+        "prediction": "afe776cf8ecc5831332888716efa20d7a49d3c020d563fc18d2789643618239c"
+      },
+      "T39": {
+        "dice": 0.35934642264507455,
+        "precision": 0.2717372388462983,
+        "recall": 0.5303255098939993,
+        "drawing": "7f1efe3c26421b2ae1cb945720c660395c0c86c0bc9ea4be7feeb1d98c0940d1-2048x2048-1",
+        "prediction": "3c657647ac6c8a869f4d708eeb7a48795b90395b279e60ca1ae6abd884a3453a"
+      },
+      "T44": {
+        "dice": 0.4749122340797516,
+        "precision": 0.4632027545413372,
+        "recall": 0.487229084397098,
+        "drawing": "af853cb5ccb18041c192c0c311154b7e160eb47dad0b8f847aa7a1709f68f8e1-2048x2048-1",
+        "prediction": "e747e7895c39c01010daed72943ad52e3616c69697f70355c592cbf282ace444"
+      },
+      "T46": {
+        "dice": 0.44010589354100804,
+        "precision": 0.47047962368664,
+        "recall": 0.4134161298733908,
+        "drawing": "817defa1c2960600c7985eb23a620c1147a6bd4ac60dd5ce8ae8644688056726-2048x2048-1",
+        "prediction": "2e4d80052ddfcf0dd0ef7cf38f6537c649d351bdb90b47019ee51fe9c25a6078"
+      },
+      "0031": {
+        "dice": 0.09263401460487611,
+        "precision": 0.05079812326649388,
+        "recall": 0.5250515865148078,
+        "drawing": "b12e369ee39a37b81fba94d1a3bfbdabf816e4e34d97aa90ae5f99661fa9d415-4638x4068-1",
+        "prediction": "95cdd40863d780e79d4a3b0302f14ab143c7a242bd14ed13a444cc330504ccb5"
+      }
+    },
+    "region_dice": {
+      "T01": 0.3131000011587805,
+      "T24": 0.5792139936392549,
+      "T28": 0.4965602279647828,
+      "T32": 0.332898631331546,
+      "T40": 0.4575090638103798
+    },
+    "mean_region_dice": 0.43585638358094875,
+    "drawing_contact": {
+      "T05-width": {
+        "common_rows": 21,
+        "marked_rows": 21,
+        "predicted_rows": 21
+      },
+      "T05-gap": {
+        "common_rows": 0,
+        "marked_rows": 0,
+        "predicted_rows": 14
+      },
+      "T11-width": {
+        "common_rows": 21,
+        "marked_rows": 21,
+        "predicted_rows": 21
+      },
+      "T11-gap": {
+        "common_rows": 19,
+        "marked_rows": 21,
+        "predicted_rows": 20
+      },
+      "T17-width": {
+        "common_rows": 19,
+        "marked_rows": 21,
+        "predicted_rows": 21
+      },
+      "T17-gap": {
+        "common_rows": 14,
+        "marked_rows": 21,
+        "predicted_rows": 15
+      },
+      "T26-width": {
+        "common_rows": 21,
+        "marked_rows": 21,
+        "predicted_rows": 21
+      },
+      "T26-gap": {
+        "common_rows": 16,
+        "marked_rows": 21,
+        "predicted_rows": 16
+      },
+      "T28-width": {
+        "common_rows": 21,
+        "marked_rows": 21,
+        "predicted_rows": 21
+      },
+      "T28-gap": {
+        "common_rows": 14,
+        "marked_rows": 21,
+        "predicted_rows": 14
+      },
+      "T38-width": {
+        "common_rows": 21,
+        "marked_rows": 21,
+        "predicted_rows": 21
+      },
+      "T38-gap": {
+        "common_rows": 0,
+        "marked_rows": 0,
+        "predicted_rows": 20
+      },
+      "T39-width": {
+        "common_rows": 21,
+        "marked_rows": 21,
+        "predicted_rows": 21
+      },
+      "T39-gap": {
+        "common_rows": 0,
+        "marked_rows": 0,
+        "predicted_rows": 19
+      },
+      "T44-width": {
+        "common_rows": 21,
+        "marked_rows": 21,
+        "predicted_rows": 21
+      },
+      "T46-width": {
+        "common_rows": 21,
+        "marked_rows": 21,
+        "predicted_rows": 21
+      },
+      "T46-gap": {
+        "common_rows": 15,
+        "marked_rows": 21,
+        "predicted_rows": 15
+      }
+    },
+    "cases": {
+      "T05-width": {
+        "search": "f3cce927-2c01-4469-a08f-279c2ec8511a",
+        "target": "4c9b65bb-be9f-4c65-a0e1-d3d2c461ae10",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "15d4a2d2-08f1-40c2-92d2-b1e1ebf56f3a",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": -5,
+            "depth": 0,
+            "pixel": 15.6100340973353,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "514a6d976ef8410f3a3576ac881f965c826462f3fc4e15598c82c34a0e5b0ef9",
+          "measured": 20,
+          "median_abs_nm": 46.830102292005904,
+          "iou": null,
+          "exclusion": null
+        },
+        "choice": null,
+        "agent": "offline",
+        "followup": null,
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": null
+      },
+      "T05-gap": {
+        "search": "90d5a2b1-d1ce-4fc2-af40-f94a2b183c3a",
+        "target": "3b3294f8-37f6-4783-b3a4-6ede6bedd173",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "da4964ba-940f-4058-82a4-58fcf9cd5c3f",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 5,
+            "depth": 0,
+            "pixel": 15.6100340973353,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "e04ea5b545cf425a4afdcc38b84f8b6e7b1fc83818bc568ab796cdec0d2798ed",
+          "measured": 14,
+          "median_abs_nm": 101.46522163267944,
+          "iou": 0.0,
+          "exclusion": null
+        },
+        "choice": null,
+        "agent": "offline",
+        "followup": null,
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": 30
+      },
+      "T11-width": {
+        "search": "81fcb4cc-4e03-4b4a-b739-4a1d438c87ed",
+        "target": "07d0779f-dc86-4d4c-9278-6bd16d47e499",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "e20824ab-706d-44a5-84cb-2d8860a16c39",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 5,
+            "depth": 0,
+            "pixel": 5.51034327145317,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "b7fa53f77d065436d4ae2662a06179872e73462f00839faca3df63e9582417ed",
+          "measured": 20,
+          "median_abs_nm": 44.08274617162536,
+          "iou": null,
+          "exclusion": null
+        },
+        "choice": null,
+        "agent": "offline",
+        "followup": null,
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": null
+      },
+      "T11-gap": {
+        "search": "73be2178-a075-4cff-bb25-5b6efb2b21c5",
+        "target": "400c8767-1d7b-4f74-a77a-bf593dd42dc3",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "8c94c62c-3984-4961-b30f-582236da458d",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 10,
+            "depth": 0,
+            "pixel": 5.51034327145317,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "a39fd004db020255ff84df1505727baaf9e86bb3978ed051106e3afc001b31b6",
+          "measured": 19,
+          "median_abs_nm": 121.22755197196973,
+          "iou": 0.0,
+          "exclusion": null
+        },
+        "choice": null,
+        "agent": "offline",
+        "followup": null,
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": 10
+      },
+      "T13-width": {
+        "search": "aae60544-00ac-4762-9bbe-6745af7f49be",
+        "target": "9f3c2737-7ce7-4238-8595-2402f778e108",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "eadb4f1a-ee6a-4efb-b871-bb2ffb31524b",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 5,
+            "depth": 0,
+            "pixel": 5.51034327145317,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "b7fa53f77d065436d4ae2662a06179872e73462f00839faca3df63e9582417ed",
+          "measured": 18,
+          "median_abs_nm": 19.286201450086082,
+          "iou": null,
+          "exclusion": null
+        },
+        "choice": null,
+        "agent": "offline",
+        "followup": null,
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": null
+      },
+      "T13-gap": {
+        "search": "b57e2e83-3ed8-4242-93b9-ba5f50da3b9b",
+        "target": "447fd0a4-c057-499e-a61b-96e9035004e3",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "e9a2dc57-7a95-4091-835f-a4f0c4c75bd9",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 10,
+            "depth": 0,
+            "pixel": 5.51034327145317,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "a39fd004db020255ff84df1505727baaf9e86bb3978ed051106e3afc001b31b6",
+          "measured": 18,
+          "median_abs_nm": 93.67583561470389,
+          "iou": 0.0,
+          "exclusion": null
+        },
+        "choice": null,
+        "agent": "offline",
+        "followup": null,
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": 10
+      },
+      "T17-width": {
+        "search": "8197f42d-d6d7-4563-8b05-0bc2f679d6e4",
+        "target": "f2fa0e95-08d5-4549-a642-9f950fc20022",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "d5cf5040-df8f-47cb-941c-62e7707c5187",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 10,
+            "depth": 0,
+            "pixel": 3.37704955200024,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "7e939ada268e94b91eec00651c06f6848f663de36d1526b5311616e2e9c3d3a6",
+          "measured": 19,
+          "median_abs_nm": 111.44263521600793,
+          "iou": null,
+          "exclusion": null
+        },
+        "choice": null,
+        "agent": "offline",
+        "followup": null,
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": null
+      },
+      "T17-gap": {
+        "search": "0ee905bb-01dd-4db8-b3d8-c6a3b69f9e6c",
+        "target": "47093f77-a952-49b7-9161-9cea4ec9e005",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "d5e9eddc-7116-4b14-99fb-878cb93d8b5c",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 10,
+            "depth": 0,
+            "pixel": 3.37704955200024,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "7e939ada268e94b91eec00651c06f6848f663de36d1526b5311616e2e9c3d3a6",
+          "measured": 15,
+          "median_abs_nm": 64.16394148800458,
+          "iou": 0.0,
+          "exclusion": null
+        },
+        "choice": null,
+        "agent": "offline",
+        "followup": null,
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": 10
+      },
+      "T18-width": {
+        "search": "b5a028df-c223-411d-978d-09c79f8c9110",
+        "target": "d79144c0-533f-4ce8-889b-f3bc9f1136bf",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "fdd2e3fa-e91c-4a19-9d7e-9390d00741fe",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 10,
+            "depth": 0,
+            "pixel": 3.37704955200024,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "7e939ada268e94b91eec00651c06f6848f663de36d1526b5311616e2e9c3d3a6",
+          "measured": 21,
+          "median_abs_nm": 47.27869372800336,
+          "iou": null,
+          "exclusion": null
+        },
+        "choice": null,
+        "agent": "offline",
+        "followup": null,
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": null
+      },
+      "T25-width": {
+        "search": "b69ae4a5-93ec-4e79-94b3-74e2b68774d9",
+        "target": "c2009612-b0c2-412f-b83f-b6df22662a66",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "b6ce209a-374e-4288-890b-cf6481af39b8",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 10,
+            "depth": 0,
+            "pixel": 3.37704955200024,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "7e939ada268e94b91eec00651c06f6848f663de36d1526b5311616e2e9c3d3a6",
+          "measured": 21,
+          "median_abs_nm": 94.55738745600672,
+          "iou": null,
+          "exclusion": null
+        },
+        "choice": null,
+        "agent": "offline",
+        "followup": null,
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": null
+      },
+      "T25-gap": {
+        "search": "c3eebdaf-7763-457b-9f9c-afe36891c24e",
+        "target": "a945510e-2666-40d5-938e-b1c9a474edaa",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "953b3af6-e99b-4e4d-bd50-975c49eee40a",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 10,
+            "depth": 0,
+            "pixel": 3.37704955200024,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "7e939ada268e94b91eec00651c06f6848f663de36d1526b5311616e2e9c3d3a6",
+          "measured": 19,
+          "median_abs_nm": 128.3278829760091,
+          "iou": 0.0,
+          "exclusion": null
+        },
+        "choice": null,
+        "agent": "offline",
+        "followup": null,
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": 10
+      },
+      "T26-width": {
+        "search": "0fcb1055-c248-4dd9-830e-a9e49b22ee86",
+        "target": "17bfd8cc-1335-44a5-9994-12bb0b95c79b",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "8b991e5f-da79-45e4-960f-7004bfae3a59",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 10,
+            "depth": 0,
+            "pixel": 3.37704955200024,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "7e939ada268e94b91eec00651c06f6848f663de36d1526b5311616e2e9c3d3a6",
+          "measured": 21,
+          "median_abs_nm": 77.67213969600553,
+          "iou": null,
+          "exclusion": null
+        },
+        "choice": null,
+        "agent": "offline",
+        "followup": null,
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": null
+      },
+      "T26-gap": {
+        "search": "6607209e-d0f9-4132-b6e1-a9bf060ff05c",
+        "target": "89ea40a4-15b3-43b7-bd4c-c419d66e474c",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "b2924799-5ac5-4b20-91bf-f6ca4bd4647f",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 10,
+            "depth": 0,
+            "pixel": 3.37704955200024,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "7e939ada268e94b91eec00651c06f6848f663de36d1526b5311616e2e9c3d3a6",
+          "measured": 15,
+          "median_abs_nm": 101.31148656000721,
+          "iou": 0.0,
+          "exclusion": null
+        },
+        "choice": null,
+        "agent": "offline",
+        "followup": null,
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": 50
+      },
+      "T28-width": {
+        "search": "37cce7a1-c722-479e-9a5e-91e02ac23659",
+        "target": "bdab7fc7-04f8-4024-b198-3ca56c21d454",
+        "orders": {
+          "baseline": [
+            "S06",
+            "S05",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "learned": [
+            "S06",
+            "S05",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "refined": [
+            "S06",
+            "S05",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "0f718151-ddbf-4eb1-a094-f74289bf1412",
+          "source": "S06",
+          "pose": {
+            "along": 0,
+            "angle": -20,
+            "depth": 0,
+            "pixel": 5.51034327145317,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "4951fd77edf52ac2d3456182e09f9b9bc8adb43bafc0b19b3d50589b1d5319a5",
+          "measured": 20,
+          "median_abs_nm": 57.858604350258304,
+          "iou": null,
+          "exclusion": null
+        },
+        "choice": null,
+        "agent": "offline",
+        "followup": null,
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": null
+      },
+      "T28-gap": {
+        "search": "6e80a5e8-2a36-45ab-8224-78338caf3b32",
+        "target": "030f31d3-bc87-443b-8baa-b1f8fd21e32c",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "5dad4cbc-6ff1-4c7e-a9ee-fc5ce1d52ce7",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 10,
+            "depth": 0,
+            "pixel": 5.51034327145317,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "a39fd004db020255ff84df1505727baaf9e86bb3978ed051106e3afc001b31b6",
+          "measured": 14,
+          "median_abs_nm": 126.73789524342291,
+          "iou": 0.0,
+          "exclusion": null
+        },
+        "choice": null,
+        "agent": "offline",
+        "followup": null,
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": 70
+      },
+      "T38-width": {
+        "search": "a94516e1-36b5-464f-9b5c-813f63b59cc3",
+        "target": "90fe6fbd-938f-4919-8551-b767ef1fd6b0",
+        "orders": {
+          "baseline": [
+            "S06",
+            "S01",
+            "S02",
+            "S04",
+            "S03",
+            "S05"
+          ],
+          "learned": [
+            "S06",
+            "S02",
+            "S01",
+            "S04",
+            "S03",
+            "S05"
+          ],
+          "refined": [
+            "S06",
+            "S01",
+            "S02",
+            "S04",
+            "S03",
+            "S05"
+          ]
+        },
+        "lead": {
+          "id": "949ce674-492e-4a92-aa24-38c62ea92f10",
+          "source": "S06",
+          "pose": {
+            "along": 0,
+            "angle": 15,
+            "depth": 0,
+            "pixel": 5.51034327145317,
+            "shift": 0,
+            "slab": 80,
+            "tilt": 0
+          },
+          "projection": "db8a41c8109309d2a1407c749801811a5f5945f6663947f7ef75c9da074bdfcb",
+          "measured": 20,
+          "median_abs_nm": 5.510343271453166,
+          "iou": null,
+          "exclusion": null
+        },
+        "choice": null,
+        "agent": "offline",
+        "followup": null,
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": null
+      },
+      "T38-gap": {
+        "search": "43e038e1-f832-4ee5-9191-31115b5e0cd1",
+        "target": "ebf04f12-4057-4d94-b235-d8c9931a9541",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "959f4331-bdce-46c3-806e-d6b1b6aaf64d",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 10,
+            "depth": 0,
+            "pixel": 5.51034327145317,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "a39fd004db020255ff84df1505727baaf9e86bb3978ed051106e3afc001b31b6",
+          "measured": 20,
+          "median_abs_nm": 112.96203706478998,
+          "iou": 0.0,
+          "exclusion": null
+        },
+        "choice": null,
+        "agent": "offline",
+        "followup": null,
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": 10
+      },
+      "T39-width": {
+        "search": "bb2d0709-9db0-427c-88a3-ec75396f46e8",
+        "target": "19c88b8d-3a5d-4cd0-b096-f67600adda2a",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "09f333ab-7dc6-434c-9ede-46336bdc50c5",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 10,
+            "depth": 0,
+            "pixel": 5.51034327145317,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "a39fd004db020255ff84df1505727baaf9e86bb3978ed051106e3afc001b31b6",
+          "measured": 21,
+          "median_abs_nm": 55.10343271453172,
+          "iou": null,
+          "exclusion": null
+        },
+        "choice": null,
+        "agent": "offline",
+        "followup": null,
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": null
+      },
+      "T39-gap": {
+        "search": "8b1563b9-669c-4bbe-87c6-28ddf799819b",
+        "target": "6991d61e-75cd-4eba-b005-adaf16c98ef2",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "c780a7cb-2d5f-4ea2-b3b3-77fb5ffa4a5f",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 10,
+            "depth": 0,
+            "pixel": 5.51034327145317,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "a39fd004db020255ff84df1505727baaf9e86bb3978ed051106e3afc001b31b6",
+          "measured": 17,
+          "median_abs_nm": 121.22755197196973,
+          "iou": 0.0,
+          "exclusion": null
+        },
+        "choice": null,
+        "agent": "offline",
+        "followup": null,
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": 20
+      },
+      "T44-width": {
+        "search": "1144bb3c-e7df-417b-b5f2-a6e61ff049f8",
+        "target": "8842c83d-9753-4d88-a7b0-af47c199fc1c",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "3af837c3-e30d-45af-a87b-4ac92f58acd3",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 10,
+            "depth": 0,
+            "pixel": 3.37704955200024,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "7e939ada268e94b91eec00651c06f6848f663de36d1526b5311616e2e9c3d3a6",
+          "measured": 19,
+          "median_abs_nm": 74.29509014400527,
+          "iou": null,
+          "exclusion": null
+        },
+        "choice": null,
+        "agent": "offline",
+        "followup": null,
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": null
+      },
+      "T45-width": {
+        "search": "23dd2dab-aeeb-4cab-a30f-e6234a873708",
+        "target": "ee557ced-1c46-4560-b5e6-2e6584524906",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "9b1f6840-6ee3-410c-8737-2f87e1ac7c15",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 10,
+            "depth": 0,
+            "pixel": 3.37704955200024,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "7e939ada268e94b91eec00651c06f6848f663de36d1526b5311616e2e9c3d3a6",
+          "measured": 17,
+          "median_abs_nm": 84.42623880000602,
+          "iou": null,
+          "exclusion": null
+        },
+        "choice": null,
+        "agent": "offline",
+        "followup": null,
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": null
+      },
+      "T45-gap": {
+        "search": "391121ca-4a9d-4070-817e-a8028fa351f8",
+        "target": "6ceb1ac0-deac-4674-a763-48f30e302337",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "cd385c49-5bdd-473b-be67-8b8d1ee8149a",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 5,
+            "depth": 0,
+            "pixel": 3.37704955200024,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "c2570a37ef8ffc5ff3f0d53c1839d27ce8981288c8961bd28b28082c3dda73bc",
+          "measured": 11,
+          "median_abs_nm": 81.04918924800576,
+          "iou": 0.0,
+          "exclusion": null
+        },
+        "choice": null,
+        "agent": "offline",
+        "followup": null,
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": 30
+      },
+      "T46-width": {
+        "search": "31b00661-c6d2-4293-b283-55c5b650ecf9",
+        "target": "582cfb6a-3130-459d-a0a2-20dc6a637161",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "46e770a2-eb6f-4de9-a6c1-e535b2a30752",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 10,
+            "depth": 0,
+            "pixel": 3.37704955200024,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "7e939ada268e94b91eec00651c06f6848f663de36d1526b5311616e2e9c3d3a6",
+          "measured": 20,
+          "median_abs_nm": 72.60656536800516,
+          "iou": null,
+          "exclusion": null
+        },
+        "choice": null,
+        "agent": "offline",
+        "followup": null,
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": null
+      },
+      "T46-gap": {
+        "search": "e381a6b1-ce57-4a06-b602-61348b8c019e",
+        "target": "4e0bfae0-d81a-442a-b8b9-9a7731d0fcaa",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "1c51b560-6aed-42e1-8474-19f27a7301e7",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 10,
+            "depth": 0,
+            "pixel": 3.37704955200024,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "7e939ada268e94b91eec00651c06f6848f663de36d1526b5311616e2e9c3d3a6",
+          "measured": 15,
+          "median_abs_nm": 111.44263521600791,
+          "iou": 0.0,
+          "exclusion": null
+        },
+        "choice": null,
+        "agent": "offline",
+        "followup": null,
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": 60
+      }
+    },
+    "review": {
+      "budget": 3,
+      "orders": {
+        "TEM": [
+          "T28-gap",
+          "T46-gap",
+          "T26-gap",
+          "T05-gap",
+          "T45-gap",
+          "T39-gap",
+          "T11-gap",
+          "T13-gap",
+          "T17-gap",
+          "T25-gap",
+          "T38-gap"
+        ],
+        "baseline": [
+          "T28-gap",
+          "T46-gap",
+          "T26-gap",
+          "T05-gap",
+          "T45-gap",
+          "T39-gap",
+          "T11-gap",
+          "T13-gap",
+          "T17-gap",
+          "T25-gap",
+          "T38-gap"
+        ],
+        "learned": [
+          "T28-gap",
+          "T46-gap",
+          "T26-gap",
+          "T05-gap",
+          "T45-gap",
+          "T39-gap",
+          "T11-gap",
+          "T13-gap",
+          "T17-gap",
+          "T25-gap",
+          "T38-gap"
+        ],
+        "refined": [
+          "T28-gap",
+          "T46-gap",
+          "T26-gap",
+          "T05-gap",
+          "T45-gap",
+          "T39-gap",
+          "T11-gap",
+          "T13-gap",
+          "T17-gap",
+          "T25-gap",
+          "T38-gap"
+        ],
+        "shuffled": [
+          "T28-gap",
+          "T46-gap",
+          "T26-gap",
+          "T05-gap",
+          "T45-gap",
+          "T39-gap",
+          "T11-gap",
+          "T13-gap",
+          "T17-gap",
+          "T25-gap",
+          "T38-gap"
+        ]
+      },
+      "outcomes": null,
+      "reason": "No independent blinded TEM outcomes",
+      "seed": 107
+    },
+    "simulation": {
+      "held_out": [
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "0",
+          "query": -17.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "0",
+          "query": 7.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "0",
+          "query": 22.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "1",
+          "query": -17.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "1",
+          "query": 7.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "1",
+          "query": 22.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "2",
+          "query": -17.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "2",
+          "query": 7.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "2",
+          "query": 22.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "3",
+          "query": -17.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "3",
+          "query": 7.5
+        },
+        {
+          "baseline": 1,
+          "learned": 2,
+          "parent": "3",
+          "query": 22.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "4",
+          "query": -17.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "4",
+          "query": 7.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "4",
+          "query": 22.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "5",
+          "query": -17.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "5",
+          "query": 7.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "5",
+          "query": 22.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "6",
+          "query": -17.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "6",
+          "query": 7.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "6",
+          "query": 22.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "7",
+          "query": -17.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "7",
+          "query": 7.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "7",
+          "query": 22.5
+        }
+      ],
+      "model": {
+        "coef": [
+          -2.4738170014834173,
+          0.0,
+          -1.7482119500363453,
+          0.0
+        ],
+        "features": [
+          "width_nm",
+          "gap_fraction",
+          "turn_radians",
+          "support_fraction"
+        ],
+        "intercept": -2.756577834641314,
+        "mean": [
+          6.015625,
+          0.0,
+          0.2085790082115467,
+          0.0
+        ],
+        "scale": [
+          5.116839603313911,
+          1.0,
+          0.08797175805955433,
+          1.0
+        ],
+        "test_seed": 107,
+        "train_seed": 41,
+        "training_pairs": 192
+      },
+      "top1": {
+        "baseline": 24,
+        "learned": 23
+      }
+    },
+    "usage": {
+      "cpu_s": 72.328125,
+      "device": "CPU",
+      "elapsed_s": 126.32490940000207,
+      "price": null,
+      "rss": 159080448
+    },
+    "discovery": {
+      "denominator": 78,
+      "profiles": 13,
+      "groups": [],
+      "counterexamples": [],
+      "motion": {
+        "S01": {
+          "centre_nm": [
+            37.5,
+            null,
+            null,
+            22.5,
+            -15.0,
+            null,
+            122.5
+          ],
+          "excursion_nm": 137.5
+        },
+        "S02": {
+          "centre_nm": [
+            60.0,
+            85.0,
+            -55.0,
+            0.0,
+            25.0,
+            -65.0,
+            -20.0
+          ],
+          "excursion_nm": 150.0
+        },
+        "S03": {
+          "centre_nm": [
+            25.0,
+            15.0,
+            10.0,
+            2.5,
+            32.5,
+            -12.5,
+            2.5
+          ],
+          "excursion_nm": 45.0
+        },
+        "S04": {
+          "centre_nm": [
+            5.0,
+            35.0,
+            -75.0,
+            7.5,
+            62.5,
+            -60.0,
+            0.0
+          ],
+          "excursion_nm": 137.5
+        },
+        "S05": {
+          "centre_nm": [
+            null,
+            null,
+            null,
+            -7.5,
+            -30.0,
+            -77.5,
+            -112.5
+          ],
+          "excursion_nm": 105.0
+        },
+        "S06": {
+          "centre_nm": [
+            5.0,
+            40.0,
+            -85.0,
+            -7.5,
+            5.0,
+            -60.0,
+            -30.0
+          ],
+          "excursion_nm": 125.0
+        }
+      },
+      "method": "Exploratory \u00b7 median profile residual \u2264 coarser pitch, central lateral excursion differs by \u226535 nm",
+      "batch": "58fef141-8142-4fce-ac0e-cfa1bd37e592"
+    }
+  },
+  "test_workspace": {
+    "branch": {
+      "actor": "researcher",
+      "id": "76aab957-65e7-4860-9e6f-a8063045c078",
+      "index": 0,
+      "matrix": [
+        [
+          0.9659258262890682,
+          0.0,
+          0.25881904510252074,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.25881904510252074,
+          0.0,
+          0.9659258262890682,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "metric": {
+        "contributions": {
+          "gap_fraction": 0.0,
+          "support_fraction": 0.0,
+          "turn_radians": -13.891944726278213,
+          "width_nm": -57.46699317285654
+        },
+        "coverage": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "error": 124.88027277868235,
+        "exclusion": null,
+        "features": [
+          124.88027277868235,
+          0.0,
+          0.9076354357868422,
+          0.0
+        ],
+        "iou": null,
+        "learned": -74.11551573377608,
+        "measured": 21,
+        "residual": [
+          -124.88027277868235,
+          -124.88027277868235,
+          -124.88027277868235,
+          -109.27023868134711,
+          -124.88027277868235,
+          -124.88027277868235,
+          -109.27023868134711,
+          -93.66020458401181,
+          -109.27023868134705,
+          -109.27023868134705,
+          -109.27023868134705,
+          -124.88027277868235,
+          -124.88027277868235,
+          -124.88027277868235,
+          -109.27023868134705,
+          -124.88027277868235,
+          -124.88027277868235,
+          -109.27023868134705,
+          -93.66020458401175,
+          -109.27023868134705,
+          -124.88027277868235
+        ],
+        "support": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "name": "S04",
+      "parent": "042d3afc-645d-4fb4-b845-7268c39803ab",
+      "pose": {
+        "along": 0,
+        "angle": -15,
+        "depth": 0,
+        "pixel": 15.6100340973353,
+        "shift": 0,
+        "slab": 80,
+        "tilt": 0
+      },
+      "product": "7ef06f47a2ad206e9f51cb2de4f8c5019adbd19e1a9ea66606964c7f2b2a9d82",
+      "profile": {
+        "centres": [
+          0.0,
+          7.80501704866765,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          7.80501704866765,
+          7.80501704866765,
+          7.80501704866765,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "flags": [
+          "measured",
+          "measured",
+          "measured",
+          "measured",
+          "measured",
+          "measured",
+          "measured",
+          "measured",
+          "measured",
+          "measured",
+          "measured",
+          "measured",
+          "measured",
+          "measured",
+          "measured",
+          "measured",
+          "measured",
+          "measured",
+          "measured",
+          "measured",
+          "measured"
+        ],
+        "gaps": [],
+        "widths": [
+          390.2508524333825,
+          405.8608865307178,
+          390.2508524333825,
+          390.2508524333825,
+          390.2508524333825,
+          390.2508524333825,
+          390.2508524333825,
+          390.2508524333825,
+          405.8608865307178,
+          405.8608865307178,
+          405.8608865307178,
+          421.4709206280531,
+          421.4709206280531,
+          421.4709206280531,
+          421.4709206280531,
+          421.4709206280531,
+          421.4709206280531,
+          421.4709206280531,
+          421.4709206280531,
+          421.4709206280531,
+          421.4709206280531
+        ]
+      },
+      "projection": "acb1d09e9ff68d9f6c3f415504e58327d2e238b9d6fc49025ced713b3ac71599",
+      "reason": "Controlled alternate angle",
+      "run": "af91f3c4-2eaf-43f5-89fa-1ac4b22cdad2",
+      "serial": {
+        "paths": [],
+        "status": "no projected gap"
+      },
+      "source": "d6cc5311-0bfd-4d13-aea3-09efe69c08ae"
+    },
+    "simulated_human": {
+      "actor": "researcher",
+      "alternative": [
+        "57a3d2e0-2274-4d2c-a632-6a32ca70f9f0",
+        "fdf16c55-f473-4394-9342-f4d28fc83d98",
+        "443b981f-ca57-4909-8fb1-aa58dc5bf057",
+        "239a979b-1922-4f47-9ab7-92a453db6d0e",
+        "85752d4c-5424-4969-afd5-511694fdcf6f"
+      ],
+      "branch": false,
+      "created": 1797522456.0773592,
+      "disposition": "rejected",
+      "id": "b521109e-cb80-47a3-a347-18f2e6146e40",
+      "links": [
+        "91a72910-db6b-44bd-9504-323261ae1c44",
+        "ba1809ba-bde4-4ace-9d47-5642b72dd0f4",
+        "753f5281-6cb4-4328-a501-15d31df8685e",
+        "ba4f5be0-bb94-4a16-b995-f793c3c61182",
+        "7addda8c-0552-49d5-a044-03de1da6b8f4",
+        "f755f3e1-4558-4f4a-a497-bb6976e17daa"
+      ],
+      "reason": "Test reviewer disagrees with a geometric candidate.",
+      "run": "af91f3c4-2eaf-43f5-89fa-1ac4b22cdad2",
+      "supersedes": null,
+      "target": "0254ecf6-0861-400d-b4bd-73d942e26912",
+      "trials": [
+        "042d3afc-645d-4fb4-b845-7268c39803ab"
+      ],
+      "use": null
+    },
+    "interventions": {
+      "ad975d13-5d77-43d8-9063-67decefae38c": {
+        "parent": "d85f6da1-0147-4591-a8dd-9a1d8de269dc",
+        "pool": "d49c1e64dfa94b659d6f34a97389914895dfc9a5c9a03c9325a6269e687a5155",
+        "edit": null,
+        "withhold": "d6cc5311-0bfd-4d13-aea3-09efe69c08ae",
+        "changed": {
+          "T05-width": {
+            "before": [
+              "S04",
+              "S02",
+              "S03",
+              "S01",
+              "S06",
+              "S05"
+            ],
+            "after": [
+              "S02",
+              "S03",
+              "S01",
+              "S06",
+              "S05"
+            ],
+            "trial": "f547e5d6-aaa3-439f-87a3-ac822c9e3b7c"
+          },
+          "T05-gap": {
+            "before": [
+              "S05",
+              "S06",
+              "S04",
+              "S01",
+              "S02",
+              "S03"
+            ],
+            "after": [
+              "S05",
+              "S06",
+              "S01",
+              "S02",
+              "S03"
+            ],
+            "trial": "6d1b6b5b-e330-4890-8957-2baa514e5206"
+          },
+          "T11-width": {
+            "before": [
+              "S06",
+              "S04",
+              "S02",
+              "S01",
+              "S03",
+              "S05"
+            ],
+            "after": [
+              "S06",
+              "S02",
+              "S01",
+              "S03",
+              "S05"
+            ],
+            "trial": "ccf7fdaa-2bb4-42ad-a110-df4f93e486f5"
+          },
+          "T11-gap": {
+            "before": [
+              "S05",
+              "S06",
+              "S04",
+              "S01",
+              "S02",
+              "S03"
+            ],
+            "after": [
+              "S05",
+              "S06",
+              "S01",
+              "S02",
+              "S03"
+            ],
+            "trial": "58dded69-c6f9-47ff-8ae9-e19cab0bd6aa"
+          },
+          "T13-width": {
+            "before": [
+              "S05",
+              "S06",
+              "S04",
+              "S01",
+              "S02",
+              "S03"
+            ],
+            "after": [
+              "S05",
+              "S06",
+              "S01",
+              "S02",
+              "S03"
+            ],
+            "trial": "2d27253b-440f-4681-a994-d6e592901c66"
+          },
+          "T13-gap": {
+            "before": [
+              "S05",
+              "S06",
+              "S04",
+              "S02",
+              "S01",
+              "S03"
+            ],
+            "after": [
+              "S05",
+              "S06",
+              "S02",
+              "S01",
+              "S03"
+            ],
+            "trial": "77a43b16-0032-4fa2-8c6d-8e6c3c869fd2"
+          },
+          "T17-width": {
+            "before": [
+              "S06",
+              "S05",
+              "S04",
+              "S01",
+              "S02",
+              "S03"
+            ],
+            "after": [
+              "S06",
+              "S05",
+              "S01",
+              "S02",
+              "S03"
+            ],
+            "trial": "9af722db-4776-41ab-af40-06a870a334b5"
+          },
+          "T18-width": {
+            "before": [
+              "S06",
+              "S02",
+              "S01",
+              "S04",
+              "S03",
+              "S05"
+            ],
+            "after": [
+              "S06",
+              "S02",
+              "S01",
+              "S03",
+              "S05"
+            ],
+            "trial": "0add4544-efbc-4a27-b901-ac7167331c31"
+          },
+          "T25-width": {
+            "before": [
+              "S05",
+              "S06",
+              "S04",
+              "S02",
+              "S01",
+              "S03"
+            ],
+            "after": [
+              "S05",
+              "S06",
+              "S02",
+              "S01",
+              "S03"
+            ],
+            "trial": "2fc2527a-d89d-4187-9fba-1697ed763868"
+          },
+          "T25-gap": {
+            "before": [
+              "S05",
+              "S06",
+              "S04",
+              "S02",
+              "S01",
+              "S03"
+            ],
+            "after": [
+              "S05",
+              "S06",
+              "S02",
+              "S01",
+              "S03"
+            ],
+            "trial": "0019c939-932f-4f35-9db6-391446ced4db"
+          },
+          "T26-width": {
+            "before": [
+              "S05",
+              "S06",
+              "S04",
+              "S01",
+              "S02",
+              "S03"
+            ],
+            "after": [
+              "S05",
+              "S06",
+              "S01",
+              "S02",
+              "S03"
+            ],
+            "trial": "555c1eed-a02c-45f4-9aaa-efb7347e10b6"
+          },
+          "T26-gap": {
+            "before": [
+              "S05",
+              "S06",
+              "S04",
+              "S01",
+              "S02",
+              "S03"
+            ],
+            "after": [
+              "S05",
+              "S06",
+              "S01",
+              "S02",
+              "S03"
+            ],
+            "trial": "16ee4e4b-a864-409b-a1d1-c584dcc5e4ee"
+          },
+          "T28-width": {
+            "before": [
+              "S05",
+              "S06",
+              "S04",
+              "S02",
+              "S01",
+              "S03"
+            ],
+            "after": [
+              "S05",
+              "S06",
+              "S02",
+              "S01",
+              "S03"
+            ],
+            "trial": "bbcb7127-0fa1-4179-a54a-315b30f040f5"
+          },
+          "T28-gap": {
+            "before": [
+              "S05",
+              "S06",
+              "S04",
+              "S02",
+              "S01",
+              "S03"
+            ],
+            "after": [
+              "S05",
+              "S06",
+              "S02",
+              "S01",
+              "S03"
+            ],
+            "trial": "a48be9ea-d3e4-474a-b001-0aaab9abd6ba"
+          },
+          "T38-width": {
+            "before": [
+              "S05",
+              "S06",
+              "S04",
+              "S01",
+              "S02",
+              "S03"
+            ],
+            "after": [
+              "S05",
+              "S06",
+              "S01",
+              "S02",
+              "S03"
+            ],
+            "trial": "af78104d-76da-4dc5-9b3c-357725c7dd7d"
+          },
+          "T38-gap": {
+            "before": [
+              "S05",
+              "S06",
+              "S04",
+              "S01",
+              "S02",
+              "S03"
+            ],
+            "after": [
+              "S05",
+              "S06",
+              "S01",
+              "S02",
+              "S03"
+            ],
+            "trial": "b333888d-bcb0-42ed-8206-5b8ce1f8d886"
+          },
+          "T39-width": {
+            "before": [
+              "S05",
+              "S06",
+              "S04",
+              "S01",
+              "S02",
+              "S03"
+            ],
+            "after": [
+              "S05",
+              "S06",
+              "S01",
+              "S02",
+              "S03"
+            ],
+            "trial": "3f5644a8-ca08-4c73-94ad-2a694b56e213"
+          },
+          "T39-gap": {
+            "before": [
+              "S05",
+              "S06",
+              "S04",
+              "S02",
+              "S01",
+              "S03"
+            ],
+            "after": [
+              "S05",
+              "S06",
+              "S02",
+              "S01",
+              "S03"
+            ],
+            "trial": "8041624b-d941-4686-997c-f651face511b"
+          },
+          "T44-width": {
+            "before": [
+              "S05",
+              "S06",
+              "S04",
+              "S01",
+              "S02",
+              "S03"
+            ],
+            "after": [
+              "S05",
+              "S06",
+              "S01",
+              "S02",
+              "S03"
+            ],
+            "trial": "e3d60725-af02-468a-9552-d31d5b81f3f9"
+          },
+          "T44-gap": {
+            "before": [
+              "S05",
+              "S06",
+              "S04",
+              "S01",
+              "S02",
+              "S03"
+            ],
+            "after": [
+              "S05",
+              "S06",
+              "S01",
+              "S02",
+              "S03"
+            ],
+            "trial": "e9cc90bf-5bd3-4284-b069-5e85e9eb2306"
+          },
+          "T45-width": {
+            "before": [
+              "S05",
+              "S06",
+              "S04",
+              "S01",
+              "S02",
+              "S03"
+            ],
+            "after": [
+              "S05",
+              "S06",
+              "S01",
+              "S02",
+              "S03"
+            ],
+            "trial": "45905c25-3892-4c97-aa28-fb5b5a58a0f0"
+          },
+          "T45-gap": {
+            "before": [
+              "S05",
+              "S06",
+              "S04",
+              "S02",
+              "S01",
+              "S03"
+            ],
+            "after": [
+              "S05",
+              "S06",
+              "S02",
+              "S01",
+              "S03"
+            ],
+            "trial": "6a455d9a-8d73-42a2-8b9f-c63aba2ce5a0"
+          },
+          "T46-width": {
+            "before": [
+              "S06",
+              "S04",
+              "S01",
+              "S02",
+              "S03",
+              "S05"
+            ],
+            "after": [
+              "S06",
+              "S01",
+              "S02",
+              "S03",
+              "S05"
+            ],
+            "trial": "c2a924f7-d5ad-4fd7-816b-b7bc6d2c3e1a"
+          }
+        },
+        "review": {
+          "budget": 2,
+          "orders": {
+            "TEM": [
+              "T39-gap",
+              "T13-gap",
+              "T05-gap",
+              "T38-gap",
+              "T28-gap",
+              "T11-gap",
+              "T25-gap",
+              "T26-gap",
+              "T44-gap",
+              "T45-gap"
+            ],
+            "baseline": [
+              "T39-gap",
+              "T13-gap",
+              "T05-gap",
+              "T38-gap",
+              "T28-gap",
+              "T11-gap",
+              "T25-gap",
+              "T26-gap",
+              "T44-gap",
+              "T45-gap"
+            ],
+            "learned": [
+              "T39-gap",
+              "T13-gap",
+              "T05-gap",
+              "T38-gap",
+              "T28-gap",
+              "T11-gap",
+              "T25-gap",
+              "T26-gap",
+              "T44-gap",
+              "T45-gap"
+            ],
+            "refined": [
+              "T39-gap",
+              "T13-gap",
+              "T05-gap",
+              "T38-gap",
+              "T28-gap",
+              "T11-gap",
+              "T25-gap",
+              "T26-gap",
+              "T44-gap",
+              "T45-gap"
+            ],
+            "shuffled": [
+              "T39-gap",
+              "T13-gap",
+              "T05-gap",
+              "T38-gap",
+              "T28-gap",
+              "T11-gap",
+              "T25-gap",
+              "T26-gap",
+              "T44-gap",
+              "T45-gap"
+            ]
+          },
+          "outcomes": null,
+          "reason": "No independent blinded TEM outcomes",
+          "seed": 107
+        }
+      },
+      "b22d3149-beb3-4856-ad86-1fe8375715f8": {
+        "parent": "d85f6da1-0147-4591-a8dd-9a1d8de269dc",
+        "pool": "e8afbfc688d08619d0064d6905118278f53e9638b08e9e213bdac608e1dbccd3",
+        "edit": {
+          "delta": 20,
+          "face": "0028",
+          "source": "d6cc5311-0bfd-4d13-aea3-09efe69c08ae"
+        },
+        "withhold": null,
+        "changed": {
+          "T05-width": {
+            "before": [
+              "S04",
+              "S02",
+              "S03",
+              "S01",
+              "S06",
+              "S05"
+            ],
+            "after": [
+              "S02",
+              "S04",
+              "S03",
+              "S01",
+              "S06",
+              "S05"
+            ],
+            "trial": "f46d986d-9c3d-4eed-8787-e57a1e6a39a8"
+          },
+          "T18-width": {
+            "before": [
+              "S06",
+              "S02",
+              "S01",
+              "S04",
+              "S03",
+              "S05"
+            ],
+            "after": [
+              "S06",
+              "S02",
+              "S04",
+              "S01",
+              "S03",
+              "S05"
+            ],
+            "trial": "8fd41899-2e21-4d84-9821-dbc027b61651"
+          }
+        },
+        "review": {
+          "budget": 2,
+          "orders": {
+            "TEM": [
+              "T39-gap",
+              "T13-gap",
+              "T05-gap",
+              "T38-gap",
+              "T28-gap",
+              "T11-gap",
+              "T25-gap",
+              "T26-gap",
+              "T44-gap",
+              "T45-gap"
+            ],
+            "baseline": [
+              "T39-gap",
+              "T13-gap",
+              "T05-gap",
+              "T38-gap",
+              "T28-gap",
+              "T11-gap",
+              "T25-gap",
+              "T26-gap",
+              "T44-gap",
+              "T45-gap"
+            ],
+            "learned": [
+              "T39-gap",
+              "T13-gap",
+              "T05-gap",
+              "T38-gap",
+              "T28-gap",
+              "T11-gap",
+              "T25-gap",
+              "T26-gap",
+              "T44-gap",
+              "T45-gap"
+            ],
+            "refined": [
+              "T39-gap",
+              "T13-gap",
+              "T05-gap",
+              "T38-gap",
+              "T28-gap",
+              "T11-gap",
+              "T25-gap",
+              "T26-gap",
+              "T44-gap",
+              "T45-gap"
+            ],
+            "shuffled": [
+              "T39-gap",
+              "T13-gap",
+              "T05-gap",
+              "T38-gap",
+              "T28-gap",
+              "T11-gap",
+              "T25-gap",
+              "T26-gap",
+              "T44-gap",
+              "T45-gap"
+            ]
+          },
+          "outcomes": null,
+          "reason": "No independent blinded TEM outcomes",
+          "seed": 107
+        }
+      }
+    },
+    "archive": {
+      "sha256": "1c4187906f854883b90348aa2b28075dad07ab6a1550507168fdb62c9d5a2cab",
+      "bytes": 335770013,
+      "products": 104,
+      "trials": 10374,
+      "csv_data_rows": 217854
+    }
+  },
+  "join3": {
+    "batch": "f92c6294-c852-4e3d-9cee-ee2cf1802e95",
+    "parent": null,
+    "workspace": "2b46778b35936775efa4d2d1",
+    "operator": "c92a9bd7e25c4a5617757ee571d6903cd35cee023d910ed628425709450e43b6",
+    "pool": "dfee1e313b11023c680e4b40c2aacab441026cbf0c53deb78aa4d6399f48d7ee",
+    "predictions": 20,
+    "masks": {
+      "T05": {
+        "dice": 0.19103541833255758,
+        "precision": 0.12656226114733618,
+        "recall": 0.3894060786921405,
+        "drawing": "cfda6f117be8aa8ee1a24077889c70b7fdaed316f0198b0d7a8e0cc4e62f6171-2048x2048-1",
+        "prediction": "0636f429811e88194251844a0a27933f6192e187d9583b39bffdf5b911c07335"
+      },
+      "T11": {
+        "dice": 0.4827445159933152,
+        "precision": 0.3840261056311185,
+        "recall": 0.6497774142297589,
+        "drawing": "a891f4e34762be82b094af9f11c6f30221e8c705de18572cfd25e6aa3c140917-2048x2048-1",
+        "prediction": "c96935faa81805effb9bd920632c4f7e88ecaa13fb8727d07220cf05450a5857"
+      },
+      "T17": {
+        "dice": 0.2655200691504688,
+        "precision": 0.26669634906500445,
+        "recall": 0.26435411977580653,
+        "drawing": "ec9d7ec8333d529ca380f70e900158cda2a4a47fc74c74b02f9c4b1edb193c8a-2048x2048-1",
+        "prediction": "4f277796fe75b81f5c585ab3ad729651b1a2971b7eab614d42564eeadf138772"
+      },
+      "T26": {
+        "dice": 0.5792139936392549,
+        "precision": 0.6011127788823488,
+        "recall": 0.5588546879908819,
+        "drawing": "c45a1a04cef4e4c28d8f3c778e4500e626e3dce45c9e8436d4bf967ce01b7bbf-2048x2048-1",
+        "prediction": "14d77d1acd3588c8339e14a440d1876f0d6cedc1b9b89f3711b5d4b0dd350db7"
+      },
+      "T28": {
+        "dice": 0.4965602279647828,
+        "precision": 0.6762091985092353,
+        "recall": 0.39232971759198754,
+        "drawing": "b9de744d17f4a6360c5f086570ab2b06b8453e5ce5d4c475f2a1e12149c15e3b-2048x2048-1",
+        "prediction": "c37ee2ce4435b0799ff5a4d05120c833b9bbe87c123ce0a21957f4b71f2504fd"
+      },
+      "T38": {
+        "dice": 0.3064508400180175,
+        "precision": 0.18590265342666448,
+        "recall": 0.8717081947549207,
+        "drawing": "40361f31550f3cc0037305406c4e39805c82086a212f6cb434b65ac9c0f65eba-2048x2048-1",
+        "prediction": "afe776cf8ecc5831332888716efa20d7a49d3c020d563fc18d2789643618239c"
+      },
+      "T39": {
+        "dice": 0.35934642264507455,
+        "precision": 0.2717372388462983,
+        "recall": 0.5303255098939993,
+        "drawing": "7f1efe3c26421b2ae1cb945720c660395c0c86c0bc9ea4be7feeb1d98c0940d1-2048x2048-1",
+        "prediction": "3c657647ac6c8a869f4d708eeb7a48795b90395b279e60ca1ae6abd884a3453a"
+      },
+      "T44": {
+        "dice": 0.4749122340797516,
+        "precision": 0.4632027545413372,
+        "recall": 0.487229084397098,
+        "drawing": "af853cb5ccb18041c192c0c311154b7e160eb47dad0b8f847aa7a1709f68f8e1-2048x2048-1",
+        "prediction": "e747e7895c39c01010daed72943ad52e3616c69697f70355c592cbf282ace444"
+      },
+      "T46": {
+        "dice": 0.44010589354100804,
+        "precision": 0.47047962368664,
+        "recall": 0.4134161298733908,
+        "drawing": "817defa1c2960600c7985eb23a620c1147a6bd4ac60dd5ce8ae8644688056726-2048x2048-1",
+        "prediction": "2e4d80052ddfcf0dd0ef7cf38f6537c649d351bdb90b47019ee51fe9c25a6078"
+      },
+      "0031": {
+        "dice": 0.09263401460487611,
+        "precision": 0.05079812326649388,
+        "recall": 0.5250515865148078,
+        "drawing": "b12e369ee39a37b81fba94d1a3bfbdabf816e4e34d97aa90ae5f99661fa9d415-4638x4068-1",
+        "prediction": "95cdd40863d780e79d4a3b0302f14ab143c7a242bd14ed13a444cc330504ccb5"
+      }
+    },
+    "region_dice": {
+      "T01": 0.3131000011587805,
+      "T24": 0.5792139936392549,
+      "T28": 0.4965602279647828,
+      "T32": 0.332898631331546,
+      "T40": 0.4575090638103798
+    },
+    "mean_region_dice": 0.43585638358094875,
+    "drawing_contact": {
+      "T05-width": {
+        "common_rows": 21,
+        "marked_rows": 21,
+        "predicted_rows": 21
+      },
+      "T05-gap": {
+        "common_rows": 0,
+        "marked_rows": 0,
+        "predicted_rows": 14
+      },
+      "T11-width": {
+        "common_rows": 21,
+        "marked_rows": 21,
+        "predicted_rows": 21
+      },
+      "T11-gap": {
+        "common_rows": 19,
+        "marked_rows": 21,
+        "predicted_rows": 20
+      },
+      "T17-width": {
+        "common_rows": 19,
+        "marked_rows": 21,
+        "predicted_rows": 21
+      },
+      "T17-gap": {
+        "common_rows": 14,
+        "marked_rows": 21,
+        "predicted_rows": 15
+      },
+      "T26-width": {
+        "common_rows": 21,
+        "marked_rows": 21,
+        "predicted_rows": 21
+      },
+      "T26-gap": {
+        "common_rows": 16,
+        "marked_rows": 21,
+        "predicted_rows": 16
+      },
+      "T28-width": {
+        "common_rows": 21,
+        "marked_rows": 21,
+        "predicted_rows": 21
+      },
+      "T28-gap": {
+        "common_rows": 14,
+        "marked_rows": 21,
+        "predicted_rows": 14
+      },
+      "T38-width": {
+        "common_rows": 21,
+        "marked_rows": 21,
+        "predicted_rows": 21
+      },
+      "T38-gap": {
+        "common_rows": 0,
+        "marked_rows": 0,
+        "predicted_rows": 20
+      },
+      "T39-width": {
+        "common_rows": 21,
+        "marked_rows": 21,
+        "predicted_rows": 21
+      },
+      "T39-gap": {
+        "common_rows": 0,
+        "marked_rows": 0,
+        "predicted_rows": 19
+      },
+      "T44-width": {
+        "common_rows": 21,
+        "marked_rows": 21,
+        "predicted_rows": 21
+      },
+      "T46-width": {
+        "common_rows": 21,
+        "marked_rows": 21,
+        "predicted_rows": 21
+      },
+      "T46-gap": {
+        "common_rows": 15,
+        "marked_rows": 21,
+        "predicted_rows": 15
+      }
+    },
+    "cases": {
+      "T05-width": {
+        "search": "209f7a04-f780-4c06-a3e4-105a50bc726e",
+        "target": "00d58f98-795c-4c89-9a60-211aa5473d69",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "0a3abcf7-55e7-4585-b6e1-68722fa1fd5d",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": -5,
+            "depth": 0,
+            "pixel": 15.6100340973353,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "514a6d976ef8410f3a3576ac881f965c826462f3fc4e15598c82c34a0e5b0ef9",
+          "measured": 20,
+          "median_abs_nm": 46.830102292005904,
+          "iou": null,
+          "exclusion": null
+        },
+        "choice": null,
+        "agent": "offline",
+        "followup": null,
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": null
+      },
+      "T05-gap": {
+        "search": "a60d888b-8f57-4ddb-800a-4b2affdc3eef",
+        "target": "c8bfbd54-d1ec-47fb-a51b-28e405ad2e5d",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "b3be7ea7-5028-48be-8c06-95335423d503",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 5,
+            "depth": 0,
+            "pixel": 15.6100340973353,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "e04ea5b545cf425a4afdcc38b84f8b6e7b1fc83818bc568ab796cdec0d2798ed",
+          "measured": 14,
+          "median_abs_nm": 101.46522163267944,
+          "iou": 0.0,
+          "exclusion": null
+        },
+        "choice": null,
+        "agent": "offline",
+        "followup": null,
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": 42.938015377052196
+      },
+      "T11-width": {
+        "search": "85bd0053-5d84-44ba-9f4f-57f422197251",
+        "target": "d8e5fae1-07b2-49af-966b-01ae4cf2f8ab",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "0a8ec1c3-0466-44ce-9eae-624eba1c5c9d",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 5,
+            "depth": 0,
+            "pixel": 5.51034327145317,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "b7fa53f77d065436d4ae2662a06179872e73462f00839faca3df63e9582417ed",
+          "measured": 20,
+          "median_abs_nm": 44.08274617162536,
+          "iou": null,
+          "exclusion": null
+        },
+        "choice": null,
+        "agent": "offline",
+        "followup": null,
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": null
+      },
+      "T11-gap": {
+        "search": "13a76156-2b56-450f-ad97-dd818452221b",
+        "target": "4bdc65bd-6393-4ff7-a754-166bce815310",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "7a3814c7-ce81-47a5-91d8-f43f4c1b415f",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 10,
+            "depth": 0,
+            "pixel": 5.51034327145317,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "a39fd004db020255ff84df1505727baaf9e86bb3978ed051106e3afc001b31b6",
+          "measured": 19,
+          "median_abs_nm": 121.22755197196973,
+          "iou": 0.0,
+          "exclusion": null
+        },
+        "choice": null,
+        "agent": "offline",
+        "followup": null,
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": 85.04042372943044
+      },
+      "T13-width": {
+        "search": "eac6b154-22a6-44f5-80e5-a076271201f2",
+        "target": "9c2ca7c5-89e4-4d3a-9ee9-f56b252dd052",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "2dbfa25c-4a96-4423-b95e-eb5ff383eeaf",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 5,
+            "depth": 0,
+            "pixel": 5.51034327145317,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "b7fa53f77d065436d4ae2662a06179872e73462f00839faca3df63e9582417ed",
+          "measured": 18,
+          "median_abs_nm": 19.286201450086082,
+          "iou": null,
+          "exclusion": null
+        },
+        "choice": null,
+        "agent": "offline",
+        "followup": null,
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": null
+      },
+      "T13-gap": {
+        "search": "da5ad21d-1784-464c-b26e-d2f9991f3a4e",
+        "target": "9d71cb1f-72ae-4e47-ae7a-2761925ad420",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "08efa2e8-0085-425b-bf4a-39e57da0c0d0",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 10,
+            "depth": 0,
+            "pixel": 5.51034327145317,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "a39fd004db020255ff84df1505727baaf9e86bb3978ed051106e3afc001b31b6",
+          "measured": 18,
+          "median_abs_nm": 93.67583561470389,
+          "iou": 0.0,
+          "exclusion": null
+        },
+        "choice": null,
+        "agent": "offline",
+        "followup": null,
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": 24.285268550250944
+      },
+      "T17-width": {
+        "search": "fa01d3d8-89ca-4e0c-8ef3-fdd34bda91f0",
+        "target": "8fde5c12-6d3b-4027-be48-5f4b153e2fd8",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "ea0627a4-0dbf-4ad0-9eb9-137a64543c23",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 10,
+            "depth": 0,
+            "pixel": 3.37704955200024,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "7e939ada268e94b91eec00651c06f6848f663de36d1526b5311616e2e9c3d3a6",
+          "measured": 19,
+          "median_abs_nm": 111.44263521600793,
+          "iou": null,
+          "exclusion": null
+        },
+        "choice": null,
+        "agent": "offline",
+        "followup": null,
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": null
+      },
+      "T17-gap": {
+        "search": "439b0918-f9d1-4979-b18a-954602cec9dc",
+        "target": "b0c3c8a4-05d5-41ec-9ad9-cd7444dda0d3",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "68033117-c30d-4af2-9ab5-a68e34ad3650",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 10,
+            "depth": 0,
+            "pixel": 3.37704955200024,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "7e939ada268e94b91eec00651c06f6848f663de36d1526b5311616e2e9c3d3a6",
+          "measured": 15,
+          "median_abs_nm": 64.16394148800458,
+          "iou": 0.0,
+          "exclusion": null
+        },
+        "choice": null,
+        "agent": "offline",
+        "followup": null,
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": 28.470347598158
+      },
+      "T18-width": {
+        "search": "11b0c848-fec6-4bfd-82a1-f57784686e2c",
+        "target": "4291b8f1-71f6-47cb-add6-8e9246f24f46",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "fa1cc06e-e0d0-4df4-ba4b-cd8fee949ecd",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 10,
+            "depth": 0,
+            "pixel": 3.37704955200024,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "7e939ada268e94b91eec00651c06f6848f663de36d1526b5311616e2e9c3d3a6",
+          "measured": 21,
+          "median_abs_nm": 47.27869372800336,
+          "iou": null,
+          "exclusion": null
+        },
+        "choice": null,
+        "agent": "offline",
+        "followup": null,
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": null
+      },
+      "T25-width": {
+        "search": "6b93ea4a-d7c2-43c5-a055-f1e2effa8794",
+        "target": "fbb16e85-96eb-4b66-9d78-4dd4a306651e",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "324a1669-6b4a-4142-ba60-55d622e51494",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 10,
+            "depth": 0,
+            "pixel": 3.37704955200024,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "7e939ada268e94b91eec00651c06f6848f663de36d1526b5311616e2e9c3d3a6",
+          "measured": 21,
+          "median_abs_nm": 94.55738745600672,
+          "iou": null,
+          "exclusion": null
+        },
+        "choice": null,
+        "agent": "offline",
+        "followup": null,
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": null
+      },
+      "T25-gap": {
+        "search": "fd490310-7734-4116-bb28-499d9a17b74a",
+        "target": "76825a8f-0d0a-4904-ad28-58c088c066ba",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "cbf0c365-0766-4bfc-b193-38cb6fd6facf",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 10,
+            "depth": 0,
+            "pixel": 3.37704955200024,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "7e939ada268e94b91eec00651c06f6848f663de36d1526b5311616e2e9c3d3a6",
+          "measured": 19,
+          "median_abs_nm": 128.3278829760091,
+          "iou": 0.0,
+          "exclusion": null
+        },
+        "choice": null,
+        "agent": "offline",
+        "followup": null,
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": 43.683410137476095
+      },
+      "T26-width": {
+        "search": "907ceb7a-609c-42d0-a9e9-68271416f1ff",
+        "target": "a74d26e6-e2e0-4528-9d58-82fe15b847e4",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "16b9fb7f-5e4b-4a8e-b02e-05ff881fabd1",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 10,
+            "depth": 0,
+            "pixel": 3.37704955200024,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "7e939ada268e94b91eec00651c06f6848f663de36d1526b5311616e2e9c3d3a6",
+          "measured": 21,
+          "median_abs_nm": 77.67213969600553,
+          "iou": null,
+          "exclusion": null
+        },
+        "choice": null,
+        "agent": "offline",
+        "followup": null,
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": null
+      },
+      "T26-gap": {
+        "search": "66d600a8-91f9-4648-9117-f9a9dcca8e92",
+        "target": "9c04d7ef-a631-424f-9007-ed846caeed6f",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "f407fbf7-0ee7-4c7e-a520-4b814345c6ff",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 10,
+            "depth": 0,
+            "pixel": 3.37704955200024,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "7e939ada268e94b91eec00651c06f6848f663de36d1526b5311616e2e9c3d3a6",
+          "measured": 15,
+          "median_abs_nm": 101.31148656000721,
+          "iou": 0.0,
+          "exclusion": null
+        },
+        "choice": null,
+        "agent": "offline",
+        "followup": null,
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": 61.15312485915292
+      },
+      "T28-width": {
+        "search": "3f7127ca-6436-4343-9d64-ff9cb9ce9086",
+        "target": "64e8f74b-44c1-43ed-8d51-e50024b8057e",
+        "orders": {
+          "baseline": [
+            "S06",
+            "S05",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "learned": [
+            "S06",
+            "S05",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "refined": [
+            "S06",
+            "S05",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "73daad2b-2da3-44c8-8ae1-b0010aa9cab5",
+          "source": "S06",
+          "pose": {
+            "along": 0,
+            "angle": -20,
+            "depth": 0,
+            "pixel": 5.51034327145317,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "4951fd77edf52ac2d3456182e09f9b9bc8adb43bafc0b19b3d50589b1d5319a5",
+          "measured": 20,
+          "median_abs_nm": 57.858604350258304,
+          "iou": null,
+          "exclusion": null
+        },
+        "choice": null,
+        "agent": "offline",
+        "followup": null,
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": null
+      },
+      "T28-gap": {
+        "search": "1ebf332e-87d6-4b3d-8b2c-debfedc59f91",
+        "target": "278fcabc-007a-44ad-abf7-7bd6d68c5cb1",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "e961ec20-14a3-4dbd-a739-bc233972f89e",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 10,
+            "depth": 0,
+            "pixel": 5.51034327145317,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "a39fd004db020255ff84df1505727baaf9e86bb3978ed051106e3afc001b31b6",
+          "measured": 14,
+          "median_abs_nm": 126.73789524342291,
+          "iou": 0.0,
+          "exclusion": null
+        },
+        "choice": null,
+        "agent": "offline",
+        "followup": null,
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": 98.73002632107278
+      },
+      "T38-width": {
+        "search": "1f5271e0-b438-43f8-97a0-692efb90ff03",
+        "target": "f41bf96a-ebd2-453b-9d8f-260e1fd0825e",
+        "orders": {
+          "baseline": [
+            "S06",
+            "S01",
+            "S02",
+            "S04",
+            "S03",
+            "S05"
+          ],
+          "learned": [
+            "S06",
+            "S02",
+            "S01",
+            "S04",
+            "S03",
+            "S05"
+          ],
+          "refined": [
+            "S06",
+            "S01",
+            "S02",
+            "S04",
+            "S03",
+            "S05"
+          ]
+        },
+        "lead": {
+          "id": "cc8eeb20-c845-4148-9cc7-04829ac0ec74",
+          "source": "S06",
+          "pose": {
+            "along": 0,
+            "angle": 15,
+            "depth": 0,
+            "pixel": 5.51034327145317,
+            "shift": 0,
+            "slab": 80,
+            "tilt": 0
+          },
+          "projection": "db8a41c8109309d2a1407c749801811a5f5945f6663947f7ef75c9da074bdfcb",
+          "measured": 20,
+          "median_abs_nm": 5.510343271453166,
+          "iou": null,
+          "exclusion": null
+        },
+        "choice": null,
+        "agent": "offline",
+        "followup": null,
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": null
+      },
+      "T38-gap": {
+        "search": "3965aac9-5c44-4ad3-9a4c-83cd011c6038",
+        "target": "08296d63-2d38-47a7-ae37-4c997dca9965",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "e09ac8a3-9647-420c-9510-b2f7e5d36bc2",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 10,
+            "depth": 0,
+            "pixel": 5.51034327145317,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "a39fd004db020255ff84df1505727baaf9e86bb3978ed051106e3afc001b31b6",
+          "measured": 20,
+          "median_abs_nm": 112.96203706478998,
+          "iou": 0.0,
+          "exclusion": null
+        },
+        "choice": null,
+        "agent": "offline",
+        "followup": null,
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": 20.7452134953885
+      },
+      "T39-width": {
+        "search": "156c1899-a8e9-4c44-b870-e0a3ff868a8b",
+        "target": "c9d5b882-763d-4f43-9aea-356c0b7354cc",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "fe9617a6-67a2-4f8a-a441-0c38eccc2b50",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 10,
+            "depth": 0,
+            "pixel": 5.51034327145317,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "a39fd004db020255ff84df1505727baaf9e86bb3978ed051106e3afc001b31b6",
+          "measured": 21,
+          "median_abs_nm": 55.10343271453172,
+          "iou": null,
+          "exclusion": null
+        },
+        "choice": null,
+        "agent": "offline",
+        "followup": null,
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": null
+      },
+      "T39-gap": {
+        "search": "ea20b3ad-103f-4d18-a731-f55e3eb5bfcd",
+        "target": "4c9aa73c-3dc4-438e-9f5d-16eb540deafc",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "c5b94d24-5cfe-4dbb-bded-a50ca21ec4e9",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 10,
+            "depth": 0,
+            "pixel": 5.51034327145317,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "a39fd004db020255ff84df1505727baaf9e86bb3978ed051106e3afc001b31b6",
+          "measured": 17,
+          "median_abs_nm": 121.22755197196973,
+          "iou": 0.0,
+          "exclusion": null
+        },
+        "choice": null,
+        "agent": "offline",
+        "followup": null,
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": 38.9213133145234
+      },
+      "T44-width": {
+        "search": "7edc9476-98ee-455d-aad3-9bb20a0a22ac",
+        "target": "020204f9-c452-4b39-ba9d-fd6a6204c350",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "12cc4ed8-aa7a-475f-b3d5-41b8547443e3",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 10,
+            "depth": 0,
+            "pixel": 3.37704955200024,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "7e939ada268e94b91eec00651c06f6848f663de36d1526b5311616e2e9c3d3a6",
+          "measured": 19,
+          "median_abs_nm": 74.29509014400527,
+          "iou": null,
+          "exclusion": null
+        },
+        "choice": null,
+        "agent": "offline",
+        "followup": null,
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": null
+      },
+      "T45-width": {
+        "search": "bc1c235f-f476-4311-9b03-f0aef06a572a",
+        "target": "a4a7c7e7-ca5c-4a10-a75b-11a638aa5b68",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "515f3be1-8467-4f0c-bae0-64f9398b7b66",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 10,
+            "depth": 0,
+            "pixel": 3.37704955200024,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "7e939ada268e94b91eec00651c06f6848f663de36d1526b5311616e2e9c3d3a6",
+          "measured": 17,
+          "median_abs_nm": 84.42623880000602,
+          "iou": null,
+          "exclusion": null
+        },
+        "choice": null,
+        "agent": "offline",
+        "followup": null,
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": null
+      },
+      "T45-gap": {
+        "search": "de009864-630d-46bc-b013-70f1cc81ed32",
+        "target": "c0b91567-0552-4355-b2fe-bad15c8d0726",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "84ea9fb4-6e77-4811-b579-ff9a5dbd2750",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 5,
+            "depth": 0,
+            "pixel": 3.37704955200024,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "c2570a37ef8ffc5ff3f0d53c1839d27ce8981288c8961bd28b28082c3dda73bc",
+          "measured": 11,
+          "median_abs_nm": 81.04918924800576,
+          "iou": 0.0,
+          "exclusion": null
+        },
+        "choice": null,
+        "agent": "offline",
+        "followup": null,
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": 40.31947473954114
+      },
+      "T46-width": {
+        "search": "55032156-1882-4c5e-ad12-4fbd8aaa1f80",
+        "target": "b3be8355-295b-437d-b2dc-187644c50444",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "7edc2031-f9f9-490f-b348-e8e2563869dc",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 10,
+            "depth": 0,
+            "pixel": 3.37704955200024,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "7e939ada268e94b91eec00651c06f6848f663de36d1526b5311616e2e9c3d3a6",
+          "measured": 20,
+          "median_abs_nm": 72.60656536800516,
+          "iou": null,
+          "exclusion": null
+        },
+        "choice": null,
+        "agent": "offline",
+        "followup": null,
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": null
+      },
+      "T46-gap": {
+        "search": "a8e687f2-12a6-4a61-85cd-c2218816dd7f",
+        "target": "e46c4368-b739-42ae-8b06-836d1c4b7ec6",
+        "orders": {
+          "baseline": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "learned": [
+            "S05",
+            "S06",
+            "S04",
+            "S02",
+            "S01",
+            "S03"
+          ],
+          "refined": [
+            "S05",
+            "S06",
+            "S04",
+            "S01",
+            "S02",
+            "S03"
+          ]
+        },
+        "lead": {
+          "id": "4831ccb5-19cd-4818-bbbe-82af36cc4c64",
+          "source": "S05",
+          "pose": {
+            "along": 0,
+            "angle": 10,
+            "depth": 0,
+            "pixel": 3.37704955200024,
+            "shift": 0,
+            "slab": 0,
+            "tilt": 0
+          },
+          "projection": "7e939ada268e94b91eec00651c06f6848f663de36d1526b5311616e2e9c3d3a6",
+          "measured": 15,
+          "median_abs_nm": 111.44263521600791,
+          "iou": 0.0,
+          "exclusion": null
+        },
+        "choice": null,
+        "agent": "offline",
+        "followup": null,
+        "votes": {
+          "conflicting": 0,
+          "continuous": 0,
+          "total": 3,
+          "unknown": 0
+        },
+        "separation_nm": 50.23705363384547
+      }
+    },
+    "review": {
+      "budget": 3,
+      "orders": {
+        "TEM": [
+          "T28-gap",
+          "T11-gap",
+          "T26-gap",
+          "T46-gap",
+          "T25-gap",
+          "T05-gap",
+          "T45-gap",
+          "T39-gap",
+          "T17-gap",
+          "T13-gap",
+          "T38-gap"
+        ],
+        "baseline": [
+          "T28-gap",
+          "T11-gap",
+          "T26-gap",
+          "T46-gap",
+          "T25-gap",
+          "T05-gap",
+          "T45-gap",
+          "T39-gap",
+          "T17-gap",
+          "T13-gap",
+          "T38-gap"
+        ],
+        "learned": [
+          "T28-gap",
+          "T11-gap",
+          "T26-gap",
+          "T46-gap",
+          "T25-gap",
+          "T05-gap",
+          "T45-gap",
+          "T39-gap",
+          "T17-gap",
+          "T13-gap",
+          "T38-gap"
+        ],
+        "refined": [
+          "T28-gap",
+          "T11-gap",
+          "T26-gap",
+          "T46-gap",
+          "T25-gap",
+          "T05-gap",
+          "T45-gap",
+          "T39-gap",
+          "T17-gap",
+          "T13-gap",
+          "T38-gap"
+        ],
+        "shuffled": [
+          "T28-gap",
+          "T11-gap",
+          "T26-gap",
+          "T46-gap",
+          "T25-gap",
+          "T05-gap",
+          "T45-gap",
+          "T39-gap",
+          "T17-gap",
+          "T13-gap",
+          "T38-gap"
+        ]
+      },
+      "outcomes": null,
+      "reason": "No independent blinded TEM outcomes",
+      "seed": 107
+    },
+    "simulation": {
+      "held_out": [
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "0",
+          "query": -17.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "0",
+          "query": 7.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "0",
+          "query": 22.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "1",
+          "query": -17.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "1",
+          "query": 7.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "1",
+          "query": 22.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "2",
+          "query": -17.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "2",
+          "query": 7.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "2",
+          "query": 22.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "3",
+          "query": -17.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "3",
+          "query": 7.5
+        },
+        {
+          "baseline": 1,
+          "learned": 2,
+          "parent": "3",
+          "query": 22.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "4",
+          "query": -17.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "4",
+          "query": 7.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "4",
+          "query": 22.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "5",
+          "query": -17.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "5",
+          "query": 7.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "5",
+          "query": 22.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "6",
+          "query": -17.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "6",
+          "query": 7.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "6",
+          "query": 22.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "7",
+          "query": -17.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "7",
+          "query": 7.5
+        },
+        {
+          "baseline": 1,
+          "learned": 1,
+          "parent": "7",
+          "query": 22.5
+        }
+      ],
+      "model": {
+        "coef": [
+          -2.4738170014834173,
+          0.0,
+          -1.7482119500363453,
+          0.0
+        ],
+        "features": [
+          "width_nm",
+          "gap_fraction",
+          "turn_radians",
+          "support_fraction"
+        ],
+        "intercept": -2.756577834641314,
+        "mean": [
+          6.015625,
+          0.0,
+          0.2085790082115467,
+          0.0
+        ],
+        "scale": [
+          5.116839603313911,
+          1.0,
+          0.08797175805955433,
+          1.0
+        ],
+        "test_seed": 107,
+        "train_seed": 41,
+        "training_pairs": 192
+      },
+      "top1": {
+        "baseline": 24,
+        "learned": 23
+      }
+    },
+    "usage": {
+      "cpu_s": 109.25,
+      "device": "CPU",
+      "elapsed_s": 111.67668799999956,
+      "price": null,
+      "rss": 156987392
+    },
+    "discovery": {
+      "denominator": 78,
+      "profiles": 13,
+      "groups": [],
+      "counterexamples": [],
+      "motion": {
+        "S01": {
+          "centre_nm": [
+            37.5,
+            null,
+            null,
+            22.5,
+            -15.0,
+            null,
+            122.5
+          ],
+          "excursion_nm": 137.5
+        },
+        "S02": {
+          "centre_nm": [
+            60.0,
+            85.0,
+            -55.0,
+            0.0,
+            25.0,
+            -65.0,
+            -20.0
+          ],
+          "excursion_nm": 150.0
+        },
+        "S03": {
+          "centre_nm": [
+            25.0,
+            15.0,
+            10.0,
+            2.5,
+            32.5,
+            -12.5,
+            2.5
+          ],
+          "excursion_nm": 45.0
+        },
+        "S04": {
+          "centre_nm": [
+            5.0,
+            35.0,
+            -75.0,
+            7.5,
+            62.5,
+            -60.0,
+            0.0
+          ],
+          "excursion_nm": 137.5
+        },
+        "S05": {
+          "centre_nm": [
+            null,
+            null,
+            null,
+            -7.5,
+            -30.0,
+            -77.5,
+            -112.5
+          ],
+          "excursion_nm": 105.0
+        },
+        "S06": {
+          "centre_nm": [
+            5.0,
+            40.0,
+            -85.0,
+            -7.5,
+            5.0,
+            -60.0,
+            -30.0
+          ],
+          "excursion_nm": 125.0
+        }
+      },
+      "method": "Exploratory \u00b7 median profile residual \u2264 coarser pitch, central lateral excursion differs by \u226535 nm",
+      "batch": "f92c6294-c852-4e3d-9cee-ee2cf1802e95"
+    },
+    "replay": {
+      "batch": "f92c6294-c852-4e3d-9cee-ee2cf1802e95",
+      "trials": 10800,
+      "projection_products": 18,
+      "state": "completed"
+    }
+  }
+}
