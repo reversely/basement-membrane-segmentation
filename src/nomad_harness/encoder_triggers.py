@@ -373,6 +373,14 @@ def _grid_field(decision,g,f,item,jobs,tokens,partition,seam):
             or set(item['heads'])!=set(METHODS)):
         raise ValueError('Incorrect encoder token grids or heads')
     expected = {m:original['methods'][m] for m in METHODS}
+    # Prospective observations pin each raw plane. The historical grid
+    # evaluator identifies the checked split archive containing that plane.
+    if any('score_hashes' in jobs[m] for m in METHODS):
+        for m in METHODS:
+            hashes = jobs[m].get('score_hashes',{})
+            if set(hashes) != set(decision['folds'][g]) or hashes[f] != expected[m]['score']:
+                raise ValueError('Original field differs from the checked prediction archive')
+            expected[m] = dict(expected[m], score=_hash(jobs[m]['artifact_hash']))
     grid_evaluation.check_field(item,f,jobs,expected,tokens)
     for name,row in item['scores'].items():
         if (name in expected and expected[name]['choices'] is not None

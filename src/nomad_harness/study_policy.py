@@ -162,6 +162,16 @@ def _validate(search, brief, timeout):
                 _hash(value)
         else:
             _hash(spec['operation'])
+            if 'fields' in spec:
+                fields = spec['fields']
+                if (family != 'S' or spec['kind'] != 'map' or 'units' in spec or sorted(fields) != groups
+                        or not any(fields.values())):
+                    raise ValueError('Field-level timing requires a complete fine-field probe')
+                for group in groups:
+                    eligible = sorted(f for f, row in MARKED.items() if row['group'] == group
+                                      and round(row['image']['axis_i_step_nm'],3) == 3.377)
+                    if fields[group] != eligible:
+                        raise ValueError('Changed eligible fine fields')
             if 'units' in spec:
                 if sorted(spec['units']) != groups:
                     raise ValueError('Incomplete timing units')
@@ -310,6 +320,12 @@ def _jobs(brief):
                 existing[job] = spec['receipts'][fold]
             else:
                 kind = 'inference' if train and spec['kind'] == 'map' else spec['kind']
+                if 'fields' in spec:
+                    fields = spec['fields'][fold]
+                    if fields:
+                        tasks[job] = dict(kind=kind, arm=arm, fold=fold, operation=spec['operation'],
+                                          units=len(fields), fields=fields)
+                    continue
                 tasks[job] = dict(kind=kind, arm=arm, fold=fold, operation=spec['operation'],
                                   units=spec['units'][fold] if 'units' in spec else 1)
     if not tasks:
@@ -358,8 +374,8 @@ def _prepare(brief, item, allocation, history, maps, measured, terminal):
         limit = brief.get('probes', {}).get(operation)
         if limit is None:
             return dict(state='missing_probe_bound', operation=operation)
-        fold = min(t['fold'] for t in tasks.values() if t.get('operation') == operation)
-        field = min(f for f, v in MARKED.items() if v['group'] == fold)
+        fold, field = min((t['fold'],f) for t in tasks.values() if t.get('operation') == operation
+                          for f in t.get('fields', MARKED) if MARKED[f]['group'] == t['fold'])
         known = [_scale(measured[t['operation']]['estimate'], t['units'])
                  for t in tasks.values() if t.get('operation') in measured]
         minimum = dict(_sum([*known, limit]), **logical)

@@ -66,6 +66,13 @@ The [encoder replay](../progress/maps/encoder-triggers.md) recovered
 two grid questions. With T28 excluded both shifts reduced route preference
 near seams in T32, permitting overlapping cores. No recorded search met
 the training rule for a matched nonlinear expansion.
+The [encoder planner](../progress/maps/study-encoder-plan.md) reproduced
+all 16 frozen shift assignments with T01 excluded. Neither follow-up
+qualified there. With T28 excluded it scheduled four overlap maps. The
+[sampling planner](../progress/maps/study-sampling-plan.md) reconstructed
+18 frozen predictions with T01 excluded. The W+E advantage over E
+increased 1.51 points in T24 and 0.40 in T40 after coarsening. No
+paired sampling refit qualified. Both are development replays.
 The [placement assessment](../progress/maps/placement-triggers.md)
 replayed 20 smoothing decisions. None authorized M. With T32 excluded,
 100 nm smoothing improved recovery and faint reach for W in T01. Two

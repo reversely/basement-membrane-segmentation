@@ -23,6 +23,10 @@ through the [independent evaluator](study-evidence.md) and
 the next question.
 The [brightness and direction planner](study-native-plan.md) shows how
 signed losses lead to paired training, a single-region probe, or closure.
+The [encoder planner](study-encoder-plan.md) compares tile shifts and
+seams before permitting a new grid or a channel-count control. The
+[sampling planner](study-sampling-plan.md) assigns probes only where
+fine fields permit a measured coarsening and round trip.
 
 ## From evidence to a decision
 
