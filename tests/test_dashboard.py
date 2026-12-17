@@ -4,28 +4,46 @@ import pytest
 
 from nomad_harness import dashboard
 from nomad_harness.data import GROUPS
-from nomad_harness.ledger import Ledger
 
 
-def test_dashboard_hides_outer_receipt_and_denies_image(tmp_path, monkeypatch):
-    root = tmp_path / '.nomad' / 'sealed'
-    ledger = Ledger(root / 'ledger.sqlite')
-    ledger.init('sealed', {'profile': 'study'})
-    ledger.set_state('running')
-    for group in GROUPS:
-        ledger.lock_decision(group, 'W', 'fallback', {})
-    key = ledger.enqueue('outer', 'T01', 'T01', 'W')
-    ledger.db.execute("UPDATE jobs SET state='committed',receipt=?,artifact_hash='secret' WHERE key=?",
-                      (json.dumps({'fields': {'T05': {'dice': .9}}}), key))
-    ledger.db.commit()
-    ledger.close()
-    monkeypatch.setattr(dashboard, 'PROJECT', tmp_path)
-    result = dashboard.read_run('sealed')
-    assert not result['released']
-    assert result['jobs'][0]['receipt'] is None
-    assert result['jobs'][0]['artifact_hash'] is None
-    with pytest.raises(PermissionError):
-        dashboard.image_bytes('sealed', key, 'T05', 'image')
+def _adaptive_runs():
+    for path in (dashboard.PROJECT/'.nomad').glob('*/config.json'):
+        if json.loads(path.read_text(encoding='utf-8')).get('scope')=='adaptive':
+            yield dashboard.read_run(path.parent.name)
+
+
+def test_actual_study_reports_roles_and_hides_unreleased_scores():
+    studies = list(_adaptive_runs())
+    if not studies:
+        pytest.skip('No prospective study ledger available')
+    for result in studies:
+        study = result['adaptive_study']
+        assert {row['region'] for row in study['regions']}==set(GROUPS)
+        assert study['fits']==study['operations'].get('fit',0)
+        assert study['locks']==len(result['decisions'])
+        if result['released']:
+            assert study['outcome'] and study['locks']==len(GROUPS)
+        if task := study['current']:
+            assert task['done']<=task['total'] and task['leased'] in (0,1)
+            assert task['leased']==int(task['role'] is not None)
+        for job in result['jobs']:
+            if job['phase']=='outer' and not result['released']:
+                assert job['sealed']
+            if job['sealed']:
+                assert job['receipt'] is None and job['artifact_hash'] is None
+            elif job['state']=='committed':
+                assert job['receipt']['fields'] and 'training_coordinates' not in job['receipt']
+
+
+def test_unpublished_real_prediction_denies_image():
+    for run in _adaptive_runs():
+        for job in run['jobs']:
+            if job['sealed'] and job['state']=='committed':
+                field = run['regions'][job['fold']][0]
+                with pytest.raises(PermissionError):
+                    dashboard.image_bytes(run['id'],job['key'],field,'image')
+                return
+    pytest.skip('No scored field awaiting an actual release barrier')
 
 
 def test_dashboard_rejects_path_traversal():

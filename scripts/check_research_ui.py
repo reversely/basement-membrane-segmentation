@@ -48,6 +48,22 @@ def inspect(url, output):
             for item in retired.all():
                 assert item.locator('.work-output a').get_attribute('href').startswith('/research?')
             snapshot('activity-history')
+            runs=page.request.get(url+'/api/overview').json()['runs']
+            studies=[r for r in runs if r.get('adaptive_study')]
+            if studies:
+                run=studies[-1]
+                page.get_by_role('link',name='Adaptive study · '+run['id'],exact=True).click()
+                page.wait_for_selector('#adaptiveProgress')
+                assert page.locator('#title').inner_text()==run['id']
+                assert page.locator('#adaptiveRegions button').count()==len(run['adaptive_study']['regions'])
+                assert 'predictions' in page.locator('#adaptiveUsage').inner_text()
+                snapshot('adaptive-study')
+                last=page.locator('#adaptiveRegions button').last
+                region=last.get_attribute('data-region')
+                last.click()
+                assert page.locator('#search').input_value()==region
+                page.goto(url+'/')
+                page.wait_for_selector('#workLanes')
             page.locator('#workFilters [data-view="outputs"]').click()
             page.get_by_role('link', name='Masks and differences for Fixed W+E overlap comparison').wait_for()
             page.get_by_role('link', name='Research map', exact=True).click()

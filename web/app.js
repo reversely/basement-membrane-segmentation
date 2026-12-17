@@ -102,6 +102,14 @@ function matrix(){if(!current)return;const search=$('search').value,phase=$('pha
      current.interventions.some(t=>t.search===search&&Object.hasOwn(t.summary.comparisons,j.method)))]:
   current.jobs.filter(j=>j.search===search&&j.phase===phase);const fields=(phase==='outer'||phase==='native')?groups[search]:Object.entries(groups).filter(([g])=>g!==search).flatMap(([,v])=>v);const methods=[...new Set(jobs.map(j=>j.method))].sort();const wrap=$('matrix');wrap.replaceChildren();$('sealing').textContent=phase==='outer'&&!current.released?'Outer evidence is sealed until all searches and outer scoring finish.':'Each cell is one held-out image. Different searches fit different training regions.';
 if(!methods.length){wrap.append(el('div','No jobs in this phase yet.','empty'));return}
+if(current.adaptive_study&&phase!=='outer'&&jobs.some(j=>j.sealed)){
+  $('sealing').textContent='Scores and masks appear together after all methods and validation regions in a comparison have been assessed.';
+  if(!jobs.some(j=>j.receipt)){
+    const committed=jobs.filter(j=>j.state==='committed').length;
+    wrap.append(el('div',committed+' of '+jobs.length+' jobs scored · Waiting for the matched assessment.','empty'));
+    return;
+  }
+}
 const table=el('table'),thead=el('thead'),header=el('tr');header.append(el('th','Method'));fields.forEach(f=>{const th=el('th',f);th.scope='col';header.append(th)});thead.append(header);table.append(thead);const body=el('tbody');let first=null;
 for(const method of methods){const tr=el('tr'),th=el('th',method);th.scope='row';tr.append(th);for(const field of fields){const td=el('td'),job=jobs.find(j=>j.method===method&&j.receipt?.fields[field]);if(job){const value=metric==='delta'?delta(job,field):job.receipt.fields[field][metric];const button=el('button',metric==='delta'?changeText(value):pct(value));button.dataset.job=job.key;button.dataset.field=field;button.style.setProperty('--strength',`${Math.round((value||0)*80)}%`);if(metric==='delta'){button.style.background=value==null?'#f2f7f0':value<0?'#ffe0d4':value>0?'#c2e7d6':'#edf1ed';}button.setAttribute('aria-label',`${field}, ${method}, ${metric} ${metric==='delta'?changeText(value):pct(value)}`);button.onclick=()=>{
     inspect(job,field);
@@ -114,6 +122,86 @@ const methods=data.methods.length?data.methods:['L','W'],table=el('table'),head=
 for(const group of Object.keys(groups)){const row=el('tr');row.append(el('th',group));for(const method of methods){const job=data.jobs.find(j=>j.search===group&&j.method===method&&j.state==='committed'&&j.receipt);const scores=job?Object.values(job.receipt.fields).map(f=>f.dice):[];const mean=scores.length?scores.reduce((a,b)=>a+b,0)/scores.length:null;if(mean!==null)(values[method]??=[]).push(mean);row.append(el('td',mean===null?'Pending':pct(mean)))}body.append(row)}
 const meanRow=el('tr');meanRow.append(el('th','Mean Dice'));for(const method of methods){const scores=values[method]||[];meanRow.append(el('td',scores.length===5?pct(scores.reduce((a,b)=>a+b,0)/5):'Pending'))}body.append(meanRow);table.append(body);wrap.append(el('h2','Segmentation quality'));const panel=el('div',undefined,'panel table-wrap');panel.append(table);wrap.append(panel,el('p','Fields count equally within each region; the five regions count equally in the mean.'));
 }
+function renderStudy(data){
+  const study=data.adaptive_study;
+  $('adaptiveProgress').hidden=!study;
+  if(!study)return;
+  const {current:task,regions,operations,usage,budget,outcome}=study;
+  const duration=s=>s<60?Math.round(s)+'s':s<3600?Math.floor(s/60)+'m '+Math.floor(s%60)+'s':(s/3600).toFixed(2)+'h';
+  const count=n=>n.toLocaleString('en-CA');
+  const perRegion=budget.inner/regions.length;
+  const locked=regions.filter(r=>r.selected).length;
+  const blocked=data.jobs.filter(j=>j.state==='blocked').length;
+  $('summary').textContent=data.reason||'Compare four methods, investigate regional losses and confirm the leader against W.';
+  $('stats').replaceChildren(stat('Training fits',count(study.fits)+' / '+count(study.fit_limit)),
+    stat('Active roles',task?.leased||0),stat('Searches locked',locked+' / '+regions.length),stat('Blocked jobs',blocked));
+  $('adaptiveNote').textContent=outcome?'Final evaluation · '+(outcome.observed?.groups.length||0)+' regions compared with W':
+    'Each search excludes one region. Its final images stay sealed until every search has a decision.';
+  const step=$('adaptiveStep');
+  step.replaceChildren();
+  if(task){
+    const heading=el('div',undefined,'adaptive-heading');
+    heading.append(el('strong',task.stage+' · '+task.detail),
+      el('span',task.done+' of '+task.total+' steps'));
+    const meter=el('progress');
+    meter.max=task.total;meter.value=task.done;
+    meter.setAttribute('aria-label',task.stage+' for '+task.search);
+    step.append(heading,meter);
+  }else step.append(el('strong',data.released?'Outer scores released':data.reason||'Preparing the next comparison'));
+  const strip=$('adaptiveRegions');
+  const previous=strip.contains(document.activeElement)?document.activeElement.dataset.region:null;
+  strip.replaceChildren(...regions.map(r=>{
+    const cell=el('button',undefined,'study-region');
+    cell.type='button';cell.dataset.region=r.region;
+    const selected=r.region===task?.search;
+    cell.classList.toggle('in-progress',selected);
+    const status=r.locked?r.selected?'Locked · '+r.selected:'Blocked':selected?task.stage:r.benchmarks?'Development':'Waiting';
+    cell.append(el('strong',r.region),el('span',status),el('small',r.benchmarks+' / '+perRegion+' benchmarks'));
+    if(r.timings||r.experiments)cell.append(el('small',r.timings+' timed · '+r.experiments+' tested'));
+    cell.setAttribute('aria-label','Inspect '+r.region+' · '+status);
+    cell.onclick=()=>{
+      $('search').value=r.region;
+      $('phase').value=data.released?'outer':r.confirmed?'confirmation':'inner';
+      $('search').onchange();
+      $('scores').scrollIntoView();
+      $('search').focus({preventScroll:true});
+    };
+    return cell;
+  }));
+  if(previous)strip.querySelector('[data-region="'+previous+'"]')?.focus({preventScroll:true});
+  $('adaptiveUsage').textContent=[count(operations.infer||0)+' predictions', count(operations.calibrate||0)+' recalibrations',
+    duration(usage.cpu_seconds||0)+' CPU',((usage.storage_bytes||0)/1e9).toFixed(2)+' GB written',
+    count(usage.agent_tokens||0)+' model tokens'].join(' · ');
+  const results=$('adaptiveResults');
+  results.hidden=!outcome;
+  results.replaceChildren();
+  if(outcome){
+    const estimate=outcome.observed?.estimate;
+    if(estimate)results.append(el('strong','Dice '+pct(estimate.candidate.dice)+' · '+changeText(estimate.delta.dice)+' vs W'));
+    const table=el('table'),row=el('tr');
+    for(const title of ['Test region','Method','Dice','Change vs W'])row.append(el('th',title));
+    table.append(row);
+    for(const {region} of regions){
+      const record=estimate?.regions[region],line=el('tr');
+      line.append(el('th',region),el('td',outcome.methods[region]||'Unavailable'),
+        el('td',record?pct(record.candidate.dice):'Unavailable'),
+        el('td',record?changeText(record.delta.dice):outcome.missing[region]));
+      table.append(line);
+    }
+    results.append(table);
+  }
+  $('worker-count').textContent=study.backend==='builtin'?'Built-in operators':'Coding agent · isolated operators';
+  if(task){
+    const active=task.leased>0;
+    const row=el('div',undefined,'worker'),text=el('div');
+    text.append(el('strong',task.detail),el('small',[task.stage,task.phase==='outer'?'Test region '+task.search:task.search+' excluded',
+      active?'Attempt '+task.attempt:data.state].join(' · ')));
+    row.append(el('span',undefined,active?'dot':''),text);
+    if(active)row.append(el('span',duration(Math.max(0,Date.now()/1000-task.started)),'time'));
+    $('workers').replaceChildren(row);
+  }
+}
+
 function render(data){
   const params=new URLSearchParams(location.search);
   const field=params.get('field');
@@ -135,7 +223,8 @@ function render(data){
 $('stats').replaceChildren(stat(data.reproduction?'Predictions restored':'Fits committed',committed),stat('Workers active',active.length),stat(data.profile==='native-benchmark'?'Regions evaluated':'Searches locked',data.profile==='native-benchmark'?`${Object.keys(groups).filter(g=>(data.methods.length?data.methods:['L','W']).every(m=>data.jobs.some(j=>j.search===g&&j.method===m&&j.state==='committed'))).length} / 5`:`${data.decisions.length} / 5`),stat('Blocked jobs',blocked));$('worker-count').textContent=data.reproduction?'Saved models\u00a0\u00b7 '+data.reproduction:'Built-in backend';const workers=$('workers');workers.replaceChildren();if(!active.length)workers.append(el('div',data.state==='complete'?'All workers finished.':`No active worker. Run is ${data.state}.`,'empty'));for(const job of active){const row=el('div',undefined,'worker'),content=el('div');content.append(el('strong',`${job.method} / ${phaseNames[job.phase]}`),el('small',`Search ${job.search}, held-out ${job.fold}, attempt ${job.attempt}`));row.append(el('span',undefined,'dot'),content,el('span',`${Math.max(0,Math.floor(Date.now()/1000-job.leased_at))}s`,'time'));workers.append(row)}
 $('phases').replaceChildren(...Object.entries(phaseNames).filter(([p])=>data.profile==='native-benchmark'?p==='native':p!=='native').map(([p,name])=>{const jobs=data.jobs.filter(j=>j.phase===p),done=jobs.filter(j=>j.state==='committed').length;const cell=el('div'),label=el('div',undefined,'phase-label');label.append(el('span',name),el('span',jobs.length?`${done} / ${jobs.length}`:'Pending'));const progress=el('progress');progress.max=jobs.length||1;progress.value=done;progress.setAttribute('aria-label',name);cell.append(label,progress);return cell}));
 const events=$('events');events.replaceChildren();for(const d of data.decisions){const n=el('div',undefined,'event');n.append(el('strong',d.search),el('span',d.selected),el('p',d.reason));events.append(n)}for(const e of data.events.slice(-5)){const detail=JSON.parse(e.detail);const n=el('div',undefined,'event');n.append(el('strong',e.kind.replaceAll('_',' ')),el('p',detail.reason||detail.key));events.append(n)}if(!events.children.length)events.append(el('div','No locked decisions or exceptions yet.','empty'));
-  const key=data.id+data.jobs.map(j=>j.state+j.key).join('|')+data.maps.map(j=>j.artifact_hash).join('|');
+  renderStudy(data);
+  const key=data.id+data.jobs.map(j=>j.state+j.key+j.sealed).join('|')+data.maps.map(j=>j.artifact_hash).join('|');
   if(key!==renderKey){
     renderKey=key;
     if(linked){

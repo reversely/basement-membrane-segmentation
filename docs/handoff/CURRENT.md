@@ -31,7 +31,11 @@ T40. This replication and the seven joint classifiers address separate
 questions on the same images.
 
 The [activity view](http://127.0.0.1:8765/) tracks active sessions
-independently of numeric trials. The repaired controller finished all
+independently of numeric trials and the [adaptive study](http://127.0.0.1:8765/monitor?run=lung01).
+A visible browser check showed four sessions, two trials, one adaptive
+study and zero pending exceptions. The study showed 13 fits, 12 scored
+jobs and one current prediction. All unreleased field images stayed
+sealed. The repaired controller finished all
 25 model investigation turns and published 59 threads from 177 entries
 after the second paired draw.
 Registration links now cover the block and every individual draw.

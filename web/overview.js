@@ -298,6 +298,16 @@ function collectWork({runs,trials=[],trial_topics:trialTopics={},commands=[],com
       at:trial.updated,phase:activeStates.has(state)?phase:null,blocked,output});
   }
   for(const run of runs){
+    if(run.adaptive_study){
+      const {current,opened}=run.adaptive_study;
+      const href=inspect(run.id), live=activeStates.has(run.state);
+      const stage=current&&live?{phase:current.stage,done:current.done,total:current.total}:null;
+      const scope=current?(current.phase==='outer'?'Test '+current.search:current.search+' excluded'):'';
+      rows.push({title:'Adaptive study · '+run.id,kind:current?[scope,current.detail].join(' · '):'Five-region study',
+        study:true,href,state:run.state,at:current?.started||run.latest||run.started,phase:stage,
+        output:opened?{href:href+'#scores',label:'View released scores'}:null});
+      continue;
+    }
     const operations=(run.operations||[]).filter(step=>activeStates.has(step.status));
     if(operations.length){
       for(const step of operations){
@@ -315,6 +325,7 @@ function collectWork({runs,trials=[],trial_topics:trialTopics={},commands=[],com
   }
   for(const command of commands){
     if(!activeStates.has(command.status)||trialIds.has(command.trial_id))continue;
+    if(command.study_id&&runs.some(r=>r.id===command.study_id&&r.adaptive_study&&activeStates.has(r.state)))continue;
     rows.push({title:command.label,kind:'Workspace command',state:command.status,at:command.started});
   }
   if(comparison){
@@ -335,10 +346,12 @@ function renderWork(){
   $('attentionCount').textContent=attention.length;
   $('outputCount').textContent=outputs.length;
   const agents=active.filter(row=>row.agent).length, trials=active.filter(row=>row.numeric).length;
-  const others=active.length-agents-trials;
+  const studies=active.filter(row=>row.study).length;
+  const others=active.length-agents-trials-studies;
   $('currentBreakdown').textContent=[
     $('agentUnavailable').hidden?agents+' active agent'+(agents===1?'':'s'):'Workspace agent status unavailable',
     trials+' numeric trial'+(trials===1?'':'s'),
+    studies?studies+' adaptive stud'+(studies===1?'y':'ies'):'',
     others?others+' other task'+(others===1?'':'s'):''
   ].filter(Boolean).join(' · ');
   $('workTable').hidden=view==='recent';

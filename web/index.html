@@ -10,6 +10,16 @@
   <a href="#journey">Run history</a><a href="#challenge">Study references</a>
 </nav></aside>
 <main><div id="error" role="alert" hidden></div><section id="overview"><div class="heading"><div><h1>Run monitor</h1><h2 id="title">Loading run</h2><p id="summary">Reading the local ledger</p></div><span class="badge" id="state">Loading</span></div><div class="dashboard-links"><a href="#scores">Image scores</a><a href="#inspection">Masks</a><a href="#comparison">Method comparisons</a></div><div class="stats" id="stats"></div></section>
+<section id="adaptiveProgress" class="panel" hidden aria-labelledby="adaptiveTitle">
+  <div class="adaptive-head">
+    <div><h2 id="adaptiveTitle">Five-region study</h2><p id="adaptiveNote"></p></div>
+    <a href="#worker-activity">Worker activity</a>
+  </div>
+  <div id="adaptiveStep" class="adaptive-step"></div>
+  <div id="adaptiveRegions" aria-label="Progress by excluded region"></div>
+  <div id="adaptiveUsage"></div>
+  <div id="adaptiveResults" hidden></div>
+</section>
 <section id="scores"><div class="section-head"><div><h2>Image scores</h2><p>Whole-field Dice against the drawing. Select a score to inspect the original image, predicted mask, and errors.</p></div></div><div class="filters"><label>Search<select id="search"></select></label><label>Phase<select id="phase"><option value="native">Real benchmark</option><option value="inner">Inner benchmark</option><option value="adaptive">Adaptive comparisons</option><option value="maps">Frozen interventions</option><option value="confirmation">Second-draw confirmation</option><option value="outer">Outer evaluation</option></select></label><label>Score<select id="metric"><option value="dice">Dice</option><option value="delta">Dice change vs W</option><option value="precision">Precision</option><option value="recall">Recall</option></select></label></div><div class="panel table-wrap" id="matrix"></div><p id="sealing"></p></section>
 <section id="inspection"><div class="section-head"><div><h2 id="inspection-heading" tabindex="-1">Image inspection</h2><p id="image-title">Select a score above</p></div><a href="#scores">Change field or method</a></div><div id="image-empty" class="empty panel">Committed image results will appear here.</div><div id="image-detail" hidden><div id="image-metrics" class="image-metrics"></div><div class="image-grid"><figure><img id="clean" alt="Original TEM image"><figcaption>Original image</figcaption></figure><figure><img id="prediction" alt="Predicted segmentation overlay"><figcaption><i class="swatch mint"></i>Predicted mask</figcaption></figure><figure><img id="errors" alt="True positives, missed paint, and extra predictions"><figcaption><i class="swatch mint"></i>Overlap <i class="swatch amber"></i>Missed <i class="swatch rose"></i>Extra</figcaption></figure></div></div></section>
 <section id="review" hidden>

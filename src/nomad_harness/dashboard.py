@@ -15,6 +15,7 @@ from urllib.parse import parse_qs, urlparse
 import numpy as np
 import psutil
 
+from . import adaptive_progress
 from .data import GROUPS, MARKED, study_field
 from .progress import latest_event
 from .research_map import research
@@ -172,17 +173,24 @@ def read_run(study_id):
     db = sqlite3.connect(f'file:{root / "ledger.sqlite"}?mode=ro', uri=True)
     db.row_factory = sqlite3.Row
     try:
+        db.execute('BEGIN')
         study = dict(db.execute('SELECT * FROM study').fetchone())
         manifest = json.loads(study['manifest'])
         if manifest['profile'] not in ('study', 'native-benchmark'):
             raise ValueError('Only real study runs are available')
+        adaptive = None
+        if manifest.get('scope')=='adaptive':
+            adaptive,visible = adaptive_progress.snapshot(db,root,study,manifest)
         jobs = [dict(r) for r in db.execute('SELECT * FROM jobs ORDER BY key')]
-        decisions = [dict(r) for r in db.execute('SELECT * FROM decisions ORDER BY search')]
+        decisions = [dict(r) for r in db.execute('SELECT search,selected,reason,locked_at FROM decisions ORDER BY search')]
         outer = [r for r in jobs if r['phase'] == 'outer']
         released = (study['state'] == 'complete' and len(decisions) == 5 and bool(outer)
                     and all(r['state'] == 'committed' for r in outer))
+        if adaptive is not None:
+            released = adaptive['released'] and len(decisions)==len(GROUPS)
         for job in jobs:
-            job['sealed'] = job['phase'] == 'outer' and not released
+            job['sealed'] = (not released if job['phase']=='outer'
+                             else adaptive is not None and job['key'] not in visible)
             job['receipt'] = json.loads(job['receipt']) if job['receipt'] and not job['sealed'] else None
             if job['receipt']:
                 job['receipt'].pop('training_coordinates', None)
@@ -206,7 +214,7 @@ def read_run(study_id):
         interventions,maps = map_results(root) if manifest.get('scope')=='development' else ([],[])
         return {'comparisons': comparisons, 'operations':operations(root), 'trials':development_trials(root),
                 'regions':REGIONS,'interventions':interventions,'maps':maps,
-                'grid':grid_comparisons(root),
+                'grid':grid_comparisons(root),'adaptive_study':adaptive,
                 'id': study_id, 'state': study['state'], 'reason': study['reason'],
                 'profile': manifest['profile'], 'reproduction': manifest.get('reproduction'), 'methods': manifest.get('methods', []), 'started': study['started'],
                 'jobs': jobs, 'decisions': decisions, 'released': released, 'events': events}
@@ -327,6 +335,7 @@ def overview():
             db = sqlite3.connect(path.resolve().as_uri()+'?mode=ro', uri=True)
             db.row_factory = sqlite3.Row
             try:
+                db.execute('BEGIN')
                 row = db.execute('SELECT * FROM study').fetchone()
                 if not row:
                     continue
@@ -349,11 +358,13 @@ def overview():
                 adaptive = dict(db.execute("""
                     SELECT count(*) AS total, coalesce(sum(state='committed'),0) AS done
                     FROM jobs WHERE phase='adaptive'""").fetchone())
+                program = (adaptive_progress.snapshot(db,root,row,manifest,summary=True)
+                           if manifest.get('scope')=='adaptive' else None)
                 runs.append(dict(id=root.name, started=row['started'], state=row['state'],
                                  reason=row['reason'], scope=manifest.get('scope',manifest['profile']),
                                  counts=counts, active=active, latest=latest, groups=groups, adaptive=adaptive,
                                  operations=operations(root), reviews=reviews, tasks=counts_by_task,
-                                 confirmations=confirmations))
+                                 confirmations=confirmations,adaptive_study=program))
             finally:
                 db.close()
         except (sqlite3.Error, ValueError, KeyError):

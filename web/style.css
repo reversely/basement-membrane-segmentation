@@ -33,3 +33,23 @@
 .implementation-title{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;color:var(--accent)}
 .implementation progress{width:100%;margin-top:12px}
 .implementation p{overflow-wrap:anywhere}
+#adaptiveProgress{padding:22px 24px;margin-bottom:30px}
+#adaptiveProgress[hidden],#adaptiveResults[hidden]{display:none}
+.adaptive-head,.adaptive-heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.adaptive-head a{font-size:14px}
+.adaptive-head h2{margin:0 0 4px}
+.adaptive-head p{margin:0;color:var(--muted);font-size:14px}
+.adaptive-step{margin:22px 0 16px;font-size:15px}
+.adaptive-heading span{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px}
+.adaptive-step progress{display:block;width:100%;height:10px;accent-color:var(--accent);margin-top:8px}
+#adaptiveRegions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.study-region{display:flex;flex-direction:column;align-items:flex-start;gap:4px;background:transparent;color:var(--ink);text-align:left;padding:14px 12px;font:inherit;cursor:pointer;border:1px solid var(--line);overflow-wrap:anywhere}
+.study-region strong{font-size:16px}
+.study-region.in-progress,.study-region:hover{background:var(--tint);border-color:var(--accent);color:var(--accent)}
+.study-region span{font-size:14px}
+.study-region small,#adaptiveUsage{color:var(--muted);font-size:13px;line-height:1.5}
+#adaptiveUsage{margin-top:16px;font-variant-numeric:tabular-nums}
+#adaptiveResults{overflow-x:auto;margin-top:18px}
+#adaptiveResults table{margin-top:10px}
+@media(max-width:1050px){#adaptiveRegions{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}}
+@media(max-width:600px){#adaptiveProgress{padding:16px}.study-region{padding:11px 10px}.study-region:last-child{grid-column:1/-1}}

@@ -79,6 +79,15 @@ never earns a zero score. A failed implementation retains its failure reason.
 | 15:21 | The selection replay reproduced the historical T01 second-draw E advantage of 19.452 Dice points over W. | Historical controls only |
 | 15:22:51 | The attached `lung01` controller bound the measured build and the default built-in operators. | New prospective execution |
 | 15:23:38 | E finished its first fit with T01 excluded, T24 held out. The ledger issued prediction on the T25 repeat. | No comparison released |
+| 15:33 | Visible Edge showed 13 fits and 12 scored jobs, with the T45 prediction active. The first 46 of 71 planned operations had committed. | Current work and the study page agreed. No individual score or artifact was available before assessment. |
+
+The [study monitor](http://127.0.0.1:8765/monitor?run=lung01) counts
+fitting, recalibration, prediction, scoring, field measurement and assessment
+as different operations. A benchmark job includes a fit and every prediction
+for the split followed by independent scoring. This explains why more
+models can be trained than scored at the same time. The five region buttons
+open their matched results. The main dashboard counts one study even when
+its launch command is also present in the workspace.
 
 The launch manifest digest is
 `4500b617ad2bbc8d819fc2fd1cf096c86507559ad4dd774c96277d025216edb9`.

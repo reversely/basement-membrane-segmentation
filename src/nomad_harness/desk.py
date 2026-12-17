@@ -103,6 +103,8 @@ def command_history(state=STATE, *, progress=True):
             status = 'starting' if time.time()-request['started'] < 30 else 'interrupted'
         row = dict(id=directory.name,label=label,started=request['started'],ended=ended,
                    exit_code=exit_code,status=status)
+        if args[0] in ('start','resume') and '--id' in args and args.index('--id')+1<len(args):
+            row['study_id'] = args[args.index('--id')+1]
         if args[0]=='trial' and '--id' in args and args.index('--id')+1<len(args):
             name = args[args.index('--id')+1]
             row['trial_id'] = name
