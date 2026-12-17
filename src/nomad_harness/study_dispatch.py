@@ -5,6 +5,13 @@ from .study_roles import Split
 
 
 def request(queue, lease, *, candidate=None, locks=None):
+    if lease['role'] == 'observe':
+        if candidate is not None or locks is not None or not queue._matches(lease):
+            raise ValueError('Foreign or stale observation lease')
+        name, field = lease['comparison'], lease['field']
+        fold = study_roles.MARKED[field]['group']
+        return dict(role='observe', arguments=dict(search=queue.authorization(name)['search'],
+                    fold=fold,field=field,products=queue.products(name,fold)[fold]))
     key = lease['job']
     spec = queue.spec(key)
     split = Split(**spec['split'])
@@ -24,14 +31,14 @@ def request(queue, lease, *, candidate=None, locks=None):
     return data
 
 
-def execute(config, storage, data, *, models=None, progress=None, observe=None):
+def execute(config, storage, data, *, models=None, progress=None, observe=None, runtime=None):
     spec = data['spec']
     split = Split(**spec['split'])
     procedure = Procedure(**spec['procedure'])
     if data['role'] == 'evaluate':
         return study_products.evaluate(config, storage, spec['method'], data['fit'], data['predictions'])
     options = dict(candidate=data['candidate'], locks=data['locks'], models=models,
-                   progress=progress, observe=observe)
+                   progress=progress, observe=observe, runtime=runtime)
     if data['role'] in ('fit', 'calibrate'):
         return study_roles.train(config, storage, split, procedure, build=spec['build'],
                                  reuse=data.get('original'), **options)

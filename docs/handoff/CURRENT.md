@@ -30,6 +30,13 @@ sensitivities and eligibility. The [review evaluator](../progress/maps/study-rev
 rebuilt all eight T24-excluded worklists per method for E, E with
 tracing, and W. These are replays of the original development study.
 
+The [role supervisor](../progress/maps/study-execution.md) recovered
+an unstarted lease and rejected the stale token. Its replacement W+E
+worker reproduced the T28 array exactly. A separate [four-method
+assessment](../progress/maps/study-assessment.md) linked all original
+T28 outputs to their nine controls and worklists. The new Windows
+runtime shares only read-only dependencies across isolated processes.
+
 Three original private-search operators now have real-image checks on
 Windows. [Directional support](../progress/maps/directional-support.md)
 uses matched ellipses, [digital sampling](../progress/maps/pitch-control.md)

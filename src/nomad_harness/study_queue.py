@@ -9,10 +9,10 @@ import math
 import secrets
 import time
 
-from .data import GROUPS
+from .data import GROUPS, MARKED
 from .ledger import canonical
 from .research import digest
-from .study_recipe import Procedure
+from .study_recipe import BASES, Procedure
 from .study_roles import Split, verify
 from .study_products import verify_product
 
@@ -127,8 +127,8 @@ class Queue:
             pairs.add((split.fold, method))
             if job['reuse']:
                 original = self.spec(job['reuse'])
-                if (original['split'] != job['split'] or original['procedure'] != recipe.head.record()
-                        or original['build'] != job['build']):
+                if (not split.accepts_frozen(original['split']) or original['procedure'] != recipe.head.record()
+                        or original['build'] != job['build'] or original['revision'] != job['revision']):
                     raise ValueError('Mismatched map parent')
                 self.result(job['reuse'], 'fit')
             self.db.execute("INSERT INTO jobs(key,phase,search,fold,method,seed_offset,state) "
@@ -163,6 +163,24 @@ class Queue:
 
     def fit(self, job):
         return self.result(job, 'calibrate' if self.spec(job)['reuse'] else 'fit')
+
+    def products(self, name, fold=None):
+        """Use only committed products of the authorized comparison."""
+        groups = {}
+        for spec in self.authorization(name)['jobs']:
+            split = Split(**spec['split'])
+            if fold is None or fold == split.fold:
+                method = spec['method']
+                groups.setdefault(split.fold, {})[method] = self.result(identity(split,method), 'evaluate')
+        return groups
+
+    def observations(self, name):
+        grouped = {}
+        for row in self.db.execute("SELECT field,result,result_hash FROM steps WHERE comparison=? "
+                                   "AND role='observe' AND state='committed' ORDER BY field", (name,)):
+            field = row['field']
+            grouped.setdefault(MARKED[field]['group'], {})[field] = _record(row['result'], row['result_hash'])
+        return grouped
 
     def _matches(self, lease):
         return bool(self.db.execute("""
@@ -214,8 +232,34 @@ class Queue:
         if not states or not states <= {'committed', 'blocked'}:
             return
         self.db.execute("UPDATE comparisons SET state='assessing' WHERE id=?", (comparison,))
-        self._step(comparison, None, 'assess')
         self._event(comparison, 'barrier', dict(incomplete='blocked' in states))
+        request = self.authorization(comparison)
+        auth = request['authorization']
+        if 'blocked' not in states and isinstance(auth,dict) and auth.get('evaluator') in ('native','timing'):
+            splits = {(v['split']['fold'],v['method']) for v in request['jobs']}
+            scope = set(GROUPS) - {request['search']}
+            if auth['evaluator'] == 'timing':
+                if self.config.get('scope') != 'timing' or auth['fold'] not in scope:
+                    raise ValueError('Timing work requires a separate measurement ledger')
+                scope = {auth['fold']}
+            if request['phase'] != 'inner' or splits != {(g,m) for g in scope for m in BASES}:
+                raise ValueError('Native assessment requires all benchmarks and development folds')
+            for field, info in MARKED.items():
+                if info['group'] in scope:
+                    self._step(comparison, None, 'observe', field)
+        else:
+            self._step(comparison, None, 'assess')
+
+    def _observed(self, lease, result):
+        name, field = lease['comparison'], lease['field']
+        fold = MARKED[field]['group']
+        expected = self.products(name, fold)[fold]
+        if ((result['search'], result['fold'], result['field']) != (self.authorization(name)['search'],fold,field)
+                or result['products'] != {m:row['receipt'] for m,row in expected.items()}):
+            raise ValueError('Foreign field observation')
+        if not self.db.execute("SELECT 1 FROM steps WHERE comparison=? AND role='observe' "
+                               "AND state!='committed'", (name,)).fetchone():
+            self._step(name, None, 'assess')
 
     def _publish(self, lease, result):
         key = lease['job']
@@ -274,7 +318,9 @@ class Queue:
                             (canonical(result), digest(result), lease['id']))
             self._event(lease['comparison'], 'committed',
                         dict(id=lease['id'], attempt=lease['attempt'], result=digest(result), cost=cost))
-            if lease['role'] != 'assess':
+            if lease['role'] == 'observe':
+                self._observed(lease, result)
+            elif lease['role'] != 'assess':
                 self._advance(lease, result)
             else:
                 scope = self.authorization(lease['comparison'])['search']
@@ -312,7 +358,11 @@ class Queue:
             self.db.execute("INSERT INTO events(at,kind,detail) VALUES(?,'job_failure',?)",
                             (time.time(), canonical(dict(key=lease['id'], reason=reason, next=state))))
             if state == 'blocked':
-                if not lease['job']:
+                if lease['role'] == 'observe':
+                    self.db.execute("UPDATE steps SET state='cancelled' WHERE comparison=? "
+                                    "AND role='observe' AND state='queued'", (lease['comparison'],))
+                    self._step(lease['comparison'], None, 'assess')
+                elif not lease['job']:
                     self.db.execute("UPDATE comparisons SET state='blocked' WHERE id=?", (lease['comparison'],))
                 else:
                     self.db.execute("UPDATE jobs SET state='blocked',token=NULL WHERE key=?", (lease['job'],))

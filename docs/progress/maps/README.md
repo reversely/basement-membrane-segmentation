@@ -15,7 +15,8 @@ separate question of which procedure to carry into a sealed region.
 It traces the two training draws, paired evidence, ties, replay and
 fallback decisions.
 The [private dispatch map](study-policy.md) explains whole-comparison
-reservations. Follow an [isolated fit and prediction](study-roles.md)
+reservations. Follow an [isolated fit and prediction](study-roles.md),
+[worker recovery](study-execution.md) and [matched assessment](study-assessment.md)
 through the [independent evaluator](study-evidence.md) and
 [review worklist](study-review.md) to see how measurements produce
 the next question.

@@ -7,13 +7,14 @@ import sqlite3
 import numpy as np
 import pytest
 
-from nomad_harness import study_build, study_dispatch, study_products, study_queue, study_roles as roles
+from nomad_harness import study_build, study_dispatch, study_process, study_products, study_queue, study_roles as roles
 from nomad_harness.engine import verify_committed_artifacts
 from nomad_harness.data import ROOT, study_field
 from nomad_harness.metrics import binary_metrics
 from nomad_harness.ledger import Ledger, digest_bytes
 from nomad_harness.smoothing import smooth
 from nomad_harness.study_recipe import Procedure
+from nomad_harness.study_runtime import provision
 
 
 ARCHIVE = ROOT/'.nomad'/'inner01'
@@ -50,7 +51,13 @@ def test_build_omits_evaluation_storage_and_reference_access(tmp_path):
         Procedure('W', grid='overlap')
 
 
-def test_isolated_encoded_split_reproduces_native_controls(tmp_path):
+@pytest.fixture
+def encoded_grants(tmp_path):
+    with provision(tmp_path, 1+len(roles.Split('T01','T28').targets)) as grants:
+        yield grants
+
+
+def test_isolated_encoded_split_reproduces_native_controls(tmp_path, encoded_grants):
     config, parent, maps = original('inner/T01/T28/W+E/0')
     config['measurement_version'] = config['runtime']['files'][str(Path('src/nomad_harness/metrics.py'))]
     split = roles.Split('T01', 'T28')
@@ -64,16 +71,25 @@ def test_isolated_encoded_split_reproduces_native_controls(tmp_path):
     inputs = ('encoded-replay', split.search, split.phase, roles.digest(parent), [spec])
     assert queue.admit(*inputs)
     assert not queue.admit(*inputs)
-    fit_lease = queue.lease()
+    abandoned = queue.lease()
     assert queue.lease() is None
+    ledger.close()
+    ledger = Ledger(tmp_path/'ledger.sqlite')
+    queue = study_queue.Queue(ledger, config)
+    study_process.reconcile(queue)
+    fit_lease = queue.lease()
+    assert fit_lease['id'] == abandoned['id'] and fit_lease['fence'] != abandoned['fence']
+    assert not queue.heartbeat(abandoned,study_queue.empty_cost())
 
     def run(lease):
         data = study_dispatch.request(queue, lease)
-        result = study_dispatch.execute(config, tmp_path, data)
-        cost = study_queue.empty_cost()
-        cost.update(cpu_seconds=result['cpu_seconds'], wall_seconds=result['seconds'],
-                    storage_bytes=result.get('usage', {}).get('output_bytes', 0))
-        assert queue.commit(lease, result, cost)
+        runtime = next(encoded_grants) if lease['role'] in ('infer','fit') else None
+        result = study_process.perform(queue, lease, data, runtime=runtime)
+        attempt = ledger.db.execute("SELECT * FROM attempts WHERE fence=?",(lease['fence'],)).fetchone()
+        cost = json.loads(attempt['usage'])
+        assert attempt['state'] == 'committed' and attempt['pid'] and attempt['created']
+        assert cost['cpu_seconds'] >= result['cpu_seconds'] and cost['wall_seconds'] >= result['seconds']
+        print(lease['role'],'accounted',cost)
         assert not queue.commit(lease, result, cost)
         return result
 
@@ -123,20 +139,31 @@ def test_recalibrate_a_registered_smoothed_map_with_the_same_fit(tmp_path):
     reference = json.loads(path.read_text(encoding='utf-8'))['T01/W/comparison.json']
     split = roles.Split('T01', 'T28')
     build = study_build.identity(study_build.package())
-    fit = roles.train(config, tmp_path, split, Procedure('W'), build=build)
+    with provision(tmp_path, 2+len(split.targets)) as grants:
+        _verify_calibration(tmp_path, config, parent, maps, reference, split, build, grants)
+    assert not (tmp_path/'staging/runtime.json').exists()
+
+
+def _verify_calibration(tmp_path, config, parent, maps, reference, split, build, grants):
+    fit = roles.train(config, tmp_path, split, Procedure('W'), build=build, runtime=next(grants))
     assert fit['threshold'] == parent['threshold']
     procedure = Procedure('W', smooth_nm=50)
     with pytest.raises(ValueError, match='must reuse'):
         roles.train(config, tmp_path, split, procedure, build=build)
     with pytest.raises(ValueError, match='Wrong source'):
         roles.train(config, tmp_path, roles.Split('T01', 'T40'), procedure, build=build, reuse=fit)
-    adjustment = roles.train(config, tmp_path, split, procedure, build=build, reuse=fit)
+    adaptive = roles.Split(split.search,split.fold,'adaptive')
+    assert adaptive.accepts_frozen(fit['split'])
+    assert not roles.Split(split.search,split.fold,'confirmation',10000).accepts_frozen(fit['split'])
+    adjustment = roles.train(config, tmp_path, adaptive, procedure, build=build, reuse=fit, runtime=next(grants))
+    assert adjustment['split']['phase'] == 'adaptive'
     assert adjustment['frozen_from'] == fit['receipt']
     assert adjustment['state'] == fit['state']
     for field, unsmoothed in maps.items():
         expected = reference['fields'][split.fold][field]['50']
         assert adjustment['threshold'] == expected['threshold']
-        result = roles.infer(config, tmp_path, adjustment, field)
+        result = roles.infer(config, tmp_path, adjustment, field, runtime=next(grants))
+        print('Isolated role seconds', fit['seconds'], adjustment['seconds'], result['seconds'])
         _, truth, pitch = study_field(field, Path(config['data_root']))
         assert np.array_equal(roles.load(tmp_path, result['score']), smooth(unsmoothed, pitch, 50))
         counts = binary_metrics(roles.load(tmp_path, result['mask'], kind=np.bool_), truth)

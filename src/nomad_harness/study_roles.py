@@ -68,6 +68,13 @@ class Split:
     def targets(self):
         return tuple(f for f, v in FIELDS.items() if v['group'] == self.fold)
 
+    def accepts_frozen(self, source):
+        """Only a matched development map may refer back to an inner fit."""
+        original = Split(**source)
+        if original == self:
+            return True
+        return self.phase == 'adaptive' and original == Split(self.search, self.fold)
+
 
 def seal(record):
     return dict(record, receipt=digest(record))
@@ -163,11 +170,15 @@ def _grant(storage, candidate, expected):
         yield code, data, out
 
 
-def _call(config, code, data, out, request, allowed, observe):
+def _call(config, code, data, out, request, allowed, observe, runtime):
     request['blas_threads'] = blas_threads(config)
     (data/'request.json').write_text(canonical(request), encoding='utf-8')
     args = [sys.executable, code/'policy'/'study_worker.py', data]
-    usage = run_numeric(args, [code, data], out, timeout=config['worker_timeout_seconds'])
+    if runtime is None:
+        usage = run_numeric(args, [code, data], out, timeout=config['worker_timeout_seconds'])
+    else:
+        from .study_runtime import isolated
+        usage = isolated(runtime, code, data, out, config['worker_timeout_seconds'])
     usage.update(role=request['role'], blas_threads=request['blas_threads'],
                  input_bytes=sum(p.stat().st_size for p in data.iterdir()),
                  output_bytes=sum(p.stat().st_size for p in out.iterdir()))
@@ -199,7 +210,7 @@ def _publish(storage, out, name):
 
 
 def train(config, storage, split, procedure, *, build, candidate=None, reuse=None, locks=None,
-          models=None, progress=None, observe=None):
+          models=None, progress=None, observe=None, runtime=None):
     started, cpu = time.monotonic(), time.process_time()
     barrier = _check_scope(split, locks)
     if (reuse is None) != (procedure.head == procedure):
@@ -208,7 +219,7 @@ def train(config, storage, split, procedure, *, build, candidate=None, reuse=Non
         raise ValueError('Feature revision does not match procedure')
     if reuse is not None:
         verify(reuse)
-        if (reuse['procedure'] != procedure.head.record() or reuse['split'] != asdict(split)
+        if (reuse['procedure'] != procedure.head.record() or not split.accepts_frozen(reuse['split'])
                 or reuse['build'] != build or reuse['barrier'] != barrier
                 or reuse['usage']['blas_threads'] != blas_threads(config)):
             raise ValueError('Wrong source for frozen calibration')
@@ -237,7 +248,7 @@ def train(config, storage, split, procedure, *, build, candidate=None, reuse=Non
         request = dict(role='calibrate' if reuse else 'fit', procedure=procedure.record(),
                        revision=candidate is not None)
         allowed = [*names.values(), 'threshold', *([] if reuse else procedure.schema())]
-        usage = _call(config, code, data, out, request, allowed, observe)
+        usage = _call(config, code, data, out, request, allowed, observe, runtime)
         threshold = role_numeric.array(out/'threshold.npy', (), np.float64).item()
         scores = {f:role_numeric.array(out/(name+'.npy'), SHAPE, np.float32) for f,name in names.items()}
         if any(np.ptp(v) == 0 for v in scores.values()) or calibrate(scores, masks, groups) != threshold:
@@ -274,7 +285,7 @@ def _clean(config, field, probe):
 
 
 def infer(config, storage, fit, field, *, candidate=None, locks=None, alignment=False,
-          probe='original', models=None, progress=None, observe=None):
+          probe='original', models=None, progress=None, observe=None, runtime=None):
     started, cpu = time.monotonic(), time.process_time()
     verify(fit)
     split = Split(**fit['split'])
@@ -300,7 +311,7 @@ def infer(config, storage, fit, field, *, candidate=None, locks=None, alignment=
         if alignment:
             allowed.append('displaced')
         request = dict(role='infer', procedure=procedure.record(), revision=candidate is not None, alignment=alignment)
-        usage = _call(config, code, data, out, request, allowed, observe)
+        usage = _call(config, code, data, out, request, allowed, observe, runtime)
         score = role_numeric.array(out/'score.npy', SHAPE, np.float32)
         mask = role_numeric.array(out/'mask.npy', SHAPE, np.bool_)
         elapsed = role_numeric.array(out/'prediction_seconds.npy', (), np.float64).item()

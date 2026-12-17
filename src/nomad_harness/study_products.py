@@ -145,7 +145,8 @@ def evaluate(config, storage, method, fitted, predictions):
                   predictions={f:r['receipt'] for f,r in predictions.items()},
                   wall_seconds=usage['seconds']+sum(r['seconds'] for r in stages),
                   cpu_seconds=usage['cpu_seconds']+sum(r['cpu_seconds'] for r in stages))
-    return roles.seal(dict(artifact_hash=artifact, record=record, **usage))
+    return roles.seal(dict(artifact_hash=artifact, record=record, fitted=fitted,
+                           predictions=predictions, **usage))
 
 
 def compact(product):
@@ -156,5 +157,13 @@ def compact(product):
 
 def verify_product(storage, product):
     roles.verify(product)
+    predictions = product['predictions']
+    roles.verify(product['fitted'])
+    if product['fitted']['receipt'] != product['record']['fit']:
+        raise ValueError('The measured fit receipt changed')
+    for result in predictions.values():
+        roles.verify(result)
+    if {f:row['receipt'] for f,row in predictions.items()} != product['record']['predictions']:
+        raise ValueError('A prediction differs from the measured field receipt')
     verify_archive(storage, product['artifact_hash'])
     verify_archive(storage, product['record']['fitted_state_hash'])
