@@ -159,6 +159,9 @@ def main():
     losses.add_argument("--id", required=True)
     brightness = sub.add_parser("brightness", help="Refit matched brightness arms on recurring rank losses")
     brightness.add_argument("--id", required=True)
+    brightness.add_argument("--parent", choices=('W','W+E'), default='W')
+    contrast = sub.add_parser("contrast", help="Evaluate paired native and half-contrast predictions")
+    contrast.add_argument("--id", required=True)
     smoothing = sub.add_parser("smoothing", help="Evaluate calibrated smoothing and conditional placement")
     smoothing.add_argument("--id", required=True)
     development = sub.add_parser("develop", help="Run the real inner comparisons with sealed outer groups")
@@ -185,7 +188,10 @@ def main():
         return investigate(args.id)
     if args.command == "brightness":
         from .trials import run as run_trial
-        return run_trial(args.id)
+        return run_trial(args.id,args.parent)
+    if args.command == "contrast":
+        from .contrast_probe import investigate
+        return investigate(args.id)
     if args.command == "confirm":
         from .confirmation import confirm
         return confirm(args.id)

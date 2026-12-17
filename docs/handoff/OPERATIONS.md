@@ -31,6 +31,8 @@ one attempt each. A new ID running the whole sequence from scratch is untested.
 .\nomad.cmd smoothing --id inner01
 .\nomad.cmd losses --id inner01
 .\nomad.cmd brightness --id inner01
+.\nomad.cmd brightness --id inner01 --parent W+E
+.\nomad.cmd contrast --id inner01
 .\nomad.cmd review --id inner01
 .\nomad.cmd trace --id inner01
 .\nomad.cmd tangents --id inner01
@@ -53,6 +55,10 @@ and site records in `.nomad/inner01/trials/W-brightness.json`. It reserves both
 arms for every qualifying search before fitting. The browser lists the triggering
 regions and shows changes only after all four validation regions have scores.
 Choose Adaptive comparisons in Image scores to see committed fields sooner.
+The W+E comparison uses separate built-in fit and clean-image inference processes.
+The contrast probe reloads all heads, requires exact identity on the untouched
+image and retains the original thresholds and reference locations. Check
+`.nomad/inner01/operations/` for timed analysis records.
 The smoothing analysis waits for four matched folds. Its comparison records
 are under `.nomad/inner01/smoothing/<sealed group>/<parent>/`. Each record
 retains the parent digests and all field, region and mean differences. These

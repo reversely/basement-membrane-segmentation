@@ -289,3 +289,37 @@ When only the parent reached a site, an above-cutoff response within 250 nm but 
 W versus L qualified in two regions per search except with T32 sealed, where three qualified. W+E versus W qualified in T24 and T28 with T40 sealed. E alone has no native branch for this intervention. The test adds one image channel using either local or whole-image standardization, keeping the drawing, folds, pixel draws and head recipe fixed. A smaller penalty under half contrast plus improved faint reach on untouched images would support the brightness explanation. Native Dice, precision and recall determine segmentation performance.
 
 The original confirmation was limited to the candidates already evaluated. These additional development comparisons do not change that historical record. The paired field summaries are in artifacts/reports/inner01/losses-evidence.json.
+
+## 2026-12-16 · 21:15 ET | A small Dice gain with fewer painted pixels recovered
+
+All 40 native brightness fits finished. Local scaling improved mean development Dice over W in five of five searches. Recall fell in all five. The gain was largest with T01 sealed and smallest with T24 sealed.
+
+### Matched results on untouched images
+
+With T01 sealed, local scaling reached 17.77% Dice, 11.48% precision and 40.08% recall. W had 17.05%, 10.66% and 43.33%. The additional channel traded 3.26 percentage points of recall for a 0.72 point Dice gain.
+
+With T24 sealed, local scaling reached 12.85% Dice against 12.78% for W. With T28 sealed it reached 17.06% against 16.87%. With T32 sealed it reached 18.34% against 18.26%. With T40 sealed it reached 14.03% against 13.65%.
+
+### What global scaling tells us
+
+The same-sized whole-image control reached 17.35%, 11.91%, 16.22%, 17.11% and 12.70% in that order. The local channel beat it throughout. Each comparison held the 4,096 painted and 4,096 unpainted training pixels per field fixed across arms. These searches overlap, so the five results describe transfer across different training splits of the same small collection.
+
+### What would count as an improvement
+
+The native branch still trails W+E. The next trial uses W+E itself as the parent where the original recall loss recurred. It keeps nine native features and all 384 frozen encoder features, adding one standardized channel. Its two arms share both training coordinates and feature identities. The half-contrast check will distinguish resistance to contrast change from a native mask trade-off.
+
+## 2026-12-16 · 21:18 ET | The local channel lost its advantage alongside the encoder
+
+In the search with T40 sealed, mean Dice reached 37.175% with local scaling, 37.278% with global scaling and 37.211% with W+E. Local scaling did not improve the strongest parent. The small gain for the matched global control came with 1.35 percentage points less recall.
+
+### Development results
+
+Local scaling changed Dice relative to W+E by −0.015, −0.156, +0.042 and −0.015 percentage points in T01, T24, T28 and T32. It reached 37.11% precision and 46.21% recall. Global scaling changed Dice by +0.021, +0.063, +0.215 and −0.033 points respectively. It reached 37.76% precision and 44.79% recall. W+E had 37.19% precision and 46.14% recall.
+
+### Implementation checks
+
+All eight fits committed. The fit process standardized training rows and calibrated on the three training regions. A separate process received the numeric model and clean validation fields. The controller checked feature-cache identities against W+E and compared training coordinates exactly. The added feature was tested on T26 against a direct calculation. During calibration, dense predictions at all sampled points had to agree with direct model scoring within absolute and relative tolerances of 0.00002. These processes executed trusted built-in code.
+
+### Remaining uncertainty
+
+The observed differences could reflect calibration or the training draw. The same tissue appears in multiple splits. This one development comparison gives no independent evidence of a new benchmark. The original W+E confirmation used a different training draw from these new arms. Keep its outcome separate. The robustness test next reloads the original and changed models, requires exact predictions on the unedited fields and then measures the effect of halving image contrast with all thresholds frozen.

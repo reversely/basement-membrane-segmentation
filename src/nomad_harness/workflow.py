@@ -11,6 +11,72 @@ from .provenance import verify_runtime
 from .supervision import controller_running, lock_controller
 
 
+def replay_trials(root,ledger):
+    from . import contrast_probe, joint_runner
+    from .trials import brightness_plan,check_draws
+    expected = set()
+    summaries = {}
+    complete = True
+    for parent in ('W','W+E'):
+        path = root/'trials'/f'{parent}-brightness.json'
+        if not path.exists():
+            continue
+        plans = [brightness_plan(root,ledger,s,parent) for s in GROUPS]
+        if parent=='W+E':
+            for p in plans:
+                p['revision'] = joint_runner.implementation()
+        if plans!=json.loads(path.read_text()):
+            raise ValueError('Brightness trial plan does not follow recall evidence')
+        for p in plans:
+            if not p['methods']:
+                continue
+            search = p['search']
+            keys = {f'adaptive/{search}/{f}/{m}/0' for f in p['folds'] for m in p['methods']}
+            expected.update(keys)
+            jobs = {j['key']:j for j in ledger.rows('adaptive') if j['key'] in keys}
+            if set(jobs)!=keys or any(j['state']!='committed' for j in jobs.values()):
+                complete = False
+                continue
+            check_draws(ledger,[p])
+            for job in jobs.values():
+                if json.loads(job['receipt']).get('revision')!=p.get('revision'):
+                    raise ValueError('Trial source mismatch')
+            report = root/'contrast'/search/parent/'results.json'
+            name = search+'/'+parent
+            summaries[name] = dict(trigger=p['trigger'],fits=len(keys))
+            if not report.exists():
+                complete = False
+                continue
+            data = json.loads(report.read_text())
+            if data['plan']!=p or data['evidence']!=contrast_probe.summarize(data['fields'],p):
+                raise ValueError('Contrast evidence mismatch')
+            for fold, fields in data['fields'].items():
+                for field, record in fields.items():
+                    if record!=json.loads((report.parent/(field+'.json')).read_text()):
+                        raise ValueError('Changed contrast receipt')
+                    if set(record['methods'])!={parent,*p['methods']}:
+                        raise ValueError('Incomplete contrast method set')
+                    for method, arm in record['methods'].items():
+                        phase = 'inner' if method==parent else 'adaptive'
+                        job = ledger.db.execute('SELECT * FROM jobs WHERE key=?',
+                            (f'{phase}/{search}/{fold}/{method}/0',)).fetchone()
+                        receipt = json.loads(job['receipt'])
+                        if (arm['source']!=job['artifact_hash'] or arm['head']!=receipt['fitted_state_hash']
+                                or any(arm['original'][k]!=v for k,v in receipt['fields'][field].items())
+                                or any(arm[state]['threshold']!=receipt['threshold'] for state in ('original','half'))):
+                            raise ValueError('Changed contrast model or calibration')
+                    for pair,effects in record['effects'].items():
+                        a,b = pair.split(' vs ')
+                        calculated = contrast_probe.paired_field(record['methods'][a],record['methods'][b])
+                        observed = {**effects,'original':{k:effects['original'][k] for k in calculated['original']}}
+                        if calculated!=observed:
+                            raise ValueError('Changed field effect')
+            summaries[name]['effects'] = {k:v['mean']['original']['dice'] for k,v in data['evidence'].items()}
+    if any(j['key'] not in expected for j in ledger.rows('adaptive')):
+        raise ValueError('Unplanned adaptive fit')
+    return complete,summaries
+
+
 def replay_development(root, ledger):
     from .confirmation import plan, decision, replay_head
     from .mechanisms import summarize
@@ -56,7 +122,9 @@ def replay_development(root, ledger):
                                         replayed_field=replay_head(root, config, search, brief)):
                 raise ValueError('Confirmation replay mismatch')
             rebuilt[search] = outcome
-    return dict(complete=set(rebuilt)==set(recorded)==set(GROUPS),decisions=rebuilt,
+    trials_complete,summaries = replay_trials(root,ledger)
+    return dict(complete=trials_complete and set(rebuilt)==set(recorded)==set(GROUPS),
+                decisions=rebuilt,brightness=summaries,
                 scope='Development evidence and second draw. Outer scores remain sealed.')
 
 

@@ -3,7 +3,6 @@ import json
 import os
 import shutil
 import time
-from pathlib import Path
 
 from .confirmation import validated_arm
 from .data import GROUPS, MARKED
@@ -109,10 +108,21 @@ def run(study_id, parent='W'):
         ledger = Ledger(root/'ledger.sqlite')
         try:
             ledger.init(study_id,config)
+            active = directory/'active.json'
+            if active.exists() and json.loads(active.read_text())['parent']!=parent:
+                raise ValueError('Resume the interrupted comparison before starting another parent')
             if ledger.decisions() or ledger.rows('outer'):
                 raise ValueError('Cannot modify a locked investigation')
             verify_committed_artifacts(ledger)
             plans = [brightness_plan(root,ledger,s,parent) for s in GROUPS]
+            dispatch = _run_job
+            if parent=='W+E':
+                from .joint_runner import implementation, recover, run_job
+                config['joint_revision'] = implementation()
+                for plan in plans:
+                    plan['revision'] = config['joint_revision']
+                dispatch = run_job
+                recover(root)
             path = directory/f'{parent}-brightness.json'
             if path.exists() and json.loads(path.read_text())!=plans:
                 raise ValueError('Changed intervention plan')
@@ -150,7 +160,7 @@ def run(study_id, parent='W'):
                         raise TimeoutError('Development deadline exceeded')
                     print('Starting',job['key'],flush=True)
                     verify_runtime(config['runtime'])
-                    _run_job(ledger,job,root,config,log)
+                    dispatch(ledger,job,root,config,log)
             verify_committed_artifacts(ledger)
             check_draws(ledger,plans)
             ledger.set_state('complete',f'{parent} brightness fits verified. Outer results remain sealed.')

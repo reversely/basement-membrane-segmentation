@@ -1,0 +1,538 @@
+{
+  "W+E-brightness.json": [
+    {
+      "alternatives": [
+        "Native benefit without robustness",
+        "Edited-input benefit only",
+        "No advantage over global scaling"
+      ],
+      "backend": "builtin",
+      "check": "Greater native faint reach and a smaller half-contrast penalty than global scaling",
+      "evidence": "0ef30174dc39ac4ffc44c110c4f10b7db55e982591d8d2c89cf405693859f0b1",
+      "family": "B",
+      "folds": [
+        "T24",
+        "T28",
+        "T32",
+        "T40"
+      ],
+      "methods": [],
+      "parent": "W+E",
+      "revision": {
+        "operator": "876b8ec54ce8414a0c0832d3c0293d3f03b70463f78a412b4ddc94bc2d973e79",
+        "runner": "39a3805634051080e54c401fb6e0f44e6921b40543b92cd18f551e8bf0fb3a5a",
+        "worker": "35be545fbc87975392c378b0049fe2be32baeeaa615c7a5785675ea7bfba55d4"
+      },
+      "search": "T01",
+      "source": {
+        "T24": {
+          "coordinates": "44bf403fa58cdee75378534bfd7efb14d0e9c7df95878bbef42a2556810bd7b8",
+          "dice": 0.4710629284804656,
+          "head": "379f04710e65101a966f396126f79f75e93f4bf591ca55ccdb39198bca6f4a14",
+          "parent": "544363fd267f90d2b47336cdb8f6d19aee19e5650381d67720a45446b6b18f1e"
+        },
+        "T28": {
+          "coordinates": "62b5899af8e7c90d277f2a2287cfafae8bb67c3ea05c662daf828d97af59c0ec",
+          "dice": 0.4483762222827111,
+          "head": "cf6ec9a62db5beb99ba7893c54d9d9004f2ab11d146fdc348196654162790c67",
+          "parent": "af1e6051c49317745d88c196d58a639d6e6a07c707dd37bb3e051aa1065ca9e3"
+        },
+        "T32": {
+          "coordinates": "25e748f008363157e40fd2aaedd629403eb797019ef24320608fb2bdc0cd31b2",
+          "dice": 0.21036238192935347,
+          "head": "66a574345c604ec4a71b4e1e04937f515133fd6e5328224005ea41c85b619fe8",
+          "parent": "ac7940ff00a8c8835b88c5c1594dd72d80c30c85fc24cb2aad51718f037a4592"
+        },
+        "T40": {
+          "coordinates": "5a6feba1258f8e872907aa23f38aa70621e3d9aa3d806236f68dbcdd68c6c32f",
+          "dice": 0.3362261945207944,
+          "head": "80f1fd7a060b84e43b3635f556cc9f2d5666c0c08211c3067396d62ba2d74a9a",
+          "parent": "a6e15e92696498877131784adaff235033133e4d657f1c0d1ea1342bda500e22"
+        }
+      },
+      "trigger": []
+    },
+    {
+      "alternatives": [
+        "Native benefit without robustness",
+        "Edited-input benefit only",
+        "No advantage over global scaling"
+      ],
+      "backend": "builtin",
+      "check": "Greater native faint reach and a smaller half-contrast penalty than global scaling",
+      "evidence": "7d2d44460d4f915bf930e1fa4c41a8a55a5d4c895d6d5f4889fd1468497ab119",
+      "family": "B",
+      "folds": [
+        "T01",
+        "T28",
+        "T32",
+        "T40"
+      ],
+      "methods": [],
+      "parent": "W+E",
+      "revision": {
+        "operator": "876b8ec54ce8414a0c0832d3c0293d3f03b70463f78a412b4ddc94bc2d973e79",
+        "runner": "39a3805634051080e54c401fb6e0f44e6921b40543b92cd18f551e8bf0fb3a5a",
+        "worker": "35be545fbc87975392c378b0049fe2be32baeeaa615c7a5785675ea7bfba55d4"
+      },
+      "search": "T24",
+      "source": {
+        "T01": {
+          "coordinates": "44bf403fa58cdee75378534bfd7efb14d0e9c7df95878bbef42a2556810bd7b8",
+          "dice": 0.2679160895702495,
+          "head": "379f04710e65101a966f396126f79f75e93f4bf591ca55ccdb39198bca6f4a14",
+          "parent": "c02b82d5191b121eadeaa4f9579003a500e3885e57393f2b43c283e4d519fdb7"
+        },
+        "T28": {
+          "coordinates": "a1aa5a90cacf3052ee2fc7535e7b0871f546852fadec6fe2c7b9dcb484266441",
+          "dice": 0.4535888184648678,
+          "head": "cef2ede03b0f81bf5ca953a7f7e8e29174f577950beb1439505083c5a6c885eb",
+          "parent": "e8acab1db35ce7e94c9fbf1b9ec0d8452b7ec328b98f10bd2a489630f46fbf4b"
+        },
+        "T32": {
+          "coordinates": "4cd9ebe3f33e4089c10afdff8bfa389072c376ed2f7f4c3823aeb0b85e11d453",
+          "dice": 0.3087555473496266,
+          "head": "dd1992cc66b425b70ff43708c5333fd777f949fc7efd27f77bc27145927b7df4",
+          "parent": "ce665b5efecdf015510b5b19e42a4f469a17f1a3c90c478490c6c02d9a2ebdba"
+        },
+        "T40": {
+          "coordinates": "0486d1e4877f9cf019b45894df4633d5fb0185d3086d3ae090b9fcab79e322c7",
+          "dice": 0.3751099425791261,
+          "head": "d93d65cfb7f17aee1d1c2c074911ae7c15d65dcd0a0303d17e127ea4c7184ef8",
+          "parent": "05ee866495ebe672088c4bd395d283bf6dc0a3a2b8afd0af29c73931056791c3"
+        }
+      },
+      "trigger": []
+    },
+    {
+      "alternatives": [
+        "Native benefit without robustness",
+        "Edited-input benefit only",
+        "No advantage over global scaling"
+      ],
+      "backend": "builtin",
+      "check": "Greater native faint reach and a smaller half-contrast penalty than global scaling",
+      "evidence": "5ad18be4bfd5101286e48fd2d098aebce1322351d04a94bd8579bab2e6bb43cc",
+      "family": "B",
+      "folds": [
+        "T01",
+        "T24",
+        "T32",
+        "T40"
+      ],
+      "methods": [],
+      "parent": "W+E",
+      "revision": {
+        "operator": "876b8ec54ce8414a0c0832d3c0293d3f03b70463f78a412b4ddc94bc2d973e79",
+        "runner": "39a3805634051080e54c401fb6e0f44e6921b40543b92cd18f551e8bf0fb3a5a",
+        "worker": "35be545fbc87975392c378b0049fe2be32baeeaa615c7a5785675ea7bfba55d4"
+      },
+      "search": "T28",
+      "source": {
+        "T01": {
+          "coordinates": "62b5899af8e7c90d277f2a2287cfafae8bb67c3ea05c662daf828d97af59c0ec",
+          "dice": 0.26263616922047384,
+          "head": "cf6ec9a62db5beb99ba7893c54d9d9004f2ab11d146fdc348196654162790c67",
+          "parent": "9ffd7c9e3dd483c0a19b969a98bbc2174b0ae4a759ac39ce5d69b766f8848363"
+        },
+        "T24": {
+          "coordinates": "a1aa5a90cacf3052ee2fc7535e7b0871f546852fadec6fe2c7b9dcb484266441",
+          "dice": 0.5397396963123644,
+          "head": "cef2ede03b0f81bf5ca953a7f7e8e29174f577950beb1439505083c5a6c885eb",
+          "parent": "9e3aa73c42d6597323b458a792a53c08cda3588b242c4f3fb925570819abf99d"
+        },
+        "T32": {
+          "coordinates": "d59b49f48ebe9c84df9f95a9e3caa9618ace0c71fc82869606e893af4e3ed12f",
+          "dice": 0.2786043558554736,
+          "head": "2571fe68f32b032c63b01bed62b5059d23bd3630cbd159e2c26ddb073d970a85",
+          "parent": "894357e253e052fefbda807d5bec7c400d61be932dc22cae0e09bf41e590f092"
+        },
+        "T40": {
+          "coordinates": "2972f8cc4ac0fac4e4c153bda22bec180b9d0f9908c7e77a6d2a3a039efcd104",
+          "dice": 0.4102257046905159,
+          "head": "7bbc2abc3738400fd8f4b6f45dd519baa6835d038994634a7691ddacbf36b103",
+          "parent": "ce422073fe887978c8d559cb4caa642beaad5daea63994776172ca7831ec19f6"
+        }
+      },
+      "trigger": []
+    },
+    {
+      "alternatives": [
+        "Native benefit without robustness",
+        "Edited-input benefit only",
+        "No advantage over global scaling"
+      ],
+      "backend": "builtin",
+      "check": "Greater native faint reach and a smaller half-contrast penalty than global scaling",
+      "evidence": "064486e6fb97a21a08032b78a04f1eebf42e1b9a42730d991a074adae34b5b7e",
+      "family": "B",
+      "folds": [
+        "T01",
+        "T24",
+        "T28",
+        "T40"
+      ],
+      "methods": [],
+      "parent": "W+E",
+      "revision": {
+        "operator": "876b8ec54ce8414a0c0832d3c0293d3f03b70463f78a412b4ddc94bc2d973e79",
+        "runner": "39a3805634051080e54c401fb6e0f44e6921b40543b92cd18f551e8bf0fb3a5a",
+        "worker": "35be545fbc87975392c378b0049fe2be32baeeaa615c7a5785675ea7bfba55d4"
+      },
+      "search": "T32",
+      "source": {
+        "T01": {
+          "coordinates": "25e748f008363157e40fd2aaedd629403eb797019ef24320608fb2bdc0cd31b2",
+          "dice": 0.24004905849485636,
+          "head": "66a574345c604ec4a71b4e1e04937f515133fd6e5328224005ea41c85b619fe8",
+          "parent": "dee9c018b924aadc5d179773439863e50cdd72794028979f293d2f7001c915d8"
+        },
+        "T24": {
+          "coordinates": "4cd9ebe3f33e4089c10afdff8bfa389072c376ed2f7f4c3823aeb0b85e11d453",
+          "dice": 0.5542318135778315,
+          "head": "dd1992cc66b425b70ff43708c5333fd777f949fc7efd27f77bc27145927b7df4",
+          "parent": "5a4766db1cefa80e4ed72049fafc5ce99cabefba76049b4ffb87ed288463e523"
+        },
+        "T28": {
+          "coordinates": "d59b49f48ebe9c84df9f95a9e3caa9618ace0c71fc82869606e893af4e3ed12f",
+          "dice": 0.49524186190124303,
+          "head": "2571fe68f32b032c63b01bed62b5059d23bd3630cbd159e2c26ddb073d970a85",
+          "parent": "3e6bca433e96d1a928c48f3caebf33287d55163a003f1d8cac8cef43d7c74654"
+        },
+        "T40": {
+          "coordinates": "377b4ab4ea95fad9ed2cb3fdc8fdd6d06b6d3ecd05ff7d9fbf4d7027550d06a6",
+          "dice": 0.35090652302542963,
+          "head": "3a00a2a9c55734964ce5d4bc6bd96762a9df535df4f428cf897d85a4c438b1a0",
+          "parent": "ef67dd9fef03b3a541ee9ea740b9c7cfe797e809d0177f6d88b6e502974c09b0"
+        }
+      },
+      "trigger": []
+    },
+    {
+      "alternatives": [
+        "Native benefit without robustness",
+        "Edited-input benefit only",
+        "No advantage over global scaling"
+      ],
+      "backend": "builtin",
+      "check": "Greater native faint reach and a smaller half-contrast penalty than global scaling",
+      "evidence": "73bf10ea5af5644130e1b6077291c3d385e7b7743a16bbb28449b9487779f554",
+      "family": "B",
+      "folds": [
+        "T01",
+        "T24",
+        "T28",
+        "T32"
+      ],
+      "methods": [
+        "B-local+E",
+        "B-global+E"
+      ],
+      "parent": "W+E",
+      "revision": {
+        "operator": "876b8ec54ce8414a0c0832d3c0293d3f03b70463f78a412b4ddc94bc2d973e79",
+        "runner": "39a3805634051080e54c401fb6e0f44e6921b40543b92cd18f551e8bf0fb3a5a",
+        "worker": "35be545fbc87975392c378b0049fe2be32baeeaa615c7a5785675ea7bfba55d4"
+      },
+      "search": "T40",
+      "source": {
+        "T01": {
+          "coordinates": "5a6feba1258f8e872907aa23f38aa70621e3d9aa3d806236f68dbcdd68c6c32f",
+          "dice": 0.2661161208849397,
+          "head": "80f1fd7a060b84e43b3635f556cc9f2d5666c0c08211c3067396d62ba2d74a9a",
+          "parent": "9c3adf862c99289ad56c6480eea4e62f162605f89ecbe8b7c1dd974724991da5"
+        },
+        "T24": {
+          "coordinates": "0486d1e4877f9cf019b45894df4633d5fb0185d3086d3ae090b9fcab79e322c7",
+          "dice": 0.55043043320771,
+          "head": "d93d65cfb7f17aee1d1c2c074911ae7c15d65dcd0a0303d17e127ea4c7184ef8",
+          "parent": "c8d589271cb088f70a2c10cfdad54c1266a22ba47378bb61131d154a95e80788"
+        },
+        "T28": {
+          "coordinates": "2972f8cc4ac0fac4e4c153bda22bec180b9d0f9908c7e77a6d2a3a039efcd104",
+          "dice": 0.3922576786892898,
+          "head": "7bbc2abc3738400fd8f4b6f45dd519baa6835d038994634a7691ddacbf36b103",
+          "parent": "a79b9b17b5dfd716cf8b547bf7fbb317c60697a7de0433a9e966946289f38243"
+        },
+        "T32": {
+          "coordinates": "377b4ab4ea95fad9ed2cb3fdc8fdd6d06b6d3ecd05ff7d9fbf4d7027550d06a6",
+          "dice": 0.2796432048976669,
+          "head": "3a00a2a9c55734964ce5d4bc6bd96762a9df535df4f428cf897d85a4c438b1a0",
+          "parent": "19322281c5175be1b94b57bfa70929bfdca75b06bcc3d46a268e6c411053d113"
+        }
+      },
+      "trigger": [
+        "T24",
+        "T28"
+      ]
+    }
+  ],
+  "W-brightness.json": [
+    {
+      "alternatives": [
+        "Native benefit without robustness",
+        "Edited-input benefit only",
+        "No advantage over global scaling"
+      ],
+      "backend": "builtin",
+      "check": "Greater native faint reach and a smaller half-contrast penalty than global scaling",
+      "evidence": "0ef30174dc39ac4ffc44c110c4f10b7db55e982591d8d2c89cf405693859f0b1",
+      "family": "B",
+      "folds": [
+        "T24",
+        "T28",
+        "T32",
+        "T40"
+      ],
+      "methods": [
+        "B-local",
+        "B-global"
+      ],
+      "parent": "W",
+      "search": "T01",
+      "source": {
+        "T24": {
+          "coordinates": "44bf403fa58cdee75378534bfd7efb14d0e9c7df95878bbef42a2556810bd7b8",
+          "dice": 0.2446459665472143,
+          "head": "7711daaa737b3326ad69b5409dd03659a8ae4f8dd5adbfa319a3747ab0aa8738",
+          "parent": "a6c8b48ca02f9f2287ce52ee9e61f073b0263cd4e0af6591b7eecabb226410d6"
+        },
+        "T28": {
+          "coordinates": "62b5899af8e7c90d277f2a2287cfafae8bb67c3ea05c662daf828d97af59c0ec",
+          "dice": 0.1693035582589811,
+          "head": "da4b5de0f6dcbebe1aad18c9810e50f1f39cad858933beb6e86acb6341742dd0",
+          "parent": "58df10b02390e3bb1f383c56e09f55c35b0b1f6ec35d3641a3499ca63807465a"
+        },
+        "T32": {
+          "coordinates": "25e748f008363157e40fd2aaedd629403eb797019ef24320608fb2bdc0cd31b2",
+          "dice": 0.06953461915773412,
+          "head": "bde0455c014925e46bd6c2e6fdef2959f5fea6d70ead5e7d80584a28a7c79d07",
+          "parent": "37efe915721370efdde410df4ea296e888f17fd05418da1c85794286b98740be"
+        },
+        "T40": {
+          "coordinates": "5a6feba1258f8e872907aa23f38aa70621e3d9aa3d806236f68dbcdd68c6c32f",
+          "dice": 0.198549697522268,
+          "head": "a9bbaa577f4c1b414275e17580dc0f314642e63b0589e54c03ae9262c7f02b6f",
+          "parent": "6963f38f2ded79992d9edb27b09f08befd17c6a482de6f9b8ed1bedcfc41110e"
+        }
+      },
+      "trigger": [
+        "T32",
+        "T40"
+      ]
+    },
+    {
+      "alternatives": [
+        "Native benefit without robustness",
+        "Edited-input benefit only",
+        "No advantage over global scaling"
+      ],
+      "backend": "builtin",
+      "check": "Greater native faint reach and a smaller half-contrast penalty than global scaling",
+      "evidence": "7d2d44460d4f915bf930e1fa4c41a8a55a5d4c895d6d5f4889fd1468497ab119",
+      "family": "B",
+      "folds": [
+        "T01",
+        "T28",
+        "T32",
+        "T40"
+      ],
+      "methods": [
+        "B-local",
+        "B-global"
+      ],
+      "parent": "W",
+      "search": "T24",
+      "source": {
+        "T01": {
+          "coordinates": "44bf403fa58cdee75378534bfd7efb14d0e9c7df95878bbef42a2556810bd7b8",
+          "dice": 0.045759993031003025,
+          "head": "7711daaa737b3326ad69b5409dd03659a8ae4f8dd5adbfa319a3747ab0aa8738",
+          "parent": "d3ef0f9d1c0174915ccd0aebb80a2d69a591f9d3de7c1777aefa6b1ac2db9acb"
+        },
+        "T28": {
+          "coordinates": "a1aa5a90cacf3052ee2fc7535e7b0871f546852fadec6fe2c7b9dcb484266441",
+          "dice": 0.17301156080826507,
+          "head": "5f98d13004e48c7c4ee0f060115e6ab9a74a9820e711c10dcdb1067ca3419102",
+          "parent": "70c61c727a3bac2b875e3998356278d918978f60a86d0cd0998a5193d61a37a6"
+        },
+        "T32": {
+          "coordinates": "4cd9ebe3f33e4089c10afdff8bfa389072c376ed2f7f4c3823aeb0b85e11d453",
+          "dice": 0.07759287431055253,
+          "head": "b9c28ec8eb8a8f35be9c3eddfea99dfda2722af78cd749b1c21bf2f5240943a9",
+          "parent": "a6404cbb6169373cd7855a8ddb4d97569eafdb414eb177cfa4a15122d7eac618"
+        },
+        "T40": {
+          "coordinates": "0486d1e4877f9cf019b45894df4633d5fb0185d3086d3ae090b9fcab79e322c7",
+          "dice": 0.21487688605258376,
+          "head": "65c84d9ec33a3daebde53dde10d360a0a764db3ff655f592e2c279abca2f176e",
+          "parent": "42d9302706a66cc58d76fc2289b029db7b8555e4f4a20d62da88b6ce3538ac1f"
+        }
+      },
+      "trigger": [
+        "T01",
+        "T32"
+      ]
+    },
+    {
+      "alternatives": [
+        "Native benefit without robustness",
+        "Edited-input benefit only",
+        "No advantage over global scaling"
+      ],
+      "backend": "builtin",
+      "check": "Greater native faint reach and a smaller half-contrast penalty than global scaling",
+      "evidence": "5ad18be4bfd5101286e48fd2d098aebce1322351d04a94bd8579bab2e6bb43cc",
+      "family": "B",
+      "folds": [
+        "T01",
+        "T24",
+        "T32",
+        "T40"
+      ],
+      "methods": [
+        "B-local",
+        "B-global"
+      ],
+      "parent": "W",
+      "search": "T28",
+      "source": {
+        "T01": {
+          "coordinates": "62b5899af8e7c90d277f2a2287cfafae8bb67c3ea05c662daf828d97af59c0ec",
+          "dice": 0.05349357255070014,
+          "head": "da4b5de0f6dcbebe1aad18c9810e50f1f39cad858933beb6e86acb6341742dd0",
+          "parent": "768d07ddcee6e460c85bc095ff324d53d84be0d18933de12da0ef75a7c2c7ed4"
+        },
+        "T24": {
+          "coordinates": "a1aa5a90cacf3052ee2fc7535e7b0871f546852fadec6fe2c7b9dcb484266441",
+          "dice": 0.300596471047223,
+          "head": "5f98d13004e48c7c4ee0f060115e6ab9a74a9820e711c10dcdb1067ca3419102",
+          "parent": "a3550a2548517a20ae8e4f663e262afa5acfe0fba41a6903bc1bf190dc8740b9"
+        },
+        "T32": {
+          "coordinates": "d59b49f48ebe9c84df9f95a9e3caa9618ace0c71fc82869606e893af4e3ed12f",
+          "dice": 0.08427067968060262,
+          "head": "847e1df74d5e3a4e4a877e164bbe7e45f6db075296f16eefddd5d53a70945ee7",
+          "parent": "64eb42c2a95e4a45d9310017ce7894c43146982165f617ccba54cd7bf8145072"
+        },
+        "T40": {
+          "coordinates": "2972f8cc4ac0fac4e4c153bda22bec180b9d0f9908c7e77a6d2a3a039efcd104",
+          "dice": 0.23629942989047276,
+          "head": "077b58a8810a0efbea71cf9f840ac3384af42ec581d3d008d54e16ab5f120cb6",
+          "parent": "0fc34745a62003eef74be0c66fb158b403d3580f3c5d91c807ded12c85e760ac"
+        }
+      },
+      "trigger": [
+        "T32",
+        "T40"
+      ]
+    },
+    {
+      "alternatives": [
+        "Native benefit without robustness",
+        "Edited-input benefit only",
+        "No advantage over global scaling"
+      ],
+      "backend": "builtin",
+      "check": "Greater native faint reach and a smaller half-contrast penalty than global scaling",
+      "evidence": "064486e6fb97a21a08032b78a04f1eebf42e1b9a42730d991a074adae34b5b7e",
+      "family": "B",
+      "folds": [
+        "T01",
+        "T24",
+        "T28",
+        "T40"
+      ],
+      "methods": [
+        "B-local",
+        "B-global"
+      ],
+      "parent": "W",
+      "search": "T32",
+      "source": {
+        "T01": {
+          "coordinates": "25e748f008363157e40fd2aaedd629403eb797019ef24320608fb2bdc0cd31b2",
+          "dice": 0.044205249707131924,
+          "head": "bde0455c014925e46bd6c2e6fdef2959f5fea6d70ead5e7d80584a28a7c79d07",
+          "parent": "9f038d0671dac60e53fdf935a4ed3e6b93b1fa243dab344e491f65209268e9e9"
+        },
+        "T24": {
+          "coordinates": "4cd9ebe3f33e4089c10afdff8bfa389072c376ed2f7f4c3823aeb0b85e11d453",
+          "dice": 0.28535068437408995,
+          "head": "b9c28ec8eb8a8f35be9c3eddfea99dfda2722af78cd749b1c21bf2f5240943a9",
+          "parent": "b3bfcdf80f20f4387174e473f4b4075762a1576100f60ccd0e86c09273959500"
+        },
+        "T28": {
+          "coordinates": "d59b49f48ebe9c84df9f95a9e3caa9618ace0c71fc82869606e893af4e3ed12f",
+          "dice": 0.17036434951636042,
+          "head": "847e1df74d5e3a4e4a877e164bbe7e45f6db075296f16eefddd5d53a70945ee7",
+          "parent": "8d82802576c89bf1ea1c6ba4ebe7c8557951f4ba27f02299301c87bf214e4928"
+        },
+        "T40": {
+          "coordinates": "377b4ab4ea95fad9ed2cb3fdc8fdd6d06b6d3ecd05ff7d9fbf4d7027550d06a6",
+          "dice": 0.23034921930396118,
+          "head": "9f11ba5bbbe55feff45aada97c75c199b12076e9c1b5bd597182b135516a6ee0",
+          "parent": "68ed1eaf6ef304cb7742f6f8a26caa9b55b136730fc86f582eb06149cfa61c3f"
+        }
+      },
+      "trigger": [
+        "T01",
+        "T28",
+        "T40"
+      ]
+    },
+    {
+      "alternatives": [
+        "Native benefit without robustness",
+        "Edited-input benefit only",
+        "No advantage over global scaling"
+      ],
+      "backend": "builtin",
+      "check": "Greater native faint reach and a smaller half-contrast penalty than global scaling",
+      "evidence": "73bf10ea5af5644130e1b6077291c3d385e7b7743a16bbb28449b9487779f554",
+      "family": "B",
+      "folds": [
+        "T01",
+        "T24",
+        "T28",
+        "T32"
+      ],
+      "methods": [
+        "B-local",
+        "B-global"
+      ],
+      "parent": "W",
+      "search": "T40",
+      "source": {
+        "T01": {
+          "coordinates": "5a6feba1258f8e872907aa23f38aa70621e3d9aa3d806236f68dbcdd68c6c32f",
+          "dice": 0.042229167556603116,
+          "head": "a9bbaa577f4c1b414275e17580dc0f314642e63b0589e54c03ae9262c7f02b6f",
+          "parent": "9c032f6ee65d2635a344114a13a0c5130b5b9f3f4ec7ea127a04f8f2a292d0ed"
+        },
+        "T24": {
+          "coordinates": "0486d1e4877f9cf019b45894df4633d5fb0185d3086d3ae090b9fcab79e322c7",
+          "dice": 0.2448775709138171,
+          "head": "65c84d9ec33a3daebde53dde10d360a0a764db3ff655f592e2c279abca2f176e",
+          "parent": "24e0f5208509898ffa16438217235f01c380708da2d62681870d1e112cb5f3c7"
+        },
+        "T28": {
+          "coordinates": "2972f8cc4ac0fac4e4c153bda22bec180b9d0f9908c7e77a6d2a3a039efcd104",
+          "dice": 0.1769893434832186,
+          "head": "077b58a8810a0efbea71cf9f840ac3384af42ec581d3d008d54e16ab5f120cb6",
+          "parent": "5b92f5de50666bf00511d6e71e4458e71706afd9b1af446469602ac7c66152f4"
+        },
+        "T32": {
+          "coordinates": "377b4ab4ea95fad9ed2cb3fdc8fdd6d06b6d3ecd05ff7d9fbf4d7027550d06a6",
+          "dice": 0.0817842059097982,
+          "head": "9f11ba5bbbe55feff45aada97c75c199b12076e9c1b5bd597182b135516a6ee0",
+          "parent": "ba698dc648534b2abca1e99b8b26d513397e657e6077081d83aac31943ef42cc"
+        }
+      },
+      "trigger": [
+        "T01",
+        "T32"
+      ]
+    }
+  ]
+}

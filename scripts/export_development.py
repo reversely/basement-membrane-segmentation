@@ -38,7 +38,8 @@ def export(run_id):
         ledger.close()
     for name,pattern in [('controls','T*.json'),('mechanisms','T*.json'),('sampling','T*.json'),
                          ('smoothing','*/*/comparison.json'), ('repeats','T*.json'),
-                         ('confirmation','*.json'),('losses','*/results.json')]:
+                         ('confirmation','*.json'),('losses','*/results.json'),
+                         ('trials','*-brightness.json'),('contrast','*/*/results.json')]:
         data = {p.relative_to(root/name).as_posix():json.loads(p.read_text())
                 for p in sorted((root/name).glob(pattern))}
         if data:
