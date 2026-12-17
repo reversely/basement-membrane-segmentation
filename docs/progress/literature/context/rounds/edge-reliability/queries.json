@@ -1,0 +1,47 @@
+[
+  {
+    "id": "crop-distance-errors",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Medical image segmentation studies that measure prediction error against labels at the same pixels as their distance from patch centers and borders changes during sliding window inference",
+      "limit": 11,
+      "sources": ["pubmed", "arxiv", "biorxiv", "medrxiv"]
+    }
+  },
+  {
+    "id": "tiling-adverse-effects",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Systematic evaluation of image tiling adverse effects on semantic segmentation comparing whole image predictions with overlapping tiles, crop sizes and aggregation strategies",
+      "limit": 11,
+      "sources": ["pubmed", "arxiv", "biorxiv", "medrxiv"]
+    }
+  },
+  {
+    "id": "halo-equivalence",
+    "tool": "search_by_title",
+    "arguments": {
+      "query": "Exact Tile-Based Segmentation Inference",
+      "limit": 5,
+      "sources": ["pubmed", "arxiv", "biorxiv", "medrxiv"]
+    }
+  },
+  {
+    "id": "transformer-crop-position",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Do absolute positional embeddings cause spatial artifacts in self-supervised vision transformer patch features for dense prediction when crop position shifts by whole tokens?",
+      "limit": 11,
+      "sources": ["pubmed", "arxiv", "biorxiv", "medrxiv"]
+    }
+  },
+  {
+    "id": "boundary-attenuation",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Does averaging disagreeing segmentation predictions smooth away fine image boundaries? Studies comparing uncertainty, boundary localization error and overlap accuracy under test time ensembling of medical segmentation maps",
+      "limit": 12,
+      "sources": ["pubmed", "arxiv", "biorxiv", "medrxiv"]
+    }
+  }
+]

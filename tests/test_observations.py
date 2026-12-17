@@ -35,3 +35,19 @@ def test_discontinuity_registration_uses_existing_complete_folds():
     for axis,n in enumerate(grid['shape']):
         assert grid['periods'][axis]*grid['core']+max(grid['phases'])<n
         assert (grid['periods'][axis]+1)*grid['core']<=n<(grid['periods'][axis]+2)*grid['core']
+
+
+def test_published_jumps_reconstruct_the_four_region_measurement():
+    path = EXPERIMENTS/'moving-seam'
+    plan,record = read(path/'registration.json'),read(path/'results.json')
+    design = plan['design']
+    comparison = read(ROOT/'artifacts'/'reports'/design['study']/'grid-interventions.json')[design['comparison']]
+    result = record['results']
+    assert digest(plan)==record['registration'] and digest(result)==record['result_digest']
+    assert result==discontinuity.summarize(plan['inputs'],result['profiles'],comparison)
+    assert {r['decision'] for r in result['fields'].values()}=={'partly redistributed'}
+    assert result['changes']['old']['pattern']=='recurring decrease'
+    assert result['changes']['added']['pattern']=='recurring increase'
+    assert result['changes']['total']['pattern']=='recurring decrease'
+    assert result['pairs_per_phase']=={'y':16384,'x':16384}
+    assert set(r['field'] for r in record['field_costs'])==set(result['fields'])

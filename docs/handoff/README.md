@@ -3,7 +3,9 @@
 [Research map](../progress/research-map.md) · [Reviewed literature](../progress/literature/README.md) · [Field results](../../artifacts/reports/overlap01/report.md)
 
 The fixed overlap comparison reached 43.59% mean Dice, up from 41.04% on
-the same groups. New training is paused for review. The Windows entry point
+the same groups. The [seam measurement](../progress/experiments/moving-seam/README.md)
+has led to a [second context review](../progress/literature/context/rounds/edge-reliability/README.md).
+The Windows entry point
 is `.\nomad.cmd desk --open`. It attaches a single psmux workspace.
 
 **Start with the [research API walkthrough](../RESEARCH_API.md)** to see

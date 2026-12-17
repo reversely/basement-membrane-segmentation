@@ -1,0 +1,65 @@
+{
+  "area": "context",
+  "thread": "overlap",
+  "round": "edge-reliability",
+  "created": "2026-12-17T04:25:30.016982+00:00",
+  "scope": "Retrospective literature review. No implementation, training or authorization.",
+  "question": "Why does more context improve overlap while some traces leave the marked course?",
+  "method": "G · Overlap",
+  "prediction": "Averaging predictions from overlapping cores should reduce errors where cores meet.",
+  "decision": "Keep the mask improvement. Reject the explanation that it came from better seam routing. Interior Dice improved about as much as seam Dice, and seam route preference fell.",
+  "next_question": "Distinguish the benefit of additional views from the effect of weighting those views. Preserve the field losses and review targets as counterexamples.",
+  "observation": {
+    "id": "moving-seam",
+    "registration": "112834aefcdcada45cdb709fdeaf64efe59a311c35e552e155fa57d4e18a4316",
+    "result": "5656a9ff75ec0baf5d134aabe40c531e34eb1b64c04788e11a949405f7b36071",
+    "prediction": "If equal averaging repairs true stitching jumps, excess score gradients at old core boundaries should fall without an offsetting rise at the new half-stride boundaries.",
+    "reject": "If the old jump excess is absent, does not fall, or shifts to the new boundaries, withhold the seam-repair explanation. If jumps fall while route preference worsens, keep that disagreement visible.",
+    "observed": {
+      "parent": {
+        "reference": 0.20479576000070665,
+        "old": 2.9808152809813087,
+        "added": -0.007041791405451164,
+        "total": 2.9737734895758576
+      },
+      "overlap": {
+        "reference": 0.17658098894030227,
+        "old": 1.2889399968922763,
+        "added": 1.298940053587969,
+        "total": 2.587880050480245
+      },
+      "clean": {
+        "reference": 7.601474943615141,
+        "old": 0.016859508696056125,
+        "added": 0.031607128324962375,
+        "total": 0.0484666370210185
+      },
+      "delta": {
+        "old": -1.6918752840890323,
+        "added": 1.3059818449934202,
+        "total": -0.3858934390956126
+      },
+      "decision": "partly redistributed",
+      "removed": 0.12976557913651038
+    }
+  },
+  "prior_queries": [
+    "em-context",
+    "patch-blending",
+    "window-control",
+    "thin-routes"
+  ],
+  "prior_proposals": [
+    "moving-seam",
+    "core-weighting"
+  ],
+  "max_searches": 5,
+  "max_hits": 50,
+  "instructions": [
+    "Inspect the prior area review, related thread and original phase before registering a question.",
+    "Use only public scientific terms and Valency paper sources. Do not transmit local records or identifiers.",
+    "State what the new control can separate. Check adverse evidence, duplicate works and transfer limits.",
+    "Screen every distinct source ID. Record evidence level and what would falsify a proposed explanation.",
+    "Return a scoped review even if no new method is supported. Do not issue numeric jobs."
+  ]
+}

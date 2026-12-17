@@ -56,6 +56,12 @@ The Windows launcher now uses the installed psmux client. Overview shows the cur
 
 The operator can leave a finite command in the repository’s psmux session and continue reading evidence. The new Jobs window keeps the command scope, progress, elapsed time and exit status visible when a short-lived job pane closes. The dashboard reads the same status records. Raw arguments and output remain local.
 
+### Overlap redistributed a discontinuity in all eight images
+
+2026-12-16 · 23:24 ET · Diagnosis · [Full entry](../research-journal.md#2026-12-16--2324-et--overlap-redistributed-a-discontinuity-in-all-eight-images)
+
+Across the four development regions the excess jump at each original core edge fell from 2.981 to 1.289 logits. At the new join 112 pixels away it rose from −0.007 to 1.299. Their sum fell from 2.974 to 2.588, a 12.98% reduction. The same partial redistribution occurred in all eight fields and in both axis averages. This is a change in score continuity. It contributes no new Dice result.
+
 ## Related questions
 
 - [Local brightness on native features](brightness.md)

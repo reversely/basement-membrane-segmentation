@@ -34,13 +34,17 @@ Distinguish the benefit of additional views from the effect of weighting those v
 
 [Screened literature and proposals](../literature/context/README.md) · [Screening decisions](../literature/context/screening.json)
 
-**Check existing maps** · [Check whether the seam moves when cores overlap](../literature/agenda.md#moving-seam)
+**Measured** · [Check whether the seam moves when cores overlap](../literature/agenda.md#moving-seam)
 
-Verify the first-draw map identities, common score units and complete periods. Freeze the axis and phase comparisons before reading pixel differences.
+The old jump fell and a new jump appeared halfway between the original joins. Their combined excess declined 12.98%. Every validation field showed partial redistribution. The simple seam-repair explanation failed.
 
 **Requires evidence** · [Test the reliability of central versus peripheral core predictions](../literature/agenda.md#core-weighting)
 
 Establish a location-dependent effect first. Register weighting and the matched reversal in a future protocol. Phase 5 G specifies uniform averaging.
+
+**Requires evidence** · [Compare central and peripheral predictions before blending](../literature/agenda.md#unblended-core-errors)
+
+Prospectively approve a diagnostic that projects stored token crops. Freeze the contributor pairs, original parent thresholds, field-edge strata, fold assignments, costs and evaluator access first. Neither the prior gradient measurement nor this proposal authorizes weighted inference.
 
 ## Worklog
 
@@ -98,8 +102,27 @@ The browser now groups journal entries by question while preserving their time o
 
 The three area reviews yielded 223 hits across 21 Valency searches, 167 distinct source IDs and 31 distinct retained IDs. One topology paper was selected for two questions. It counts as two readings and one source. Each of the 21 original response digests matched before adding the first author and the reported date and precision. No query was repeated. The evidence is at abstract level.
 
+### Freeze the moving-seam test before measuring the maps
+
+2026-12-16 · 23:23 ET · Registration · [Full entry](../research-journal.md#2026-12-16--2323-et--freeze-the-moving-seam-test-before-measuring-the-maps)
+
+Commit 3183043 froze the first context proposal, its input digests, measurement code and competing interpretations. The question came from the discrepancy between better masks and worse seam route preference. The preceding Dice and route measurements were already known. The logit discontinuities were unmeasured at registration.
+
+### Overlap redistributed a discontinuity in all eight images
+
+2026-12-16 · 23:24 ET · Diagnosis · [Full entry](../research-journal.md#2026-12-16--2324-et--overlap-redistributed-a-discontinuity-in-all-eight-images)
+
+Across the four development regions the excess jump at each original core edge fell from 2.981 to 1.289 logits. At the new join 112 pixels away it rose from −0.007 to 1.299. Their sum fell from 2.974 to 2.588, a 12.98% reduction. The same partial redistribution occurred in all eight fields and in both axis averages. This is a change in score continuity. It contributes no new Dice result.
+
+### Check which prediction is right before changing the blend
+
+2026-12-16 · 23:32 ET · Review · [Full entry](../research-journal.md#2026-12-16--2332-et--check-which-prediction-is-right-before-changing-the-blend)
+
+The fourteen reference phases lost 13.78% of their average jump. This comparison was made after registration. The 12.98% reduction in the sum of both seam excesses therefore offers little support for attributing the whole improvement to seam repair. A single-pixel comparison of the contributing views can test whether predictions nearer a core center agree more often with the drawing.
+
 ## Related questions
 
+- [Did overlap move the seam?](moving-seam.md)
 - [Patch origin and seam errors](grid.md)
 - [Frozen features and local context](encoder.md)
 - [Finding faint stretches for review](retrieval.md)

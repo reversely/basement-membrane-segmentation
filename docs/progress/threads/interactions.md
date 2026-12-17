@@ -52,6 +52,12 @@ One existing development search contains all six matched arms. With T40 excluded
 
 The operator can leave a finite command in the repository’s psmux session and continue reading evidence. The new Jobs window keeps the command scope, progress, elapsed time and exit status visible when a short-lived job pane closes. The dashboard reads the same status records. Raw arguments and output remain local.
 
+### Check which prediction is right before changing the blend
+
+2026-12-16 · 23:32 ET · Review · [Full entry](../research-journal.md#2026-12-16--2332-et--check-which-prediction-is-right-before-changing-the-blend)
+
+The fourteen reference phases lost 13.78% of their average jump. This comparison was made after registration. The 12.98% reduction in the sum of both seam excesses therefore offers little support for attributing the whole improvement to seam repair. A single-pixel comparison of the contributing views can test whether predictions nearer a core center agree more often with the drawing.
+
 ## Related questions
 
 - [Overlapping encoder tiles](overlap.md)

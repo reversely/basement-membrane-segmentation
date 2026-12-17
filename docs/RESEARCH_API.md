@@ -72,7 +72,13 @@ hits, distinct source IDs, included IDs and readings across areas.
 `areas[].threads[].proposals` lists IDs in that area's
 `literature.proposals`. Each includes `stage`, `stage_label`, `reason`,
 `requires`, `depends_on` and `threads`. An ID in `sources` identifies a
-screened record in `literature.papers`. Where available, `first_available`
+screened record in `literature.papers`. The initial review and each
+extension have a separate entry in `literature.rounds`. A paper can have
+multiple `readings`, including disagreements about relevance.
+On completion, an observation moves from `literature.proposals` to
+`literature.completed`. Its `result_thread` contains the full
+`measurement`, grid, per-axis profiles, grouped outcomes and source hashes.
+Where available, `first_available`
 includes the date, precision and basis reported by Valency. `also_included`
 identifies another area that selected the same paper.
 

@@ -1,0 +1,96 @@
+{
+  "question": "Are the errors of an individual prediction lower when the same pixel lies closer to the center of an output core?",
+  "conclusion": "The near-halving of the original jump and the new jump at half stride are compatible with averaging a changing set of views. Even the ordinary control phases became smoother. A more accurate center remains unproven. Compare individual contributors on identical pixels before considering a weighting rule.",
+  "limitations": "Valency returned abstracts and metadata. None of these comparisons measured lung TEM segmentation with the current frozen encoder, token crop and halo. All eight papers below are new to these reviews. The proposed paired measurement has no observed result.",
+  "papers": [
+    {
+      "query":"tiling-adverse-effects",
+      "id":"32116512",
+      "url":"https://pubmed.ncbi.nlm.nih.gov/32116512/",
+      "evidence":"abstract",
+      "method":"Reina and colleagues examined tiling effects on brain tumor and satellite segmentation and compared two- and three-dimensional CNN approaches.",
+      "finding":"The authors observed task-relevant changes under tiling and reported a benefit from whole-image training for a 2D U-Net.",
+      "limits":"Training context and model dimensionality also varied. The abstract gives no center-versus-edge error estimate for a shared set of pixels."
+    },
+    {
+      "query":"halo-equivalence",
+      "id":"39015626",
+      "url":"https://pubmed.ncbi.nlm.nih.gov/39015626/",
+      "evidence":"abstract",
+      "method":"Possolo and Bajcsy validated an input halo set from the receptive field and an output stride that discards the halo, using U-Net and FC-DenseNet.",
+      "finding":"Their architecture-specific conditions allowed tiled inference to reproduce whole-image output. They quantified errors when the tiling constraints were violated.",
+      "limits":"The abstract supplies no numerical error for this setup. Crop-wide attention and positional embeddings invalidate any automatic transfer of the convolutional guarantee."
+    },
+    {
+      "query":"tiling-adverse-effects",
+      "id":"1805.12219v3",
+      "url":"https://arxiv.org/abs/1805.12219v3",
+      "evidence":"abstract",
+      "method":"Huang and colleagues increased input extent at inference and compared with conventional stitching on two remote sensing datasets using two segmentation CNNs.",
+      "finding":"They reported substantially lower inference time and modest gains in label accuracy.",
+      "limits":"Input extent and number of joins both changed. This result does not rank two contributors to one location in a microscopy image."
+    },
+    {
+      "query":"tiling-adverse-effects",
+      "id":"2306.00823v2",
+      "url":"https://arxiv.org/abs/2306.00823v2",
+      "evidence":"abstract",
+      "method":"Bullinger and colleagues describe replacing predictions with limited context by predictions from overlapping views, with explicit control of extent, stride and image boundary alignment.",
+      "finding":"The overall geospatial tiling system improved segmentation. Choosing a contributor directly is a precedent for studying position independently of a weighted average.",
+      "limits":"The pipeline also changes training augmentation and spatial extent. Its abstract does not isolate the contributor choice. The paired error test proposed here is new."
+    },
+    {
+      "query":"transformer-crop-position",
+      "id":"2401.02957v2",
+      "url":"https://arxiv.org/abs/2401.02957v2",
+      "evidence":"abstract",
+      "method":"Yang and colleagues studied grid artifacts in dense transformer features, including DINOv2, and estimated consistent features across views with a two-stage method.",
+      "finding":"They traced artifacts to positional embeddings and reported improved semantic and geometric prediction after denoising.",
+      "limits":"Their procedure uses further optimization and a learned block. A positional effect here can coexist with a context effect even at constant token phase."
+    },
+    {
+      "query":"transformer-crop-position",
+      "id":"2606.00124v1",
+      "url":"https://arxiv.org/abs/2606.00124v1",
+      "evidence":"abstract",
+      "method":"Mannes compared spatial organization in transformers with and without several positional encodings under disruptive shifts.",
+      "finding":"The preprint reports that positional references stabilized representations during content disruption.",
+      "limits":"Representation stability during perturbation is distinct from accuracy at a membrane. This cautions against inferring that all positional structure is detrimental."
+    },
+    {
+      "query":"transformer-crop-position",
+      "id":"2606.08132v1",
+      "url":"https://arxiv.org/abs/2606.08132v1",
+      "evidence":"abstract",
+      "method":"Ercan compared four aligned patch-grid phases against four generic shifts under matched inference cost in Cityscapes.",
+      "finding":"The preprint reports +0.31 mean IoU over its strongest generic comparator in the authors' units. Eight phases gave little additional change over four.",
+      "limits":"The present 112-pixel step equals eight complete 14-pixel tokens. It does not vary the patch phase. The reported magnitude is not a projected gain here."
+    },
+    {
+      "query":"boundary-attenuation",
+      "id":"31595105",
+      "url":"https://pubmed.ncbi.nlm.nih.gov/31595105/",
+      "evidence":"abstract",
+      "method":"Wang and colleagues compared test-time image transformations with a single prediction and repeated dropout for MRI segmentation at pixel and structure scales.",
+      "finding":"The authors found fewer overconfident errors and better segmentation with the multiple transformed views, providing a plausible advantage of repeated views without privileging a tile center.",
+      "limits":"The study samples transformations and noise under an acquisition model. Deterministic, overlapping crops do not supply the same uncertainty estimate."
+    }
+  ],
+  "proposals": [
+    {
+      "id":"unblended-core-errors",
+      "threads":["overlap","grid"],
+      "stage":"conditional",
+      "reason":"The old join weakened as a second one appeared. Equal averaging can suppress a change in score regardless of which contributor agrees with the drawing. This test removes averaging from the comparison.",
+      "requires":"Prospectively approve a diagnostic that projects stored token crops. Freeze the contributor pairs, original parent thresholds, field-edge strata, fold assignments, costs and evaluator access first. Neither the prior gradient measurement nor this proposal authorizes weighted inference.",
+      "depends_on":["moving-seam"],
+      "title":"Compare central and peripheral predictions before blending",
+      "prediction":"Within a fixed pixel and axis, the more central contributor should recover more painted pixels without adding predictions on unmarked pixels, or remove more unmarked predictions without sacrificing painted coverage. The pattern should persist away from reflected image edges.",
+      "control":"Use the same projected token features, native term, head and original training cutoff. Pair overlapping cores one stride apart along one axis at a time, holding the other origin fixed. Compare near-center and near-edge positions before any averaging. Analyze reflected support and missing contributors separately.",
+      "measure":"For each class report both directions of discordant threshold decisions and their denominators. Average matched comparisons within pixel and axis, then within field, region and the four development regions. Preserve axis and orientation reversals. Keep the original whole-field Dice, precision, recall and route comparisons alongside this diagnostic.",
+      "reject":"A reversal or tie on both class-specific comparisons gives no general central advantage. Opposing class effects are a trade-off. A gain restricted to reflected tiles implicates field-edge handling. Mixed directional effects or missing support preclude a general claim.",
+      "cost":"Subject to a new map-only reservation, project the cached token crops for eight first-draw fields in four folds. Zero refits and zero new encoder passes. Seal unblended contributor scores before the evaluator uses existing drawings. Charge projection, native feature calculation, storage and scoring.",
+      "sources":["2306.00823v2","39015626","32116512","2401.02957v2","2606.08132v1","31595105"]
+    }
+  ]
+}

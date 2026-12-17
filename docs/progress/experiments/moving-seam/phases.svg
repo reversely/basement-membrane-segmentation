@@ -1,0 +1,194 @@
+<svg viewBox="0 0 1100 640" width="1100" height="640" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="name desc">
+<title id="name">Do jumps coincide with the tile joins?</title>
+<desc id="desc">Mean absolute jumps across adjacent pixels at each token-aligned line. The two score profiles use the same scale. The clean image uses grayscale units.</desc>
+<rect width="100%" height="100%" rx="14" fill="white"/>
+<g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<text x="32.0" y="43" fill="#14283C" text-anchor="start" font-size="28" font-weight="650">Where the score jumps</text>
+<text x="32.0" y="71" fill="#4D6174" text-anchor="start" font-size="17" font-weight="400">Mean absolute difference between adjacent pixels at each position within a core</text>
+<rect x="743.00" y="31.00" width="16.00" height="16.00" fill="#356097"/>
+<text x="766.0" y="45" fill="#14283C" text-anchor="start" font-size="16" font-weight="600">Original grid</text>
+<rect x="904.00" y="31.00" width="16.00" height="16.00" fill="#087862"/>
+<text x="927.0" y="45" fill="#14283C" text-anchor="start" font-size="16" font-weight="600">Overlap</text>
+<text x="32.0" y="114" fill="#14283C" text-anchor="start" font-size="17" font-weight="650">Score jump  ·  logits</text>
+<rect x="90.00" y="149.00" width="61.00" height="225.00" fill="#EDF3F7"/>
+<text x="120.5" y="143" fill="#4D6174" text-anchor="middle" font-size="14" font-weight="600">Original join</text>
+<rect x="578.00" y="149.00" width="61.00" height="225.00" fill="#EDF3F7"/>
+<text x="608.5" y="143" fill="#4D6174" text-anchor="middle" font-size="14" font-weight="600">Added join</text>
+<rect x="90.00" y="374.00" width="976.00" height="1.00" fill="#D8E1E8"/>
+<text x="76.0" y="379.0" fill="#4D6174" text-anchor="end" font-size="13" font-weight="400">0.00</text>
+<rect x="90.00" y="265.00" width="976.00" height="1.00" fill="#D8E1E8"/>
+<text x="76.0" y="270.0" fill="#4D6174" text-anchor="end" font-size="13" font-weight="400">1.69</text>
+<rect x="90.00" y="156.00" width="976.00" height="1.00" fill="#D8E1E8"/>
+<text x="76.0" y="161.0" fill="#4D6174" text-anchor="end" font-size="13" font-weight="400">3.38</text>
+<g><title>parent, 0 px, 3.185611</title>
+<rect x="101.98" y="168.34" width="17.52" height="205.66" fill="#356097"/>
+</g>
+<g><title>overlap, 0 px, 1.465521</title>
+<rect x="121.50" y="279.39" width="17.52" height="94.61" fill="#087862"/>
+</g>
+<g><title>parent, 14 px, 0.205604</title>
+<rect x="162.98" y="360.73" width="17.52" height="13.27" fill="#356097"/>
+</g>
+<g><title>overlap, 14 px, 0.181947</title>
+<rect x="182.50" y="362.25" width="17.52" height="11.75" fill="#087862"/>
+</g>
+<g><title>parent, 28 px, 0.227544</title>
+<rect x="223.98" y="359.31" width="17.52" height="14.69" fill="#356097"/>
+</g>
+<g><title>overlap, 28 px, 0.182499</title>
+<rect x="243.50" y="362.22" width="17.52" height="11.78" fill="#087862"/>
+</g>
+<g><title>parent, 42 px, 0.189371</title>
+<rect x="284.98" y="361.77" width="17.52" height="12.23" fill="#356097"/>
+</g>
+<g><title>overlap, 42 px, 0.173411</title>
+<rect x="304.50" y="362.80" width="17.52" height="11.20" fill="#087862"/>
+</g>
+<g><title>parent, 56 px, 0.219869</title>
+<rect x="345.98" y="359.81" width="17.52" height="14.19" fill="#356097"/>
+</g>
+<g><title>overlap, 56 px, 0.176698</title>
+<rect x="365.50" y="362.59" width="17.52" height="11.41" fill="#087862"/>
+</g>
+<g><title>parent, 70 px, 0.199739</title>
+<rect x="406.98" y="361.11" width="17.52" height="12.89" fill="#356097"/>
+</g>
+<g><title>overlap, 70 px, 0.172304</title>
+<rect x="426.50" y="362.88" width="17.52" height="11.12" fill="#087862"/>
+</g>
+<g><title>parent, 84 px, 0.219710</title>
+<rect x="467.98" y="359.82" width="17.52" height="14.18" fill="#356097"/>
+</g>
+<g><title>overlap, 84 px, 0.177014</title>
+<rect x="487.50" y="362.57" width="17.52" height="11.43" fill="#087862"/>
+</g>
+<g><title>parent, 98 px, 0.190735</title>
+<rect x="528.98" y="361.69" width="17.52" height="12.31" fill="#356097"/>
+</g>
+<g><title>overlap, 98 px, 0.171786</title>
+<rect x="548.50" y="362.91" width="17.52" height="11.09" fill="#087862"/>
+</g>
+<g><title>parent, 112 px, 0.197754</title>
+<rect x="589.98" y="361.23" width="17.52" height="12.77" fill="#356097"/>
+</g>
+<g><title>overlap, 112 px, 1.475521</title>
+<rect x="609.50" y="278.74" width="17.52" height="95.26" fill="#087862"/>
+</g>
+<g><title>parent, 126 px, 0.202724</title>
+<rect x="650.98" y="360.91" width="17.52" height="13.09" fill="#356097"/>
+</g>
+<g><title>overlap, 126 px, 0.179730</title>
+<rect x="670.50" y="362.40" width="17.52" height="11.60" fill="#087862"/>
+</g>
+<g><title>parent, 140 px, 0.197101</title>
+<rect x="711.98" y="361.28" width="17.52" height="12.72" fill="#356097"/>
+</g>
+<g><title>overlap, 140 px, 0.179948</title>
+<rect x="731.50" y="362.38" width="17.52" height="11.62" fill="#087862"/>
+</g>
+<g><title>parent, 154 px, 0.193425</title>
+<rect x="772.98" y="361.51" width="17.52" height="12.49" fill="#356097"/>
+</g>
+<g><title>overlap, 154 px, 0.172242</title>
+<rect x="792.50" y="362.88" width="17.52" height="11.12" fill="#087862"/>
+</g>
+<g><title>parent, 168 px, 0.210419</title>
+<rect x="833.98" y="360.42" width="17.52" height="13.58" fill="#356097"/>
+</g>
+<g><title>overlap, 168 px, 0.176396</title>
+<rect x="853.50" y="362.61" width="17.52" height="11.39" fill="#087862"/>
+</g>
+<g><title>parent, 182 px, 0.190353</title>
+<rect x="894.98" y="361.71" width="17.52" height="12.29" fill="#356097"/>
+</g>
+<g><title>overlap, 182 px, 0.174999</title>
+<rect x="914.50" y="362.70" width="17.52" height="11.30" fill="#087862"/>
+</g>
+<g><title>parent, 196 px, 0.224289</title>
+<rect x="955.98" y="359.52" width="17.52" height="14.48" fill="#356097"/>
+</g>
+<g><title>overlap, 196 px, 0.180123</title>
+<rect x="975.50" y="362.37" width="17.52" height="11.63" fill="#087862"/>
+</g>
+<g><title>parent, 210 px, 0.196257</title>
+<rect x="1016.98" y="361.33" width="17.52" height="12.67" fill="#356097"/>
+</g>
+<g><title>overlap, 210 px, 0.173038</title>
+<rect x="1036.50" y="362.83" width="17.52" height="11.17" fill="#087862"/>
+</g>
+<text x="32.0" y="416" fill="#14283C" text-anchor="start" font-size="17" font-weight="650">Clean image  ·  grayscale levels</text>
+<rect x="90.00" y="451.00" width="61.00" height="92.00" fill="#EDF3F7"/>
+<rect x="578.00" y="451.00" width="61.00" height="92.00" fill="#EDF3F7"/>
+<rect x="90.00" y="543.00" width="976.00" height="1.00" fill="#D8E1E8"/>
+<text x="76.0" y="548.0" fill="#4D6174" text-anchor="end" font-size="13" font-weight="400">0.00</text>
+<rect x="90.00" y="500.50" width="976.00" height="1.00" fill="#D8E1E8"/>
+<text x="76.0" y="505.5" fill="#4D6174" text-anchor="end" font-size="13" font-weight="400">4.05</text>
+<rect x="90.00" y="458.00" width="976.00" height="1.00" fill="#D8E1E8"/>
+<text x="76.0" y="463.0" fill="#4D6174" text-anchor="end" font-size="13" font-weight="400">8.09</text>
+<g><title>clean, 0 px, 7.618334</title>
+<rect x="101.98" y="462.98" width="37.04" height="80.02" fill="#788491"/>
+</g>
+<text x="120.5" y="569" fill="#4D6174" text-anchor="middle" font-size="14" font-weight="650">0</text>
+<g><title>clean, 14 px, 7.620824</title>
+<rect x="162.98" y="462.95" width="37.04" height="80.05" fill="#788491"/>
+</g>
+<text x="181.5" y="569" fill="#4D6174" text-anchor="middle" font-size="14" font-weight="400">14</text>
+<g><title>clean, 28 px, 7.574861</title>
+<rect x="223.98" y="463.44" width="37.04" height="79.56" fill="#788491"/>
+</g>
+<text x="242.5" y="569" fill="#4D6174" text-anchor="middle" font-size="14" font-weight="400">28</text>
+<g><title>clean, 42 px, 7.599327</title>
+<rect x="284.98" y="463.18" width="37.04" height="79.82" fill="#788491"/>
+</g>
+<text x="303.5" y="569" fill="#4D6174" text-anchor="middle" font-size="14" font-weight="400">42</text>
+<g><title>clean, 56 px, 7.602834</title>
+<rect x="345.98" y="463.14" width="37.04" height="79.86" fill="#788491"/>
+</g>
+<text x="364.5" y="569" fill="#4D6174" text-anchor="middle" font-size="14" font-weight="400">56</text>
+<g><title>clean, 70 px, 7.620770</title>
+<rect x="406.98" y="462.95" width="37.04" height="80.05" fill="#788491"/>
+</g>
+<text x="425.5" y="569" fill="#4D6174" text-anchor="middle" font-size="14" font-weight="400">70</text>
+<g><title>clean, 84 px, 7.594368</title>
+<rect x="467.98" y="463.23" width="37.04" height="79.77" fill="#788491"/>
+</g>
+<text x="486.5" y="569" fill="#4D6174" text-anchor="middle" font-size="14" font-weight="400">84</text>
+<g><title>clean, 98 px, 7.585091</title>
+<rect x="528.98" y="463.33" width="37.04" height="79.67" fill="#788491"/>
+</g>
+<text x="547.5" y="569" fill="#4D6174" text-anchor="middle" font-size="14" font-weight="400">98</text>
+<g><title>clean, 112 px, 7.633082</title>
+<rect x="589.98" y="462.82" width="37.04" height="80.18" fill="#788491"/>
+</g>
+<text x="608.5" y="569" fill="#4D6174" text-anchor="middle" font-size="14" font-weight="650">112</text>
+<g><title>clean, 126 px, 7.631570</title>
+<rect x="650.98" y="462.84" width="37.04" height="80.16" fill="#788491"/>
+</g>
+<text x="669.5" y="569" fill="#4D6174" text-anchor="middle" font-size="14" font-weight="400">126</text>
+<g><title>clean, 140 px, 7.634322</title>
+<rect x="711.98" y="462.81" width="37.04" height="80.19" fill="#788491"/>
+</g>
+<text x="730.5" y="569" fill="#4D6174" text-anchor="middle" font-size="14" font-weight="400">140</text>
+<g><title>clean, 154 px, 7.593664</title>
+<rect x="772.98" y="463.24" width="37.04" height="79.76" fill="#788491"/>
+</g>
+<text x="791.5" y="569" fill="#4D6174" text-anchor="middle" font-size="14" font-weight="400">154</text>
+<g><title>clean, 168 px, 7.606710</title>
+<rect x="833.98" y="463.10" width="37.04" height="79.90" fill="#788491"/>
+</g>
+<text x="852.5" y="569" fill="#4D6174" text-anchor="middle" font-size="14" font-weight="400">168</text>
+<g><title>clean, 182 px, 7.595052</title>
+<rect x="894.98" y="463.22" width="37.04" height="79.78" fill="#788491"/>
+</g>
+<text x="913.5" y="569" fill="#4D6174" text-anchor="middle" font-size="14" font-weight="400">182</text>
+<g><title>clean, 196 px, 7.565957</title>
+<rect x="955.98" y="463.53" width="37.04" height="79.47" fill="#788491"/>
+</g>
+<text x="974.5" y="569" fill="#4D6174" text-anchor="middle" font-size="14" font-weight="400">196</text>
+<g><title>clean, 210 px, 7.595300</title>
+<rect x="1016.98" y="463.22" width="37.04" height="79.78" fill="#788491"/>
+</g>
+<text x="1035.5" y="569" fill="#4D6174" text-anchor="middle" font-size="14" font-weight="400">210</text>
+<text x="578.0" y="608" fill="#14283C" text-anchor="middle" font-size="17" font-weight="600">Distance from original core edge in pixels</text>
+</g>
+</svg>

@@ -24,8 +24,9 @@ if __name__ == '__main__':
     elif headed(sys.argv[1:]):
         from .desk import dispatch
         raise SystemExit(dispatch(sys.argv[1:]))
-    elif sys.argv[1:2] == ['check-ui']:
-        script = Path(__file__).resolve().parents[2]/'scripts'/'check_research_ui.py'
+    elif sys.argv[1:2] in (['check-ui'], ['check-figures']):
+        name = 'check_research_ui.py' if sys.argv[1]=='check-ui' else 'check_figures.py'
+        script = Path(__file__).resolve().parents[2]/'scripts'/name
         raise SystemExit(subprocess.call(['uv','run','--no-project','--python','3.13','--with','playwright',
                                           'python','-X','utf8',str(script),*sys.argv[2:]]))
     elif sys.argv[1:2] == ['test']:

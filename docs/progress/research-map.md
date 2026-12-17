@@ -37,11 +37,12 @@ Why does more context improve overlap while some traces leave the marked course?
 | Thread | Decision | Evidence |
 | --- | --- | --- |
 | [Overlapping encoder tiles](threads/overlap.md) | Retain | Keep the mask improvement. Reject the explanation that it came from better seam routing. Interior Dice improved about as much as seam Dice, and seam route preference fell. |
+| [Did overlap move the seam?](threads/moving-seam.md) | Mixed | The old jump fell and a new jump appeared halfway between the original joins. Their combined excess declined 12.98%. Every validation field showed partial redistribution. The simple seam-repair explanation failed. |
 | [Patch origin and seam errors](threads/grid.md) | Mixed | Only T32 with T28 excluded lost seam preference under both translations. This opened the overlap test. The evidence did not support averaging the half-token shift. |
 | [Frozen features and local context](threads/encoder.md) | Retain | The encoder supplied most of the improvement. Adding W to E helped three fixed regions and hurt two. The original development leaders beat W on a second draw. |
 | [Wider native support](threads/native.md) | Mixed | W improved Dice and precision while losing marked pixels. It remains the common comparator. The directional refit criterion was not met. |
 
-[Area review](literature/context/README.md) · 4 searches · 28 distinct IDs · 6 retained abstracts · [2 proposals](literature/agenda.md#context)
+[Area review](literature/context/README.md) · 9 searches · 69 distinct IDs · 14 retained abstracts · [2 open proposals](literature/agenda.md#context)
 
 ## Contrast and physical scale
 
@@ -54,7 +55,7 @@ Which changes recover faint stretches across different brightness and sampling c
 | [Does the encoder change the brightness effect?](threads/interaction.md) | Mixed | With T40 excluded, the local gain shrank by 0.421 percentage points after adding the encoder. The global control reversed in the opposite direction. The local combination lost to W+E. This is a retrospective contrast in one search, with no causal claim. |
 | [Pixel pitch versus information loss](threads/sampling.md) | Inconclusive | A grid-specific loss did not recur across two regions within a search. The probe did not authorize fixed-pitch training. |
 
-[Area review](literature/robustness/README.md) · 9 searches · 82 distinct IDs · 10 retained abstracts · [2 proposals](literature/agenda.md#robustness)
+[Area review](literature/robustness/README.md) · 13 searches · 82 distinct IDs · 10 retained abstracts · [2 open proposals](literature/agenda.md#robustness)
 
 ## Continuity and measurement
 
@@ -67,7 +68,7 @@ When does a better mask preserve the same course and the image evidence a reader
 | [Smoothing and profile placement](threads/smoothing.md) | Discard | No region met the joint placement criteria. Three comparisons improved recovery or faint reach. Their shared-site error was unavailable and raw ten-slot retrieval was already zero. |
 | [Repeat-view stability](threads/repeats.md) | Inconclusive | Reach varied by pair. The original drawings do not independently mark the repeat images or supply true anatomical thickness. |
 
-[Area review](literature/morphology/README.md) · 8 searches · 83 distinct IDs · 16 retained abstracts · [2 proposals](literature/agenda.md#morphology)
+[Area review](literature/morphology/README.md) · 12 searches · 83 distinct IDs · 16 retained abstracts · [2 open proposals](literature/agenda.md#morphology)
 
 ## Experiment design and execution
 

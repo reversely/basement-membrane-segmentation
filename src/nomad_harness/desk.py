@@ -33,11 +33,13 @@ def command_history(state=STATE):
         request = json.loads(source.read_text(encoding='utf-8'))
         args = request['arguments']
         label = args[0]
-        for key in ('--area','--id','--search','--thread'):
+        for key in ('--area','--id','--search','--thread','--round'):
             if key in args and args.index(key)+1 < len(args):
                 value = args[args.index(key)+1]
                 if re.fullmatch('[A-Za-z0-9_-]{1,64}',value):
                     label += ' · '+value
+        if args[0]=='diagnose':
+            label += ''.join(' · '+arg for arg in args[1:] if arg in ('register','execute','replay'))
         directory = source.parent
         result, running = directory/'result.json', directory/'running.json'
         exit_code, ended = None, None

@@ -113,11 +113,18 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
     literature = sub.add_parser("literature", help="Collect a research area's registered Valency queries")
     literature.add_argument("--area", required=True)
+    literature.add_argument("--round", help="Scoped follow-up under the area's rounds directory")
     literature.add_argument("--publish-metadata", action="store_true",
                             help="Add bibliographic fields from verified receipts on disk without making a query")
     observe = sub.add_parser("diagnose",help="Register or measure a reviewed question on saved maps")
     observe.add_argument("--id",required=True)
     observe.add_argument("action", choices=("register","execute","replay"))
+    brief = sub.add_parser("research-brief", help="Prepare a bounded area review for a literature worker")
+    brief.add_argument("--thread",required=True)
+    brief.add_argument("--round",required=True)
+    brief.add_argument("--observation")
+    brief.add_argument("--max-searches",type=int,required=True)
+    brief.add_argument("--max-hits",type=int,required=True)
     for name in ("start", "preflight", "plan"):
         p = sub.add_parser(name)
         p.add_argument("--profile", choices=("study",), required=True)
@@ -223,7 +230,10 @@ def main():
     args = parser.parse_args()
     if args.command == "literature":
         from .valency import collect, publish_metadata
-        return publish_metadata(args.area) if args.publish_metadata else collect(args.area)
+        return (publish_metadata if args.publish_metadata else collect)(args.area,args.round)
+    if args.command == "research-brief":
+        from .review_round import prepare
+        return prepare(args.thread,args.round,args.observation,args.max_searches,args.max_hits)
     if args.command == "diagnose":
         from .diagnose import execute
         return execute(args.id,args.action)

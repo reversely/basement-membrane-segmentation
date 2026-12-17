@@ -1,13 +1,14 @@
 # Which question does each experiment answer?
 
-Each proposal follows a measured problem and a screened area review. The decision describes what evidence is missing. A proposal has no score and does not authorize a job.
+Each question follows a measured problem and a screened area review. The decision describes the evidence or what is missing. Only completed observations have results. Literature review cannot authorize training.
 
 [Research map](../research-map.md) · [Reviewed papers](papers.md) · [Search procedures](README.md)
 
 | Question | Decision | Why |
 | --- | --- | --- |
-| [Check whether the seam moves when cores overlap](#moving-seam) | Check existing maps | The route prediction failed. A score jump at the old grid and a jump moving to the new grid have different implications. The existing maps can distinguish them. |
+| [Check whether the seam moves when cores overlap](#moving-seam) | Measured | The old jump fell and a new jump appeared halfway between the original joins. Their combined excess declined 12.98%. Every validation field showed partial redistribution. The simple seam-repair explanation failed. |
 | [Test the reliability of central versus peripheral core predictions](#core-weighting) | Requires evidence | A mask gain by itself does not establish that the peripheral scores are worse. A reversed-weight control is needed to distinguish location from averaging. |
+| [Compare central and peripheral predictions before blending](#unblended-core-errors) | Requires evidence | The old join weakened as a second one appeared. Equal averaging can suppress a change in score regardless of which contributor agrees with the drawing. This test removes averaging from the comparison. |
 | [Test brightness alignment at the encoder input](#encoder-alignment) | Future protocol | The earlier local feature was added after encoding. That combination lost to W+E in the only complete search. It does not test input intensity alignment. |
 | [Separate encoder working pitch from loss of fine detail](#encoder-pitch) | Trigger absent | The required grid-specific loss appeared in one fine-region comparison and did not recur within a search. |
 | [Give represented centreline locations equal training weight](#course-weighting) | Requires evidence | Many intervals were lost before tracing. A longer unbroken prediction could still cross to another structure. Retain the observed gaps and check the route. |
@@ -17,7 +18,7 @@ Each proposal follows a measured problem and a screened area review. The decisio
 
 ## Image context and tiling
 
-The first development draw gained almost the same Dice at the registered seams and in the interior. Route preference fell at the seams. Separate a seam in the score map from a wrong turn in the drawing before proposing any change to core weights.
+The near-halving of the original jump and the new jump at half stride are compatible with averaging a changing set of views. Even the ordinary control phases became smoother. A more accurate center remains unproven. Compare individual contributors on identical pixels before considering a weighting rule.
 
 <a id="moving-seam"></a>
 
@@ -25,7 +26,9 @@ The first development draw gained almost the same Dice at the registered seams a
 
 [Overlapping encoder tiles](../threads/overlap.md) · [Patch origin and seam errors](../threads/grid.md)
 
-**Check existing maps** · Verify the first-draw map identities, common score units and complete periods. Freeze the axis and phase comparisons before reading pixel differences.
+**Measured** · The old jump fell and a new jump appeared halfway between the original joins. Their combined excess declined 12.98%. Every validation field showed partial redistribution. The simple seam-repair explanation failed.
+
+[Measured comparison](../threads/moving-seam.md)
 
 **Prediction** · If equal averaging repairs true stitching jumps, excess score gradients at old core boundaries should fall without an offsetting rise at the new half-stride boundaries.
 
@@ -60,6 +63,28 @@ First resolve [Check whether the seam moves when cores overlap](#moving-seam).
 **Cost and data** · Two new map-only arms in four folds using cached encoder tokens, with zero new fits. Per arm project 24 training and eight validation field appearances. Use the existing training drawings for calibration and reserve validation drawings for the evaluator.
 
 [Pielawski, Nicolas et al.](papers.md#context-32163435) · [Seyedhosseini, Mojtaba et al.](papers.md#context-22003676) · [Shi, Ruohua et al.](papers.md#context-37505461) · [Alexander H. Berger et al.](papers.md#context-2412-14619v1)
+
+<a id="unblended-core-errors"></a>
+
+### Compare central and peripheral predictions before blending
+
+[Overlapping encoder tiles](../threads/overlap.md) · [Patch origin and seam errors](../threads/grid.md)
+
+**Requires evidence** · Prospectively approve a diagnostic that projects stored token crops. Freeze the contributor pairs, original parent thresholds, field-edge strata, fold assignments, costs and evaluator access first. Neither the prior gradient measurement nor this proposal authorizes weighted inference.
+
+First resolve [Check whether the seam moves when cores overlap](#moving-seam).
+
+**Prediction** · Within a fixed pixel and axis, the more central contributor should recover more painted pixels without adding predictions on unmarked pixels, or remove more unmarked predictions without sacrificing painted coverage. The pattern should persist away from reflected image edges.
+
+**Matched comparison** · Use the same projected token features, native term, head and original training cutoff. Pair overlapping cores one stride apart along one axis at a time, holding the other origin fixed. Compare near-center and near-edge positions before any averaging. Analyze reflected support and missing contributors separately.
+
+**Measurement** · For each class report both directions of discordant threshold decisions and their denominators. Average matched comparisons within pixel and axis, then within field, region and the four development regions. Preserve axis and orientation reversals. Keep the original whole-field Dice, precision, recall and route comparisons alongside this diagnostic.
+
+**When to reject** · A reversal or tie on both class-specific comparisons gives no general central advantage. Opposing class effects are a trade-off. A gain restricted to reflected tiles implicates field-edge handling. Mixed directional effects or missing support preclude a general claim.
+
+**Cost and data** · Subject to a new map-only reservation, project the cached token crops for eight first-draw fields in four folds. Zero refits and zero new encoder passes. Seal unblended contributor scores before the evaluator uses existing drawings. Charge projection, native feature calculation, storage and scoring.
+
+[Sebastian Bullinger et al.](papers.md#context-2306-00823v2) · [Possolo, Michael et al.](papers.md#context-39015626) · [Reina, G Anthony et al.](papers.md#context-32116512) · [Jiawei Yang et al.](papers.md#context-2401-02957v2) · [Oguzhan Ercan](papers.md#context-2606-08132v1) · [Wang, Guotai et al.](papers.md#context-31595105)
 
 <a id="robustness"></a>
 

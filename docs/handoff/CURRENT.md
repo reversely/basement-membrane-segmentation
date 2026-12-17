@@ -8,11 +8,16 @@ or 6.20% relative over the original grid. Four regions improved. T24
 lost 1.01 points of Dice and 6.34 points of recall. See the
 [per-field comparison](../../artifacts/reports/overlap01/report.md).
 
-**New training is paused.** Three research workers used Valency to
+**Controlled exploratory tests are active.** Three research workers used Valency to
 screen the literature by area. The [map](../progress/research-map.md)
 links the hypothesis threads to their matched evidence, the
 [screened abstracts](../progress/literature/README.md) and the dated journal.
-The six proposed tests have no results. Each records the anticipated effect,
+The [first diagnostic](../progress/experiments/moving-seam/README.md) measured
+partial redistribution of a score jump on all eight development fields.
+The combined jump excess fell 12.98%. Ordinary jumps fell 13.78%.
+The [second review](../progress/literature/context/rounds/edge-reliability/README.md)
+therefore asks whether central predictions are actually more accurate
+before blending. Each proposal records the anticipated effect,
 control, rejection rule, costs and limitations. The [experiment agenda](../progress/literature/agenda.md)
 links those decisions to the [dated reading index](../progress/literature/papers.md).
 No paper was treated as authorization to change an active search.

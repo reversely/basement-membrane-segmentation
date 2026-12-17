@@ -1,0 +1,182 @@
+{
+  "query": {
+    "id": "crop-distance-errors",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Medical image segmentation studies that measure prediction error against labels at the same pixels as their distance from patch centers and borders changes during sliding window inference",
+      "limit": 11,
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv",
+        "medrxiv"
+      ]
+    }
+  },
+  "started": "2026-12-17T04:25:53.422138+00:00",
+  "protocol_digest": "85f31e330d6dc832734515c17edcb94dd4ebeb938f28d660543926fef2b42990",
+  "server": "valency",
+  "version": "0.12.6",
+  "response_digest": "cc687cfa4e62e7cc5cfe6feb298c8249783e1ddc0f34b75110acd7191f5d23ec",
+  "warnings": [
+    "Multiple similar results - top match may not be definitive",
+    "55% of results lack DOI. Use filter_papers_with_doi to restrict to papers with DOI identifiers."
+  ],
+  "papers": [
+    {
+      "id": "32163435",
+      "title": "Introducing Hann windows for reducing edge-effects in patch-based image segmentation.",
+      "doi": "10.1371/journal.pone.0229839",
+      "source": "pubmed",
+      "base_id": "32163435",
+      "first_author": "Pielawski, Nicolas",
+      "author_count": 2,
+      "first_available": {
+        "value": "2020-03-12",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "1910.07831v1",
+      "title": "Introducing Hann windows for reducing edge-effects in patch-based image segmentation",
+      "doi": "10.1371/journal.pone.0229839",
+      "source": "arxiv",
+      "base_id": "1910.07831",
+      "first_author": "Nicolas Pielawski",
+      "author_count": 2,
+      "first_available": {
+        "value": "2019-10-17",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "42141028",
+      "title": "Adaptive patch sampling and location-aware reasoning for whole body PET-CT multi-organ segmentation.",
+      "doi": "10.1038/s41598-026-51023-x",
+      "source": "pubmed",
+      "base_id": "42141028",
+      "first_author": "Park, Junha",
+      "author_count": 3,
+      "first_available": {
+        "value": "2026-05-15",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "1806.04618v3",
+      "title": "Imperfect Segmentation Labels: How Much Do They Matter?",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "1806.04618",
+      "first_author": "Nicholas Heller",
+      "author_count": 3,
+      "first_available": {
+        "value": "2018-06-12",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2501.10814v3",
+      "title": "No More Sliding Window: Efficient 3D Medical Image Segmentation with Differentiable Top-k Patch Sampling",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2501.10814",
+      "first_author": "Young Seok Jeon",
+      "author_count": 4,
+      "first_available": {
+        "value": "2025-01-18",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2007.15963v5",
+      "title": "Disentangling Human Error from the Ground Truth in Segmentation of Medical Images",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2007.15963",
+      "first_author": "Le Zhang",
+      "author_count": 8,
+      "first_available": {
+        "value": "2020-07-31",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2111.13410v3",
+      "title": "Modeling Annotator Preference and Stochastic Annotation Error for Medical Image Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2111.13410",
+      "first_author": "Zehui Liao",
+      "author_count": 4,
+      "first_available": {
+        "value": "2021-11-26",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "42560920",
+      "title": "Exploring the Connection Between Uncertainty and Tissue Boundaries in Medical Image Segmentation.",
+      "doi": "10.1109/TMI.2026.3720501",
+      "source": "pubmed",
+      "base_id": "42560920",
+      "first_author": "Zeng, Na",
+      "author_count": 5,
+      "first_available": {
+        "value": "2026-08-06",
+        "precision": "day",
+        "basis": "pubmed_entry"
+      }
+    },
+    {
+      "id": "2506.16589v1",
+      "title": "Spatially-Aware Evaluation of Segmentation Uncertainty",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2506.16589",
+      "first_author": "Tal Zeevi",
+      "author_count": 4,
+      "first_available": {
+        "value": "2025-06-19",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2511.18894v6",
+      "title": "Not All Pixels Are Equal: Pixel-wise Meta-Learning for Medical Segmentation with Noisy Labels",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2511.18894",
+      "first_author": "Chenyu Mu",
+      "author_count": 5,
+      "first_available": {
+        "value": "2025-11-24",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "35500497",
+      "title": "Discriminative error prediction network for semi-supervised colon gland segmentation.",
+      "doi": "10.1016/j.media.2022.102458",
+      "source": "pubmed",
+      "base_id": "35500497",
+      "first_author": "Zhang, Zhenxi",
+      "author_count": 5,
+      "first_available": {
+        "value": "2022-04-22",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    }
+  ],
+  "brief_digest": "177506765c3ea063dcc73a6f8d097497046d1228c50cade430febdc9bb1c6416"
+}

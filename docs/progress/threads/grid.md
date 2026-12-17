@@ -33,13 +33,17 @@ Keep patch origin, visible context and spatial blending distinct when interpreti
 
 [Screened literature and proposals](../literature/context/README.md) · [Screening decisions](../literature/context/screening.json)
 
-**Check existing maps** · [Check whether the seam moves when cores overlap](../literature/agenda.md#moving-seam)
+**Measured** · [Check whether the seam moves when cores overlap](../literature/agenda.md#moving-seam)
 
-Verify the first-draw map identities, common score units and complete periods. Freeze the axis and phase comparisons before reading pixel differences.
+The old jump fell and a new jump appeared halfway between the original joins. Their combined excess declined 12.98%. Every validation field showed partial redistribution. The simple seam-repair explanation failed.
 
 **Requires evidence** · [Test the reliability of central versus peripheral core predictions](../literature/agenda.md#core-weighting)
 
 Establish a location-dependent effect first. Register weighting and the matched reversal in a future protocol. Phase 5 G specifies uniform averaging.
+
+**Requires evidence** · [Compare central and peripheral predictions before blending](../literature/agenda.md#unblended-core-errors)
+
+Prospectively approve a diagnostic that projects stored token crops. Freeze the contributor pairs, original parent thresholds, field-edge strata, fold assignments, costs and evaluator access first. Neither the prior gradient measurement nor this proposal authorizes weighted inference.
 
 ## Worklog
 
@@ -67,7 +71,20 @@ With T28 sealed, overlapping W+E cores increased four-region mean Dice from 37.2
 
 The context worker screened 28 Valency IDs from four searches. Six abstracts informed the research map. The first development draw gained 2.04 Dice points in seam bands and 2.05 in the interior. Route preference lost 1.57 points at seams and gained 0.18 inside. Those endpoint differences make it important to ask whether an actual discontinuity follows the grid.
 
+### Freeze the moving-seam test before measuring the maps
+
+2026-12-16 · 23:23 ET · Registration · [Full entry](../research-journal.md#2026-12-16--2323-et--freeze-the-moving-seam-test-before-measuring-the-maps)
+
+Commit 3183043 froze the first context proposal, its input digests, measurement code and competing interpretations. The question came from the discrepancy between better masks and worse seam route preference. The preceding Dice and route measurements were already known. The logit discontinuities were unmeasured at registration.
+
+### Overlap redistributed a discontinuity in all eight images
+
+2026-12-16 · 23:24 ET · Diagnosis · [Full entry](../research-journal.md#2026-12-16--2324-et--overlap-redistributed-a-discontinuity-in-all-eight-images)
+
+Across the four development regions the excess jump at each original core edge fell from 2.981 to 1.289 logits. At the new join 112 pixels away it rose from −0.007 to 1.299. Their sum fell from 2.974 to 2.588, a 12.98% reduction. The same partial redistribution occurred in all eight fields and in both axis averages. This is a change in score continuity. It contributes no new Dice result.
+
 ## Related questions
 
 - [Overlapping encoder tiles](overlap.md)
+- [Did overlap move the seam?](moving-seam.md)
 - [Pixel pitch versus information loss](sampling.md)

@@ -1,0 +1,195 @@
+{
+  "query": {
+    "id": "boundary-attenuation",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Does averaging disagreeing segmentation predictions smooth away fine image boundaries? Studies comparing uncertainty, boundary localization error and overlap accuracy under test time ensembling of medical segmentation maps",
+      "limit": 12,
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv",
+        "medrxiv"
+      ]
+    }
+  },
+  "started": "2026-12-17T04:25:58.940264+00:00",
+  "protocol_digest": "85f31e330d6dc832734515c17edcb94dd4ebeb938f28d660543926fef2b42990",
+  "server": "valency",
+  "version": "0.12.6",
+  "response_digest": "73a31afaf4cf7a7e1d61fbe793edc3140fdba03c130bb0d6dd1533b9394af317",
+  "warnings": [
+    "67% of results lack DOI. Use filter_papers_with_doi to restrict to papers with DOI identifiers."
+  ],
+  "papers": [
+    {
+      "id": "2605.18329v2",
+      "title": "Lost in the Folds: When Cross-Validation Is Not a Deep Ensemble for Uncertainty Estimation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2605.18329",
+      "first_author": "Tristan Kirscher",
+      "author_count": 8,
+      "first_available": {
+        "value": "2026-05-18",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2610.21616v1",
+      "title": "A Decision-Aware Evaluation Protocol for Uncertainty in Medical Image Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2610.21616",
+      "first_author": "Saket Maganti",
+      "author_count": 2,
+      "first_available": {
+        "value": "2026-10-15",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2203.08878v1",
+      "title": "Layer Ensembles: A Single-Pass Uncertainty Estimation in Deep Learning for Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2203.08878",
+      "first_author": "Kaisar Kushibar",
+      "author_count": 6,
+      "first_available": {
+        "value": "2022-03-16",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "31595105",
+      "title": "Aleatoric uncertainty estimation with test-time augmentation for medical image segmentation with convolutional neural networks.",
+      "doi": "10.1016/j.neucom.2019.01.103",
+      "source": "pubmed",
+      "base_id": "31595105",
+      "first_author": "Wang, Guotai",
+      "author_count": 6,
+      "first_available": {
+        "value": "2019-02-07",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "2610.31505v1",
+      "title": "Evaluation of Uncertainty-Aware Multi-Software Ensembles for Hippocampal Segmentation",
+      "doi": "10.59275/j.melba.2026-e77b",
+      "source": "arxiv",
+      "base_id": "2610.31505",
+      "first_author": "Gabriel Oliveira-Stahl",
+      "author_count": 9,
+      "first_available": {
+        "value": "2026-10-22",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2506.16589v1",
+      "title": "Spatially-Aware Evaluation of Segmentation Uncertainty",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2506.16589",
+      "first_author": "Tal Zeevi",
+      "author_count": 4,
+      "first_available": {
+        "value": "2025-06-19",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2603.18792v3",
+      "title": "Rethinking Uncertainty Quantification and Entanglement in Image Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2603.18792",
+      "first_author": "Jakob L\\onborg Christensen",
+      "author_count": 5,
+      "first_available": {
+        "value": "2026-03-19",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "1807.00502v1",
+      "title": "Leveraging Uncertainty Estimates for Predicting Segmentation Quality",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "1807.00502",
+      "first_author": "Terrance DeVries",
+      "author_count": 2,
+      "first_available": {
+        "value": "2018-07-02",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "1807.07356v3",
+      "title": "Aleatoric uncertainty estimation with test-time augmentation for medical image segmentation with convolutional neural networks",
+      "doi": "10.1016/j.neucom.2019.01.103",
+      "source": "arxiv",
+      "base_id": "1807.07356",
+      "first_author": "Guotai Wang",
+      "author_count": 6,
+      "first_available": {
+        "value": "2018-07-19",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2609.12892v2",
+      "title": "Beyond Accuracy: Uncertainty-Guided Boundary Refinement for Reliable Biomedical Image Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2609.12892",
+      "first_author": "Anima Kujur",
+      "author_count": 1,
+      "first_available": {
+        "value": "2026-09-11",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2603.29941v1",
+      "title": "Better than Average: Spatially-Aware Aggregation of Segmentation Uncertainty Improves Downstream Performance",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2603.29941",
+      "first_author": "Vanessa Emanuela Guarino",
+      "author_count": 10,
+      "first_available": {
+        "value": "2026-03-31",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "42050151",
+      "title": "Analysis of annotation requirements for training uncertainty-aware image segmentation models.",
+      "doi": "10.1038/s41598-026-50622-y",
+      "source": "pubmed",
+      "base_id": "42050151",
+      "first_author": "Jalal, Nyaz",
+      "author_count": 2,
+      "first_available": {
+        "value": "2026-04-28",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    }
+  ],
+  "brief_digest": "177506765c3ea063dcc73a6f8d097497046d1228c50cade430febdc9bb1c6416"
+}

@@ -164,10 +164,15 @@ def bibliography(result):
     return entries
 
 
-def publish_metadata(area):
+def location(base, area, review=None):
+    root = base/slug(area)
+    return root/'rounds'/slug(review) if review else root
+
+
+def publish_metadata(area, review=None):
     """Enrich receipts only from their exact recorded responses. No provider calls."""
-    directory = AREAS / slug(area)
-    local = CACHE / area
+    directory = location(AREAS,area,review)
+    local = location(CACHE,area,review)
     updates = {}
     with (local / 'search.lock').open('a+b') as handle:
         lock_controller(handle)
@@ -191,13 +196,17 @@ def publish_metadata(area):
     print('Updated',len(updates),'search bibliographies for',area)
 
 
-def collect(area):
-    directory = AREAS / slug(area)
+def collect(area, review=None):
+    directory = location(AREAS,area,review)
     protocol = (directory / 'protocol.md').read_text(encoding='utf-8')
     queries = json.loads((directory / 'queries.json').read_text(encoding='utf-8'))
     if not protocol.strip() or not queries or len({slug(q['id']) for q in queries}) != len(queries):
         raise ValueError('A protocol and distinct search IDs are required')
-    local = CACHE / area
+    brief = None
+    if review:
+        from .review_round import check_request
+        brief = check_request(area, review, protocol, queries)
+    local = location(CACHE,area,review)
     local.mkdir(parents=True, exist_ok=True)
     with (local / 'search.lock').open('a+b') as handle:
         lock_controller(handle)
@@ -209,6 +218,9 @@ def collect(area):
                 previous = json.loads(record.read_text(encoding='utf-8'))
                 if previous['query'] != query:
                     raise ValueError('Use a new ID for the revised query ' + query['id'])
+                if review and (previous.get('brief_digest')!=digest(brief)
+                               or previous['protocol_digest']!=digest(protocol)):
+                    raise ValueError('The registered review changed after retrieval')
                 if raw.exists() and previous['response_digest'] != digest(json.loads(raw.read_text(encoding='utf-8'))):
                     raise ValueError('Changed local Valency result ' + name)
                 print('Recorded', query['id'], len(previous['papers']), flush=True)
@@ -225,9 +237,12 @@ def collect(area):
                     result = server.call(query)
                     write(raw, result)
                     items = bibliography(result)
-                    write(record, dict(query=query, started=start, protocol_digest=digest(protocol),
-                                       server='valency', version=result.get('_meta', {}).get('server_version'),
-                                       response_digest=digest(result), warnings=result.get('warnings', []), papers=items))
+                    receipt = dict(query=query, started=start, protocol_digest=digest(protocol),
+                                   server='valency', version=result.get('_meta', {}).get('server_version'),
+                                   response_digest=digest(result), warnings=result.get('warnings', []), papers=items)
+                    if review:
+                        receipt['brief_digest'] = digest(brief)
+                    write(record,receipt)
                     print('Retrieved', len(items), 'records for', query['id'], flush=True)
                 except (ValueError, RuntimeError, TimeoutError) as exc:
                     failed.append(query['id'])

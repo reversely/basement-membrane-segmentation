@@ -1,0 +1,97 @@
+{
+  "query": {
+    "id": "halo-equivalence",
+    "tool": "search_by_title",
+    "arguments": {
+      "query": "Exact Tile-Based Segmentation Inference",
+      "limit": 5,
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv",
+        "medrxiv"
+      ]
+    }
+  },
+  "started": "2026-12-17T04:25:55.686367+00:00",
+  "protocol_digest": "85f31e330d6dc832734515c17edcb94dd4ebeb938f28d660543926fef2b42990",
+  "server": "valency",
+  "version": "0.12.6",
+  "response_digest": "577c96fdaf84e7a4d5581b3d3c115205eab2b746f1bc468fe6dd371e30397ddd",
+  "warnings": [
+    "Semantic fallback used - keyword search returned insufficient results",
+    "80% of results lack DOI. Use filter_papers_with_doi to restrict to papers with DOI identifiers."
+  ],
+  "papers": [
+    {
+      "id": "39015626",
+      "title": "Exact Tile-Based Segmentation Inference for Images Larger than GPU Memory.",
+      "doi": "10.6028/jres.126.009",
+      "source": "pubmed",
+      "first_author": "Possolo, Michael",
+      "author_count": 2,
+      "first_available": {
+        "value": "2021-06-03",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "1703.10530v1",
+      "title": "Efficient optimization for Hierarchically-structured Interacting Segments (HINTS)",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "1703.10530",
+      "first_author": "Hossam Isack",
+      "author_count": 5,
+      "first_available": {
+        "value": "2017-03-30",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "1309.4061v1",
+      "title": "Learning a Loopy Model For Semantic Segmentation Exactly",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "1309.4061",
+      "first_author": "Andreas Christian Mueller",
+      "author_count": 2,
+      "first_available": {
+        "value": "2013-09-16",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "1604.00092v1",
+      "title": "Variational reaction-diffusion systems for semantic segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "1604.00092",
+      "first_author": "Paul Vernaza",
+      "author_count": 1,
+      "first_available": {
+        "value": "2016-04-01",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "1805.12219v3",
+      "title": "Tiling and Stitching Segmentation Output for Remote Sensing: Basic Challenges and Recommendations",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "1805.12219",
+      "first_author": "Bohao Huang",
+      "author_count": 5,
+      "first_available": {
+        "value": "2018-05-30",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    }
+  ],
+  "brief_digest": "177506765c3ea063dcc73a6f8d097497046d1228c50cade430febdc9bb1c6416"
+}

@@ -19,6 +19,7 @@ STAGES = {
     'conditional': 'Requires evidence',
     'deferred': 'Trigger absent',
     'future-protocol': 'Future protocol',
+    'measured': 'Measured',
 }
 
 
@@ -56,11 +57,17 @@ def source_link(paper):
         return 'https://www.biorxiv.org/content/' + identifier
 
 
-def literature(directory):
+def literature_round(directory):
     if not (directory/'queries.json').exists():
         return None
     requests = read(directory/'queries.json')
     protocol = (directory/'protocol.md').read_text(encoding='utf-8')
+    brief = read(directory/'brief.json') if (directory/'brief.json').exists() else None
+    if brief:
+        registered = read(directory/'registration.json')
+        if (registered['brief']!=digest(brief) or registered['protocol']!=digest(protocol)
+                or registered['requests']!=digest(requests)):
+            raise ValueError('Review has changed since registration')
     papers, queries = {}, []
     for q in requests:
         path = directory/'searches'/(q['id']+'.json')
@@ -70,6 +77,8 @@ def literature(directory):
         report = read(path)
         if report['query'] != q or report['server'] != 'valency':
             raise ValueError('Search receipt does not match the protocol')
+        if brief and (report['brief_digest']!=digest(brief) or report['protocol_digest']!=digest(protocol)):
+            raise ValueError('A search belongs to another review')
         ids = []
         for p in report['papers']:
             entry = papers.setdefault(p['id'], dict(p, url=source_link(p), queries=[], status='unscreened'))
@@ -97,6 +106,9 @@ def literature(directory):
             raise ValueError('A finding needs a screened paper and its recorded query')
         reviewed[key] = item
         papers[key].update(item)
+    for key,paper in papers.items():
+        if paper['status']=='included' and key not in reviewed:
+            paper['status']='selected'
     for idea in findings.get('proposals', []):
         if not idea['sources'] or set(idea['sources']) - reviewed.keys():
             raise ValueError('Proposal requires screened evidence')
@@ -110,7 +122,79 @@ def literature(directory):
     return dict(searches=queries, hits=sum(len(q['ids']) for q in queries), records=len(papers), counts=dict(counts),
                 papers=ordered, question=findings.get('question'), conclusion=findings.get('conclusion'),
                 limitations=findings.get('limitations'), proposals=findings.get('proposals', []),
-                protocol=protocol, screened=len(papers)-counts['unscreened'])
+                protocol=protocol, brief=brief,screened=len(papers)-counts['unscreened'])
+
+
+def literature(directory):
+    """Count a repeated source once per area while preserving each screening decision."""
+    base = literature_round(directory)
+    if not base:
+        return None
+    extensions = [literature_round(p.parent) for p in (directory/'rounds').glob('*/registration.json')]
+    reviews = [base,*sorted(extensions,key=lambda r:r['brief']['created'])]
+    priority = ['unscreened','duplicate','excluded','background','selected','included']
+    records, searches, rounds, ideas = {}, [], [], []
+    for review in reviews:
+        brief = review['brief']
+        key = brief['round'] if brief else None
+        new = 0
+        for row in review['papers']:
+            if row['id'] not in records:
+                new += 1
+            entry = records.setdefault(row['id'],dict(row,round=key,queries=[],readings=[]))
+            if entry['source']!=row['source']:
+                raise ValueError('Ambiguous source ID within area '+row['id'])
+            entry['readings'].append(dict(row,round=key))
+            entry['queries'].extend(row['queries'])
+            if priority.index(row['status'])>priority.index(entry['status']):
+                entry.update({k:v for k,v in row.items() if k!='queries'},round=key)
+        searches += [dict(q,round=key) for q in review['searches']]
+        ideas += [dict(p,round=key) for p in review['proposals']]
+        ready = sum(q['status']=='recorded' for q in review['searches'])
+        status = ('collecting' if ready<len(review['searches']) else 'screening'
+                  if review['screened']!=review['records'] else 'synthesis'
+                  if not review['conclusion'] or review['counts'].get('selected') else 'reviewed')
+        rounds.append(dict(id=key,status=status,brief=brief,protocol=review['protocol'],
+                           queries=[q['id'] for q in review['searches']],recorded=ready,new_ids=new,
+                           **{k:review[k] for k in ('hits','records','screened','counts','question','conclusion','limitations')}))
+    if len({q['id'] for q in searches})!=len(searches):
+        raise ValueError('Duplicate query identifier in area')
+    counts = Counter(p['status'] for p in records.values())
+    ordered = sorted(records.values(), key=lambda p:(p.get('first_available',{}).get('value') or 'unknown',p['id']))
+    latest = next(r for r in reversed(rounds) if r['conclusion']) if any(r['conclusion'] for r in rounds) else rounds[0]
+    return dict(base,searches=searches,rounds=rounds,hits=sum(r['hits'] for r in rounds),records=len(records),
+                counts=dict(counts),screened=len(records)-counts['unscreened'],papers=ordered,proposals=ideas,
+                conclusion=latest['conclusion'],limitations=latest['limitations'],
+                protocol='\n\n'.join(r['protocol'] for r in rounds))
+
+
+def attach_observation(topic, ideas):
+    key = slug(topic['experiment'])
+    path = DOCS/'experiments'/key
+    registration = read(path/'registration.json')
+    report = read(path/'results.json')
+    result = report['results']
+    proposal = ideas[key]
+    if (registration['proposal']!=digest({k:v for k,v in proposal.items() if k not in ('stage_label','round')})
+            or registration['design']!=read(path/'design.json')
+            or registration['protocol']!=digest((path/'protocol.md').read_text(encoding='utf-8'))
+            or report['registration']!=digest(registration) or report['result_digest']!=digest(result)):
+        raise ValueError('Changed observation inputs or outcomes for '+key)
+    if registration['design']['operator']!='grid-discontinuity':
+        raise ValueError('Unsupported observation')
+    proposal.update(stage='measured',stage_label=STAGES['measured'],outcome=topic['decision'],
+                    result_thread=topic['id'])
+    topic['proposals'].append(key)
+    topic['measurement'] = dict(registration=report['registration'],result_digest=report['result_digest'],
+                                completed=report['completed'],grid=registration['inputs']['grid'],**result)
+    rows = []
+    for name,row in [*result['regions'].items(),('Mean',result['mean'])]:
+        rows.append([name,*[f"{row[s][phase]:.3f}" for phase in ('old','added') for s in ('parent','overlap')],
+                     f"{row['removed']:.2%}" if row['removed'] is not None else 'Unavailable'])
+    topic['observations'] = dict(run=registration['design']['study'],evidence='grid-interventions.json',
+        columns=['Region','Old join before','Old join after','New join before','New join after','Combined reduction'],
+        rows=rows,note='Excess over the other token phases, in logits. The reduction refers to their sum. '
+                       'Each region receives equal weight. No mask changed in this diagnostic.')
 
 
 def index_reviews(areas):
@@ -138,6 +222,15 @@ def index_reviews(areas):
             proposals[key] = idea
             for name in idea['threads']:
                 topics[name]['proposals'].append(key)
+    for area in areas:
+        lit = area['literature']
+        if not lit:
+            continue
+        for topic in area['threads']:
+            if 'experiment' in topic:
+                attach_observation(topic,proposals)
+        lit['completed'] = [p for p in lit['proposals'] if p['stage']=='measured']
+        lit['proposals'] = [p for p in lit['proposals'] if p['stage']!='measured']
     graph = {k:p['depends_on'] for k,p in proposals.items()}
     if any(set(deps)-graph.keys() for deps in graph.values()):
         raise ValueError('Unresolved proposal prerequisite')
@@ -297,7 +390,9 @@ def diagnostics(studies, topics):
 def research():
     paths = [DOCS/'research-areas.json', DOCS/'research-journal.md']
     paths.extend(sorted((DOCS/'literature').glob('**/*.json')))
-    paths.extend(sorted((DOCS/'literature').glob('*/protocol.md')))
+    paths.extend(sorted((DOCS/'literature').glob('**/protocol.md')))
+    paths.extend(sorted((DOCS/'experiments').glob('*/*.json')))
+    paths.extend(sorted((DOCS/'experiments').glob('*/protocol.md')))
     paths.extend(sorted(REPORTS.glob('*/*.json')))
     return _research(tuple((str(p), p.stat().st_mtime_ns) for p in paths))
 

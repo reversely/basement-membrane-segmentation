@@ -1,6 +1,6 @@
 # Reviewed papers by area
 
-21 Valency searches returned 223 records and 167 distinct source IDs. The workers retained 31 distinct IDs for 32 area reviews. These counts use source IDs, so two versions of a study need separate screening.
+26 Valency searches returned 273 records and 208 distinct source IDs. The workers retained 39 distinct IDs for 40 readings across areas. These counts use source IDs, so two versions of a study need separate screening.
 
 Dates refer to the first availability reported by Valency. Month and year precision are preserved. These readings cover the abstracts. Follow the linked titles for the primary sources.
 
@@ -10,7 +10,7 @@ Dates refer to the first availability reported by Valency. Month and year precis
 
 Does overlap reduce discontinuities at tile edges, and would trusting the central part of each core preserve more of the drawn route?
 
-Only Valency metadata and abstracts were available. No retained paper validates this change on human lung basal lamina TEM using a frozen ViT with an existing halo. The directions and costs below are proposals for review. No new experiment was run.
+Valency returned abstracts and metadata. None of these comparisons measured lung TEM segmentation with the current frozen encoder, token crop and halo. All eight papers below are new to these reviews. The proposed paired measurement has no observed result.
 
 [Review](context/README.md) · [Queries](context/queries.json) · [All screening decisions](context/screening.json)
 
@@ -26,6 +26,42 @@ Seyedhosseini and colleagues combined Radon-like features and a multiscale repre
 
 [pubmed 22003676](context/searches/em-context.json) · [Test the reliability of central versus peripheral core predictions](agenda.md#core-weighting)
 
+<a id="context-1805-12219v3"></a>
+
+### Bohao Huang et al. · 2018-05-30 · preprint posted
+
+[Tiling and Stitching Segmentation Output for Remote Sensing: Basic Challenges and Recommendations](https://arxiv.org/abs/1805.12219v3)
+
+Huang and colleagues increased input extent at inference and compared with conventional stitching on two remote sensing datasets using two segmentation CNNs. They reported substantially lower inference time and modest gains in label accuracy.
+
+**Transfer limit** · Input extent and number of joins both changed. This result does not rank two contributors to one location in a microscopy image.
+
+[arxiv 1805.12219v3](context/rounds/edge-reliability/searches/tiling-adverse-effects.json)
+
+<a id="context-31595105"></a>
+
+### Wang, Guotai et al. · 2019-02-07 · electronic publication
+
+[Aleatoric uncertainty estimation with test-time augmentation for medical image segmentation with convolutional neural networks.](https://pubmed.ncbi.nlm.nih.gov/31595105/)
+
+Wang and colleagues compared test-time image transformations with a single prediction and repeated dropout for MRI segmentation at pixel and structure scales. The authors found fewer overconfident errors and better segmentation with the multiple transformed views, providing a plausible advantage of repeated views without privileging a tile center.
+
+**Transfer limit** · The study samples transformations and noise under an acquisition model. Deterministic, overlapping crops do not supply the same uncertainty estimate.
+
+[pubmed 31595105](context/rounds/edge-reliability/searches/boundary-attenuation.json) · [Compare central and peripheral predictions before blending](agenda.md#unblended-core-errors)
+
+<a id="context-32116512"></a>
+
+### Reina, G Anthony et al. · 2020-02-07 · electronic publication
+
+[Systematic Evaluation of Image Tiling Adverse Effects on Deep Learning Semantic Segmentation.](https://pubmed.ncbi.nlm.nih.gov/32116512/)
+
+Reina and colleagues examined tiling effects on brain tumor and satellite segmentation and compared two- and three-dimensional CNN approaches. The authors observed task-relevant changes under tiling and reported a benefit from whole-image training for a 2D U-Net.
+
+**Transfer limit** · Training context and model dimensionality also varied. The abstract gives no center-versus-edge error estimate for a shared set of pixels.
+
+[pubmed 32116512](context/rounds/edge-reliability/searches/tiling-adverse-effects.json) · [Compare central and peripheral predictions before blending](agenda.md#unblended-core-errors)
+
 <a id="context-32163435"></a>
 
 ### Pielawski, Nicolas et al. · 2020-03-12 · electronic publication
@@ -38,6 +74,30 @@ Pielawski and Wählby compared uniform patch averaging with four two-dimensional
 
 [pubmed 32163435](context/searches/patch-blending.json) · [Test the reliability of central versus peripheral core predictions](agenda.md#core-weighting)
 
+<a id="context-39015626"></a>
+
+### Possolo, Michael et al. · 2021-06-03 · electronic publication
+
+[Exact Tile-Based Segmentation Inference for Images Larger than GPU Memory.](https://pubmed.ncbi.nlm.nih.gov/39015626/)
+
+Possolo and Bajcsy validated an input halo set from the receptive field and an output stride that discards the halo, using U-Net and FC-DenseNet. Their architecture-specific conditions allowed tiled inference to reproduce whole-image output. They quantified errors when the tiling constraints were violated.
+
+**Transfer limit** · The abstract supplies no numerical error for this setup. Crop-wide attention and positional embeddings invalidate any automatic transfer of the convolutional guarantee.
+
+[pubmed 39015626](context/rounds/edge-reliability/searches/halo-equivalence.json) · [Compare central and peripheral predictions before blending](agenda.md#unblended-core-errors)
+
+<a id="context-2306-00823v2"></a>
+
+### Sebastian Bullinger et al. · 2023-06-01 · preprint posted
+
+[Geo-Tiles for Semantic Segmentation of Earth Observation Imagery](https://arxiv.org/abs/2306.00823v2)
+
+Bullinger and colleagues describe replacing predictions with limited context by predictions from overlapping views, with explicit control of extent, stride and image boundary alignment. The overall geospatial tiling system improved segmentation. Choosing a contributor directly is a precedent for studying position independently of a weighted average.
+
+**Transfer limit** · The pipeline also changes training augmentation and spatial extent. Its abstract does not isolate the contributor choice. The paired error test proposed here is new.
+
+[arxiv 2306.00823v2](context/rounds/edge-reliability/searches/tiling-adverse-effects.json) · [Compare central and peripheral predictions before blending](agenda.md#unblended-core-errors)
+
 <a id="context-37505461"></a>
 
 ### Shi, Ruohua et al. · 2023-08-01 · journal issue
@@ -49,6 +109,18 @@ Shi and colleagues compared human judgments of EM membrane structure with automa
 **Transfer limit** · Changes to loss and architecture were bundled. Clinical adjudication of the present drawings and the cause of the route errors are still unknown.
 
 [pubmed 37505461](context/searches/em-context.json) · [Check whether the seam moves when cores overlap](agenda.md#moving-seam) · [Test the reliability of central versus peripheral core predictions](agenda.md#core-weighting)
+
+<a id="context-2401-02957v2"></a>
+
+### Jiawei Yang et al. · 2024-01-05 · preprint posted
+
+[Denoising Vision Transformers](https://arxiv.org/abs/2401.02957v2)
+
+Yang and colleagues studied grid artifacts in dense transformer features, including DINOv2, and estimated consistent features across views with a two-stage method. They traced artifacts to positional embeddings and reported improved semantic and geometric prediction after denoising.
+
+**Transfer limit** · Their procedure uses further optimization and a learned block. A positional effect here can coexist with a context effect even at constant token phase.
+
+[arxiv 2401.02957v2](context/rounds/edge-reliability/searches/transformer-crop-position.json) · [Compare central and peripheral predictions before blending](agenda.md#unblended-core-errors)
 
 <a id="context-2412-14619v1"></a>
 
@@ -73,6 +145,30 @@ Buglakova and colleagues examined the influence of feature normalization on slid
 **Transfer limit** · The frozen ViT uses LayerNorm. The abstract does not implicate its normalization or justify replacing it.
 
 [arxiv 2503.19545v1](context/searches/patch-blending.json) · [Check whether the seam moves when cores overlap](agenda.md#moving-seam)
+
+<a id="context-2606-00124v1"></a>
+
+### Mahmoud Mannes · 2026-05-28 · preprint posted
+
+[Positional Encodings Anchor Spatial Structure in Vision Transformers: A Geometric Perspective on Robustness](https://arxiv.org/abs/2606.00124v1)
+
+Mannes compared spatial organization in transformers with and without several positional encodings under disruptive shifts. The preprint reports that positional references stabilized representations during content disruption.
+
+**Transfer limit** · Representation stability during perturbation is distinct from accuracy at a membrane. This cautions against inferring that all positional structure is detrimental.
+
+[arxiv 2606.00124v1](context/rounds/edge-reliability/searches/transformer-crop-position.json)
+
+<a id="context-2606-08132v1"></a>
+
+### Oguzhan Ercan · 2026-06-06 · preprint posted
+
+[Phase Marginalization for Patch-Grid Instability in Vision Transformers](https://arxiv.org/abs/2606.08132v1)
+
+Ercan compared four aligned patch-grid phases against four generic shifts under matched inference cost in Cityscapes. The preprint reports +0.31 mean IoU over its strongest generic comparator in the authors' units. Eight phases gave little additional change over four.
+
+**Transfer limit** · The present 112-pixel step equals eight complete 14-pixel tokens. It does not vary the patch phase. The reported magnitude is not a projected gain here.
+
+[arxiv 2606.08132v1](context/rounds/edge-reliability/searches/transformer-crop-position.json) · [Compare central and peripheral predictions before blending](agenda.md#unblended-core-errors)
 
 <a id="context-2607-18990v1"></a>
 

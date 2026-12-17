@@ -713,3 +713,41 @@ The unresolved context question is whether an edge discontinuity disappeared or 
 ### Measurement and decision
 
 A training weight tied to represented course length needs evidence of recurring missed length and a matched permutation. It cannot assume that every interruption is a model error. Comparing apparent edge spacing requires paired coverage, a specific edge definition and placement sensitivity. Neither proposal supplies a thickness reference. The research map connects each of the six decisions to its originating thread and cited abstracts. No new fits or inference ran.
+
+## 2026-12-16 · 23:23 ET | Freeze the moving-seam test before measuring the maps
+
+**Registration** · [Did overlap move the seam?](threads/moving-seam.md) · [Overlapping encoder tiles](threads/overlap.md) · [Patch origin and seam errors](threads/grid.md) · `inner01`
+
+Commit 3183043 froze the first context proposal, its input digests, measurement code and competing interpretations. The question came from the discrepancy between better masks and worse seam route preference. The preceding Dice and route measurements were already known. The logit discontinuities were unmeasured at registration.
+
+### Scope
+
+The validator matched all eight original W+E maps with their overlap maps on the first draw with T28 excluded. It checked every fold against the original training groups, saved coordinates, frozen head and output digests. There are eight complete interior periods per axis. Each of the sixteen phases supplies 16,384 adjacent differences per axis and field. The other fourteen phases are the reference for the two joins. The unchanged image is a separate control in grayscale units.
+
+## 2026-12-16 · 23:24 ET | Overlap redistributed a discontinuity in all eight images
+
+**Diagnosis** · [Did overlap move the seam?](threads/moving-seam.md) · [Overlapping encoder tiles](threads/overlap.md) · [Patch origin and seam errors](threads/grid.md) · [Submitted code to measured results](threads/workers.md) · `inner01`
+
+Across the four development regions the excess jump at each original core edge fell from 2.981 to 1.289 logits. At the new join 112 pixels away it rose from −0.007 to 1.299. Their sum fell from 2.974 to 2.588, a 12.98% reduction. The same partial redistribution occurred in all eight fields and in both axis averages. This is a change in score continuity. It contributes no new Dice result.
+
+### Controls and counterexamples
+
+The reduction in combined excess ranged from 4.92% on T17 to 18.67% on T39. The reference-phase jump also fell from 0.205 to 0.177 logits. In the clean image the old and added phase excesses were 0.017 and 0.032 against a reference of 7.601 grayscale levels. Those units are distinct. The first draw still gained 2.07 Dice points while seam route preference fell 1.57 points.
+
+### Decision and next question
+
+Reject the explanation that overlap simply removed the join. A jump in a score is not a measured error against tissue. The next area worker must distinguish unreliable peripheral predictions from general smoothing, including cases in which an apparent seam improvement loses fine boundaries. The observation used sixteen saved maps and eight clean images, with no new fits, inference or drawing reads. A second read reproduced the complete result digest 5656a9ff.
+
+## 2026-12-16 · 23:32 ET | Check which prediction is right before changing the blend
+
+**Review** · [Did overlap move the seam?](threads/moving-seam.md) · [Overlapping encoder tiles](threads/overlap.md) · [Controlled combinations](threads/interactions.md)
+
+The fourteen reference phases lost 13.78% of their average jump. This comparison was made after registration. The 12.98% reduction in the sum of both seam excesses therefore offers little support for attributing the whole improvement to seam repair. A single-pixel comparison of the contributing views can test whether predictions nearer a core center agree more often with the drawing.
+
+### Second context review
+
+The registered worker brief included the measured result and its competing explanation. Five further Valency requests returned 50 hits and 45 distinct IDs. Four matched prior records and one preprint repeated a journal record. Eight of the remaining 40 works informed the decision. Convolutional halo results do not settle the behavior of attention across a crop. Position effects and different visible surroundings remain compatible.
+
+### Controlled test
+
+Compare contributors before averaging with a shared threshold, head and native term. Keep each pair on one axis at the same pixel, record both directions of disagreement for marked and unmarked locations, and separate reflected image edges. A general center advantage would justify testing spatial weights against their reversal and uniform averaging. Preserve a trade-off if a gain on one class costs the other. This is an exploratory study, independent of the locked outer procedure.

@@ -71,7 +71,19 @@
           "control": "Use each original W+E head on both grids. Halve the 224-pixel step and recalibrate the changed map on training regions only.",
           "decision": "Keep the mask improvement. Reject the explanation that it came from better seam routing. Interior Dice improved about as much as seam Dice, and seam route preference fell.",
           "next": "Distinguish the benefit of additional views from the effect of weighting those views. Preserve the field losses and review targets as counterexamples.",
-          "related": ["grid", "encoder", "retrieval"]
+          "related": ["moving-seam", "grid", "encoder", "retrieval"]
+        },
+        {
+          "id": "moving-seam",
+          "title": "Did overlap move the seam?",
+          "status": "Mixed",
+          "method": "G · Saved score maps",
+          "prediction": "If overlap repairs stitching discontinuities, the excess score jump at the old join should fall without growing at the added join.",
+          "control": "Pair original and overlap logits from the same head at identical positions. Use the other fourteen token phases as controls. Measure the same lines in the unchanged image.",
+          "decision": "The old jump fell and a new jump appeared halfway between the original joins. Their combined excess declined 12.98%. Every validation field showed partial redistribution. The simple seam-repair explanation failed.",
+          "next": "Separate location-specific reliability from the general reduction in score variation. A smoother output does not establish better route choice.",
+          "experiment": "moving-seam",
+          "related": ["overlap", "grid", "retrieval"]
         },
         {
           "id": "grid",
@@ -82,7 +94,7 @@
           "control": "Compare the original origin with translations of seven and fourteen native pixels. Map back to the same coordinates. Separate the interior from a one-token seam band.",
           "decision": "Only T32 with T28 excluded lost seam preference under both translations. This opened the overlap test. The evidence did not support averaging the half-token shift.",
           "next": "Keep patch origin, visible context and spatial blending distinct when interpreting the next test.",
-          "related": ["overlap", "sampling"]
+          "related": ["overlap", "moving-seam", "sampling"]
         },
         {
           "id": "encoder",

@@ -12,6 +12,7 @@ from urllib.request import urlopen
 from .data import ROOT
 from .dashboard import operations
 from .desk import command_history
+from .research_map import research
 
 PROGRESS = ROOT / 'docs' / 'progress'
 REPORTS = ROOT / 'artifacts' / 'reports'
@@ -34,33 +35,24 @@ def safe(text):
 
 
 def collect():
-    catalog = load(PROGRESS/'research-areas.json')
+    catalog = research()
     areas = []
     for area in catalog['areas']:
-        folder = PROGRESS/'literature'/area['id']
-        if not (folder/'queries.json').exists():
+        lit = area.get('literature')
+        if not lit:
             continue
-        queries = load(folder/'queries.json')
-        receipts = [load(folder/'searches'/(q['id']+'.json')) for q in queries
-                    if (folder/'searches'/(q['id']+'.json')).is_file()]
-        ids = {p['id'] for r in receipts for p in r['papers']}
-        screening = load(folder/'screening.json') if (folder/'screening.json').exists() else []
-        findings = load(folder/'findings.json') if (folder/'findings.json').exists() else {}
-        screened = {s['id'] for s in screening}
-        areas.append(dict(title=area['title'], searches=len(receipts), total=len(queries), papers=len(ids),
-                          screened=len(ids & screened), selected=sum(s['status']=='included' for s in screening),
-                          proposals=len(findings.get('proposals', [])), conclusion=findings.get('conclusion', '')))
+        areas.append(dict(title=area['title'],searches=sum(q['status']=='recorded' for q in lit['searches']),
+                          total=len(lit['searches']),papers=lit['records'],screened=lit['screened'],
+                          selected=lit['counts'].get('included',0),proposals=len(lit['proposals']),
+                          rounds=lit['rounds'],completed=lit['completed'],ideas=lit['proposals'],
+                          conclusion=lit['conclusion']))
     running = []
     for db in STATE.glob('*/ledger.sqlite'):
         running.extend((db.parent.name, op) for op in operations(db.parent) if op['status'] == 'running')
-    entries = []
-    for section in (PROGRESS/'research-journal.md').read_text(encoding='utf-8').split('\n## ')[1:]:
-        header, tags, text, *_ = section.split('\n\n')
-        stamp, title = header.split(' | ', 1)
-        entries.append(dict(date=stamp.split(' · ')[-1], title=title, text=text,
-                            stage=tags.split('**')[1] if tags.startswith('**') else ''))
+    entries = [dict(date=e['date'].split(' · ')[-1],title=e['title'],text=e['blocks'][0],stage=e['stage'])
+               for e in catalog['entries']]
     results = REPORTS/catalog['studies']['overlap']/'comparison.json'
-    return dict(areas=areas, entries=entries, running=running, jobs=command_history(),
+    return dict(areas=areas, entries=entries, running=running, jobs=command_history(),review=catalog['review'],
                 threads=sum(len(a['threads']) for a in catalog['areas']),
                 scope=catalog['studies']['overlap'], comparison=load(results)['results'] if results.exists() else None)
 
@@ -107,7 +99,7 @@ def screen(view, data, width, height, port, online):
             for job in active[:2]:
                 row(job['label'],SKY,True,right=job['status'])
         elif entries:
-            row('No active jobs', INK, True, right='Waiting for a registered comparison')
+            row('No active jobs', INK, True, right='See Research for decisions and open questions')
             if jobs:
                 row('Last command    '+jobs[-1]['label'], MUTED, right=jobs[-1]['status'])
         if data['comparison']:
@@ -132,16 +124,22 @@ def screen(view, data, width, height, port, online):
             label('Latest journal entry', entries[-1]['date'])
             paragraph(entries[-1]['text'])
     elif view == 'Research':
+        total = data['review']
+        row(f"{total['queries']} searches    {total['hits']} hits    {total['distinct']} distinct sources    "
+            f"{total['included']} retained", INK, True, right='Valency    /    title and abstract screening')
         for area in areas:
-            label(area['title'], f"{area['searches']}/{area['total']} searches")
+            latest = area['rounds'][-1]
+            label(area['title'], f"Round {len(area['rounds'])}   ·   {latest['status']}   ·   {area['searches']}/{area['total']} searches")
             bar = min(24, body//3)
             fraction = int(bar * area['screened'] / area['papers']) if area['papers'] else 0
             row('━'*fraction+'·'*(bar-fraction)+f"    {area['screened']}/{area['papers']} screened",
                 SKY, right=f"{area['selected']} included    {area['proposals']} proposals")
-            paragraph(area['conclusion'] or 'Screening evidence and recording transfer limits.', 3)
-        label('Evidence and decisions')
-        row(url+'/research', SKY)
-        row('Research proposals require a separate experiment decision.', MUTED)
+            paragraph(area['conclusion'] or 'Screening evidence and recording transfer limits.', 2)
+            if height>=30:
+                for idea in area['completed']+area['ideas']:
+                    row('  '+idea['title'],MINT if idea.get('outcome') else INK,right=idea['stage_label'])
+        label('Evidence and decisions',url+'/research')
+        row('Open proposals require an experiment decision before training.', MUTED)
     elif view == 'Jobs':
         label('Command history', f'{len(active)} active    {len(jobs)} total')
         row('Started     Job        Status         Command', MUTED,right='Duration')
