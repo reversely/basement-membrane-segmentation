@@ -109,4 +109,4 @@ lock barrier. Protected replay and outer dispatch have not been exercised
 by this development-only check.
 
 Run the focused checks from the attached project session with
-`.\nomad.cmd submit test -q --tb=short tests/test_study_backend.py`.
+`.\interplane.cmd submit test -q --tb=short tests/test_study_backend.py`.

@@ -42,7 +42,7 @@ The operator uses the exact quadratic boundary at each center. It sums whole sca
 
 Use `sample_features` with the registered flat training positions. Pass the same variant to `predict`, together with its own fitted W or W+E model. The caller must bind the variant to the fitted state in the experiment receipt. Only W+E receives tokens. Dense prediction preserves the clean image origin and shape and returns finite float32 signed scores. The evaluator owns masks, scores and admission decisions.
 
-On 17 December 2026 the attached Windows workspace ran `./nomad.cmd submit test -q --tb=short --durations=6 tests/test_directional_support.py`. All six checks passed in 16.86 seconds.
+On 17 December 2026 the attached Windows workspace ran `./interplane.cmd submit test -q --tb=short --durations=6 tests/test_directional_support.py`. All six checks passed in 16.86 seconds.
 
 | Input | Observed result |
 |---|---|

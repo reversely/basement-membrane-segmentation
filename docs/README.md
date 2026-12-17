@@ -1,10 +1,23 @@
-# Document index
+# INTERPLANE documentation
+
+**[Document of record](INTERPLANE.md)** · [Evidence map](progress/maps/interplane.md) · [Literature and controls](progress/maps/interplane-literature.md)
+
+*Automated basement membrane segmentation and cross-modal morphometry through virtual sectioning.*
+
+The document of record sets the question, method, evidence requirements
+and interface. Use it for current work. The earlier microscopy studies
+compared complete profiles. Their [observations](progress/microscopy-join.md)
+remain useful for understanding the need for a withheld prediction.
 
 Start with the [research map](progress/research-map.md), [area literature
 reviews](progress/literature/README.md) and [research API](RESEARCH_API.md).
 The [handover](handoff/README.md) describes live operation and outstanding work.
 
-The root commit, `03c3452` (`initial commit`), placed the complete unzipped handoff here. [`SHA256SUMS`](SHA256SUMS) records the original files.
+## Original study design and implementation
+
+The six phases define the acquisition audit, baseline, controls and
+research loop. Apply them within the current methodology. [Original digests](SHA256SUMS)
+preserve the handoff from commit `03c3452`.
 
 | File | Role |
 |---|---|

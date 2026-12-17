@@ -10,7 +10,7 @@ def headed(arguments):
     if os.name != 'nt' or os.getenv('NOMAD_DESK_MEMBER') or {'-h','--help'}.intersection(arguments):
         return False
     return bool(arguments and arguments[0] not in {
-        'desk','monitor','plan','preflight','status','logs','pause','stop','_supervise'})
+        'desk','monitor','paths','plan','preflight','status','logs','pause','stop','_supervise'})
 
 
 if __name__ == '__main__':

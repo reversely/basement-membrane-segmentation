@@ -8,9 +8,10 @@ import numpy as np
 
 from nomad_harness.data import MANIFEST, MARKED, study_field
 from nomad_harness.geometry import thin, chains, routes
+from interplane.paths import locations
 
 parser = argparse.ArgumentParser()
-parser.add_argument('--data-root', type=Path, default=Path('.nomad/inputs/nomad'))
+parser.add_argument('--data-root', type=Path, default=locations()['data'])
 args = parser.parse_args()
 settings = [(500, 0, 510), (1000, 0, 238), (2000, 0, 105), (1000, .5, 213)]
 counts = {f'{length}:{offset}': 0 for length, offset, _ in settings}

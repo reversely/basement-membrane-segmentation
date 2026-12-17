@@ -1,23 +1,33 @@
-# Operations and storage
+# INTERPLANE · Operations and storage
+
+Start with the [research method](../INTERPLANE.md) and [evidence map](../progress/maps/interplane.md).
+The [dashboard](http://127.0.0.1:8765/) follows the scored research loop.
+The [microscopy workspace](http://127.0.0.1:8765/microscopy) opens the
+acquisitions, profiles and virtual sections. A completed profile search
+does not qualify as a withheld prediction.
 
 ## Microscopy workspace
 
+Run `.\interplane.cmd paths` to see the absolute storage locations for this checkout.
+Use `.\interplane.cmd paths state` for the research root and `paths data` for the lung files.
+Paths below beginning with `$state` are relative to that research root.
+
 The research desk serves the [organizers’ brief](http://127.0.0.1:8765/challenge)
-from the source Markdown and figure in `.nomad`. The input fetcher checks both
+from the source Markdown and figure in `$state`. The input fetcher checks both
 against [the recorded upload](../../config/challenge.json). The browser renders
 them offline with the [pinned renderer](../../third_party/markdown-it/SOURCE.json).
 Its [study inputs](http://127.0.0.1:8765/challenge#study) use the NeXus axes for
 each of the 13 TEM fields, including the four unmarked repeat views.
 
 From the repository root, use uv, Python 3.13 and curl. The first command
-reads available NeXus inputs and fetches missing lung files from NOMAD.
+reads available NeXus inputs and fetches missing lung files from the original release.
 Repeat it to check the pinned sources and repair damaged array copies.
 The desktop app also accepts imports on an empty workspace.
 
 ```powershell
-.\nomad.cmd microscopy import-lung
-.\nomad.cmd microscopy verify
-.\nomad.cmd microscopy desk --open
+.\interplane.cmd microscopy import-lung
+.\interplane.cmd microscopy verify
+.\interplane.cmd microscopy desk --open
 ```
 
 Use [the microscopy desk](http://127.0.0.1:8766/) in the browser. **Microscopy ↗**
@@ -26,9 +36,9 @@ for this checkout, including a custom port. It lists the addresses when
 multiple desks are running. **Compare profiles** beside the dashboard field
 selector opens the latest released profile comparison. It keeps the selected
 field when the comparison includes it. Ctrl+C stops the microscopy foreground
-server. On Unix the equivalent prefix is `./nomad microscopy`.
-The runtime is pinned in `microscopy/uv.lock`. Keep the entire
-`.nomad/microscopy` directory on persistent local storage or set
+server. On Unix the equivalent prefix is `./interplane microscopy`.
+The runtime is pinned in `microscopy/uv.lock`. Keep the directory returned by
+`.\interplane.cmd paths microscopy` on persistent local storage or set
 `MICROSCOPY_ROOT` for every command. Back up the directory while stopped.
 Restore it under the same root and run `verify` before reopening the desk.
 
@@ -72,7 +82,7 @@ uv run --project microscopy --locked python -m microscopy.check_browser
 
 ## Verify an isolated study split
 
-Use `.\nomad.cmd submit test -q -s -rs --tb=short tests/test_study_roles.py`.
+Use `.\interplane.cmd submit test -q -s -rs --tb=short tests/test_study_roles.py`.
 The [replay](../progress/maps/study-roles.md) needs the original inner01
 ledger, audited export, score objects and frozen encoder cache. It uses
 real training partitions and fresh numeric processes, so allow several
@@ -81,7 +91,7 @@ BLAS count fixed through fitting, calibration, inference and replay.
 
 ## Monitor a scored investigation
 
-Use `.\nomad.cmd desk --open` and check Trials. The controller owns the queue.
+Use `.\interplane.cmd desk --open` and check Trials. The controller owns the queue.
 It can run up to three numeric comparisons and one investigator concurrently.
 The [plan](../progress/cycles/model-investigations/plan.json) and
 [admission rule](../progress/cycles/model-investigations/five-region.md)
@@ -89,12 +99,12 @@ are the inputs. Do not launch a second writer for the same queue.
 
 | Command | Effect |
 |---|---|
-| `.\nomad.cmd cycle --id model-investigations status` | Inspect the local durable record. Check the live Jobs pane for the supervising process. |
-| `.\nomad.cmd cofi verify` | Resolve the locked study environment, verify the reviewed upstream Git blobs and check the model definitions. |
-| `.\nomad.cmd cofi prepare` | Download missing pretrained models from the official hosts. Verify lengths and SHA-256 against the [checkpoint record](../../studies/cofi/checkpoints.json). |
-| `.\nomad.cmd submit cycle --id model-investigations run` | Start the finite registered queue in the attached workspace. The launcher returns after process startup. |
-| `.\nomad.cmd cycle --id model-investigations pause` | Pause admission at the next controller boundary. Existing numeric trials can finish. |
-| `.\nomad.cmd submit cycle --id model-investigations resume` | Acquire the exclusive lock, reuse prior responses and products, and recheck blocked transitions within existing limits. |
+| `.\interplane.cmd cycle --id model-investigations status` | Inspect the local durable record. Check the live Jobs pane for the supervising process. |
+| `.\interplane.cmd cofi verify` | Resolve the locked study environment, verify the reviewed upstream Git blobs and check the model definitions. |
+| `.\interplane.cmd cofi prepare` | Download missing pretrained models from the official hosts. Verify lengths and SHA-256 against the [checkpoint record](../../studies/cofi/checkpoints.json). |
+| `.\interplane.cmd submit cycle --id model-investigations run` | Start the finite registered queue in the attached workspace. The launcher returns after process startup. |
+| `.\interplane.cmd cycle --id model-investigations pause` | Pause admission at the next controller boundary. Existing numeric trials can finish. |
+| `.\interplane.cmd submit cycle --id model-investigations resume` | Acquire the exclusive lock, reuse prior responses and products, and recheck blocked transitions within existing limits. |
 
 The queue consumes released comparisons, assigns an area investigator,
 validates its citations and records the decision. A repeat uses the second
@@ -111,18 +121,18 @@ Compare with the [published table](../progress/five-region.md) after
 the next publication event.
 
 The attached controller also supervises child investigations. Use
-`.\nomad.cmd cycle --id shared-readouts status` for the
+`.\interplane.cmd cycle --id shared-readouts status` for the
 [joint classifier comparisons](../progress/cycles/shared-readouts/protocol.md).
 Read `readouts` for each branch's reservation, registration and disposition.
 The parent may have finished its own comparisons while its process
 continues to supervise children. Check Jobs before resuming the parent.
-Use `.\nomad.cmd submit trial --id five-split-depth replay` only after its
+Use `.\interplane.cmd submit trial --id five-split-depth replay` only after its
 release. Replay verifies the registered measurements without new training.
 
 ### Returning after an interrupted Windows session
 
 If `psmux list-sessions` has no server and localhost is down, use
-`.\nomad.cmd desk --open` first. Check Jobs for the cycle process. An old
+`.\interplane.cmd desk --open` first. Check Jobs for the cycle process. An old
 state file can say “running” after the process exited. When the controller
 is absent, use the cycle resume command above. It reacquires the writer
 lock, checks committed products and dispatches outstanding trials under
@@ -188,7 +198,7 @@ the parent closes it continues serving unfinished children under the same
 writer lock. One investigator can review at a time. The three numeric
 slots include active adaptive studies. The [profile test](../progress/cycles/profile-localization/protocol.md)
 uses only the frozen maps and has no fit allowance. Inspect
-`profile-localization` with `.\nomad.cmd cycle --id profile-localization status`
+`profile-localization` with `.\interplane.cmd cycle --id profile-localization status`
 after its screen opens. Pause and resume the workspace through
 `model-investigations` to keep the child plans together. A required
 input failure leaves the evidence and spent attempts intact.
@@ -222,9 +232,9 @@ can explain a forecast or loss, and the controller determines admission
 from the unrounded evidence. Labeled validation images are never supplied
 to the reviewer. The [flowchart](../progress/maps/harness.md) covers both outcomes.
 
-Inspect `.nomad/cycles/model-investigations/state.json` for agent activity,
+Inspect `$state/cycles/model-investigations/state.json` for agent activity,
 reservations and events. `turns/<task>/<attempt>/` holds the scoped packet,
-lifecycle and returned JSON. Numeric ledgers remain in `.nomad/trials/<id>/`.
+lifecycle and returned JSON. Numeric ledgers remain in `$state/trials/<id>/`.
 Public results and investigator decisions are in `docs/progress/experiments/`
 and `docs/progress/cycles/`. The controller publishes pages after a release
 or decision. After editing the publication code, republish the linked pages with
@@ -232,11 +242,11 @@ or decision. After editing the publication code, republish the linked pages with
 
 ## One visible research workspace
 
-From the repository root run `.\nomad.cmd desk --open` on Windows.
+From the repository root run `.\interplane.cmd desk --open` on Windows.
 This needs Windows Terminal, psmux, and the pinned uv runtime. The launcher
 looks up psmux on both the process PATH and the current Windows user PATH.
 It derives a stable session name from the repository path and prints it.
-Reopen with `.\nomad.cmd desk` or the printed `psmux attach -t` command.
+Reopen with `.\interplane.cmd desk` or the printed `psmux attach -t` command.
 Use Ctrl+B then W to choose a window and Ctrl+B then D to detach.
 
 | Window | What to read |
@@ -251,15 +261,15 @@ Use Ctrl+B then W to choose a window and Ctrl+B then D to detach.
 The [overview](http://127.0.0.1:8765/), [research map](http://127.0.0.1:8765/research),
 [journal](http://127.0.0.1:8765/journal) and [monitor](http://127.0.0.1:8765/monitor)
 share the same loopback server. A quantitative or literature command started
-with `.\nomad.cmd` runs in a named job window. The calling shell receives its
+with `.\interplane.cmd` runs in a named job window. The calling shell receives its
 output and exit status. The pane closes when the command ends. Its request,
-output and exit status are under `.nomad/desk/commands/<id>/`.
+output and exit status are under `$state/desk/commands/<id>/`.
 
 For asynchronous execution, prefix the command with `submit`, for example
-`.\nomad.cmd submit literature --area morphology`. It waits for the command
+`.\interplane.cmd submit literature --area morphology`. It waits for the command
 pane to confirm startup. An immediate zero means that the job started or
 already finished successfully. Read the final outcome in Jobs or run
-`.\nomad.cmd desk --jobs` for the full history as JSON. The dashboard shows
+`.\interplane.cmd desk --jobs` for the full history as JSON. The dashboard shows
 the command name, scope, times and status. Arguments and output stay on disk.
 The launcher only starts the command you supply. It never promotes a proposal
 or interprets a zero exit code as a research finding.
@@ -273,10 +283,10 @@ the replacement. The original ledger retains its failure. A blocker without a
 verified replacement stays under Needs attention.
 
 Reopening the desk does not dispatch any jobs. Use
-`.\nomad.cmd desk --refresh Monitor` after server code changes.
-`.\nomad.cmd check-ui` opens a visible Edge check and closes its own browser.
-`.\nomad.cmd check-figures` inspects the published measurement charts in Edge.
-Unix has a separate `./nomad desk` entry point. Windows psmux is the
+`.\interplane.cmd desk --refresh Monitor` after server code changes.
+`.\interplane.cmd check-ui` opens a visible Edge check and closes its own browser.
+`.\interplane.cmd check-figures` inspects the published measurement charts in Edge.
+Unix has a separate `./interplane desk` entry point. Windows psmux is the
 tested environment for this workflow.
 
 ## Dispatch a whole comparison
@@ -287,19 +297,19 @@ decision before running. Use the same commands if a trial is interrupted.
 For example, the first course-weighting trial used
 
 ```powershell
-.\nomad.cmd trial --id course-weighting register
-.\nomad.cmd submit trial --id course-weighting execute
+.\interplane.cmd trial --id course-weighting register
+.\interplane.cmd submit trial --id course-weighting execute
 ```
 
 Use `encoder-alignment` for the training-only intensity reference or
 `unblended-core-errors` for the contributor comparison. Open Trials in
 psmux to see active work and stage counts. The SQLite ledger and
-per-attempt artifacts live under `.nomad/trials/<id>/`. The harness
+per-attempt artifacts live under `$state/trials/<id>/`. The harness
 resumes only when the registration matches. A completed phase requires
 verified artifacts from every expected child. The final result joins
 the registration under `docs/progress/experiments/<id>/`.
 
-`.\nomad.cmd trial --id course-weighting replay` verifies the completed
+`.\interplane.cmd trial --id course-weighting replay` verifies the completed
 artifacts and recomputes the summary from saved measurements. It does
 not repeat fitting. The exploratory controller uses trusted operators on
 this machine. It does not provide the full five-search isolation or
@@ -308,9 +318,9 @@ release guarantees required for the adaptive score.
 The [paired replication](../progress/cycles/paired-draws/protocol.md)
 shares the exclusive controller with `model-investigations`. It admits at
 most two draws and respects the three-trial workspace limit. Inspect its
-receipts with `.\nomad.cmd cycle --id paired-draws status`. During joint
-operation use `.\nomad.cmd cycle --id model-investigations pause` and
-`.\nomad.cmd submit cycle --id model-investigations resume` to pause
+receipts with `.\interplane.cmd cycle --id paired-draws status`. During joint
+operation use `.\interplane.cmd cycle --id model-investigations pause` and
+`.\interplane.cmd submit cycle --id model-investigations resume` to pause
 admission and then recheck both plans. Numeric work in flight continues.
 Each plan retains its own start time, resource limits and attempt counts.
 An explicit pause on the second plan stays in force. Once the first plan
@@ -325,16 +335,16 @@ slots freed. Check dispatch counts before interpreting a restart as a refit.
 
 ## Measure the protected study roles
 
-Use the extracted NOMAD root and pinned encoder from this workspace.
+Use the verified lung inputs and pinned encoder from this workspace.
 
 ```powershell
-.\nomad.cmd submit measure --profile study --data-root .nomad/inputs/nomad
-.\nomad.cmd plan --profile study --data-root .nomad/inputs/nomad
+.\interplane.cmd submit measure --profile study --data-root (.\interplane.cmd paths data)
+.\interplane.cmd plan --profile study --data-root (.\interplane.cmd paths data)
 ```
 
 The first command fits four benchmarks in an independent timing scope,
 measures repeat-view and review work, and stores a receipt in
-`.nomad/measurements/<identity>/timing.json`. A second invocation on a
+`$state/measurements/<identity>/timing.json`. A second invocation on a
 completed identical build verifies its existing evidence. The plan command
 lists 100 fixed jobs, 45 protected conditional fits, the per-search
 allocation and any unresolved prerequisites without fitting. See the
@@ -347,18 +357,18 @@ The first attached study is `lung01`. The supervisor runs through the
 psmux command pane. The registered default backend is `builtin`.
 
 ```powershell
-.\nomad.cmd status --id lung01 --json
-.\nomad.cmd logs --id lung01
-.\nomad.cmd submit replay --id lung01
+.\interplane.cmd status --id lung01 --json
+.\interplane.cmd logs --id lung01
+.\interplane.cmd submit replay --id lung01
 ```
 
 The first launch on this machine used
-`.\nomad.cmd submit start --profile study --id lung01 --data-root .nomad/inputs/nomad`.
+`.\interplane.cmd submit start --profile study --id lung01 --data-root (.\interplane.cmd paths data)`.
 Before a fresh launch, measure and plan with the intended configuration
 and choose a new study ID. A second launch with an active owner reports
 the existing status. For a deliberate pause, run
-`.\nomad.cmd pause --id lung01`. It drains the current role. Resume
-with `.\nomad.cmd submit resume --id lung01` to reacquire the exclusive
+`.\interplane.cmd pause --id lung01`. It drains the current role. Resume
+with `.\interplane.cmd submit resume --id lung01` to reacquire the exclusive
 lock, check the measurement, audit committed outputs and fence interrupted
 attempts. `stop` is terminal. Do not change the scientific sources or
 the numerical environment of a registered run.
@@ -368,7 +378,7 @@ To test an external implementation channel use the same preflight with
 on CLI 0.178.0 found additional model tools. A refused backend has no
 assignment and cannot silently switch implementation.
 
-The private records are in `.nomad/lung01/ledger.sqlite`. The
+The private records are in `$state/lung01/ledger.sqlite`. The
 [decision map](../progress/maps/live-study.md) describes each transition.
 The compact log gives operation IDs. Attempt files retain the worker
 receipts. Compressed assessments under `reports/<search>` carry the
@@ -383,18 +393,18 @@ uses the archived first-draw development maps. Run each command from
 the repository root with the original local study objects available.
 
 ```powershell
-.\nomad.cmd diagnose --id moving-seam register
-.\nomad.cmd submit diagnose --id moving-seam execute
-.\nomad.cmd desk --jobs
+.\interplane.cmd diagnose --id moving-seam register
+.\interplane.cmd submit diagnose --id moving-seam execute
+.\interplane.cmd desk --jobs
 ```
 
 Registration binds the screened proposal and design to the exact paired
 input archives and measurement code. It performs no measurements. Execution
 reads the existing predictions and clean arrays without refitting or accessing
-drawings. Checkpoints live in `.nomad/observations/<id>/<registration>/`.
+drawings. Checkpoints live in `$state/observations/<id>/<registration>/`.
 The same execution command can continue a partial measurement. A complete
 run writes `results.json` beside its registration only after each field
-and both axes are present. Use `.\nomad.cmd diagnose --id moving-seam replay`
+and both axes are present. Use `.\interplane.cmd diagnose --id moving-seam replay`
 to compare a fresh read of the same inputs to the complete measurements.
 Field timings cover the individual reads and calculations. Jobs shows
 total command time. This workflow cannot dispatch training.
@@ -428,7 +438,7 @@ The [journal source](../progress/research-journal.md) is ordered oldest first.
 Append dated entries with a concrete observation, interpretation, next action
 and evidence path. The page refreshes from disk without rebuilding.
 
-After preparing the frozen cache, ` .\nomad.cmd investigate --id lung_dev01`
+After preparing the frozen cache, ` .\interplane.cmd investigate --id lung_dev01`
 sequences trusted built-in development, mechanism analysis, alignment controls,
 resampling, smoothing, worklists, retrieval diagnostics, conditional tracing,
 confirmation and decision replay in the attached workspace.
@@ -440,15 +450,15 @@ these components separately. For individual steps use the order below.
 The accepted-revision verification uses an existing qualifying development
 comparison. Run these commands from the workspace. The build uses the
 four-call agent interface with the built-in backend. Code and numeric outputs
-are stored under `.nomad/inner01/verification/T01/`. The source bindings,
-leases, costs and outcome digests are in `.nomad/inner01/research.sqlite`.
+are stored under `$state/inner01/verification/T01/`. The source bindings,
+leases, costs and outcome digests are in `$state/inner01/research.sqlite`.
 
 ```powershell
-.\nomad.cmd operator-build --id inner01 --search T01
-.\nomad.cmd operator-fit --id inner01 --search T01
-.\nomad.cmd operator-score --id inner01 --search T01
-.\nomad.cmd operator-probe --id inner01 --search T01
-.\nomad.cmd operator-probe --id inner01 --search T01 --replay
+.\interplane.cmd operator-build --id inner01 --search T01
+.\interplane.cmd operator-fit --id inner01 --search T01
+.\interplane.cmd operator-score --id inner01 --search T01
+.\interplane.cmd operator-probe --id inner01 --search T01
+.\interplane.cmd operator-probe --id inner01 --search T01 --replay
 ```
 
 On the completed inner01 ledger the visible investigation ran through replay
@@ -457,27 +467,27 @@ decisions and regenerated identical interval traces. All 120 fits remained at
 one attempt each. A new ID running the whole sequence from scratch is untested.
 
 ```powershell
-.\nomad.cmd develop --id inner01
-.\nomad.cmd mechanisms --id inner01
-.\nomad.cmd controls --id inner01
-.\nomad.cmd sampling --id inner01
-.\nomad.cmd smoothing --id inner01
-.\nomad.cmd losses --id inner01
-.\nomad.cmd brightness --id inner01
-.\nomad.cmd brightness --id inner01 --parent W+E
-.\nomad.cmd contrast --id inner01
-.\nomad.cmd review --id inner01
-.\nomad.cmd trace --id inner01
-.\nomad.cmd assess --id inner01
-.\nomad.cmd grid-features --id inner01
-.\nomad.cmd grid --id inner01
-.\nomad.cmd grid-prepare --id inner01
-.\nomad.cmd grid-infer --id inner01
-.\nomad.cmd grid-score --id inner01
-.\nomad.cmd tangents --id inner01
-.\nomad.cmd confirm --id inner01
-.\nomad.cmd replay --id inner01
-.\nomad.cmd status --id inner01 --json
+.\interplane.cmd develop --id inner01
+.\interplane.cmd mechanisms --id inner01
+.\interplane.cmd controls --id inner01
+.\interplane.cmd sampling --id inner01
+.\interplane.cmd smoothing --id inner01
+.\interplane.cmd losses --id inner01
+.\interplane.cmd brightness --id inner01
+.\interplane.cmd brightness --id inner01 --parent W+E
+.\interplane.cmd contrast --id inner01
+.\interplane.cmd review --id inner01
+.\interplane.cmd trace --id inner01
+.\interplane.cmd assess --id inner01
+.\interplane.cmd grid-features --id inner01
+.\interplane.cmd grid --id inner01
+.\interplane.cmd grid-prepare --id inner01
+.\interplane.cmd grid-infer --id inner01
+.\interplane.cmd grid-score --id inner01
+.\interplane.cmd tangents --id inner01
+.\interplane.cmd confirm --id inner01
+.\interplane.cmd replay --id inner01
+.\interplane.cmd status --id inner01 --json
 ```
 
 The grid commands read the original review records. Run them in the listed
@@ -497,23 +507,23 @@ Use T24 sealed, E, field T05 for a checked example. Original and expanded lists
 share the same prediction. The tracing experiment can change retrieval only.
 
 Use the same develop command to resume a paused run on the unchanged runtime.
-For an interrupted brightness comparison, use `.\nomad.cmd resume --id inner01`.
+For an interrupted brightness comparison, use `.\interplane.cmd resume --id inner01`.
 The controller binds the recurring regions and hashes of the original score maps
-and site records in `.nomad/inner01/trials/W-brightness.json`. It reserves both
+and site records in `$state/inner01/trials/W-brightness.json`. It reserves both
 arms for every qualifying search before fitting. The browser lists the triggering
 regions and shows changes only after all four validation regions have scores.
 Choose Adaptive comparisons in Image scores to see committed fields sooner.
 The W+E comparison uses separate built-in fit and clean-image inference processes.
 The contrast probe reloads all heads, requires exact identity on the untouched
 image and retains the original thresholds and reference locations. Check
-`.nomad/inner01/operations/` for timed analysis records.
+`$state/inner01/operations/` for timed analysis records.
 The smoothing analysis waits for four matched folds. Its comparison records
-are under `.nomad/inner01/smoothing/<sealed group>/<parent>/`. Each record
+are under `$state/inner01/smoothing/<sealed group>/<parent>/`. Each record
 retains the parent digests and all field, region and mean differences. These
 are development scores only. No outer decision is released by these commands.
 
-For a regenerated benchmark, ` .\nomad.cmd repeats --id transfer01` evaluates
-all four translated acquisitions. ` .\nomad.cmd review --id transfer01` seals
+For a regenerated benchmark, ` .\interplane.cmd repeats --id transfer01` evaluates
+all four translated acquisitions. ` .\interplane.cmd review --id transfer01` seals
 and scores proposals on the nine drawn fields. Export portable records with
 `$env:PYTHONPATH='src'` and
 `uv run --locked --extra encoder --python 3.13 python scripts/export_development.py --id inner01`.
@@ -524,8 +534,8 @@ proposal hashes and excludes machine paths, raw images and authentication data.
 
 ```sh
 cd /Users/slee/Repos/basement-membrane-segmentation
-uv sync --locked --python 3.13
-PYTHONPATH=src uv run --locked --python 3.13 pytest -q
+uv sync --locked --extra encoder --python 3.13
+PYTHONPATH=src uv run --locked --extra encoder --python 3.13 pytest -q
 python3 scripts/check_docs.py
 ```
 
@@ -535,18 +545,18 @@ encoder extraction or its full interpolation check:
 
 ```sh
 uv sync --locked --extra encoder --python 3.13
-./nomad prepare-encoder
+./interplane prepare-encoder
 ```
 
-The input fetcher is `scripts/fetch_nomad_inputs.py`. Public raw files are fetched
-and verified without NOMAD login. Checkpoint URL/digest are in
+The input fetcher is `scripts/fetch_inputs.py`. Public raw files are fetched
+and verified without a login. Checkpoint URL/digest are in
 `config/encoder.json`; upstream source and license are in `third_party/dinov2/`.
 
 ## Inspect or restart the monitor
 
 ```sh
-./nomad status --id native02 --json
-PYTHONPATH=src uv run --locked --python 3.13 python -m nomad_harness.dashboard --port 8765
+./interplane status --id native02 --json
+./interplane monitor --port 8765
 ```
 
 Open `http://127.0.0.1:8765/?run=native02`. The monitor is read-only. Use the run selector to switch between local runs.
@@ -565,15 +575,15 @@ Git contains code, environment locks, original phases, handover, tests, fixed
 benchmark reports, fitted head states, receipts and the complete original
 `docs/agent_log.md` conversation.
 
-These paths are **local, not in Git**:
+The following paths are local. Use `.\interplane.cmd paths` for their absolute locations.
 
 | Path | Contents / recovery |
 |---|---|
-| `.nomad/inputs/nomad/` | Audited source data; copy or refetch with verification |
-| `.nomad/weights/` | Official encoder weights; copy or fetch from pinned config |
-| `.nomad/features/` | Frozen tokens; copy or regenerate with `prepare-encoder` |
-| `.nomad/native01/`, `.nomad/native02/` | Complete ledgers, score maps, detailed evidence and logs; copy to preserve the exact local runs |
-| `.nomad/agentcheck*/` | Private integration logs/workspaces; preserve for diagnosis, excluding `agent-runtime/` and temporary directories |
+| `paths data` | Audited source data; copy or refetch with verification |
+| `$state/weights/` | Official encoder weights; copy or fetch from pinned config |
+| `$state/features/` | Frozen tokens; copy or regenerate with `prepare-encoder` |
+| `$state/native01/`, `$state/native02/` | Complete ledgers, score maps, detailed evidence and logs; copy to preserve the exact local runs |
+| `$state/agentcheck*/` | Private integration logs/workspaces; preserve for diagnosis, excluding `agent-runtime/` and temporary directories |
 
 Do not archive copied authentication/runtime directories. Zero copied `auth.json`
 files remained when checked. Do not copy `.venv`; recreate it from the lock.
@@ -609,11 +619,11 @@ submit. The [join record](../progress/microscopy-join.md) includes tested
 IDs, export format, evidence limits and recovery checks.
 
 ```powershell
-.\nomad.cmd microscopy submit --collection $collection --offline
-.\nomad.cmd microscopy status --collection $collection --batch $batch
-.\nomad.cmd microscopy replay --collection $collection --batch $batch
-.\nomad.cmd microscopy report --collection $collection --batch $batch
-.\nomad.cmd microscopy export --collection $collection --batch $batch
+.\interplane.cmd microscopy submit --collection $collection --offline
+.\interplane.cmd microscopy status --collection $collection --batch $batch
+.\interplane.cmd microscopy replay --collection $collection --batch $batch
+.\interplane.cmd microscopy report --collection $collection --batch $batch
+.\interplane.cmd microscopy export --collection $collection --batch $batch
 ```
 
 Use `pause`, `resume` or `cancel` with the same two IDs. Resume a lost worker

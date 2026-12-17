@@ -1,5 +1,13 @@
 # Repository working guidance
 
+Start with [INTERPLANE](docs/INTERPLANE.md), the scientific document of record,
+and its [evidence map](docs/progress/maps/interplane.md). Preserve the stated
+research question. Separate recognition from native boundary estimation.
+Use only context for correspondence and freeze predictions before inspecting
+the target. Keep the original segmentation, geometric prediction and any
+image-supported refinement distinct. Earlier studies provide baseline
+evidence and operating constraints.
+
 The deliverable is an unattended research system for one basement-membrane
 segmentation objective, with robustness and morphological usefulness informing
 controlled investigations. The scientific design establishes questions, controls

@@ -1,4 +1,13 @@
-# Research API
+# INTERPLANE research API
+
+`$state` refers to the directory returned by `.\interplane.cmd paths state`.
+
+[Document of record](INTERPLANE.md) · [Evidence map](progress/maps/interplane.md) · [Live research map](http://127.0.0.1:8765/research)
+
+This page covers the original score-driven localization loop. Its outputs
+can supply image evidence for virtual sectioning. The loop scores agreement
+with human drawings. The cross-modal question requires separate predictions
+on withheld intervals and native evidence for any boundary revision.
 
 ## What owns the next step?
 
@@ -23,7 +32,7 @@ control. These are the records the controller used next.
 The [cycle plan](progress/cycles/model-investigations/plan.json) bounds turns,
 simultaneous trials, token reservations, time, searches and fits. JSON records
 under `docs/progress/cycles/` contain public decisions. Machine-specific state
-under `.nomad/cycles/` retains requests, lease history, status and usage.
+under `$state/cycles/` retains requests, lease history, status and usage.
 The controller reuses a signed answer after restarting. The CLI provides
 token usage at the end of a turn. It can enforce time and process limits
 during a call, then reject a response that exceeds its reservation.
@@ -116,14 +125,14 @@ read-only views. From the repository root on the machine holding the study,
 the following commands exercise the recorded workflow in order.
 
 ```powershell
-.\nomad.cmd operator-build --id inner01 --search T01
-.\nomad.cmd operator-fit --id inner01 --search T01
-.\nomad.cmd operator-score --id inner01 --search T01
-.\nomad.cmd operator-probe --id inner01 --search T01
-.\nomad.cmd operator-probe --id inner01 --search T01 --replay
+.\interplane.cmd operator-build --id inner01 --search T01
+.\interplane.cmd operator-fit --id inner01 --search T01
+.\interplane.cmd operator-score --id inner01 --search T01
+.\interplane.cmd operator-probe --id inner01 --search T01
+.\interplane.cmd operator-probe --id inner01 --search T01 --replay
 ```
 
-Under `.nomad/inner01/`, `ledger.sqlite` holds 168 scientific fits.
+Under `$state/inner01/`, `ledger.sqlite` holds 168 scientific fits.
 `research.sqlite` records the implementation briefs, submissions and eight
 verification fits. Counting the latter as new scientific experiments would
 count the same comparison twice. Detailed verification records live under
@@ -156,7 +165,7 @@ questions. An exited command may have contributed no additional evidence.
 
 The [trial controller](../src/nomad_harness/trial_control.py) reads a frozen
 exploratory design. The caller starts one finite comparison with
-`.\nomad.cmd submit trial --id course-weighting execute`. It returns after
+`.\interplane.cmd submit trial --id course-weighting execute`. It returns after
 startup. The controller owns stage dispatch, receipts, resume, matched
 scoring and the final summary. The contributor trial also implements its
 own conditional successor. A failure before the comparison is complete

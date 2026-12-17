@@ -1,11 +1,32 @@
-# NOMAD 1.12 — Basement membrane segmentation and quantification
+# INTERPLANE
 
-The project asks how well an automatic segmentation of human lung electron
-micrographs follows the marked basal lamina, including faint stretches and
-bends. Dice, precision and recall measure agreement with the drawings. Other
-checks ask which stretches were missed and whether review positions are useful.
+*Automated basement membrane segmentation and cross-modal morphometry through virtual sectioning.*
 
-Open the [challenge brief](http://127.0.0.1:8765/challenge) for the organizers’
+> Can AI learn how basement membrane morphology is expressed across different electron microscopy techniques, and use that relationship to improve the automated quantification and discovery of structural variations?
+
+**[Read the methodology](docs/INTERPLANE.md)** · [Evidence map](docs/progress/maps/interplane.md) · [Eight source studies](docs/progress/maps/interplane-literature.md) · [Live dashboard](http://127.0.0.1:8765/) · [Microscopy](http://127.0.0.1:8765/microscopy)
+
+We study the basal lamina in human lung. A model first locates the membrane.
+Native greyscale profiles then provide evidence for its two edges. A drawing can
+test whether the model found the right course. Different brush widths limit
+what it can tell us about physical thickness.
+
+**What can a virtual section predict?** Set aside a TEM interval. Use only
+the surrounding morphology to retrieve virtual sections of serial SBF-SEM
+surfaces. Freeze the prediction before examining the interval. Compare it
+with interpolation, TEM-only examples and the original image model.
+Preserve the acquired segmentation, the geometric prediction and any
+image-supported revision separately. An unexplained gap is a finding to
+inspect, never an instruction to close it.
+
+## Evidence so far
+
+The [earlier virtual sections](docs/progress/microscopy-join.md) were
+selected by whole-profile agreement. They show that shapes can match.
+Whether serial geometry improves prediction of withheld tissue remains open.
+The scores below measure **localization against human drawings**.
+
+Open the [original challenge brief](http://127.0.0.1:8765/challenge) for the organizers’
 instructions, micrograph and acquisition tables. The [study inputs](http://127.0.0.1:8765/challenge#study)
 show the calibration recorded for each local field. Select any marked field
 to inspect its masks. Use [Microscopy](http://127.0.0.1:8765/microscopy)
@@ -114,7 +135,7 @@ command reconnects to the repository session. The dashboard also works
 with just the committed evidence. Full image layers require local inputs.
 
 ```powershell
-.\nomad.cmd desk --open
+.\interplane.cmd desk --open
 ```
 
 The [overview](http://127.0.0.1:8765/) shows progress and recent findings.
@@ -128,8 +149,9 @@ evidence. Regenerate the score maps for interactive image inspection.
 ## Study profile
 
 ```sh
-./nomad preflight --profile study --data-root "$NOMAD_DATA_ROOT"
-./nomad plan --profile study --data-root "$NOMAD_DATA_ROOT"
+INTERPLANE_DATA_ROOT="$(./interplane paths data)"
+./interplane preflight --profile study --data-root "$INTERPLANE_DATA_ROOT"
+./interplane plan --profile study --data-root "$INTERPLANE_DATA_ROOT"
 ```
 
 The study requires a timing receipt for the installed build. The
@@ -146,19 +168,19 @@ PYTHONPATH=src uv run --locked --extra encoder --python 3.13 pytest -q
 
 ## Audited real TEM baseline
 
-The public NOMAD files are available online. Download and validate them, then run the fixed native L/W benchmark:
+Download and validate the public lung acquisitions, then run the fixed native L/W benchmark.
 
 ```sh
-PYTHONPATH=src uv run --locked --extra encoder --python 3.13 python scripts/fetch_nomad_inputs.py
-./nomad benchmark --id native01 --data-root .nomad/inputs/nomad
+PYTHONPATH=src uv run --locked --extra encoder --python 3.13 python scripts/fetch_inputs.py
+./interplane benchmark --id native01 --data-root "$(./interplane paths data)"
 ```
 
 For the complete four-method fixed benchmark, pre-stage frozen features and include the encoder arms:
 
 ```sh
-./nomad prepare-encoder
-NOMAD_ENCODER=1 ./nomad benchmark --id native02 \
-  --data-root .nomad/inputs/nomad --methods L W E W+E
+./interplane prepare-encoder
+INTERPLANE_ENCODER=1 ./interplane benchmark --id native02 \
+  --data-root "$(./interplane paths data)" --methods L W E W+E
 ```
 
 This is the fixed held-out comparison for the research harness. See [encoder verification](docs/progress/frozen-encoder.md)

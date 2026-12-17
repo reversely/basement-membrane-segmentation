@@ -162,7 +162,7 @@ visible context.
 ## Replay checks
 
 From the attached workspace run
-` .\nomad.cmd submit test -q --tb=short tests/test_encoder_triggers.py `.
+` .\interplane.cmd submit test -q --tb=short tests/test_encoder_triggers.py `.
 The first two checks use the published development receipts. They
 replay each search separately and reject a mismatched control and a
 missing field. The two grid replays also require the local `inner01`

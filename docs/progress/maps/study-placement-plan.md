@@ -140,7 +140,7 @@ support. For example, `measurements['W+E@50']` has the following views.
 
 ## Verification boundary
 
-Run `.\nomad.cmd submit test -q --tb=short tests/test_study_placement_plan.py`
+Run `.\interplane.cmd submit test -q --tb=short tests/test_study_placement_plan.py`
 in the attached workspace. The replay uses original T01-excluded score
 archives and support-specific training thresholds, builds new review
 pools with strong IDs, and compares the field measurements, paired

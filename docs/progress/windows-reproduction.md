@@ -21,9 +21,9 @@ From the repository root in PowerShell, use a new ID for a changed runtime.
 
 ```powershell
 $env:PYTHONPATH = 'src'
-uv run --locked --python 3.13 --extra encoder python scripts/fetch_nomad_inputs.py
-.\nomad.cmd prepare-encoder
-.\nomad.cmd reproduce --archive artifacts/reports/native02 --id transfer01
+uv run --locked --python 3.13 --extra encoder python scripts/fetch_inputs.py
+.\interplane.cmd prepare-encoder
+.\interplane.cmd reproduce --archive artifacts/reports/native02 --id transfer01
 uv run --locked --python 3.13 --extra encoder python -m nomad_harness.dashboard --open
 ```
 

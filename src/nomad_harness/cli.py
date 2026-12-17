@@ -1,4 +1,4 @@
-"""Repository-root NOMAD operator command."""
+"""Repository-root INTERPLANE operator command."""
 
 import argparse
 import json
@@ -29,7 +29,7 @@ def profile_config(args):
         value = getattr(args, name, None)
         if value is not None:
             config[name] = value
-    root = getattr(args, "data_root", None) or os.environ.get("NOMAD_DATA_ROOT")
+    root = getattr(args, "data_root", None) or os.environ.get("INTERPLANE_DATA_ROOT")
     if root:
         config["data_root"] = str(Path(root).resolve())
     config["runtime"] = runtime_identity()
@@ -112,16 +112,20 @@ def launch(study_id, config, foreground):
             ledger.close()
             if state == "running":
                 print(f"Study: {study_id}\nLauncher: detached subprocess (tmux unavailable)\n"
-                      f"State: {root}\nLogs: ./nomad logs --id {study_id}\n"
-                      f"Next: ./nomad status --id {study_id} --json")
+                      f"State: {root}\nLogs: ./interplane logs --id {study_id}\n"
+                      f"Next: ./interplane status --id {study_id} --json")
                 return 0
         time.sleep(0.1)
     raise SystemExit(f"Supervisor did not become ready; see {root / 'launcher.log'}")
 
 
 def main():
-    parser = argparse.ArgumentParser(prog="nomad")
+    from interplane.paths import locations
+    storage = locations()
+    parser = argparse.ArgumentParser(prog="interplane")
     sub = parser.add_subparsers(dest="command", required=True)
+    paths = sub.add_parser("paths", help="Locate study storage, input files and cached features")
+    paths.add_argument("name", nargs="?", choices=tuple(storage))
     literature = sub.add_parser("literature", help="Collect a research area's registered Valency queries")
     literature.add_argument("--area", required=True)
     literature.add_argument("--round", help="Scoped follow-up under the area's rounds directory")
@@ -164,10 +168,10 @@ def main():
     restore = sub.add_parser("reproduce")
     restore.add_argument("--id", required=True)
     restore.add_argument("--archive", type=Path, required=True)
-    restore.add_argument("--data-root", type=Path, default=PROJECT/".nomad/inputs/nomad")
-    restore.add_argument("--encoder-cache", type=Path, default=PROJECT/".nomad/features")
+    restore.add_argument("--data-root", type=Path, default=storage['data'])
+    restore.add_argument("--encoder-cache", type=Path, default=storage['features'])
     restore.add_argument("--encoder-checkpoint", type=Path,
-                         default=PROJECT/".nomad/weights/dinov2_vits14_pretrain.pth")
+                         default=storage['weights']/"dinov2_vits14_pretrain.pth")
     confirm = sub.add_parser("confirm", help="Confirm the leading development method on the second draw")
     confirm.add_argument("--id", required=True)
     review = sub.add_parser("review", help="Score label-free review lists")
@@ -180,7 +184,7 @@ def main():
     repeat = sub.add_parser("repeats", help="Evaluate the four repeat acquisitions")
     repeat.add_argument("--id", required=True)
     repeat.add_argument("--encoder-checkpoint", type=Path,
-                        default=PROJECT/".nomad/weights/dinov2_vits14_pretrain.pth")
+                        default=storage['weights']/"dinov2_vits14_pretrain.pth")
     controls = sub.add_parser("controls", help="Audit alignment and physical map controls")
     controls.add_argument("--id", required=True)
     sampling = sub.add_parser("sampling", help="Run controlled digital sampling probes")
@@ -233,10 +237,10 @@ def main():
     smooth_review.add_argument("--id",required=True)
     development = sub.add_parser("develop", help="Run the real inner comparisons with sealed outer groups")
     development.add_argument("--id", required=True)
-    development.add_argument("--data-root", type=Path, default=PROJECT/".nomad/inputs/nomad")
-    development.add_argument("--encoder-cache", type=Path, default=PROJECT/".nomad/features")
+    development.add_argument("--data-root", type=Path, default=storage['data'])
+    development.add_argument("--encoder-cache", type=Path, default=storage['features'])
     development.add_argument("--encoder-checkpoint", type=Path,
-                             default=PROJECT/".nomad/weights/dinov2_vits14_pretrain.pth")
+                             default=storage['weights']/"dinov2_vits14_pretrain.pth")
     native = sub.add_parser("benchmark")
     native.add_argument("--id", required=True)
     native.add_argument("--data-root")
@@ -245,6 +249,10 @@ def main():
     native.add_argument('--encoder-cache')
     native.add_argument('--encoder-checkpoint')
     args = parser.parse_args()
+    if args.command == 'paths':
+        values = {k:str(p) for k,p in storage.items()}
+        print(values[args.name] if args.name else json.dumps(values, indent=2))
+        return
     if args.command == "literature":
         from .valency import collect, publish_metadata
         return (publish_metadata if args.publish_metadata else collect)(args.area,args.round)

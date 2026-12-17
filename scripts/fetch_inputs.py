@@ -14,10 +14,11 @@ import numpy as np
 
 from nomad_harness.data import MANIFEST, study_field
 from nomad_harness import challenge
+from interplane.paths import locations
 
 BASE = challenge.SOURCE['raw']
 parser = argparse.ArgumentParser()
-parser.add_argument('--data-root', type=Path, default=Path('.nomad/inputs/nomad'))
+parser.add_argument('--data-root', type=Path, default=locations()['data'])
 args = parser.parse_args()
 args.data_root.mkdir(parents=True, exist_ok=True)
 if shutil.disk_usage(args.data_root).free < 256 * 1024**2:
@@ -58,4 +59,4 @@ report = {'source': BASE, 'files': records, 'fields_verified': len(MANIFEST['fie
 print(f'All {len(records)} files verified; inventory: {args.data_root / "verified-inventory.json"}')
 
 # The reference material is displayed verbatim, outside the model inputs.
-challenge.fetch(Path(__file__).resolve().parents[1]/'.nomad')
+challenge.fetch(locations()['state'])

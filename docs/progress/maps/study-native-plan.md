@@ -123,7 +123,7 @@ on the ablated model.
 
 ## Reproducing the check
 
-Run `.\nomad.cmd submit test -q --tb=short tests/test_study_native_plan.py`
+Run `.\interplane.cmd submit test -q --tb=short tests/test_study_native_plan.py`
 in the attached study workspace. The check uses the original inner01
 maps, marked fields, frozen token cache and accepted revision database.
 It verifies B eligibility and the matched parent, alias isolation, the

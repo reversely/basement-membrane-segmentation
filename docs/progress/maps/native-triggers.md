@@ -88,6 +88,6 @@ The T01 local-channel gain came with lower recall. The encoder-backed T40 local 
 
 ## Verification and remaining evidence
 
-On 17 December 2026 the attached workspace ran `.\nomad.cmd submit test -q --tb=short tests/test_native_triggers.py`. Nine checks passed on the first submission. The second passed ten in 5.36 seconds after adding the content-checked route receipts, fit bindings and encoder-backed brightness replay. The tests used the original development releases and local archives. No fitting, new trial or historical selection occurred.
+On 17 December 2026 the attached workspace ran `.\interplane.cmd submit test -q --tb=short tests/test_native_triggers.py`. Nine checks passed on the first submission. The second passed ten in 5.36 seconds after adding the content-checked route receipts, fit bindings and encoder-backed brightness replay. The tests used the original development releases and local archives. No fitting, new trial or historical selection occurred.
 
 The stored evidence contains no authorized four-split removal trial for this branch. The checks exercised refusal of an unrelated assessment. The positive removal-to-orientation path and a recurring raw zero-reach finding still lack measured examples. The controller owns isolation, reservation, scheduling and durable decision writes.

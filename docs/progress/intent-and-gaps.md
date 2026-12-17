@@ -1,5 +1,10 @@
 # Intent, source evidence and implementation gaps
 
+The [INTERPLANE document of record](../INTERPLANE.md) governs current
+scientific work. The [evidence map](maps/interplane.md) connects it to the
+measured results and remaining tests. This source guide preserves the
+earlier decisions that shaped the segmentation loop.
+
 The complete [supplied conversation](../agent_log.md) is committed unchanged,
 including embedded images. SHA-256 of the supplied bytes:
 `7168cfe51b5a29b06ea4e124debb397984abeddd863557ce1ce5fdf997702821`.

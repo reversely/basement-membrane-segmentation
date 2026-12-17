@@ -30,10 +30,10 @@ accuracy result. All nine marked fields are being cached with progress logged
 in `.nomad/encoder-extraction.log`.
 
 ```sh
-./nomad prepare-encoder
-NOMAD_ENCODER=1 ./nomad benchmark --id native02 \
+./interplane prepare-encoder
+INTERPLANE_ENCODER=1 ./interplane benchmark --id native02 \
   --data-root .nomad/inputs/nomad --methods L W E W+E
-./nomad status --id native02 --json
+./interplane status --id native02 --json
 ```
 
 This fixed benchmark does not implement or validate the full Phase 5 adaptive

@@ -4,6 +4,9 @@ docs/reference/nomad_inputs.json text eol=lf
 docs/agent_log.md text eol=lf
 third_party/dinov2/** text eol=lf
 third_party/markdown-it/** text eol=lf
+third_party/katex/** text eol=lf
+interplane text eol=lf
+interplane.cmd text eol=crlf
 *.py text eol=lf
 # Published byte hashes include the original final CRLF on these operators.
 # No conversion on checkout, staging or cross-platform replay.

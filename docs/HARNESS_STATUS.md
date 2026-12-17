@@ -1,4 +1,9 @@
-# Harness implementation status
+# INTERPLANE · Research harness status
+
+The [document of record](INTERPLANE.md) sets the current method.
+The [evidence map](progress/maps/interplane.md) separates localization,
+edge estimates and tests of withheld morphology. This page tracks the
+original segmentation infrastructure.
 
 [Research API](RESEARCH_API.md) · [Current evidence](handoff/CURRENT.md) · [Operations](handoff/OPERATIONS.md) · [Open requirements](handoff/NEXT.md)
 

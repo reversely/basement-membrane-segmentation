@@ -21,7 +21,7 @@ different training heads. The 48 projections cover eight unique fields.
 The checks exercised no newly fitted models or directional filters.
 There is no new efficacy estimate or evidence of generalization here.
 Rerun them from the attached project session with
-`.\nomad.cmd submit test -q --tb=short -x tests/test_directional_sources.py`.
+`.\interplane.cmd submit test -q --tb=short -x tests/test_directional_sources.py`.
 
 ## Source map
 

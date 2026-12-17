@@ -1,1 +1,1 @@
-"""NOMAD 1.12 research harness."""
+"""INTERPLANE research harness."""

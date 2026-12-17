@@ -96,6 +96,6 @@ Commit the snapshot, reservation and successor leases atomically. Reconcile leas
 
 ## Evidence from the attached workspace
 
-On 17 December 2026 the first focused submission passed five checks. The final `.\nomad.cmd submit test -q --tb=short tests/test_study_policy.py` passed six in 2.44 seconds. They used the [recorded T01 implementation and probe](../../../artifacts/reports/inner01/operator-evidence.json). The measured faint-reach response supported the prediction in T24, T32 and T40 with a T28 tie. Retention under half contrast supported it in T24 and T32, contradicted it in T40 and tied in T28. Retention therefore remained mixed.
+On 17 December 2026 the first focused submission passed five checks. The final `.\interplane.cmd submit test -q --tb=short tests/test_study_policy.py` passed six in 2.44 seconds. They used the [recorded T01 implementation and probe](../../../artifacts/reports/inner01/operator-evidence.json). The measured faint-reach response supported the prediction in T24, T32 and T40 with a T28 tie. Retention under half contrast supported it in T24 and T32, contradicted it in T40 and tied in T28. Retention therefore remained mixed.
 
 The checks used the observed operator cost envelope to exercise protected accounting. A full-study forecast still requires phase-specific measurements. Leaving one fewer fit per search than the pair needed tested refusal. Withholding measured inference records tested retry behavior. These were policy checks on saved receipts. No study, model fit or new trial ran.

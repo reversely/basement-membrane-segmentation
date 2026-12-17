@@ -84,7 +84,7 @@ and original-image contrast never pass through the resampler.
 ## Evidence from 17 December 2026
 
 The attached Windows workspace ran
-`./nomad.cmd submit test -q --tb=short tests/test_pitch_control.py`.
+`./interplane.cmd submit test -q --tb=short tests/test_pitch_control.py`.
 Five checks passed in 16.06 seconds. They reconstructed the five recorded
 eligibility decisions, checked all twenty private partitions and verified
 the three physical transformations on original image crops. The archived

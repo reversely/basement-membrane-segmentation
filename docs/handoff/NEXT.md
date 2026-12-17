@@ -1,4 +1,21 @@
-# Next work
+# INTERPLANE · Next work
+
+## Resolve the conditional prediction question
+
+Read the [document of record](../INTERPLANE.md) and [evidence map](../progress/maps/interplane.md).
+
+1. Follow the score-driven TEM investigation through both matched controls.
+   Retain absolute percentage points, relative change and every regional loss.
+2. Test whether the frozen TEM recognizers can support serial tracing. Keep
+   the one marked serial face out of fitting, cutoff selection and source selection.
+   Report any tracking seeded by that drawing as a separate experiment.
+3. Select TEM context without access to the target. Verify that changing
+   target information cannot affect the frame, descriptors, ranking or weights.
+   Seal the virtual prediction, interpolation and held-region TEM library
+   results before the evaluator opens the target.
+4. Measure paired localization and availability on identical sites.
+   Retain disputed gaps, native edge evidence, distinct output masks and the
+   decisions that led to each revision. Report negative and unresolved results.
 
 ## Microscopy workspace
 

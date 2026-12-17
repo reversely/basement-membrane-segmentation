@@ -1,6 +1,19 @@
-# Current state
+# INTERPLANE · Current state
 
 17 December 2026, Toronto
+
+The [document of record](../INTERPLANE.md) separates basal lamina localization,
+native edge estimation and conditional morphological prediction. The
+[evidence map](../progress/maps/interplane.md) traces each claim to its
+controls. The [eight source studies](../progress/maps/interplane-literature.md)
+support individual steps. Predicting unseen TEM morphology from unpaired
+serial data remains an open question.
+
+The current fixed result is **48.81% five-region Dice** against drawings.
+It does not measure boundary accuracy. Prior whole-profile matches used the
+target during selection. Keep them separate from any future prediction test.
+The serial detector reached **9.26% Dice** on the only marked face. All
+six candidate patches came from one stack with unverified depth spacing.
 
 The [prospective study](../progress/maps/live-study.md) began in the
 attached workspace at 15:22 UTC with the built-in backend. The controller
@@ -9,7 +22,8 @@ candidate costs and admitted the first sampling experiment at 15:53 UTC.
 The 18 sampling calls finished and the controller selected smoothing
 at 15:58 UTC. Two ranking assessments followed smoothing. The first
 grid-shift assessment finished at 16:35 UTC. Local and global brightness
-cost measurements followed. The outer comparison remains sealed.
+cost measurements followed. The controller completed T01 confirmation and
+started T24 benchmarks by 17:04 UTC. The outer comparison remains sealed.
 The [current reserve](../progress/maps/study-timing.md) is 145 protected
 fits, 10.19 elapsed hours, 9.39 CPU hours and 60.12 GB. The figure excludes
 adaptive experiments and is a projection. No outer score has been released.
@@ -415,7 +429,8 @@ supplied drawings; disease classification was neither trained nor validated.
 
 The numeric models, receipts, scores and source identities are traceable in
 [`artifacts/reports/native02/`](../../artifacts/reports/native02/).
-The Windows reconstruction stores full score arrays in `.nomad/transfer01/`.
+The Windows reconstruction stores full score arrays under `transfer01/`
+in the directory returned by `.\interplane.cmd paths state`.
 See [run details](../progress/native02-and-agent-boundary.md) for timings and the
 disk-reserve stop/resume. No fitted result was lost.
 

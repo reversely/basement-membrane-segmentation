@@ -1,5 +1,7 @@
 # Evidence by research area
 
+`$state` refers to the directory returned by `.\interplane.cmd paths state`.
+
 [Which tests are worth doing?](agenda.md) · [Papers and transfer limits](papers.md) · [Hypothesis threads](../research-map.md)
 
 ## Follow-up reviews
@@ -57,7 +59,7 @@ change requiring a future protocol.
 The [paper index](papers.md) uses Valency’s first available date, precision
 and date basis. The same source ID may be read for more than one question.
 The count of unique retained sources uses the pair of provider and ID.
-For an existing local cache, `.\nomad.cmd literature --area context --publish-metadata`
+For an existing local cache, `.\interplane.cmd literature --area context --publish-metadata`
 verifies each response digest and rejects conflicts with published metadata.
 This operation makes no network request.
 
@@ -67,8 +69,8 @@ Start from one open thread. A controller creates the review brief once.
 The commands below show how the completed second context round was set up.
 
 ```powershell
-.\nomad.cmd research-brief --thread overlap --round edge-reliability --observation moving-seam --max-searches 5 --max-hits 50
-.\nomad.cmd literature --area context --round edge-reliability
+.\interplane.cmd research-brief --thread overlap --round edge-reliability --observation moving-seam --max-searches 5 --max-hits 50
+.\interplane.cmd literature --area context --round edge-reliability
 ```
 
 Between those steps the assigned area worker reads `brief.json` and the prior
@@ -91,7 +93,7 @@ outcome. Summarize the round in its README and link it to the thread.
 The controller decides whether the evidence warrants a separate experiment.
 These retrospective briefs cannot be used as inputs to a sealed adaptive search.
 
-Local responses in `.nomad/literature/<area>/` include the abstracts and
+Local responses in `$state/literature/<area>/` include the abstracts and
 are excluded from version control. The portable record includes the exact
 arguments, source IDs, titles, warnings and response digest. Returning a
 paper in a search is distinct from accepting it as evidence. An independent

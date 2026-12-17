@@ -149,7 +149,7 @@ reference and report local trade-offs separately.
 
 ## Verification boundary
 
-Run `.\nomad.cmd submit test -q --tb=short tests/test_study_sampling_plan.py`
+Run `.\interplane.cmd submit test -q --tb=short tests/test_study_sampling_plan.py`
 in the attached workspace. The replay uses genuine T01-excluded maps,
 archived heads, clean images, drawings and token volumes. The historical
 archive predates the signed isolated-role returns. It can verify the

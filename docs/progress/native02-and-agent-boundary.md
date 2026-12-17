@@ -13,7 +13,7 @@ those receipts. Identical stored artifacts were deduplicated, the obsolete timin
 cache removed, and the optional PyTorch extraction installation reclaimed after
 all feature caches were verified. No image, fitted model or committed result was
 discarded. Further extraction reinstalls the locked optional dependency with
-`./nomad prepare-encoder`.
+`./interplane prepare-encoder`.
 
 Portable reports, per-field results, fitted numeric states, receipts, cache
 inventory and explanatory summaries are in `artifacts/reports/native02/`.

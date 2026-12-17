@@ -12,13 +12,15 @@ from pathlib import Path
 
 from nomad_harness.data import MARKED, MANIFEST, _read_array
 from nomad_harness.encoder import ROOT, sha256, identity, load_encoder, extract_cache
+from interplane.paths import locations
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--data-root', type=Path, default=ROOT/'.nomad/inputs/nomad')
-    parser.add_argument('--weights', type=Path, default=ROOT/'.nomad/weights/dinov2_vits14_pretrain.pth')
-    parser.add_argument('--cache', type=Path, default=ROOT/'.nomad/features')
+    storage = locations()
+    parser.add_argument('--data-root', type=Path, default=storage['data'])
+    parser.add_argument('--weights', type=Path, default=storage['weights']/'dinov2_vits14_pretrain.pth')
+    parser.add_argument('--cache', type=Path, default=storage['features'])
     parser.add_argument('--fields', nargs='+', choices=sorted(MARKED), default=sorted(MARKED))
     args = parser.parse_args()
     args.cache.mkdir(parents=True, exist_ok=True)

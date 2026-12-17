@@ -1,4 +1,10 @@
-# Where can the segmentation improve?
+# INTERPLANE research maps
+
+Start with [the scientific question and evidence map](interplane.md) and
+the [eight source studies](interplane-literature.md). The [document of
+record](../../INTERPLANE.md) defines the method, controls and interface.
+
+## Where can the segmentation improve?
 
 [Measured comparisons](../research-map.md) · [Area investigations](../cycles/journal.md) · [Original chronology](../research-journal.md) · [Screened literature](../literature/papers.md) · [Live workspace](http://127.0.0.1:8765/research)
 
