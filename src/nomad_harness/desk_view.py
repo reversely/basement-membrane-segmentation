@@ -13,6 +13,7 @@ from .data import ROOT
 from .dashboard import operations
 from .desk import command_history, trial_status
 from .research_map import research
+from .cycle_records import local_status
 
 PROGRESS = ROOT / 'docs' / 'progress'
 REPORTS = ROOT / 'artifacts' / 'reports'
@@ -60,6 +61,7 @@ def collect():
             t['status']='interrupted'
     return dict(areas=areas, entries=entries, running=running, jobs=jobs,review=catalog['review'],trials=trials,
                 threads=sum(len(a['threads']) for a in catalog['areas']),
+                cycles=local_status(catalog['cycles']),
                 scope=catalog['studies']['overlap'], comparison=load(results)['results'] if results.exists() else None)
 
 
@@ -154,10 +156,19 @@ def screen(view, data, width, height, port, online):
     elif view == 'Trials':
         trials = data['trials']
         label('Controlled comparisons',f"{len(trials)} registered ledgers")
-        for trial in trials:
+        for cycle in data.get('cycles',[]):
+            budget,used,who = cycle['limits'],cycle['used'],cycle['investigator']
+            row(cycle['id']+'    '+cycle['status'],INK,True,
+                right=f"{used['turns']}/{budget['turns']} turns  ·  {used['output_tokens']:,} generated tokens")
+            event = cycle['last_event']
+            row('Investigator    '+(who['task'] if who else event['event']),SKY,
+                right=f"{len(cycle.get('five',{}).get('assignments',{}))} five-region assignments")
+        unfinished = sorted([t for t in trials if t['status']!='complete'],
+                            key=lambda t:(t['status']!='running',-t['started']))
+        for trial in unfinished:
             state = trial['status']
             label(trial['id'].replace('-',' '),state+'    ·    '+f"{trial['cpu_seconds']/60:.1f} CPU min")
-            for phase in trial['stages']:
+            for phase in trial['stages'][-1:]:
                 done,total = phase['done'],phase['total']
                 length = min(36,max(4,body-60))
                 fill = done*length//total
@@ -168,8 +179,10 @@ def screen(view, data, width, height, port, online):
                 c = trial['current']
                 row('  Working on '+c['fold']+'   /   '+c['method'],INK,True,
                     right=f"{time.time()-c['since']:.0f} s this job")
-        label('Publication',url+'/research')
-        paragraph('Stage counts track completed work. The evaluator waits for all matched predictions before scoring.')
+        completed = [t for t in trials if t['status']=='complete']
+        label('Released results',url+'/research')
+        for t in sorted(completed,key=lambda x:-x['updated'])[:max(0,height-len(lines)-1)]:
+            row(t['id'].replace('-',' ').title(),MUTED,right=f"{t['cpu_seconds']/60:.1f} CPU min")
     elif view == 'Jobs':
         label('Command history', f'{len(active)} active    {len(jobs)} total')
         row('Started     Job        Status         Command', MUTED,right='Duration')

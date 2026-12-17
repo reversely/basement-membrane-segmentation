@@ -1,10 +1,202 @@
 # Reviewed papers by area
 
-26 Valency searches returned 273 records and 208 distinct source IDs. The workers retained 39 distinct IDs for 40 readings across areas. These counts use source IDs, so two versions of a study need separate screening.
+42 Valency searches returned 417 records and 330 distinct source IDs. The workers retained 75 distinct IDs for 76 readings across areas. These counts use source IDs, so two versions of a study need separate screening.
 
 Dates refer to the first availability reported by Valency. Month and year precision are preserved. These readings cover the abstracts. Follow the linked titles for the primary sources.
 
 [Experiment proposals](agenda.md) · [Screening protocol](README.md) · [Research map](../research-map.md)
+
+## Encoder and learned features
+
+Does reading a middle transformer block help the same classifier follow membrane bends better than reading late or final tokens?
+
+The evidence comes from Valency abstracts. No source measured the proposed single-layer comparison on lung TEM under the present folds and head.
+
+[Review](representation/README.md) · [Queries](representation/queries.json) · [All screening decisions](representation/screening.json)
+
+<a id="representation-2305-01279v1"></a>
+
+### Fangjian Lin et al. · 2023-05-02 · preprint posted
+
+[Exploring vision transformer layer choosing for semantic segmentation](https://arxiv.org/abs/2305.01279v1)
+
+Lin and colleagues selected and fused transformer features for semantic segmentation through a learned module. They report improvements from adaptive selection and motivate it with variation in the useful layer across images.
+
+**Transfer limit** · The decoder acquires extra parameters. An advantage of one block under fixed capacity remains unknown.
+
+[arxiv 2305.01279v1](representation/searches/dense-layer-probes.json) · [Compare frozen blocks 6, 9 and 12 with a matched linear head](agenda.md#encoder-depth)
+
+<a id="representation-2401-00463v2"></a>
+
+### Ani Vanyan et al. · 2023-12-31 · preprint posted
+
+[Analyzing Local Representations of Self-supervised Vision Transformers](https://arxiv.org/abs/2401.00463v2)
+
+Vanyan and colleagues compared patch representations for few-shot segmentation, retrieval, identification and tracking. They found a retrieval setting where DINO surpassed DINOv2. Task choice mattered even for strong local descriptors.
+
+**Transfer limit** · A different encoder and retrieval task cannot determine layer choice for the shared mask objective.
+
+[arxiv 2401.00463v2](representation/searches/late-layer-locality.json) · [Compare frozen blocks 6, 9 and 12 with a matched linear head](agenda.md#encoder-depth)
+
+<a id="representation-2604-23452v1"></a>
+
+### Jainum Sanghavi · 2026-04-25 · preprint posted
+
+[From Edges to Depth: Probing the Spatial Hierarchy in Vision Transformers](https://arxiv.org/abs/2604.23452v1)
+
+Sanghavi probed a frozen ViT-B/16 for local boundaries and depth at successive layers, including random-weight controls. The preprint reports boundary decoding at blocks 5–6 and a later peak for depth at block 8. Both weakened at the final classification layer.
+
+**Transfer limit** · Classification pretraining, a different ViT and natural images. The timing motivates sampling separated depths, without predicting a numerical gain here.
+
+[arxiv 2604.23452v1](representation/searches/dense-layer-probes.json) · [Compare frozen blocks 6, 9 and 12 with a matched linear head](agenda.md#encoder-depth)
+
+<a id="representation-2611-09133v1"></a>
+
+### Mohammad Sarhangzadeh et al. · 2026-11-06 · preprint posted
+
+[DINO-Nucleus: Multi-Level Self-Supervised Features for Nucleus Instance Segmentation](https://arxiv.org/abs/2611.09133v1)
+
+Sarhangzadeh and colleagues used multilevel DINOv2 features for microscopy nuclei, adapting the model with low-rank updates. They report successful segmentation and counting with several output targets.
+
+**Transfer limit** · Nucleus labels, fine-tuning and predictions of centers and flows prevent isolation of block choice.
+
+[arxiv 2611.09133v1](representation/searches/biomedical-feature-depth.json) · [Compare frozen blocks 6, 9 and 12 with a matched linear head](agenda.md#encoder-depth)
+
+## Classifier and optimization
+
+Does nonlinear mixing of frozen encoder and native features improve segmentation?
+
+Abstract-level review only. No retrieved study isolates this activation on lung TEM. Fixed features, optimization and task differ across sources.
+
+[Review](classifier/README.md) · [Queries](classifier/queries.json) · [All screening decisions](classifier/screening.json)
+
+<a id="classifier-32863491"></a>
+
+### Dietlmeier, Julia et al. · 2019-10-31 · electronic publication
+
+[Few-shot hypercolumn-based mitochondria segmentation in cardiac and outer hair cells in focused ion beam-scanning electron microscopy (FIB-SEM) data.](https://doi.org/10.1016/j.patrec.2019.10.031)
+
+Dietlmeier and colleagues interpolated VGG features for each FIB-SEM pixel, selected features using L1 logistic regression and applied gradient boosting. The method segmented mitochondria with few annotated examples.
+
+**Transfer limit** · Feature selection and boosting changed together. The classifiers, organelles and image formation differ from this trial.
+
+[pubmed 32863491](classifier/searches/microscopy-pixel-classifiers.json) · [Can a shallow nonlinear classifier recover more membrane from the same features?](agenda.md#nonlinear-head)
+
+<a id="classifier-2404-12172v2"></a>
+
+### Tommie Kerssies et al. · 2024-04-18 · preprint posted
+
+[How to Benchmark Vision Foundation Models for Semantic Segmentation?](https://arxiv.org/abs/2404.12172v2)
+
+Kerssies and colleagues benchmarked semantic segmentation under varying decoder, backbone and training choices. They found a linear decoder representative of more expensive settings in their fine-tuning benchmark. Frozen linear probing gave a different picture.
+
+**Transfer limit** · Fine-tuning changes the representation. The fixed-encoder trial has a narrower interpretation.
+
+[arxiv 2404.12172v2](classifier/searches/frozen-dense-probes.json) · [Can a shallow nonlinear classifier recover more membrane from the same features?](agenda.md#nonlinear-head)
+
+<a id="classifier-2603-02293v3"></a>
+
+### Zice Wang et al. · 2026-03-02 · preprint posted
+
+[Spectral Overfitting in Noisy Linear Probing of Pretrained Representations](https://arxiv.org/abs/2603.02293v3)
+
+Wang and colleagues varied feature rank for linear classifiers with noisy labels on fixed pretrained representations. Intermediate ranks could help, but tuned full-rank classifiers beat selected PCA probes.
+
+**Transfer limit** · This classification preprint motivates a matched fitting control. It cannot establish annotation noise or segmentation effects in these images.
+
+[arxiv 2603.02293v3](classifier/searches/nonlinear-probe-controls.json) · [Can a shallow nonlinear classifier recover more membrane from the same features?](agenda.md#nonlinear-head)
+
+<a id="classifier-2605-07221v1"></a>
+
+### Wei Jiang et al. · 2026-05-08 · preprint posted
+
+[DINO-MVR: Multi-View Readout of Frozen DINOv3 for Annotation-Efficient Medical Segmentation](https://arxiv.org/abs/2605.07221v1)
+
+Jiang and colleagues fitted lightweight MLP probes on three frozen DINOv3 blocks, with multiple resolutions, augmentations, fusion and smoothing. The preprint reports strong results on endoscopy, dermoscopy and MRI with limited annotations.
+
+**Transfer limit** · The abstract bundles readout and inference changes. It gives no isolated nonlinear benefit in TEM.
+
+[arxiv 2605.07221v1](classifier/searches/frozen-dense-probes.json) · [Can a shallow nonlinear classifier recover more membrane from the same features?](agenda.md#nonlinear-head)
+
+<a id="classifier-2611-27796v1"></a>
+
+### Erfan Amidi et al. · 2026-11-20 · preprint posted
+
+[$\varepsilon$-SegFormer: Multi-Resolution Vision Transformers for Sparsely Supervised Segmentation in Electron Microscopy](https://arxiv.org/abs/2611.27796v1)
+
+Amidi and colleagues compared readouts in a multiresolution transformer trained on sparse organelle labels in FIB-SEM. The preprint reports its compact head on local tokens performed best.
+
+**Transfer limit** · The encoder learned its context from multiple views, with a cell mask at evaluation. This supports a bounded head comparison only.
+
+[arxiv 2611.27796v1](classifier/searches/microscopy-pixel-classifiers.json) · [Can a shallow nonlinear classifier recover more membrane from the same features?](agenda.md#nonlinear-head)
+
+## Supervision and example selection
+
+Can high-scoring unmarked training rows reduce predictions outside paint without reducing Dice?
+
+Two Valency searches returned 16 IDs. Five abstracts informed this comparison. None tests this exact weighting rule on a fixed lung TEM classifier. The drawing cannot verify negative tissue identity.
+
+[Review](examples/README.md) · [Queries](examples/queries.json) · [All screening decisions](examples/screening.json)
+
+<a id="examples-2206-06665v3"></a>
+
+### Yi Li et al. · 2022-06-14 · preprint posted
+
+[Online Easy Example Mining for Weakly-supervised Gland Segmentation from Histology Images](https://arxiv.org/abs/2206.06665)
+
+Li and colleagues emphasized credible examples in gland segmentation from weak supervision. The preprint reports gains with a method that reduces the contribution of unreliable pseudo-mask regions in low-contrast histology.
+
+**Transfer limit** · This is a competing explanation. Emphasizing difficult disagreements may amplify annotation errors. Many framework components changed.
+
+[arxiv 2206.06665v3](examples/searches/hard-mining.json) · [Emphasize high-scoring unmarked training pixels](agenda.md#example-selection)
+
+<a id="examples-2302-08050v1"></a>
+
+### Zipei Zhao et al. · 2023-02-16 · preprint posted
+
+[Positive-unlabeled learning for binary and multi-class cell detection in histopathology images with incomplete annotations](https://arxiv.org/abs/2302.08050)
+
+Zhao and colleagues treated unannotated cells as unknown when estimating the classification loss for binary and multiclass detection. Their preprint reports improved detection under incomplete annotations on four public datasets.
+
+**Transfer limit** · The amount of missing membrane paint is unknown. A high logit outside a drawing cannot establish that the tissue is clear background.
+
+[arxiv 2302.08050v1](examples/searches/incomplete-labels.json) · [Emphasize high-scoring unmarked training pixels](agenda.md#example-selection)
+
+<a id="examples-2305-08462v1"></a>
+
+### Xin Xiao et al. · 2023-05-15 · preprint posted
+
+[Not All Pixels Are Equal: Learning Pixel Hardness for Semantic Segmentation](https://arxiv.org/abs/2305.08462)
+
+Xiao and colleagues learned spatial difficulty weights from global and historical loss in a separate segmentation branch. The preprint reports a 1.37% average mIoU improvement and notes that loss changes during fitting.
+
+**Transfer limit** · Our scores are fixed after one existing fit. They indicate residual disagreement and may fail to locate stable hard examples.
+
+[arxiv 2305.08462v1](examples/searches/hard-mining.json) · [Emphasize high-scoring unmarked training pixels](agenda.md#example-selection)
+
+<a id="examples-38116763"></a>
+
+### Lee, Jonghyun et al. · 2023-12-20 · electronic publication
+
+[A robust model training strategy using hard negative mining in a weakly labeled dataset for lymphatic invasion in gastric cancer.](https://pubmed.ncbi.nlm.nih.gov/38116763/)
+
+Lee and colleagues trained a first classifier, identified false positives and trained a stronger histopathology classifier with hard negatives. They report improved classification in weakly labelled data, including small and imbalanced training settings.
+
+**Transfer limit** · This is a staged classification study. It cannot quantify gains from reweighting pixels in an unchanged representation.
+
+[pubmed 38116763](examples/searches/hard-mining.json) · [Emphasize high-scoring unmarked training pixels](agenda.md#example-selection)
+
+<a id="examples-41868213"></a>
+
+### Li, Huazhang et al. · 2026-03-06 · electronic publication
+
+[Few-shot annotation correction for lightweight retinal vessel image segmentation.](https://pubmed.ncbi.nlm.nih.gov/41868213/)
+
+Li and colleagues studied annotation displacement in retinal vessel segmentation on DRIVE. Performance deteriorated with increasing positional label noise.
+
+**Transfer limit** · Vessels and lung drawings differ. A model predicting a shifted thin feature can receive a high penalty at a biologically uncertain location.
+
+[pubmed 41868213](examples/searches/incomplete-labels.json) · [Emphasize high-scoring unmarked training pixels](agenda.md#example-selection)
 
 ## Image context and tiling
 
@@ -186,9 +378,45 @@ Carrara and colleagues used shifted overlap and compared gradient distributions 
 
 Why does local brightness scaling help native statistics but fail to add value beside a frozen encoder? Can the effects of acquisition appearance and digital sampling be separated?
 
-All Valency evidence comes from abstracts. The three directly relevant studies concern kidney TEM. Other targets, modalities, supervision and metrics differ. Only one development search tested brightness alongside the frozen encoder. Both proposals require a new scientific decision before training.
+The prior contrast probe changed both branches. It establishes sensitivity, with mixed responses elsewhere, and cannot assign the cause to the encoder or acquisition. The eight selected abstracts supply controls and counterexamples. None estimates the effect of this intervention on lung TEM. Clipping, loss of gray levels and tissue composition remain competing explanations.
 
 [Review](robustness/README.md) · [Queries](robustness/queries.json) · [All screening decisions](robustness/screening.json)
+
+<a id="robustness-21077885"></a>
+
+### Sintorn, I-M et al. · 2010-12 · journal issue
+
+[Gradient based intensity normalization.](https://doi.org/10.1111/j.1365-2818.2010.03415.x)
+
+Sintorn and colleagues compared ordinary histogram matching with normalization using gray values and gradients across images with varying object densities. The gradient-informed method was more robust when the number or size of objects changed.
+
+**Transfer limit** · Object density in cellular screening is only an analogy for tissue coverage. The abstract supplies no membrane segmentation effect. This previously screened paper motivates a separate test of spatial weighting.
+
+[pubmed 21077885](robustness/rounds/encoder-intensities/searches/microscopy-density.json) · [Does weighting gray levels by local gradient reduce sensitivity to tissue coverage?](agenda.md#gradient-histogram)
+
+<a id="robustness-21674772"></a>
+
+### Dima, Alden A et al. · 2011-06-14 · electronic publication
+
+[Comparison of segmentation algorithms for fluorescence microscopy images of cells.](https://doi.org/10.1002/cyto.a.21079)
+
+Dima and colleagues compared nine fluorescence cell segmentation algorithms across two cell lines and five imaging conditions. Segmentation accuracy varied with edge sharpness and cell geometry.
+
+**Transfer limit** · Sharp edges can be unrelated to a faint membrane. Gradient weighting could favor competing boundaries, so any test needs a control for spatial correspondence and a faint-site endpoint.
+
+[pubmed 21674772](robustness/rounds/encoder-intensities/searches/clipping-quantization.json) · [Does weighting gray levels by local gradient reduce sensitivity to tissue coverage?](agenda.md#gradient-histogram)
+
+<a id="robustness-30579766"></a>
+
+### Jacobsen, Nina et al. · 2018-12-20 · electronic publication
+
+[Analysis of intensity normalization for optimal segmentation performance of a fully convolutional neural network.](https://doi.org/10.1016/j.zemedi.2018.11.004)
+
+Jacobsen and colleagues trained a 3D convolutional network separately with four intensity preparations for cerebellum segmentation in MRI. The methods had similar Dice on known data. Histogram equalization outperformed unit-distribution methods on unseen data. The optimal linear adjustment varied by input.
+
+**Transfer limit** · Equalization differs from matching a training histogram. Per-image optimization against validation outcomes is unavailable in a prospective comparison. These models also learned their encoders.
+
+[pubmed 30579766](robustness/rounds/encoder-intensities/searches/histogram-versus-linear.json)
 
 <a id="robustness-31019546"></a>
 
@@ -201,6 +429,30 @@ Cao and colleagues pooled renal TEM examples from different gray ranges and comb
 **Transfer limit** · The abstract gives no effect of changing a frozen encoder input. Phase 2 already covers this work and the expert choice between candidate masks.
 
 [pubmed 31019546](robustness/searches/tem-basement.json) · [Test brightness alignment at the encoder input](agenda.md#encoder-alignment)
+
+<a id="robustness-2009-12570v1"></a>
+
+### Enrico Pomarico et al. · 2020-09-26 · preprint posted
+
+[Quantifying the effect of image compression on supervised learning applications in optical microscopy](https://arxiv.org/abs/2009.12570v1)
+
+Pomarico and colleagues compared cell segmentation measurements under bit reduction and compression with variability estimated from calibrated optical sensor noise. Some object and image measurements changed by up to 15% after 16-to-8-bit conversion or JPEG compression. Lossless compression preserved the expected spread.
+
+**Transfer limit** · The preprint's endpoints differ from mean Dice. Its optical sensor calibration and conversion settings cannot estimate our gray-level mapping loss. Report local outcomes alongside field scores.
+
+[arxiv 2009.12570v1](robustness/rounds/encoder-intensities/searches/clipping-quantization.json)
+
+<a id="robustness-34072131"></a>
+
+### Mahbod, Amirreza et al. · 2021-05-27 · electronic publication
+
+[Investigating the Impact of the Bit Depth of Fluorescence-Stained Images on the Performance of Deep Learning-Based Nuclei Instance Segmentation.](https://doi.org/10.3390/diagnostics11060967)
+
+Mahbod and colleagues compared 8-bit and 16-bit fluorescence images for learned nuclei segmentation in mouse tissues and another public dataset. The authors obtained similar segmentation performance at the two bit depths.
+
+**Transfer limit** · This is evidence against assuming every loss of intensity resolution impairs segmentation. A nonuniform mapping of already 8-bit images can still suppress a faint local feature.
+
+[pubmed 34072131](robustness/rounds/encoder-intensities/searches/clipping-quantization.json)
 
 <a id="robustness-35753105"></a>
 
@@ -238,6 +490,18 @@ An and colleagues combined structural feature weighting, resolution adjustment b
 
 [arxiv 2305.02569v1](robustness/searches/tem-contrast.json) · [Separate encoder working pitch from loss of fine detail](agenda.md#encoder-pitch)
 
+<a id="robustness-2307-03827v1"></a>
+
+### Abdollah Ghazvanchahi et al. · 2023-07-07 · preprint posted
+
+[Effect of Intensity Standardization on Deep Learning for WML Segmentation in Multi-Centre FLAIR MRI](https://arxiv.org/abs/2307.03827v1)
+
+Ghazvanchahi and colleagues trained on 60 FLAIR MRI volumes and compared raw images, four standardizations and an ensemble on 128 volumes from three other cohorts. A sequence-specific method and the ensemble led. The advantage of the sequence-specific method over raw images was smaller at low lesion burden.
+
+**Transfer limit** · The preprint provides a counterexample to a universally best histogram method. Lesion burden differs from membrane contrast and cannot supply a TEM effect size.
+
+[arxiv 2307.03827v1](robustness/rounds/encoder-intensities/searches/histogram-versus-linear.json)
+
 <a id="robustness-2311-06552v1"></a>
 
 ### Michael Yeung et al. · 2023-11-11 · preprint posted
@@ -262,6 +526,18 @@ Ivanov and colleagues used multiple reference images for stain normalization bef
 
 [arxiv 2406.02077v3](robustness/searches/microscopy-intensity.json) · [Test brightness alignment at the encoder input](agenda.md#encoder-alignment)
 
+<a id="robustness-39423020"></a>
+
+### Kreinin, Yuri et al. · 2024-11-04 · journal issue
+
+[High-fidelity Image Restoration of Large 3D Electron Microscopy Volume.](https://doi.org/10.1093/mam/ozae098)
+
+Kreinin and colleagues restored artifacts in volume electron microscopy of a microwasp head and assessed preservation of relative contrast. The authors describe distortion of biological contrast by adaptive equalization and report preserving it with their restoration pipeline.
+
+**Transfer limit** · The endpoint was restoration. A field-wide monotone map differs from adaptive equalization. This previously screened study motivates checking local contrast and retaining the original pixels for scoring.
+
+[pubmed 39423020](robustness/rounds/encoder-intensities/searches/em-contrast-correction.json)
+
 <a id="robustness-2602-08505v2"></a>
 
 ### Caterina Fuster-Barcel'o et al. · 2026-02-09 · preprint posted
@@ -285,6 +561,18 @@ The TEAMKidney preprint combines self-training with panoptic segmentation across
 **Transfer limit** · The dataset, supervision and model all differ from the small lung collection. The listed DOI identifies a preprint. Its PubMed and bioRxiv records describe the same work.
 
 [pubmed 42039458](robustness/searches/tem-basement.json) · [Separate encoder working pitch from loss of fine detail](agenda.md#encoder-pitch)
+
+<a id="robustness-2607-20028v2"></a>
+
+### Oliver Mills et al. · 2026-07-22 · preprint posted
+
+[A Systematic Benchmark of Intensity Normalisation Methods for 3D Knee MRI Segmentation and Cross-Domain Generalisability](https://arxiv.org/abs/2607.20028v2)
+
+Mills and colleagues compared seven intensity preparations for 3D U-Net segmentation of knee MRI, training on IWOAI and testing internally and on SKM-TEA. Z-score scaling, Nyúl matching and adaptive equalization were among the more robust methods. Their differences were small relative to the loss between datasets.
+
+**Transfer limit** · This MRI preprint gives no unique advantage to nonlinear mapping. Keep an affine comparator with the same training reference.
+
+[arxiv 2607.20028v2](robustness/rounds/encoder-intensities/searches/histogram-versus-linear.json)
 
 <a id="robustness-42897196"></a>
 
@@ -314,7 +602,7 @@ Curti and colleagues applied active semi-supervised segmentation and a separate 
 
 Can a change that improves membrane overlap also preserve the drawn course and the original image evidence used for measurement?
 
-Eight Valency searches provided 96 hits and 83 unique IDs. The synthesis uses 16 abstracts. No retrieved record demonstrated automated human alveolar width or interruption accuracy transferable to these fields. The drawings localize the course and lack independent anatomical edge or interruption labels.
+Four Valency queries returned 40 hits, 37 distinct IDs and 14 retained abstracts. None tests this weighting rule on a fixed logistic head. The same eight fields recur across draws. T24 has only three measured chains. A missed drawing cannot identify an anatomical break or true thickness.
 
 [Review](morphology/README.md) · [Queries](morphology/queries.json) · [All screening decisions](morphology/screening.json)
 
@@ -378,6 +666,18 @@ Kamenetsky and colleagues combined semiautomatic split-and-merge segmentation, m
 
 [pubmed 19760293](morphology/searches/renal-agreement.json)
 
+<a id="morphology-29993396"></a>
+
+### Yan, Zengqiang et al. · 2018-04-19 · electronic publication
+
+[Joint Segment-Level and Pixel-Wise Losses for Deep Learning Based Retinal Vessel Segmentation.](https://pubmed.ncbi.nlm.nih.gov/29993396/)
+
+Yan and colleagues added segment-level supervision of thin retinal vessel thickness to the usual pixel loss. They report gains over pixel loss alone with both shallow and deep networks. The abstract provides no magnitude for this contrast.
+
+**Transfer limit** · The networks learned new features and used vessel thickness supervision. A painted lung course provides location information without reliable anatomical thickness.
+
+[pubmed 29993396](morphology/rounds/missed-course/searches/pixel-weighting.json)
+
 <a id="morphology-2002-01036v1"></a>
 
 ### Thanuja D. Ambegoda et al. · 2020-02-03 · preprint posted
@@ -401,6 +701,42 @@ Shit and colleagues evaluated a skeleton and mask overlap objective on five publ
 **Transfer limit** · The results concern neural networks and tubular targets. A high score alone cannot certify a particular course in these fields.
 
 [arxiv 2003.07311v7](morphology/searches/thin-paths.json)
+
+<a id="morphology-2007-10033v1"></a>
+
+### Boris Shirokikh et al. · 2020-07-20 · preprint posted
+
+[Universal Loss Reweighting to Balance Lesion Size Inequality in 3D Medical Image Segmentation](https://arxiv.org/abs/2007.10033)
+
+Shirokikh and colleagues weighted voxels inversely to lesion volume on CT and MR images and compared several losses and weighting schemes. The preprint reports improved lesion detection with retained delineation quality. The abstract supplies no magnitude for the benefit.
+
+**Transfer limit** · Here the unit is a represented skeleton site within a drawing. A long connected course can retain more total weight than a short one.
+
+[arxiv 2007.10033v1](morphology/rounds/missed-course/searches/size-bias.json)
+
+<a id="morphology-33969487"></a>
+
+### Chen, Yibing et al. · 2021-05-31 · electronic publication
+
+[Vessel segmentation from volumetric images: a multi-scale double-pathway network with class-balanced loss at the voxel level.](https://pubmed.ncbi.nlm.nih.gov/33969487/)
+
+Chen and colleagues compared voxel class balancing with conventional losses for vessel segmentation on cardiac CTA and cerebral MRA. The abstract reports higher sensitivity and Dice under class-balanced versions of focal and Dice losses on both datasets.
+
+**Transfer limit** · Class rebalancing can produce the same apparent gain. Preserve positive and unmarked mass separately within every training field.
+
+[pubmed 33969487](morphology/rounds/missed-course/searches/width-weighting.json)
+
+<a id="morphology-2107-12978v2"></a>
+
+### Brennan Nichyporuk et al. · 2021-07-27 · preprint posted
+
+[Optimizing Operating Points for High Performance Lesion Detection and Segmentation Using Lesion Size Reweighting](https://arxiv.org/abs/2107.12978)
+
+Nichyporuk and colleagues investigated lesion-size reweighting and the detection operating point on multiple sclerosis images from multiple centres. The preprint reports that changing a cutoff to recover more lesions tends to oversegment larger ones and that size reweighting improves the trade-off.
+
+**Transfer limit** · The abstract provides no controlled effect size. Check precision and whole-mask Dice alongside the length omitted on the reference.
+
+[arxiv 2107.12978v2](morphology/rounds/missed-course/searches/class-calibration.json)
 
 <a id="morphology-34387014"></a>
 
@@ -426,6 +762,30 @@ Viana and colleagues compared direct and orthogonal-intercept width estimates in
 
 [pubmed 35012461](morphology/searches/renal-agreement.json) · [Measure how normal direction affects apparent edge spacing](agenda.md#profile-direction)
 
+<a id="morphology-36474089"></a>
+
+### Yeung, Michael et al. · 2022-12-06 · electronic publication
+
+[Calibrating the Dice Loss to Handle Neural Network Overconfidence for Biomedical Image Segmentation.](https://pubmed.ncbi.nlm.nih.gov/36474089/)
+
+Yeung and colleagues compared Dice and DSC++ losses on six datasets and varied softmax cutoffs. They report improved probability calibration with DSC++ and demonstrate how threshold choice shifts precision and recall.
+
+**Transfer limit** · Training-set Dice maximization selects an operating point. It provides no evidence of probability calibration or of an improvement from weighting locations.
+
+[pubmed 36474089](morphology/rounds/missed-course/searches/class-calibration.json)
+
+<a id="morphology-38544244"></a>
+
+### Cabezas, Mariano et al. · 2024-03-20 · electronic publication
+
+[An Analysis of Loss Functions for Heavily Imbalanced Lesion Segmentation.](https://pubmed.ncbi.nlm.nih.gov/38544244/)
+
+Cabezas and colleagues held a 3D U-Net architecture fixed while comparing losses on two public brain lesion datasets. Weighted losses performed similarly on average even though emphasizing foreground gradients improved true positive segmentation.
+
+**Transfer limit** · Foreground weighting and within-foreground location weighting answer different questions. Foreground recovery alone does not establish an overall segmentation gain.
+
+[pubmed 38544244](morphology/rounds/missed-course/searches/size-bias.json)
+
 <a id="morphology-2404-03010v2"></a>
 
 ### Yannick Kirchhoff et al. · 2024-04-03 · preprint posted
@@ -450,6 +810,30 @@ Liu and colleagues combined skeleton-derived weighting and a boundary correction
 
 [arxiv 2404.18539v2](morphology/searches/em-continuity.json) · [Give represented centreline locations equal training weight](agenda.md#course-weighting)
 
+<a id="morphology-2406-13128v2"></a>
+
+### Joao Pedro Parella et al. · 2024-06-19 · preprint posted
+
+[Evaluation of Blood Vessel Segmentation Methods on Hard-to-Detect Vascular Structures](https://arxiv.org/abs/2406.13128)
+
+Parella and colleagues measured the contrast of each vessel relative to its surroundings across 16 methods and six 2D datasets. In this preprint, recall at low-salience sites was typically about 20 percentage points below overall recall.
+
+**Transfer limit** · A faint site can still have many painted pixels. Reweighting by how many samples represent each site may leave low-contrast errors unchanged.
+
+[arxiv 2406.13128v2](morphology/rounds/missed-course/searches/width-weighting.json)
+
+<a id="morphology-2410-18684v1"></a>
+
+### Alexander Jaus et al. · 2024-10-24 · preprint posted
+
+[Every Component Counts: Rethinking the Measure of Success for Medical Semantic Segmentation in Multi-Instance Segmentation Tasks](https://arxiv.org/abs/2410.18684)
+
+Jaus and colleagues evaluated predictions locally around matched connected components in multi-instance segmentation. The preprint shows how large components can dominate overlap scores and uses equal weight per component to reveal local failures.
+
+**Transfer limit** · This is an evaluation method. A reference chain can split at a branch, so averaging chain maxima differs from an equal-component or length-weighted measure.
+
+[arxiv 2410.18684v1](morphology/rounds/missed-course/searches/size-bias.json)
+
 <a id="morphology-2412-14619v1"></a>
 
 ### Alexander H. Berger et al. · 2024-12-19 · preprint posted
@@ -473,6 +857,78 @@ Laudon and colleagues compared segmentation and downstream measurements in four-
 **Transfer limit** · Different tissues and targets limit transfer. A non-significant group difference does not prove individual agreement.
 
 [pubmed 40223818](morphology/searches/renal-agreement.json)
+
+<a id="morphology-40424440"></a>
+
+### Viana da Silva, Matheus et al. · 2025-05-27 · electronic publication
+
+[A new dataset for measuring the performance of blood vessel segmentation methods under distribution shifts.](https://pubmed.ncbi.nlm.nih.gov/40424440/)
+
+Viana da Silva and colleagues varied the training images in VessMAP, a fluorescence microscopy vessel dataset with substantial variation in contrast, density and noise. Dice ranged from 0.59 to 0.85 across training image selections. Training on high-contrast images alone gave poor results.
+
+**Transfer limit** · This comparison changes which images train the model. It motivates fixing images and coordinates across arms and gives no estimate for a change in row weights.
+
+[pubmed 40424440](morphology/rounds/missed-course/searches/pixel-weighting.json)
+
+<a id="morphology-2511-17146v3"></a>
+
+### Luc Bouteille et al. · 2025-11-21 · preprint posted
+
+[Learning to Look Closer: A New Instance-Wise Loss for Small Cerebral Lesion Segmentation](https://arxiv.org/abs/2511.17146)
+
+Bouteille and colleagues compared component-wise losses and a baseline Dice plus cross entropy loss within the same nnU-Net framework. The preprint reports better lesion recall with little change in segmentation performance and a precision trade-off that depended on the dataset.
+
+**Transfer limit** · Cerebral lesions are discrete objects. A gain in course recovery should still be checked against precision in every development region.
+
+[arxiv 2511.17146v3](morphology/rounds/missed-course/searches/size-bias.json)
+
+<a id="morphology-41742043"></a>
+
+### Hosseini, Seyed Mohsen et al. · 2026-02-25 · electronic publication
+
+[Dilated Balanced cross entropy loss for medical image segmentation.](https://pubmed.ncbi.nlm.nih.gov/41742043/)
+
+Hosseini and colleagues weighted cross entropy using the size and neighborhood of dilated class masks and compared ordinary and inverse-frequency cross entropy. Their spatial loss outperformed both comparators across datasets. The abstract gives no paired effect size.
+
+**Transfer limit** · Dilation also reweights surrounding pixels. Only sampled positives change here, and a permutation separates location from the distribution of weights.
+
+[pubmed 41742043](morphology/rounds/missed-course/searches/class-calibration.json)
+
+<a id="morphology-2604-24276v1"></a>
+
+### Soumya Snigdha Kundu et al. · 2026-04-27 · preprint posted
+
+[Instance Awareness of Multi-class Semantic Segmentation Loss Functions](https://arxiv.org/abs/2604.24276)
+
+Kundu and colleagues compared global and component-local inverse-size weighting in a multiclass brain metastasis segmentation task. The preprint reports unstable training with global inverse weights. With local weighting, rare-class Dice rose to 0.44 ± 0.36 while detection quality fell.
+
+**Transfer limit** · This concerns class and lesion imbalance. Equal total mass across the two arms still permits a handful of sampled sites to receive large individual weights.
+
+[arxiv 2604.24276v1](morphology/rounds/missed-course/searches/class-calibration.json)
+
+<a id="morphology-2605-20405v1"></a>
+
+### Iason Skylitsis et al. · 2026-05-19 · preprint posted
+
+[Disentangling Sampling from Training Budget in Class-Imbalanced CT Body Composition Segmentation](https://arxiv.org/abs/2605.20405)
+
+Skylitsis and colleagues compared episodic, random and weighted sampling on 210 CT scans with additional iteration-matched comparisons. The preprint reports similar full-data Dice of 0.882, 0.878 and 0.878. A low-data advantage coincided with 12 times as many iterations. Under matched budgets, overfitting times differed.
+
+**Transfer limit** · The study changes batches and optimizes networks. Keep the logistic solver and iteration ceiling fixed and check convergence for every fit.
+
+[arxiv 2605.20405v1](morphology/rounds/missed-course/searches/class-calibration.json)
+
+<a id="morphology-42469489"></a>
+
+### R, Amarnath · 2026-07-17 · electronic publication
+
+[Effect of Input Resolution on Retinal Vessel Segmentation Performance: An Empirical Study Across Five Datasets.](https://pubmed.ncbi.nlm.nih.gov/42469489/)
+
+Amarnath varied input resolution for the same retinal U-Net on five datasets, tracking sensitivity by vessel width. Aggressive downsampling lowered sensitivity to thin vessels by up to 15.8 percentage points on DRIVE with relatively stable Dice. The best resolution differed by dataset.
+
+**Transfer limit** · This comparison changes resolution. It supports paired local and whole-image evaluation without equating retinal vessel width with lung brush width.
+
+[pubmed 42469489](morphology/rounds/missed-course/searches/width-weighting.json)
 
 <a id="morphology-2609-04454v1"></a>
 

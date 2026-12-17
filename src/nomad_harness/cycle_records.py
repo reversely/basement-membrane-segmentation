@@ -1,0 +1,173 @@
+"""Build public hypothesis threads and a chronological record from durable research transitions."""
+from datetime import datetime, timezone
+from pathlib import Path
+
+from .data import ROOT
+from .trial_control import PUBLIC, digest, read, slug
+from .trial_records import points, training
+
+
+PROGRAMS = PUBLIC.parent/'cycles'
+
+
+def checked_result(name,identity):
+    path = PUBLIC/slug(name)/'results.json'
+    if not path.is_file():
+        return None
+    row = read(path)
+    if row['registration']!=identity or digest(row['results'])!=row['result_digest']:
+        raise ValueError('Unbound research release '+name)
+    return row
+
+
+def fixed(topic,result):
+    candidate = result['candidate']
+    order = sorted(result['comparisons'],key=lambda k:(k==result['reference'],k))
+    for key in order:
+        stats = result['comparisons'][key]
+        topic['effects'].append(dict(name=candidate+' vs '+key,scope='Fixed · Five regions',run=topic['id'],
+                  evidence='results.json',trial=topic['id'],diagnostic=stats['metrics'],**stats['estimate']))
+    main = topic['effects'][-1]
+    topic['status'] = 'Supported' if result['prediction_met'] else 'Mixed' if result['mask_gain'] else 'Discard'
+    topic['decision'] = (f"{main['candidate']['dice']:.2%} Dice across all five studied regions. "
+        f"{points(main['delta']['dice'])} against archived overlap ({main['relative']:+.2%} relative). "
+        f"Precision {points(main['delta']['precision'])}, recall {points(main['delta']['recall'])}. "
+        f"Dice increased in {main['wins']} of five regions.")
+
+
+def attach(areas,topics):
+    by_area = {a['id']:a for a in areas}
+    timeline,programs = [],[]
+    def append(at,kind,label,threads,runs,blocks,identifier,path):
+        when = datetime.fromisoformat(at).astimezone(timezone.utc)
+        timeline.append(dict(timestamp=at,date=when.strftime('%Y-%m-%d · %H:%M UTC'),
+                        title=label,stage=kind,threads=threads,runs=runs,slug=identifier,
+                        blocks=blocks,source=path.relative_to(PUBLIC.parent).as_posix()))
+    for path in sorted(PROGRAMS.glob('*/plan.json')):
+        root = path.parent
+        plan = read(path)
+        if plan['id']!=root.name:
+            raise ValueError('Mismatched research cycle')
+        program = dict(id=plan['id'],plan=plan,decisions=[],assignments=[],reports=[],reviews=[])
+        programs.append(program)
+        # Repeated and fixed trials are new questions attached to the same scientific area.
+        records = []
+        for file in PUBLIC.glob('*/registration.json'):
+            p = read(file)
+            d = p['design']
+            if d.get('cycle')==root.name:
+                records.append((d['proposal'],p))
+        for name,p in sorted(records):
+            d = p['design']
+            all_regions = d['operator']=='five-region'
+            parent = d['source_trial'] if all_regions else d['repeat_of']
+            original = topics[parent]
+            src = root/('assignments' if all_regions else 'decisions')/(parent+'.json')
+            approval = read(src)
+            if digest(approval)!=d['assignment' if all_regions else 'decision'] or name in topics:
+                raise ValueError('Invalid or duplicate successor '+name)
+            assigned = approval['decision']
+            title = ('Five regions · ' if all_regions else 'Second draw · ')+original['title']
+            explanation = ('Compare both grids in all five folds against the archived overlap score, '
+                           'a fresh logistic fit and the matched active control.' if all_regions else
+                           'Repeat the same intervention and controls with new training pixels in every fold.')
+            t = dict(id=name,title=title,area=d['area'],method=original['method'],status='Registered',
+                     trial=name,prior=parent,related=[parent,'interactions'],prediction=assigned['prediction'],
+                     control=assigned['matched_control'],decision=explanation,next=assigned['reject_if'],
+                     registration=dict(design=d,identity=digest(p)),effects=[],proposals=[])
+            if name not in original['related']:
+                original['related'].append(name)
+            result = checked_result(name,digest(p))
+            if result:
+                t['outcome'] = result
+                if all_regions:
+                    fixed(t,result['results'])
+                else:
+                    training(t,d,result['results'])
+                    for e in t['effects']:
+                        e['scope'] += ' · Draw 2'
+            topics[name] = t
+            by_area[d['area']]['threads'].append(t)
+        for file in sorted((root/'decisions').glob('*.json')):
+            item = read(file)
+            name,decision = item['trial'],item['decision']
+            topic = topics[name]
+            if (item['outcome']!=topic['outcome']['result_digest'] or
+                    item['registration']!=topic['registration']['identity'] or
+                    digest(decision)!=item['turn']['response_digest']):
+                raise ValueError('Unbound investigator decision for '+name)
+            topic['investigation'] = item
+            topic['next'] = decision['next_experiment']
+            program['decisions'].append(item)
+            linked = [name]
+            if name+'-repeat' in topics:
+                linked.append(name+'-repeat')
+            append(item['turn']['ended'],'Investigator',decision['action'].capitalize()+' · '+topic['title'],
+                   linked,linked,[decision['rationale'],decision['alternative'],decision['next_experiment'],
+                   decision['matched_control'],decision['prediction'],decision['reject_if']],
+                   root.name+'-decision-'+name,file)
+        for file in sorted((root/'assignments').glob('*.json')):
+            item = read(file)
+            parent = item['screening']['parent']
+            if (digest(item['decision'])!=item['turn']['response_digest'] or
+                    item['screening']['outcome']!=topics[parent]['outcome']['result_digest']):
+                raise ValueError('Unbound five-region assignment')
+            program['assignments'].append(item)
+            child = 'five-'+parent
+            linked = [parent]+([child] if child in topics else [])
+            d = item['decision']
+            append(item['turn']['ended'],'Five-region assignment','Test all regions · '+topics[parent]['title'],
+                   linked,linked,[d['rationale'],d['alternative'],d['next_experiment'],d['matched_control'],
+                   d['prediction'],d['reject_if']],root.name+'-assignment-'+parent,file)
+        for file in sorted((root/'reports').glob('*.json')):
+            item = read(file)
+            topic = topics[item['trial']]
+            if item['outcome']!=topic['outcome']['result_digest']:
+                raise ValueError('Unbound fixed-score report')
+            program['reports'].append(item)
+            topic['next'] = item['review']['next_experiment']
+            append(item['completed'],'Five-region interpretation','Interpret · '+topic['title'],
+                   [topic['id'],topic['prior']],[topic['id']],list(item['review'].values()),
+                   root.name+'-report-'+topic['id'],file)
+        for file in sorted((root/'reviews').glob('*.json')):
+            item = read(file)
+            topic = topics[item['trial']]
+            summary = item['review']
+            program['reviews'].append(item)
+            append(item['completed'],'Valency review','Research · '+topic['title'],[topic['id']],[topic['id']],
+                   [summary[k] for k in ('finding','limitation','method','control','prediction','reject_if')],
+                   root.name+'-review-'+topic['id'],file)
+        for name in list(plan['seeds'])+[k for k,_ in records]:
+            topic = topics[name]
+            if 'outcome' not in topic:
+                continue
+            result = topic['outcome']['results']
+            main = result['comparisons'][result.get('reference','parent')]['estimate']
+            rows = [topic['decision'], 'Regional Dice changes against the reference were '+
+                    ', '.join(k+' '+points(v['delta']['dice']) for k,v in main['regions'].items())+'.']
+            cost = topic['outcome']['cost']
+            rows.append(f"{cost['elapsed_seconds']/60:.1f} minutes of recorded work across "
+                        f"{cost['attempts']} job attempts. All controls completed before publication.")
+            append(topic['outcome']['completed'],'Measured result','Result · '+topic['title'],
+                   [name]+([topic['prior']] if 'prior' in topic else []),[name],rows,
+                   root.name+'-result-'+name,PUBLIC/name/'results.json')
+    return programs,sorted(timeline,key=lambda a:(a['timestamp'],a['slug']))
+
+
+def local_status(programs):
+    """Do not publish machine paths, command lines, tool output or model prompts."""
+    live = []
+    for p in programs:
+        path = ROOT/'.nomad'/'cycles'/slug(p['id'])/'state.json'
+        if not path.is_file():
+            continue
+        state = read(path)
+        active = state.get('agent')
+        row = {k:state[k] for k in ('id','status','started','used','dispatches','successors','errors','five')
+               if k in state}
+        row['limits'] = p['plan']['limits']
+        row['investigator'] = {k:active[k] for k in ('task','started','attempt') if k in active} if active else None
+        row['last_event'] = {k:v for k,v in state['events'][-1].items()
+                             if k in ('at','event','trial','task','action','successor','trials')}
+        live.append(row)
+    return live

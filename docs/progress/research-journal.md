@@ -3,6 +3,9 @@
 Start with the [research map](research-map.md) to follow one question through
 its controls, measurements, counterexamples and next decision. This page keeps
 the original chronology. Each entry links back to the relevant threads.
+The [controller journal](cycles/journal.md) continues with measured releases,
+investigator decisions, repeated draws and five-region assignments. The
+[dashboard](http://127.0.0.1:8765/journal) combines both records.
 
 ## 2026-12-16 · Original benchmark | Establishing the reference
 
@@ -751,3 +754,51 @@ The registered worker brief included the measured result and its competing expla
 ### Controlled test
 
 Compare contributors before averaging with a shared threshold, head and native term. Keep each pair on one axis at the same pixel, record both directions of disagreement for marked and unmarked locations, and separate reflected image edges. A general center advantage would justify testing spatial weights against their reversal and uniform averaging. Preserve a trade-off if a gain on one class costs the other. This is an exploratory study, independent of the locked outer procedure.
+
+## 2026-12-16 · 23:41 ET | Central predictions lost marked coverage in every development region
+
+**Diagnosis** · [Which tile prediction is right?](threads/contributors.md) · [Did overlap move the seam?](threads/moving-seam.md) · [Overlapping encoder tiles](threads/overlap.md) · `inner01`
+
+Commit f2ce46a froze the contributor comparison and conditional weighting branch. The harness projected each stored view, recovered the original uniform logit arrays exactly on all eight images and sealed the views before comparing predictions against the drawings. Every pair shared a pixel, head, original training threshold, orthogonal origin and native feature term.
+
+### Result
+
+The more central prediction lost 2.11 percentage points of marked coverage and avoided 0.27 points of predictions off the drawing. With both input tiles entirely inside the field it lost 2.33 points and avoided 0.30. All four regions had this trade-off in both comparisons. Reflected inputs differed. T01 and T40 improved on both classifications there, while T24 and T32 did not.
+
+### Decision
+
+A more conservative prediction does not establish higher reliability. There was no general center advantage, and directions also disagreed. The controller closed the weighting branch without a new threshold sweep or any fits. The original uniform mask retains its recorded segmentation score.
+
+## 2026-12-16 · 23:44 ET | Start two matched training comparisons
+
+**Training** · [Align intensity before encoding](threads/encoder-alignment.md) · [Recover long missed stretches](threads/course-weighting.md) · [Controlled combinations](threads/interactions.md) · `inner01`
+
+Commit e4d06d6 fixed two exploratory protocols before either trial started. With T40 excluded, compare a training-region histogram reference with affine scaling and unchanged encoder input. The two altered arms require 56 field encodings, eight matched fits and fourteen predictions. Only the frozen encoder sees the intensity change. Clipping and merged gray levels are retained in every transformation record.
+
+### Course and grid
+
+With T28 excluded, the mean longest missed segment increased by 128 nm in T01 and 291 nm in T24 after overlap. The second draw gave increases of 125 and 336 nm. The course trial compares equal mass per represented skeleton location, the same positive weights permuted within a field, and the original uniform weights. Eight altered fits supply both original and overlapping grids. Each grid has its own training-only cutoff.
+
+### What counts as a gain
+
+The histogram arm must beat both controls on equal-region Dice and faint reach. The course arm must improve Dice and shorten the mean longest missed run against both controls. The common grid comparison can reveal a nonadditive effect. Evidence remains private to each comparison until every matched field has been scored. These trials add no adaptive outer decisions.
+
+## 2026-12-16 · 23:53 ET | Course weighting helped on average and lengthened one region's gaps
+
+**Result** · [Recover long missed stretches](threads/course-weighting.md) · [Controlled combinations](threads/interactions.md) · `inner01` · `course-weighting`
+
+With T28 excluded, eight fits completed on the original training draw. On the overlapping grid, Dice rose from 39.354% to 39.780% (+0.425 points, +1.08% relative). The gain over the shuffled weights was 0.635 points. Versus uniform weights, precision fell 0.038 points and recall increased 0.879 points. Mean longest omission fell 15.4 nm relative to uniform weights and 23.1 nm relative to shuffled weights. Both registered checks passed.
+
+### Why this needs a repeat
+
+Dice changed by −0.050, +0.842, +0.996 and −0.086 points in T01, T24, T32 and T40. The longest omission shortened by 94.4 nm in T24 but grew by 74.9 nm in T40, despite higher recall there. The gain over uniform weights was only 0.074 points larger with overlap than without it. The changes suggest an average benefit from the training weights with little evidence for a specific synergy with tiling. This development comparison covers eight images. The fixed five-region score has not changed.
+
+## 2026-12-17 · 00:00 ET | Register three direct tests of the model
+
+**Design** · [Which transformer block follows the drawing?](threads/encoder-depth.md) · [Does nonlinear feature mixing help?](threads/nonlinear-head.md) · [Learning from difficult unmarked tissue](threads/example-selection.md) · `inner01`
+
+Three area workers screened Valency records for separate questions. All three comparisons use the same original W+E heads on the original grid, the same training pixels and four validation regions, excluding T28. Each reserves eight new fits. The fixed five-region overlap score would be an unmatched comparator here.
+
+### Change one part at a time
+
+Read intermediate blocks in one frozen pass and compare with final-layer tokens. For classifier capacity, change only the activation between two identically initialized networks and retain logistic regression as a second control. For example selection, reassign the same distribution of unmarked weights according to training errors or at random. Each comparison has its own rejection criterion and an independent record of validation losses. These registrations are initial assignments. The research controller still has to prove it can commission a successor from a completed result.

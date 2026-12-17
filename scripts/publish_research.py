@@ -33,7 +33,7 @@ def anchor(item):
 
 
 def proposals(literature):
-    return [*literature['completed'],*literature['proposals']]
+    return [*literature['completed'],*literature['registered'],*literature['proposals']]
 
 
 def thread_page(data, area, topic, topics):
@@ -67,8 +67,15 @@ def thread_page(data, area, topic, topics):
             lines += table(['Comparison','Scope','Recovery Δ','Faint reach Δ','Route preference Δ','Ten-slot retrieval Δ'],
                            [[r['name'],r['scope'],*[change(r['diagnostic'].get(k)) for k in ('R','F','P','Q10')]]
                             for r in rows if 'diagnostic' in r])
-        sources = list(dict.fromkeys((r['run'], r['evidence']) for r in rows))
-        lines += [' · '.join(f'[{run} / {file}](../../../artifacts/reports/{run}/{file})' for run,file in sources),'']
+        sources = list(dict.fromkeys((r['run'], r['evidence']) for r in rows if not r.get('trial')))
+        if sources:
+            lines += [' · '.join(f'[{run} / {file}](../../../artifacts/reports/{run}/{file})' for run,file in sources),'']
+    if 'trial' in topic:
+        folder = '../experiments/'+topic['trial']
+        links = [f'[Trial protocol]({folder}/protocol.md)',f'[Matched inputs]({folder}/registration.json)']
+        if 'outcome' in topic:
+            links.append(f'[Measurements]({folder}/results.json)')
+        lines += [' · '.join(links),'']
     if 'observations' in topic:
         obs = topic['observations']
         lines += ['## Observed outcomes','',obs['note'],'',*table(obs['columns'],obs['rows']),
@@ -89,8 +96,10 @@ def thread_page(data, area, topic, topics):
     lines += ['## Worklog','']
     for entry in data['entries']:
         if tid in entry['threads']:
+            location = ('../cycles/journal.md#'+entry['slug'] if entry.get('timestamp')
+                        else '../research-journal.md#'+anchor(entry))
             lines += [f"### {entry['title']}",'',entry['date']+' · '+entry['stage']+
-                      ' · [Full entry](../research-journal.md#'+anchor(entry)+')','',entry['blocks'][0],'']
+                      ' · [Full entry]('+location+')','',entry['blocks'][0],'']
     lines += ['## Related questions','',
               *[f"- [{topics[t]['title']}]({t}.md)" for t in topic['related']]]
     return lines
@@ -105,6 +114,7 @@ def overview(data):
              f"({change(v['delta']['dice'])}, {change(v['relative'],'%')} relative) in the "+
              f"[five-region overlap comparison](../../artifacts/reports/{result['run']}/report.md). "+
              'These fields already informed the design. The adaptive procedure has no released score.','',
+             '[All area diagrams](maps/README.md) · [Controller journal](cycles/journal.md) · '+
              '[Open the map](http://127.0.0.1:8765/research) · [Chronological journal](research-journal.md) · '+
              '[Experiment proposals](literature/agenda.md) · [Papers by area](literature/papers.md) · [Research API](../RESEARCH_API.md)','',
              '## How the investigation moves','',
@@ -128,7 +138,8 @@ def overview(data):
              '```','',
              'This is the intended loop. The current implementation and the outstanding transitions are separated below.','']
     for area in data['areas']:
-        lines += ['## '+area['title'],'',area['question'],'']
+        lines += ['## '+area['title'],'',area['question'],'',
+                  f"[Diagram and decision tree](maps/{area['id']}.md)",'']
         rows = []
         for topic in area['threads']:
             rows.append([f"[{topic['title']}](threads/{topic['id']}.md)",topic['status'],topic['decision']])
@@ -245,12 +256,29 @@ def experiment(report):
     return lines
 
 
+def cycle_journal(data):
+    lines = ['# Controller journal','',
+             '[Earlier entries](../research-journal.md) · [Threads](../research-map.md) · [Research areas](../maps/README.md)','',
+             'Entries follow the completion time in UTC. Each decision links to the recorded output, the matched measurements and the corresponding research thread. '
+             'Field aliases in an investigator packet are scoped to its development search. The evidence pointers in the linked decision identify the original measurements.','']
+    for item in data['entries']:
+        if 'timestamp' not in item:
+            continue
+        links = [f"[{k}](../threads/{k}.md)" for k in item['threads']]
+        lines += [f'<a id="{item["slug"]}"></a>','',f"## {item['date']} | {item['title']}",'',
+                  ' · '.join([item['stage'],*links,f"[Source](../{item['source']})"]),'']
+        for paragraph in item['blocks']:
+            lines.extend([paragraph,''])
+    return lines
+
+
 def publish(check=False):
     data = research()
     report = data['comparison']
     pages = {DOCS/'research-map.md':overview(data), REPORTS/report['run']/'report.md':experiment(report)}
     pages[DOCS/'literature'/'papers.md'] = bibliography(data)
     pages[DOCS/'literature'/'agenda.md'] = agenda(data)
+    pages[DOCS/'cycles'/'journal.md'] = cycle_journal(data)
     topics = {t['id']:t for a in data['areas'] for t in a['threads']}
     for area in data['areas']:
         for topic in area['threads']:

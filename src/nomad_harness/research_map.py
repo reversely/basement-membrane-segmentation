@@ -397,6 +397,7 @@ def research():
     paths.extend(sorted((DOCS/'literature').glob('**/protocol.md')))
     paths.extend(sorted((DOCS/'experiments').glob('*/*.json')))
     paths.extend(sorted((DOCS/'experiments').glob('*/protocol.md')))
+    paths.extend(sorted((DOCS/'cycles').glob('**/*.json')))
     paths.extend(sorted(REPORTS.glob('*/*.json')))
     return _research(tuple((str(p), p.stat().st_mtime_ns) for p in paths))
 
@@ -414,10 +415,15 @@ def _research(version):
             thread.update(area=area['id'], effects=[])
     review = index_reviews(config['areas'])
     entries = journal((DOCS/'research-journal.md').read_text(encoding='utf-8'),topics)
+    from .cycle_records import attach
+    cycles,timeline = attach(config['areas'],topics)
+    manual_results = {run for entry in entries if entry['stage']=='Result' for run in entry['runs']}
+    entries.extend(event for event in timeline if event['stage']!='Measured result'
+                   or not manual_results.intersection(event['runs']))
     for key, topic in topics.items():
         topic['entries'] = [e['slug'] for e in entries if key in e['threads']]
         if not topic['entries'] or set(topic['related'])-topics.keys():
             raise ValueError('Missing journal entry or related question for '+key)
     comparison = measured(config['studies'],topics)
     diagnostics(config['studies'],topics)
-    return dict(config, entries=entries, comparison=comparison, review=review)
+    return dict(config, entries=entries, comparison=comparison, review=review,cycles=cycles)

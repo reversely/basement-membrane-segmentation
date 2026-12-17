@@ -1,6 +1,23 @@
 # Current state
 
-16 December 2026, Toronto
+17 December 2026, Toronto
+
+**Scored investigations now run in the harness.** The [controller journal](../progress/cycles/journal.md)
+tracks each numeric release and bounded Codex decision. Four interventions
+with T28 excluded beat both controls on draw one. Their Dice gains over
+the matched W+E reference were +3.201 points for tanh, +2.446 for block 6,
++0.425 for positive course weights and +0.279 for difficult unmarked examples.
+The course comparison used the overlapping grid. The other three used
+the original grid. Course weighting also gained 0.161 points on the
+second draw and shortened the longest omission by 23.0 nm on average.
+The investigator closed further standalone tuning of that change.
+
+The controller registered all four second draws and four five-region
+assignments. It has run numeric jobs without an investigator waiting on
+each fit. The independent [fixed comparison policy](../progress/cycles/model-investigations/five-region.md)
+applies to every qualifying result. Three results preceded this rule.
+The first five-region classifier and course comparisons have started.
+Check live status before assuming a result has been released.
 
 **The fixed W+E overlap comparison reached 43.59% Dice.** On the same
 five previously studied regions this is a gain of 2.55 percentage points
@@ -15,9 +32,13 @@ links the hypothesis threads to their matched evidence, the
 The [first diagnostic](../progress/experiments/moving-seam/README.md) measured
 partial redistribution of a score jump on all eight development fields.
 The combined jump excess fell 12.98%. Ordinary jumps fell 13.78%.
-The [second review](../progress/literature/context/rounds/edge-reliability/README.md)
-therefore asks whether central predictions are actually more accurate
-before blending. Each proposal records the anticipated effect,
+The [follow-up](../progress/threads/contributors.md) compared center and
+edge predictions on identical pixels. Center predictions lost 2.11 points
+of marked coverage while avoiding 0.27 points of unmarked predictions.
+The trade-off was present in all four regions, so the controller did
+not run the conditional weighting comparison. Two controlled training trials
+address [encoder input](../progress/threads/encoder-alignment.md) and
+[missed stretches](../progress/threads/course-weighting.md). Each proposal records the anticipated effect,
 control, rejection rule, costs and limitations. The [experiment agenda](../progress/literature/agenda.md)
 links those decisions to the [dated reading index](../progress/literature/papers.md).
 No paper was treated as authorization to change an active search.

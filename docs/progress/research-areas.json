@@ -18,7 +18,7 @@
       "title": "Search the literature",
       "action": "Check prior experiments. Register public Valency queries, screen every ID, inspect contrary evidence and record how each method transfers to lung TEM.",
       "output": "A screened evidence map",
-      "state": "Three workers completed the first review. The CLI can collect additional registered queries. Screening requires scientific review."
+      "state": "Workers have screened sources across six scientific areas. A scored failure can request a bounded Valency search and a separate synthesis turn."
     },
     {
       "owner": "Investigator",
@@ -32,21 +32,21 @@
       "title": "Register the experiment",
       "action": "Check eligibility, duplication and protected budgets. Freeze the source, comparison, splits, draws, calibration and stopping rule. Keep outer outcomes out of development.",
       "output": "A complete funded experiment brief",
-      "state": "Partial support exists for specific interventions. The proposed factorial study is paused."
+      "state": "Separate trial registrations freeze the source, review, training coordinate digests, controls, costs and decision criteria. They cannot reopen the sealed search."
     },
     {
       "owner": "Numeric workers",
       "title": "Run the whole comparison",
       "action": "Lease jobs, fit on matched coordinates and predict clean fields. Recover interrupted work. Seal all required arms and splits before trusted evaluation.",
       "output": "Maps, fitted heads and cost records",
-      "state": "The accepted brightness implementation completed all eight matched fits and twelve predictions. General scheduling remains incomplete."
+      "state": "The attached job controller runs registered comparison stages and verifies their products before evaluating them. It closed the weighting branch on a trade-off. The fully isolated adaptive scheduler is still incomplete."
     },
     {
       "owner": "Evaluator and controller",
       "title": "Decide and update the thread",
       "action": "Report absolute and relative Dice changes, precision, recall, field reversals and measurement costs. Either close the question or identify the next observed failure.",
       "output": "Evidence for a decision or a new question",
-      "state": "The map reads completed comparisons and screening records. End-to-end automatic selection and adaptive release remain open."
+      "state": "The controller has commissioned second draws and five-region comparisons from released measurements. The full original adaptive release remains open."
     }
   ],
   "branches": [
@@ -56,6 +56,66 @@
     {"case": "A search closes", "action": "Rank complete eligible methods by mean development Dice. Confirm once under the fixed rule. Release adaptive outcomes only after all searches lock or record a block."}
   ],
   "areas": [
+    {
+      "id": "representation",
+      "title": "Encoder and learned features",
+      "question": "How much spatial information survives the frozen encoder, and at which depth?",
+      "lead": "encoder-depth",
+      "threads": [
+        {
+          "id": "encoder-depth",
+          "title": "Which transformer block follows the drawing?",
+          "status": "Registered",
+          "method": "Frozen blocks 6, 9 and 12",
+          "prediction": "Features from block 6 improve Dice and route preference over both later blocks.",
+          "control": "Read blocks 6 and 9 from one forward pass. Check block 12 against the existing cache. Keep width, normalization, native features, original grid, samples and classifier fixed.",
+          "decision": "The fixed W+E baseline used the final representation. Eight matched fits test whether fine detail survives better at intermediate depth.",
+          "next": "Separate the best mask from evidence about route choice. Test reproducibility before considering feature fusion.",
+          "trial": "encoder-depth",
+          "related": ["encoder", "native", "nonlinear-head", "grid"]
+        }
+      ]
+    },
+    {
+      "id": "classifier",
+      "title": "Classifier and optimization",
+      "question": "Is the linear readout limiting the usefulness of existing features?",
+      "lead": "nonlinear-head",
+      "threads": [
+        {
+          "id": "nonlinear-head",
+          "title": "Does nonlinear feature mixing help?",
+          "status": "Registered",
+          "method": "Shallow tanh classifier",
+          "prediction": "A nonlinear classifier improves whole-field Dice over both the original logistic model and the same shallow network with identity activation.",
+          "control": "Reuse the features and samples. Match the two networks on initialization, width, minibatch order, optimizer, epochs and threshold procedure.",
+          "decision": "The identity control separates a contribution from nonlinear mixing from a gain shared with the changed optimizer or parameterization.",
+          "next": "Inspect where precision, recall, faint reach and route choice move in opposite directions. A gain shared with identity calls for a test of the linear training recipe.",
+          "trial": "nonlinear-head",
+          "related": ["encoder-depth", "example-selection", "encoder", "interactions"]
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "title": "Supervision and example selection",
+      "question": "Which training pixels carry the most useful information when drawings may be incomplete?",
+      "lead": "example-selection",
+      "threads": [
+        {
+          "id": "example-selection",
+          "title": "Learning from difficult unmarked tissue",
+          "status": "Registered",
+          "method": "Rank-based unmarked weights",
+          "prediction": "Emphasizing unmarked training pixels that score highly improves both Dice and precision over uniform weights and a within-field permutation.",
+          "control": "Rank rows by the fitted parent from their own training split. Keep the same samples, class mass, scale and validation images in all three arms.",
+          "decision": "The unmarked burden and the missed drawing vary by field. The permuted arm identifies effects attributable to weight dispersion alone.",
+          "next": "Compare added and removed unmarked predictions against lost painted tissue. A smaller mask can raise precision while harming recall.",
+          "trial": "example-selection",
+          "related": ["course-weighting", "nonlinear-head", "retrieval"]
+        }
+      ]
+    },
     {
       "id": "context",
       "title": "Image context and tiling",
@@ -83,7 +143,20 @@
           "decision": "The old jump fell and a new jump appeared halfway between the original joins. Their combined excess declined 12.98%. Every validation field showed partial redistribution. The simple seam-repair explanation failed.",
           "next": "Separate location-specific reliability from the general reduction in score variation. A smoother output does not establish better route choice.",
           "experiment": "moving-seam",
-          "related": ["overlap", "grid", "retrieval"]
+          "related": ["overlap", "grid", "contributors", "retrieval"]
+        },
+        {
+          "id": "contributors",
+          "title": "Which tile prediction is right?",
+          "status": "Mixed",
+          "method": "Center versus edge",
+          "prediction": "If central predictions are generally more reliable, they will cover more of the drawing without adding unmarked pixels or reduce extra predictions without losing marked coverage.",
+          "control": "Use the same pixel, native features, frozen W+E head and training cutoff. Match adjacent tiles on one axis. Report contained and reflected inputs separately.",
+          "decision": "With T28 excluded, central predictions lost 2.11 percentage points of marked coverage and removed 0.27 points of unmarked predictions. All four regions showed a trade-off, even without reflected inputs. The controller withheld both weighting arms.",
+          "next": "Retain the uniform parent for comparison. A change in the amount predicted is distinct from a change in how well the model ranks tissue.",
+          "trial": "unblended-core-errors",
+          "conditional_proposals": ["core-weighting"],
+          "related": ["moving-seam", "overlap", "course-weighting"]
         },
         {
           "id": "grid",
@@ -160,6 +233,18 @@
           "related": ["joint-brightness", "brightness", "interactions"]
         },
         {
+          "id": "encoder-alignment",
+          "title": "Align intensity before encoding",
+          "status": "Registered",
+          "method": "Histogram versus affine",
+          "prediction": "Histogram matching before the encoder improves Dice and faint-site reach against both affine scaling and unchanged input.",
+          "control": "Fit both transformations on the same training-only reference. Keep the native branch, model weights, pixels, head recipe and scoring fixed. Record clipping and merged levels.",
+          "decision": "With T40 excluded, reducing contrast lowered Dice and faint reach in T01 and T24. Compare eight fits on the four matched folds. The outcome remains sealed until all predictions are complete.",
+          "next": "Check whether a closer distribution match preserves tissue evidence. A change in tissue composition can alter the histogram without any acquisition shift.",
+          "trial": "encoder-alignment",
+          "related": ["brightness", "joint-brightness", "interaction", "sampling"]
+        },
+        {
           "id": "sampling",
           "title": "Pixel pitch versus information loss",
           "status": "Inconclusive",
@@ -176,8 +261,20 @@
       "id": "morphology",
       "title": "Continuity and measurement",
       "question": "When does a better mask preserve the same course and the image evidence a reader would measure?",
-      "lead": "retrieval",
+      "lead": "course-weighting",
       "threads": [
+        {
+          "id": "course-weighting",
+          "title": "Recover long missed stretches",
+          "status": "Registered",
+          "method": "Weights along the drawn course",
+          "prediction": "Giving represented centerline locations equal training weight improves Dice and shortens the mean longest missed stretch compared with both uniform and permuted weights.",
+          "control": "Match training coordinates and class mass in every field. Permute only the positive weights within each training image. Compare both changes on original and overlapping grids.",
+          "decision": "With T28 excluded, the longest missed stretch grew in T01 and T24 on both draws despite a Dice gain in T24. Eight matched fits test whether training weights help on each grid.",
+          "next": "Check a second training draw. T40 gained recall while its mean longest missed length grew by 74.9 nm.",
+          "trial": "course-weighting",
+          "related": ["overlap", "retrieval", "interactions", "contributors"]
+        },
         {
           "id": "retrieval",
           "title": "Finding faint stretches for review",
@@ -233,13 +330,13 @@
         {
           "id": "interactions",
           "title": "Controlled combinations",
-          "status": "Paused",
+          "status": "Measured",
           "method": "Factorial design",
           "prediction": "Two useful changes may add different information. Their combination should improve on each single change.",
           "control": "Register a common parent, A, B and A+B on the same training draws and fields. Compare the combination with both singles and subtract their additive expectation.",
-          "decision": "The proposed matrix is paused for literature review. Earlier single-change gains do not by themselves authorize a new experiment. There are no new training results.",
-          "next": "A proposal needs a documented unresolved mechanism, a distinct prediction, a matched control, a rejection rule and a costed protocol.",
-          "related": ["overlap", "interaction", "workers"]
+          "decision": "Brightness failed to add to the encoder. The Dice gain from course weighting was 0.074 points larger on overlapping tiles than on the original grid, or 0.173 points larger relative to shuffled weights.",
+          "next": "Repeat the paired comparison on a fresh coordinate draw before interpreting this small difference.",
+          "related": ["overlap", "interaction", "course-weighting", "workers"]
         },
         {
           "id": "workers",

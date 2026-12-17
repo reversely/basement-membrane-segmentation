@@ -4,6 +4,15 @@
 
 ## Follow-up reviews
 
+The research map now separates [encoder depth](representation/README.md),
+[classifier capacity](classifier/README.md) and [example selection](examples/README.md).
+These three model reviews contributed eight Valency searches and 64 hits.
+Each supplied a paired development experiment. Follow their results and
+subsequent assignments in the [controller journal](../cycles/journal.md).
+The [intensity](robustness/rounds/encoder-intensities/README.md) and
+[course](morphology/rounds/missed-course/README.md) reviews also led to
+controlled training comparisons.
+
 The [second context review](context/rounds/edge-reliability/README.md)
 started from a [measured discontinuity](../experiments/moving-seam/README.md).
 Five searches returned 50 hits, 45 IDs and 40 new works after checking

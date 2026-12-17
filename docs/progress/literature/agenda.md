@@ -6,13 +6,101 @@ Each question follows a measured problem and a screened area review. The decisio
 
 | Question | Decision | Why |
 | --- | --- | --- |
+| [Compare frozen blocks 6, 9 and 12 with a matched linear head](#encoder-depth) | Measured | Middle changed Dice by +2.446 pp against the parent (+6.56% relative) and +3.865 pp against late. Route preference changed by +0.257 pp against the parent and +1.925 pp against late. |
+| [Can a shallow nonlinear classifier recover more membrane from the same features?](#nonlinear-head) | Measured | Tanh changed Dice by +3.201 pp against the parent (+8.59% relative) and +0.488 pp against identity. Dice increased in 3 of 4 regions versus the original classifier. Recall changed by +0.505 pp. |
+| [Emphasize high-scoring unmarked training pixels](#example-selection) | Measured | Hard changed Dice by +0.279 pp against the parent (+0.75% relative) and +0.779 pp against permuted. Precision changed by +0.208 pp against the parent and +0.653 pp against permuted. |
 | [Check whether the seam moves when cores overlap](#moving-seam) | Measured | The old jump fell and a new jump appeared halfway between the original joins. Their combined excess declined 12.98%. Every validation field showed partial redistribution. The simple seam-repair explanation failed. |
-| [Test the reliability of central versus peripheral core predictions](#core-weighting) | Requires evidence | A mask gain by itself does not establish that the peripheral scores are worse. A reversed-weight control is needed to distinguish location from averaging. |
-| [Compare central and peripheral predictions before blending](#unblended-core-errors) | Requires evidence | The old join weakened as a second one appeared. Equal averaging can suppress a change in score regardless of which contributor agrees with the drawing. This test removes averaging from the comparison. |
-| [Test brightness alignment at the encoder input](#encoder-alignment) | Future protocol | The earlier local feature was added after encoding. That combination lost to W+E in the only complete search. It does not test input intensity alignment. |
+| [Test the reliability of central versus peripheral core predictions](#core-weighting) | Withheld | With T28 excluded, central predictions lost 2.11 percentage points of marked coverage and removed 0.27 points of unmarked predictions. All four regions showed a trade-off, even without reflected inputs. The controller withheld both weighting arms. |
+| [Compare central and peripheral predictions before blending](#unblended-core-errors) | Measured | With T28 excluded, central predictions lost 2.11 percentage points of marked coverage and removed 0.27 points of unmarked predictions. All four regions showed a trade-off, even without reflected inputs. The controller withheld both weighting arms. |
+| [Test brightness alignment at the encoder input](#encoder-alignment) | Registered | The earlier local feature was added after encoding. That combination lost to W+E in the only complete search. It does not test input intensity alignment. |
 | [Separate encoder working pitch from loss of fine detail](#encoder-pitch) | Trigger absent | The required grid-specific loss appeared in one fine-region comparison and did not recur within a search. |
-| [Give represented centreline locations equal training weight](#course-weighting) | Requires evidence | Many intervals were lost before tracing. A longer unbroken prediction could still cross to another structure. Retain the observed gaps and check the route. |
+| [Does weighting gray levels by local gradient reduce sensitivity to tissue coverage?](#gradient-histogram) | Requires evidence | Ordinary histograms give large homogeneous interiors a large vote. A better distribution match can therefore suppress useful intensity differences. Gradient information helped under density changes in other microscopy, but strong edges can also belong to other structures. |
+| [Give represented centreline locations equal training weight](#course-weighting) | Measured | Course changed Dice by +0.425 pp against the parent (+1.08% relative) and +0.635 pp against permuted. Mean longest missed length changed by -15.4 nm against the parent and -23.1 nm against permutation. |
 | [Measure how normal direction affects apparent edge spacing](#profile-direction) | Future protocol | The current profiles measure agreement with drawn sites. They provide no independent anatomical thickness reference. |
+
+<a id="representation"></a>
+
+## Encoder and learned features
+
+A frozen layer probe found local edges decodable earlier than depth. The matched comparison changes only the block supplying the 384 learned channels. Transfer to this membrane task is unresolved.
+
+<a id="encoder-depth"></a>
+
+### Compare frozen blocks 6, 9 and 12 with a matched linear head
+
+[Which transformer block follows the drawing?](../threads/encoder-depth.md)
+
+**Measured** · Middle changed Dice by +2.446 pp against the parent (+6.56% relative) and +3.865 pp against late. Route preference changed by +0.257 pp against the parent and +1.925 pp against late.
+
+[Measured comparison](../threads/encoder-depth.md)
+
+**Prediction** · Block 6 improves whole-field Dice and marked-route preference against both block 9 and the original final block.
+
+**Matched comparison** · Use the original W+E arm and an equally wide block 9 arm. Pass all three blocks through the same final normalization. Reuse the original native channels and estimator recipe.
+
+**Measurement** · Equal-region Dice, precision, recall and route preference, with recovery, faint reach and review results on the same fields.
+
+**When to reject** · If block 6 fails to beat either comparator on either primary Dice or the route check, withhold the joint explanation. Keep every regional effect and any mask-only gain.
+
+**Cost and data** · Eight clean development images, 800 original-grid tiles in one shared pass, eight new fits and sixteen predictions. Reuse four original heads and reserve evaluation for the trusted controller.
+
+[Jainum Sanghavi](papers.md#representation-2604-23452v1) · [Fangjian Lin et al.](papers.md#representation-2305-01279v1) · [Mohammad Sarhangzadeh et al.](papers.md#representation-2611-09133v1) · [Ani Vanyan et al.](papers.md#representation-2401-00463v2)
+
+<a id="classifier"></a>
+
+## Classifier and optimization
+
+Test one shallow tanh head and a matched linear activation on the same pixels. Existing reports motivate a compact decoder but leave its incremental value unresolved.
+
+<a id="nonlinear-head"></a>
+
+### Can a shallow nonlinear classifier recover more membrane from the same features?
+
+[Does nonlinear feature mixing help?](../threads/nonlinear-head.md)
+
+**Measured** · Tanh changed Dice by +3.201 pp against the parent (+8.59% relative) and +0.488 pp against identity. Dice increased in 3 of 4 regions versus the original classifier. Recall changed by +0.505 pp.
+
+[Measured comparison](../threads/nonlinear-head.md)
+
+**Prediction** · A tanh classifier will improve mean whole-field Dice over both the matched identity head and original logistic regression.
+
+**Matched comparison** · Use identical 393 input features, linear layers of width 16, initialization, batch order, AdamW updates and calibration recipe. Only the hidden activation differs. Compare both to the original W+E head.
+
+**Measurement** · Equal-region Dice, precision and recall on eight fields. Report paired percentage points, relative Dice, faint reach, route preference, profile error and retrieval.
+
+**When to reject** · Reject a nonlinear advantage if tanh ties or loses mean Dice against either control. Treat a gain with lower recall or poorer anatomy as a trade-off.
+
+**Cost and data** · Eight fits, 48 training calibration maps and 16 validation maps. Reuse the original cached encoder and four verified parent fits. No new labels or encoder passes.
+
+[Wei Jiang et al.](papers.md#classifier-2605-07221v1) · [Tommie Kerssies et al.](papers.md#classifier-2404-12172v2) · [Dietlmeier, Julia et al.](papers.md#classifier-32863491) · [Erfan Amidi et al.](papers.md#classifier-2611-27796v1) · [Zice Wang et al.](papers.md#classifier-2603-02293v3)
+
+<a id="examples"></a>
+
+## Supervision and example selection
+
+Compare one fixed, bounded reweighting of existing unmarked rows with uniform and permuted weights. The literature also supports the competing risk of emphasizing annotation errors.
+
+<a id="example-selection"></a>
+
+### Emphasize high-scoring unmarked training pixels
+
+[Learning from difficult unmarked tissue](../threads/example-selection.md)
+
+**Measured** · Hard changed Dice by +0.279 pp against the parent (+0.75% relative) and +0.779 pp against permuted. Precision changed by +0.208 pp against the parent and +0.653 pp against permuted.
+
+[Measured comparison](../threads/example-selection.md)
+
+**Prediction** · Higher mean Dice and precision than uniform and permuted weights on the same original grid.
+
+**Matched comparison** · Assign expected weights for retaining the higher scoring of two sampled unmarked rows. Compare their within-field permutation and the saved uniform parent, keeping class mass and all coordinates fixed.
+
+**Measurement** · Compare equal-region Dice, precision and recall. Audit unmarked predictions, missed paint and faint-site reach separately.
+
+**When to reject** · If Dice does not exceed both controls the method cannot advance. A precision loss against either leaves the precision prediction unsupported.
+
+**Cost and data** · Eight refits across four folds. Reuse the original features and four archived heads.
+
+[Lee, Jonghyun et al.](papers.md#examples-38116763) · [Xin Xiao et al.](papers.md#examples-2305-08462v1) · [Yi Li et al.](papers.md#examples-2206-06665v3) · [Zipei Zhao et al.](papers.md#examples-2302-08050v1) · [Li, Huazhang et al.](papers.md#examples-41868213)
 
 <a id="context"></a>
 
@@ -48,7 +136,9 @@ The near-halving of the original jump and the new jump at half stride are compat
 
 [Overlapping encoder tiles](../threads/overlap.md) · [Patch origin and seam errors](../threads/grid.md)
 
-**Requires evidence** · Establish a location-dependent effect first. Register weighting and the matched reversal in a future protocol. Phase 5 G specifies uniform averaging.
+**Withheld** · With T28 excluded, central predictions lost 2.11 percentage points of marked coverage and removed 0.27 points of unmarked predictions. All four regions showed a trade-off, even without reflected inputs. The controller withheld both weighting arms.
+
+[Measured comparison](../threads/contributors.md)
 
 First resolve [Check whether the seam moves when cores overlap](#moving-seam).
 
@@ -70,7 +160,9 @@ First resolve [Check whether the seam moves when cores overlap](#moving-seam).
 
 [Overlapping encoder tiles](../threads/overlap.md) · [Patch origin and seam errors](../threads/grid.md)
 
-**Requires evidence** · Prospectively approve a diagnostic that projects stored token crops. Freeze the contributor pairs, original parent thresholds, field-edge strata, fold assignments, costs and evaluator access first. Neither the prior gradient measurement nor this proposal authorizes weighted inference.
+**Measured** · With T28 excluded, central predictions lost 2.11 percentage points of marked coverage and removed 0.27 points of unmarked predictions. All four regions showed a trade-off, even without reflected inputs. The controller withheld both weighting arms.
+
+[Measured comparison](../threads/contributors.md)
 
 First resolve [Check whether the seam moves when cores overlap](#moving-seam).
 
@@ -90,7 +182,7 @@ First resolve [Check whether the seam moves when cores overlap](#moving-seam).
 
 ## Contrast and physical scale
 
-The existing brightness experiment changed the native features and left the encoder input untouched. No retrieved study isolates that contrast in lung TEM. Cross-site microscopy studies disagree on normalization, which makes a comparison of two encoder input mappings informative. The sampling evidence gives no current reason to refit at a different pitch.
+Test the existing encoder-alignment proposal on the four matched development folds. With T40 excluded, halving contrast reduced joint Dice and faint reach in T01 and T24. The prior native channel left encoder inputs unchanged. The new affine and histogram maps differ on every original field, so a controlled refit can test the effect of the input distribution.
 
 <a id="encoder-alignment"></a>
 
@@ -98,7 +190,9 @@ The existing brightness experiment changed the native features and left the enco
 
 [Brightness with the encoder](../threads/joint-brightness.md) · [Does the encoder change the brightness effect?](../threads/interaction.md) · [Local brightness on native features](../threads/brightness.md)
 
-**Future protocol** · Specify a training-only reference, verify an eligible acquisition-linked loss and register both transformations for the frozen encoder in a new protocol.
+**Registered** · Specify a training-only reference, verify an eligible acquisition-linked loss and register both transformations for the frozen encoder in a new protocol.
+
+[Measured comparison](../threads/encoder-alignment.md)
 
 **Prediction** · If differences in the shape of the gray-level distribution mask useful features, matching the encoder input to the training-region distribution will improve clean-image Dice and faint-site reach over both unchanged W+E and linear intensity scaling.
 
@@ -132,11 +226,33 @@ The existing brightness experiment changed the native features and left the enco
 
 [Ferreira, Mariana G et al.](papers.md#robustness-42897196) · [Yuxiang An et al.](papers.md#robustness-2305-02569v1) · [Zou, Anqi et al.](papers.md#robustness-42039458)
 
+<a id="gradient-histogram"></a>
+
+### Does weighting gray levels by local gradient reduce sensitivity to tissue coverage?
+
+[Brightness with the encoder](../threads/joint-brightness.md) · [Does the encoder change the brightness effect?](../threads/interaction.md)
+
+**Requires evidence** · First complete encoder-alignment. In at least two validation regions of one search, the ordinary histogram must reduce mean gray-distribution distance relative to affine yet lose both Dice and faint reach to affine. Review clipping and level mergers per field before a separate registration and budget decision.
+
+First resolve [Test brightness alignment at the encoder input](#encoder-alignment).
+
+**Prediction** · If the link between intensity and local structure matters, gradient-weighted matching will improve mean clean Dice and faint reach over ordinary matching, spatially displaced weights, affine scaling and unchanged W+E.
+
+**Matched comparison** · On original pixels, use gradient magnitude from centered differences at physical pitch with reflected edges as the mass in each gray bin. Normalize within each field. Average fields then training regions equally. Use the same rule for each separate source image. For a paired negative control move only the weights cyclically by half the field height and width before binning, keeping all images, samples and measurements in place. Block zero total weight. Retain the first-draw W+E splits, mapping by cumulative midrank, fixed encoder, native W and training-only calibration.
+
+**Measurement** · Pair whole-field Dice, precision, recall, faint reach at 2% area, route preference, gray-level mergers and distance to the original training distribution by field and equal-region mean. Report change in percentage points and relative Dice change. Report the concentration of gradient weights separately. It cannot identify tissue type.
+
+**When to reject** · Reject the proposed benefit if either mean Dice or mean faint reach fails to exceed any comparator. Equality with displaced weights leaves spatial weighting unsupported. Check competing boundaries and shared-site error before interpreting any gain. Tissue composition remains unverified without independent compartment measurements.
+
+**Cost and data** · Conditional only. Eight further fits on four folds would require 56 field encodings, 42 training-field calibration maps and 14 validation predictions. Reuse verified ordinary, affine and parent records. A new allocation is required before execution.
+
+[Sintorn, I-M et al.](papers.md#robustness-21077885) · [Dima, Alden A et al.](papers.md#robustness-21674772)
+
 <a id="morphology"></a>
 
 ## Continuity and measurement
 
-Test whether redistributing existing training weight along the drawn course reduces contiguous omissions. Retain the original segmentation for a separate orientation study of apparent edge spacing. Never assume every gap should be closed.
+With T28 excluded, overlap gained 2.07 Dice percentage points but increased mean longest omissions in two of four development regions. Both losses recurred on a second draw. Test the existing course-weighting proposal against uniform and within-field permuted weights on identical rows, with separate cutoffs for each grid.
 
 <a id="course-weighting"></a>
 
@@ -144,7 +260,9 @@ Test whether redistributing existing training weight along the drawn course redu
 
 [Finding faint stretches for review](../threads/retrieval.md) · [Orientation on short chains](../threads/tracing.md)
 
-**Requires evidence** · Establish recurring missed drawn length within a search. Specify a prospective training rule that conserves class mass and includes permuted weights on the same sampled points.
+**Measured** · Course changed Dice by +0.425 pp against the parent (+1.08% relative) and +0.635 pp against permuted. Mean longest missed length changed by -15.4 nm against the parent and -23.1 nm against permutation.
+
+[Measured comparison](../threads/course-weighting.md)
 
 **Prediction** · Where calibrated masks repeatedly omit long stretches, equalizing the contribution of sampled centreline locations will reduce missed length and raise mean Dice relative to the same model with unchanged or randomly reassigned weights.
 

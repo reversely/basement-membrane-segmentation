@@ -1,0 +1,29 @@
+{
+  "proposal": "five-encoder-depth",
+  "operator": "five-region",
+  "area": "representation",
+  "study": "overlap01",
+  "training": "native02",
+  "grid_study": "inner01",
+  "search": "all",
+  "seed_offset": 0,
+  "parent": "W+E",
+  "source_trial": "encoder-depth",
+  "cycle": "model-investigations",
+  "assignment": "7d7a7bd550dc2097005d0567882cf1b6018ec95e07e6f893c29a5e381163cdf1",
+  "factor": "depth",
+  "arms": [
+    "linear",
+    "late",
+    "middle"
+  ],
+  "primary": "middle",
+  "control": "late",
+  "limits": {
+    "max_fits": 15,
+    "max_cpu_hours": 24,
+    "max_seconds": 28800,
+    "max_gb": 40,
+    "max_attempts": 2
+  }
+}

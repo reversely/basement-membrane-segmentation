@@ -1,5 +1,41 @@
 # Research API
 
+## What owns the next step?
+
+The [scored research controller](../src/nomad_harness/cycle_runner.py)
+consumes completed development comparisons. It supervises one bounded
+investigator at a time. A numeric trial is a separate process with a
+registered job set. The [implementation API](#what-happens-on-a-real-image)
+below accepts code changes for a particular authorized experiment.
+
+For example, [the first classifier comparison](progress/threads/nonlinear-head.md)
+gained 3.201 points over the logistic model and 0.488 over its active
+control. These are the records the controller used next.
+
+| Record | Action | Authority |
+|---|---|---|
+| [Matched scores](progress/experiments/nonlinear-head/results.json) | The evaluator releases all fields together. | The investigator cannot score or edit a field. |
+| [Investigator decision](progress/cycles/model-investigations/decisions/nonlinear-head.json) | Compare both controls and a field counterexample. The agent selected a second draw. | The controller validates exact evidence pointers, paper IDs and available actions before admitting work. |
+| [Repeat](progress/experiments/nonlinear-head-repeat/registration.json) | Reserve both arms on the same regions using the second archived training draw. | The operator receives the original acceptance criteria. |
+| [Five-region assignment](progress/cycles/model-investigations/assignments/nonlinear-head.json) | Independently apply the positive-against-both Dice rule and assign the same area a fixed score study. | An area worker records a forecast and controls. It cannot waive a qualifying comparison. |
+| [Common benchmark](progress/experiments/five-nonlinear-head/protocol.md) | Fit on four of five groups, rotate the fifth, seal every map and compare against both recorded grids. | A separate investigator interprets fixed outcomes. The development packet contains no fixed outcomes. |
+
+The [cycle plan](progress/cycles/model-investigations/plan.json) bounds turns,
+simultaneous trials, token reservations, time, searches and fits. JSON records
+under `docs/progress/cycles/` contain public decisions. Machine-specific state
+under `.nomad/cycles/` retains requests, lease history, status and usage.
+The controller reuses a signed answer after restarting. The CLI provides
+token usage at the end of a turn. It can enforce time and process limits
+during a call, then reject a response that exceeds its reservation.
+
+The [live research record](http://127.0.0.1:8765/api/research) exposes
+`cycles` with decisions and assignments, `cycle_status` with the current
+investigator and budgets, and `trials` with numeric stage counts. Follow
+`areas[].threads[].prior` from a repeat or fixed comparison back to its
+source. The same records generate the [controller journal](progress/cycles/journal.md).
+
+## How does a worker submit code?
+
 The API lets an implementation worker propose a code change for **one
 experiment**. A separate controller decides what may run and a trusted
 evaluator measures the resulting predictions. The API is a local Python
@@ -86,6 +122,23 @@ The [overview record](http://127.0.0.1:8765/api/overview) includes
 `commands` with local job ID, scoped label, timestamps, status and exit
 code. The local command history and the scientific ledger answer different
 questions. An exited command may have contributed no additional evidence.
+
+## Which steps run without an agent?
+
+The [trial controller](../src/nomad_harness/trial_control.py) reads a frozen
+exploratory design. The caller starts one finite comparison with
+`.\nomad.cmd submit trial --id course-weighting execute`. It returns after
+startup. The controller owns stage dispatch, receipts, resume, matched
+scoring and the final summary. The contributor trial also implements its
+own conditional successor. A failure before the comparison is complete
+leaves an operational status and no proposed improvement.
+
+Both HTTP records expose `trials[]` with each local trial's stage counts,
+attempts, fold and elapsed time. Registered questions move to
+`literature.registered`. Completed or withheld decisions move to
+`literature.completed`. A completed thread can include `outcome` with a
+verified result, its cost and the source registration. Operator code,
+labels and mutable controller state stay outside the HTTP interface.
 
 ## Where autonomy ends
 

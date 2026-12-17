@@ -110,6 +110,8 @@ def live(record):
     running = {r['trial_id'] for r in command_history() if 'trial_id' in r and r['status']=='running'}
     output = deepcopy(record)
     output['trials'] = trials
+    from .cycle_records import local_status
+    output['cycle_status'] = local_status(output['cycles'])
     by_name = {r['id']:r for r in trials}
     for area in output['areas']:
         for topic in area['threads']:

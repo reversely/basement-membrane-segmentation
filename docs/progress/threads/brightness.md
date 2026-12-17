@@ -50,7 +50,7 @@ Require evidence for a change that improves omission errors. A higher Dice from 
 
 [Screened literature and proposals](../literature/robustness/README.md) · [Screening decisions](../literature/robustness/screening.json)
 
-**Future protocol** · [Test brightness alignment at the encoder input](../literature/agenda.md#encoder-alignment)
+**Registered** · [Test brightness alignment at the encoder input](../literature/agenda.md#encoder-alignment)
 
 Specify a training-only reference, verify an eligible acquisition-linked loss and register both transformations for the frozen encoder in a new protocol.
 

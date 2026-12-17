@@ -251,7 +251,8 @@ def main():
         design = read(PUBLIC/slug(args.id)/'design.json')
         operator = design['operator']
         if operator=='five-region':
-            from .five_trial import run as controlled
+            from .five_policy import operator as fixed_worker
+            controlled = fixed_worker(design)
         elif 'repeat_of' in design:
             from .repeat_trial import run as controlled
         elif operator=='contributors':

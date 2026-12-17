@@ -7,12 +7,20 @@ results out of adaptive development decisions.
 
 ## 1. Turn findings into controlled experiments
 
-The three area workers have screened the first Valency searches. Check the
+Monitor the [controller](../progress/cycles/journal.md) using the attached
+Trials window and `/api/research`. Numeric trials, investigator turns and
+fixed-score assignments are separate. Keep leases, signed responses and
+all failure records when repairing an interrupted run. The [overview](../progress/maps/README.md)
+tracks model, label, acquisition, context and measurement coverage.
+
+Check the
 primary methods and their transfer limitations before adopting a proposal.
 The [experiment agenda](../progress/literature/agenda.md) lists which
 observations are missing. The check on existing maps showed redistribution.
-Next compare individual contributors on the same pixels. Use the result to
-decide on center versus reversed weighting in a separate exploratory comparison.
+The matched contributors exposed a trade-off in every region. Do not retry
+the center-weighting branch under the same hypothesis. Follow the registered
+intensity trial and the matched five-region queue. Retain the independent
+mechanism tests and the interaction with grid spacing.
 The [context](../progress/literature/context/README.md) map distinguishes a
 moving score discontinuity from a wrong turn. The [robustness](../progress/literature/robustness/README.md)
 map distinguishes input alignment from a downstream feature. The

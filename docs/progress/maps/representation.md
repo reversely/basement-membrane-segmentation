@@ -36,6 +36,4 @@ If neither improves, preserve the losses by region. Undefined route evidence
 leaves the joint claim unsupported. Learned fusion would require its own
 capacity control.
 
-This is a development comparison. T28 stays excluded. The branches describe
-the [registered decisions](../experiments/encoder-depth/design.json), with
-no held-out challenge claim.
+**Draw one passed both controls.** T28 remained excluded. Block 6 reached 39.73% Dice, up 2.446 points over block 12 and 3.865 points over block 9. Route preference increased by 0.257 and 1.925 points respectively. The gain over the final block appeared in three of four regions. See the [measured endpoints](../threads/encoder-depth.md), [repeat](../threads/encoder-depth-repeat.md) and [five-region assignment](../threads/five-encoder-depth.md).

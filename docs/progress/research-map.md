@@ -4,7 +4,7 @@ The common question is how well a predicted lung basal lamina mask follows the s
 
 **41.04% → 43.59% Dice** (+2.55 pp, +6.20% relative) in the [five-region overlap comparison](../../artifacts/reports/overlap01/report.md). These fields already informed the design. The adaptive procedure has no released score.
 
-[Open the map](http://127.0.0.1:8765/research) · [Chronological journal](research-journal.md) · [Experiment proposals](literature/agenda.md) · [Papers by area](literature/papers.md) · [Research API](../RESEARCH_API.md)
+[All area diagrams](maps/README.md) · [Controller journal](cycles/journal.md) · [Open the map](http://127.0.0.1:8765/research) · [Chronological journal](research-journal.md) · [Experiment proposals](literature/agenda.md) · [Papers by area](literature/papers.md) · [Research API](../RESEARCH_API.md)
 
 ## How the investigation moves
 
@@ -30,53 +30,108 @@ flowchart TD
 
 This is the intended loop. The current implementation and the outstanding transitions are separated below.
 
+## Encoder and learned features
+
+How much spatial information survives the frozen encoder, and at which depth?
+
+[Diagram and decision tree](maps/representation.md)
+
+| Thread | Decision | Evidence |
+| --- | --- | --- |
+| [Which transformer block follows the drawing?](threads/encoder-depth.md) | Supported | Middle changed Dice by +2.446 pp against the parent (+6.56% relative) and +3.865 pp against late. Route preference changed by +0.257 pp against the parent and +1.925 pp against late. |
+| [Second draw · Which transformer block follows the drawing?](threads/encoder-depth-repeat.md) | Registered | Repeat the same intervention and controls with new training pixels in every fold. |
+| [Five regions · Which transformer block follows the drawing?](threads/five-encoder-depth.md) | Registered | Compare both grids in all five folds against the archived overlap score, a fresh logistic fit and the matched active control. |
+
+[Area review](literature/representation/README.md) · 3 searches · 23 distinct IDs · 4 retained abstracts · [0 open proposals](literature/agenda.md#representation)
+
+## Classifier and optimization
+
+Is the linear readout limiting the usefulness of existing features?
+
+[Diagram and decision tree](maps/classifier.md)
+
+| Thread | Decision | Evidence |
+| --- | --- | --- |
+| [Does nonlinear feature mixing help?](threads/nonlinear-head.md) | Supported | Tanh changed Dice by +3.201 pp against the parent (+8.59% relative) and +0.488 pp against identity. Dice increased in 3 of 4 regions versus the original classifier. Recall changed by +0.505 pp. |
+| [Five regions · Does nonlinear feature mixing help?](threads/five-nonlinear-head.md) | Registered | Compare both grids in all five folds against the archived overlap score, a fresh logistic fit and the matched active control. |
+| [Second draw · Does nonlinear feature mixing help?](threads/nonlinear-head-repeat.md) | Registered | Repeat the same intervention and controls with new training pixels in every fold. |
+
+[Area review](literature/classifier/README.md) · 3 searches · 24 distinct IDs · 5 retained abstracts · [0 open proposals](literature/agenda.md#classifier)
+
+## Supervision and example selection
+
+Which training pixels carry the most useful information when drawings may be incomplete?
+
+[Diagram and decision tree](maps/examples.md)
+
+| Thread | Decision | Evidence |
+| --- | --- | --- |
+| [Learning from difficult unmarked tissue](threads/example-selection.md) | Supported | Hard changed Dice by +0.279 pp against the parent (+0.75% relative) and +0.779 pp against permuted. Precision changed by +0.208 pp against the parent and +0.653 pp against permuted. |
+| [Second draw · Learning from difficult unmarked tissue](threads/example-selection-repeat.md) | Registered | Repeat the same intervention and controls with new training pixels in every fold. |
+| [Five regions · Learning from difficult unmarked tissue](threads/five-example-selection.md) | Registered | Compare both grids in all five folds against the archived overlap score, a fresh logistic fit and the matched active control. |
+
+[Area review](literature/examples/README.md) · 2 searches · 16 distinct IDs · 5 retained abstracts · [0 open proposals](literature/agenda.md#examples)
+
 ## Image context and tiling
 
 Why does more context improve overlap while some traces leave the marked course?
+
+[Diagram and decision tree](maps/context.md)
 
 | Thread | Decision | Evidence |
 | --- | --- | --- |
 | [Overlapping encoder tiles](threads/overlap.md) | Retain | Keep the mask improvement. Reject the explanation that it came from better seam routing. Interior Dice improved about as much as seam Dice, and seam route preference fell. |
 | [Did overlap move the seam?](threads/moving-seam.md) | Mixed | The old jump fell and a new jump appeared halfway between the original joins. Their combined excess declined 12.98%. Every validation field showed partial redistribution. The simple seam-repair explanation failed. |
+| [Which tile prediction is right?](threads/contributors.md) | Mixed | With T28 excluded, central predictions lost 2.11 percentage points of marked coverage and removed 0.27 points of unmarked predictions. All four regions showed a trade-off, even without reflected inputs. The controller withheld both weighting arms. |
 | [Patch origin and seam errors](threads/grid.md) | Mixed | Only T32 with T28 excluded lost seam preference under both translations. This opened the overlap test. The evidence did not support averaging the half-token shift. |
 | [Frozen features and local context](threads/encoder.md) | Retain | The encoder supplied most of the improvement. Adding W to E helped three fixed regions and hurt two. The original development leaders beat W on a second draw. |
 | [Wider native support](threads/native.md) | Mixed | W improved Dice and precision while losing marked pixels. It remains the common comparator. The directional refit criterion was not met. |
 
-[Area review](literature/context/README.md) · 9 searches · 69 distinct IDs · 14 retained abstracts · [2 open proposals](literature/agenda.md#context)
+[Area review](literature/context/README.md) · 9 searches · 69 distinct IDs · 14 retained abstracts · [0 open proposals](literature/agenda.md#context)
 
 ## Contrast and physical scale
 
 Which changes recover faint stretches across different brightness and sampling conditions?
+
+[Diagram and decision tree](maps/robustness.md)
 
 | Thread | Decision | Evidence |
 | --- | --- | --- |
 | [Local brightness on native features](threads/brightness.md) | Mixed | Local scaling improved mean Dice over W in all five searches, with lower recall in every search. Faint-site retention varied by region. Keep the native result separate from its encoder extension. |
 | [Brightness with the encoder](threads/joint-brightness.md) | Discard | Local scaling lost to both W+E and the matched global addition. The native result did not transfer to this parent in the one eligible search. |
 | [Does the encoder change the brightness effect?](threads/interaction.md) | Mixed | With T40 excluded, the local gain shrank by 0.421 percentage points after adding the encoder. The global control reversed in the opposite direction. The local combination lost to W+E. This is a retrospective contrast in one search, with no causal claim. |
+| [Align intensity before encoding](threads/encoder-alignment.md) | Registered | With T40 excluded, reducing contrast lowered Dice and faint reach in T01 and T24. Compare eight fits on the four matched folds. The outcome remains sealed until all predictions are complete. |
 | [Pixel pitch versus information loss](threads/sampling.md) | Inconclusive | A grid-specific loss did not recur across two regions within a search. The probe did not authorize fixed-pitch training. |
 
-[Area review](literature/robustness/README.md) · 13 searches · 82 distinct IDs · 10 retained abstracts · [2 open proposals](literature/agenda.md#robustness)
+[Area review](literature/robustness/README.md) · 13 searches · 115 distinct IDs · 18 retained abstracts · [2 open proposals](literature/agenda.md#robustness)
 
 ## Continuity and measurement
 
 When does a better mask preserve the same course and the image evidence a reader would measure?
 
+[Diagram and decision tree](maps/morphology.md)
+
 | Thread | Decision | Evidence |
 | --- | --- | --- |
+| [Recover long missed stretches](threads/course-weighting.md) | Supported | Course changed Dice by +0.425 pp against the parent (+1.08% relative) and +0.635 pp against permuted. Mean longest missed length changed by -15.4 nm against the parent and -23.1 nm against permutation. |
 | [Finding faint stretches for review](threads/retrieval.md) | Mixed | Changing order could not recover sites absent from the selected pixels. Chain diversity produced no net ten-slot improvement in any search. Overlap also lost a suppressed target on T46. |
 | [Orientation on short chains](threads/tracing.md) | Discard | The larger proposal pool reduced ten-slot hits from 55 to 49. Twenty-slot hits rose from 80 to 83. Keep the original rule at the ten-slot budget. |
 | [Smoothing and profile placement](threads/smoothing.md) | Discard | No region met the joint placement criteria. Three comparisons improved recovery or faint reach. Their shared-site error was unavailable and raw ten-slot retrieval was already zero. |
 | [Repeat-view stability](threads/repeats.md) | Inconclusive | Reach varied by pair. The original drawings do not independently mark the repeat images or supply true anatomical thickness. |
+| [Second draw · Recover long missed stretches](threads/course-weighting-repeat.md) | Supported | Course changed Dice by +0.161 pp against the parent (+0.41% relative) and +0.224 pp against permuted. Mean longest missed length changed by -23.0 nm against the parent and -6.9 nm against permutation. |
+| [Five regions · Recover long missed stretches](threads/five-course-weighting.md) | Registered | Compare both grids in all five folds against the archived overlap score, a fresh logistic fit and the matched active control. |
 
-[Area review](literature/morphology/README.md) · 12 searches · 83 distinct IDs · 16 retained abstracts · [2 open proposals](literature/agenda.md#morphology)
+[Area review](literature/morphology/README.md) · 12 searches · 118 distinct IDs · 30 retained abstracts · [1 open proposals](literature/agenda.md#morphology)
 
 ## Experiment design and execution
 
 Can a result lead to a distinct, controlled investigation without manual dispatch between jobs?
 
+[Diagram and decision tree](maps/harness.md)
+
 | Thread | Decision | Evidence |
 | --- | --- | --- |
-| [Controlled combinations](threads/interactions.md) | Paused | The proposed matrix is paused for literature review. Earlier single-change gains do not by themselves authorize a new experiment. There are no new training results. |
+| [Controlled combinations](threads/interactions.md) | Measured | Brightness failed to add to the encoder. The Dice gain from course weighting was 0.074 points larger on overlapping tiles than on the original grid, or 0.173 points larger relative to shuffled weights. |
 | [Submitted code to measured results](threads/workers.md) | Verified | Eight isolated fits and twelve fresh predictions reproduced every score and threshold. This verifies built-in execution. The external coding adapter remains unproven. |
 | [Benchmark and training draws](threads/reproduction.md) | Verified | The four-method benchmark and its Windows reconstruction are recorded. The adaptive evaluation is still sealed. |
 
@@ -85,11 +140,11 @@ Can a result lead to a distinct, controlled investigation without manual dispatc
 | Step | Owner | Output | Status |
 | --- | --- | --- | --- |
 | Locate the failure | Evaluator | A specific open question | Measured examples include seam errors, lost faint sites and suppression of review targets. |
-| Search the literature | Area research worker | A screened evidence map | Three workers completed the first review. The CLI can collect additional registered queries. Screening requires scientific review. |
+| Search the literature | Area research worker | A screened evidence map | Workers have screened sources across six scientific areas. A scored failure can request a bounded Valency search and a separate synthesis turn. |
 | Propose a discriminator | Investigator | A testable proposal | Proposals are documented. A paper or an agent recommendation cannot release a training job. |
-| Register the experiment | Controller | A complete funded experiment brief | Partial support exists for specific interventions. The proposed factorial study is paused. |
-| Run the whole comparison | Numeric workers | Maps, fitted heads and cost records | The accepted brightness implementation completed all eight matched fits and twelve predictions. General scheduling remains incomplete. |
-| Decide and update the thread | Evaluator and controller | Evidence for a decision or a new question | The map reads completed comparisons and screening records. End-to-end automatic selection and adaptive release remain open. |
+| Register the experiment | Controller | A complete funded experiment brief | Separate trial registrations freeze the source, review, training coordinate digests, controls, costs and decision criteria. They cannot reopen the sealed search. |
+| Run the whole comparison | Numeric workers | Maps, fitted heads and cost records | The attached job controller runs registered comparison stages and verifies their products before evaluating them. It closed the weighting branch on a trade-off. The fully isolated adaptive scheduler is still incomplete. |
+| Decide and update the thread | Evaluator and controller | Evidence for a decision or a new question | The controller has commissioned second draws and five-region comparisons from released measurements. The full original adaptive release remains open. |
 
 ## Decision rules
 

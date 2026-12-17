@@ -2,7 +2,7 @@
 
 [Research map](../research-map.md) · [Dashboard](http://127.0.0.1:8765/research?area=context) · [Journal](../research-journal.md)
 
-**Retain uniform overlap as a segmentation candidate. Reject the prediction that it improved route choice at seams.** The five-region comparison gained **2.55 Dice points**. In the four-region development comparison the old join weakened, a new one appeared and the model became less likely to favor the drawn route at seams. The open question is whether any individual view is more reliable before averaging.
+**Retain uniform overlap as a segmentation candidate. Reject the prediction that it improved route choice at seams.** The five-region comparison gained **2.55 Dice points**. In the four-region development comparison the old join weakened, a new one appeared and the model became less likely to favor the drawn route at seams. The individual center predictions recovered less marked tissue in every region, so the weighting branch closed.
 
 [1. Models](#model-comparisons) · [2. Alignment](#alignment-and-capacity) · [3. Grid shifts](#grid-shifts) · [4. Overlap](#overlap-on-two-draws) · [5. Discontinuities](#where-the-jump-went) · [6. Next comparison](#before-averaging) · [Sources](#evidence-trail)
 
@@ -152,19 +152,27 @@ The [field report](../experiments/moving-seam/README.md) shows combined reductio
 
 ## Before averaging
 
-**Approved for controlled investigation.** The [current operating decision](../../handoff/NEXT.md) permits testing without a separate prompt for every trial. The [second Valency review](../literature/context/rounds/edge-reliability/README.md) motivates comparing individual contributors on matched pixels. The diagnostic has no measured outcome in this map. The [weighting proposal](../literature/agenda.md#core-weighting) remains conditional.
+**The [matched contributor comparison](../threads/contributors.md) closed the weighting branch.** The [second Valency review](../literature/context/rounds/edge-reliability/README.md) motivated comparing individual predictions on identical pixels. Every region showed the same trade-off on contained inputs and on all inputs. The center predicted fewer pixels both inside and outside the drawing. [Raw paired counts](../experiments/unblended-core-errors/results.json) preserve both directions of disagreement.
+
+| Matched input pairs | Difference in marked coverage | Unmarked predictions avoided | Regional evidence |
+|---|---:|---:|---|
+| All pairs | −2.113 pp | +0.268 pp | Trade-off in all four regions |
+| Fully contained | −2.334 pp | +0.304 pp | Trade-off in all four regions |
+| With reflection | −2.274 pp | +0.175 pp | Center helped both classes in T01 and T40, with trade-offs in T24 and T32 |
 
 ```mermaid
 flowchart TD
     P["Pair two unblended contributors<br/>Same pixel, head and cutoff"] --> T["Record paint recovered and<br/>unmarked predictions avoided"]
     T --> F{"Does the center help without<br/>a loss on the other class?"}
-    F -.->|No| A["Keep trade-off, tie or edge advantage<br/>Withhold central weighting"]
+    F -->|No in all four regions| A["Record the trade-off<br/>Withhold central weighting"]
     F -.->|Yes| S{"Recurs in contained and all pairs<br/>with consistent directions?"}
     S -.->|No| B["Inspect field-edge reflection<br/>and direction dependence"]
     S -.->|Yes| C["Separate exploratory comparison<br/>Uniform vs central vs reversed weights"]
     C -.-> D["Compare Dice and route costs<br/>against both controls"]
     classDef planned fill:#e8efff,stroke:#425b9d,color:#243765
-    class P,T,C,D planned
+    classDef measured fill:#e4f6ed,stroke:#267251,color:#123c2e
+    class P,T,A measured
+    class C,D planned
 ```
 
 **Pairing.** Use eight first-draw fields with T28 excluded. Move one core origin by 112 pixels on one axis, holding the other origin fixed. Keep the native score and the original W+E threshold identical. Determine which core center lies closer using full core dimensions. Leave singly covered positions unpaired. Separate fully contained inputs from those using reflection. Seal projected scores before the evaluator compares them with the drawing.

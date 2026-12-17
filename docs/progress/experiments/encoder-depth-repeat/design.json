@@ -1,0 +1,23 @@
+{
+  "proposal": "encoder-depth-repeat",
+  "area": "representation",
+  "operator": "depth",
+  "study": "inner01",
+  "search": "T28",
+  "parent": "W+E",
+  "seed_offset": 10000,
+  "arms": [
+    "late",
+    "middle"
+  ],
+  "limits": {
+    "max_fits": 8,
+    "max_cpu_hours": 4,
+    "max_seconds": 7200,
+    "max_gb": 6,
+    "max_attempts": 2
+  },
+  "repeat_of": "encoder-depth",
+  "decision": "28bf684d197478d681d0dcecfc10480a8b03758fc9c9232010541a1e68bd25ed",
+  "cycle": "model-investigations"
+}

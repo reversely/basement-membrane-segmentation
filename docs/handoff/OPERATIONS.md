@@ -1,5 +1,34 @@
 # Operations and storage
 
+## Monitor a scored investigation
+
+Use `.\nomad.cmd desk --open` and check Trials. The controller owns the queue.
+It can run up to three numeric comparisons and one investigator concurrently.
+The [plan](../progress/cycles/model-investigations/plan.json) and
+[admission rule](../progress/cycles/model-investigations/five-region.md)
+are the inputs. Do not launch a second writer for the same queue.
+
+| Command | Effect |
+|---|---|
+| `.\nomad.cmd cycle --id model-investigations status` | Inspect the local durable record. Check the live Jobs pane for the supervising process. |
+| `.\nomad.cmd submit cycle --id model-investigations run` | Start the finite registered queue in the attached workspace. The launcher returns after process startup. |
+| `.\nomad.cmd cycle --id model-investigations pause` | Pause admission at the next controller boundary. Existing numeric trials can finish. |
+| `.\nomad.cmd submit cycle --id model-investigations resume` | Acquire the exclusive lock, reuse prior responses and products, and recheck blocked transitions within existing limits. |
+
+The queue consumes released comparisons, assigns an area investigator,
+validates its citations and records the decision. A repeat uses the second
+archived training draw. The five-region worker separately repeats promising
+interventions on the common benchmark. Both register before fitting. The
+queue stops when every transition finishes, time runs out or no authorized
+work remains. Review `errors` and `five.errors` for a blocked branch.
+
+Inspect `.nomad/cycles/model-investigations/state.json` for agent activity,
+reservations and events. `turns/<task>/<attempt>/` holds the scoped packet,
+lifecycle and returned JSON. Numeric ledgers remain in `.nomad/trials/<id>/`.
+Public results and investigator decisions are in `docs/progress/experiments/`
+and `docs/progress/cycles/`. Republish the linked pages with
+`python scripts/publish_research.py`, then verify with `--check`.
+
 ## One visible research workspace
 
 From the repository root run `.\nomad.cmd desk --open` on Windows.
@@ -16,6 +45,7 @@ Use Ctrl+B then W to choose a window and Ctrl+B then D to detach.
 | Journal | Latest decisions in Toronto time |
 | Monitor | The dashboard process and requests for pages |
 | Jobs | Command history, duration, status and the latest output |
+| Trials | Comparison stages, finished jobs, current fold or field and CPU time |
 
 The [overview](http://127.0.0.1:8765/), [research map](http://127.0.0.1:8765/research),
 [journal](http://127.0.0.1:8765/journal) and [monitor](http://127.0.0.1:8765/monitor)
@@ -36,8 +66,35 @@ or interprets a zero exit code as a research finding.
 Reopening the desk does not dispatch any jobs. Use
 `.\nomad.cmd desk --refresh Monitor` after server code changes.
 `.\nomad.cmd check-ui` opens a visible Edge check and closes its own browser.
+`.\nomad.cmd check-figures` inspects the published measurement charts in Edge.
 Unix has a separate `./nomad desk` entry point. Windows psmux is the
 tested environment for this workflow.
+
+## Dispatch a whole comparison
+
+Each [exploratory design](../progress/experiments/) freezes the proposal,
+scientific sources, eligible fields, parent receipts, matched arms and
+decision before running. Use the same commands if a trial is interrupted.
+For example, the first course-weighting trial used
+
+```powershell
+.\nomad.cmd trial --id course-weighting register
+.\nomad.cmd submit trial --id course-weighting execute
+```
+
+Use `encoder-alignment` for the training-only intensity reference or
+`unblended-core-errors` for the contributor comparison. Open Trials in
+psmux to see active work and stage counts. The SQLite ledger and
+per-attempt artifacts live under `.nomad/trials/<id>/`. The harness
+resumes only when the registration matches. A completed phase requires
+verified artifacts from every expected child. The final result joins
+the registration under `docs/progress/experiments/<id>/`.
+
+`.\nomad.cmd trial --id course-weighting replay` verifies the completed
+artifacts and recomputes the summary from saved measurements. It does
+not repeat fitting. The exploratory controller uses trusted operators on
+this machine. It does not provide the full five-search isolation or
+release guarantees required for the adaptive score.
 
 ## Observe existing measurements
 

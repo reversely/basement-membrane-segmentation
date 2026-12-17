@@ -1,6 +1,5 @@
 """One auditable admission rule for every complete first-draw intervention."""
 import json
-from statistics import mean
 from . import score_review
 from .comparisons import compare
 from .cycle import pin
@@ -95,7 +94,6 @@ def design_for(cycle,policy,parent,assignment):
 
 
 def register(cycle,policy,parent,assignment):
-    from . import five_trial
     from .cycle_runner import freeze_text
     design = design_for(cycle,policy,parent,assignment)
     folder = PUBLIC/design['proposal']
@@ -112,9 +110,17 @@ def register(cycle,policy,parent,assignment):
                     ('Matched control','matched_control'),('Rejection rule','reject_if')]:
         lines.extend(['## '+title,'',worker[k],''])
     freeze_text(folder/'protocol.md','\n'.join(lines))
-    five_trial.run(design['proposal'],'register')
+    operator(design)(design['proposal'],'register')
     return dict(name=design['proposal'],registration=digest(read(folder/'registration.json')),
                 assignment=digest(assignment),priority=assignment['screening']['minimum_gain'])
+
+
+def operator(design):
+    if design['factor']=='depth':
+        from .five_depth import run
+    else:
+        from .five_trial import run
+    return run
 
 
 def admit(cycle):

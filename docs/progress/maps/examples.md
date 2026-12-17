@@ -62,7 +62,9 @@ flowchart TD
     E -.-> F["Consider a separate combination only<br/>with both single changes retained"]
 ```
 
-These are prospective decisions. [Hard-example training](../literature/examples/findings.json)
+**Draw one passed both controls.** Hard examples improved Dice by 0.279 points (+0.75% relative) against the uniform reference and 0.779 points against shuffled weights. All four regions improved over uniform weights, while T24 lost 1.229 points against the shuffled control. Precision rose 0.208 points over uniform weighting. Ten-position retrieval fell 10.42 points. Keep that loss visible alongside the [mask gain](../threads/example-selection.md), [draw sensitivity](../threads/example-selection-repeat.md) and [five-region study](../threads/five-example-selection.md).
+
+[Hard-example training](../literature/examples/findings.json)
 and [incomplete-label evidence](../literature/examples/screening.json)
 support competing explanations. Unmarked tissue is uncertain. The
 [drawn-course experiment](morphology.md#course-weighting) changed the

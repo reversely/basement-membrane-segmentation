@@ -37,13 +37,13 @@ Keep patch origin, visible context and spatial blending distinct when interpreti
 
 The old jump fell and a new jump appeared halfway between the original joins. Their combined excess declined 12.98%. Every validation field showed partial redistribution. The simple seam-repair explanation failed.
 
-**Requires evidence** · [Test the reliability of central versus peripheral core predictions](../literature/agenda.md#core-weighting)
+**Withheld** · [Test the reliability of central versus peripheral core predictions](../literature/agenda.md#core-weighting)
 
-Establish a location-dependent effect first. Register weighting and the matched reversal in a future protocol. Phase 5 G specifies uniform averaging.
+With T28 excluded, central predictions lost 2.11 percentage points of marked coverage and removed 0.27 points of unmarked predictions. All four regions showed a trade-off, even without reflected inputs. The controller withheld both weighting arms.
 
-**Requires evidence** · [Compare central and peripheral predictions before blending](../literature/agenda.md#unblended-core-errors)
+**Measured** · [Compare central and peripheral predictions before blending](../literature/agenda.md#unblended-core-errors)
 
-Prospectively approve a diagnostic that projects stored token crops. Freeze the contributor pairs, original parent thresholds, field-edge strata, fold assignments, costs and evaluator access first. Neither the prior gradient measurement nor this proposal authorizes weighted inference.
+With T28 excluded, central predictions lost 2.11 percentage points of marked coverage and removed 0.27 points of unmarked predictions. All four regions showed a trade-off, even without reflected inputs. The controller withheld both weighting arms.
 
 ## Worklog
 

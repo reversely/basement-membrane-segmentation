@@ -42,9 +42,13 @@ Keep the missing replications visible. A changed input to the encoder tests a di
 
 [Screened literature and proposals](../literature/robustness/README.md) · [Screening decisions](../literature/robustness/screening.json)
 
-**Future protocol** · [Test brightness alignment at the encoder input](../literature/agenda.md#encoder-alignment)
+**Registered** · [Test brightness alignment at the encoder input](../literature/agenda.md#encoder-alignment)
 
 Specify a training-only reference, verify an eligible acquisition-linked loss and register both transformations for the frozen encoder in a new protocol.
+
+**Requires evidence** · [Does weighting gray levels by local gradient reduce sensitivity to tissue coverage?](../literature/agenda.md#gradient-histogram)
+
+First complete encoder-alignment. In at least two validation regions of one search, the ordinary histogram must reduce mean gray-distribution distance relative to affine yet lose both Dice and faint reach to affine. Review clipping and level mergers per field before a separate registration and budget decision.
 
 ## Worklog
 

@@ -1,0 +1,81 @@
+# Where can the segmentation improve?
+
+[Measured comparisons](../research-map.md) · [Area investigations](../cycles/journal.md) · [Original chronology](../research-journal.md) · [Screened literature](../literature/papers.md) · [Live workspace](http://127.0.0.1:8765/research)
+
+The challenge uses marked basal lamina in lung TEM. The common result is mean whole-field Dice, averaging images within each acquisition region and then the five regions equally. Precision, recall and measurement quality put that number in context. A gain on four regions with another region excluded is a reason to run the common comparison. It cannot be added to a five-region score.
+
+The map covers the path from input and supervision through the model to review and measurement. Each linked area has a decision tree. The coverage table also lists questions without an experiment. An open branch has no efficacy estimate.
+
+## From evidence to a decision
+
+```mermaid
+flowchart TD
+    raw["Native grayscale field and pitch"] --> input["Intensity, physical scale and sampling"]
+    input --> native["Native moments and direction"]
+    input --> tokens["Encoder, depth and token resolution"]
+    tokens --> grid["Core placement, borders and overlap"]
+    native --> features["Which evidence reaches a pixel?"]
+    grid --> features
+    paint["Training drawing"] --> rows["Sampling, incomplete labels and weights"]
+    rows --> fit["Classifier, objective and optimization"]
+    features --> fit
+    fit --> logit["Validation logits from clean images"]
+    fit --> train["Training-only calibration per grid"]
+    logit --> mask["Predicted mask"]
+    train --> mask
+    logit --> ranking["Fixed-area ranking and faint reach"]
+    mask --> quality["Whole-field Dice, precision and recall"]
+    mask --> gaps["Gaps along the drawn course"]
+    ranking --> route["Route and placement at shared sites"]
+    ranking --> proposals["Trace, suppress, rank and review"]
+    quality --> result["Matched decision with field losses"]
+    gaps --> result
+    route --> result
+    proposals --> result
+    result --> trial{"Positive Dice change against both controls?"}
+    trial -->|Yes| common["Assign the area investigator the five-region comparison"]
+    trial -->|No| failure["Record the limiting region and alternative explanation"]
+    result --> draw["Independent training draw under the declared rule"]
+    draw --> cross["Eligible combinations with all single changes"]
+    common --> benchmark["Common fixed score on the observed fields"]
+    failure --> review["Screen Valency sources for a distinct next question"]
+    review --> gate{"Covered by an approved operator and remaining resources?"}
+    gate -->|Yes| work["Register controls and all folds"]
+    gate -->|No| hold["Keep a proposal with the unmet requirement"]
+    work --> fit
+```
+
+## Scientific coverage
+
+| Area | What has been measured or registered | Next distinction to resolve |
+|---|---|---|
+| [Acquisition and input](robustness.md) | Native pitch, digital coarsening and repeat acquisitions. Local and global brightness channels. Affine and histogram encoder input. | A sampling loss, a change in tissue composition and a change in acquisition are distinct explanations. |
+| [Training examples](examples.md) | Balanced original pixel draws, weights on difficult unmarked rows and a matched permutation. | Separate precision gained by contraction from error reduction that preserves true drawing coverage. |
+| [Painted coverage](morphology.md#course-weighting) | Equal training influence along the drawn course against uniform and shuffled weights, on both grids and two draws. | Does the same gain survive in the five-region comparison and with a different classifier? |
+| [Native support](context.md) | L and W intensity neighborhoods. Phase 5 D proposes narrower and directional support. | Distance and direction require separate controls. A larger receptive field alone does not identify which evidence was useful. |
+| [Representation](representation.md) | Native versus learned features. Single frozen reads at blocks 6, 9 and 12. | Separate learned information from capacity using Phase 5 N. Multilayer fusion, other encoders and backbone adaptation need new controls. |
+| [Classifier](classifier.md) | Logistic regression, a factorized identity network and the matched tanh network. | Decompose optimizer, regularization, epoch count and nonlinear contribution. A spatial decoder changes the receptive field as well as capacity. |
+| [Objective and sampling](examples.md) | Per-example loss weights and equal-mass controls, with the scaler left fixed. | A changed loss function, changed draw, changed class mass and changed decision cutoff need independent contrasts. |
+| [Grid and inference](context.md) | Original, translated and overlapping cores. Seam, interior and matched center-edge diagnostics. | Identify whether the benefit depends on added views, averaging, regional coverage or classifier. A measured trade-off withheld center weighting. |
+| [Threshold and confidence](context.md) | Exact training Dice sweep, frozen and recalibrated cutoffs, fixed-area comparisons. | Distinguish ordering, score calibration and precision-recall trade-offs before changing thresholds or combining maps. |
+| [Geometry and continuity](morphology.md) | Skeleton recovery, missing runs, route preference, placement, smoothing and repeats. | A shorter gap, a correct bend and a valid measurement can disagree. Shared-site estimates require a nonempty matched set. |
+| [Review workload](morphology.md#where-faint-targets-disappear) | Tracing, suppression, ordering, diversity and fixed review budgets. | An absent prediction cannot be recovered by reranking. Track the first stage at which each target disappears. |
+| [Quantification](morphology.md#anatomical-limits) | Repeat reach and original-image contrast at shared positions. | Independent anatomical boundaries, true thickness and external validity require additional evidence. Brush width cannot supply it. |
+| [Interactions and generalization](harness.md) | Two training draws, retrospective brightness combinations, course by stride and classifier by stride. | Compare new combinations against each single and the common parent. Protect acquisition groups, proposal budgets and original adaptive release. |
+
+## Reading the results
+
+```mermaid
+flowchart LR
+    root["One registered intervention"] --> a["Development draw 1"]
+    a --> b["Draw 2 on identical images"]
+    a --> c["Five-region fixed comparison"]
+    a --> d["Mechanism and measurement checks"]
+    b --> e["Sensitivity to training pixels"]
+    c --> f["Common exploratory score"]
+    d --> g["What improved and what got worse"]
+    protected["Original adaptive searches"] --> h["Independent decisions in five protected scopes"]
+    h --> i["Only a joint release after closure"]
+```
+
+The [controller contract](harness.md) separates executed transitions from the remaining work. The [five-region policy](../cycles/model-investigations/five-region.md) applies to all complete, paired first-draw comparisons. The first three releases predate that rule. Keep that timing visible when interpreting apparent gains.

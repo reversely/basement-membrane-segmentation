@@ -58,8 +58,15 @@ Across the four development regions the excess jump at each original core edge f
 
 The fourteen reference phases lost 13.78% of their average jump. This comparison was made after registration. The 12.98% reduction in the sum of both seam excesses therefore offers little support for attributing the whole improvement to seam repair. A single-pixel comparison of the contributing views can test whether predictions nearer a core center agree more often with the drawing.
 
+### Central predictions lost marked coverage in every development region
+
+2026-12-16 · 23:41 ET · Diagnosis · [Full entry](../research-journal.md#2026-12-16--2341-et--central-predictions-lost-marked-coverage-in-every-development-region)
+
+Commit f2ce46a froze the contributor comparison and conditional weighting branch. The harness projected each stored view, recovered the original uniform logit arrays exactly on all eight images and sealed the views before comparing predictions against the drawings. Every pair shared a pixel, head, original training threshold, orthogonal origin and native feature term.
+
 ## Related questions
 
 - [Overlapping encoder tiles](overlap.md)
 - [Patch origin and seam errors](grid.md)
+- [Which tile prediction is right?](contributors.md)
 - [Finding faint stretches for review](retrieval.md)

@@ -14,8 +14,16 @@ ranking and the adaptive procedure's final score are both unknown.
 Start with the [research map](docs/progress/research-map.md) to follow a
 question, inspect the [field results](artifacts/reports/overlap01/report.md)
 or review the [Valency evidence](docs/progress/literature/README.md).
-The proposed combination study is paused. No new fits were started during
-the literature review.
+The [area diagrams](docs/progress/maps/README.md) cover the route from raw
+images through the model to review and measurement. The [controller journal](docs/progress/cycles/journal.md)
+shows which investigator received each result and what ran next.
+
+In four-region development comparisons, [changing the classifier](docs/progress/threads/nonlinear-head.md)
+gained 3.201 Dice points over the original head and [reading an earlier transformer block](docs/progress/threads/encoder-depth.md)
+gained 2.446. Their effects may overlap. The [five-region rule](docs/progress/cycles/model-investigations/five-region.md)
+commissions a common comparison for every candidate that beats both controls.
+Use the [live workspace](http://127.0.0.1:8765/) to see the active jobs and
+the [operating guide](docs/handoff/OPERATIONS.md) to resume a study.
 
 ## What can the research API do today?
 
@@ -35,9 +43,10 @@ neighborhood helped more than standardizing across the whole image.
    validation image. The evaluator checked all 12 score maps against the earlier
    trusted run. **All 12 matched exactly. Zero mask pixels changed.**
 
-This verifies one implementation path. An external coding agent has yet to
-complete a submission. The controller still needs to choose successive trials,
-account for all costs, lock each search and release the final comparison.
+This verifies one implementation path. The scored investigation loop has
+separately launched bounded Codex reviewers and registered numeric follow-ups.
+An external coding agent has yet to complete an accepted source submission.
+The original adaptive search still needs full cost accounting, locks and joint release.
 
 [Research API guide](docs/RESEARCH_API.md) explains the four calls, their
 permissions, the two databases and how to inspect that run.

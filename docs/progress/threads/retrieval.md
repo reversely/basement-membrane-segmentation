@@ -28,9 +28,9 @@ Attribute losses to selection, tracing, suppression or ranking before proposing 
 
 [Screened literature and proposals](../literature/morphology/README.md) · [Screening decisions](../literature/morphology/screening.json)
 
-**Requires evidence** · [Give represented centreline locations equal training weight](../literature/agenda.md#course-weighting)
+**Measured** · [Give represented centreline locations equal training weight](../literature/agenda.md#course-weighting)
 
-Establish recurring missed drawn length within a search. Specify a prospective training rule that conserves class mass and includes permuted weights on the same sampled points.
+Course changed Dice by +0.425 pp against the parent (+1.08% relative) and +0.635 pp against permuted. Mean longest missed length changed by -15.4 nm against the parent and -23.1 nm against permutation.
 
 ## Worklog
 

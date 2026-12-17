@@ -1,0 +1,93 @@
+{
+  "area": "representation",
+  "cycle": "model-investigations",
+  "policy": "bccb9ba607fd6641e893e7fa12bf2a4dea132a4830ecc84773e5c7df274d6353",
+  "screening": {
+    "parent": "encoder-depth",
+    "area": "representation",
+    "outcome": "538c0a8553696aa9949a450c6015563ba7f1e6699b2a609ef8f4d11dac80951e",
+    "registration": "a5a44d1c8f69f6b9e59f5d60d40f2fd17444f8e10a8ffc1d50a3782f04aeb4d2",
+    "candidate": "middle",
+    "control": "late",
+    "gains": {
+      "parent": 0.02446375321404448,
+      "late": 0.03864816485345468
+    },
+    "minimum_gain": 0.02446375321404448,
+    "qualifies": true,
+    "mechanism": true
+  },
+  "previous": "28bf684d197478d681d0dcecfc10480a8b03758fc9c9232010541a1e68bd25ed",
+  "decision": {
+    "action": "evaluate",
+    "rationale": "Block 6 reached 39.73% equal-region Dice, gaining 2.446 percentage points over block 12 and 3.865 over block 9. The broadest gain is measured precision, up 9.691 and 6.689 points respectively, with little aggregate recall change. Dice beat both comparators in three of four regions and four of eight fields. Route preference improved by only 0.257 points over block 12 and 1.925 over block 9. The mask result warrants the authorized exploratory evaluation. The route explanation remains fragile.",
+    "alternative": "A more selective calibrated mask could explain the Dice gain without consistently improving marked-route recognition. Region 2 gained 6.307 Dice points over block 12 while losing 5.882 route-preference points. Region 4 gained 21.280 precision points but lost 17.222 recall points and 8.750 Dice points. Image 7 lost Dice to both controls. Image 8 beat block 9 but lost 13.013 Dice points to block 12. Image 2 lost to block 12 and image 6 lost to block 9. Unmarked tissue cannot automatically be classified as negative.",
+    "evidence": [
+      "vs.parent.delta.dice",
+      "vs.late.delta.dice",
+      "vs.parent.delta.P",
+      "vs.late.delta.P",
+      "vs.parent.region4.recall",
+      "region4.image8.middle.dice",
+      "region4.image8.parent.dice",
+      "region4.image7.middle.dice"
+    ],
+    "sources": [
+      "2604.23452v1",
+      "2305.01279v1"
+    ],
+    "next_experiment": "Run the fixed five-region exploratory comparison. Rotate each region into validation once, fitting frozen block 6, frozen block 9 and fresh block 12 W+E on the other four groups. Evaluate original and overlapping grids for every arm, calibrating each arm and grid exclusively on its training groups. Average fields within regions and weight all five regions equally. Preserve paired field and regional results, including reversals. Keep the development repeat separate.",
+    "prediction": "Overlapping block 6 will improve equal-region Dice over archived W+E overlap, fresh W+E overlap and block 9 overlap. The joint representation explanation additionally predicts improved marked-route preference over both fresh controls. Report original-grid effects, precision, recall, recovery, faint reach, review hits, error and displacement separately. Auxiliary gains cannot rescue a failed primary comparison.",
+    "matched_control": "Keep native channels, final normalization, linear-head capacity, estimator recipe, training-pixel selection and calibration procedure matched across fresh arms. Archived W+E overlap anchors the primary comparison. Fresh W+E tests whether refitting explains the gain. Block 9 tests depth specificity. Within-arm grid comparisons assess sensitivity to overlap.",
+    "reject_if": "A nonpositive overlapping Dice delta against archived W+E fails the primary prediction. A tie or loss against either fresh overlap control withholds the block-specific claim even if the archive is beaten. Failure to improve route preference against either fresh control limits any surviving claim to mask performance. If image 8 again loses at least 13 Dice points against fresh W+E with lower recall, interpret an aggregate win as a selective tradeoff with a substantial field-level failure. Retain image 7's dual-control reversal and all other counterexamples regardless of the mean.",
+    "query": ""
+  },
+  "evidence": {
+    "vs.parent.delta.dice": {
+      "path": "/results/comparisons/parent/metrics/dice",
+      "value": 0.024463753214044502
+    },
+    "vs.late.delta.dice": {
+      "path": "/results/comparisons/late/metrics/dice",
+      "value": 0.038648164853454695
+    },
+    "vs.parent.delta.P": {
+      "path": "/results/comparisons/parent/metrics/P",
+      "value": 0.0025705790024675573
+    },
+    "vs.late.delta.P": {
+      "path": "/results/comparisons/late/metrics/P",
+      "value": 0.019250818017265376
+    },
+    "vs.parent.region4.recall": {
+      "path": "/results/comparisons/parent/regions/T40/recall",
+      "value": -0.1722232252786216
+    },
+    "region4.image8.middle.dice": {
+      "path": "/results/fields/T46/metrics/middle/whole/dice",
+      "value": 0.26314744405303836
+    },
+    "region4.image8.parent.dice": {
+      "path": "/results/fields/T46/metrics/parent/whole/dice",
+      "value": 0.39328116702902544
+    },
+    "region4.image7.middle.dice": {
+      "path": "/results/fields/T44/metrics/middle/whole/dice",
+      "value": 0.3823048168322119
+    }
+  },
+  "turn": {
+    "started": "2026-12-17T05:24:50.712568+00:00",
+    "ended": "2026-12-17T05:25:06.905649+00:00",
+    "elapsed_seconds": 16.19310860009864,
+    "usage": {
+      "input_tokens": 12983,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 692,
+      "reasoning_output_tokens": 0
+    },
+    "request": "5f44038da758251ebcdfb6d03b8217d6cb582855fda0cc93d3db6a3626945283",
+    "response_digest": "f4bd8f5973a7f6c71b8129303ea1847beb9e6f19974135a851662224034f7dc8"
+  }
+}

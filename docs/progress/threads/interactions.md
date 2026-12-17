@@ -2,7 +2,7 @@
 
 [Research map](../research-map.md) · Experiment design and execution · [Open in the dashboard](http://127.0.0.1:8765/research?area=harness&thread=interactions)
 
-**Paused** · The proposed matrix is paused for literature review. Earlier single-change gains do not by themselves authorize a new experiment. There are no new training results.
+**Measured** · Brightness failed to add to the encoder. The Dice gain from course weighting was 0.074 points larger on overlapping tiles than on the original grid, or 0.173 points larger relative to shuffled weights.
 
 ## What would distinguish the explanations?
 
@@ -12,7 +12,7 @@ Register a common parent, A, B and A+B on the same training draws and fields. Co
 
 ## Next decision
 
-A proposal needs a documented unresolved mechanism, a distinct prediction, a matched control, a rejection rule and a costed protocol.
+Repeat the paired comparison on a fresh coordinate draw before interpreting this small difference.
 
 ## Worklog
 
@@ -58,8 +58,21 @@ The operator can leave a finite command in the repository’s psmux session and 
 
 The fourteen reference phases lost 13.78% of their average jump. This comparison was made after registration. The 12.98% reduction in the sum of both seam excesses therefore offers little support for attributing the whole improvement to seam repair. A single-pixel comparison of the contributing views can test whether predictions nearer a core center agree more often with the drawing.
 
+### Start two matched training comparisons
+
+2026-12-16 · 23:44 ET · Training · [Full entry](../research-journal.md#2026-12-16--2344-et--start-two-matched-training-comparisons)
+
+Commit e4d06d6 fixed two exploratory protocols before either trial started. With T40 excluded, compare a training-region histogram reference with affine scaling and unchanged encoder input. The two altered arms require 56 field encodings, eight matched fits and fourteen predictions. Only the frozen encoder sees the intensity change. Clipping and merged gray levels are retained in every transformation record.
+
+### Course weighting helped on average and lengthened one region's gaps
+
+2026-12-16 · 23:53 ET · Result · [Full entry](../research-journal.md#2026-12-16--2353-et--course-weighting-helped-on-average-and-lengthened-one-regions-gaps)
+
+With T28 excluded, eight fits completed on the original training draw. On the overlapping grid, Dice rose from 39.354% to 39.780% (+0.425 points, +1.08% relative). The gain over the shuffled weights was 0.635 points. Versus uniform weights, precision fell 0.038 points and recall increased 0.879 points. Mean longest omission fell 15.4 nm relative to uniform weights and 23.1 nm relative to shuffled weights. Both registered checks passed.
+
 ## Related questions
 
 - [Overlapping encoder tiles](overlap.md)
 - [Does the encoder change the brightness effect?](interaction.md)
+- [Recover long missed stretches](course-weighting.md)
 - [Submitted code to measured results](workers.md)
