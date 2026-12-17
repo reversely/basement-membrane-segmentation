@@ -129,6 +129,29 @@ function comparison(){
   return node;
 }
 
+function interaction(match){
+  const panel=el('section',null,'resultCard');
+  panel.append(title('Does brightness still help?'),
+    el('p',match.search+' excluded · '+Object.keys(match.record.coordinates).length+' matched folds · Seed offset '+match.offset+'. The interaction is the joint gain minus the native gain.'));
+  for(const arm of match.record.interactions){
+    const native=arm.first_only,joint=arm.over_second;
+    const group=el('div',null,'factorCard');
+    const heading=el('div',null,'row');
+    heading.append(el('strong',arm.first),el('strong',delta(arm.interaction)+' interaction',tone(arm.interaction)));
+    group.append(heading);
+    for(const [name,pair] of [[arm.base,native],[arm.second,joint]]){
+      const row=el('div',null,'factorLine');
+      row.append(el('strong',name),el('span',pct(pair.parent.dice)+' → '+pct(pair.candidate.dice)),
+        el('strong',delta(pair.delta.dice),tone(pair.delta.dice)),el('small',delta(pair.relative,'%')+' relative'));
+      group.append(row);
+    }
+    group.append(el('small',Object.entries(arm.regions).map(([id,d])=>id+' '+delta(d)).join('   ·   ')));
+    panel.append(group);
+  }
+  panel.append(el('p','Global scaling is a matched control. These results reuse the recorded training draws. No other search had all six methods.'));
+  return panel;
+}
+
 function findings(){
   const layout=el('div',null,'reading'),aside=el('aside'),main=el('article');
   for(const t of area.threads){
@@ -148,6 +171,7 @@ function findings(){
   }
   summary.append(prose('Prediction',thread.prediction),prose('Matched control',thread.control),prose('Next decision',thread.next));
   main.append(summary);
+  if(thread.contrasts)main.append(...thread.contrasts.map(interaction));
   if(thread.effects.length){
     const results=el('div',null,'resultCard');
     results.append(title('Matched comparisons'),matrix(thread.effects),

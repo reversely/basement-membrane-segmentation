@@ -40,8 +40,20 @@ The Windows launcher now uses the installed psmux client. Overview shows the cur
 
 The browser now groups journal entries by question while preserving their time order. Each thread connects a prediction, control and decision to the measured results. The research view exposes exact Valency searches, included records and exclusion reasons. A proposal links to its supporting papers and remains separate from completed results.
 
+### The local brightness gain shrank by 0.421 points with the encoder
+
+2026-12-16 · 23:06 ET · Diagnosis · [Full entry](../research-journal.md#2026-12-16--2306-et--the-local-brightness-gain-shrank-by-0421-points-with-the-encoder)
+
+One existing development search contains all six matched arms. With T40 excluded, W scored 13.647% and local brightness scored 14.032%. W+E scored 37.211% and its local variant scored 37.175%. The relative effect of adding the local channel went from +2.820% to −0.097%. The absolute interaction was −0.421 percentage points.
+
+### The attached workspace now records commands after they finish
+
+2026-12-16 · 23:14 ET · Operations · [Full entry](../research-journal.md#2026-12-16--2314-et--the-attached-workspace-now-records-commands-after-they-finish)
+
+The operator can leave a finite command in the repository’s psmux session and continue reading evidence. The new Jobs window keeps the command scope, progress, elapsed time and exit status visible when a short-lived job pane closes. The dashboard reads the same status records. Raw arguments and output remain local.
+
 ## Related questions
 
 - [Overlapping encoder tiles](overlap.md)
-- [Brightness with the encoder](joint-brightness.md)
+- [Does the encoder change the brightness effect?](interaction.md)
 - [Submitted code to measured results](workers.md)

@@ -3,8 +3,9 @@ import json
 
 import pytest
 
-from nomad_harness.comparisons import compare
+from nomad_harness.comparisons import compare, paired, read_training
 from nomad_harness.data import GROUPS
+from nomad_harness.factor_design import existing_interactions
 from nomad_harness.research_map import REPORTS, read, research
 
 
@@ -44,6 +45,23 @@ def test_every_screened_id_and_journal_thread_is_reachable():
                 assert paper['evidence'] and paper['limits'] and paper['url'].startswith('https://')
         reviewed = {p['id'] for p in lit['papers'] if p['status']=='included'}
         assert all(set(t['sources']) <= reviewed and t['control'] and t['reject'] for t in lit['proposals'])
+
+
+def test_interaction_only_uses_complete_matched_draws():
+    data = read_training(REPORTS/'inner01')
+    observed = existing_interactions(data)
+    assert set(observed) == {('T40', 0)}
+    local, control = observed['T40', 0]['interactions']
+    for contrast in (local, control):
+        added = contrast['first']
+        joint = paired(data, 'T40', 'W+E', added+'+E')
+        native = paired(data, 'T40', 'W', added)
+        assert contrast['interaction'] == pytest.approx(joint['delta']['dice']-native['delta']['dice'])
+    assert local['interaction'] < 0 < control['interaction']
+    second = next(key for key in data if key[:2] == ('T40','W') and key[2] > 0)
+    data['T40', 'B-local', 0]['samples'] = data[second]['samples']
+    with pytest.raises(ValueError, match='different samples'):
+        existing_interactions(data)
 
 
 def test_current_changes_report_the_correct_units_per_comparator():

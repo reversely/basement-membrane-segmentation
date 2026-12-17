@@ -18,6 +18,9 @@ if __name__ == '__main__':
         from .desk import main
         del sys.argv[1:2]
         main()
+    elif sys.argv[1:2] == ['submit']:
+        from .desk import dispatch
+        raise SystemExit(dispatch(sys.argv[2:],wait=False))
     elif headed(sys.argv[1:]):
         from .desk import dispatch
         raise SystemExit(dispatch(sys.argv[1:]))

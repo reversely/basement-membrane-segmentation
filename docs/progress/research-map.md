@@ -51,6 +51,7 @@ Which changes recover faint stretches across different brightness and sampling c
 | --- | --- | --- |
 | [Local brightness on native features](threads/brightness.md) | Mixed | Local scaling improved mean Dice over W in all five searches, with lower recall in every search. Faint-site retention varied by region. Keep the native result separate from its encoder extension. |
 | [Brightness with the encoder](threads/joint-brightness.md) | Discard | Local scaling lost to both W+E and the matched global addition. The native result did not transfer to this parent in the one eligible search. |
+| [Does the encoder change the brightness effect?](threads/interaction.md) | Mixed | With T40 excluded, the local gain shrank by 0.421 percentage points after adding the encoder. The global control reversed in the opposite direction. The local combination lost to W+E. This is a retrospective contrast in one search, with no causal claim. |
 | [Pixel pitch versus information loss](threads/sampling.md) | Inconclusive | A grid-specific loss did not recur across two regions within a search. The probe did not authorize fixed-pitch training. |
 
 [Area review](literature/robustness/README.md) · 9 searches · 82 distinct IDs · 10 retained abstracts · 2 proposals awaiting a decision

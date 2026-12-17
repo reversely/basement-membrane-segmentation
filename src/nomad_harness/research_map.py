@@ -7,6 +7,7 @@ from urllib.parse import quote, urlparse
 
 from .comparisons import compare, paired, read_training
 from .data import GROUPS, ROOT
+from .factor_design import existing_interactions
 from .valency import digest
 
 
@@ -105,10 +106,19 @@ def measured(studies, topics):
     root = REPORTS / inner
     base = read(REPORTS/benchmark/'results.json')['per_field']
     training = read_training(root)
+    combinations = existing_interactions(training)
+    topics['interaction']['contrasts'] = [
+        dict(search=search,offset=offset,record=record)
+        for (search,offset),record in combinations.items()]
     def add(topic, name, run, evidence, result, scope, **extra):
         topics[topic]['effects'].append(dict(name=name, run=run, evidence=evidence, scope=scope, **result, **extra))
     def fields(method):
         return {f: v for k, rows in base.items() if k.split('/')[3] == method for f,v in rows.items()}
+    for (search,offset),record in combinations.items():
+        for arm in record['interactions']:
+            for key, before in [('over_base','base'), ('over_first','first'), ('over_second','second')]:
+                add('interaction',arm['both']+' vs '+arm[before],inner,'adaptive-receipts.json',arm[key],
+                    search+' excluded · Seed +'+str(offset))
     for topic, parent, method in [('native','L','W'), ('encoder','W','E'), ('encoder','W','W+E'), ('encoder','E','W+E')]:
         add(topic, method+' vs '+parent, benchmark, 'results.json',
             compare(fields(parent), fields(method), GROUPS), 'Fixed benchmark')

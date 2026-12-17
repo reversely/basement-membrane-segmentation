@@ -15,6 +15,7 @@ Use Ctrl+B then W to choose a window and Ctrl+B then D to detach.
 | Research | Records screened and proposals by area |
 | Journal | Latest decisions in Toronto time |
 | Monitor | The dashboard process and requests for pages |
+| Jobs | Command history, duration, status and the latest output |
 
 The [overview](http://127.0.0.1:8765/), [research map](http://127.0.0.1:8765/research),
 [journal](http://127.0.0.1:8765/journal) and [monitor](http://127.0.0.1:8765/monitor)
@@ -22,6 +23,16 @@ share the same loopback server. A quantitative or literature command started
 with `.\nomad.cmd` runs in a named job window. The calling shell receives its
 output and exit status. The pane closes when the command ends. Its request,
 output and exit status are under `.nomad/desk/commands/<id>/`.
+
+For asynchronous execution, prefix the command with `submit`, for example
+`.\nomad.cmd submit literature --area morphology`. It waits for the command
+pane to confirm startup. An immediate zero means that the job started or
+already finished successfully. Read the final outcome in Jobs or run
+`.\nomad.cmd desk --jobs` for the full history as JSON. The dashboard shows
+the command name, scope, times and status. Arguments and output stay on disk.
+The launcher only starts the command you supply. It never promotes a proposal
+or interprets a zero exit code as a research finding.
+
 Reopening the desk does not dispatch any jobs. Use
 `.\nomad.cmd desk --refresh Monitor` after server code changes.
 `.\nomad.cmd check-ui` opens a visible Edge check and closes its own browser.

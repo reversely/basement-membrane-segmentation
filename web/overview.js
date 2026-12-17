@@ -230,6 +230,22 @@ function live(runs){
     return row;
   }));
 }
+function commands(history){
+  $('historyBox').hidden=!history.length;
+  const active=history.filter(c=>['running','starting'].includes(c.status));
+  $('historyBox').querySelector('summary').textContent='Workspace commands · '+active.length+' active · '+history.length+' recorded';
+  $('deskHistory').replaceChildren(...history.map(c=>{
+    const row=create('div',undefined,'run');
+    row.append(create('small',new Date(c.started*1000).toLocaleString()),create('strong',c.label),
+      create('small',c.ended?((c.ended-c.started).toFixed(1)+' s'):'—'),create('span',c.status));
+    return row;
+  }));
+  for(const c of active){
+    const card=create('article',undefined,'liveGrid');
+    card.append(create('h3',c.label),create('p',c.status+' · started '+clock(c.started)));
+    $('live').prepend(card);
+  }
+}
 async function refresh(){
   try{
     const response=await fetch('/api/overview',{cache:'no-store'});
@@ -238,6 +254,7 @@ async function refresh(){
     if(data.entries)readJournal(data);
     if(!journal){
       live(data.runs);
+      commands(data.commands||[]);
       if(data.figure&&$('micrograph').hidden){
         $('micrograph').hidden=false;
         $('micrograph').querySelector('img').src='/figure.jpg';

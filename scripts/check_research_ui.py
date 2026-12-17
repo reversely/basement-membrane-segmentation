@@ -32,6 +32,10 @@ def inspect(url, output):
         try:
             page.goto(url+'/')
             page.wait_for_selector('#effectOverview .big')
+            if page.locator('#historyBox').is_visible():
+                page.locator('#historyBox summary').click()
+                page.wait_for_selector('#deskHistory .run')
+                page.locator('#historyBox summary').click()
             snapshot('overview')
             page.locator('#areaCards a').first.click()
             page.wait_for_selector('.reading .resultCard')
@@ -42,6 +46,11 @@ def inspect(url, output):
                 page.wait_for_function("Array.from(document.querySelectorAll('.gallery img')).filter(i=>i.naturalWidth>0).length===3")
                 assert page.locator('a[download]').get_attribute('href').endswith('layer=mask')
                 snapshot('masks')
+            page.goto(url+'/research?area=robustness&thread=interaction')
+            page.wait_for_selector('.factorCard')
+            assert page.locator('.factorLine').count() == 4
+            page.locator('.factorCard').first.scroll_into_view_if_needed()
+            snapshot('interaction')
             for area in ('context', 'robustness', 'morphology'):
                 page.goto(url+'/research?area='+area+'&view=papers')
                 page.wait_for_selector('.paper')

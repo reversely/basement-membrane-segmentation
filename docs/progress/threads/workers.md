@@ -50,6 +50,12 @@ The accepted implementation in inner01 produced exactly the same 12 score arrays
 
 The Windows launcher now uses the installed psmux client. Overview shows the current research decision, the fixed comparison and activity by area. Research shows the number of records screened, Journal shows recent decisions and Monitor serves the dashboard. Reopening the workspace reused the attached client.
 
+### The attached workspace now records commands after they finish
+
+2026-12-16 · 23:14 ET · Operations · [Full entry](../research-journal.md#2026-12-16--2314-et--the-attached-workspace-now-records-commands-after-they-finish)
+
+The operator can leave a finite command in the repository’s psmux session and continue reading evidence. The new Jobs window keeps the command scope, progress, elapsed time and exit status visible when a short-lived job pane closes. The dashboard reads the same status records. Raw arguments and output remain local.
+
 ## Related questions
 
 - [Local brightness on native features](brightness.md)

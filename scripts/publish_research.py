@@ -36,6 +36,18 @@ def thread_page(data, area, topic, topics):
              ' · [Open in the dashboard](http://127.0.0.1:8765/research?area='+area['id']+'&thread='+tid+')',
              '', '**'+topic['status']+'** · '+topic['decision'], '',
              '## What would distinguish the explanations?', '', topic['prediction'], '', topic['control'], '']
+    for match in topic.get('contrasts',[]):
+        lines += ['## How much does the second change add?', '',
+                  f"{match['search']} excluded · seed offset {match['offset']} · "+
+                  f"{len(match['record']['coordinates'])} matched folds. The last column is the brightness effect on W+E minus the effect on W.",'']
+        rows = []
+        for arm in match['record']['interactions']:
+            a,b = arm['first_only'],arm['over_second']
+            rows.append([arm['first'],percent(a['parent']['dice']),percent(a['candidate']['dice']),
+                         change(a['delta']['dice']),percent(b['parent']['dice']),percent(b['candidate']['dice']),
+                         change(b['delta']['dice']),change(arm['interaction'])])
+        lines += table(['Channel','W','W + channel','Native gain','W+E','W+E + channel','Joint gain','Interaction'],rows)
+        lines += ['The global channel is a negative control. Only a complete set of matched arms can enter this table. The underlying coordinates are identified in the [inner receipts](../../../artifacts/reports/'+data['studies']['development']+'/inner-receipts.json).','']
     if topic['effects']:
         rows = topic['effects']
         lines += ['## Paired results', '',

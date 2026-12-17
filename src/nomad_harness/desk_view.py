@@ -1,9 +1,7 @@
 """Live terminal views for the research workspace. Read from the same records as the UI."""
-from collections import Counter
 from datetime import datetime
 import json
 import os
-from pathlib import Path
 import re
 import shutil
 import sys
@@ -13,6 +11,7 @@ from urllib.request import urlopen
 
 from .data import ROOT
 from .dashboard import operations
+from .desk import command_history
 
 PROGRESS = ROOT / 'docs' / 'progress'
 REPORTS = ROOT / 'artifacts' / 'reports'
@@ -61,7 +60,8 @@ def collect():
         entries.append(dict(date=stamp.split(' · ')[-1], title=title, text=text,
                             stage=tags.split('**')[1] if tags.startswith('**') else ''))
     results = REPORTS/catalog['studies']['overlap']/'comparison.json'
-    return dict(areas=areas, entries=entries, running=running, threads=sum(len(a['threads']) for a in catalog['areas']),
+    return dict(areas=areas, entries=entries, running=running, jobs=command_history(),
+                threads=sum(len(a['threads']) for a in catalog['areas']),
                 scope=catalog['studies']['overlap'], comparison=load(results)['results'] if results.exists() else None)
 
 
@@ -89,6 +89,8 @@ def screen(view, data, width, height, port, online):
         row(text.upper(), MINT, True, right=right)
 
     areas, entries = data['areas'], data['entries']
+    jobs = data['jobs']
+    active = [j for j in jobs if j['status'] in ('starting','running')]
     row('NOMAD     /     LUNG TEM     /     '+view.upper(), MINT, True, HEADER,
         datetime.now().astimezone().strftime('%a %d %b  ·  %H:%M %Z'))
     url = f'http://127.0.0.1:{port}'
@@ -96,14 +98,18 @@ def screen(view, data, width, height, port, online):
         url if online else 'Monitor reconnecting')
     if view == 'Overview':
         running = data['running']
-        label('In progress', f"{data['threads']} threads   /   {len(entries)} entries")
+        label('In progress' if running or active else 'Current state', f"{data['threads']} threads   /   {len(entries)} entries")
         if running:
             for name, task in running[:2]:
                 row(name+'    '+task['title'], SKY, True, right=f"{task['done']} / {task['total']}")
                 row(task['detail'], MUTED)
+        elif active:
+            for job in active[:2]:
+                row(job['label'],SKY,True,right=job['status'])
         elif entries:
-            row(entries[-1]['title'], INK, True, right=entries[-1]['stage'])
-            row('No active numeric jobs', MUTED)
+            row('No active jobs', INK, True, right='Waiting for a registered comparison')
+            if jobs:
+                row('Last command    '+jobs[-1]['label'], MUTED, right=jobs[-1]['status'])
         if data['comparison']:
             result = data['comparison']
             totals = result['means']
@@ -136,6 +142,26 @@ def screen(view, data, width, height, port, online):
         label('Evidence and decisions')
         row(url+'/research', SKY)
         row('Research proposals require a separate experiment decision.', MUTED)
+    elif view == 'Jobs':
+        label('Command history', f'{len(active)} active    {len(jobs)} total')
+        row('Started     Job        Status         Command', MUTED,right='Duration')
+        for job in jobs[-max(1,height-12):]:
+            start = datetime.fromtimestamp(job['started']).strftime('%H:%M:%S')
+            state = job['status']
+            duration = (job['ended'] or time.time())-job['started']
+            tone = MINT if state=='complete' else SKY if job in active else AMBER
+            row(f"{start}    {job['id'][:7]}    {state:<14} {job['label']}",tone,
+                right='—' if state=='interrupted' else f'{duration:.1f}s')
+        if jobs:
+            last = (active or jobs)[-1]
+            path = STATE/'desk'/'commands'/last['id']/'output.log'
+            label('Current output' if active else 'Last output',last['label'])
+            if path.is_file():
+                with path.open('rb') as log:
+                    log.seek(max(0,path.stat().st_size-8192))
+                    text = log.read().decode('utf-8',errors='replace')
+                for line in text.splitlines()[-max(1,height-len(lines)-2):]:
+                    row(line, MUTED)
     elif view == 'Journal':
         label('Recent entries    /    Toronto time', url+'/journal')
         count = max(1, (height-6)//4)

@@ -336,7 +336,9 @@ def overview():
                   threads=[{k:t[k] for k in ('id','title','status','entries')} for t in a['threads']],
                   included=a['literature']['counts'].get('included',0) if a['literature'] else None,
                   proposals=len(a['literature']['proposals']) if a['literature'] else 0) for a in record['areas']]
+    from .desk import command_history
     return dict(runs=sorted(runs,key=lambda r:r['started']), journal=text, entries=record['entries'],
+                commands=command_history(PROJECT/'.nomad'/'desk'),
                 areas=areas, comparison=record['comparison']['estimate'], **journey())
 
 

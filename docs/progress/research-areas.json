@@ -134,7 +134,18 @@
           "control": "With T40 excluded, compare W+E against local and global single-channel additions using matched coordinates across all four splits.",
           "decision": "Local scaling lost to both W+E and the matched global addition. The native result did not transfer to this parent in the one eligible search.",
           "next": "Require an explanation and a new discriminator before another brightness refit on this parent.",
-          "related": ["brightness", "encoder", "interactions"]
+          "related": ["brightness", "encoder", "interaction"]
+        },
+        {
+          "id": "interaction",
+          "title": "Does the encoder change the brightness effect?",
+          "status": "Mixed",
+          "method": "B × E · Retrospective",
+          "prediction": "If the local brightness signal supplies the same independent benefit on both parents, the two absolute Dice gains should agree.",
+          "control": "Use the same training coordinates and four validation regions for W, local, global, W+E, local+E and global+E. Subtract each native gain from the corresponding joint gain. Record both changes and their difference.",
+          "decision": "With T40 excluded, the local gain shrank by 0.421 percentage points after adding the encoder. The global control reversed in the opposite direction. The local combination lost to W+E. This is a retrospective contrast in one search, with no causal claim.",
+          "next": "Keep the missing replications visible. A changed input to the encoder tests a different mechanism from a downstream channel. The broader prospective matrix remains paused.",
+          "related": ["joint-brightness", "brightness", "interactions"]
         },
         {
           "id": "sampling",
@@ -216,7 +227,7 @@
           "control": "Register a common parent, A, B and A+B on the same training draws and fields. Compare the combination with both singles and subtract their additive expectation.",
           "decision": "The proposed matrix is paused for literature review. Earlier single-change gains do not by themselves authorize a new experiment. There are no new training results.",
           "next": "A proposal needs a documented unresolved mechanism, a distinct prediction, a matched control, a rejection rule and a costed protocol.",
-          "related": ["overlap", "joint-brightness", "workers"]
+          "related": ["overlap", "interaction", "workers"]
         },
         {
           "id": "workers",

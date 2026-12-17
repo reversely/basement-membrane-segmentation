@@ -13,14 +13,51 @@ from urllib.request import urlopen
 import uuid
 import webbrowser
 
+import psutil
+
 from .data import ROOT
 from .supervision import lock_controller
+from .smoothing import write_record
 
 
 STATE = ROOT / '.nomad' / 'desk'
 SESSION = 'nomad-lung-' + hashlib.sha256(os.path.normcase(str(ROOT)).encode()).hexdigest()[:6]
 PANE = ROOT / 'scripts' / 'nomad_pane.py'
-VIEWS = ('Overview', 'Research', 'Journal', 'Monitor')
+VIEWS = ('Overview', 'Research', 'Journal', 'Monitor', 'Jobs')
+
+
+def command_history(state=STATE):
+    """Expose command names, scope and status while keeping raw arguments and stdout local."""
+    records = []
+    for source in (state/'commands').glob('*/request.json'):
+        request = json.loads(source.read_text(encoding='utf-8'))
+        args = request['arguments']
+        label = args[0]
+        for key in ('--area','--id','--search','--thread'):
+            if key in args and args.index(key)+1 < len(args):
+                value = args[args.index(key)+1]
+                if re.fullmatch('[A-Za-z0-9_-]{1,64}',value):
+                    label += ' · '+value
+        directory = source.parent
+        result, running = directory/'result.json', directory/'running.json'
+        exit_code, ended = None, None
+        if result.is_file():
+            closed = json.loads(result.read_text())
+            ended = closed['ended']
+            exit_code = closed['exit_code']
+            status = 'complete' if exit_code == 0 else 'failed'
+        elif running.is_file():
+            worker = json.loads(running.read_text())
+            try:
+                process = psutil.Process(worker['pid'])
+                status = 'running' if process.create_time()==worker['created'] else 'interrupted'
+            except psutil.NoSuchProcess:
+                status = 'interrupted'
+        else:
+            status = 'starting' if time.time()-request['started'] < 30 else 'interrupted'
+        records.append(dict(id=directory.name, label=label, started=request['started'], ended=ended,
+                            exit_code=exit_code, status=status))
+    return sorted(records,key=lambda row: row['started'])
 
 
 def executable():
@@ -123,7 +160,16 @@ class Workspace:
     def ensure(self, refresh=None):
         STATE.mkdir(parents=True, exist_ok=True)
         with (STATE / 'launch.lock').open('a+b') as lock:
-            lock_controller(lock)
+            # Only serialize session setup. Independent jobs can run concurrently.
+            deadline = time.monotonic() + 35
+            while True:
+                try:
+                    lock_controller(lock)
+                    break
+                except BlockingIOError:
+                    if time.monotonic() >= deadline:
+                        raise TimeoutError(f'Another caller is still preparing {SESSION}')
+                    time.sleep(.15)
             create = not self.exists()
             if create or (os.name == 'nt' and not self.attached()):
                 self.attach(create)
@@ -156,7 +202,7 @@ def execute(identifier):
     work = STATE/'commands'/identifier
     request = json.loads((work/'request.json').read_text(encoding='utf-8'))
     args = request['arguments']
-    if not args or args[0] in ('desk', 'monitor'):
+    if not args or args[0] in ('desk', 'monitor', 'submit'):
         raise ValueError('Invalid workspace command')
     result = work/'result.json'
     if result.exists():
@@ -165,29 +211,50 @@ def execute(identifier):
         args.append('--foreground')
     with (work/'command.lock').open('a+b') as lock, (work/'output.log').open('x', encoding='utf-8') as log:
         lock_controller(lock)
-        process = subprocess.Popen([sys.executable, '-X', 'utf8', '-u', '-m', 'nomad_harness.launch', *args],
-                                   cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, encoding='utf-8')
-        for line in process.stdout:
-            print(line, end='', flush=True)
-            log.write(line)
-            log.flush()
-        code = process.wait()
-        path = work/'result.pending'
-        path.write_text(json.dumps(dict(exit_code=code, ended=time.time())))
-        path.replace(result)
+        current = psutil.Process()
+        write_record(work/'running.json',dict(pid=current.pid,created=current.create_time()))
+        code = 1
+        try:
+            process = subprocess.Popen([sys.executable, '-X', 'utf8', '-u', '-m', 'nomad_harness.launch', *args],
+                                       cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                       encoding='utf-8',env=dict(os.environ,PYTHONUTF8='1'))
+            for line in process.stdout:
+                print(line, end='', flush=True)
+                log.write(line)
+                log.flush()
+            code = process.wait()
+        finally:
+            write_record(result,dict(exit_code=code,ended=time.time()))
         return code
 
 
-def dispatch(arguments, port=8765):
+def dispatch(arguments, port=8765, wait=True):
+    if (not arguments or not re.fullmatch('[a-z][a-z0-9-]*', arguments[0])
+            or arguments[0] in ('submit','monitor','desk')):
+        raise ValueError('Supply one finite harness command')
     desk = Workspace(port)
     desk.ensure()
     identifier = uuid.uuid4().hex
     work = STATE/'commands'/identifier
     work.mkdir(parents=True)
-    (work/'request.json').write_text(json.dumps(dict(arguments=arguments, started=time.time())), encoding='utf-8')
+    write_record(work/'request.json',dict(arguments=arguments, started=time.time()))
     name = arguments[0]+'-'+identifier[:5]
-    desk.window(name, pane('Command', identifier))
-    print('Command log', work/'output.log', flush=True)
+    try:
+        desk.window(name, pane('Command', identifier))
+    except Exception:
+        write_record(work/'result.json',dict(exit_code=1,ended=time.time()))
+        raise
+    print(f'{name}    {work/"output.log"}', flush=True)
+    if not wait:
+        deadline = time.monotonic()+15
+        while time.monotonic()<deadline:
+            if (work/'result.json').exists():
+                return json.loads((work/'result.json').read_text())['exit_code']
+            if (work/'running.json').exists():
+                print('Running in the attached workspace. Open Jobs to follow progress.',flush=True)
+                return 0
+            time.sleep(.1)
+        raise TimeoutError('Command startup was not confirmed. Check the Jobs window.')
     position = 0
     while True:
         done = (work/'result.json').exists()
@@ -208,8 +275,12 @@ def main():
     parser = argparse.ArgumentParser(prog='nomad desk')
     parser.add_argument('--port', type=int, default=8765)
     parser.add_argument('--open', action='store_true')
+    parser.add_argument('--jobs', action='store_true',help='Read the durable command history as JSON')
     parser.add_argument('--refresh', choices=(*VIEWS,'all'), help='Reload a harness view without touching job panes')
     args = parser.parse_args()
+    if args.jobs:
+        print(json.dumps(command_history(), indent=2))
+        return
     desk = Workspace(args.port)
     desk.ensure(refresh=args.refresh)
     if args.open:

@@ -671,3 +671,31 @@ The browser now groups journal entries by question while preserving their time o
 ### Checking the images
 
 The visible browser displayed the fixed comparison, switched to T46 and loaded all three native-resolution layers. Original and changed masks show agreement and misses. The difference layer separates recovered and lost marked locations from added and removed unmarked predictions. The view starts with the largest Dice loss so a gain cannot hide a counterexample.
+
+## 2026-12-16 · 23:06 ET | The local brightness gain shrank by 0.421 points with the encoder
+
+**Diagnosis** · [Does the encoder change the brightness effect?](threads/interaction.md) · [Brightness with the encoder](threads/joint-brightness.md) · [Controlled combinations](threads/interactions.md) · `inner01`
+
+One existing development search contains all six matched arms. With T40 excluded, W scored 13.647% and local brightness scored 14.032%. W+E scored 37.211% and its local variant scored 37.175%. The relative effect of adding the local channel went from +2.820% to −0.097%. The absolute interaction was −0.421 percentage points.
+
+### Controls and counterexamples
+
+The digest of the sampled coordinates agreed across all six methods in each split. Subtract the change from W to local from the change from W+E to local+E. The interaction was negative in T01, T24 and T32 and slightly positive in T28. The matched whole-image channel lost 0.951 points on W and gained 0.066 points on W+E. That opposite interaction is evidence against a blanket claim about any added channel.
+
+### Decision
+
+The local combination beat the native single change but lost to the encoder single change. It does not clear both controls. This comparison uses the existing predictions only. It was specified retrospectively, applies to one search and supplies no new replication. It removes the need to repeat those same fits. No new training or inference ran.
+
+## 2026-12-16 · 23:14 ET | The attached workspace now records commands after they finish
+
+**Operations** · [Submitted code to measured results](threads/workers.md) · [Controlled combinations](threads/interactions.md)
+
+The operator can leave a finite command in the repository’s psmux session and continue reading evidence. The new Jobs window keeps the command scope, progress, elapsed time and exit status visible when a short-lived job pane closes. The dashboard reads the same status records. Raw arguments and output remain local.
+
+### What ran
+
+The asynchronous morphology request returned to the caller after the pane started. It found eight existing Valency search receipts and completed without a network search. The desktop and phone-width browser checks and fourteen focused tests then ran concurrently in separate windows under one attached client. The browser displayed both local and global brightness interactions. No training was requested.
+
+### What remains
+
+The command record distinguishes starting, running, completed, failed and interrupted processes. An exit code alone cannot establish complete folds, successful matching, improved Dice or authorization for the next trial. The experiment controller must decide those questions from the evidence.

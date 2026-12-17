@@ -10,7 +10,7 @@ lost 1.01 points of Dice and 6.34 points of recall. See the
 
 **New training is paused.** Three research workers used Valency to
 screen the literature by area. The [map](../progress/research-map.md)
-links the 14 threads to their matched evidence, the
+links the hypothesis threads to their matched evidence, the
 [screened abstracts](../progress/literature/README.md) and the dated journal.
 The six proposed tests have no results. Each records the anticipated effect,
 control, rejection rule, costs and limitations. No paper was treated as
@@ -37,6 +37,10 @@ These decisions predate the experimental changes below.
   it lost 0.036 percentage points to W+E in its one eligible search.
   [Paired diagnoses](../../artifacts/reports/inner01/assessment-evidence.json)
   cover 43 validation appearances.
+  The [six-arm interaction](../progress/threads/interaction.md) is
+  available retrospectively with T40 excluded. The local effect on Dice
+  went from +0.385 points on W to −0.036 on W+E. Only this search had
+  all the matched controls on the same coordinates.
 - **Tile overlap.** With T28 excluded, overlapping 224-pixel cores at
   112-pixel steps raised mean Dice from 37.28% to 39.35% on the
   [first draw](../../artifacts/reports/inner01/grid-interventions.json)

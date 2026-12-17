@@ -60,8 +60,14 @@ All 43 field comparisons finished in 156 seconds. Across seven native region com
 
 Nine Valency searches returned 97 hits. The robustness worker screened 82 distinct IDs and retained ten abstracts. The original brightness trial added one channel after extraction. It could test redundancy with learned features, but it could not show whether normalizing the input would change those features.
 
+### The local brightness gain shrank by 0.421 points with the encoder
+
+2026-12-16 · 23:06 ET · Diagnosis · [Full entry](../research-journal.md#2026-12-16--2306-et--the-local-brightness-gain-shrank-by-0421-points-with-the-encoder)
+
+One existing development search contains all six matched arms. With T40 excluded, W scored 13.647% and local brightness scored 14.032%. W+E scored 37.211% and its local variant scored 37.175%. The relative effect of adding the local channel went from +2.820% to −0.097%. The absolute interaction was −0.421 percentage points.
+
 ## Related questions
 
 - [Local brightness on native features](brightness.md)
 - [Frozen features and local context](encoder.md)
-- [Controlled combinations](interactions.md)
+- [Does the encoder change the brightness effect?](interaction.md)
