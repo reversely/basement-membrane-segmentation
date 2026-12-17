@@ -1,0 +1,36 @@
+{
+  "area": "robustness",
+  "thread": "joint-brightness",
+  "round": "encoder-intensities",
+  "created": "2026-12-17T04:32:13.241499+00:00",
+  "scope": "Retrospective literature review. No implementation, training or authorization.",
+  "question": "Which changes recover faint stretches across different brightness and sampling conditions?",
+  "method": "B · W+E",
+  "prediction": "A native brightness correction adds useful information to W+E.",
+  "decision": "Local scaling lost to both W+E and the matched global addition. The native result did not transfer to this parent in the one eligible search.",
+  "next_question": "Require an explanation and a new discriminator before another brightness refit on this parent.",
+  "observation": null,
+  "prior_queries": [
+    "tem-basement",
+    "tem-contrast",
+    "em-transfer",
+    "em-pitch",
+    "em-encoder",
+    "basement-titles",
+    "em-histogram",
+    "em-normalization",
+    "microscopy-intensity"
+  ],
+  "prior_proposals": [
+    "encoder-alignment"
+  ],
+  "max_searches": 4,
+  "max_hits": 40,
+  "instructions": [
+    "Inspect the prior area review, related thread and original phase before registering a question.",
+    "Use only public scientific terms and Valency paper sources. Do not transmit local records or identifiers.",
+    "State what the new control can separate. Check adverse evidence, duplicate works and transfer limits.",
+    "Screen every distinct source ID. Record evidence level and what would falsify a proposed explanation.",
+    "Return a scoped review even if no new method is supported. Do not issue numeric jobs."
+  ]
+}

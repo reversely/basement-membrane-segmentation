@@ -245,6 +245,8 @@ def main():
         operator = read(PUBLIC/slug(args.id)/'design.json')['operator']
         if operator=='contributors':
             from .edge_trial import run as controlled
+        elif operator in ('intensity','course'):
+            from .fit_trial import run as controlled
         else:
             raise ValueError('Unsupported trial operator')
         return controlled(args.id,args.action)

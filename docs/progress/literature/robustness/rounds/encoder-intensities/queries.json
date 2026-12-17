@@ -1,0 +1,38 @@
+[
+  {
+    "id": "em-contrast-correction",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Electron microscopy connectomics tissue segmentation contrast correction intensity equalization image preprocessing across volumes artifacts boundaries",
+      "limit": 10,
+      "sources": ["pubmed", "arxiv", "biorxiv"]
+    }
+  },
+  {
+    "id": "microscopy-density",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Microscopy intensity normalization for changing cell density and foreground background proportions. Bias in histogram matching across tissue composition and object sizes.",
+      "limit": 10,
+      "sources": ["pubmed", "arxiv", "biorxiv"]
+    }
+  },
+  {
+    "id": "histogram-versus-linear",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Controlled comparison of histogram standardization against z score intensity normalization for segmentation generalization on external medical imaging datasets",
+      "limit": 10,
+      "sources": ["pubmed", "arxiv", "biorxiv"]
+    }
+  },
+  {
+    "id": "clipping-quantization",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Image intensity clipping quantization bit depth contrast loss preprocessing effects on medical image segmentation accuracy low contrast structures microscopy",
+      "limit": 10,
+      "sources": ["pubmed", "arxiv", "biorxiv"]
+    }
+  }
+]

@@ -1,0 +1,166 @@
+{
+  "query": {
+    "id": "clipping-quantization",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Image intensity clipping quantization bit depth contrast loss preprocessing effects on medical image segmentation accuracy low contrast structures microscopy",
+      "limit": 10,
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ]
+    }
+  },
+  "started": "2026-12-17T04:33:58.665771+00:00",
+  "protocol_digest": "b153ce0675d2bb5af48e4e456df1f11860376b36ad60d8a24c3188b28eca8768",
+  "server": "valency",
+  "version": "0.12.6",
+  "response_digest": "07d4a948c061e0632d55531ecba36c3f42b8cd7015fc10b74f07feecd0769ac7",
+  "warnings": [
+    "Multiple similar results - top match may not be definitive"
+  ],
+  "papers": [
+    {
+      "id": "34072131",
+      "title": "Investigating the Impact of the Bit Depth of Fluorescence-Stained Images on the Performance of Deep Learning-Based Nuclei Instance Segmentation.",
+      "doi": "10.3390/diagnostics11060967",
+      "source": "pubmed",
+      "base_id": "34072131",
+      "first_author": "Mahbod, Amirreza",
+      "author_count": 6,
+      "first_available": {
+        "value": "2021-05-27",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "12460452",
+      "title": "Comparative evaluation of retrospective shading correction methods.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "12460452",
+      "first_author": "Tomazevic, D",
+      "author_count": 3,
+      "first_available": {
+        "value": "2002-12",
+        "precision": "month",
+        "basis": "journal_issue"
+      }
+    },
+    {
+      "id": "21273023",
+      "title": "Bias field reduction by localized Lloyd-Max quantization.",
+      "doi": "10.1016/j.mri.2010.10.015",
+      "source": "pubmed",
+      "base_id": "21273023",
+      "first_author": "Mai, Zhenhua",
+      "author_count": 6,
+      "first_available": {
+        "value": "2011-01-26",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "26099963",
+      "title": "Unsupervised segmentation of low-contrast multichannel images: discrimination of tissue components in microscopic images of unstained specimens.",
+      "doi": "10.1038/srep11576",
+      "source": "pubmed",
+      "base_id": "26099963",
+      "first_author": "Kopriva, Ivica",
+      "author_count": 4,
+      "first_available": {
+        "value": "2015-06-23",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "23931511",
+      "title": "Post-processing for statistical image analysis in light microscopy.",
+      "doi": "10.1016/B978-0-12-407761-4.00012-9",
+      "source": "pubmed",
+      "base_id": "23931511",
+      "first_author": "Cardullo, Richard A",
+      "author_count": 2,
+      "first_available": {
+        "value": "2013",
+        "precision": "year",
+        "basis": "journal_issue"
+      }
+    },
+    {
+      "id": "38293159",
+      "title": "Normalized level set model for segmentation of low-contrast objects in 2- and 3- dimensional images.",
+      "doi": "10.1101/2024.01.12.574651",
+      "source": "pubmed",
+      "base_id": "38293159",
+      "first_author": "Baig, Mirza M Junaid",
+      "author_count": 4,
+      "first_available": {
+        "value": "2024-01-15",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "2009.12570v1",
+      "title": "Quantifying the effect of image compression on supervised learning applications in optical microscopy",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2009.12570",
+      "first_author": "Enrico Pomarico",
+      "author_count": 14,
+      "first_available": {
+        "value": "2020-09-26",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "28712372",
+      "title": "Segmenting Microscopy Images of Multi-Well Plates Based on Image Contrast.",
+      "doi": "10.1017/S1431927617012375",
+      "source": "pubmed",
+      "base_id": "28712372",
+      "first_author": "Chen, Weiyang",
+      "author_count": 8,
+      "first_available": {
+        "value": "2017-07-17",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "10.1101/2024.01.12.574651v1",
+      "title": "Normalized level set model for segmentation of low-contrast objects in 2- and 3- dimensional images",
+      "doi": "10.1101/2024.01.12.574651",
+      "source": "biorxiv",
+      "base_id": "10.1101/2024.01.12.574651",
+      "first_author": "Baig, M. M. J.",
+      "author_count": 4,
+      "first_available": {
+        "value": "2024-01-15",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "21674772",
+      "title": "Comparison of segmentation algorithms for fluorescence microscopy images of cells.",
+      "doi": "10.1002/cyto.a.21079",
+      "source": "pubmed",
+      "base_id": "21674772",
+      "first_author": "Dima, Alden A",
+      "author_count": 10,
+      "first_available": {
+        "value": "2011-06-14",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    }
+  ],
+  "brief_digest": "d98b1411577f20542a50e94b6ae39d53f09315210bf5e921f2b169d7cfb6d56e"
+}

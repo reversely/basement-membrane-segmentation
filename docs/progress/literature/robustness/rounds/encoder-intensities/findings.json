@@ -1,0 +1,96 @@
+{
+  "question": "Does aligning gray levels before the frozen encoder recover faint stretches beyond what native brightness features or linear scaling achieve?",
+  "conclusion": "Test the existing encoder-alignment proposal on the four matched development folds. With T40 excluded, halving contrast reduced joint Dice and faint reach in T01 and T24. The prior native channel left encoder inputs unchanged. The new affine and histogram maps differ on every original field, so a controlled refit can test the effect of the input distribution.",
+  "limitations": "The prior contrast probe changed both branches. It establishes sensitivity, with mixed responses elsewhere, and cannot assign the cause to the encoder or acquisition. The eight selected abstracts supply controls and counterexamples. None estimates the effect of this intervention on lung TEM. Clipping, loss of gray levels and tissue composition remain competing explanations.",
+  "papers": [
+    {
+      "query": "em-contrast-correction",
+      "id": "39423020",
+      "url": "https://doi.org/10.1093/mam/ozae098",
+      "evidence": "abstract",
+      "method": "Kreinin and colleagues restored artifacts in volume electron microscopy of a microwasp head and assessed preservation of relative contrast.",
+      "finding": "The authors describe distortion of biological contrast by adaptive equalization and report preserving it with their restoration pipeline.",
+      "limits": "The endpoint was restoration. A field-wide monotone map differs from adaptive equalization. This previously screened study motivates checking local contrast and retaining the original pixels for scoring."
+    },
+    {
+      "query": "microscopy-density",
+      "id": "21077885",
+      "url": "https://doi.org/10.1111/j.1365-2818.2010.03415.x",
+      "evidence": "abstract",
+      "method": "Sintorn and colleagues compared ordinary histogram matching with normalization using gray values and gradients across images with varying object densities.",
+      "finding": "The gradient-informed method was more robust when the number or size of objects changed.",
+      "limits": "Object density in cellular screening is only an analogy for tissue coverage. The abstract supplies no membrane segmentation effect. This previously screened paper motivates a separate test of spatial weighting."
+    },
+    {
+      "query": "histogram-versus-linear",
+      "id": "30579766",
+      "url": "https://doi.org/10.1016/j.zemedi.2018.11.004",
+      "evidence": "abstract",
+      "method": "Jacobsen and colleagues trained a 3D convolutional network separately with four intensity preparations for cerebellum segmentation in MRI.",
+      "finding": "The methods had similar Dice on known data. Histogram equalization outperformed unit-distribution methods on unseen data. The optimal linear adjustment varied by input.",
+      "limits": "Equalization differs from matching a training histogram. Per-image optimization against validation outcomes is unavailable in a prospective comparison. These models also learned their encoders."
+    },
+    {
+      "query": "histogram-versus-linear",
+      "id": "2307.03827v1",
+      "url": "https://arxiv.org/abs/2307.03827v1",
+      "evidence": "abstract",
+      "method": "Ghazvanchahi and colleagues trained on 60 FLAIR MRI volumes and compared raw images, four standardizations and an ensemble on 128 volumes from three other cohorts.",
+      "finding": "A sequence-specific method and the ensemble led. The advantage of the sequence-specific method over raw images was smaller at low lesion burden.",
+      "limits": "The preprint provides a counterexample to a universally best histogram method. Lesion burden differs from membrane contrast and cannot supply a TEM effect size."
+    },
+    {
+      "query": "histogram-versus-linear",
+      "id": "2607.20028v2",
+      "url": "https://arxiv.org/abs/2607.20028v2",
+      "evidence": "abstract",
+      "method": "Mills and colleagues compared seven intensity preparations for 3D U-Net segmentation of knee MRI, training on IWOAI and testing internally and on SKM-TEA.",
+      "finding": "Z-score scaling, Nyúl matching and adaptive equalization were among the more robust methods. Their differences were small relative to the loss between datasets.",
+      "limits": "This MRI preprint gives no unique advantage to nonlinear mapping. Keep an affine comparator with the same training reference."
+    },
+    {
+      "query": "clipping-quantization",
+      "id": "34072131",
+      "url": "https://doi.org/10.3390/diagnostics11060967",
+      "evidence": "abstract",
+      "method": "Mahbod and colleagues compared 8-bit and 16-bit fluorescence images for learned nuclei segmentation in mouse tissues and another public dataset.",
+      "finding": "The authors obtained similar segmentation performance at the two bit depths.",
+      "limits": "This is evidence against assuming every loss of intensity resolution impairs segmentation. A nonuniform mapping of already 8-bit images can still suppress a faint local feature."
+    },
+    {
+      "query": "clipping-quantization",
+      "id": "2009.12570v1",
+      "url": "https://arxiv.org/abs/2009.12570v1",
+      "evidence": "abstract",
+      "method": "Pomarico and colleagues compared cell segmentation measurements under bit reduction and compression with variability estimated from calibrated optical sensor noise.",
+      "finding": "Some object and image measurements changed by up to 15% after 16-to-8-bit conversion or JPEG compression. Lossless compression preserved the expected spread.",
+      "limits": "The preprint's endpoints differ from mean Dice. Its optical sensor calibration and conversion settings cannot estimate our gray-level mapping loss. Report local outcomes alongside field scores."
+    },
+    {
+      "query": "clipping-quantization",
+      "id": "21674772",
+      "url": "https://doi.org/10.1002/cyto.a.21079",
+      "evidence": "abstract",
+      "method": "Dima and colleagues compared nine fluorescence cell segmentation algorithms across two cell lines and five imaging conditions.",
+      "finding": "Segmentation accuracy varied with edge sharpness and cell geometry.",
+      "limits": "Sharp edges can be unrelated to a faint membrane. Gradient weighting could favor competing boundaries, so any test needs a control for spatial correspondence and a faint-site endpoint."
+    }
+  ],
+  "proposals": [
+    {
+      "title": "Does weighting gray levels by local gradient reduce sensitivity to tissue coverage?",
+      "id": "gradient-histogram",
+      "threads": ["joint-brightness", "interaction"],
+      "stage": "conditional",
+      "reason": "Ordinary histograms give large homogeneous interiors a large vote. A better distribution match can therefore suppress useful intensity differences. Gradient information helped under density changes in other microscopy, but strong edges can also belong to other structures.",
+      "requires": "First complete encoder-alignment. In at least two validation regions of one search, the ordinary histogram must reduce mean gray-distribution distance relative to affine yet lose both Dice and faint reach to affine. Review clipping and level mergers per field before a separate registration and budget decision.",
+      "depends_on": ["encoder-alignment"],
+      "prediction": "If the link between intensity and local structure matters, gradient-weighted matching will improve mean clean Dice and faint reach over ordinary matching, spatially displaced weights, affine scaling and unchanged W+E.",
+      "control": "On original pixels, use gradient magnitude from centered differences at physical pitch with reflected edges as the mass in each gray bin. Normalize within each field. Average fields then training regions equally. Use the same rule for each separate source image. For a paired negative control move only the weights cyclically by half the field height and width before binning, keeping all images, samples and measurements in place. Block zero total weight. Retain the first-draw W+E splits, mapping by cumulative midrank, fixed encoder, native W and training-only calibration.",
+      "measure": "Pair whole-field Dice, precision, recall, faint reach at 2% area, route preference, gray-level mergers and distance to the original training distribution by field and equal-region mean. Report change in percentage points and relative Dice change. Report the concentration of gradient weights separately. It cannot identify tissue type.",
+      "reject": "Reject the proposed benefit if either mean Dice or mean faint reach fails to exceed any comparator. Equality with displaced weights leaves spatial weighting unsupported. Check competing boundaries and shared-site error before interpreting any gain. Tissue composition remains unverified without independent compartment measurements.",
+      "cost": "Conditional only. Eight further fits on four folds would require 56 field encodings, 42 training-field calibration maps and 14 validation predictions. Reuse verified ordinary, affine and parent records. A new allocation is required before execution.",
+      "sources": ["21077885", "21674772"]
+    }
+  ]
+}

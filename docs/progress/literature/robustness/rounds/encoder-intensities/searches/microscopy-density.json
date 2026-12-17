@@ -1,0 +1,164 @@
+{
+  "query": {
+    "id": "microscopy-density",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Microscopy intensity normalization for changing cell density and foreground background proportions. Bias in histogram matching across tissue composition and object sizes.",
+      "limit": 10,
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ]
+    }
+  },
+  "started": "2026-12-17T04:33:56.518558+00:00",
+  "protocol_digest": "b153ce0675d2bb5af48e4e456df1f11860376b36ad60d8a24c3188b28eca8768",
+  "server": "valency",
+  "version": "0.12.6",
+  "response_digest": "a98cec5357e29a6f7e021b78272c3447ceb3b2e3abe809bc3e0a66d62a464773",
+  "warnings": [],
+  "papers": [
+    {
+      "id": "21077885",
+      "title": "Gradient based intensity normalization.",
+      "doi": "10.1111/j.1365-2818.2010.03415.x",
+      "source": "pubmed",
+      "base_id": "21077885",
+      "first_author": "Sintorn, I-M",
+      "author_count": 5,
+      "first_available": {
+        "value": "2010-12",
+        "precision": "month",
+        "basis": "journal_issue"
+      }
+    },
+    {
+      "id": "35297428",
+      "title": "Histological image color normalization using a skewed normal distribution mixed model.",
+      "doi": "10.1364/JOSAA.446221",
+      "source": "pubmed",
+      "base_id": "35297428",
+      "first_author": "Fan, Xiaoyan",
+      "author_count": 3,
+      "first_available": {
+        "value": "2022-03-01",
+        "precision": "day",
+        "basis": "journal_issue"
+      }
+    },
+    {
+      "id": "25863518",
+      "title": "Appearance normalization of histology slides.",
+      "doi": "10.1016/j.compmedimag.2015.03.005",
+      "source": "pubmed",
+      "base_id": "25863518",
+      "first_author": "Vicory, Jared",
+      "author_count": 7,
+      "first_available": {
+        "value": "2015-03-21",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "25360444",
+      "title": "Appearance Normalization of Histology Slides.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "25360444",
+      "first_author": "Niethammer, Marc",
+      "author_count": 5,
+      "first_available": {
+        "value": "2010",
+        "precision": "year",
+        "basis": "journal_issue"
+      }
+    },
+    {
+      "id": "26745946",
+      "title": "A method for normalizing pathology images to improve feature extraction for quantitative pathology.",
+      "doi": "10.1118/1.4939130",
+      "source": "pubmed",
+      "base_id": "26745946",
+      "first_author": "Tam, Allison",
+      "author_count": 3,
+      "first_available": {
+        "value": "2016-01",
+        "precision": "month",
+        "basis": "journal_issue"
+      }
+    },
+    {
+      "id": "25706507",
+      "title": "A Complete Color Normalization Approach to Histopathology Images Using Color Cues Computed From Saturation-Weighted Statistics.",
+      "doi": "10.1109/TBME.2015.2405791",
+      "source": "pubmed",
+      "base_id": "25706507",
+      "first_author": "Li, Xingyu",
+      "author_count": 2,
+      "first_available": {
+        "value": "2015-02-19",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "32386145",
+      "title": "Class-Agnostic Weighted Normalization of Staining in Histopathology Images Using a Spatially Constrained Mixture Model.",
+      "doi": "10.1109/TMI.2020.2992108",
+      "source": "pubmed",
+      "base_id": "32386145",
+      "first_author": "Shafiei, Sobhan",
+      "author_count": 4,
+      "first_available": {
+        "value": "2020-10-28",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "27164577",
+      "title": "Structure-Preserving Color Normalization and Sparse Stain Separation for Histological Images.",
+      "doi": "10.1109/TMI.2016.2529665",
+      "source": "pubmed",
+      "base_id": "27164577",
+      "first_author": "Vahadane, Abhishek",
+      "author_count": 10,
+      "first_available": {
+        "value": "2016-04-27",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "32152447",
+      "title": "RESTORE: Robust intEnSiTy nORmalization mEthod for multiplexed imaging.",
+      "doi": "10.1038/s42003-020-0828-1",
+      "source": "pubmed",
+      "base_id": "32152447",
+      "first_author": "Chang, Young Hwan",
+      "author_count": 6,
+      "first_available": {
+        "value": "2020-03-09",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "2406.02077v3",
+      "title": "Multi-target stain normalization for histology slides",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2406.02077",
+      "first_author": "Desislav Ivanov",
+      "author_count": 3,
+      "first_available": {
+        "value": "2024-06-04",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    }
+  ],
+  "brief_digest": "d98b1411577f20542a50e94b6ae39d53f09315210bf5e921f2b169d7cfb6d56e"
+}

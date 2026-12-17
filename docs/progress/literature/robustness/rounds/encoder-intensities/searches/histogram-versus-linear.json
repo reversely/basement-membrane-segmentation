@@ -1,0 +1,166 @@
+{
+  "query": {
+    "id": "histogram-versus-linear",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Controlled comparison of histogram standardization against z score intensity normalization for segmentation generalization on external medical imaging datasets",
+      "limit": 10,
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ]
+    }
+  },
+  "started": "2026-12-17T04:33:57.661236+00:00",
+  "protocol_digest": "b153ce0675d2bb5af48e4e456df1f11860376b36ad60d8a24c3188b28eca8768",
+  "server": "valency",
+  "version": "0.12.6",
+  "response_digest": "cc996291c0fc2d71e047e1fca8cfccae059c66be706f6154d8b85d9eebac2837",
+  "warnings": [
+    "70% of results lack DOI. Use filter_papers_with_doi to restrict to papers with DOI identifiers."
+  ],
+  "papers": [
+    {
+      "id": "2607.20028v2",
+      "title": "A Systematic Benchmark of Intensity Normalisation Methods for 3D Knee MRI Segmentation and Cross-Domain Generalisability",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2607.20028",
+      "first_author": "Oliver Mills",
+      "author_count": 3,
+      "first_available": {
+        "value": "2026-07-22",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "30579766",
+      "title": "Analysis of intensity normalization for optimal segmentation performance of a fully convolutional neural network.",
+      "doi": "10.1016/j.zemedi.2018.11.004",
+      "source": "pubmed",
+      "base_id": "30579766",
+      "first_author": "Jacobsen, Nina",
+      "author_count": 6,
+      "first_available": {
+        "value": "2018-12-20",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "34509168",
+      "title": "Realistic image normalization for multi-Domain segmentation.",
+      "doi": "10.1016/j.media.2021.102191",
+      "source": "pubmed",
+      "base_id": "34509168",
+      "first_author": "Delisle, Pierre-Luc",
+      "author_count": 4,
+      "first_available": {
+        "value": "2021-07-29",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "1912.00993v2",
+      "title": "Adversarial normalization for multi domain image segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "1912.00993",
+      "first_author": "Pierre-Luc Delisle",
+      "author_count": 4,
+      "first_available": {
+        "value": "2019-12-02",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2307.03827v1",
+      "title": "Effect of Intensity Standardization on Deep Learning for WML Segmentation in Multi-Centre FLAIR MRI",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2307.03827",
+      "first_author": "Abdollah Ghazvanchahi",
+      "author_count": 4,
+      "first_available": {
+        "value": "2023-07-07",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2009.14024v3",
+      "title": "Realistic Image Normalization for Multi-Domain Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2009.14024",
+      "first_author": "Pierre-Luc Delisle",
+      "author_count": 4,
+      "first_available": {
+        "value": "2020-09-29",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2410.19623v1",
+      "title": "Toward Generalizable Multiple Sclerosis Lesion Segmentation Models",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2410.19623",
+      "first_author": "Liviu Badea",
+      "author_count": 2,
+      "first_available": {
+        "value": "2024-10-25",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "34531715",
+      "title": "A Contrast Augmentation Approach to Improve Multi-Scanner Generalization in MRI.",
+      "doi": "10.3389/fnins.2021.708196",
+      "source": "pubmed",
+      "base_id": "34531715",
+      "first_author": "Meyer, Maria Ines",
+      "author_count": 6,
+      "first_available": {
+        "value": "2021-08-31",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "1812.04652v1",
+      "title": "Evaluating the Impact of Intensity Normalization on MR Image Synthesis",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "1812.04652",
+      "first_author": "Jacob C. Reinhold",
+      "author_count": 4,
+      "first_available": {
+        "value": "2018-12-11",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2012.13871v1",
+      "title": "Histogram Matching Augmentation for Domain Adaptation with Application to Multi-Centre, Multi-Vendor and Multi-Disease Cardiac Image Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2012.13871",
+      "first_author": "Jun Ma",
+      "author_count": 1,
+      "first_available": {
+        "value": "2020-12-27",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    }
+  ],
+  "brief_digest": "d98b1411577f20542a50e94b6ae39d53f09315210bf5e921f2b169d7cfb6d56e"
+}

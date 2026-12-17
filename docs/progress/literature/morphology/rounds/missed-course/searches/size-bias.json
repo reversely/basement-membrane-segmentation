@@ -1,0 +1,163 @@
+{
+  "query": {
+    "id": "size-bias",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Bias towards large structures medical image segmentation connected component size imbalance instance weighting small lesion detection false positives comparison Dice",
+      "limit": 10,
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "enrich_citations": false
+    }
+  },
+  "started": "2026-12-17T04:33:57.969345+00:00",
+  "protocol_digest": "e54276815205814908bef8c8ccc21a41f337f8013d0cf0cc46cf064adc4e30dd",
+  "server": "valency",
+  "version": "0.12.6",
+  "response_digest": "02f80de2798b44965f018327b70f7f82540f394914445e98cee884ae15488cc4",
+  "warnings": [
+    "Multiple similar results - top match may not be definitive",
+    "60% of results lack DOI. Use filter_papers_with_doi to restrict to papers with DOI identifiers."
+  ],
+  "papers": [
+    {
+      "id": "2007.10033v1",
+      "title": "Universal Loss Reweighting to Balance Lesion Size Inequality in 3D Medical Image Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2007.10033",
+      "first_author": "Boris Shirokikh",
+      "author_count": 8,
+      "first_available": {
+        "value": "2020-07-20",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2107.12978v2",
+      "title": "Optimizing Operating Points for High Performance Lesion Detection and Segmentation Using Lesion Size Reweighting",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2107.12978",
+      "first_author": "Brennan Nichyporuk",
+      "author_count": 4,
+      "first_available": {
+        "value": "2021-07-27",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2604.24276v1",
+      "title": "Instance Awareness of Multi-class Semantic Segmentation Loss Functions",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2604.24276",
+      "first_author": "Soumya Snigdha Kundu",
+      "author_count": 6,
+      "first_available": {
+        "value": "2026-04-27",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2304.06229v1",
+      "title": "Improving Segmentation of Objects with Varying Sizes in Biomedical Images using Instance-wise and Center-of-Instance Segmentation Loss Function",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2304.06229",
+      "first_author": "Muhammad Febrian Rachmadi",
+      "author_count": 3,
+      "first_available": {
+        "value": "2023-04-13",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2511.17146v3",
+      "title": "Learning to Look Closer: A New Instance-Wise Loss for Small Cerebral Lesion Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2511.17146",
+      "first_author": "Luc Bouteille",
+      "author_count": 5,
+      "first_available": {
+        "value": "2025-11-21",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2205.08209v3",
+      "title": "blob loss: instance imbalance aware loss functions for semantic segmentation",
+      "doi": "10.1007/978-3-031-34048-2_58",
+      "source": "arxiv",
+      "base_id": "2205.08209",
+      "first_author": "Florian Kofler",
+      "author_count": 17,
+      "first_available": {
+        "value": "2022-05-17",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2410.18684v1",
+      "title": "Every Component Counts: Rethinking the Measure of Success for Medical Semantic Segmentation in Multi-Instance Segmentation Tasks",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2410.18684",
+      "first_author": "Alexander Jaus",
+      "author_count": 9,
+      "first_available": {
+        "value": "2024-10-24",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2102.10365v1",
+      "title": "Analyzing Overfitting under Class Imbalance in Neural Networks for Image Segmentation",
+      "doi": "10.1109/TMI.2020.3046692",
+      "source": "arxiv",
+      "base_id": "2102.10365",
+      "first_author": "Zeju Li",
+      "author_count": 3,
+      "first_available": {
+        "value": "2021-02-20",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "33351758",
+      "title": "Analyzing Overfitting Under Class Imbalance in Neural Networks for Image Segmentation.",
+      "doi": "10.1109/TMI.2020.3046692",
+      "source": "pubmed",
+      "base_id": "33351758",
+      "first_author": "Li, Zeju",
+      "author_count": 3
+    },
+    {
+      "id": "38544244",
+      "title": "An Analysis of Loss Functions for Heavily Imbalanced Lesion Segmentation.",
+      "doi": "10.3390/s24061981",
+      "source": "pubmed",
+      "base_id": "38544244",
+      "first_author": "Cabezas, Mariano",
+      "author_count": 2,
+      "first_available": {
+        "value": "2024-03-20",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    }
+  ],
+  "brief_digest": "ca7ab4c7e61a57ff415f6f3e3f955349e8a67ecdc48b6c65d4465f55e896874a"
+}

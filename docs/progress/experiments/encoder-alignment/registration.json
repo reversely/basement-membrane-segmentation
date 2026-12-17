@@ -1,0 +1,256 @@
+{
+  "design": {
+    "proposal": "encoder-alignment",
+    "area": "robustness",
+    "operator": "intensity",
+    "study": "inner01",
+    "search": "T40",
+    "parent": "W+E",
+    "seed_offset": 0,
+    "arms": [
+      "affine",
+      "histogram"
+    ],
+    "limits": {
+      "max_fits": 8,
+      "max_cpu_hours": 8,
+      "max_seconds": 14400,
+      "max_gb": 20,
+      "max_attempts": 2
+    }
+  },
+  "review": {
+    "proposal": "fc6c706d3f8bf63814adf952e22ff349d25dba8c6e3d5cf1d33d7717529f4253",
+    "papers": {
+      "31019546": "69a4cc813007c18ef402ef20d176e0d06334178ea8c308c2f74ded82f53a15f5",
+      "2602.08505v2": "50e618275d6c2061832e6fc46aa10fb201d23684579b12a7c653d15ac7bfb699",
+      "2406.02077v3": "fa0661596b43256296d43cdb5a57d7bf3a99560ed83dca31b241d50ac49b0a34",
+      "35877646": "f2d8713d6e67cae302a3caa59c3f10e33993cee9c6a8ec63bd1511d0a92932af",
+      "2311.06552v1": "2aded98f7248b3d4249f3a36f0784af7d2292aae2894c91421a01d00015480cc"
+    }
+  },
+  "protocol": "a65b32313defbdcbdcba159fa555492cb2b10620c0219d69cff036ed8cd090a0",
+  "controller": "e1f7905487c7a60373ddd962699d7fd8b2f3544084339c8ebca26a1650f24148",
+  "inputs": {
+    "T01": {
+      "receipt": {
+        "coordinate_digest": "5a6feba1258f8e872907aa23f38aa70621e3d9aa3d806236f68dbcdd68c6c32f",
+        "cpu_seconds": 30.578125,
+        "feature_cache_hashes": {
+          "T05": "ab02c09b38eb194237a6748e70ef083780196406610b053e1b8521a3f5ed4f44",
+          "T11": "bb01f5ecf32c022d5a9ecdb946902d042c1ab371befa5a7c3f6ccc71afe5a809",
+          "T17": "264b68ad58c8a901bd23685040dc098a7295bee8b1475ac79e1804fecfeb39c2",
+          "T26": "d451ef053b0a854a251dac8a6c29d9356df88ff49b720a26b1fdf9a6070f294c",
+          "T28": "9780d82ded58f4f010fe2f9a3ea70018d3aa5fe5836730fa205e11a2431caefe",
+          "T38": "ff951893be73812e4b71501b0ea8b0e2865ba1b2396bddb41f20c98926552ff5",
+          "T39": "21ca029ece984470ff3325409eee13514256c639b3a5984efa839928488f4f17"
+        },
+        "fields": {
+          "T05": {
+            "dice": 0.15287122406109416,
+            "intersection": 32639,
+            "painted": 61658,
+            "precision": 0.08933503031298326,
+            "predicted": 365355,
+            "recall": 0.5293554769859548
+          },
+          "T11": {
+            "dice": 0.3935273347615647,
+            "intersection": 39677,
+            "painted": 63571,
+            "precision": 0.2873541574628649,
+            "predicted": 138077,
+            "recall": 0.6241367919334287
+          },
+          "T17": {
+            "dice": 0.25194980383216015,
+            "intersection": 13261,
+            "painted": 45318,
+            "precision": 0.22120469065372234,
+            "predicted": 59949,
+            "recall": 0.292621033584889
+          }
+        },
+        "fitted_state_hash": "80f1fd7a060b84e43b3635f556cc9f2d5666c0c08211c3067396d62ba2d74a9a",
+        "fold": "T01",
+        "iterations": 110,
+        "method": "W+E",
+        "receipt_digest": "7ae82d502a9559923ed2c3589602a93780c6de888e9fafd3c9272fc0b5087b03",
+        "runtime_digest": "7f5987aa53e4459218b63528412862c759d1586b4ff8ae6ce63a10dcb9adde7c",
+        "seconds": 25.19063259998802,
+        "seed_offset": 0,
+        "threshold": 2.906890869140625,
+        "train_fields": [
+          "T26",
+          "T28",
+          "T38",
+          "T39"
+        ],
+        "validation_fields": [
+          "T05",
+          "T11",
+          "T17"
+        ],
+        "wall_seconds": 23.025701000005938
+      },
+      "archive": "9c3adf862c99289ad56c6480eea4e62f162605f89ecbe8b7c1dd974724991da5"
+    },
+    "T24": {
+      "receipt": {
+        "coordinate_digest": "0486d1e4877f9cf019b45894df4633d5fb0185d3086d3ae090b9fcab79e322c7",
+        "cpu_seconds": 34.53125,
+        "feature_cache_hashes": {
+          "T05": "ab02c09b38eb194237a6748e70ef083780196406610b053e1b8521a3f5ed4f44",
+          "T11": "bb01f5ecf32c022d5a9ecdb946902d042c1ab371befa5a7c3f6ccc71afe5a809",
+          "T17": "264b68ad58c8a901bd23685040dc098a7295bee8b1475ac79e1804fecfeb39c2",
+          "T26": "d451ef053b0a854a251dac8a6c29d9356df88ff49b720a26b1fdf9a6070f294c",
+          "T28": "9780d82ded58f4f010fe2f9a3ea70018d3aa5fe5836730fa205e11a2431caefe",
+          "T38": "ff951893be73812e4b71501b0ea8b0e2865ba1b2396bddb41f20c98926552ff5",
+          "T39": "21ca029ece984470ff3325409eee13514256c639b3a5984efa839928488f4f17"
+        },
+        "fields": {
+          "T26": {
+            "dice": 0.55043043320771,
+            "intersection": 71420,
+            "painted": 136871,
+            "precision": 0.5823786031720145,
+            "predicted": 122635,
+            "recall": 0.5218052034397352
+          }
+        },
+        "fitted_state_hash": "d93d65cfb7f17aee1d1c2c074911ae7c15d65dcd0a0303d17e127ea4c7184ef8",
+        "fold": "T24",
+        "iterations": 118,
+        "method": "W+E",
+        "receipt_digest": "c67e393bac6fa738f46f49787c47b19e7114b710acd5eba0ee39d696da3c34cf",
+        "runtime_digest": "7f5987aa53e4459218b63528412862c759d1586b4ff8ae6ce63a10dcb9adde7c",
+        "seconds": 22.956596500007436,
+        "seed_offset": 0,
+        "threshold": 2.882819175720215,
+        "train_fields": [
+          "T05",
+          "T11",
+          "T17",
+          "T28",
+          "T38",
+          "T39"
+        ],
+        "validation_fields": [
+          "T26"
+        ],
+        "wall_seconds": 21.521481700008735
+      },
+      "archive": "c8d589271cb088f70a2c10cfdad54c1266a22ba47378bb61131d154a95e80788"
+    },
+    "T28": {
+      "receipt": {
+        "coordinate_digest": "2972f8cc4ac0fac4e4c153bda22bec180b9d0f9908c7e77a6d2a3a039efcd104",
+        "cpu_seconds": 34.953125,
+        "feature_cache_hashes": {
+          "T05": "ab02c09b38eb194237a6748e70ef083780196406610b053e1b8521a3f5ed4f44",
+          "T11": "bb01f5ecf32c022d5a9ecdb946902d042c1ab371befa5a7c3f6ccc71afe5a809",
+          "T17": "264b68ad58c8a901bd23685040dc098a7295bee8b1475ac79e1804fecfeb39c2",
+          "T26": "d451ef053b0a854a251dac8a6c29d9356df88ff49b720a26b1fdf9a6070f294c",
+          "T28": "9780d82ded58f4f010fe2f9a3ea70018d3aa5fe5836730fa205e11a2431caefe",
+          "T38": "ff951893be73812e4b71501b0ea8b0e2865ba1b2396bddb41f20c98926552ff5",
+          "T39": "21ca029ece984470ff3325409eee13514256c639b3a5984efa839928488f4f17"
+        },
+        "fields": {
+          "T28": {
+            "dice": 0.3922576786892898,
+            "intersection": 53785,
+            "painted": 168338,
+            "precision": 0.50790877756268,
+            "predicted": 105895,
+            "recall": 0.3195059938932386
+          }
+        },
+        "fitted_state_hash": "7bbc2abc3738400fd8f4b6f45dd519baa6835d038994634a7691ddacbf36b103",
+        "fold": "T28",
+        "iterations": 118,
+        "method": "W+E",
+        "receipt_digest": "e4faa88aa05b7cd2ef4167f36f9d59afa8f2f898a36f531637def2c24964a101",
+        "runtime_digest": "7f5987aa53e4459218b63528412862c759d1586b4ff8ae6ce63a10dcb9adde7c",
+        "seconds": 20.949203100055456,
+        "seed_offset": 0,
+        "threshold": 3.147825241088867,
+        "train_fields": [
+          "T05",
+          "T11",
+          "T17",
+          "T26",
+          "T38",
+          "T39"
+        ],
+        "validation_fields": [
+          "T28"
+        ],
+        "wall_seconds": 19.57152070000302
+      },
+      "archive": "a79b9b17b5dfd716cf8b547bf7fbb317c60697a7de0433a9e966946289f38243"
+    },
+    "T32": {
+      "receipt": {
+        "coordinate_digest": "377b4ab4ea95fad9ed2cb3fdc8fdd6d06b6d3ecd05ff7d9fbf4d7027550d06a6",
+        "cpu_seconds": 31.5625,
+        "feature_cache_hashes": {
+          "T05": "ab02c09b38eb194237a6748e70ef083780196406610b053e1b8521a3f5ed4f44",
+          "T11": "bb01f5ecf32c022d5a9ecdb946902d042c1ab371befa5a7c3f6ccc71afe5a809",
+          "T17": "264b68ad58c8a901bd23685040dc098a7295bee8b1475ac79e1804fecfeb39c2",
+          "T26": "d451ef053b0a854a251dac8a6c29d9356df88ff49b720a26b1fdf9a6070f294c",
+          "T28": "9780d82ded58f4f010fe2f9a3ea70018d3aa5fe5836730fa205e11a2431caefe",
+          "T38": "ff951893be73812e4b71501b0ea8b0e2865ba1b2396bddb41f20c98926552ff5",
+          "T39": "21ca029ece984470ff3325409eee13514256c639b3a5984efa839928488f4f17"
+        },
+        "fields": {
+          "T38": {
+            "dice": 0.2449043887235515,
+            "intersection": 21766,
+            "painted": 36682,
+            "precision": 0.15429328909966045,
+            "predicted": 141069,
+            "recall": 0.593370045253803
+          },
+          "T39": {
+            "dice": 0.31438202107178237,
+            "intersection": 25229,
+            "painted": 55943,
+            "precision": 0.24129653008913884,
+            "predicted": 104556,
+            "recall": 0.4509768871887457
+          }
+        },
+        "fitted_state_hash": "3a00a2a9c55734964ce5d4bc6bd96762a9df535df4f428cf897d85a4c438b1a0",
+        "fold": "T32",
+        "iterations": 111,
+        "method": "W+E",
+        "receipt_digest": "f901fdc4b7e90a7e3546d0d895faeec98ed7ba45eb61b0c87994584d5b982cb9",
+        "runtime_digest": "7f5987aa53e4459218b63528412862c759d1586b4ff8ae6ce63a10dcb9adde7c",
+        "seconds": 22.65882849995978,
+        "seed_offset": 0,
+        "threshold": 2.820371627807617,
+        "train_fields": [
+          "T05",
+          "T11",
+          "T17",
+          "T26",
+          "T28"
+        ],
+        "validation_fields": [
+          "T38",
+          "T39"
+        ],
+        "wall_seconds": 21.167349399998784
+      },
+      "archive": "19322281c5175be1b94b57bfa70929bfdca75b06bcc3d46a268e6c411053d113"
+    }
+  },
+  "encoder": "af2348d52df19383212be389fcd00605a898d947914f6f134fc67948102d35e2",
+  "sources": {
+    "fit_trial.py": "972126bc0366fce6c3bd1671b35e4e1bffdc5a41827fa03e718a4d29e5a96cb9",
+    "intensity_trial.py": "d6c6d49d298c4759d8df5fb1ce7bfca3b71ecf1f8fdbbb18731eb489e3257721",
+    "intensity_reference.py": "ae36a828513ebb53c26aa235053046816c43da286c33cdea6db4ad5099e9a4e3",
+    "trial_measure.py": "92423e3f4f2960c336740b8f015ee3e9b11e55f1a2bb6a4a4034cff45f641436",
+    "proposals.py": "bee6f6e7bf8f3db4338486eab3ff79d4457cc48c1e4a657e83600192c3328ff1"
+  }
+}

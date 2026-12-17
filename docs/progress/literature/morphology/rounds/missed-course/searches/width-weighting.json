@@ -1,0 +1,167 @@
+{
+  "query": {
+    "id": "width-weighting",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Vessel segmentation centerline distance weighted pixel loss inverse vessel radius thickness small vessel recall thin branches comparison uniform weights",
+      "limit": 10,
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "enrich_citations": false
+    }
+  },
+  "started": "2026-12-17T04:33:56.014657+00:00",
+  "protocol_digest": "e54276815205814908bef8c8ccc21a41f337f8013d0cf0cc46cf064adc4e30dd",
+  "server": "valency",
+  "version": "0.12.6",
+  "response_digest": "874974a7b48ca8e33151e34f7a16b5be7359d6f86461c7fb046b6cdcc8df3233",
+  "warnings": [
+    "Multiple similar results - top match may not be definitive"
+  ],
+  "papers": [
+    {
+      "id": "2407.01517v1",
+      "title": "Centerline Boundary Dice Loss for Vascular Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2407.01517",
+      "first_author": "Pengcheng Shi",
+      "author_count": 6,
+      "first_available": {
+        "value": "2024-07-01",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "29993396",
+      "title": "Joint Segment-Level and Pixel-Wise Losses for Deep Learning Based Retinal Vessel Segmentation.",
+      "doi": "10.1109/TBME.2018.2828137",
+      "source": "pubmed",
+      "base_id": "29993396",
+      "first_author": "Yan, Zengqiang",
+      "author_count": 3,
+      "first_available": {
+        "value": "2018-04-19",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "2406.13128v2",
+      "title": "Evaluation of Blood Vessel Segmentation Methods on Hard-to-Detect Vascular Structures",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2406.13128",
+      "first_author": "Joao Pedro Parella",
+      "author_count": 3,
+      "first_available": {
+        "value": "2024-06-19",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2404.03010v2",
+      "title": "Skeleton Recall Loss for Connectivity Conserving and Resource Efficient Segmentation of Thin Tubular Structures",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2404.03010",
+      "first_author": "Yannick Kirchhoff",
+      "author_count": 11,
+      "first_available": {
+        "value": "2024-04-03",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2407.18970v3",
+      "title": "Region Guided Attention Network for Retinal Vessel Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2407.18970",
+      "first_author": "Syed Javed",
+      "author_count": 5,
+      "first_available": {
+        "value": "2024-07-22",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "33363452",
+      "title": "DeepVesselNet: Vessel Segmentation, Centerline Prediction, and Bifurcation Detection in 3-D Angiographic Volumes.",
+      "doi": "10.3389/fnins.2020.592352",
+      "source": "pubmed",
+      "base_id": "33363452",
+      "first_author": "Tetteh, Giles",
+      "author_count": 9,
+      "first_available": {
+        "value": "2020-12-08",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "33969487",
+      "title": "Vessel segmentation from volumetric images: a multi-scale double-pathway network with class-balanced loss at the voxel level.",
+      "doi": "10.1002/mp.14934",
+      "source": "pubmed",
+      "base_id": "33969487",
+      "first_author": "Chen, Yibing",
+      "author_count": 8,
+      "first_available": {
+        "value": "2021-05-31",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "2604.02977v1",
+      "title": "Effect of Input Resolution on Retinal Vessel Segmentation Performance: An Empirical Study Across Five Datasets",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2604.02977",
+      "first_author": "Amarnath R",
+      "author_count": 1,
+      "first_available": {
+        "value": "2026-04-03",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "37516821",
+      "title": "Scale-aware dense residual retinal vessel segmentation network with multi-output weighted loss.",
+      "doi": "10.1186/s12880-023-01061-y",
+      "source": "pubmed",
+      "base_id": "37516821",
+      "first_author": "Wu, Jiwei",
+      "author_count": 2,
+      "first_available": {
+        "value": "2023-07-29",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "42469489",
+      "title": "Effect of Input Resolution on Retinal Vessel Segmentation Performance: An Empirical Study Across Five Datasets.",
+      "doi": "10.1007/s10278-026-02135-3",
+      "source": "pubmed",
+      "base_id": "42469489",
+      "first_author": "R, Amarnath",
+      "author_count": 1,
+      "first_available": {
+        "value": "2026-07-17",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    }
+  ],
+  "brief_digest": "ca7ab4c7e61a57ff415f6f3e3f955349e8a67ecdc48b6c65d4465f55e896874a"
+}

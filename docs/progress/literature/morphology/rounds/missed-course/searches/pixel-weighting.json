@@ -1,0 +1,157 @@
+{
+  "query": {
+    "id": "pixel-weighting",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Pixel classification weighted logistic regression sample weighting fixed feature image segmentation thin vessels microscopy centerline training pixels comparative evaluation",
+      "limit": 10,
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "enrich_citations": false
+    }
+  },
+  "started": "2026-12-17T04:33:54.649770+00:00",
+  "protocol_digest": "e54276815205814908bef8c8ccc21a41f337f8013d0cf0cc46cf064adc4e30dd",
+  "server": "valency",
+  "version": "0.12.6",
+  "response_digest": "0150cd6c2136f1f669505db392ba3253a02cb0dddbb779156f8b56ac2ce77abb",
+  "warnings": [
+    "Multiple similar results - top match may not be definitive"
+  ],
+  "papers": [
+    {
+      "id": "29152413",
+      "title": "Confocal Vessel Structure Segmentation with Optimized Feature Bank and Random Forests.",
+      "doi": "10.1109/AIPR.2016.8010580",
+      "source": "pubmed",
+      "base_id": "29152413",
+      "first_author": "Kassim, Yasmin M",
+      "author_count": 6,
+      "first_available": {
+        "value": "2016-10",
+        "precision": "month",
+        "basis": "journal_issue"
+      }
+    },
+    {
+      "id": "34891812",
+      "title": "Pixel Distribution Learning for Vessel Segmentation under Multiple Scales.",
+      "doi": "10.1109/EMBC46164.2021.9629614",
+      "source": "pubmed",
+      "base_id": "34891812",
+      "first_author": "Zhao, Chenqiu",
+      "author_count": 2,
+      "first_available": {
+        "value": "2021-11",
+        "precision": "month",
+        "basis": "journal_issue"
+      }
+    },
+    {
+      "id": "40424440",
+      "title": "A new dataset for measuring the performance of blood vessel segmentation methods under distribution shifts.",
+      "doi": "10.1371/journal.pone.0322048",
+      "source": "pubmed",
+      "base_id": "40424440",
+      "first_author": "Viana da Silva, Matheus",
+      "author_count": 5,
+      "first_available": {
+        "value": "2025-05-27",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "25571241",
+      "title": "Learning a cost function for microscope image segmentation.",
+      "doi": "10.1109/EMBC.2014.6944873",
+      "source": "pubmed",
+      "base_id": "25571241",
+      "first_author": "Nilufar, Sharmin",
+      "author_count": 2,
+      "first_available": {
+        "value": "2014",
+        "precision": "year",
+        "basis": "journal_issue"
+      }
+    },
+    {
+      "id": "29993396",
+      "title": "Joint Segment-Level and Pixel-Wise Losses for Deep Learning Based Retinal Vessel Segmentation.",
+      "doi": "10.1109/TBME.2018.2828137",
+      "source": "pubmed",
+      "base_id": "29993396",
+      "first_author": "Yan, Zengqiang",
+      "author_count": 3,
+      "first_available": {
+        "value": "2018-04-19",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "18672232",
+      "title": "A comparison between two robust techniques for segmentation of blood vessels.",
+      "doi": "10.1016/j.compbiomed.2008.06.002",
+      "source": "pubmed",
+      "base_id": "18672232",
+      "first_author": "Rodríguez, Roberto",
+      "author_count": 6,
+      "first_available": {
+        "value": "2008-07-30",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "21760766",
+      "title": "Segmentation of endothelial cell boundaries of rabbit aortic images using a machine learning approach.",
+      "doi": "10.1155/2011/270247",
+      "source": "pubmed",
+      "base_id": "21760766",
+      "first_author": "Iftikhar, Saadia",
+      "author_count": 5
+    },
+    {
+      "id": "22421131",
+      "title": "Segmentation of retinal vessels with a hysteresis binary-classification paradigm.",
+      "doi": "10.1016/j.compmedimag.2012.02.002",
+      "source": "pubmed",
+      "base_id": "22421131",
+      "first_author": "Condurache, Alexandru Paul",
+      "author_count": 2,
+      "first_available": {
+        "value": "2012-03-13",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "25101262",
+      "title": "A vessel active contour model for vascular segmentation.",
+      "doi": "10.1155/2014/106490",
+      "source": "pubmed",
+      "base_id": "25101262",
+      "first_author": "Tian, Yun",
+      "author_count": 8
+    },
+    {
+      "id": "23286072",
+      "title": "Simplified labeling process for medical image segmentation.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "23286072",
+      "first_author": "Gao, Mingchen",
+      "author_count": 5,
+      "first_available": {
+        "value": "2012",
+        "precision": "year",
+        "basis": "journal_issue"
+      }
+    }
+  ],
+  "brief_digest": "ca7ab4c7e61a57ff415f6f3e3f955349e8a67ecdc48b6c65d4465f55e896874a"
+}

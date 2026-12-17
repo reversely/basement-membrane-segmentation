@@ -1,0 +1,17 @@
+{
+  "proposal": "encoder-alignment",
+  "area": "robustness",
+  "operator": "intensity",
+  "study": "inner01",
+  "search": "T40",
+  "parent": "W+E",
+  "seed_offset": 0,
+  "arms": ["affine", "histogram"],
+  "limits": {
+    "max_fits": 8,
+    "max_cpu_hours": 8,
+    "max_seconds": 14400,
+    "max_gb": 20,
+    "max_attempts": 2
+  }
+}

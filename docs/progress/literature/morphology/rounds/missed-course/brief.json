@@ -1,0 +1,35 @@
+{
+  "area": "morphology",
+  "thread": "retrieval",
+  "round": "missed-course",
+  "created": "2026-12-17T04:32:16.678417+00:00",
+  "scope": "Retrospective literature review. No implementation, training or authorization.",
+  "question": "When does a better mask preserve the same course and the image evidence a reader would measure?",
+  "method": "V · Ranking",
+  "prediction": "Changing the order of the same proposals should recover additional faint intervals within ten review positions.",
+  "decision": "Changing order could not recover sites absent from the selected pixels. Chain diversity produced no net ten-slot improvement in any search. Overlap also lost a suppressed target on T46.",
+  "next_question": "Attribute losses to selection, tracing, suppression or ranking before proposing an intervention. A ranking change cannot improve mask Dice.",
+  "observation": null,
+  "prior_queries": [
+    "lung-width",
+    "basement-segmentation",
+    "renal-agreement",
+    "intercept-bias",
+    "em-continuity",
+    "thin-paths",
+    "membrane-edges",
+    "topology-failures"
+  ],
+  "prior_proposals": [
+    "course-weighting"
+  ],
+  "max_searches": 4,
+  "max_hits": 40,
+  "instructions": [
+    "Inspect the prior area review, related thread and original phase before registering a question.",
+    "Use only public scientific terms and Valency paper sources. Do not transmit local records or identifiers.",
+    "State what the new control can separate. Check adverse evidence, duplicate works and transfer limits.",
+    "Screen every distinct source ID. Record evidence level and what would falsify a proposed explanation.",
+    "Return a scoped review even if no new method is supported. Do not issue numeric jobs."
+  ]
+}

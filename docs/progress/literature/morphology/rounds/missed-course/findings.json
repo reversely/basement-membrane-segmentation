@@ -1,0 +1,134 @@
+{
+  "question": "Does the overlapping W+E grid leave recurrent gaps in the drawn course, and can we isolate the effect of training weight assigned by location?",
+  "conclusion": "With T28 excluded, overlap gained 2.07 Dice percentage points but increased mean longest omissions in two of four development regions. Both losses recurred on a second draw. Test the existing course-weighting proposal against uniform and within-field permuted weights on identical rows, with separate cutoffs for each grid.",
+  "limitations": "Four Valency queries returned 40 hits, 37 distinct IDs and 14 retained abstracts. None tests this weighting rule on a fixed logistic head. The same eight fields recur across draws. T24 has only three measured chains. A missed drawing cannot identify an anatomical break or true thickness.",
+  "papers": [
+    {
+      "query": "pixel-weighting",
+      "id": "40424440",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40424440/",
+      "evidence": "abstract",
+      "method": "Viana da Silva and colleagues varied the training images in VessMAP, a fluorescence microscopy vessel dataset with substantial variation in contrast, density and noise.",
+      "finding": "Dice ranged from 0.59 to 0.85 across training image selections. Training on high-contrast images alone gave poor results.",
+      "limits": "This comparison changes which images train the model. It motivates fixing images and coordinates across arms and gives no estimate for a change in row weights."
+    },
+    {
+      "query": "pixel-weighting",
+      "id": "29993396",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29993396/",
+      "evidence": "abstract",
+      "method": "Yan and colleagues added segment-level supervision of thin retinal vessel thickness to the usual pixel loss.",
+      "finding": "They report gains over pixel loss alone with both shallow and deep networks. The abstract provides no magnitude for this contrast.",
+      "limits": "The networks learned new features and used vessel thickness supervision. A painted lung course provides location information without reliable anatomical thickness."
+    },
+    {
+      "query": "width-weighting",
+      "id": "2406.13128v2",
+      "url": "https://arxiv.org/abs/2406.13128",
+      "evidence": "abstract",
+      "method": "Parella and colleagues measured the contrast of each vessel relative to its surroundings across 16 methods and six 2D datasets.",
+      "finding": "In this preprint, recall at low-salience sites was typically about 20 percentage points below overall recall.",
+      "limits": "A faint site can still have many painted pixels. Reweighting by how many samples represent each site may leave low-contrast errors unchanged."
+    },
+    {
+      "query": "width-weighting",
+      "id": "33969487",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33969487/",
+      "evidence": "abstract",
+      "method": "Chen and colleagues compared voxel class balancing with conventional losses for vessel segmentation on cardiac CTA and cerebral MRA.",
+      "finding": "The abstract reports higher sensitivity and Dice under class-balanced versions of focal and Dice losses on both datasets.",
+      "limits": "Class rebalancing can produce the same apparent gain. Preserve positive and unmarked mass separately within every training field."
+    },
+    {
+      "query": "width-weighting",
+      "id": "42469489",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42469489/",
+      "evidence": "abstract",
+      "method": "Amarnath varied input resolution for the same retinal U-Net on five datasets, tracking sensitivity by vessel width.",
+      "finding": "Aggressive downsampling lowered sensitivity to thin vessels by up to 15.8 percentage points on DRIVE with relatively stable Dice. The best resolution differed by dataset.",
+      "limits": "This comparison changes resolution. It supports paired local and whole-image evaluation without equating retinal vessel width with lung brush width."
+    },
+    {
+      "query": "class-calibration",
+      "id": "41742043",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41742043/",
+      "evidence": "abstract",
+      "method": "Hosseini and colleagues weighted cross entropy using the size and neighborhood of dilated class masks and compared ordinary and inverse-frequency cross entropy.",
+      "finding": "Their spatial loss outperformed both comparators across datasets. The abstract gives no paired effect size.",
+      "limits": "Dilation also reweights surrounding pixels. Only sampled positives change here, and a permutation separates location from the distribution of weights."
+    },
+    {
+      "query": "class-calibration",
+      "id": "2605.20405v1",
+      "url": "https://arxiv.org/abs/2605.20405",
+      "evidence": "abstract",
+      "method": "Skylitsis and colleagues compared episodic, random and weighted sampling on 210 CT scans with additional iteration-matched comparisons.",
+      "finding": "The preprint reports similar full-data Dice of 0.882, 0.878 and 0.878. A low-data advantage coincided with 12 times as many iterations. Under matched budgets, overfitting times differed.",
+      "limits": "The study changes batches and optimizes networks. Keep the logistic solver and iteration ceiling fixed and check convergence for every fit."
+    },
+    {
+      "query": "class-calibration",
+      "id": "36474089",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36474089/",
+      "evidence": "abstract",
+      "method": "Yeung and colleagues compared Dice and DSC++ losses on six datasets and varied softmax cutoffs.",
+      "finding": "They report improved probability calibration with DSC++ and demonstrate how threshold choice shifts precision and recall.",
+      "limits": "Training-set Dice maximization selects an operating point. It provides no evidence of probability calibration or of an improvement from weighting locations."
+    },
+    {
+      "query": "class-calibration",
+      "id": "2107.12978v2",
+      "url": "https://arxiv.org/abs/2107.12978",
+      "evidence": "abstract",
+      "method": "Nichyporuk and colleagues investigated lesion-size reweighting and the detection operating point on multiple sclerosis images from multiple centres.",
+      "finding": "The preprint reports that changing a cutoff to recover more lesions tends to oversegment larger ones and that size reweighting improves the trade-off.",
+      "limits": "The abstract provides no controlled effect size. Check precision and whole-mask Dice alongside the length omitted on the reference."
+    },
+    {
+      "query": "class-calibration",
+      "id": "2604.24276v1",
+      "url": "https://arxiv.org/abs/2604.24276",
+      "evidence": "abstract",
+      "method": "Kundu and colleagues compared global and component-local inverse-size weighting in a multiclass brain metastasis segmentation task.",
+      "finding": "The preprint reports unstable training with global inverse weights. With local weighting, rare-class Dice rose to 0.44 ± 0.36 while detection quality fell.",
+      "limits": "This concerns class and lesion imbalance. Equal total mass across the two arms still permits a handful of sampled sites to receive large individual weights."
+    },
+    {
+      "query": "size-bias",
+      "id": "2007.10033v1",
+      "url": "https://arxiv.org/abs/2007.10033",
+      "evidence": "abstract",
+      "method": "Shirokikh and colleagues weighted voxels inversely to lesion volume on CT and MR images and compared several losses and weighting schemes.",
+      "finding": "The preprint reports improved lesion detection with retained delineation quality. The abstract supplies no magnitude for the benefit.",
+      "limits": "Here the unit is a represented skeleton site within a drawing. A long connected course can retain more total weight than a short one."
+    },
+    {
+      "query": "size-bias",
+      "id": "2511.17146v3",
+      "url": "https://arxiv.org/abs/2511.17146",
+      "evidence": "abstract",
+      "method": "Bouteille and colleagues compared component-wise losses and a baseline Dice plus cross entropy loss within the same nnU-Net framework.",
+      "finding": "The preprint reports better lesion recall with little change in segmentation performance and a precision trade-off that depended on the dataset.",
+      "limits": "Cerebral lesions are discrete objects. A gain in course recovery should still be checked against precision in every development region."
+    },
+    {
+      "query": "size-bias",
+      "id": "2410.18684v1",
+      "url": "https://arxiv.org/abs/2410.18684",
+      "evidence": "abstract",
+      "method": "Jaus and colleagues evaluated predictions locally around matched connected components in multi-instance segmentation.",
+      "finding": "The preprint shows how large components can dominate overlap scores and uses equal weight per component to reveal local failures.",
+      "limits": "This is an evaluation method. A reference chain can split at a branch, so averaging chain maxima differs from an equal-component or length-weighted measure."
+    },
+    {
+      "query": "size-bias",
+      "id": "38544244",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38544244/",
+      "evidence": "abstract",
+      "method": "Cabezas and colleagues held a 3D U-Net architecture fixed while comparing losses on two public brain lesion datasets.",
+      "finding": "Weighted losses performed similarly on average even though emphasizing foreground gradients improved true positive segmentation.",
+      "limits": "Foreground weighting and within-foreground location weighting answer different questions. Foreground recovery alone does not establish an overall segmentation gain."
+    }
+  ],
+  "proposals": []
+}

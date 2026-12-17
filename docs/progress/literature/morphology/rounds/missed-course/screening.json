@@ -1,0 +1,187 @@
+[
+  {
+    "id": "29152413",
+    "status": "background",
+    "reason": "A confocal vessel feature bank and random forest illustrate fixed pixel features. No test of location weights."
+  },
+  {
+    "id": "34891812",
+    "status": "excluded",
+    "reason": "Permutes image pixels to form input descriptors. The training weights are outside the comparison."
+  },
+  {
+    "id": "40424440",
+    "status": "included",
+    "reason": "Vessel segmentation changes with training image selection. Keep exactly the same fields and samples."
+  },
+  {
+    "id": "25571241",
+    "status": "excluded",
+    "reason": "Learns an active contour cost from examples. No comparison of sampled row weights."
+  },
+  {
+    "id": "29993396",
+    "status": "included",
+    "reason": "Compares joint segment and pixel losses with pixel loss alone on retinal vessels of different widths."
+  },
+  {
+    "id": "18672232",
+    "status": "excluded",
+    "reason": "Compares clustering methods for counting vessels. No training loss or missed length measurement."
+  },
+  {
+    "id": "21760766",
+    "status": "background",
+    "reason": "Pixel classification of thin cellular boundaries addresses kernels and features. No training weight contrast."
+  },
+  {
+    "id": "22421131",
+    "status": "excluded",
+    "reason": "Changes the decision rule using hysteresis. The proposed comparison keeps a single calibrated cutoff."
+  },
+  {
+    "id": "25101262",
+    "status": "excluded",
+    "reason": "Weights local intensities in an evolving contour. No location weighting of training samples."
+  },
+  {
+    "id": "23286072",
+    "status": "background",
+    "reason": "Logistic regression addresses mislabeled cervigram samples. This does not isolate geometric weighting."
+  },
+  {
+    "id": "2407.01517v1",
+    "status": "background",
+    "reason": "Already screened in the original review. Anatomical radius is unavailable from paint width."
+  },
+  {
+    "id": "2406.13128v2",
+    "status": "included",
+    "reason": "Low contrast can produce localized misses despite good overall recall. Distinguish salience from site occupancy."
+  },
+  {
+    "id": "2404.03010v2",
+    "status": "background",
+    "reason": "The original review already included this skeleton recall loss. Retain as prior evidence only."
+  },
+  {
+    "id": "2407.18970v3",
+    "status": "excluded",
+    "reason": "A new attention architecture accompanies weighted Dice. The abstract lacks a matched weight comparison."
+  },
+  {
+    "id": "33363452",
+    "status": "excluded",
+    "reason": "Class rebalancing, a different architecture and transfer learning are combined. No geometry-specific weighting contrast."
+  },
+  {
+    "id": "33969487",
+    "status": "included",
+    "reason": "Reports improved sensitivity and Dice from class-balanced vessel losses. Class mass is a competing explanation."
+  },
+  {
+    "id": "2604.02977v1",
+    "status": "duplicate",
+    "reason": "Preprint of PMID 42469489. Same author, five datasets, metric and results."
+  },
+  {
+    "id": "37516821",
+    "status": "excluded",
+    "reason": "Multiple decoder losses and an attention network change together. No isolated location weight effect."
+  },
+  {
+    "id": "42469489",
+    "status": "included",
+    "reason": "Changing only input scale shows how an aggregate Dice score can conceal poorer thin-vessel detection."
+  },
+  {
+    "id": "2412.06045v1",
+    "status": "duplicate",
+    "reason": "Preprint of PMID 41742043. Same authors, loss design and comparison."
+  },
+  {
+    "id": "41742043",
+    "status": "included",
+    "reason": "Spatial cross entropy weighting is compared with ordinary and class-balanced cross entropy."
+  },
+  {
+    "id": "2605.20405v1",
+    "status": "included",
+    "reason": "Matched iteration comparisons expose the effect of unequal training budgets in sampling experiments."
+  },
+  {
+    "id": "36474089",
+    "status": "included",
+    "reason": "Compares calibration under two losses and demonstrates a threshold-dependent precision and recall trade-off."
+  },
+  {
+    "id": "2107.12978v2",
+    "status": "included",
+    "reason": "Reports the risk of oversegmenting large objects when adjusting a cutoff to recover small lesions."
+  },
+  {
+    "id": "2209.09641v2",
+    "status": "duplicate",
+    "reason": "Preprint of PMID 37146441. Same authors, title and logit margin approach."
+  },
+  {
+    "id": "37146441",
+    "status": "excluded",
+    "reason": "Changes logit margins for calibration. No geographic assignment or controlled operating point comparison."
+  },
+  {
+    "id": "2111.00528v2",
+    "status": "duplicate",
+    "reason": "Preprint of PMID 36474089. Same authors, DSC++ loss and datasets."
+  },
+  {
+    "id": "2504.04458v1",
+    "status": "excluded",
+    "reason": "Jointly changes filtering, preprocessing and choice of loss. No isolated spatial weighting test."
+  },
+  {
+    "id": "2604.24276v1",
+    "status": "included",
+    "reason": "Reports degraded detection with higher rare-class Dice and instability with global inverse weights."
+  },
+  {
+    "id": "2007.10033v1",
+    "status": "included",
+    "reason": "Tests reweighting voxels by inverse lesion volume across losses. Closest inverse-count analogue."
+  },
+  {
+    "id": "2304.06229v1",
+    "status": "background",
+    "reason": "Joint object-level and object-centre loss for compact lesions. The centre effect is not separated."
+  },
+  {
+    "id": "2511.17146v3",
+    "status": "included",
+    "reason": "A fixed nnU-Net comparison finds dataset-dependent precision costs with better lesion recall."
+  },
+  {
+    "id": "2205.08209v3",
+    "status": "background",
+    "reason": "Instance-sensitive loss improves detection in multiple tasks. A later direct comparison tests its precision trade-offs."
+  },
+  {
+    "id": "2410.18684v1",
+    "status": "included",
+    "reason": "Component-wise evaluation exposes size bias in overlap scores. Distinguish whole components from sites along them."
+  },
+  {
+    "id": "2102.10365v1",
+    "status": "duplicate",
+    "reason": "Preprint of PMID 33351758. Both records carry DOI 10.1109/TMI.2020.3046692."
+  },
+  {
+    "id": "33351758",
+    "status": "background",
+    "reason": "Rare-class logit shifts provide a competing mechanism under class imbalance, outside a fixed balanced pixel sample."
+  },
+  {
+    "id": "38544244",
+    "status": "included",
+    "reason": "Matched architecture comparisons find stronger foreground recovery alongside similar average loss performance."
+  }
+]

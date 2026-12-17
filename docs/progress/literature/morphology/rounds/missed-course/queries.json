@@ -1,0 +1,42 @@
+[
+  {
+    "id": "pixel-weighting",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Pixel classification weighted logistic regression sample weighting fixed feature image segmentation thin vessels microscopy centerline training pixels comparative evaluation",
+      "limit": 10,
+      "sources": ["pubmed", "arxiv", "biorxiv"],
+      "enrich_citations": false
+    }
+  },
+  {
+    "id": "width-weighting",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Vessel segmentation centerline distance weighted pixel loss inverse vessel radius thickness small vessel recall thin branches comparison uniform weights",
+      "limit": 10,
+      "sources": ["pubmed", "arxiv", "biorxiv"],
+      "enrich_citations": false
+    }
+  },
+  {
+    "id": "class-calibration",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Medical image segmentation evaluation class weighting versus sampling imbalance probability calibration decision threshold cross entropy sensitivity precision controlled comparison",
+      "limit": 10,
+      "sources": ["pubmed", "arxiv", "biorxiv"],
+      "enrich_citations": false
+    }
+  },
+  {
+    "id": "size-bias",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Bias towards large structures medical image segmentation connected component size imbalance instance weighting small lesion detection false positives comparison Dice",
+      "limit": 10,
+      "sources": ["pubmed", "arxiv", "biorxiv"],
+      "enrich_citations": false
+    }
+  }
+]

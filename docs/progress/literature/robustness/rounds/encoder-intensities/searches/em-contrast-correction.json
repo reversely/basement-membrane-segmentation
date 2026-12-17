@@ -1,0 +1,164 @@
+{
+  "query": {
+    "id": "em-contrast-correction",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Electron microscopy connectomics tissue segmentation contrast correction intensity equalization image preprocessing across volumes artifacts boundaries",
+      "limit": 10,
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ]
+    }
+  },
+  "started": "2026-12-17T04:33:55.246743+00:00",
+  "protocol_digest": "b153ce0675d2bb5af48e4e456df1f11860376b36ad60d8a24c3188b28eca8768",
+  "server": "valency",
+  "version": "0.12.6",
+  "response_digest": "42e1d95bb3cb4424679ff618ad4c6976954e1d9165ba15a2824e009c93efaec4",
+  "warnings": [],
+  "papers": [
+    {
+      "id": "23285567",
+      "title": "Anisotropic ssTEM image segmentation using dense correspondence across sections.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "23285567",
+      "first_author": "Laptev, Dmitry",
+      "author_count": 4,
+      "first_available": {
+        "value": "2012",
+        "precision": "year",
+        "basis": "journal_issue"
+      }
+    },
+    {
+      "id": "10.1101/2023.09.14.557785v1",
+      "title": "High-fidelity Image Restoration of Large 3D Electron Microscopy Volume",
+      "doi": "10.1101/2023.09.14.557785",
+      "source": "biorxiv",
+      "base_id": "10.1101/2023.09.14.557785",
+      "first_author": "Kreinin, Y.",
+      "author_count": 4,
+      "first_available": {
+        "value": "2023-09-17",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "39423020",
+      "title": "High-fidelity Image Restoration of Large 3D Electron Microscopy Volume.",
+      "doi": "10.1093/mam/ozae098",
+      "source": "pubmed",
+      "base_id": "39423020",
+      "first_author": "Kreinin, Yuri",
+      "author_count": 4,
+      "first_available": {
+        "value": "2024-11-04",
+        "precision": "day",
+        "basis": "journal_issue"
+      }
+    },
+    {
+      "id": "41550775",
+      "title": "A distribution-aware semi-supervised pipeline for cost-effective neuron segmentation.",
+      "doi": "10.1016/j.isci.2025.114507",
+      "source": "pubmed",
+      "base_id": "41550775",
+      "first_author": "Zhang, Yanchao",
+      "author_count": 6,
+      "first_available": {
+        "value": "2025-12-19",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "1304.6034v1",
+      "title": "Automated Alignment of Imperfect EM Images for Neural Reconstruction",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "1304.6034",
+      "first_author": "Louis K. Scheffer",
+      "author_count": 3,
+      "first_available": {
+        "value": "2013-04-22",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2509.26585v1",
+      "title": "Autoproof: Automated Segmentation Proofreading for Connectomics",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2509.26585",
+      "first_author": "Gary B Huang",
+      "author_count": 4,
+      "first_available": {
+        "value": "2025-09-30",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "38177169",
+      "title": "Petascale pipeline for precise alignment of images from serial section electron microscopy.",
+      "doi": "10.1038/s41467-023-44354-0",
+      "source": "pubmed",
+      "base_id": "38177169",
+      "first_author": "Popovych, Sergiy",
+      "author_count": 13,
+      "first_available": {
+        "value": "2024-01-04",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "10.64898/2026.06.06.730367v1",
+      "title": "ConnectoFM: A Foundation Model for Learning the Language of the Connectome",
+      "doi": "10.64898/2026.06.06.730367",
+      "source": "biorxiv",
+      "base_id": "10.64898/2026.06.06.730367",
+      "first_author": "Abir, A. R.",
+      "author_count": 4,
+      "first_available": {
+        "value": "2026-06-10",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "10.1101/2022.03.25.485816v1",
+      "title": "Petascale pipeline for precise alignment of images from serial section electron microscopy",
+      "doi": "10.1101/2022.03.25.485816",
+      "source": "biorxiv",
+      "base_id": "10.1101/2022.03.25.485816",
+      "first_author": "Popovych, S.",
+      "author_count": 13,
+      "first_available": {
+        "value": "2022-03-27",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "1409.1199v1",
+      "title": "Focused Proofreading: Efficiently Extracting Connectomes from Segmented EM Images",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "1409.1199",
+      "first_author": "Stephen M. Plaza",
+      "author_count": 1,
+      "first_available": {
+        "value": "2014-09-03",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    }
+  ],
+  "brief_digest": "d98b1411577f20542a50e94b6ae39d53f09315210bf5e921f2b169d7cfb6d56e"
+}

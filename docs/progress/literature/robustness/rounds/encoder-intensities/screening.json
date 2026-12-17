@@ -1,0 +1,202 @@
+[
+  {
+    "id": "21077885",
+    "status": "included",
+    "reason": "Prior background record. This review directly asks whether object density affects histogram mapping. The paper tests that mechanism."
+  },
+  {
+    "id": "21674772",
+    "status": "included",
+    "reason": "Quantifies imaging-condition and edge-character effects across fluorescence segmentation algorithms."
+  },
+  {
+    "id": "30579766",
+    "status": "included",
+    "reason": "Contrasts histogram and distribution normalization while repeating training with a common segmentation recipe."
+  },
+  {
+    "id": "34072131",
+    "status": "included",
+    "reason": "Tests bit-depth changes in microscopy instance segmentation."
+  },
+  {
+    "id": "39423020",
+    "status": "included",
+    "reason": "Previously reviewed for restoration. Reassess its explicit warning about loss of relative tissue contrast in volume EM."
+  },
+  {
+    "id": "2607.20028v2",
+    "status": "included",
+    "reason": "Compares scaling and histogram methods under internal and external MRI segmentation validation."
+  },
+  {
+    "id": "2307.03827v1",
+    "status": "included",
+    "reason": "Compares multiple intensity mappings with original input on unseen cohorts and examines variation by lesion burden."
+  },
+  {
+    "id": "2009.12570v1",
+    "status": "included",
+    "reason": "Reports object-level sensitivity to intensity reduction and compression in optical microscopy segmentation."
+  },
+  {
+    "id": "12460452",
+    "status": "background",
+    "reason": "Shading correction depends on object structure. Image quality is measured without a segmentation comparison."
+  },
+  {
+    "id": "21273023",
+    "status": "background",
+    "reason": "Local quantization corrects modeled spatial bias fields. No input transformation comparison for segmentation."
+  },
+  {
+    "id": "25360444",
+    "status": "background",
+    "reason": "Earlier stain-plane estimation study with overlapping title and dataset counts. Do not count as separate support for segmentation."
+  },
+  {
+    "id": "25706507",
+    "status": "background",
+    "reason": "Different illumination and staining corrections with explicit attention to achromatic pixels in color tissue."
+  },
+  {
+    "id": "25863518",
+    "status": "background",
+    "reason": "Histology appearance transfer and tissue classification. Similar title and validation counts to 25360444, with distinct authorship."
+  },
+  {
+    "id": "26745946",
+    "status": "background",
+    "reason": "Prior histology feature study combining intensity centering and local equalization. No isolated segmentation effect."
+  },
+  {
+    "id": "27164577",
+    "status": "background",
+    "reason": "Models stain density and color basis separately. The available lung fields have a single grayscale channel."
+  },
+  {
+    "id": "28712372",
+    "status": "background",
+    "reason": "Uneven illumination is addressed using contrast segmentation of whole organisms rather than paired encoder inputs."
+  },
+  {
+    "id": "32152447",
+    "status": "background",
+    "reason": "Uses negative control cells to separate biological changes from background. These controls are unavailable in the lung fields."
+  },
+  {
+    "id": "32386145",
+    "status": "background",
+    "reason": "Spatial mixture modeling addresses structure preservation in histology without a fixed-encoder comparison."
+  },
+  {
+    "id": "34509168",
+    "status": "background",
+    "reason": "Joint adversarial training across domains changes normalization and the optimization objective."
+  },
+  {
+    "id": "34531715",
+    "status": "background",
+    "reason": "Changes the training distribution by augmentation and measures scanner repeats. This is a different intervention."
+  },
+  {
+    "id": "35297428",
+    "status": "background",
+    "reason": "Uses saturation weighting against achromatic contamination in color histology. No matched grayscale segmentation evaluation."
+  },
+  {
+    "id": "38293159",
+    "status": "background",
+    "reason": "Normalized level sets change the segmentation algorithm itself. Evidence concerns low contrast only."
+  },
+  {
+    "id": "41550775",
+    "status": "background",
+    "reason": "Previously screened neuronal label-distribution study. Sample composition and consistency training change together."
+  },
+  {
+    "id": "10.64898/2026.06.06.730367v1",
+    "status": "background",
+    "reason": "Transfer with frozen EM features is relevant, but both pretraining and representation change."
+  },
+  {
+    "id": "2406.02077v3",
+    "status": "background",
+    "reason": "Already used to motivate multiple reference fields. No new evidence on histogram shape in this round."
+  },
+  {
+    "id": "1912.00993v2",
+    "status": "background",
+    "reason": "Earlier adversarial brain segmentation study sharing datasets with 34509168. Keep as context only."
+  },
+  {
+    "id": "2410.19623v1",
+    "status": "background",
+    "reason": "Combines quantile normalization with greater training diversity, leaving the normalization effect uncertain from the abstract."
+  },
+  {
+    "id": "2012.13871v1",
+    "status": "background",
+    "reason": "Uses test-domain intensity distributions in training, outside the training-only reference policy."
+  },
+  {
+    "id": "10.1101/2023.09.14.557785v1",
+    "status": "duplicate",
+    "reason": "Earlier version of 39423020 already linked in the original review."
+  },
+  {
+    "id": "10.1101/2022.03.25.485816v1",
+    "status": "duplicate",
+    "reason": "Preprint of the serial-section alignment study 38177169."
+  },
+  {
+    "id": "2009.14024v3",
+    "status": "duplicate",
+    "reason": "Preprint of the learned normalization study 34509168."
+  },
+  {
+    "id": "10.1101/2024.01.12.574651v1",
+    "status": "duplicate",
+    "reason": "Same low-contrast level set study and DOI as 38293159."
+  },
+  {
+    "id": "23285567",
+    "status": "excluded",
+    "reason": "Previously screened. Serial-section correspondence is a spatial-context change."
+  },
+  {
+    "id": "23931511",
+    "status": "excluded",
+    "reason": "General light microscopy processing chapter without a controlled experiment."
+  },
+  {
+    "id": "26099963",
+    "status": "excluded",
+    "reason": "Multichannel spectral decorrelation requires color channels."
+  },
+  {
+    "id": "38177169",
+    "status": "excluded",
+    "reason": "Geometric alignment of serial sections without a matched intensity intervention."
+  },
+  {
+    "id": "1304.6034v1",
+    "status": "excluded",
+    "reason": "Geometric alignment of damaged serial sections."
+  },
+  {
+    "id": "2509.26585v1",
+    "status": "excluded",
+    "reason": "Connectome proofreading after segmentation."
+  },
+  {
+    "id": "1409.1199v1",
+    "status": "excluded",
+    "reason": "Proofreading reconstructed connectivity."
+  },
+  {
+    "id": "1812.04652v1",
+    "status": "excluded",
+    "reason": "Image synthesis endpoint without a segmentation comparison."
+  }
+]

@@ -1,0 +1,168 @@
+{
+  "query": {
+    "id": "class-calibration",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Medical image segmentation evaluation class weighting versus sampling imbalance probability calibration decision threshold cross entropy sensitivity precision controlled comparison",
+      "limit": 10,
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "enrich_citations": false
+    }
+  },
+  "started": "2026-12-17T04:33:56.984516+00:00",
+  "protocol_digest": "e54276815205814908bef8c8ccc21a41f337f8013d0cf0cc46cf064adc4e30dd",
+  "server": "valency",
+  "version": "0.12.6",
+  "response_digest": "c511688d8c649e9f1602b2b2dac1d59d109f3dbbb89d519d6029f2628473fbfe",
+  "warnings": [
+    "Multiple similar results - top match may not be definitive",
+    "70% of results lack DOI. Use filter_papers_with_doi to restrict to papers with DOI identifiers."
+  ],
+  "papers": [
+    {
+      "id": "2412.06045v1",
+      "title": "Dilated Balanced Cross Entropy Loss for Medical Image Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2412.06045",
+      "first_author": "Seyed Mohsen Hosseini",
+      "author_count": 2,
+      "first_available": {
+        "value": "2024-12-08",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "41742043",
+      "title": "Dilated Balanced cross entropy loss for medical image segmentation.",
+      "doi": "10.1186/s12880-026-02245-y",
+      "source": "pubmed",
+      "base_id": "41742043",
+      "first_author": "Hosseini, Seyed Mohsen",
+      "author_count": 2,
+      "first_available": {
+        "value": "2026-02-25",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "2605.20405v1",
+      "title": "Disentangling Sampling from Training Budget in Class-Imbalanced CT Body Composition Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2605.20405",
+      "first_author": "Iason Skylitsis",
+      "author_count": 3,
+      "first_available": {
+        "value": "2026-05-19",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "36474089",
+      "title": "Calibrating the Dice Loss to Handle Neural Network Overconfidence for Biomedical Image Segmentation.",
+      "doi": "10.1007/s10278-022-00735-3",
+      "source": "pubmed",
+      "base_id": "36474089",
+      "first_author": "Yeung, Michael",
+      "author_count": 6,
+      "first_available": {
+        "value": "2022-12-06",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "2107.12978v2",
+      "title": "Optimizing Operating Points for High Performance Lesion Detection and Segmentation Using Lesion Size Reweighting",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2107.12978",
+      "first_author": "Brennan Nichyporuk",
+      "author_count": 4,
+      "first_available": {
+        "value": "2021-07-27",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2209.09641v2",
+      "title": "Calibrating Segmentation Networks with Margin-based Label Smoothing",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2209.09641",
+      "first_author": "Balamurali Murugesan",
+      "author_count": 5,
+      "first_available": {
+        "value": "2022-09-09",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "37146441",
+      "title": "Calibrating segmentation networks with margin-based label smoothing.",
+      "doi": "10.1016/j.media.2023.102826",
+      "source": "pubmed",
+      "base_id": "37146441",
+      "first_author": "Murugesan, Balamurali",
+      "author_count": 5,
+      "first_available": {
+        "value": "2023-04-24",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "2111.00528v2",
+      "title": "Calibrating the Dice loss to handle neural network overconfidence for biomedical image segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2111.00528",
+      "first_author": "Michael Yeung",
+      "author_count": 6,
+      "first_available": {
+        "value": "2021-10-31",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2504.04458v1",
+      "title": "CALF: A Conditionally Adaptive Loss Function to Mitigate Class-Imbalanced Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2504.04458",
+      "first_author": "Bashir Alam",
+      "author_count": 9,
+      "first_available": {
+        "value": "2025-04-06",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2604.24276v1",
+      "title": "Instance Awareness of Multi-class Semantic Segmentation Loss Functions",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2604.24276",
+      "first_author": "Soumya Snigdha Kundu",
+      "author_count": 6,
+      "first_available": {
+        "value": "2026-04-27",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    }
+  ],
+  "brief_digest": "ca7ab4c7e61a57ff415f6f3e3f955349e8a67ecdc48b6c65d4465f55e896874a"
+}
