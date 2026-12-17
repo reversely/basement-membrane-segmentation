@@ -35,6 +35,13 @@ shows why only 18 sites support the common comparison. The separate
 [depth-pairing map](depth-pairing.md) asks which part of the 52.30% control
 gain remains when every comparison uses two heads.
 
+Two numerical prerequisites connect the proposals to the next decision.
+The [weight bound](../cycles/difficulty-check/protocol.md) checks whether
+the requested spatial redistribution is mathematically attainable.
+The [omission inventory](../cycles/omission-check/protocol.md) checks both
+the original optimizer inputs and the presence of bounded missed spans.
+Keep the two measurements outside the segmentation leaderboard.
+
 The [private selection and confirmation map](finalist.md) covers the
 separate question of which procedure to carry into a sealed region.
 It traces the two training draws, paired evidence, ties, replay and

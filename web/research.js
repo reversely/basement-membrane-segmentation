@@ -384,6 +384,7 @@ function trialProgress(summary){
     if(!step)return;
     const labels={allocation:'Check training weights',fit:'Train classifiers',reference:'Verify parent',
       bank:'Collect training examples',project:'Match training fields',
+      bound:'Bound the possible weight changes',training:'Reproduce training projections',
       calibrate:'Calibrate thresholds',predict:'Seal predictions',evaluate:'Measure agreement'};
     const title=labels[step.phase]||step.phase, row=el('div',null,'trialStage');
     const track=el('progress');
@@ -518,7 +519,7 @@ function evidenceQuestion(summary){
     row.append(metric('Parent Dice',pct(effect.parent.dice)),metric('New Dice',pct(effect.candidate.dice)),
       metric('Change',delta(effect.delta.dice),tone(effect.delta.dice)),
       metric('Relative',delta(effect.relative,'%'),tone(effect.relative)));
-  }else if(result){
+  }else if(result&&thread.registration.design.operator==='native-boundary'){
     const v=result.metrics[result.candidate];
     row.append(metric('Common sites',result.common+' / '+result.total),
       metric('Intensity error',v.mae==null?'Unavailable':v.mae.toFixed(2)),
@@ -554,6 +555,11 @@ function findings(){
   if(thread.source_check){
     const review=thread.source_check;
     summary.append(prose('Next investigation · '+review.label,review.reason));
+  }
+  if(thread.prerequisite){
+    const checked=topics[thread.prerequisite.trial];
+    summary.append(prose('Reassessment',thread.prerequisite.verdict),
+      link(checked.title+' →',route(checked.area,'findings',checked.id)));
   }
   if(thread.trigger)scoredQuestion(summary);
   if(thread.criterion)evidenceQuestion(summary);

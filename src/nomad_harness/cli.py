@@ -269,7 +269,9 @@ def main():
         from .trial_control import PUBLIC,read,slug
         design = read(PUBLIC/slug(args.id)/'design.json')
         operator = design['operator']
-        if operator in ('native-boundary','reference-recognition'):
+        if operator=='prerequisite-check':
+            from interplane.prerequisites import run as controlled
+        elif operator in ('native-boundary','reference-recognition'):
             from interplane.evidence_trial import run as controlled
         elif operator=='serial-transfer':
             from interplane.serial_trial import run as controlled

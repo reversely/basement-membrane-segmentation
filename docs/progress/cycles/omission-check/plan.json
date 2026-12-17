@@ -1,0 +1,49 @@
+{
+  "id": "omission-check",
+  "purpose": "Do the same two frozen heads produce measurable internal omissions in both training and held fields?",
+  "seeds": [
+    "five-split-depth"
+  ],
+  "policy": {
+    "kind": "proposal-prerequisites",
+    "predecessor": "model-investigations",
+    "check": {
+      "trial": "late-gap-inventory",
+      "area": "representation",
+      "source_branch": "representation",
+      "source_review": "5210e005676f66f21f1b44b49b0b62536251dac4f3b00eb08a1c9eb300e7254c",
+      "method": "Internal omissions in marked chains",
+      "evidence": "depth-readouts-result.md",
+      "measurement": "gaps",
+      "settings": {
+        "arm": "late",
+        "target": "T28",
+        "grids": [
+          "original",
+          "overlap"
+        ]
+      },
+      "limits": {
+        "max_attempts": 2,
+        "max_fits": 0,
+        "max_seconds": 14400,
+        "max_cpu_hours": 12,
+        "max_gb": 6
+      }
+    }
+  },
+  "limits": {
+    "active_investigators": 1,
+    "active_trials": 3,
+    "dispatch_attempts": 2,
+    "turns": 2,
+    "attempts_per_review": 2,
+    "max_output_tokens": 2500,
+    "max_input_tokens": 24000,
+    "max_response_chars": 9600,
+    "turn_seconds": 240,
+    "output_tokens": 5000,
+    "input_tokens": 48000,
+    "max_seconds": 86400
+  }
+}

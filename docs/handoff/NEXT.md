@@ -20,6 +20,14 @@ decision before registration. Neither can renew the parent allowance.
   span. Authenticate both training projections and the released field
   maps with the corresponding fold's two frozen heads before fitting.
 
+The [difficulty check](../progress/cycles/difficulty-check/protocol.md)
+uses the approved sampling inputs and can rule out the proposed
+105-fit comparison from training weights alone. The [omission inventory](../progress/cycles/omission-check/protocol.md)
+can supply evidence for the missing-assignment deferral. Neither is
+a mask candidate. Keep the original decision, the new evidence and the
+reassessment together. The [two-depth pairing proposal](../progress/maps/depth-pairing.md)
+needs a separate training budget, schedule proof and admission.
+
 1. Follow the score-driven TEM investigation through both matched controls.
    Retain absolute percentage points, relative change and every regional loss.
 2. Follow [frozen transfer](../progress/cycles/serial-recognition/protocol.md)

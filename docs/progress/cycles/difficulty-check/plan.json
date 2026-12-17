@@ -1,0 +1,47 @@
+{
+  "id": "difficulty-check",
+  "purpose": "Can weights be spread within narrow teacher-score intervals enough to justify the proposed training contrast?",
+  "seeds": [
+    "five-local-ranking"
+  ],
+  "policy": {
+    "kind": "proposal-prerequisites",
+    "predecessor": "model-investigations",
+    "check": {
+      "trial": "matched-dispersion-bound",
+      "area": "examples",
+      "source_branch": "sampling",
+      "source_review": "2ae4f63134c665abd8a49c2d0deef676d6f5e4a92561e483a8ff37a64fa7dc6e",
+      "method": "Training weight feasibility",
+      "evidence": "ranking-result.md",
+      "measurement": "dispersion",
+      "settings": {
+        "logit_width": 0.05,
+        "minimum_reduction": 0.5,
+        "maximum_mean_change": 0.01,
+        "random_partitions": 20
+      },
+      "limits": {
+        "max_attempts": 2,
+        "max_fits": 0,
+        "max_seconds": 3600,
+        "max_cpu_hours": 2,
+        "max_gb": 2
+      }
+    }
+  },
+  "limits": {
+    "active_investigators": 1,
+    "active_trials": 3,
+    "dispatch_attempts": 2,
+    "turns": 2,
+    "attempts_per_review": 2,
+    "max_output_tokens": 2500,
+    "max_input_tokens": 24000,
+    "max_response_chars": 9600,
+    "turn_seconds": 240,
+    "output_tokens": 5000,
+    "input_tokens": 48000,
+    "max_seconds": 86400
+  }
+}
