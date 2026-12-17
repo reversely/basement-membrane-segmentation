@@ -62,6 +62,7 @@ export class Viewer {
     canvas.onwheel = event => {
       event.preventDefault()
       events.activate()
+      if (!event.ctrlKey && events.step) return events.step(Math.sign(event.deltaY))
       this.zoom(view.zoom * Math.exp(-event.deltaY * .002), event.offsetX, event.offsetY)
     }
     canvas.onpointerdown = event => {
@@ -170,9 +171,10 @@ export class Viewer {
     ctx.save()
     ctx.imageSmoothingEnabled = z*dpr < 1
     if (!this.raw) ctx.filter = `brightness(${v.brightness}) contrast(${v.contrast})`
-    const overview = get('array', r.levels, 0, 0)
+    const overview = this.hidePixels ? null : get('array', r.levels, 0, 0)
     if (overview) ctx.drawImage(overview, left, top, r.width*z, r.height*z)
     for (const layer of this.overlay && r.drawing ? ['array', 'drawing'] : ['array']) {
+      if (layer === 'array' && this.hidePixels) continue
       if (layer === 'drawing') {
         ctx.filter = 'none'
         ctx.globalAlpha = .7
@@ -192,7 +194,8 @@ export class Viewer {
     ctx.restore()
     this.release(visible)
     canvas.nextElementSibling.textContent = [...visible].some(url => failed.has(url))
-      ? 'Missing tiles · Reload to retry' : !overview ? 'Loading…' : ''
+      ? 'Missing tiles · Reload to retry' : !this.hidePixels && !overview ? 'Loading…' : ''
+    if (!this.raw) this.events.paint?.(ctx, left, top, z)
     const line = this.preview || v.line
     if (line && !this.raw) {
       const [x, y, u, t] = line.map((value, index) => (index%2 ? top : left) + (value+.5)*z)

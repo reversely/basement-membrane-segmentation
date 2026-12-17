@@ -4,6 +4,7 @@ import sqlite3
 from contextlib import contextmanager
 from datetime import datetime, timezone
 
+from . import legacy
 from .images import checked_line, digest
 
 
@@ -26,6 +27,9 @@ def initialize(root):
     root.mkdir(parents=True, exist_ok=True)
     with database(root) as db:
         db.executescript("""
+            CREATE TABLE IF NOT EXISTS legacy_archive (
+                id TEXT PRIMARY KEY, collection TEXT, kind TEXT, original TEXT
+            );
             PRAGMA journal_mode=WAL;
             CREATE TABLE IF NOT EXISTS collections (
                 id TEXT PRIMARY KEY, manifest TEXT NOT NULL
@@ -43,6 +47,7 @@ def initialize(root):
                 PRIMARY KEY(collection,client)
             );
         """)
+        legacy.migrate(db)
 
 
 def register(root, manifest):
@@ -66,22 +71,24 @@ def validate(manifest, state):
     fields = [r for r in records if records[r]["kind"] != "SBF-SEM"]
     planes = [r for r in records if r not in fields]
     pair = state["pair"]
-    if (not isinstance(pair, list) or len(pair) != min(2, len(fields)) or
-            len(set(pair)) != len(pair) or any(r not in fields for r in pair)):
+    if state.get("version") != 3 or "question" in state:
+        raise ValueError("Reload the workspace before saving.")
+    if (not isinstance(pair, list) or len(pair) > 2 or len(set(pair)) != len(pair)
+            or any(r not in fields for r in pair)):
         raise ValueError("Select distinct fields in this collection.")
-    if state["plane"] not in (planes or [None]) or state["active"] not in pair + planes:
+    selected = pair + ([state["plane"]] if state["plane"] else [])
+    if state["plane"] not in planes + [None] or state["active"] not in selected + [None]:
         raise ValueError("Invalid acquisition.")
-    if state["active"] in planes and state["active"] != state["plane"]:
-        raise ValueError("Active plane differs from the displayed plane.")
-    if (not isinstance(state["question"], str) or not state["question"].strip()
-            or len(state["question"]) > 200 or not isinstance(state["notes"], str)
-            or len(state["notes"]) > 4000):
-        raise ValueError("Check question and notes.")
+    for field, limit in (("authored", 200), ("notes", 4000)):
+        if not isinstance(state.get(field, ""), str) or len(state.get(field, "")) > limit:
+            raise ValueError("Check notes.")
     if (not isinstance(state["views"], dict) or type(state["overlay"]) is not bool or
-            any(name not in state["views"] for name in pair + ([state["plane"]] if planes else []))):
+            any(name not in state["views"] for name in selected)):
         raise ValueError("Invalid viewport.")
     for name, view in state["views"].items():
         record = records[name]
+        if "example" in view:
+            raise ValueError("Obsolete draft.")
         if "line" in view:
             line = checked_line(record, view["line"])
             if max(abs(line[0]-line[2]), abs(line[1]-line[3])) > 65535:
@@ -92,6 +99,14 @@ def validate(manifest, state):
             value = view[prop]
             if type(value) not in (float, int) or not low <= value <= high:
                 raise ValueError("Invalid viewport limits.")
+
+
+def latest_revision(db, key):
+    # Never reuse an archived URL for a different researcher's work.
+    return db.execute("""SELECT coalesce(max(n),0) FROM (
+        SELECT revision n FROM revisions WHERE collection=?
+        UNION ALL SELECT json_extract(original,'$.revision') FROM legacy_archive
+        WHERE collection=? AND kind='revisions')""", (key, key)).fetchone()[0]
 
 
 def commit(root, key, payload):
@@ -107,8 +122,7 @@ def commit(root, key, payload):
             if prior["state"] != state or prior["collection"] != key:
                 raise ValueError("Request ID already used.")
             return prior["revision"]
-        latest = db.execute("SELECT coalesce(max(revision),0) FROM revisions WHERE collection=?",
-                            (key,)).fetchone()[0]
+        latest = latest_revision(db, key)
         if base != latest:
             raise FileExistsError("A newer revision exists. Review history before saving.")
         db.execute("INSERT INTO revisions VALUES (?,?,?,?,?)",

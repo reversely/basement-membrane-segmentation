@@ -4,14 +4,21 @@ import json
 from flask import Flask, abort, jsonify, request, send_from_directory
 from werkzeug.exceptions import HTTPException
 
-from . import images, store
+from . import images, legacy, store
 from .nomad_data import PROJECT
+from .join_api import register_join
+from .surfaces import surface
 
 
 def create_app(root):
-    store.initialize(root)
     app = Flask(__name__, static_folder="web", static_url_path="/assets")
     app.config.update(MAX_CONTENT_LENGTH=256*1024**2, MAX_FORM_PARTS=110)
+
+    register_join(app, root)
+
+    @app.get("/api/<key>/join/surface/<identifier>")
+    def geometry(key, identifier):
+        return jsonify(surface(root, key, identifier))
 
     @app.before_request
     def check_request():
@@ -21,7 +28,8 @@ def create_app(root):
 
     @app.after_request
     def headers(response):
-        response.headers.setdefault("Cache-Control", "no-store")
+        if response.mimetype != "image/png":
+            response.headers["Cache-Control"] = "no-store"
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Content-Security-Policy"] = (
             "default-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; object-src 'none'")
@@ -92,14 +100,28 @@ def create_app(root):
     def snapshot(key):
         manifest = store.catalog(root, key)
         with store.database(root) as db:
-            rows = db.execute("SELECT revision,created,json_extract(state,'$.question') AS question "
+            rows = db.execute("SELECT revision,created,json_extract(state,'$.authored') AS authored "
                               "FROM revisions WHERE collection=? ORDER BY revision DESC", (key,))
             history = [dict(row) for row in rows]
             draft = db.execute("SELECT * FROM drafts WHERE collection=? AND client=?",
                                (key, request.args.get("client"))).fetchone()
-            return jsonify(manifest=manifest, history=history, draft=(
+            return jsonify(manifest=manifest, history=history, base=store.latest_revision(db, key), draft=(
                 dict(state=json.loads(draft["state"]), stamp=draft["stamp"], base=draft["base"])
                 if draft else None))
+
+    @app.post("/api/<key>/upgrade")
+    def upgrade(key):
+        manifest = store.catalog(root, key)
+        payload = request.get_json()
+        try:
+            clean = legacy.convert(manifest, payload["state"])
+            if clean:
+                store.validate(manifest, clean)
+        except (KeyError, TypeError, AttributeError, ValueError):
+            clean = None
+        with store.database(root) as db:
+            legacy.archive(db, key, "browser", payload)
+        return jsonify(state=clean)
 
     def record(key, name):
         for item in store.catalog(root, key)["records"]:

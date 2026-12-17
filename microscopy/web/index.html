@@ -20,17 +20,31 @@
 <div id="message" role="status" hidden></div>
 <main hidden>
   <section class="heading">
-    <div class="title">
-      <label for="question">Investigation</label>
-      <div><input id="question" maxlength="200" aria-label="Investigation question"><button id="edit" data-i="edit" title="Edit question"></button></div>
+    <div id="modes" class="cluster">
+      <button id="collection" data-i="columns">Collection</button>
+      <button id="tem">TEM</button>
+      <button id="serial">SBF-SEM</button>
+      <button id="virtual" data-i="layers">Virtual sectioning</button>
     </div>
     <div class="actions">
-      <span id="status" aria-live="polite"></span>
-      <button id="notes" data-i="note" title="Investigation notes"></button>
-      <button id="export" data-i="download" title="Export saved revision"></button>
-      <button class="primary" id="save" data-i="save">Save revision</button>
+      <span id="object"></span>
+      <button id="execution" data-i="clock"></button>
+      <button id="commission" class="primary">Run morphology analysis</button>
     </div>
   </section>
+  <section id="library"></section>
+  <section id="bench" hidden></section>
+  <section id="nativeView" hidden>
+  <div class="row" id="objects"></div>
+  <div class="row" id="viewActions">
+    <button id="relation" data-i="link">Compare magnifications</button>
+    <div class="actions">
+      <span id="status" aria-live="polite"></span>
+      <button id="notes" data-i="note" title="Notes"></button>
+      <button id="export" data-i="download" title="Export saved revision"></button>
+      <button id="save" data-i="save">Save revision</button>
+    </div>
+  </div>
   <div class="tools">
     <div class="cluster" id="layouts">
       <button data-mode="all" data-i="columns">Compare</button>
@@ -55,9 +69,9 @@
     </div>
   </div>
   <div id="tabs"></div>
-  <section id="viewers" aria-label="Acquisitions"></section>
+  <div id="split"><section id="viewers" aria-label="Acquisitions"></section><aside id="inspector" hidden></aside></div>
   <div class="info">
-    <button data-i="link" id="relation"></button>
+    <span id="calibration"></span>
     <span id="instruction">Drag to pan · Scroll to zoom</span>
   </div>
   <div class="lower">
@@ -79,8 +93,9 @@
       <div class="row foot"><span id="profileInfo"></span><span id="length"></span></div>
     </section>
   </div>
+  </section>
 </main>
-<section id="empty" hidden><h1>Open a microscopy collection</h1><p>Import calibrated fields or a serial stack to begin.</p><button class="primary" id="start">Import images</button></section>
+<section id="empty" hidden><h1>Open a microscopy collection</h1><p>0 acquisitions · Import calibrated images or a serial stack.</p><button class="primary" id="start">Import images</button></section>
 <dialog id="panel">
   <div class="row"><h2 id="panelTitle"></h2><button id="close" title="Close" data-i="x"></button></div>
   <div id="content"></div>

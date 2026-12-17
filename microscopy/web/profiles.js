@@ -7,11 +7,11 @@ let currentKey
 const canvas = $('graph')
 const context = canvas.getContext('2d')
 
-export async function profiles(key, sources, preview) {
+export async function profiles(key, sources) {
   const version = ++generation
   currentKey = key
   curves = []
-  render(preview)
+  render()
   if (sources.some(s => s.view.line)) $('profileInfo').textContent = 'Sampling native pixels…'
   try {
     const results = await Promise.all(sources.filter(s => s.view.line).map(async source => {
@@ -22,13 +22,13 @@ export async function profiles(key, sources, preview) {
     }))
     if (version !== generation) return
     curves = results
-    render(preview)
+    render()
   } catch (error) {
     if (version === generation) notify(error.message)
   }
 }
 
-function render(preview) {
+function render() {
   $('legend').replaceChildren()
   for (const curve of curves) el('span', curve.name, $('legend')).style.color = curve.color
   $('profileInfo').textContent = !curves.length ? 'Drag a profile across an image' :

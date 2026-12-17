@@ -1,5 +1,7 @@
 import {$, api, el, icon, metadata, notify, panel, tones, upload} from './ui.js'
 import {Viewer, viewport, tileUrl} from './viewer.js'
+import {Workbench, results, button, selection, describe} from './workbench.js'
+import {inspectNative} from './native.js'
 import {profiles} from './profiles.js'
 
 const params = new URLSearchParams(location.search)
@@ -9,23 +11,21 @@ let key, manifest, records, fields, planes, state, base, revision, draftKey
 let viewers = [], undo = [], drawing = false, single = false, dirty = false
 let draftTimer, stamp = 0, saving = false
 const active = () => viewers.find(v => v.record.name === state.active)
-const names = () => [...state.pair, ...(state.plane ? [state.plane] : [])]
+const names = () => state.environment === 'serial' ? [state.plane] : state.pair
 const pitch = r => r.pitch.map(n => +n.toFixed(4)).filter((v,i,a) => !i || v !== a[0]).join(' × ')+' nm/px'
 const url = path => '/api/'+key+path
 const snapshot = () => api(url('?client='+client))
 const pressed = (node, value) => node.setAttribute('aria-pressed',String(value))
 
+let bench, job = {}, latest = {}, poll, cleanup, runs = []
+const result = () => results(job)
+const current = () => state.environment
+const context = () => ({key, job, state, records, changed, navigate, commission, planes, fields,
+                         viewers, bench, latest, selectObject, showRun, client})
+
 function initial() {
-  const lung = manifest.origin.startsWith('https://nomad.')
-  const pair = lung ? ['T11','T17'] : fields.slice(0,2)
-  const plane = lung ? '0028' : planes[0] || null
-  const views = {}
-  if (lung) {
-    views.T11 = {...viewport(records.T11), line:[1468,781,1632,945], example:true}
-    views.T17 = {...viewport(records.T17), line:[406,764,674,1032], example:true}
-  }
-  return {pair, plane, active:pair[0] || plane, views, overlay:false, notes:'',
-          question:lung ? 'Does apparent widening persist across views?' : 'Inspect '+manifest.title}
+  return {version:3, pair:[], plane:null, active:null, views:{}, overlay:false, notes:'',
+          environment:'collection'}
 }
 
 function status(text) {
@@ -35,9 +35,10 @@ function status(text) {
 }
 
 function changed() {
+  updateURL()
   dirty = true
   stamp = Math.max(Date.now(), stamp+1)
-  const payload = {base, state, client, stamp}
+  const payload = {base, state:structuredClone(state), client, stamp}
   localStorage.setItem(draftKey, JSON.stringify(payload))
   status('Local draft')
   clearTimeout(draftTimer)
@@ -54,7 +55,6 @@ function changed() {
 
 async function save() {
   if (saving) return
-  if (!state.question.trim()) return notify('Enter an investigation question.')
   saving = true
   clearTimeout(draftTimer)
   const submitted = stamp = Math.max(Date.now(),stamp+1)
@@ -68,10 +68,11 @@ async function save() {
     const response = await api(url('/save'), payload)
     base = revision = response.revision
     localStorage.removeItem(pendingKey)
-    history.replaceState({},'', '/?collection='+key)
+    updateURL()
     if (submitted === stamp) {
       dirty = false
       localStorage.removeItem(draftKey)
+      localStorage.setItem(draftKey+'.saved',String(revision))
       status()
     } else changed()
   } catch (error) {
@@ -80,9 +81,9 @@ async function save() {
       const body = panel('Revision conflict')
       el('p','Another client saved a newer version. Your edits are still here.',body)
       el('button','Review saved versions',body).onclick = historyPanel
-      const latest = (await snapshot()).history[0]
-      el('button','Save both · append after r'+latest.revision,body).onclick = () => {
-        base = latest.revision
+      const latest = await snapshot()
+      el('button','Save both · append after r'+latest.base,body).onclick = () => {
+        base = latest.base
         $('panel').close()
         save()
       }
@@ -97,7 +98,7 @@ async function historyPanel() {
   for (const item of data.history) {
     const row = el('details','',body)
     el('summary','r'+item.revision+' · '+new Date(item.created).toLocaleString(),row)
-    el('p',item.question,row)
+    if (item.authored) el('p',item.authored,row)
     const link = el('a','Open saved view',row)
     link.href = '/?collection='+key+'&revision='+item.revision
     el('button','Export JSON',row).onclick = () => location.assign(url('/revision/'+item.revision+'?export'))
@@ -112,6 +113,7 @@ function controls() {
     viewer.canvas.closest('.pane').classList.toggle('active',viewer === selected)
     viewer.canvas.classList.toggle('draw',drawing)
     viewer.raw = state.raw
+    viewer.hidePixels = !state.raw && state.layers?.pixels === false
     viewer.overlay = state.overlay && !state.raw
     viewer.canvas.closest('.pane').querySelector('footer span').textContent =
       viewer.record.width+' × '+viewer.record.height+' px'+
@@ -133,15 +135,14 @@ function controls() {
 }
 
 function refreshProfiles() {
-  profiles(key,viewers, viewers.some(v => v.view.example))
+  profiles(key,viewers)
 }
 
 function setLine(name, line, remember = true) {
   const view = state.views[name]
-  if (remember) undo.push({name,line:view.line,example:view.example})
+  if (remember) undo.push({name,line:view.line})
   if (line) view.line = line
   else delete view.line
-  delete view.example
   changed()
   refreshProfiles()
 }
@@ -149,16 +150,30 @@ function setLine(name, line, remember = true) {
 function activate(name) {
   if (state.active === name) return
   state.active = name
+  if (state.interval && !result().targets.some(t=>t.id===state.interval && t.field===name)) state.interval=null
   if (single || mobile.matches) layout()
+  else {
+    cleanup?.()
+    cleanup=inspectNative(context())
+    $('object').textContent=name
+  }
   changed()
 }
 
 function choose(old, name) {
   if (planes.includes(name)) {
     const prior = state.views[state.plane]
-    if (!state.views[name] && prior) {
+    const source = result().sources.find(r => r.id === state.patch)
+    const face = id => source?.faces.find(f => f.name === id)
+    if (prior && (!state.views[name] || state.track)) {
       const {x,y,zoom,contrast,brightness,initialized} = prior
-      state.views[name] = {x,y,zoom,contrast,brightness,initialized}
+      const from = face(state.plane), to = face(name)
+      const view = state.views[name] ||= {}
+      Object.assign(view,{x,y,zoom,contrast,brightness,initialized})
+      if (from && to && state.track) {
+        view.x = Math.max(0,Math.min(records[name].width,x+from.shift[0]-to.shift[0]))
+        view.y = Math.max(0,Math.min(records[name].height,y+from.shift[1]-to.shift[1]))
+      }
     }
     state.plane = name
   } else {
@@ -168,6 +183,7 @@ function choose(old, name) {
     state.pair[index] = name
   }
   state.active = name
+  if (!planes.includes(name)) state.interval = null
   layout()
   changed()
 }
@@ -213,7 +229,7 @@ function pane(name, index) {
   const position = el('span',serial ? 'Independent stack' : 'Acquired', footer)
   const view = state.views[name] ||= viewport(r)
   const viewer = new Viewer(canvas,key,r,view,tone,{
-    activate:() => activate(name), expand:() => expand(name), changed,
+    step:serial ? step : null, activate:() => activate(name), expand:() => expand(name), changed,
     coordinate:(x,y) => position.textContent = x>=0 && y>=0 && x<r.width && y<r.height ? `x ${x}  y ${y}` : 'Outside',
     profile:line => setLine(name,line)
   })
@@ -224,8 +240,134 @@ function pane(name, index) {
   return viewer
 }
 
+function updateURL() {
+  const q = new URLSearchParams({collection:key})
+  if (state.batch) q.set('batch',state.batch)
+  const mode = current()
+  if (mode !== 'collection') q.set('view',mode)
+  if (mode === 'virtual') {
+    if (state.cut?.trial) q.set('trial',state.cut.trial)
+    else if (state.cut?.source) q.set('source',state.cut.source)
+    else if (state.cut?.target) q.set('target',state.cut.target)
+  } else if (mode !== 'collection' && state.active) {
+    q.set('field',state.active)
+    const id = mode === 'serial' ? state.patch : state.interval
+    if (id) q.set('observation',id)
+  }
+  history.replaceState({},'', '/?'+q)
+}
+
+function navigate(mode, name, id) {
+  if (name && !records[name]) return unavailable('Acquisition unavailable')
+  if (mode === 'serial' && name) {
+    state.plane = name
+    if (id) state.patch = id
+  }
+  if (mode === 'tem' && name) {
+    state.pair = [name]
+    state.interval = id || null
+  }
+  state.environment = mode
+  state.active = mode === 'serial' ? state.plane : mode === 'tem' ? state.pair[0] || null : null
+  if (id && name) centreObject(id,name)
+  layout()
+  changed()
+}
+
+function centreObject(id,name) {
+  const obj = [...result().sources,...result().targets].find(r => r.id === id)
+  const frame = obj?.faces?.find(f => f.name === name)?.frame || obj?.frame
+  if (!frame) return
+  const r = records[name]
+  const view = state.views[name] ||= viewport(r)
+  Object.assign(view,{x:frame[0][2]+.5,y:frame[1][2]+.5,zoom:Math.min(32,r.pitch[0]*.55),initialized:true})
+}
+
+function selectObject(obj, face) {
+  if (obj.faces) navigate('serial',face || obj.faces.find(f => f.z === 0)?.name, obj.id)
+  else navigate('tem',obj.field,obj.id)
+}
+
+function unavailable(message) {
+  state.environment = 'collection'
+  state.active = null
+  layout()
+  const notice = el('div',message+' · ', $('library'))
+  notice.className = 'error'
+  button(notice,'Back to collection',() => {
+    state.cut = null
+    state.interval = state.patch = null
+    navigate('collection')
+  })
+  $('library').prepend(notice)
+}
+
+function showLibrary(mode) {
+  const body = $('library')
+  body.replaceChildren()
+  const {targets,sources,summaries} = result()
+  if (mode === 'collection' && job.id) {
+    const row = el('div','',body)
+    row.className = 'row'
+    el('h2','Morphology',row)
+    el('span',targets.length+' intervals · '+sources.length+' patches · '+summaries.length+' searches',row)
+    button(row,'Run details',showRun)
+    if (job.state==='completed' && targets.length) button(row,'Profile groups',discovery)
+    if (latest.id && latest.id !== job.id) button(row,'Open latest run',()=>switchRun(latest.id))
+    if (summaries.length) {
+      const tray = el('div','',body)
+      tray.className = 'results'
+      const ordered = result().review_order?.map(id=>summaries.find(s=>s.search===id)) || summaries
+      for (const s of ordered) {
+        const t = targets.find(r=>r.id===s.target)
+        const item = button(tray,s.name,()=>bench.selectTarget(t.id))
+        item.title = s.search
+        el('small',s.eligible+' eligible'+(s.positions?' · review '+s.positions.TEM+' → '+s.positions.refined:''),item)
+      }
+    }
+    if (job.state === 'failed') el('p',job.stage,body).className = 'error'
+    if (job.state === 'completed' && !summaries.length) el('p','No comparisons · Inspect exclusions in Run details.',body)
+  }
+  for (const kind of new Set(manifest.records.map(r=>r.kind))) {
+    const group = kind === 'SBF-SEM' ? 'serial' : 'tem'
+    if (mode !== 'collection' && mode !== group) continue
+    const items = manifest.records.filter(r=>r.kind===kind)
+    el('h2',kind+'  ·  '+items.length,body)
+    const grid = el('div','',body)
+    grid.className = 'gallery'
+    for (const r of items) {
+      const cell = button(grid,'',()=>navigate(group,r.name))
+      const img = el('img','',cell)
+      img.src = tileUrl(key,r)
+      img.alt = r.source
+      img.loading = 'lazy'
+      el('strong',r.name,cell)
+      el('span',pitch(r),cell)
+      const linked = group === 'serial' ? sources.filter(s=>s.faces.some(f=>f.name===r.name && f.supported)) :
+        targets.filter(t=>t.field===r.name)
+      el('small',r.source,cell)
+      if (linked.length) el('small',linked.length+(group==='serial'?' tracked patches':' intervals'),cell)
+      if (state.views[r.name]?.line) el('small','Saved profile',cell)
+    }
+  }
+  if (!body.children.length) el('p','No acquisitions in this modality.',body)
+}
+
 function layout() {
+  cleanup?.()
+  cleanup = null
   viewers.forEach(v => v.destroy())
+  viewers = []
+  bench?.detach()
+  bench.ctx = context()
+  const mode = current()
+  for (const b of $('modes').children) pressed(b,b.id === mode)
+  $('object').textContent = state.active || ''
+  $('library').hidden = mode === 'virtual' || !!state.active
+  $('nativeView').hidden = !state.active
+  $('bench').hidden = mode !== 'virtual'
+  if (mode === 'virtual') return bench.open(context())
+  if (!state.active) return showLibrary(mode)
   $('tabs').replaceChildren()
   $('viewers').replaceChildren()
   $('viewers').classList.toggle('single',single || names().length === 1)
@@ -234,18 +376,13 @@ function layout() {
     const {view, canvas, record} = viewer
     if (!canvas.clientWidth || view.initialized) continue
     viewer.fit(true)
-    if (view.example) {
-      view.zoom *= 1.34
-      view.x = record.name === 'T11' ? 1330 : 795
-      view.y = record.name === 'T11' ? 920 : 930
-    }
     view.initialized = true
   }
   state.single = single
-  $('series').hidden = !planes.length
+  $('series').hidden = current() !== 'serial'
   $('layouts').hidden = names().length === 1
   $('strip').replaceChildren()
-  if (planes.length) {
+  if (current() === 'serial') {
     for (const name of planes) {
       const btn = el('button','',$('strip'))
       const img = el('img','',btn)
@@ -262,12 +399,12 @@ function layout() {
     $('next').disabled = i === planes.length-1
     $('serialCount').textContent = (i+1)+' of '+planes.length
     $('spacing').textContent = 'Raw planes · '+pitch(records[state.plane])
-    $('depth').textContent = manifest.step_nm ? 'Step '+manifest.step_nm+' nm · supplied' : 'Z step unverified'
+    $('depth').textContent = manifest.step_nm ? 'Depth '+(i*manifest.step_nm)+' nm from first · supplied' : 'Z step unverified'
   }
-  const pair = state.pair.join(' ↔ ')
-  $('relation').lastChild.textContent = pair === 'T11 ↔ T17' && manifest.origin.startsWith('https:')
-    ? 'T11 ↔ T17 · Candidate overlap · SBF-SEM unpaired'
-    : repeat() ? pair+' · Repeat translation' : 'Independent views · No spatial link'
+  $('relation').hidden = current() === 'serial'
+  $('calibration').textContent = current() === 'serial' ? 'Wheel to step · Ctrl + wheel to zoom' :
+    repeat() ? 'Repeat translation available' : pitch(records[state.active])
+  cleanup = inspectNative(context())
   controls()
   refreshProfiles()
 }
@@ -296,14 +433,13 @@ function validation() {
   }
   if (planes.length) el('p',manifest.depth_note+' · Serial planes shown in file order, without drift correction.',body)
   if (manifest.origin.startsWith('https:')) {
-    el('p','T11 and T17 share a candidate footprint. Local edge correspondence is unverified. TEM and SBF-SEM have no established spatial mapping.',body)
     const link = el('a','NOMAD release',body)
     link.href = manifest.origin+'README.md'
     link.target = '_blank'
   }
   el('p','Profile distances use pixel centres and both axis pitches. Samples use nearest native pixels. A sampling line measures its own span. Anatomical edges require independent review.',body)
   el('p','Drawings are separate reference layers. Display settings affect the preview only. 16-bit previews show the high byte.',body)
-  for (const name of new Set([state.active,...names(),...Object.keys(records)])) {
+  for (const name of new Set([state.active,...Object.keys(records)].filter(Boolean))) {
     const r = records[name]
     const row = el('details','',body)
     row.open = name === state.active
@@ -318,26 +454,7 @@ function validation() {
 function relationship() {
   const body = panel('View correspondence')
   const match = repeat()
-  if (manifest.origin.startsWith('https:') && state.pair.includes('T11') && state.pair.includes('T17')) {
-    el('h3','Estimated T17 footprint on T11',body)
-    const field = records.T11
-    const ratio = records.T17.pitch[0] / field.pitch[0]
-    // Exploratory raw-image correlation of the pinned lung fields, in T11 pixels.
-    const left = 1220, top = 312
-    const width = records.T17.width * ratio
-    const fraction = (field.width-left) / width
-    const figure = el('div','',body)
-    figure.className = 'footprint'
-    const img = el('img','',figure)
-    img.alt = 'Raw T11 with the approximate common area outlined'
-    img.src = tileUrl(key,field)
-    const outline = el('span','T17',figure)
-    Object.assign(outline.style,{left:left/field.width*100+'%', top:top/field.height*100+'%',
-      height:width/field.height*100+'%'})
-    el('p','About '+Math.round(100*fraction)+'% of T17 falls inside T11 under a rough scale and translation fit. Local boundary agreement is unverified. Linked navigation is disabled.',body)
-    metadata(body,{'T17 origin':'x 1220, y 312 in T11 pixels','Scale':ratio.toFixed(5),
-      'Method':'Exploratory correlation of band-pass filtered raw images'})
-  } else if (match) {
+  if (match) {
     const from = records[match.source], to = records[match.target]
     const view = state.views[from.name]
     const x = view.x + match.add_col_px, y = view.y + match.add_row_px
@@ -355,6 +472,15 @@ function relationship() {
     }
   } else {
     el('p','The displayed views have independent native coordinates. A missing registration prevents linked navigation.',body)
+  }
+  const other = selection(body,'Compare field',fields.filter(n => n !== state.active).map(id => ({id,name:id+' · '+pitch(records[id])})),null,'Choose an acquisition')
+  other.onchange = () => {
+    if (!other.value) return
+    state.pair = [state.active, other.value]
+    single = false
+    layout()
+    changed()
+    $('panel').close()
   }
   if (manifest.repeats.length) {
     el('h3','Open a same-scale repeat',body)
@@ -398,6 +524,7 @@ function display() {
 }
 
 function step(delta) {
+  if (current() !== 'serial' || !state.plane) return
   const name = planes[planes.indexOf(state.plane)+delta]
   if (name) choose(state.plane,name)
 }
@@ -409,10 +536,9 @@ $('relation').onclick = relationship
 $('history').onclick = historyPanel
 $('import').onclick = $('start').onclick = upload
 $('display').onclick = display
-$('edit').onclick = () => $('question').select()
-$('question').oninput = event => { state.question = event.target.value; changed() }
 $('notes').onclick = () => {
-  const body = panel('Investigation notes')
+  const body = panel('Notes')
+  if (state.authored) el('p',state.authored,body)
   const area = el('textarea','',body)
   Object.assign(area,{value:state.notes,rows:9,maxLength:4000,placeholder:'Record observations and unresolved questions'})
   area.oninput = () => { state.notes = area.value; changed() }
@@ -446,64 +572,230 @@ $('clear').onclick = () => setLine(state.active,null)
 $('undo').onclick = () => {
   const item = undo.pop()
   setLine(item.name,item.line,false)
-  if (item.example) {
-    state.views[item.name].example = true
-    changed()
-    refreshProfiles()
-  }
+
 }
 for (const button of $('layouts').children) button.onclick = () => {
   single = button.dataset.mode === 'single'
   layout()
   changed()
 }
-mobile.onchange = () => { if (state) layout() }
+mobile.onchange = () => { if (viewers.length) layout() }
 window.addEventListener('keydown', event => {
-  if (!state || $('panel').open || event.ctrlKey || event.metaKey || event.altKey ||
+  if (!state || !viewers.length || $('panel').open || event.ctrlKey || event.metaKey || event.altKey ||
       event.target.matches('input,textarea,select')) return
   const id = {ArrowLeft:'prev',ArrowRight:'next',v:'pan',l:'line',d:'drawing',r:'raw',f:'fit','+':'in','-':'out'}[event.key]
   if (id) { event.preventDefault(); $(id).click() }
 })
 
+const jobURL = id => url('/join'+(id ? '?batch='+encodeURIComponent(id) : ''))
+const busy = j => ['queued','running','pausing','paused'].includes(j.state)
+function progress() {
+  clearTimeout(poll)
+  $('execution').textContent = latest.id ? latest.state+' · '+latest.stage : 'Run history'
+  $('execution').title = $('execution').textContent
+  $('commission').disabled = busy(latest)
+  if (busy(latest)) poll = setTimeout(refresh,2200)
+}
+
+async function refresh() {
+  try {
+    const data = await api(jobURL())
+    latest = data
+    if (!job.id || job.id === data.id) {
+      job = data
+      if (!$('library').hidden) {
+        const y = window.scrollY
+        showLibrary(current())
+        window.scrollTo(0,y)
+      }
+      if (current() === 'virtual') bench.progress(job)
+    }
+    progress()
+    if ($('panel').open && $('runEvents')) showRun()
+  } catch (e) {
+    $('execution').textContent = e.message
+    poll = setTimeout(refresh,5000)
+  }
+}
+
+async function switchRun(id) {
+  job = await api(jobURL(id))
+  Object.assign(state,{batch:job.id,cut:null,interval:null,patch:null})
+  $('panel').close()
+  navigate('collection')
+  await refresh()
+}
+
+async function commission(options={}) {
+  const body = panel(options.parent ? 'Recompute morphology' : 'Run morphology analysis')
+  if (options.edit) describe(body,'Contour revision',options.edit,true)
+  el('p',manifest.title+' · '+fields.length+' fields · '+planes.length+' serial sections',body)
+  const offline = el('label','Deterministic search only',body)
+  const check = el('input','',offline)
+  check.type='checkbox'
+  const command = crypto.randomUUID()
+  const error = el('p','',body)
+  const submit = button(body,options.parent ? 'Create revised run' : 'Run search',async()=>{
+    submit.disabled = true
+    try {
+      const data = await api(url('/join/submit'),{command,...options,...(check.checked?{agent:'offline'}:{})})
+      latest = await api(jobURL(data.id))
+      $('panel').close()
+      if (current()==='collection' || !job.id) {
+        job = latest
+        state.batch = job.id
+        changed()
+        layout()
+      }
+      progress()
+    } catch(e) { error.textContent=e.message; submit.disabled=false }
+  })
+  submit.className = 'primary'
+}
+
+async function discovery() {
+  const body=panel('Profile groups')
+  const data=await api(url('/join/discovery/'+job.id))
+  el('p',data.profiles+' widths · '+data.denominator+' pairs · '+data.groups.length+' groups',body)
+  el('p',data.method,body)
+  for (const [title,items] of [['Groups',data.groups],['Counterexamples',data.counterexamples]]) {
+    if (!items.length) continue
+    el('h3',title,body)
+    for (const item of items) {
+      const line=el('div','',body)
+      el('span','Δ '+Number(item.residual_nm.toFixed(2))+' nm · excursion Δ '+item.divergence_nm+' nm',line)
+      item.trials.forEach((id,i)=>{
+        const target=result().targets.find(t=>t.id===item.targets[i])
+        const source=result().sources.find(t=>t.id===item.sources[i])
+        button(line,target.name+' / '+source.name,()=>{ $('panel').close();bench.selectTrial(id) })
+      })
+    }
+  }
+}
+
+async function showRun() {
+  const body = panel('Run history')
+  const events = el('div','',body)
+  events.id = 'runEvents'
+  try {
+    runs = await api(url('/join/runs'))
+    if (!runs.length) el('p','No runs yet.',events)
+    for (const run of runs) {
+      const row = el('div','',events)
+      el('p',new Date(run.created*1000).toLocaleString()+' · '+run.state+' · '+run.stage,row)
+      button(row,'Open '+run.id.slice(0,8),()=>switchRun(run.id))
+      const actions = {running:['pause','cancel'],paused:['resume','cancel'],queued:['cancel'],failed:['resume']}
+      for (const action of actions[run.state] || []) button(row,action,async()=>{
+        await api(url('/join/control'),{batch:run.id,action})
+        await refresh()
+      })
+      el('a','Export ZIP',row).href=url('/join/export/'+run.id)
+    }
+    if (job.id) {
+      describe(events,'Protocol · '+job.id,job.plan)
+      for (const [name,label] of Object.entries({failures:'Exclusions',review:'Review order',simulation:'Simulation',usage:'Resources',groups:'Groups'})) {
+        if (result()[name]) describe(events,label,result()[name])
+      }
+    }
+  } catch(e) { el('p',e.message,events) }
+}
+
+async function upgrade(collection) {
+  for (const suffix of ['','.pending']) {
+    const old = 'nomad.draft.'+collection+suffix
+    if (!localStorage.getItem(old)) continue
+    const data = JSON.parse(localStorage.getItem(old))
+    const {state:clean} = await api('/api/'+collection+'/upgrade',data)
+    const next = 'microscopy.v3.'+collection+suffix
+    if (clean && !localStorage.getItem(next)) localStorage.setItem(next,JSON.stringify({...data,state:clean}))
+    localStorage.removeItem(old)
+  }
+}
+
 async function open() {
   const collections = await api('/api/collections')
   $('empty').hidden = !!collections.length
   $('history').disabled = $('validate').disabled = !collections.length
-  if (!collections.length) return
-  key = params.get('collection') || localStorage.nomadCollection || collections[0].id
-  if (!collections.some(c => c.id === key)) {
-    if (params.has('collection')) throw Error('Collection unavailable. Open the workspace home page to choose another collection.')
-    key = collections[0].id
+  localStorage.removeItem('nomadCollection')
+  if (!collections.length) {
+    if (params.has('collection')) notify('Collection unavailable')
+    return
   }
-  localStorage.nomadCollection = key
   for (const c of collections) $('collections').add(new Option(c.title,c.id))
-  $('collections').value = key
   $('collections').onchange = () => location.assign('/?collection='+$('collections').value)
+  key = params.get('collection') || localStorage.microscopyProject || collections[0].id
+  if (!collections.some(c => c.id === key)) {
+    $('collections').selectedIndex = -1
+    localStorage.removeItem('microscopyProject')
+    throw Error('Collection unavailable. Choose another collection.')
+  }
+  localStorage.microscopyProject = key
+  $('collections').value = key
+  for (const c of collections) await upgrade(c.id)
   const data = await snapshot()
   manifest = data.manifest
   records = Object.fromEntries(manifest.records.map(r => [r.name,r]))
   planes = manifest.records.filter(r => r.kind === 'SBF-SEM').map(r => r.name)
   fields = manifest.records.filter(r => r.kind !== 'SBF-SEM').map(r => r.name)
-  base = data.history[0]?.revision || 0
-  revision = Number(params.get('revision')) || base
-  draftKey = 'nomad.draft.'+key
+  base = data.base
+  draftKey = 'microscopy.v3.'+key
   const local = JSON.parse(localStorage.getItem(draftKey))
   const draft = local && (!data.draft || local.stamp >= data.draft.stamp) ? local : data.draft
-  if (draft && !params.has('revision')) {
-    state = draft.state
-    base = draft.base
-    stamp = draft.stamp
-    dirty = true
-  } else if (revision) {
-    state = (await api(url('/revision/'+revision))).state
-  } else state = initial()
-  single = Boolean(state.single)
-  $('question').value = state.question
-  $('relation').append(document.createTextNode(''))
-  $('empty').hidden = true
+  state = initial()
+  bench = new Workbench()
+  bench.navigate = navigate
   document.querySelector('main').hidden = false
-  layout()
-  status(dirty ? 'Draft restored' : '')
+  for (const b of $('modes').children) b.onclick = () => navigate(b.id)
+  $('commission').onclick = () => commission()
+  $('execution').onclick = showRun
+  try {
+    if (params.has('revision')) {
+      revision = Number(params.get('revision'))
+      state = (await api(url('/revision/'+revision))).state
+    } else if (draft) {
+      state = draft.state
+      base = draft.base
+      stamp = draft.stamp
+      dirty = true
+    }
+    else if (localStorage.getItem(draftKey+'.saved')) {
+      revision=Number(localStorage.getItem(draftKey+'.saved'))
+      state=(await api(url('/revision/'+revision))).state
+    }
+    if (state.version !== 3) throw Error('Obsolete view')
+    single = Boolean(state.single)
+    latest = await api(jobURL())
+    const batch = params.get('batch') || state.batch
+    job = !batch || latest.id === batch ? latest : await api(jobURL(batch))
+    state.batch = job.id
+    progress()
+    const mode = params.get('view')
+    if (mode && !['virtual','tem','serial'].includes(mode)) throw Error('Unknown view')
+    if (mode === 'virtual' || params.has('trial')) {
+      state.environment = 'virtual'
+      state.active = null
+      for (const prop of ['trial','source','target']) if (params.has(prop)) {
+        const id = params.get(prop)
+        if (state.cut?.[prop] !== id) state.cut = {[prop]:id}
+        break
+      }
+    } else if (params.has('field')) {
+      const name = params.get('field'), id = params.get('observation')
+      if (!records[name] || (id && ![...result().sources,...result().targets].some(o=>o.id===id &&
+        (o.field===name || o.faces?.some(f=>f.name===name))))) throw Error('Source unavailable')
+      if (state.active !== name || (id && ![state.patch,state.interval].includes(id))) {
+        return navigate(planes.includes(name)?'serial':'tem',name,id)
+      }
+    } else if (mode) return navigate(mode)
+    if (state.active && !records[state.active]) throw Error('Acquisition unavailable')
+    layout()
+    status(dirty ? 'Draft restored' : '')
+  } catch(e) {
+    job = latest
+    state = initial()
+    progress()
+    unavailable(e.message)
+  }
 }
 open().catch(error => {
   $('message').hidden = false
