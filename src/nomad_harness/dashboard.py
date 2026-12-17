@@ -297,6 +297,25 @@ def overlap_image(field, layer, preview=False):
     return png(rgb)
 
 
+def image_overview():
+    from .image_progress import trial_previews
+
+    record = research()
+    comparison = record['comparison']
+    fixed = {field: {key: value[key]['dice'] for key in ('parent','changed','delta')}
+             for field,value in comparison['fields'].items()}
+    available = (PROJECT/'.nomad'/comparison['run']/'objects').is_dir()
+    run = record['studies']['development']
+    _, maps = map_results(PROJECT/'.nomad'/run)
+    development = {}
+    for job in maps:
+        if job['action']!='overlap' or not (PROJECT/'.nomad'/run/'objects'/(job['artifact_hash']+'.npz')).is_file():
+            continue
+        for field,metrics in job['receipt']['fields'].items():
+            development[field] = dict(run=run,job=job['key'],search=job['search'],dice=metrics['dice'])
+    return dict(fixed=fixed,fixed_available=available,development=development,trials=trial_previews(PROJECT))
+
+
 def overview():
     """Read counts without moving source coordinates or sealed scores into the browser."""
     runs = []
@@ -453,6 +472,12 @@ class Handler(BaseHTTPRequestHandler):
             elif request.path == '/api/overlap':
                 q = parse_qs(request.query)
                 self.respond(overlap_image(q['field'][0], q['layer'][0], preview=q.get('preview')==['1']), 'image/png')
+            elif request.path == '/api/image-overview':
+                self.respond(json.dumps(image_overview()).encode(), 'application/json')
+            elif request.path == '/api/trial-image':
+                from .image_progress import trial_overlay
+                q = parse_qs(request.query)
+                self.respond(png(trial_overlay(PROJECT,q['trial'][0],q['field'][0],q.get('preview')==['1'])), 'image/png')
             elif request.path == '/api/journey':
                 self.respond(json.dumps(journey()).encode(), 'application/json')
             elif request.path == '/figure.jpg':

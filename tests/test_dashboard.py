@@ -33,6 +33,21 @@ def test_dashboard_rejects_path_traversal():
         dashboard.read_run('../config')
 
 
+def test_trial_preview_requires_published_validation_field():
+    from nomad_harness.image_progress import trial_overlay
+
+    project = dashboard.PROJECT
+    with pytest.raises(PermissionError):
+        trial_overlay(project,'missing-trial','T46',preview=True)
+    if not (project/'.nomad/trials/encoder-depth/ledger.sqlite').is_file() or not (
+        project/'docs/progress/experiments/encoder-depth/results.json'
+    ).is_file():
+        pytest.skip('Needs a published real development trial')
+    with pytest.raises(PermissionError):
+        trial_overlay(project,'encoder-depth','T28',preview=True)
+    assert trial_overlay(project,'encoder-depth','T46',preview=True).shape == (512,512,3)
+
+
 def test_real_frozen_comparisons_include_only_unsealed_development_images():
     if not (dashboard.PROJECT/'.nomad/inner01/grid-actions/T28/overlap/results.json').is_file():
         pytest.skip('Needs a completed real map comparison')

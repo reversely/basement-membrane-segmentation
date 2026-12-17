@@ -1,0 +1,123 @@
+"""Read-only previews for published development comparisons."""
+
+from contextlib import closing
+import json
+from pathlib import Path
+import re
+import sqlite3
+
+import numpy as np
+
+from .data import MARKED, study_field
+from .encoder import sha256
+from .valency import digest
+
+
+def read(path):
+    return json.loads(path.read_text(encoding='utf-8'))
+
+
+def release(project, name):
+    if not re.fullmatch(r'[a-z0-9-]{1,64}', name):
+        raise ValueError('Invalid comparison name')
+    published = project/'docs'/'progress'/'experiments'/name
+    root = project/'.nomad'/'trials'/name
+    if not (published/'results.json').is_file() or not (root/'ledger.sqlite').is_file():
+        raise PermissionError('Comparison images require a published local result')
+    registration = read(published/'registration.json')
+    record = read(published/'results.json')
+    identity = digest(registration)
+    if record['registration']!=identity or record['result_digest']!=digest(record['results']):
+        raise ValueError('Changed comparison release')
+    return root, registration['design'], record, identity
+
+
+def score_rows(root, identity):
+    with closing(sqlite3.connect((root/'ledger.sqlite').as_uri()+'?mode=ro', uri=True, timeout=.5)) as db:
+        if db.execute('SELECT state,manifest_hash FROM study').fetchone()!=('complete',identity):
+            raise PermissionError('Comparison is still sealed')
+        return db.execute("""
+            SELECT key,fold,method,attempt,artifact_hash,receipt FROM jobs
+            WHERE phase='predict' AND state='committed'
+        """).fetchall()
+
+
+def candidate_fields(design, record):
+    result = record['results']
+    candidate = result.get('candidate')
+    return {field: summary['metrics'][candidate]['whole']
+            for field,summary in result.get('fields',{}).items()
+            if field in MARKED and MARKED[field]['group']!=design.get('search')
+            and candidate in summary.get('metrics',{})}
+
+
+def trial_previews(project):
+    """Select the newest published local candidate for every inspectable field."""
+    previews = {}
+    for path in (project/'.nomad'/'trials').glob('*/ledger.sqlite'):
+        name = path.parent.name
+        if not (project/'docs'/'progress'/'experiments'/name/'results.json').is_file():
+            continue
+        try:
+            root, design, record, identity = release(project,name)
+            fields = candidate_fields(design,record)
+            if not fields:
+                continue
+            candidate = record['results']['candidate']
+            keys = {(fold,method) for _,fold,method,_,_,_ in score_rows(root,identity)}
+            completed = record['completed']
+            for field,metrics in fields.items():
+                if (MARKED[field]['group'],candidate+'-'+field) not in keys:
+                    continue
+                if field not in previews or completed > previews[field]['completed']:
+                    previews[field] = dict(trial=name,candidate=candidate,completed=completed,dice=metrics['dice'])
+        except (OSError, ValueError, KeyError, sqlite3.Error):
+            continue
+    return previews
+
+
+def trial_overlay(project, name, field, preview):
+    root, design, record, identity = release(project,name)
+    metrics = candidate_fields(design,record)
+    if field not in metrics:
+        raise PermissionError('Field is outside the published comparison')
+    candidate = record['results']['candidate']
+    fold = MARKED[field]['group']
+    matches = [row for row in score_rows(root,identity) if row[1:3]==(fold,candidate+'-'+field)]
+    if len(matches)!=1:
+        raise ValueError('Missing or ambiguous published prediction')
+    key,_,_,attempt,receipt_hash,payload = matches[0]
+    # Job identifiers come from the ledger. Check their components before resolving paths.
+    parts = key.split('/')
+    if (parts!=['predict',design['search'],fold,candidate+'-'+field,str(design['seed_offset'])]
+            or not isinstance(attempt,int) or attempt<1):
+        raise ValueError('Invalid prediction identity')
+    attempt_dir = root/'work'/Path(*parts)/str(attempt)
+    receipt_path = attempt_dir/'receipt.json'
+    receipt = json.loads(payload)
+    if (sha256(receipt_path)!=receipt_hash or read(receipt_path)!=receipt
+            or receipt['registration']!=identity or receipt['key']!=key):
+        raise ValueError('Changed prediction receipt')
+    score_path = attempt_dir/'artifacts'/'score.npy'
+    if sha256(score_path)!=receipt['products'].get('score.npy'):
+        raise ValueError('Changed prediction artifact')
+    if not re.fullmatch(r'[A-Za-z0-9_-]{1,64}',design['study']):
+        raise ValueError('Invalid comparison source run')
+    config = read(project/'.nomad'/design['study']/'config.json')
+    image, truth, _ = study_field(field,Path(config['data_root']))
+    score = np.load(score_path,allow_pickle=False)
+    threshold = record['results']['fields'][field]['thresholds'][candidate]
+    if score.shape!=truth.shape or not np.isfinite(threshold):
+        raise ValueError('Invalid comparison score map')
+    selected = score>=threshold
+    actual = (int(truth.sum()),int(selected.sum()),int((selected & truth).sum()))
+    if actual!=tuple(metrics[field][key] for key in ('painted','predicted','intersection')):
+        raise ValueError('Prediction differs from published measurement')
+    stride = max(1,(image.shape[0]+511)//512) if preview else 1
+    grid = np.s_[::stride,::stride]
+    truth, selected = truth[grid], selected[grid]
+    rgb = np.repeat(image[grid][...,None],3,axis=-1)
+    rgb[selected & truth] = [37,230,169]
+    rgb[~selected & truth] = [255,162,44]
+    rgb[selected & ~truth] = [234,85,138]
+    return rgb

@@ -19,8 +19,18 @@
   <section id="overview">
     <div class="dashboard-heading">
       <h1>AI-Powered Basement Membrane Segmentation and Quantification</h1>
-      <a href="/research?area=context&amp;thread=overlap#fields">Compare overlap masks</a>
     </div>
+    <section class="image-shelf" aria-labelledby="images-heading">
+      <div class="image-shelf-header">
+        <h2 id="images-heading">Image results</h2>
+        <div class="image-shelf-controls">
+          <label>Field <select id="imageField" aria-label="Preview field" disabled></select></label>
+          <a id="openOverlap" href="/research?area=context&amp;thread=overlap#fields">Compare overlap fields</a>
+        </div>
+      </div>
+      <p id="imageShelfStatus" role="status">Loading image results</p>
+      <div id="imagePreviews" class="image-previews" hidden></div>
+    </section>
     <section class="workboard" aria-labelledby="work-heading">
       <h2 id="work-heading">Activity and outputs</h2>
       <div class="work-filters" id="workFilters" role="group" aria-label="Filter activity">

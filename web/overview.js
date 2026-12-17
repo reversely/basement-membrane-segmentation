@@ -179,6 +179,70 @@ function stateLabel(state){
 const activeStates=new Set(['active','running','starting','analyzing']);
 const attentionStates=new Set(['blocked','failed','interrupted','unconfirmed','paused']);
 let work=[], previousWork='', view='recent', selectedOutput;
+let imageData, imageSignature='', lastImageCheck=0;
+
+function showImagePreviews(){
+  const field=$('imageField').value;
+  const fixed=imageData.fixed[field], development=imageData.development[field], trial=imageData.trials[field];
+  const overlap='/research?'+new URLSearchParams({area:'context',thread:'overlap',field})+'#fields';
+  const fixedImage=layer=>imageData.fixed_available?'/api/overlap?'+new URLSearchParams({field,layer,preview:'1'}):null;
+  const developmentImage=development?'/api/image?'+new URLSearchParams({
+    run:development.run,job:development.job,field,layer:'errors'
+  }):null;
+  const developmentLink=development?inspect(development.run)+'&'+new URLSearchParams({job:development.job,field})+'#inspection':null;
+  const trialImage=trial?'/api/trial-image?'+new URLSearchParams({trial:trial.trial,field}):null;
+  const panels=[
+    ['Original image','Field '+field,fixedImage('image'),overlap],
+    ['W+E · fixed','Dice '+percent(fixed.parent),fixedImage('original'),overlap],
+    ['Overlap · fixed','Dice '+percent(fixed.changed)+' · '+changes(fixed.delta),fixedImage('overlap'),overlap],
+    ['Overlap · development',development?'Dice '+percent(development.dice)+' · '+development.search+' sealed':'No image for this field',developmentImage,developmentLink],
+    ['Latest trial image',trial?trial.trial.replaceAll('-',' ')+' · '+trial.candidate+' · Dice '+percent(trial.dice):'No published image for this field',
+      trialImage?trialImage+'&preview=1':null,trialImage]
+  ];
+  $('openOverlap').href=overlap;
+  $('imagePreviews').replaceChildren(...panels.map(([title,summary,src,href])=>{
+    const panel=create('figure'), caption=create('figcaption'), image=create('img');
+    const placeholder=create('span','Image unavailable','preview-empty');
+    caption.append(create('strong',title),create('small',summary));
+    if(src){
+      image.alt=field+' '+title;
+      image.src=src;
+      const action=link('',href);
+      action.setAttribute('aria-label','Open '+field+' '+title.toLowerCase());
+      image.onerror=()=>action.replaceChildren(placeholder);
+      action.append(image);
+      panel.append(caption,action);
+    }else panel.append(caption,placeholder);
+    return panel;
+  }));
+}
+
+async function refreshImagePreviews(){
+  if(Date.now()-lastImageCheck<15000)return;
+  lastImageCheck=Date.now();
+  try{
+    const response=await fetch('/api/image-overview',{cache:'no-store'});
+    if(!response.ok)throw Error();
+    const next=await response.json();
+    const signature=JSON.stringify(next);
+    if(signature===imageSignature)return;
+    const fields=Object.keys(next.fixed);
+    if(!fields.length)throw Error();
+    const select=$('imageField');
+    const requested=select.value||new URLSearchParams(location.search).get('field');
+    select.replaceChildren(...fields.map(field=>option(field,field)));
+    select.value=fields.includes(requested)?requested:fields.reduce((loss,field)=>
+      next.fixed[field].delta<next.fixed[loss].delta?field:loss);
+    select.disabled=false;
+    imageData=next;
+    imageSignature=signature;
+    $('imageShelfStatus').hidden=true;
+    $('imagePreviews').hidden=false;
+    showImagePreviews();
+  }catch{
+    if(!imageData)$('imageShelfStatus').textContent='Image results are unavailable.';
+  }
+}
 
 function collectWork({runs,trials=[],trial_topics:trialTopics={},commands=[],comparison},agents){
   const rows=agents.map(agent=>({
@@ -306,6 +370,12 @@ async function openOutput(id,title){
 }
 
 if(!journal){
+  $('imageField').onchange=()=>{
+    const url=new URL(location.href);
+    url.searchParams.set('field',$('imageField').value);
+    history.replaceState({},'',url);
+    showImagePreviews();
+  };
   $('workFilters').onclick=event=>{
     const button=event.target.closest('button[data-view]');
     if(!button)return;
@@ -335,6 +405,7 @@ async function refresh(){
     if(journal)readJournal(data);
     else{
       $('agentUnavailable').hidden=activity.available;
+      refreshImagePreviews();
       const next=collectWork(data,activity.agents);
       const signature=JSON.stringify(next);
       if(signature!==previousWork){

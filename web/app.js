@@ -115,6 +115,10 @@ for(const group of Object.keys(groups)){const row=el('tr');row.append(el('th',gr
 const meanRow=el('tr');meanRow.append(el('th','Mean Dice'));for(const method of methods){const scores=values[method]||[];meanRow.append(el('td',scores.length===5?pct(scores.reduce((a,b)=>a+b,0)/5):'Pending'))}body.append(meanRow);table.append(body);wrap.append(el('h2','Segmentation quality'));const panel=el('div',undefined,'panel table-wrap');panel.append(table);wrap.append(panel,el('p','Fields count equally within each region; the five regions count equally in the mean.'));
 }
 function render(data){
+  const params=new URLSearchParams(location.search);
+  const field=params.get('field');
+  const linked=!current&&[...data.jobs,...data.maps].find(job=>
+    job.key===params.get('job')&&!job.sealed&&job.receipt?.fields[field]);
   if(JSON.stringify(data.regions)!==JSON.stringify(groups)){
     groups=data.regions;
     $('search').replaceChildren(...Object.keys(groups).map(g=>option(g,g)));
@@ -131,7 +135,18 @@ function render(data){
 $('stats').replaceChildren(stat(data.reproduction?'Predictions restored':'Fits committed',committed),stat('Workers active',active.length),stat(data.profile==='native-benchmark'?'Regions evaluated':'Searches locked',data.profile==='native-benchmark'?`${Object.keys(groups).filter(g=>(data.methods.length?data.methods:['L','W']).every(m=>data.jobs.some(j=>j.search===g&&j.method===m&&j.state==='committed'))).length} / 5`:`${data.decisions.length} / 5`),stat('Blocked jobs',blocked));$('worker-count').textContent=data.reproduction?'Saved models\u00a0\u00b7 '+data.reproduction:'Built-in backend';const workers=$('workers');workers.replaceChildren();if(!active.length)workers.append(el('div',data.state==='complete'?'All workers finished.':`No active worker. Run is ${data.state}.`,'empty'));for(const job of active){const row=el('div',undefined,'worker'),content=el('div');content.append(el('strong',`${job.method} / ${phaseNames[job.phase]}`),el('small',`Search ${job.search}, held-out ${job.fold}, attempt ${job.attempt}`));row.append(el('span',undefined,'dot'),content,el('span',`${Math.max(0,Math.floor(Date.now()/1000-job.leased_at))}s`,'time'));workers.append(row)}
 $('phases').replaceChildren(...Object.entries(phaseNames).filter(([p])=>data.profile==='native-benchmark'?p==='native':p!=='native').map(([p,name])=>{const jobs=data.jobs.filter(j=>j.phase===p),done=jobs.filter(j=>j.state==='committed').length;const cell=el('div'),label=el('div',undefined,'phase-label');label.append(el('span',name),el('span',jobs.length?`${done} / ${jobs.length}`:'Pending'));const progress=el('progress');progress.max=jobs.length||1;progress.value=done;progress.setAttribute('aria-label',name);cell.append(label,progress);return cell}));
 const events=$('events');events.replaceChildren();for(const d of data.decisions){const n=el('div',undefined,'event');n.append(el('strong',d.search),el('span',d.selected),el('p',d.reason));events.append(n)}for(const e of data.events.slice(-5)){const detail=JSON.parse(e.detail);const n=el('div',undefined,'event');n.append(el('strong',e.kind.replaceAll('_',' ')),el('p',detail.reason||detail.key));events.append(n)}if(!events.children.length)events.append(el('div','No locked decisions or exceptions yet.','empty'));
-const key=data.id+data.jobs.map(j=>j.state+j.key).join('|')+data.maps.map(j=>j.artifact_hash).join('|');if(key!==renderKey){renderKey=key;matrix()}}
+  const key=data.id+data.jobs.map(j=>j.state+j.key).join('|')+data.maps.map(j=>j.artifact_hash).join('|');
+  if(key!==renderKey){
+    renderKey=key;
+    if(linked){
+      $('search').value=linked.search;
+      $('phase').value=linked.phase;
+      selected={key:linked.key,field};
+    }
+    matrix();
+    if(linked)inspect(linked,field);
+  }
+}
 async function refreshAgents(){
   const list=$('agent-list');
   try{
