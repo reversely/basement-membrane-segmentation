@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "sources": ["five-region"],
+  "min_regions": 2,
+  "objectives": ["precision", "recall"],
+  "max_comparisons": 5,
+  "searches_per_question": 2,
+  "hits_per_search": 6,
+  "review": {
+    "turns": 20,
+    "attempts_per_review": 2,
+    "max_output_tokens": 2500,
+    "max_input_tokens": 18000,
+    "max_response_chars": 9500,
+    "turn_seconds": 160,
+    "output_tokens": 32000,
+    "input_tokens": 320000,
+    "max_seconds": 43200,
+    "searches": 10,
+    "hits_per_search": 6
+  },
+  "limits": {
+    "max_fits": 0,
+    "max_cpu_hours": 18,
+    "max_seconds": 18000,
+    "max_gb": 12,
+    "max_attempts": 2
+  }
+}

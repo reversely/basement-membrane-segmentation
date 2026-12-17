@@ -257,6 +257,8 @@ def main():
             from .matrix_trial import run as controlled
         elif operator=='five-combinations':
             from .transfer_trial import run as controlled
+        elif operator=='match-rate':
+            from .match_trial import run as controlled
         elif operator=='five-region':
             from .five_policy import operator as fixed_worker
             controlled = fixed_worker(design)

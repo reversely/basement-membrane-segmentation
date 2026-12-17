@@ -166,6 +166,11 @@ def screen(view, data, width, height, port, online):
             event = cycle['last_event']
             row('Investigator    '+(who['task'] if who else event['event']),SKY,
                 right=f"{len(cycle.get('five',{}).get('assignments',{}))} five-region assignments")
+            for name,allocation in cycle.get('allocations',{}).items():
+                current,limit = allocation['used'],allocation['limits']
+                row(name.capitalize()+'    '+str(len(allocation['entries']))+' investigations',
+                    AMBER if allocation['errors'] else MUTED,
+                    right=f"{current['turns']}/{limit['turns']} turns  ·  {current['searches']}/{limit['searches']} searches")
         unfinished = sorted([t for t in trials if t['status']!='complete'],
                             key=lambda t:(t['status']!='running',-t['started']))
         for trial in unfinished:

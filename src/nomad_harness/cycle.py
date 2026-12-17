@@ -63,10 +63,13 @@ class Cycle:
             self.log('opened',seeds=seeds)
         self.used = self.state['used']
 
+    def save(self):
+        write(self.file,self.state)
+
     def log(self,kind,**values):
         event = dict(at=stamp(),event=kind,**values)
         self.state['events'].append(event)
-        write(self.file,self.state)
+        self.save()
         print(event['at'][:19],kind,json.dumps(values,ensure_ascii=False)[:510],flush=True)
 
     def status(self,status,**values):
@@ -128,7 +131,7 @@ class Cycle:
             raise
         finally:
             self.state.pop('agent',None)
-            write(self.file,self.state)
+            self.save()
 
     def accept(self,task,lease,answer,validate):
         if (answer['request']!=lease['request'] or digest(answer['response'])!=answer['response_digest']):
@@ -184,6 +187,39 @@ class Cycle:
         return [n for _,n in sorted(done)]
 
 
+class Allocation(Cycle):
+    """Named finite budget under the one controller lock, writer and investigator slot."""
+    def __init__(self,cycle,scope,identity,limits):
+        self.parent,self.name,self.scope = cycle,cycle.name,slug(scope)
+        self.public,self.local = cycle.public,cycle.local/self.scope
+        self.identity,self.limits = identity,limits
+        if any(type(v) is not int or v<1 for v in limits.values()):
+            raise ValueError('Invalid extension limits')
+        self.state = cycle.state.setdefault(self.scope,dict(identity=identity,limits=limits,started=stamp(),
+              entries={},errors={},attempts={},used=dict(searches=0,turns=0,input_tokens=0,output_tokens=0)))
+        if self.state['identity']!=identity or self.state['limits']!=limits:
+            raise ValueError('Cannot change a bound allocation')
+        self.used = self.state['used']
+        self.state.pop('agent',None)
+
+    def limits_ok(self):
+        return self.parent.limits_ok() and super().limits_ok()
+
+    def synchronize(self):
+        if 'agent' in self.state:
+            self.parent.state['agent'] = dict(self.state['agent'],allocation=self.scope)
+        elif self.parent.state.get('agent',{}).get('allocation')==self.scope:
+            self.parent.state.pop('agent',None)
+
+    def save(self):
+        self.synchronize()
+        self.parent.save()
+
+    def log(self,kind,**values):
+        self.synchronize()
+        self.parent.log(kind,allocation=self.scope,**values)
+
+
 def run(name,action):
     WORK.mkdir(parents=True,exist_ok=True)
     if action=='pause':
@@ -206,7 +242,7 @@ def run(name,action):
                 # Retry blocked transitions from the same signed packets. A completed
                 # answer is replayed, and outstanding token and job limits still apply.
                 for scope in (cycle.state,cycle.state.get('five',{}),cycle.state.get('matrix',{}),
-                              cycle.state.get('transfer',{})):
+                              cycle.state.get('transfer',{}),cycle.state.get('continuations',{})):
                     for task in list(scope.get('errors',{})):
                         if cycle.state['dispatches'].get(task,0)>=cycle.limits['dispatch_attempts']:
                             continue
