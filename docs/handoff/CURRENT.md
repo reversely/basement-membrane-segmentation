@@ -13,6 +13,12 @@ The [tracing and ranking replay](../progress/maps/review-triggers.md)
 recovered 255 added tensor proposals for E with T24 excluded. Ten-slot
 retrieval tied, twenty-slot retrieval improved by 3.125 points and
 reranking the original pool lost 4.167 points at ten slots.
+The [finalist replay](../progress/maps/finalist.md) reproduced the five
+benchmark leaders and all 20 second-draw regional Dice differences.
+Including the measured global brightness arm changes the T40-excluded
+leader. Its second-draw evidence is missing, so the older confirmation
+cannot lock that choice. The new policy has yet to select a prospective
+method.
 
 **[Five-region score table](../progress/five-region.md)** · The best
 [four-way combination](../progress/threads/five-joint-t28-0.md) reached

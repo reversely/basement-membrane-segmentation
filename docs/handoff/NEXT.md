@@ -89,6 +89,9 @@ do not turn faintness or a review ranking into the sole research objective.
 
 ## 3. Connect supervision, budgets, replay and GUI
 
+- Integrate the [private confirmation policy](../progress/maps/finalist.md)
+  with the signed candidate, timed prediction, matched second draw and
+  saved-build replay. Keep a failed build separate from a negative result.
 - Maintain five private search contexts and workspaces, with no foreign evidence,
   fitted state, labels, patches or released outer results entering a search.
 - Finish separate fit and inference roles. The current trusted real benchmark
