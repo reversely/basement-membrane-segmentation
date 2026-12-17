@@ -152,6 +152,11 @@ On the joint model, local scaling lost 2.262 points of mean ten-slot retrieval a
 
 ## Pixel pitch or lost detail
 
+The [fixed-pitch operator](pitch-control.md) implements the original Phase 5
+comparison. The recorded grid-specific loss occurred in one region of one
+search. It did not meet the two-region rule. The separate encoder-only
+proposal below keeps a different part of the pipeline fixed.
+
 W+E gained over E in three regions and lost 3.479 Dice points in T32 with T01 excluded. Each other search also contained gains and losses. The [sampling probe](../threads/sampling.md) asked whether changing the grid alone could reproduce a relative loss. It reused the four fine fields T17, T26, T44 and T46 wherever they were eligible, giving 16 field appearances in 12 region comparisons.
 
 ```mermaid

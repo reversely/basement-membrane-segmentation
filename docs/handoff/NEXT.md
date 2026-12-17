@@ -71,11 +71,11 @@ follow-ups from the already released `native02` outer scores.
 
 | Family | Existing pieces | Missing integration |
 |---|---|---|
-| D: directional support | Native W-no500; specific no-500 build contract | Tensor orientation, along/transverse ellipse controls, staged trigger tests |
+| D · Directional support | Native W-no500 and [along/transverse ellipse operators](../progress/maps/directional-support.md) with tested tensor orientation | Stage the removal probe and require a recurring trade-off before refitting both directions |
 | B: brightness | Local/global channels, matched W and W+E refits and frozen half-contrast probes | Integrate eligible follow-ups into the study scheduler |
-| S: sampling | Area averaging, identity and round-trip probes | Complete controlled fixed-pitch refits |
+| S · Sampling | Area averaging, identity and round-trip probes and [fixed-pitch refit operator](../progress/maps/pitch-control.md) | Authorize both arms only after grid-specific losses in two distinct regions. None qualified in the earlier probe |
 | G: encoder grid | 7/14-pixel shifts, replay, conditional extraction and calibrated overlap evaluation | Integrate actions and finalist selection into isolated prospective searches |
-| N: feature count | Alignment discriminator | Real 384-channel matched expansion and its prerequisite tests |
+| N · Feature count | Alignment discriminator and [384-channel matched expansion](../progress/maps/capacity-control.md) with verified native replay | Include retrieval reversals and bind private split authorization to the trigger |
 | M: placement | Training-calibrated smoothing and conditional placement checks | Integrate the completed Q10 and placement evidence into scheduling |
 | T: tracing | Label-free proposals, per-interval loss stages and conditional tensor orientation for sparse chains | Add the relative F and Q10 trigger alongside the strong-stretch test and replay eligibility |
 | V: ranking | Fixed proposal pool, chain-diverse ordering, suppression, Q5/Q10/Q20 | Integrate paired stage losses into scheduling and replay |

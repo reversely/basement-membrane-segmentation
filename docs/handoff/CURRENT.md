@@ -2,6 +2,14 @@
 
 17 December 2026, Toronto
 
+Three original private-search operators now have real-image checks on
+Windows. [Directional support](../progress/maps/directional-support.md)
+uses matched ellipses, [digital sampling](../progress/maps/pitch-control.md)
+preserves physical sample positions, and [feature count](../progress/maps/capacity-control.md)
+matches all 384 learned channels with a fixed nonlinear expansion. Tests
+cover the operator interfaces and the specified inputs. None of the
+three has a new adaptive efficacy estimate.
+
 **[Five-region score table](../progress/five-region.md)** · The best
 [four-way combination](../progress/threads/five-joint-t28-0.md) reached
 **48.40% Dice**, 53.83% precision and 53.06% recall. It gained 4.813 points
