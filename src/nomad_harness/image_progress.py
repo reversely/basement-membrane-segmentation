@@ -13,6 +13,10 @@ from .encoder import sha256
 from .valency import digest
 
 
+OVERLAP_OPERATORS = ('five-region','five-combinations','fixed-loss','refinement-transfer')
+FIELD_PREDICTION_OPERATORS = ('prompt-transfer','refinement','refinement-transfer')
+
+
 def read(path):
     return json.loads(path.read_text(encoding='utf-8'))
 
@@ -62,13 +66,18 @@ def released_case(design, record, arm=None):
 
 def candidate_format(design, record, arm=None):
     candidate,_ = released_case(design,record,arm)
-    if design.get('operator')=='prompt-transfer' and design.get('search')=='all':
+    operator, search = design.get('operator'), design.get('search')
+    native_scope = (operator=='prompt-transfer' and search=='all') or (operator=='refinement' and search in GROUPS)
+    if native_scope and candidate in design['arms']:
         return candidate,candidate+'.npy'
-    if design.get('operator') in ('five-region','five-combinations','fixed-loss') and design.get('search')=='all':
+    if operator in OVERLAP_OPERATORS and search=='all':
         arm = candidate.removeprefix('overlap-')
-        if arm and candidate.startswith('overlap-') and arm in design['arms']:
-            return arm,'overlap.npy'
-    elif design.get('search') in GROUPS and candidate in design.get('arms',()):
+        if candidate.startswith('overlap-') and arm in design['arms']:
+            if operator!='refinement-transfer':
+                return arm,'overlap.npy'
+            if arm==design['primary']:
+                return arm,candidate+'.npy'
+    elif operator not in FIELD_PREDICTION_OPERATORS and search in GROUPS and candidate in design.get('arms',()):
         return candidate,'score.npy'
     raise ValueError('Unsupported published prediction format')
 
@@ -83,7 +92,7 @@ def candidate_fields(design, record, arm=None):
 
 
 def prediction_method(design, arm, field):
-    return field if design.get('operator')=='prompt-transfer' else arm+'-'+field
+    return field if design.get('operator') in FIELD_PREDICTION_OPERATORS else arm+'-'+field
 
 
 def local_candidate_fields(root, identity, design, fields, arm):
@@ -105,9 +114,9 @@ def fixed_preview_fields(project, best):
         if (estimate['parent']!=best['reference'] or estimate['candidate']!=best['candidate']
                 or estimate['delta']!=best['delta']):
             return {}
-        arm, filename = candidate_format(design,record,candidate)
-        if filename!='overlap.npy':
+        if design.get('operator') not in OVERLAP_OPERATORS:
             return {}
+        arm, _ = candidate_format(design,record,candidate)
         fields = local_candidate_fields(root,identity,design,candidate_fields(design,record,candidate),arm)
         return {field: {metric: row[metric] for metric in ('dice','precision','recall')}
                 for field,row in fields.items()}
@@ -129,7 +138,8 @@ def trial_previews(project):
                 continue
             candidate, filename = candidate_format(design,record)
             completed = record['completed']
-            grid = {'overlap.npy':'overlap','score.npy':None}.get(filename,'native')
+            grid = 'overlap' if design.get('operator') in OVERLAP_OPERATORS else (
+                None if filename=='score.npy' else 'native')
             for field,metrics in local_candidate_fields(root,identity,design,fields,candidate).items():
                 if field not in previews or completed > previews[field]['completed']:
                     previews[field] = dict(trial=name,candidate=candidate,completed=completed,dice=metrics['dice'],
