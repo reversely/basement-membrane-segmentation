@@ -77,8 +77,8 @@ follow-ups from the already released `native02` outer scores.
 | G: encoder grid | 7/14-pixel shifts, replay, conditional extraction and calibrated overlap evaluation | Integrate actions and finalist selection into isolated prospective searches |
 | N · Feature count | Alignment discriminator and [384-channel matched expansion](../progress/maps/capacity-control.md) with verified native replay | Include retrieval reversals and bind private split authorization to the trigger |
 | M: placement | Training-calibrated smoothing and conditional placement checks | Integrate the completed Q10 and placement evidence into scheduling |
-| T: tracing | Label-free proposals, per-interval loss stages and conditional tensor orientation for sparse chains | Add the relative F and Q10 trigger alongside the strong-stretch test and replay eligibility |
-| V: ranking | Fixed proposal pool, chain-diverse ordering, suppression, Q5/Q10/Q20 | Integrate paired stage losses into scheduling and replay |
+| T · Tracing | Label-free proposals, per-interval loss stages, tensor additions and [both trigger paths](../progress/maps/review-triggers.md) | Bind the field-specific authorization to its private search |
+| V · Ranking | Sealed proposal pool, chain-diverse ordering, suppression and [paired replay](../progress/maps/review-triggers.md) at Q5/Q10/Q20 | Route the verified stage losses through the private scheduler |
 
 Repeat-view scores exist for transfer01. Keep them out of development decisions.
 Use only repeats from within each evaluation group for adaptive comparisons.

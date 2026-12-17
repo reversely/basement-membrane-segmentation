@@ -7,6 +7,8 @@ With T28 excluded, Dice rose **2.07 percentage points** on the original training
 
 [1. Read the evidence](#read-the-evidence) · [2. Placement](#placement-after-smoothing) · [3. Faint targets](#where-faint-targets-disappear) · [4. Tracing](#tracing-short-chains) · [5. Ranking](#ranking-review-positions) · [6. Repeats](#repeat-views-and-edge-spacing) · [7. Omissions](#missed-course-on-two-draws) · [8. Trial](#course-weighting) · [9. Limits](#anatomical-limits) · [Sources](#evidence-trail)
 
+[Paired tracing and ranking decisions](review-triggers.md) explain which missed intervals authorize each test and how many additional intervals reached the reader.
+
 ## Read the evidence
 
 ```mermaid

@@ -9,6 +9,10 @@ preserves physical sample positions, and [feature count](../progress/maps/capaci
 matches all 384 learned channels with a fixed nonlinear expansion. Tests
 cover the operator interfaces and the specified inputs. None of the
 three has a new adaptive efficacy estimate.
+The [tracing and ranking replay](../progress/maps/review-triggers.md)
+recovered 255 added tensor proposals for E with T24 excluded. Ten-slot
+retrieval tied, twenty-slot retrieval improved by 3.125 points and
+reranking the original pool lost 4.167 points at ten slots.
 
 **[Five-region score table](../progress/five-region.md)** · The best
 [four-way combination](../progress/threads/five-joint-t28-0.md) reached
@@ -79,6 +83,10 @@ On [draw two](../progress/threads/fusion-encoder-depth-repeat.md), the
 6 and 12 gate reached 39.52%, below shuffled gating (39.68%) and gated
 6 and 9 (40.92%). The investigator closed promotion of the original gate
 and [proposed directional continuity](../progress/cycles/model-investigations/refinements/encoder-depth-repeat/followup/review.json).
+The [6 and 9 control map](../progress/maps/fusion-controls.md) documents
+the separate comparator gains. Tests reproduced the inputs and verified
+the measurements used in admission. Gated 6 and 9 still needs comparison
+with its own uniform and shuffled controls.
 The example-selection proposal requires
 independent adjudications of unmarked training locations and is deferred.
 

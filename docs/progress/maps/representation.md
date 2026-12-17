@@ -28,6 +28,8 @@ flowchart TD
   R -->|Yes| S[Candidate for replication on a new draw]
 ```
 
+[Block 6 and 9 fusion controls](fusion-controls.md) follow the strongest comparator on both draws and separate mixed depth from spatial gating.
+
 ## Reading the branches
 
 If both earlier blocks beat the parent but late beats middle, the evidence
