@@ -6,13 +6,15 @@ Read the [document of record](../INTERPLANE.md) and [evidence map](../progress/m
 
 1. Follow the score-driven TEM investigation through both matched controls.
    Retain absolute percentage points, relative change and every regional loss.
-2. Test whether the frozen TEM recognizers can support serial tracing. Keep
-   the one marked serial face out of fitting, cutoff selection and source selection.
-   Report any tracking seeded by that drawing as a separate experiment.
-3. Select TEM context without access to the target. Verify that changing
-   target information cannot affect the frame, descriptors, ranking or weights.
-   Seal the virtual prediction, interpolation and held-region TEM library
-   results before the evaluator opens the target.
+2. Follow [frozen transfer](../progress/cycles/serial-recognition/protocol.md)
+   through prediction, independent scoring, interpretation and the two-query
+   review. Check all three controls, excess area and paired gains and losses.
+   Report tracking seeded by the single drawing as a separate experiment.
+3. The [masked study](../progress/microscopy-interplane.md) reproduced
+   all 52 predictions after changing hidden pixels. Only five scored sites
+   contained marks. Test a context-only selector that increases informative
+   coverage. Preserve the same censoring, interpolation, other-region TEM
+   and source-identity controls. Freeze selection before looking at U.
 4. Measure paired localization and availability on identical sites.
    Retain disputed gaps, native edge evidence, distinct output masks and the
    decisions that led to each revision. Report negative and unresolved results.

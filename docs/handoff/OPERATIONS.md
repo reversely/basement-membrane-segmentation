@@ -156,6 +156,18 @@ continues to supervise children. Check Jobs before resuming the parent.
 Use `.\interplane.cmd submit trial --id five-split-depth replay` only after its
 release. Replay verifies the registered measurements without new training.
 
+Use `.\interplane.cmd cycle --id serial-recognition status` for the
+[frozen recognition study](../progress/cycles/serial-recognition/protocol.md).
+The same parent owns the admission lock. The controller screens the
+published TEM comparison, records the investigator's decision and verifies
+the local source heads and clean microscopy stack. In the attached workspace
+open **Trials** for plane progress or **Jobs** for encoder view counts.
+The [live thread](http://127.0.0.1:8765/research?area=representation&thread=serial-frozen-depth#serialQuestion)
+shows the registration and then the independent outcome. After release,
+`.\interplane.cmd submit trial --id serial-frozen-depth replay` checks all
+native products, reconstructs the fold votes and recomputes the marked-face
+scores. It needs the private source heads and microscopy workspace.
+
 ### Returning after an interrupted Windows session
 
 If `psmux list-sessions` has no server and localhost is down, use
@@ -449,6 +461,29 @@ total command time. This workflow cannot dispatch training.
 4. Run `python scripts/publish_research.py` and review the Markdown diffs.
    Use `python scripts/publish_research.py --check` to verify synchronization.
    These commands read the saved results. They never train a model.
+
+## GitHub verification
+
+[Verify](../../.github/workflows/verify.yml) runs the documentation integrity
+check and the full test collection on Windows and Ubuntu with Python 3.13
+and the locked encoder extra. Both jobs report independently. Pushing a
+newer revision supersedes the previous run for that ref. Workflow failures
+still produce a failed check.
+
+To diagnose a failure, inspect the first failing step on each platform.
+For a source digest error compare the checkout bytes with the recorded
+hash and [line-ending rules](../../.gitattributes). Seven original operators
+have a final CRLF that forms part of their published identity. Preserve the
+bytes and the published hashes. For a tensor failure inspect the installed
+package manifest. The [runtime tests](../../tests/conftest.py) validate
+the recorded source, version and receipt on both systems. Windows must
+reproduce the native build. A different Linux wheel must trigger the
+recorded refusal. Ubuntu tests that refusal explicitly.
+
+For the full local suite use `.\interplane.cmd submit test -q -rs` in the
+attached workspace. GitHub lacks the private microscopy collection,
+fitted heads and running ledgers. Tests requiring those inputs report their
+skip reasons. A green hosted run alone cannot verify a local result release.
 
 ## Windows runtime
 

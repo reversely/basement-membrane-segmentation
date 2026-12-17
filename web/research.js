@@ -458,6 +458,30 @@ function scoredQuestion(summary){
   summary.append(reasons);
 }
 
+function serialQuestion(summary){
+  const d=thread.registration.design, r=thread.outcome?.results;
+  const row=el('div',null,'metricRow');
+  row.append(metric('Prior Dice',pct(d.serial_baseline.dice)));
+  if(r){
+    const effect=r.comparisons[d.primary+'-vs-prior'];
+    row.append(metric('Primary Dice',pct(r.scores[d.primary].dice)),
+      metric('Change',delta(effect.delta.dice),tone(effect.delta.dice)),
+      metric('Relative',delta(effect.relative.dice,'%'),tone(effect.relative.dice)));
+  }else{
+    row.append(metric('Prior precision',pct(d.serial_baseline.precision)),
+      metric('Prior recall',pct(d.serial_baseline.recall)),metric('New fits',d.limits.max_fits));
+  }
+  summary.id='serialQuestion';
+  summary.append(el('small','SBF-SEM · One marked face '+d.held+' · '+thread.method),row);
+  trialProgress(summary);
+  if(r)summary.append(el('p',thread.decision));
+  const reasons=details('How is the transfer judged?');
+  reasons.open=!r;
+  reasons.append(el('p',thread.prediction),el('p',thread.falsifier),
+    link('Inspect the TEM comparison →',route(topics[thread.prior].area,'findings',thread.prior)));
+  summary.append(reasons);
+}
+
 function findings(){
   const layout=el('div',null,'reading'),aside=el('aside'),main=el('article');
   for(const t of area.threads){
@@ -469,6 +493,7 @@ function findings(){
   const summary=el('section',null,'resultCard');
   summary.append(title(thread.title, thread.status));
   if(thread.trigger)scoredQuestion(summary);
+  if(thread.registration?.design?.operator==='serial-transfer')serialQuestion(summary);
   const top=thread.effects.at(-1);
   if(top&&thread.effects.length<=3){
     const points=el('div',null,'metricRow');

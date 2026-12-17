@@ -1,0 +1,471 @@
+{
+  "design": {
+    "operator": "serial-transfer",
+    "cycle": "serial-recognition",
+    "area": "representation",
+    "proposal": "serial-frozen-depth",
+    "source_trial": "centerline-joint-t28-0",
+    "origin": "f5440f38564e3c14f6674cad3deb1b9eb772867e6490b082643bbdbcb514d164",
+    "assignment": "1a92562124d83662a20a15c0e94a69857b4679f2bfb24330c61402a5fc7c702e",
+    "search": "serial",
+    "seed_offset": 0,
+    "held": "0031",
+    "batch": "f92c6294-c852-4e3d-9cee-ee2cf1802e95",
+    "serial_baseline": {
+      "dice": 0.09263401460487611,
+      "precision": 0.05079812326649388,
+      "recall": 0.5250515865148078,
+      "drawing": "b12e369ee39a37b81fba94d1a3bfbdabf816e4e34d97aa90ae5f99661fa9d415-4638x4068-1",
+      "prediction": "95cdd40863d780e79d4a3b0302f14ab143c7a242bd14ed13a444cc330504ccb5"
+    },
+    "heads": {
+      "6": "centerline-course-depth-examples-head",
+      "12": "centerline-course-examples-head"
+    },
+    "limits": {
+      "max_attempts": 2,
+      "max_fits": 0,
+      "max_seconds": 21600,
+      "max_cpu_hours": 22,
+      "max_gb": 40
+    },
+    "blocks": [
+      6,
+      12
+    ],
+    "grids": [
+      "original",
+      "overlap"
+    ],
+    "arms": [
+      "block-6-original",
+      "block-6-overlap",
+      "block-12-original",
+      "block-12-overlap"
+    ],
+    "primary": "block-6-overlap",
+    "view_batch": 1,
+    "report_views": 50
+  },
+  "protocol": "fd8e7118e02153d152ac945a0ddd148c663a86e51ed4d871c1957885947da493",
+  "controller": "e1f7905487c7a60373ddd962699d7fd8b2f3544084339c8ebca26a1650f24148",
+  "sources": {
+    "serial_trial.py": "98b6bf7e3be4b7addc69afdc796a22770093a75f1ef95a06d3c0ba83b7b118da",
+    "serial.py": "9d4fff9b6e024aec97cec5ec2339a230213acc215e16451592546d7f02659d3c",
+    "serial_sources.py": "6f5fc71c738eedc2d2676e9faa56a552729f81abbe137ade189e818017fe06e6",
+    "serial_evaluation.py": "57192695f289a0aee41520e795eb7691bd7db686eaff48f2f43f3bd8f4eb89c3",
+    "transfer_heads.py": "05b688a35ec43eb5213fe8b4e24208bbf788c2789c7b7a29351ae11fedd36175",
+    "encoder.py": "b42f1c7c539562121bfa006b21eeafc46c5e0df6af2be2b406814e97640fc703",
+    "methods.py": "644907c94d7834c3bb2ac6d33bf6dc7f69207f9b7e5be5bc087fdbc760881557",
+    "grid_features.py": "eb99b5a4e1a0d6af85d69e1f1c0997f9bddc70a631269406319d1239d3fd6d3f",
+    "head_models.py": "1268cdfccb8a92c7df47158bf2f7eb33363acb848bb706093a906be9a74c307d",
+    "five_models.py": "282c8e0f43508bbb3821f703413888bd0385d668b61beef8de80d76e6886efe7"
+  },
+  "inputs": {
+    "workspace": "2b46778b35936775efa4d2d1",
+    "batch": "f92c6294-c852-4e3d-9cee-ee2cf1802e95",
+    "operator": "c92a9bd7e25c4a5617757ee571d6903cd35cee023d910ed628425709450e43b6",
+    "planes": [
+      {
+        "name": "0025",
+        "index": 25,
+        "batch": "f92c6294-c852-4e3d-9cee-ee2cf1802e95",
+        "path": "source/03_Image_sequence_sorted_Hackathon0025.nxs",
+        "sha256": "761e1a605bf9f959c0ef7da6820da1129df5cfc1e711adbf0c96cbed28f5911d",
+        "array_sha256": "6426a91dacce87c0c43f2e6309f6bb1b0810e58c9849876b34573e77d9983890",
+        "pitch_nm": [
+          7.0,
+          7.0
+        ],
+        "shape": [
+          4068,
+          4638
+        ]
+      },
+      {
+        "name": "0026",
+        "index": 26,
+        "batch": "f92c6294-c852-4e3d-9cee-ee2cf1802e95",
+        "path": "source/03_Image_sequence_sorted_Hackathon0026.nxs",
+        "sha256": "ba89657b671ad43338df9cc437f9544cbd1e4897317923a8e344b29e6b286850",
+        "array_sha256": "106641e3d3683d94899ab8ee19aedd7e71f9ea1eb8e191c477a3411edfbe2da8",
+        "pitch_nm": [
+          7.0,
+          7.0
+        ],
+        "shape": [
+          4068,
+          4638
+        ]
+      },
+      {
+        "name": "0027",
+        "index": 27,
+        "batch": "f92c6294-c852-4e3d-9cee-ee2cf1802e95",
+        "path": "source/03_Image_sequence_sorted_Hackathon0027.nxs",
+        "sha256": "b4fd92e5ed84ffc0c9db99a9527630a1f084b1196670b0a7a5890427db4b5040",
+        "array_sha256": "572befa7e50d6c619dde868eba4996d491456019f91557208e1f59689a341664",
+        "pitch_nm": [
+          7.0,
+          7.0
+        ],
+        "shape": [
+          4068,
+          4638
+        ]
+      },
+      {
+        "name": "0028",
+        "index": 28,
+        "batch": "f92c6294-c852-4e3d-9cee-ee2cf1802e95",
+        "path": "source/03_Image_sequence_sorted_Hackathon0028.nxs",
+        "sha256": "edb49cdee8159a679a41c067742a1db590646cd359d175f1e8e51483d6d95b29",
+        "array_sha256": "dad36b4b424300d49996b2b8ef89df1e36428a8decd3677027988ab67521468b",
+        "pitch_nm": [
+          7.0,
+          7.0
+        ],
+        "shape": [
+          4068,
+          4638
+        ]
+      },
+      {
+        "name": "0029",
+        "index": 29,
+        "batch": "f92c6294-c852-4e3d-9cee-ee2cf1802e95",
+        "path": "source/03_Image_sequence_sorted_Hackathon0029.nxs",
+        "sha256": "ed6b01152b6679fd3bcb5fdd44640d750c351abad813a667806fe99c18a51a24",
+        "array_sha256": "7af409e6c7381fef3ce9a412f70f18069151cf044addd4ab8f576d346b823adb",
+        "pitch_nm": [
+          7.0,
+          7.0
+        ],
+        "shape": [
+          4068,
+          4638
+        ]
+      },
+      {
+        "name": "0030",
+        "index": 30,
+        "batch": "f92c6294-c852-4e3d-9cee-ee2cf1802e95",
+        "path": "source/03_Image_sequence_sorted_Hackathon0030.nxs",
+        "sha256": "d81473e7e6977257cfc864eda48142cc7c48e7b5c2107c71cab3379f14e46f03",
+        "array_sha256": "4fc571abba5a6dda7bc11d468d7d630cfc87326dfd9df5cf5fff60bc6d26dcc9",
+        "pitch_nm": [
+          7.0,
+          7.0
+        ],
+        "shape": [
+          4068,
+          4638
+        ]
+      },
+      {
+        "name": "0031",
+        "index": 31,
+        "batch": "f92c6294-c852-4e3d-9cee-ee2cf1802e95",
+        "path": "source/03_Image_sequence_sorted_Hackathon0031.nxs",
+        "sha256": "07b71890386c32e76ed9606636001b2f8f8da8aa14d94c270c777c842a9428c0",
+        "array_sha256": "3e8ffe87577a233c8e7d657d4e055d2c07c43b80c2d2ddd4e8c3bb59970d6fb1",
+        "pitch_nm": [
+          7.0,
+          7.0
+        ],
+        "shape": [
+          4068,
+          4638
+        ]
+      }
+    ],
+    "held": {
+      "name": "0031",
+      "index": 31,
+      "batch": "f92c6294-c852-4e3d-9cee-ee2cf1802e95",
+      "path": "source/03_Image_sequence_sorted_Hackathon0031_Basalamina.nxs",
+      "sha256": "668a35e629d4fd59121138a5f8439ceeda5359c3922d8642294fcafb7ec0d329",
+      "array_sha256": "b12e369ee39a37b81fba94d1a3bfbdabf816e4e34d97aa90ae5f99661fa9d415",
+      "pitch_nm": [
+        7.0,
+        7.0
+      ],
+      "shape": [
+        4068,
+        4638
+      ]
+    },
+    "baseline": {
+      "name": "0031",
+      "path": "products/95cdd40863d780e79d4a3b0302f14ab143c7a242bd14ed13a444cc330504ccb5.npz",
+      "sha256": "95cdd40863d780e79d4a3b0302f14ab143c7a242bd14ed13a444cc330504ccb5",
+      "receipt_path": "predictions/e7ee14c58566cb05477acca64764373c18764bfd53b317a09d823311486e70ba.json",
+      "receipt_sha256": "89a4c58d12c836d25621dfb70f8e7234b4967d57052f661b207902c45e621c30",
+      "model": "83f150b8716086f9d47f068473ee71acb9604bd47c1e9c7b34b2a29e0a202009",
+      "operator": "ee364b307ff0b30b8efe866020ad6f4950b917971c7de642e5331c3c15f5e71d",
+      "pixels": 1407552
+    },
+    "step_nm": null
+  },
+  "models": {
+    "trial": "centerline-joint-t28-0",
+    "release": "f5440f38564e3c14f6674cad3deb1b9eb772867e6490b082643bbdbcb514d164",
+    "registration": "cb148aa59fa36a3dcdd3f2652013a05c1df12e58810a0a29447623734731195f",
+    "revision": "e92bd0b376a2f0d775ed00f9efc4daab63c7d31e880dd3203c45dea1605cf0a2",
+    "encoder": "af2348d52df19383212be389fcd00605a898d947914f6f134fc67948102d35e2",
+    "encoder_digest": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+    "provenance": {
+      "parent": "five-joint-t28-0",
+      "parent_registration": "2090248965bc29ae2f2752e2550b0ee718808ce0ffd5138486ac35e9d35c2bef",
+      "parent_release": "80aacde761edfb1c12f332484a992910050c84352116e65872b183e1db233601",
+      "objective": "loss-five-nonlinear-head-layout",
+      "objective_registration": "a1db3c458c67a30c9b7e23f2cc272793c2e7074a94bee9d18be3f11a918e8f6f",
+      "objective_release": "18f6cedb5157920b748f587a3fdd508e04f6f9fa4a3af4795bf367e7f462a797",
+      "implementation": "five-nonlinear-head",
+      "patch": "14e603466fce1a225995a48da7e989c655a2f8048c3a292608e970648eb126cd",
+      "validation": "b5ccaac17bcea4a25a6f9268c71627b72a55ecb914dfaf278239e17bc10a3f8c",
+      "reference": "093a302a8f5d2819075fb33a64533fdd3c20e1749eead5768976ba2cd6641692",
+      "screening": "0a57d0807ac6f65fa945a9d0d1c311d1dc329a0e99e73818970bf6d93a719b7f",
+      "depth": {
+        "trial": "five-encoder-depth",
+        "arm": "middle",
+        "registration": "de43bdfafa0668cc2e651d8cff3b8408cefd00f2d3b021f7cd8f9bb7dccf5755",
+        "outcome": "0a037e8ac5e042ff867da2dc7f6edaf1c72097650e9c7b0104c47396db70770d"
+      },
+      "study": "overlap01",
+      "grid_study": "inner01",
+      "calibration_source": "076017fb1172f247116b9b5e7592e62bf709581079222fb0ebad987046cd8e27"
+    },
+    "arms": {
+      "6": "centerline-course-depth-examples-head",
+      "12": "centerline-course-examples-head"
+    },
+    "folds": {
+      "T01": {
+        "train": [
+          "T26",
+          "T28",
+          "T38",
+          "T39",
+          "T44",
+          "T46"
+        ],
+        "test": [
+          "T05",
+          "T11",
+          "T17"
+        ],
+        "coordinate_digest": "a230c1a17f29be19b56f23f22c421ea6cb8e2f15f8c704f5abf4293e5fc7f430",
+        "inputs": "52198498722a6faaaae0e018709fda4a2382dcd09d90c730339919e9ca80cad6",
+        "heads": {
+          "6": {
+            "arm": "centerline-course-depth-examples-head",
+            "state": "42fdf0faf62756cfc14106fb96b11b35b3fb8091a010d480694acc1c3105eb0a",
+            "wire": "0c212e3a033949b789653cc47d39c4c31e22aa7b45a4c9134838e32f1c21d6da",
+            "prior": "3a772784b4a332611a2b2594b5953077727d8f6cff8bc572693e8078999a3cdd",
+            "fit": "bdb95b9b76db7118a6a00956d22e3b6c838d54cce6ada99344659d13b90ab000",
+            "calibrate": "12ecc9fdba7850d47d7a49975f22a7c7227cd0e3b4e917d9b20234392b31fc17",
+            "thresholds": {
+              "original": 2.871304988861084,
+              "overlap": 2.8050448894500732
+            },
+            "training": "d5a9f1efa9a3f55bf800fa9b71537bb2063e128dd31ddc98bbf494503f625407"
+          },
+          "12": {
+            "arm": "centerline-course-examples-head",
+            "state": "764f1be863a582ae8995c6575748cbd765bebecb02af8a288ee18ee5c83ac8b0",
+            "wire": "207faf2d94242a707ee3e3131dfb02f13a7bc2280f9b533d80cdfdded998fe4c",
+            "prior": "dbff93f61db5663823bd23e15bd623e767c01007fd81628ef0fbb2ea064df379",
+            "fit": "9f7ae35c62e963b564246610f120725112e72dfd6043aa1c983b5ea71db65672",
+            "calibrate": "f5ef3f7825413d5e69a43c5c3f5661d46a994cfa43ddd62498a0816b0e001a04",
+            "thresholds": {
+              "original": 2.7636830806732178,
+              "overlap": 2.697434663772583
+            },
+            "training": "4e5e7c06e40f1c7843657ece3c7afc09640a79b5fb494ae2dcd696c99b29f555"
+          }
+        }
+      },
+      "T24": {
+        "train": [
+          "T05",
+          "T11",
+          "T17",
+          "T28",
+          "T38",
+          "T39",
+          "T44",
+          "T46"
+        ],
+        "test": [
+          "T26"
+        ],
+        "coordinate_digest": "7f64721b74544f5724c1552944d97fead8de6344d20f0a673c9b3222d892b67c",
+        "inputs": "fc69be517e3485bec24a35b9c38837fcda0edaa19771d3bc80f86a174e283710",
+        "heads": {
+          "6": {
+            "arm": "centerline-course-depth-examples-head",
+            "state": "bbc1d05bb28fa2411f447e9a09db3e8bb124d450ee31c170e637ad242c4db518",
+            "wire": "a79baa459adb56aa1155a506cbdc76e025507966f8fd1100cee1f4681223f595",
+            "prior": "6ab804d921823313066c41b573460fdec4e5bcf81a3f8628d23861eeacfd9aca",
+            "fit": "a124657cbc30e165408fe8f10dbbd8b1b2ef5b26150925e247d2e433fd43fbad",
+            "calibrate": "6bab7871a2451dc3649e747e54c10f0da42496075c11b61a8fa09ed75740402e",
+            "thresholds": {
+              "original": 2.948800563812256,
+              "overlap": 2.9118423461914062
+            },
+            "training": "478b9a10440662c9f1ffbd579a03e64eaa6d519ee736635104aa1bc44a12bfd3"
+          },
+          "12": {
+            "arm": "centerline-course-examples-head",
+            "state": "28ae86f6a5fc8be97b341d776850e2339131253a47b8846e5b53b572df6aa53b",
+            "wire": "b23af5300df108961c4445f95a3405bc73107c34d670503a707498db801a459f",
+            "prior": "e0e1ef552e3e7434c5e750ac0da43f6494ceec843968eff63918fe02e9f5974e",
+            "fit": "c50271a2533692619ed6a02bc076ddba16a7b9c8be2b7dae0394b66028174ac6",
+            "calibrate": "85c9b8d29e8a8658b5d1c4ddd543e833a60aca0daf0755508431cee8336ceb94",
+            "thresholds": {
+              "original": 2.7544312477111816,
+              "overlap": 2.8236002922058105
+            },
+            "training": "2d0ba973ee9528baf0659b21295ba0db1c8c925a6722a3d4ed9768196d045648"
+          }
+        }
+      },
+      "T28": {
+        "train": [
+          "T05",
+          "T11",
+          "T17",
+          "T26",
+          "T38",
+          "T39",
+          "T44",
+          "T46"
+        ],
+        "test": [
+          "T28"
+        ],
+        "coordinate_digest": "4354cd52970fa788069e8e84f7596c55c5acea8600523b56221a3e769bbdd69f",
+        "inputs": "5262cbc792b18116aedaa9ea6c1400a3cf8d3f8ded4aeb6d2ddfb49b2180ecde",
+        "heads": {
+          "6": {
+            "arm": "centerline-course-depth-examples-head",
+            "state": "84fa1378559bcb29bd1d27003191d00e52424ae1c5799a0bd8cc6e8ae93c1295",
+            "wire": "961e22a5dce73492471b6f1838e37cdd0dcff17c11ecb08d62a0c40281722e69",
+            "prior": "4753723eb17757482631995a377f7c683e00bd5b69374c91424ddb0997c6d5a8",
+            "fit": "41e7d79148a8417924fdb92f7bd49ed83952ec11c9be921915d35f506c9e7559",
+            "calibrate": "f6156bb86bc00e07f203bc48064ae48823100a630a1ef316c108e24b97733f5b",
+            "thresholds": {
+              "original": 2.997223377227783,
+              "overlap": 3.010625123977661
+            },
+            "training": "74cb3ba86571d34682ce23eb501fb9e7b441340c624f66cf1e71dfee36f85cce"
+          },
+          "12": {
+            "arm": "centerline-course-examples-head",
+            "state": "1683d7a8b9f1db17c7dbb3e37f5739cffb73813cb693488068ae4ea18de2e870",
+            "wire": "5f4c777499164a68a1b6344412ca4713b8af23da17df4083c05b0362f979fc5b",
+            "prior": "f02e6f383292ed3d3011aec74b53289916c2c73b0c44e944fd1a7f5ab1f42f10",
+            "fit": "8ada0a2c638ee2320caded3cb3aba53ebe84671a78937b3f42878e3b7bc1058f",
+            "calibrate": "25280b2dde3688d87beee08d2b5eda6743aac8e03537001ffde8cfff952fd8ea",
+            "thresholds": {
+              "original": 2.7933309078216553,
+              "overlap": 2.603553295135498
+            },
+            "training": "64475b4560e4cc17da71cc48db4cdf7552d97110cb4964261981a9c7757701b2"
+          }
+        }
+      },
+      "T32": {
+        "train": [
+          "T05",
+          "T11",
+          "T17",
+          "T26",
+          "T28",
+          "T44",
+          "T46"
+        ],
+        "test": [
+          "T38",
+          "T39"
+        ],
+        "coordinate_digest": "420ded1833f7128f67698ed886923c9fd6bfc03c3b17c0970616558beb5473c7",
+        "inputs": "45d5cef15b090ec4086652c56cf58449b504b67b6adeb3b97f7a4621546cabc2",
+        "heads": {
+          "6": {
+            "arm": "centerline-course-depth-examples-head",
+            "state": "0e910dd2cc0225579664bbc984f413b50dee7c7b5c027dc87ca77512481aba64",
+            "wire": "63220430a353a8b18ce4b04e58258fbd8635b27156547309f9d13367f78a39e1",
+            "prior": "dc59bc6d346e71bf54f6fec054303cf62b094ff5954ae15bbdb0c7e6ea6c4e81",
+            "fit": "3efca8a67fc65a2acf404f06b6dd2b51928741a8a16000f512a2b334332f35c8",
+            "calibrate": "ee955c60279f8682915c5a55aadc1e18f728c489e01515c34287d69f4dbe1356",
+            "thresholds": {
+              "original": 2.6687819957733154,
+              "overlap": 2.692361354827881
+            },
+            "training": "45ee35070197e4d92fc92da5cf8c5171357c7af8d60632e24464729bd51e3a84"
+          },
+          "12": {
+            "arm": "centerline-course-examples-head",
+            "state": "e43da6bdcd13bd0954570b9a71d951e2fed10ccf853f536c50717d9096b64ad1",
+            "wire": "3600dd4c1c8cf014cafd40059c2518eee91bded3bd08adfee6bd912fe25dce77",
+            "prior": "92be63f2d8fbbc7f9e61341dcd5e7071e498c682c208c81510345ee1de5bcb28",
+            "fit": "eaa6af40496322723969e3a3cb7852786be66f647736e6611bc0098f66876d43",
+            "calibrate": "e2b3454a8907d854d63aca853d3c8e6ca808bfd8a25d8c280743b0e531dd1dcd",
+            "thresholds": {
+              "original": 2.772505044937134,
+              "overlap": 2.649336099624634
+            },
+            "training": "8ba049cb1be3f44f7b976f29ee8fa6f404d87056de20c7e0ff8817af5811f4b1"
+          }
+        }
+      },
+      "T40": {
+        "train": [
+          "T05",
+          "T11",
+          "T17",
+          "T26",
+          "T28",
+          "T38",
+          "T39"
+        ],
+        "test": [
+          "T44",
+          "T46"
+        ],
+        "coordinate_digest": "6bf23d8649cbf8cd3a0044d5401ba4cccaab92f4d631cadf907472f564521286",
+        "inputs": "e59489a627f4ce14b414c3ec54c7a31ea5be545a9d30e396d884558b787e4ee4",
+        "heads": {
+          "6": {
+            "arm": "centerline-course-depth-examples-head",
+            "state": "b8c4ce5c94d5d582ab8ffe2d46f7e179e569fbf46fe13e49355fb21018b0097c",
+            "wire": "b1f888cfaa9c96e8934ce8f462a3164c2432937a7a242d6f5a6b78ca6e28ff85",
+            "prior": "25cde6fec9dd6319a0f65a29208e4839e8fc20e24a87471e759defa69c22f003",
+            "fit": "246aaefb91f37f22894f11d416792612520492a70afdebee64ffbaf2fb41a260",
+            "calibrate": "f381a96979ab46657b40542ac8f5655f55b5d65aca2c77acd8a09ab42178a54c",
+            "thresholds": {
+              "original": 3.0309700965881348,
+              "overlap": 3.0096919536590576
+            },
+            "training": "1a7cc394c856beeab20c97e1931bbc54bdd45e845561f59b2b770d87460b5d07"
+          },
+          "12": {
+            "arm": "centerline-course-examples-head",
+            "state": "ab1f872314cb1f49123a340c2e255df6522cd61c8690a0f286b30fcee51b9cdb",
+            "wire": "2ceb4e645f6df55f4214436b8189c967effbfd8e01d1e4637a45bff57b5cfb31",
+            "prior": "c244b11a7ecedb1a753d437e5d1b734600928a5058b98e0849b17ceca92e4c39",
+            "fit": "0d362e990a18d1455659c4a5fb1cf5c1e5a3ac2d3c638539e9a01db529f104f1",
+            "calibrate": "f75f632f5aeb12ad24a3a2f8d43f98a491ced53a00b061d42d95c80572a5e69f",
+            "thresholds": {
+              "original": 2.9792087078094482,
+              "overlap": 2.897022008895874
+            },
+            "training": "cdfb17ce34aea60cf3cf7f42d485b60acba22a6da765e55d301b550aaee4da71"
+          }
+        }
+      }
+    }
+  }
+}

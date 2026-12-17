@@ -1,0 +1,48 @@
+{
+  "operator": "serial-transfer",
+  "cycle": "serial-recognition",
+  "area": "representation",
+  "proposal": "serial-frozen-depth",
+  "source_trial": "centerline-joint-t28-0",
+  "origin": "f5440f38564e3c14f6674cad3deb1b9eb772867e6490b082643bbdbcb514d164",
+  "assignment": "1a92562124d83662a20a15c0e94a69857b4679f2bfb24330c61402a5fc7c702e",
+  "search": "serial",
+  "seed_offset": 0,
+  "held": "0031",
+  "batch": "f92c6294-c852-4e3d-9cee-ee2cf1802e95",
+  "serial_baseline": {
+    "dice": 0.09263401460487611,
+    "precision": 0.05079812326649388,
+    "recall": 0.5250515865148078,
+    "drawing": "b12e369ee39a37b81fba94d1a3bfbdabf816e4e34d97aa90ae5f99661fa9d415-4638x4068-1",
+    "prediction": "95cdd40863d780e79d4a3b0302f14ab143c7a242bd14ed13a444cc330504ccb5"
+  },
+  "heads": {
+    "6": "centerline-course-depth-examples-head",
+    "12": "centerline-course-examples-head"
+  },
+  "limits": {
+    "max_attempts": 2,
+    "max_fits": 0,
+    "max_seconds": 21600,
+    "max_cpu_hours": 22,
+    "max_gb": 40
+  },
+  "blocks": [
+    6,
+    12
+  ],
+  "grids": [
+    "original",
+    "overlap"
+  ],
+  "arms": [
+    "block-6-original",
+    "block-6-overlap",
+    "block-12-original",
+    "block-12-overlap"
+  ],
+  "primary": "block-6-overlap",
+  "view_batch": 1,
+  "report_views": 50
+}

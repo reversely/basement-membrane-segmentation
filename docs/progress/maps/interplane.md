@@ -19,10 +19,42 @@ The acquisition audit reports **846,152 marked pixels out of 37,748,736** across
 |---|---|---|
 | Can the model localize marked basal lamina? | The [five-region result](../threads/centerline-joint-t28-0.md) reached 48.81% Dice. This is a fixed comparison on the nine reused fields. | A released prospective estimate and an external comparison before claiming a ranking. |
 | Where are the physical edges? | Native greyscale profiles and mask intercepts can be inspected. Brush widths can differ even at similar contrast. | Preserve paired edge estimates, native intensities, physical calibration and abstentions. Independent anatomical boundaries are unavailable. |
-| Can the serial stack supply useful geometries? | [Six candidate patches](../microscopy-join.md) from one stack. The earlier detector scored 9.26% Dice on the single marked face. | Verify trace identity, drift, support on consecutive faces and sensitivity to assumed spacing. Separate testing on 0031 from using its marks as a reference. |
+| Can the serial stack supply useful geometries? | The [earlier detector](../microscopy-join.md) scored 9.26% Dice on 0031. A second detector reached 4.87%. None of four automatic traces reaching that face touched its drawing. | [Test frozen recognition](../cycles/serial-recognition/protocol.md), then verify trace identity, drift and support across faces. Keep drawing-guided tracking separate. |
 | Can a projected example resemble TEM? | The [previous search](../microscopy-ui.md) compared whole profiles. The interval selection and ranking both had access to the part being compared. | Retain those runs as descriptive studies. For prediction, freeze disjoint context and target before retrieval. |
-| Does depth add predictive information? | The previous match scores cannot measure this. | Test on the same withheld sites as both 2D controls. Publish coverage, ties, disagreements and losses alongside gains. |
+| Does depth add predictive information? | The [first masked study](../microscopy-interplane.md) locked 52 predictions. Across 36 scored windows, serial predictions reached 6.73% pooled Dice, interpolation 5.39% and an other-region TEM library 0%. Only five windows contained marks. | Establish serial identity and increase the yield of informative sites without looking at their targets. Reassess all methods at the same sites. |
+| Does guidance improve the mask? | Pooled Dice fell from 42.42% on the acquired mask to 42.39% after guidance. Geometric and linear guidance tied. | Keep both controls and retain each changed pixel. The full-field 48.81% TEM score uses a different model, sampling frame and aggregation. |
 | Can a proposed change be justified? | A gap can be a detection failure or an observation worth retaining. | Compare original pixels with the frozen proposal. Preserve unsupported gaps and unresolved cases for review. |
+
+## What sent the investigation back to recognition?
+
+The [held-interval measurements](../microscopy-interplane.json) preserved
+the predictions before revealing target evidence. Three of the four
+automatic serial crops reaching 0031 contained ink, yet none of their
+tracked masks overlapped it. Selecting patches with the drawing raised
+a different question. That exploratory intervention reached 6.62% on
+the TEM windows and spent the only available serial reference.
+
+The [controlled comparison](../cycles/serial-recognition/protocol.md)
+transfers ten fitted heads with their original training cutoffs. Its
+eligibility follows from the [matched TEM result](../threads/centerline-joint-t28-0.md).
+
+```mermaid
+flowchart TD
+  A["Middle readout gained 1.42 Dice points over final on TEM"] --> B["Check five folds, source weights and controls"]
+  H["T40 lost 2.98 points in that comparison"] --> B
+  B --> C{"Investigator accepts matched comparison?"}
+  C -->|No| D["Publish deferral and reason"]
+  C -->|Yes| E["Seven clean serial faces • No training"]
+  E --> F["Middle and final readouts × original and overlap grids"]
+  F --> G["Seal per-fold scores, votes and masks on every face"]
+  G --> I["Open 0031 mark and prior detector mask in evaluator"]
+  I --> J{"Middle overlap beats all three controls?"}
+  J -->|Yes| K["Investigate whether tracked contours reach the marked structure"]
+  J -->|No| L["Locate failed factor, recovered marks and losses"]
+  K --> M["Screen mechanism and alternative using two literature queries"]
+  L --> M
+  M --> N["Record testable change, deferral or closure"]
+```
 
 ## How a site moves through the study
 

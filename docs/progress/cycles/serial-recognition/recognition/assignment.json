@@ -1,0 +1,22 @@
+{
+  "response_digest": "371be26e9ac651e32ec09a1460af100020685ab69ff28eba62fc70e43f395314",
+  "turn": "fca667767cd7d5208595005f233b11911815543777db2d7e40f60579c1214e79",
+  "usage": {
+    "input_tokens": 16198,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 394,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T17:35:08.843161+00:00",
+  "screening": "ec41b3d9a6234054df6097d43e1578a63f1cb8971f571b3858126a5fdd1a1138",
+  "review": {
+    "action": "compare",
+    "fit": "exact",
+    "reason": "The registered frozen comparison is eligible. Exploratory five-region TEM Dice improved by 5.22 percentage points over the archive and 1.42 points over the matched final block. Compare blocks 6 and 12 at original and half-core spacing, holding the centerline objective, training examples, exclusions, five folds, frozen heads, source cutoffs and native inference conditions paired. Seal all seven planes before evaluation. Use the existing serial mask without refitting or tuning.",
+    "prediction": "On 0031, middle-block half-core overlap will exceed the archived serial Dice of 9.2634%, final-block overlap and middle-block original spacing. Measure both block contrasts, both spacing effects and their interaction. Report precision, recall, predicted area and paired marked-pixel gains and losses.",
+    "counterexample": "T40 is the strongest reversal. Against the matched final block, middle-block Dice fell 2.98 points despite precision rising 10.99 points because recall fell 5.60 points. T24 also lost 0.05 Dice points. T28 gained 4.47 and T01 gained 3.65 points. The middle readout may selectively suppress genuine course under changed contrast.",
+    "falsifier": "A tie or loss against any of the three registered Dice comparators falsifies the primary prediction. A gain over the archived mask alone cannot establish a middle-block or overlap benefit. Disclose recall loss or excess predicted area even if Dice wins.",
+    "limitation": "One marked face in one stack cannot distinguish reproducible modality transfer from face-specific contrast, morphology or drawing conventions. The six unmarked planes provide area checks only. Pixels and related source folds supply no independent biological replication or valid uncertainty interval for generalization. A win warrants inspecting source contours and traces only. It cannot establish membrane identity, physical boundaries, useful 3D prediction or biological inversion."
+  }
+}

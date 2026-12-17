@@ -273,9 +273,28 @@ Admit the registered 15-fit comparison. Block 6 raises mean Dice by 1.417 points
 
 Locked primary split. Newly scored arms include split, reversed, early, late.
 
+### Do the TEM localization gains transfer to the marked serial face?
+
+2026-12-17 · 17:34 UTC · Evidence review · [Full entry](../cycles/journal.md#serial-frozen-depth-screening)
+
+The frozen TEM primary scored 48.81% on five regions. Reading the middle block changed Dice by +1.42 pp against the final block.
+
+### Admit a transfer test on the serial stack
+
+2026-12-17 · 17:35 UTC · Investigator · [Full entry](../cycles/journal.md#serial-frozen-depth-assignment)
+
+The registered frozen comparison is eligible. Exploratory five-region TEM Dice improved by 5.22 percentage points over the archive and 1.42 points over the matched final block. Compare blocks 6 and 12 at original and half-core spacing, holding the centerline objective, training examples, exclusions, five folds, frozen heads, source cutoffs and native inference conditions paired. Seal all seven planes before evaluation. Use the existing serial mask without refitting or tuning.
+
+### Transfer both readouts without adaptation
+
+2026-12-17 · 17:35 UTC · Registration · [Full entry](../cycles/journal.md#serial-frozen-depth-registered)
+
+Freeze every decision across 7 serial planes before opening the drawing.
+
 ## Related questions
 
 - [Five regions · Which combinations transfer?](five-joint-t28-0.md)
 - [Reward coverage of each complete training centerline](loss-five-nonlinear-head-layout.md)
 - [Five regions · Does nonlinear feature mixing help?](five-nonlinear-head.md)
+- [Do the TEM localization gains transfer to the marked serial face?](serial-frozen-depth.md)
 - [Can one head use two depths without losing T40?](five-split-depth.md)

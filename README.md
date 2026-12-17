@@ -21,10 +21,18 @@ inspect, never an instruction to close it.
 
 ## Evidence so far
 
-The [earlier virtual sections](docs/progress/microscopy-join.md) were
-selected by whole-profile agreement. They show that shapes can match.
-Whether serial geometry improves prediction of withheld tissue remains open.
-The scores below measure **localization against human drawings**.
+The [first hidden-interval study](docs/progress/microscopy-interplane.md)
+found **no improvement from serial guidance**. On 36 selected TEM windows,
+the image mask scored 42.42% pooled Dice and its guided revision scored
+42.39%. Geometry alone scored 6.73% against 5.39% for interpolation.
+Only five windows contained marked pixels. None of the four automatic
+serial traces that reached the marked face touched its drawing.
+
+The [recognition study](docs/progress/cycles/serial-recognition/protocol.md)
+tests whether the frozen TEM models can find that structure on clean
+SBF-SEM images. The single serial drawing can test localization on that
+face. It cannot validate a 3D surface or physical thickness. All scores
+here measure **localization against human drawings**.
 
 Open the [original challenge brief](http://127.0.0.1:8765/challenge) for the organizers’
 instructions, micrograph and acquisition tables. The [study inputs](http://127.0.0.1:8765/challenge#study)

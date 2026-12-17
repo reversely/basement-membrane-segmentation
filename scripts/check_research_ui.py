@@ -52,9 +52,15 @@ def inspect(url, output):
             assert page.locator('#brief math').count()==original.replace('$$','$').count('$')//2
             snapshot('method')
             page.locator('#documents').get_by_role('link',name='Evidence map',exact=True).click()
-            page.wait_for_selector('#brief .diagram svg')
-            page.locator('.diagram').scroll_into_view_if_needed()
-            snapshot('method-evidence')
+            evidence=page.request.get(url+'/api/method/evidence').json()['markdown']
+            diagrams=len(re.findall(r'^```mermaid\s*$',evidence,re.M))
+            assert diagrams>0
+            page.wait_for_function("n=>document.querySelectorAll('#brief .diagram svg').length===n",arg=diagrams)
+            for i,chart in enumerate(page.locator('#brief .diagram').all()):
+                chart.scroll_into_view_if_needed()
+                assert chart.locator('svg').is_visible()
+                assert chart.locator('svg .node').count()>0
+                snapshot('method-evidence'+('-'+str(i+1) if i else ''))
             page.locator('#documents').get_by_role('link',name='Literature',exact=True).click()
             page.wait_for_selector('#brief table')
             for link in page.locator('#brief a[href^="#"]').all():
@@ -127,6 +133,24 @@ def inspect(url, output):
                     return !!p&&p.value===current.done&&p.max===current.total;
                 }""")
                 snapshot('question-'+branch)
+            transfers=page.evaluate("""() => Object.values(topics)
+                .filter(t=>t.registration?.design?.operator==='serial-transfer').map(t=>[t.id,t.area])""")
+            for name,area in transfers:
+                page.goto(url+'/research?area='+area+'&thread='+name+'#serialQuestion')
+                page.wait_for_selector('#serialQuestion')
+                assert page.evaluate("""() => {
+                    const d=thread.registration.design;
+                    const panel=document.querySelector('#serialQuestion');
+                    if(!panel.innerText.includes(d.held)||!panel.innerText.includes(pct(d.serial_baseline.dice)))return false;
+                    if(thread.outcome)return panel.innerText.includes(pct(thread.outcome.results.scores[d.primary].dice))
+                        &&!!document.querySelector('#outcomes table');
+                    const record=data.trials.find(t=>t.id===thread.trial);
+                    if(record?.status!=='running'||!record.current)return true;
+                    const stage=record.stages.find(s=>s.phase===record.current.phase);
+                    const p=panel.querySelector('progress');
+                    return p?.value===stage.done&&p.max===stage.total&&panel.innerText.includes('Serial face '+record.current.fold);
+                }""")
+                snapshot('recognition-'+name)
             page.goto(url+'/research?area=context&thread=overlap#fields')
             page.wait_for_selector('.field-matrix tbody tr')
             page.get_by_label('Field', exact=True).select_option('T17')

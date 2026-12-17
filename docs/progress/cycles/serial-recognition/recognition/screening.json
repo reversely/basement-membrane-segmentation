@@ -1,0 +1,242 @@
+{
+  "question": {
+    "name": "serial-frozen-depth",
+    "source_trial": "centerline-joint-t28-0",
+    "parent": "cb148aa59fa36a3dcdd3f2652013a05c1df12e58810a0a29447623734731195f",
+    "origin": "f5440f38564e3c14f6674cad3deb1b9eb772867e6490b082643bbdbcb514d164",
+    "eligible": true,
+    "heads": {
+      "6": "centerline-course-depth-examples-head",
+      "12": "centerline-course-examples-head"
+    },
+    "archive": "overlap-archive",
+    "counterpart": "overlap-centerline-course-examples-head",
+    "candidate": "overlap-centerline-course-depth-examples-head",
+    "evidence": {
+      "overlap-archive": {
+        "parent": {
+          "dice": 0.4358563835809488,
+          "precision": 0.44641560358464144,
+          "recall": 0.5074072805216951
+        },
+        "candidate": {
+          "dice": 0.48806841748594865,
+          "precision": 0.5460701103032228,
+          "recall": 0.5322720316897034
+        },
+        "delta": {
+          "dice": 0.052212033904999844,
+          "precision": 0.09965450671858139,
+          "recall": 0.024864751168008237
+        },
+        "relative": 0.11979183022634987,
+        "regions": {
+          "T01": {
+            "parent": {
+              "dice": 0.3131000011587805,
+              "precision": 0.25909490528115303,
+              "recall": 0.43451253756590197
+            },
+            "candidate": {
+              "dice": 0.3947249815248115,
+              "precision": 0.30561430813218676,
+              "recall": 0.5686147056520783
+            },
+            "delta": {
+              "dice": 0.081624980366031,
+              "precision": 0.04651940285103373,
+              "recall": 0.1341021680861763
+            }
+          },
+          "T24": {
+            "parent": {
+              "dice": 0.5792139936392549,
+              "precision": 0.6011127788823488,
+              "recall": 0.5588546879908819
+            },
+            "candidate": {
+              "dice": 0.6407166348520044,
+              "precision": 0.6739265411442165,
+              "recall": 0.6106260639580334
+            },
+            "delta": {
+              "dice": 0.06150264121274951,
+              "precision": 0.07281376226186764,
+              "recall": 0.051771375967151534
+            }
+          },
+          "T28": {
+            "parent": {
+              "dice": 0.4965602279647828,
+              "precision": 0.6762091985092353,
+              "recall": 0.39232971759198754
+            },
+            "candidate": {
+              "dice": 0.5902819993849366,
+              "precision": 0.7415010601214648,
+              "recall": 0.4902933384024997
+            },
+            "delta": {
+              "dice": 0.09372177142015387,
+              "precision": 0.06529186161222944,
+              "recall": 0.09796362081051219
+            }
+          },
+          "T32": {
+            "parent": {
+              "dice": 0.332898631331546,
+              "precision": 0.22881994613648138,
+              "recall": 0.70101685232446
+            },
+            "candidate": {
+              "dice": 0.3847247682970292,
+              "precision": 0.27320090160252497,
+              "recall": 0.6736650124034872
+            },
+            "delta": {
+              "dice": 0.05182613696548316,
+              "precision": 0.04438095546604359,
+              "recall": -0.027351839920972787
+            }
+          },
+          "T40": {
+            "parent": {
+              "dice": 0.4575090638103798,
+              "precision": 0.4668411891139886,
+              "recall": 0.4503226071352444
+            },
+            "candidate": {
+              "dice": 0.42989370337096156,
+              "precision": 0.7361077405157213,
+              "recall": 0.3181610380324182
+            },
+            "delta": {
+              "dice": -0.027615360439418257,
+              "precision": 0.26926655140173267,
+              "recall": -0.13216156910282623
+            }
+          }
+        }
+      },
+      "overlap-centerline-course-examples-head": {
+        "parent": {
+          "dice": 0.4739008604853998,
+          "precision": 0.5175974878444931,
+          "recall": 0.5164090950313364
+        },
+        "candidate": {
+          "dice": 0.48806841748594865,
+          "precision": 0.5460701103032228,
+          "recall": 0.5322720316897034
+        },
+        "delta": {
+          "dice": 0.014167557000548836,
+          "precision": 0.028472622458729724,
+          "recall": 0.01586293665836702
+        },
+        "relative": 0.02989561358052296,
+        "regions": {
+          "T01": {
+            "parent": {
+              "dice": 0.35822802465116516,
+              "precision": 0.3267160175616646,
+              "recall": 0.4171946057861561
+            },
+            "candidate": {
+              "dice": 0.3947249815248115,
+              "precision": 0.30561430813218676,
+              "recall": 0.5686147056520783
+            },
+            "delta": {
+              "dice": 0.03649695687364635,
+              "precision": -0.02110170942947781,
+              "recall": 0.1514200998659222
+            }
+          },
+          "T24": {
+            "parent": {
+              "dice": 0.6411786580722849,
+              "precision": 0.622199004701548,
+              "recall": 0.6613526605343718
+            },
+            "candidate": {
+              "dice": 0.6407166348520044,
+              "precision": 0.6739265411442165,
+              "recall": 0.6106260639580334
+            },
+            "delta": {
+              "dice": -0.00046202322028054965,
+              "precision": 0.051727536442668476,
+              "recall": -0.05072659657633838
+            }
+          },
+          "T28": {
+            "parent": {
+              "dice": 0.5456102718804241,
+              "precision": 0.7535382296290093,
+              "recall": 0.42761586807494445
+            },
+            "candidate": {
+              "dice": 0.5902819993849366,
+              "precision": 0.7415010601214648,
+              "recall": 0.4902933384024997
+            },
+            "delta": {
+              "dice": 0.04467172750451254,
+              "precision": -0.01203716950754452,
+              "recall": 0.06267747032755527
+            }
+          },
+          "T32": {
+            "parent": {
+              "dice": 0.3648118543985782,
+              "precision": 0.25931509984982576,
+              "recall": 0.7016761590140076
+            },
+            "candidate": {
+              "dice": 0.3847247682970292,
+              "precision": 0.27320090160252497,
+              "recall": 0.6736650124034872
+            },
+            "delta": {
+              "dice": 0.019912913898450957,
+              "precision": 0.013885801752699212,
+              "recall": -0.0280111466105204
+            }
+          },
+          "T40": {
+            "parent": {
+              "dice": 0.4596754934245467,
+              "precision": 0.6262190874804181,
+              "recall": 0.3742061817472021
+            },
+            "candidate": {
+              "dice": 0.42989370337096156,
+              "precision": 0.7361077405157213,
+              "recall": 0.3181610380324182
+            },
+            "delta": {
+              "dice": -0.029781790053585167,
+              "precision": 0.10988865303530315,
+              "recall": -0.05604514371478392
+            }
+          }
+        }
+      }
+    },
+    "batch": "f92c6294-c852-4e3d-9cee-ee2cf1802e95",
+    "held": "0031",
+    "serial_baseline": {
+      "dice": 0.09263401460487611,
+      "precision": 0.05079812326649388,
+      "recall": 0.5250515865148078,
+      "drawing": "b12e369ee39a37b81fba94d1a3bfbdabf816e4e34d97aa90ae5f99661fa9d415-4638x4068-1",
+      "prediction": "95cdd40863d780e79d4a3b0302f14ab143c7a242bd14ed13a444cc330504ccb5"
+    },
+    "policy": "ebe555a58d512eff324585a6766ae5d577d1f1ea320ee5119e6832a4addecbfd",
+    "protocol": "b3f44decac99a2d7be1e5b48849143c7ad18c21bed6fc003db58170870020388",
+    "literature": "35e75163727ab85ca6a559f420b31333f1412d60657cef18c74c99cb6f243e3d",
+    "method": "360a1c252375bb050066bbbc769f886c8c3c566e0a1a49b9f5d7e71545fc51bb"
+  },
+  "completed": "2026-12-17T17:34:56.715217+00:00"
+}

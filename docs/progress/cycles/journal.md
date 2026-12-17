@@ -2268,3 +2268,45 @@ Locked primary split. Newly scored arms include split, reversed, early, late.
 Active comparator centerline-course-depth-examples-head. The unchanged model, archived overlap and registered removals keep their original fitted states and training cutoffs.
 
 A tie or loss against any required comparator defeats advancement. Failure of either field's recall gain under either calibration, failure to improve T46 Dice, or a regional Dice loss in T32 or T40 defeats the recovery prediction. A nonpositive reversed-assignment gain defeats assignment stability. Keep these findings separate and never substitute the reversal.
+
+<a id="serial-frozen-depth-screening"></a>
+
+## 2026-12-17 · 17:34 UTC | Do the TEM localization gains transfer to the marked serial face?
+
+Evidence review · [serial-frozen-depth](../threads/serial-frozen-depth.md) · [centerline-joint-t28-0](../threads/centerline-joint-t28-0.md) · [Source](../cycles/serial-recognition/recognition/screening.json)
+
+The frozen TEM primary scored 48.81% on five regions. Reading the middle block changed Dice by +1.42 pp against the final block.
+
+Individual TEM regions · T01 +3.65 pp, T24 -0.05 pp, T28 +4.47 pp, T32 +1.99 pp, T40 -2.98 pp.
+
+The earlier serial detector scored 9.26% on face 0031, with 5.08% precision and 52.51% recall.
+
+Only one serial drawing is available. The other planes support coverage measurements only.
+
+<a id="serial-frozen-depth-assignment"></a>
+
+## 2026-12-17 · 17:35 UTC | Admit a transfer test on the serial stack
+
+Investigator · [serial-frozen-depth](../threads/serial-frozen-depth.md) · [centerline-joint-t28-0](../threads/centerline-joint-t28-0.md) · [Source](../cycles/serial-recognition/recognition/assignment.json)
+
+The registered frozen comparison is eligible. Exploratory five-region TEM Dice improved by 5.22 percentage points over the archive and 1.42 points over the matched final block. Compare blocks 6 and 12 at original and half-core spacing, holding the centerline objective, training examples, exclusions, five folds, frozen heads, source cutoffs and native inference conditions paired. Seal all seven planes before evaluation. Use the existing serial mask without refitting or tuning.
+
+On 0031, middle-block half-core overlap will exceed the archived serial Dice of 9.2634%, final-block overlap and middle-block original spacing. Measure both block contrasts, both spacing effects and their interaction. Report precision, recall, predicted area and paired marked-pixel gains and losses.
+
+T40 is the strongest reversal. Against the matched final block, middle-block Dice fell 2.98 points despite precision rising 10.99 points because recall fell 5.60 points. T24 also lost 0.05 Dice points. T28 gained 4.47 and T01 gained 3.65 points. The middle readout may selectively suppress genuine course under changed contrast.
+
+A tie or loss against any of the three registered Dice comparators falsifies the primary prediction. A gain over the archived mask alone cannot establish a middle-block or overlap benefit. Disclose recall loss or excess predicted area even if Dice wins.
+
+One marked face in one stack cannot distinguish reproducible modality transfer from face-specific contrast, morphology or drawing conventions. The six unmarked planes provide area checks only. Pixels and related source folds supply no independent biological replication or valid uncertainty interval for generalization. A win warrants inspecting source contours and traces only. It cannot establish membrane identity, physical boundaries, useful 3D prediction or biological inversion.
+
+<a id="serial-frozen-depth-registered"></a>
+
+## 2026-12-17 · 17:35 UTC | Transfer both readouts without adaptation
+
+Registration · [serial-frozen-depth](../threads/serial-frozen-depth.md) · [centerline-joint-t28-0](../threads/centerline-joint-t28-0.md) · [Source](../cycles/serial-recognition/recognition/registration.json)
+
+Freeze every decision across 7 serial planes before opening the drawing.
+
+Hold every source cutoff fixed. Cross both encoder readouts with both tile layouts. Open the single drawing only after all clean predictions are sealed.
+
+Source training cutoffs remain fixed. Each fold votes once. Vote fractions are not calibrated probabilities.

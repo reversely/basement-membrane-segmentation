@@ -5,9 +5,11 @@
 *Automated basement membrane segmentation and cross-modal morphometry through virtual sectioning.*
 
 The document of record sets the question, method, evidence requirements
-and interface. Use it for current work. The earlier microscopy studies
-compared complete profiles. Their [observations](progress/microscopy-join.md)
-remain useful for understanding the need for a withheld prediction.
+and interface. Follow the [whole-profile study](progress/microscopy-join.md)
+through the [first hidden-interval test](progress/microscopy-interplane.md)
+and the [frozen recognition comparison](progress/cycles/serial-recognition/protocol.md).
+The latter addresses a failure to establish anatomical identity on the
+only marked serial face.
 
 Start with the [research map](progress/research-map.md), [area literature
 reviews](progress/literature/README.md) and [research API](RESEARCH_API.md).

@@ -10,10 +10,22 @@ support individual steps. Predicting unseen TEM morphology from unpaired
 serial data remains an open question.
 
 The current fixed result is **48.81% five-region Dice** against drawings.
-It does not measure boundary accuracy. Prior whole-profile matches used the
-target during selection. Keep them separate from any future prediction test.
-The serial detector reached **9.26% Dice** on the only marked face. All
-six candidate patches came from one stack with unverified depth spacing.
+It measures localization. Physical edge accuracy remains unknown.
+The [first masked comparison](../progress/microscopy-interplane.md) found
+42.42% pooled Dice for the acquired image mask and 42.39% after geometric
+guidance across 36 selected windows. Only five contained marks. **Zero of
+four** automatic traces reaching the marked serial face touched its drawing.
+Depth spacing remains unverified.
+
+The [frozen recognition study](../progress/cycles/serial-recognition/protocol.md)
+tests the earlier failure on clean serial images. At 17:35 UTC the
+[investigator](../progress/cycles/serial-recognition/recognition/assignment.json)
+accepted the paired readouts and named the T40 recall loss as counterevidence.
+The supervisor [registered](../progress/experiments/serial-frozen-depth/registration.json)
+and dispatched the [four-arm comparison](../progress/threads/serial-frozen-depth.md).
+All ten fitted heads retain the original cutoffs. The evaluator must wait
+for all seven planes and beat three controls on 0031, including the
+9.26% prior. Serial scores stay outside the TEM ranking.
 
 The [prospective study](../progress/maps/live-study.md) began in the
 attached workspace at 15:22 UTC with the built-in backend. The controller
@@ -23,7 +35,8 @@ The 18 sampling calls finished and the controller selected smoothing
 at 15:58 UTC. Two ranking assessments followed smoothing. The first
 grid-shift assessment finished at 16:35 UTC. Local and global brightness
 cost measurements followed. The controller completed T01 confirmation and
-started T24 benchmarks by 17:04 UTC. The outer comparison remains sealed.
+started T24 benchmarks by 17:04 UTC. T24 entered adaptive sampling cost
+measurements by 17:30 UTC. The outer comparison remains sealed.
 The [current reserve](../progress/maps/study-timing.md) is 145 protected
 fits, 10.19 elapsed hours, 9.39 CPU hours and 60.12 GB. The figure excludes
 adaptive experiments and is a projection. No outer score has been released.
@@ -60,7 +73,8 @@ The [joint classifier follow-ups](../progress/cycles/shared-readouts/protocol.md
 opened from paired removal effects. The [investigator decision](../progress/cycles/shared-readouts/representation/assignment.json)
 authorized the 15-fit split-depth comparison on the nine reused drawings.
 The controller dispatched [five-split-depth](../progress/experiments/five-split-depth/registration.json)
-at 16:35 UTC. Its primary and controls are fixed. No score has been released.
+at 16:35 UTC. All 15 fits and 20 calibrations completed. Prediction began
+at 17:35 UTC. Its primary and controls are fixed. No score has been released.
 
 The [activity view](http://127.0.0.1:8765/) tracks active sessions
 independently of numeric trials and the [adaptive study](http://127.0.0.1:8765/monitor?run=lung01).
@@ -507,6 +521,12 @@ assessment and reserves the paired confirmation. Full prospective replay
 and release are unverified until terminal decisions and refits exist.
 
 ## Verification and history
+
+GitHub [Verify 141](https://github.com/reversely/basement-membrane-segmentation/actions/runs/50109332520)
+restored both Windows and Linux after the checkout and tensor dependency
+repairs. [Verify 148](https://github.com/reversely/basement-membrane-segmentation/actions/runs/50115390854)
+passed the serial study code on both platforms. The [operating record](OPERATIONS.md#github-verification)
+separates portable checks from native execution and private-data tests.
 
 Windows with pinned PyTorch 2.9.1 CPU passed all 87 tests at the first frozen
 grid checkpoint. The research and isolation suite passed all 12 tests
