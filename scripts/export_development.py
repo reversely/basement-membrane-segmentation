@@ -20,7 +20,7 @@ def export(run_id):
     ledger = Ledger(root/'ledger.sqlite')
     try:
         verify_committed_artifacts(ledger)
-        for phase in ('inner','confirmation','native'):
+        for phase in ('inner','confirmation','native','adaptive'):
             rows = ledger.rows(phase)
             if not rows or any(row['state']!='committed' for row in rows):
                 continue
@@ -38,7 +38,7 @@ def export(run_id):
         ledger.close()
     for name,pattern in [('controls','T*.json'),('mechanisms','T*.json'),('sampling','T*.json'),
                          ('smoothing','*/*/comparison.json'), ('repeats','T*.json'),
-                         ('confirmation','*.json')]:
+                         ('confirmation','*.json'),('losses','*/results.json')]:
         data = {p.relative_to(root/name).as_posix():json.loads(p.read_text())
                 for p in sorted((root/name).glob(pattern))}
         if data:

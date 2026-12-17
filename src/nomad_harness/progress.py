@@ -1,0 +1,39 @@
+"""Durable progress for foreground analyses outside the fit ledger."""
+from contextlib import contextmanager
+import json
+import os
+import time
+
+from .smoothing import write_record
+from .supervision import lock_controller
+
+
+@contextmanager
+def progress(root, name, title, total):
+    directory = root/'operations'
+    directory.mkdir(exist_ok=True)
+    with (directory/(name+'.lock')).open('a+b') as handle:
+        lock_controller(handle)
+        path = directory/(name+'.json')
+        history = directory/(name+'.jsonl')
+        start = time.monotonic()
+        cpu = time.process_time()
+        state = dict(name=name,title=title,total=total,done=0,status='running',started=time.time(),
+                     pid=os.getpid())
+
+        def update(done, detail, **changes):
+            state.update(done=done,detail=detail,updated=time.time(),seconds=time.monotonic()-start,
+                         cpu_seconds=time.process_time()-cpu,**changes)
+            with history.open('a',encoding='utf-8') as log:
+                log.write(json.dumps(state,allow_nan=False)+'\n')
+            write_record(path,state)
+            print(f"{title} [{done}/{total}] {detail}",flush=True)
+
+        update(0,'Starting')
+        try:
+            yield update
+        except BaseException as exc:
+            update(state['done'],str(exc) or type(exc).__name__,status='blocked')
+            raise
+        else:
+            update(total,'Finished',status='complete')

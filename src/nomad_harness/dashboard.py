@@ -12,10 +12,28 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 import numpy as np
+import psutil
 
 from .data import MARKED, study_field
 
 PROJECT = Path(__file__).resolve().parents[2]
+
+
+def operations(root):
+    rows = []
+    for path in (root/'operations').glob('*.json'):
+        task = json.loads(path.read_text(encoding='utf-8'))
+        if task['status']=='running':
+            try:
+                process = psutil.Process(task['pid'])
+                interrupted = process.create_time()>task['started'] or not process.is_running()
+            except psutil.NoSuchProcess:
+                interrupted = True
+            if interrupted:
+                task.update(status='interrupted', detail='Process exited before recording a result')
+        rows.append({k:task[k] for k in ('name','title','status','done','total','started','updated',
+                                         'seconds','detail')})
+    return sorted(rows,key=lambda item:item['started'])
 
 
 def read_agents():
@@ -78,7 +96,8 @@ def read_run(study_id):
         for path in sorted((root/'smoothing').glob('*/*/comparison.json'), key=lambda p: p.stat().st_mtime_ns):
             result = json.loads(path.read_text())
             comparisons.append({k: result[k] for k in ('search', 'parent', 'scales', 'wall_seconds')})
-        return {'comparisons': comparisons, 'id': study_id, 'state': study['state'], 'reason': study['reason'],
+        return {'comparisons': comparisons, 'operations':operations(root),
+                'id': study_id, 'state': study['state'], 'reason': study['reason'],
                 'profile': manifest['profile'], 'reproduction': manifest.get('reproduction'), 'methods': manifest.get('methods', []), 'started': study['started'],
                 'jobs': jobs, 'decisions': decisions, 'released': released, 'events': events}
     finally:
@@ -154,7 +173,8 @@ def overview():
                 runs.append(dict(id=root.name, started=row['started'], state=row['state'],
                                  reason=row['reason'], scope=manifest.get('scope',manifest['profile']),
                                  counts=counts, active=active, latest=latest, groups=groups,
-                                 reviews=reviews, tasks=counts_by_task, confirmations=confirmations))
+                                 operations=operations(root), reviews=reviews, tasks=counts_by_task,
+                                 confirmations=confirmations))
             finally:
                 db.close()
         except (sqlite3.Error, ValueError, KeyError):

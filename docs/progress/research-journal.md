@@ -273,3 +273,19 @@ Unmatched positions at ten slots increased from 285 to 302. The observations are
 ### Inspect the result
 
 In the monitor select inner01, T24 sealed, the inner benchmark and E on T05. Toggle image orientation under Review positions. The pool grows by 46 while the number of low-contrast hits at ten remains zero. The added positions are marked in the ranked list when they enter the chosen budget. The full results are in artifacts/reports/inner01/tangents-evidence.json.
+
+## 2026-12-16 · 21:02 ET | Reopening the recall losses
+
+The first investigation flagged higher Dice with lower recall and stopped before tracing those losses. Completing that check opened a brightness comparison in all five searches for W. With T40 sealed the same pattern also recurred for W+E against W.
+
+### How the diagnosis works
+
+The evaluator reproduced all binary mask counts from each training-calibrated threshold, including both smoothing scales. Across 36 validation field evaluations it marked every gain and loss on the drawing. At each eligible reference centre lost by the calibrated mask, it asked if the candidate reached the stretch within 100 nm at a fixed prediction area. A recovered site indicates threshold sensitivity. A site neither arm reached at that area gives no paired evidence for a loss of reach.
+
+When only the parent reached a site, an above-cutoff response within 250 nm but outside the original corridor counts as displacement. Otherwise the site lost rank. For the brightness test the evaluator took the mean fraction due to rank among fields with persistent low-quarter losses at 2% area. It retained the 1% and 4% readings and the exact site positions separately. Each comparison requires at least two qualifying regions in the same search to refit.
+
+### The next comparison
+
+W versus L qualified in two regions per search except with T32 sealed, where three qualified. W+E versus W qualified in T24 and T28 with T40 sealed. E alone has no native branch for this intervention. The test adds one image channel using either local or whole-image standardization, keeping the drawing, folds, pixel draws and head recipe fixed. A smaller penalty under half contrast plus improved faint reach on untouched images would support the brightness explanation. Native Dice, precision and recall determine segmentation performance.
+
+The original confirmation was limited to the candidates already evaluated. These additional development comparisons do not change that historical record. The paired field summaries are in artifacts/reports/inner01/losses-evidence.json.

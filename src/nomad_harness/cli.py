@@ -155,6 +155,8 @@ def main():
     sampling.add_argument("--id", required=True)
     mechanisms = sub.add_parser("mechanisms", help="Investigate development rank and geometry losses")
     mechanisms.add_argument("--id", required=True)
+    losses = sub.add_parser("losses", help="Trace changes in painted coverage and equal-area reach")
+    losses.add_argument("--id", required=True)
     smoothing = sub.add_parser("smoothing", help="Evaluate calibrated smoothing and conditional placement")
     smoothing.add_argument("--id", required=True)
     development = sub.add_parser("develop", help="Run the real inner comparisons with sealed outer groups")
@@ -176,6 +178,9 @@ def main():
     if args.command == "investigate":
         from .workflow import execute
         return execute(args.id)
+    if args.command == "losses":
+        from .losses import investigate
+        return investigate(args.id)
     if args.command == "confirm":
         from .confirmation import confirm
         return confirm(args.id)

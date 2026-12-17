@@ -97,7 +97,7 @@ function chart(){
 }
 $('metric').onchange=chart;
 function live(runs){
-  const latest=runs.filter(r=>r.state==='running').at(-1)||runs.at(-1);
+  const latest=runs.filter(r=>r.state==='running'||r.operations?.some(x=>x.status==='running')).at(-1)||runs.at(-1);
   if(!latest){
     $('live').textContent='No local run ledger is available. Archived results remain below.';
     return;
@@ -131,7 +131,20 @@ function live(runs){
     t.repeats+' repeat pairs · '+latest.reviews+' review lists'));
   if(latest.latest)status.append(create('small','Last commit to ledger at '+clock(latest.latest)));
   card.append(text,status);
-  $('live').replaceChildren(card);
+  const operations=(latest.operations||[]).map(task=>{
+    const panel=create('article',undefined,'liveGrid'),summary=create('div'),meter=create('div');
+    summary.append(create('div',latest.id+' · '+task.status,'eyebrow'),
+      create('h3',task.title),create('p',task.detail));
+    const bar=create('progress');
+    bar.max=task.total||1;bar.value=task.done;
+    bar.setAttribute('aria-label',task.title);
+    meter.append(create('strong',task.done+' / '+task.total),bar,create('small','Updated '+clock(task.updated)));
+    panel.append(summary,meter);
+    return panel;
+  });
+  $('live').replaceChildren(...operations.filter((_,i)=>latest.operations[i].status==='running'),card);
+  $('analyses').replaceChildren(...operations.filter((_,i)=>latest.operations[i].status!=='running'));
+  $('analysisHeading').hidden=!$('analyses').children.length;
   $('runs').replaceChildren(...runs.map(r=>{
     const row=create('div',undefined,'run');
     row.append(link(r.id+' ↗',inspect(r.id)),create('small',new Date(r.started*1000).toLocaleString()),
