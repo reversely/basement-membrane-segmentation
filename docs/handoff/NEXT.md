@@ -79,14 +79,15 @@ failure in `agentcheck04` before another macOS attempt. Keep coding backend
 capability in preflight. A failed implementation and a negative scientific
 result require different outcomes.
 
-## 2. Complete the scientific policy and operators
+## 2. Verify the scientific policy on prospective evidence
 
-Read Phase 5 §§5–7 before coding the scheduler. Preserve the recurring-region
+Use Phase 5 §§5–7 to review the [live study](../progress/maps/live-study.md).
+Preserve the recurring-region
 rule, validity prerequisites, complete comparison barriers, parent provenance,
 single-change controls, finite budgets and closure reservation. Do not select
 follow-ups from the already released `native02` outer scores.
 
-| Family | Existing pieces | Missing integration |
+| Family | Existing pieces | Evidence to monitor |
 |---|---|---|
 | D · Directional support | [Removal and orientation eligibility](../progress/maps/native-triggers.md) and [ellipse operators](../progress/maps/directional-support.md) | Verify a recurring removal trade-off on eligible fits before orientation training |
 | B · Brightness | [Signed comparison planner](../progress/maps/study-native-plan.md), matched local and global channels for W and W+E and frozen half-contrast probes | Dispatch admitted tasks and collect complete private fit and frozen-probe receipts |
@@ -102,18 +103,18 @@ Use only repeats from within each evaluation group for adaptive comparisons.
 Missing measurements are not zeros. Keep Dice/precision/recall first;
 do not turn faintness or a review ranking into the sole research objective.
 
-## 3. Connect supervision, budgets, replay and GUI
+## 3. Monitor supervision, budgets, replay and GUI
 
-- Bind the [private scheduler](../progress/maps/study-policy.md) to verified
-  phase costs. Persist a complete reservation, its attempts and decisions
-  with successor jobs before handing a lease to a worker.
-- Integrate the [private confirmation policy](../progress/maps/finalist.md)
-  with the signed candidate, timed prediction, matched second draw and
-  saved-build replay. Keep a failed build separate from a negative result.
+- Follow `lung01` through its first complete private assessment and compare
+  the [scheduler](../progress/maps/study-policy.md) reservation with the
+  successor jobs. The T24 replay authorized a timing probe on T17.
+- Verify the [private confirmation policy](../progress/maps/study-selection.md)
+  on fresh scores and the saved-build replay. Keep a failed build separate
+  from a negative result.
 - Maintain five private search contexts and workspaces, with no foreign evidence,
   fitted state, labels, patches or released outer results entering a search.
-- Connect [role supervision](../progress/maps/study-execution.md) to the
-  global barrier. Verify process loss during active computation and
+- Verify [role supervision](../progress/maps/study-execution.md) at the
+  global barrier, process loss during active computation and
   the [four-fold evidence join](../progress/maps/study-assessment.md).
   The real split replay covers an abandoned lease, stale token, fit,
   calibration, inference, independent scoring and a ledger reopen.
@@ -129,7 +130,8 @@ do not turn faintness or a review ranking into the sole research objective.
 - Handle disconnected dashboard clients without repeated BrokenPipe tracebacks;
   this appeared in the final server log. Live Harbor comparison remains a tracked
   reference-access gap in the detailed progress notes.
-- Keep the full study launch blocked until these requirements pass acceptance.
+- Verify all five locks and joint release on the prospective run. Keep
+  incomplete technical checks visible in the handover.
 
 ## Definition of done
 

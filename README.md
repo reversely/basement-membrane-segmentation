@@ -60,8 +60,11 @@ neighborhood helped more than standardizing across the whole image.
 
 This verifies one implementation path. The scored investigation loop has
 separately launched bounded Codex reviewers and registered numeric follow-ups.
-An external coding agent has yet to complete an accepted source submission.
-The original adaptive search still needs full cost accounting, locks and joint release.
+Two external agents submitted objectives for fixed comparisons on Windows.
+The [live adaptive study](docs/progress/maps/live-study.md) uses the default
+built-in operators. The controller grants isolated work, evaluates all four
+development regions and records what qualified for the next comparison.
+The five decisions and the outer score are still pending.
 
 [Research API guide](docs/RESEARCH_API.md) explains the four calls, their
 permissions, the two databases and how to inspect that run.
@@ -78,6 +81,7 @@ from scientific findings. [Next work](docs/handoff/NEXT.md) lists open requireme
 | Course weighting on overlap | 43.59% to 44.20% | Four regions improved. Route preference fell 1.68 points |
 | Nonlinear classifier on overlap | 43.59% to 45.79% | Four regions improved. T40 lost 0.57 points. The longest missed stretch grew in six images |
 | Centerline penalty with the same classifier | 45.79% to 46.78% | Against zero weight, mean longest omission fell by 148.17 nm with equal region weights. It grew in three fields |
+| Centerline penalty on the four-way model | 48.40% to 48.81% | Two of five regions gained Dice. The effect was smaller than on the simpler classifier |
 | Locked adaptive procedure | No released score | Five search decisions remain outstanding |
 
 W uses local image statistics. E uses the frozen DINOv2 encoder. W+E combines
@@ -117,7 +121,10 @@ evidence. Regenerate the score maps for interactive image inspection.
 ./nomad plan --profile study --data-root "$NOMAD_DATA_ROOT"
 ```
 
-The study preflight currently reports a block. The built-in investigation runs a defined sequence. See [the API guide](docs/RESEARCH_API.md) for the separately tested implementation path and the remaining study requirements.
+The study requires a timing receipt for the installed build. The
+[operator guide](docs/handoff/OPERATIONS.md#follow-the-adaptive-study)
+describes measurement, launch and recovery. The built-in study has begun
+on Windows. A coding backend must independently pass the capability check.
 
 ## Verify
 

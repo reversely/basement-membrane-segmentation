@@ -10,7 +10,6 @@ import time
 from pathlib import Path
 
 from .supervision import controller_running
-from .coding_agent import coding_prerequisites
 from .isolation import verify_boundary
 from .data import preflight
 from .engine import replay_decisions, root_for, run
@@ -38,13 +37,16 @@ def profile_config(args):
 
 
 def readiness(config):
-    from . import study_meter
+    from . import study_meter, study_supervisor
     issues, projection = [], None
     try:
-        config.update(study_meter.prepare(config))
+        prepared = study_meter.prepare(config)
+        config.update(prepared)
         projection = study_meter.project(config)
         if projection['shortfall']:
             issues.append("Protected resource shortfall " + json.dumps(projection['shortfall'],sort_keys=True))
+        else:
+            config.update(study_supervisor.bind(prepared))
     except (OSError,RuntimeError,ValueError) as exc:
         issues.append(str(exc))
     backend = config.get("agent_backend")
@@ -54,12 +56,10 @@ def readiness(config):
         except (OSError, RuntimeError, subprocess.SubprocessError) as exc:
             issues.append(f"Independent worker isolation unavailable. {exc}")
     if backend == "codex":
-        issues.extend(coding_prerequisites())
-        issues.append("Codex dispatch is not connected to the study controller.")
+        from . import study_backend
+        issues.extend(study_backend.preflight(config))
     elif backend != "builtin":
         issues.append(f"Unknown agent backend {backend!r}. Choose builtin or codex.")
-    if config["profile"] == "study":
-        issues.append("Full adaptive study isolation and policy are incomplete. The fixed real-data benchmark supports L, W, E and W+E; see ./nomad benchmark --help.")
     if config["max_successful_fits"] < 145:
         issues.append("Reserve 80 inner, 40 confirmation, 20 fixed outer and 5 locked fits.")
     if config["max_concurrency"] != 1:
@@ -82,6 +82,11 @@ def show_status(study_id, as_json=False):
 def launch(study_id, config, foreground):
     root = root_for(study_id)
     root.mkdir(parents=True, exist_ok=True)
+    if config.get('scope')=='adaptive':
+        from . import study_supervisor
+        if controller_running(root):
+            return show_status(study_id)
+        return study_supervisor.run(study_id,config)
     ledger = Ledger(root / "ledger.sqlite")
     ledger.init(study_id, config)
     current = ledger.state()["state"]
@@ -419,7 +424,7 @@ def main():
         if args.encoder_checkpoint: command += ['--encoder-checkpoint', args.encoder_checkpoint]
         return subprocess.call(command)
     if args.command == "_supervise":
-        return run(args.id, json.loads((root_for(args.id) / "config.json").read_text()))
+        return launch(args.id, json.loads((root_for(args.id) / "config.json").read_text()), True)
     if args.command == "measure":
         from .study_meter import measure
         return measure(profile_config(args))
@@ -428,7 +433,9 @@ def main():
         problems, projection = readiness(config)
         if args.command == "plan":
             print(json.dumps({"profile": args.profile, "inner_benchmark_fits": 80,
-                              "outer_benchmark_fits": 20, "adaptive_cap": 120,
+                              "outer_benchmark_fits": 20, "adaptive_cap": (
+                                  len(config["groups"])*projection['per_search_discretionary']['fits']
+                                  if projection else None),
                               "confirmation_cap": 40, "locked_refit_cap": 5,
                               "successful_fit_ceiling": config["max_successful_fits"],
                               "outer_release_barrier": "five immutable decisions",
@@ -474,7 +481,16 @@ def main():
             return subprocess.call([sys.executable, '-m', 'nomad_harness.native_benchmark', '--id', args.id])
         return launch(args.id, config, True)
     elif args.command == "replay":
-        if json.loads((root/'config.json').read_text()).get('scope')=='development':
+        config = json.loads((root/'config.json').read_text())
+        if config.get('scope')=='adaptive':
+            from . import study_release, study_queue
+            try:
+                result = study_release.replay(study_queue.Queue(ledger,config))
+                print(json.dumps(result,sort_keys=True))
+                return 0 if result['complete'] else 2
+            finally:
+                ledger.close()
+        if config.get('scope')=='development':
             from .workflow import replay_development
             try:
                 result = replay_development(root,ledger)

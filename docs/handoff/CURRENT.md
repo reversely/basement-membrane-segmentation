@@ -2,6 +2,15 @@
 
 17 December 2026, Toronto
 
+The [prospective study](../progress/maps/live-study.md) began in the
+attached workspace at 15:22 UTC with the built-in backend. The controller
+opened 16 T01-excluded benchmark jobs and 48 isolated calls. E completed
+its first fit, both T24 predictions and independent scoring. The private
+comparison still requires all four methods and four development folds.
+The [current reserve](../progress/maps/study-timing.md) is 145 protected
+fits, 10.19 elapsed hours, 9.39 CPU hours and 60.12 GB. The figure excludes
+adaptive experiments and is a projection. No outer score has been released.
+
 The [microscopy workspace](OPERATIONS.md#microscopy-workspace) runs separately
 on port 8766. The lung subset includes 13 TEM fields and seven SBF-SEM planes.
 The Windows Edge check exercised T11, T17 and 0028 profiles, a server restart
@@ -414,6 +423,14 @@ disk-reserve stop/resume. No fitted result was lost.
 
 ## Implementation agents
 
+The [private implementation check](../progress/maps/study-backend.md)
+validated eight scoped source grants on real T26 crops. The installed
+Codex CLI 0.178.0 exposed execution and delegation in its effective tool
+declarations even under the restricted configuration. The private adapter
+refused this channel before credentials were mounted. No external private
+implementation ran. This is distinct from completed fixed-study turns,
+workspace agents and the built-in study.
+
 On Windows the fixed-study controller received two real source revisions
 through the scoped research API. The
 [weakest-quarter](../progress/threads/loss-five-encoder-depth.md) and
@@ -447,9 +464,10 @@ were removed; zero retained copies were found at wind-down.
 The research API now consumes accepted feature revisions through separate
 AppContainer fit and single-image prediction processes. The verification run
 on inner01 with T01 sealed is recorded in the journal. This is a check against
-existing development data. The complete scientific scheduler, remaining
-operators, resource charging and prospective study replay still need integration.
-The study CLI continues to reject a full adaptive launch.
+existing development data. The [five-search supervisor](../progress/maps/live-study.md)
+now executes private comparisons, commits the next assignment with the
+assessment and reserves the paired confirmation. Full prospective replay
+and release are unverified until terminal decisions and refits exist.
 
 ## Verification and history
 

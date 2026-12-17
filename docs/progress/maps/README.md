@@ -14,7 +14,9 @@ The [private selection and confirmation map](finalist.md) covers the
 separate question of which procedure to carry into a sealed region.
 It traces the two training draws, paired evidence, ties, replay and
 fallback decisions.
-The [timing study](study-timing.md) records real operation costs.
+The [live study map](live-study.md) follows all eight branches into the
+[selection and confirmation rule](study-selection.md). The
+[timing study](study-timing.md) records real operation costs.
 The [private dispatch map](study-policy.md) explains whole-comparison
 reservations. Follow an [isolated fit and prediction](study-roles.md),
 [worker recovery](study-execution.md) and [matched assessment](study-assessment.md)
@@ -23,6 +25,8 @@ through the [independent evaluator](study-evidence.md) and
 the next question.
 The [brightness and direction planner](study-native-plan.md) shows how
 signed losses lead to paired training, a single-region probe, or closure.
+The [implementation channel](study-backend.md) separates assignment,
+source validation, tool permissions and numeric grants.
 The [encoder planner](study-encoder-plan.md) compares tile shifts and
 seams before permitting a new grid or a channel-count control. The
 [sampling planner](study-sampling-plan.md) assigns probes only where

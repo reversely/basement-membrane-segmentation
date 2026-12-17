@@ -302,6 +302,41 @@ allocation and any unresolved prerequisites without fitting. See the
 [resource projection](../progress/maps/study-timing.md) before interpreting
 the estimated costs.
 
+## Follow the adaptive study
+
+The first attached study is `lung01`. The supervisor runs through the
+psmux command pane. The registered default backend is `builtin`.
+
+```powershell
+.\nomad.cmd status --id lung01 --json
+.\nomad.cmd logs --id lung01
+.\nomad.cmd submit replay --id lung01
+```
+
+The first launch on this machine used
+`.\nomad.cmd submit start --profile study --id lung01 --data-root .nomad/inputs/nomad`.
+Before a fresh launch, measure and plan with the intended configuration
+and choose a new study ID. A second launch with an active owner reports
+the existing status. For a deliberate pause, run
+`.\nomad.cmd pause --id lung01`. It drains the current role. Resume
+with `.\nomad.cmd submit resume --id lung01` to reacquire the exclusive
+lock, check the measurement, audit committed outputs and fence interrupted
+attempts. `stop` is terminal. Do not change the scientific sources or
+the numerical environment of a registered run.
+
+To test an external implementation channel use the same preflight with
+`--agent-backend codex`. The [capability check](../progress/maps/study-backend.md)
+on CLI 0.178.0 found additional model tools. A refused backend has no
+assignment and cannot silently switch implementation.
+
+The private records are in `.nomad/lung01/ledger.sqlite`. The
+[decision map](../progress/maps/live-study.md) describes each transition.
+The compact log gives operation IDs. Attempt files retain the worker
+receipts. Compressed assessments under `reports/<search>` carry the
+complete evidence, private choice set and successor registration.
+Replay checks completed decisions without a refit. It reports incomplete
+until the ledger has released the joint comparison.
+
 ## Observe existing measurements
 
 The [moving seam protocol](../progress/experiments/moving-seam/protocol.md)

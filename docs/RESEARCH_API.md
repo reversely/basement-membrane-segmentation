@@ -177,9 +177,29 @@ known implementation. No external coding model authored this run.
 workers. [Evaluation](../src/nomad_harness/operator_evidence.py) and
 [the contrast probe](../src/nomad_harness/operator_probe.py) consume their
 outputs. Two external agents have since completed scoped Windows submissions
-for the fixed comparative studies below. The full five-search controller still needs complete family
-coverage, resource charging, immutable decisions and joint release of the
-outer comparison. See [open work](handoff/NEXT.md).
+for the fixed comparative studies below.
+
+## How does the private study advance without a prompt?
+
+The [live study](progress/maps/live-study.md) started with the registered
+built-in backend. Each search excludes one region from every development
+lease. A bounded implementation submission, when configured and available,
+has access only to its signed brief and aliased observations.
+
+| Call | Input | Durable result |
+|---|---|---|
+| [Choose work](../src/nomad_harness/study_actions.py) | One search's released evidence, past charges and open questions | Ordered comparisons, reasons for exclusions and at most one reservation |
+| [Admit](../src/nomad_harness/study_queue.py) | Exact control receipts, builds, folds and costs | One timing grant or all jobs of a matched comparison |
+| [Supervise](../src/nomad_harness/study_supervisor.py) | Fenced lease for a single role | Measured usage and verified artifacts, including failed attempts |
+| [Assess](../src/nomad_harness/study_results.py) | Sealed products for every eligible field | Per-region effects, technical failures and conditions that changed |
+| [Advance](../src/nomad_harness/study_program.py) | Previous and current evidence from that search | A successor, a confirmation request or an immutable decision |
+| [Replay](../src/nomad_harness/study_release.py) | Signed records and measured costs | Rebuilt policy decisions and, after the joint barrier, the matched outer comparison |
+
+For example, the T24-excluded replay exposed six questions. The first
+reservation timed a sampling identity on T17. It provided no efficacy
+estimate. A real comparison must still reserve all affected folds, measure
+the same controls and account for the work. The [selection rules](progress/maps/study-selection.md)
+give no credit toward Dice for review-only improvements.
 
 ## How a measured loss becomes code
 
