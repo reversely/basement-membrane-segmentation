@@ -151,6 +151,13 @@ comparisons with T28 excluded use fewer images and different training sets.
 
 ## Run and inspect the project
 
+For a researcher and an agent working on the same images, open the
+[investigation desk](docs/INVESTIGATION_DESK.md) with
+`.\interplane.cmd microscopy studio --open` on Windows or
+`./interplane microscopy studio --open` on Unix. The desk includes
+native W inference, a local policy, optional Claude tool calls and a
+shared record of operations, edits and branches.
+
 Start with the [handover](docs/handoff/README.md), [Windows reproduction
 guide](docs/progress/windows-reproduction.md) and
 [commands](docs/handoff/OPERATIONS.md). The [worklog](docs/progress/research-journal.md)

@@ -31,7 +31,7 @@
    <div class="bar"><b>TEM</b><select id="tem" aria-label="TEM crop"></select><span class="grow"></span><button id="temZoom" title="Enlarge TEM" data-icon="zoom"></button></div>
    <div class="frame"><canvas id="temImage" width="1000" height="760" aria-label="TEM image, click to set a profile"></canvas><span id="temScale"></span></div>
    <div class="bar layers">
-    <label><input id="mask" type="checkbox" checked> Prediction</label>
+    <label><input id="mask" type="checkbox" checked> Archived mask</label>
     <label><input id="drawing" type="checkbox"> Drawing</label>
     <span class="grow"></span><button id="compare" title="Measure prediction against drawing">Compare</button>
    </div>
@@ -47,7 +47,12 @@
  </div>
  <div class="caption"><span>Unpaired views · Serial trace seeded from drawing 0031</span><button id="source">Sources &amp; contract</button></div>
  <section class="tools">
-  <nav><button id="measureTab">Line profile</button><button id="cutTab">Virtual section</button><button id="recordTab">Operation details</button></nav>
+  <nav><button id="measureTab">Line profile</button><button id="inferTab">Inference</button><button id="cutTab">Virtual section</button><button id="recordTab">Operation details</button></nav>
+  <div id="inferPanel" class="panel" hidden>
+    <div class="controls"><b id="inputView"></b><label>Side (px) <input type="number" min="64" max="256" id="size" value="192"></label>
+    <button id="infer" class="primary" data-icon="play">Run inference</button></div>
+    <div id="inference"></div>
+  </div>
   <div id="measurePanel" class="panel">
    <div class="controls"><select id="sampleView" aria-label="Profile image"><option value="tem">TEM</option><option value="serial">SBF-SEM</option></select>
    <label>X <input type="number" id="x" value="491" min="50" max="949"></label>

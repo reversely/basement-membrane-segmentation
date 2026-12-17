@@ -46,9 +46,9 @@ def test_real_study_and_replay(desk,tmp_path):
     doc = Studio(tmp_path).snapshot(ident)
     assert doc["plan"]["status"] == "completed"
     results = [e for e in doc["events"] if e["kind"] == "operation"]
-    assert [x["op"] for x in results] == ["inspect","overlap","profile","track","section","section","finish"]
+    assert [x["op"] for x in results] == ["inspect","infer","overlap","profile","track","section","section","finish"]
     assert results[-2]["result"]["count"] < results[-3]["result"]["count"]
-    assert results[1]["result"]["shared"] == 26860
+    assert results[2]["result"]["shared"] == 26860
     assert verify(doc,True) == doc["events"][-1]["hash"]
     doc["events"][1]["reason"] = "changed"
     with pytest.raises(ValueError,match="chain"):
@@ -166,3 +166,28 @@ def test_local_api_and_missing_key(desk):
     assert client.get("/api/runs/"+ident+"/verify").json["operations"]==0
     assert client.get("/api/image/bad").status_code==400
     assert key not in client.get("/api/runs").text
+
+
+@pytest.mark.parametrize("view", ["bend","gap","contrast","adjacent","28"])
+def test_preloaded_roi_matches_native_model(view):
+    import numpy as np
+    from . import acquire
+    args = dict(view=view, x=500, y=380, size=192)
+    r = ops.execute("infer",args,{})
+    raw = np.asarray(ops.image(view))
+    votes = []
+    for f, t in r["thresholds"].items():
+        scores = acquire.predict(raw, r["pitch_nm"], [f])
+        votes.append(scores[284:476,404:596]>=t)
+    assert list(r["thresholds"]) == ([acquire.MANIFEST["fields"][r["field"]]["group"]]
+                                      if view in ops.TEM else sorted(acquire.HEADS))
+    mask = np.zeros((192,192),bool)
+    for j,row in enumerate(r["mask_runs"]):
+        for a,b in zip(row[::2], row[1::2], strict=True):
+            mask[j,a:b] = True
+    np.testing.assert_array_equal(mask,np.sum(votes,axis=0)>len(votes)//2)
+    assert r["pixels"] == mask.sum()
+    assert r["native_xy"]==[r["origin"][0]+404,r["origin"][1]+284]
+    assert ops.preview(view,{},r) != ops.preview(view,{})
+    with pytest.raises(ValueError,match="outside"):
+        ops.execute("infer",dict(args,x=0),{})

@@ -84,6 +84,12 @@ when evaluating the held predictions.
 
 ## Microscopy workspace
 
+For the [investigation desk](../INVESTIGATION_DESK.md), verify a live
+Claude turn with authorized data and an API account. The current scope
+is local collaboration on released crops. Preserve the shared contract
+when adding acquisition providers, model adapters or access controls.
+Check operating costs and recovery on a longer multi-client session.
+
 Validate the T11–T17 transform with independent local landmarks before enabling
 linked navigation. Establish serial drift, spacing and trace support before
 quantifying depth. The [UI verification record](../progress/microscopy-ui.md)

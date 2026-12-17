@@ -106,3 +106,5 @@ pre{background:var(--faint);font:12px/1.5 Consolas,monospace;max-height:230px;ov
 @media(max-width:750px){.desk{display:none}header{height:auto;flex-wrap:wrap;justify-content:space-between;padding:8px 12px}header .grow{display:none}header button,#new{font-size:12px;margin:0;padding:5px 8px}.brand{flex-basis:100%}}
 
 #latest{padding:1px;min-height:0;color:var(--violet);background:none;border:none}
+#inference{margin-top:14px;color:var(--muted)}
+@media(max-width:690px){nav{gap:10px;flex-wrap:wrap}nav button{min-height:34px}nav button:last-child{flex-shrink:1}.layers label{font-size:11px}}

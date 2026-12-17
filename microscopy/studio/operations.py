@@ -11,6 +11,8 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy.ndimage import gaussian_filter1d
 
+from . import preloaded
+
 DATA = Path(__file__).resolve().parents[2] / "web/presentation/data"
 META = json.loads((DATA / "study.json").read_bytes())
 TEM = {k: v for k, v in META["tem"].items() if k != "field"}
@@ -20,7 +22,9 @@ FIELDS = {**TEM, **{f: dict(field=f.zfill(4), pitch=7, crop=[2160, 0, 1024, 960]
 SOURCE = {key: hashlib.sha256((DATA / (key+".png")).read_bytes()).hexdigest()
           for key in [*FIELDS, *(k+"-prediction" for k in TEM), *(k+"-mask" for k in TEM)]}
 SOURCE["metadata"] = hashlib.sha256((DATA / "study.json").read_bytes()).hexdigest()
-VERSION = hashlib.sha256(Path(__file__).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+VERSION = hashlib.sha256(b"".join(Path(f).read_bytes().replace(b"\r\n", b"\n")
+                                 for f in (__file__, preloaded.__file__)) +
+                         (preloaded.acquire.MODEL+preloaded.acquire.OPERATOR).encode()).hexdigest()
 
 
 def choice(values):
@@ -41,6 +45,9 @@ def tool(title, description, **fields):
 TOOLS = {
     "inspect": tool("Inspect image", "Open a stored raw crop. Return intensity range and calibration.",
                     view=choice(FIELDS)),
+    "infer": tool("Run inference", "Run native W on a square centred at crop x,y. Use an interior point. "
+                  "TEM uses the excluded-group head. Serial uses exploratory majority transfer.",
+                  view=choice(FIELDS), x=number(0,1023), y=number(0,959), size=number(64,256)),
     "overlap": tool("Compare masks", "Measure archived prediction against drawing in one TEM crop.",
                     view=choice(TEM)),
     "profile": tool("Sample profile", "Sample a 101-pixel horizontal intensity line at crop x,y. "
@@ -140,6 +147,11 @@ def execute(op, args, edits):
     if view:
         info = FIELDS[view]
         result.update(view=view, field=info["field"], origin=info["crop"][:2], pitch_nm=info["pitch"])
+    if op == "infer":
+        observation = preloaded.Observation(np.asarray(image(view)), info["field"],
+                                            tuple(info["crop"][:2]), info["pitch"])
+        result.update(preloaded.infer(observation,args["x"],args["y"],args["size"]))
+        return result
     if op == "inspect":
         low, high = image(view).getextrema()
         title = f'{info["field"]} · {info["pitch"]:.3f} nm/px · intensity {low}–{high}'
@@ -185,10 +197,18 @@ def execute(op, args, edits):
     return dict(summary=title, **result)
 
 
-def preview(view, edits):
+def preview(view, edits, overlay=None):
     frame = image(view).convert("RGB")
     if view in FACES:
         ImageDraw.Draw(frame).line([tuple(p) for p in traces(edits)[FACES.index(view)]], "#55ebce", 5)
+    if overlay and "mask_runs" in overlay and overlay["view"] == view:
+        left, top = overlay["crop_xy"]
+        size = overlay["width_px"]
+        draw = ImageDraw.Draw(frame,"RGBA")
+        for j, row in enumerate(overlay["mask_runs"]):
+            for a,b in zip(row[::2], row[1::2], strict=True):
+                draw.line([(left+a,top+j),(left+b-1,top+j)], (173,104,255,190))
+        draw.rectangle((left,top,left+size-1,top+size-1), outline="#f9cd5b", width=3)
     frame.thumbnail((480, 480))
     stream = io.BytesIO()
     frame.save(stream, format="PNG")
@@ -202,6 +222,9 @@ def local(plan, events, edits):
     view = plan["view"]
     if not actions:
         return "inspect", {"view": view}, "Check the source and its calibration."
+    if not done["infer"]:
+        x,y = (500,380) if view in TEM else (512,480)
+        return "infer", dict(view=view,x=x,y=y,size=192), "Compute a fresh W mask on the central native region."
     if view in TEM and not done["overlap"]:
         return "overlap", {"view": view}, "Locate disagreement between the released mask and drawing."
     if not done["profile"]:

@@ -350,6 +350,12 @@ copy use the exported assets directly.
 
 ## Microscopy workspace
 
+For the independent [investigation desk](../INVESTIGATION_DESK.md), run
+`.\interplane.cmd microscopy studio --open`. Revisit
+[port 8767](http://127.0.0.1:8767/) while the process runs.
+The guide covers Claude credentials, the shared API, inference,
+storage, restart and browser tests. The earlier viewer runs separately.
+
 Run `.\interplane.cmd paths` to see the absolute storage locations for this checkout.
 Use `.\interplane.cmd paths state` for the research root and `paths data` for the lung files.
 Paths below beginning with `$state` are relative to that research root.

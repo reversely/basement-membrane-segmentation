@@ -2,6 +2,13 @@
 
 17 December 2026, Toronto
 
+The [investigation desk](../INVESTIGATION_DESK.md) serves a separate
+human and agent workspace on port 8767. On Windows 37 microscopy tests
+passed. Two Edge clients shared operations, notes and a contour revision
+through pause, resume, branching, replay and restart. The local policy
+completed eight steps. Native W region masks matched full-crop inference
+on four TEM examples and 0028. Claude calls used simulated replies only.
+
 The [document of record](../INTERPLANE.md) separates basal lamina localization,
 native edge estimation and conditional morphological prediction. The
 [evidence map](../progress/maps/interplane.md) traces each claim to its

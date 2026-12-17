@@ -228,7 +228,7 @@ async function command(action,values={},focus=false){
  }finally{busy=false}
 }
 function act(op,args){
- const why={inspect:'Check source calibration and intensity range.',overlap:'Compare the released mask with the drawing.',
+ const why={inspect:'Check source calibration and intensity range.',infer:'Run native W on the requested raw region.',overlap:'Compare the released mask with the drawing.',
   profile:'Measure the selected line.',track:'Check lateral motion across all seven faces.',
   section:args.omit==='none'?'Inspect the projected contour.':'Test sensitivity to face '+String(args.omit).padStart(4,'0')+'.'}
  return command('operation',{op,args,reason:why[op]},true).catch(e=>notice(e.message))
@@ -264,7 +264,8 @@ $('library').onclick=async()=>{
 }
 
 function configure(start=false){
- const locked=run&&run.plan.status!=='ready'
+ const locked=start&&run&&run.plan.status!=='ready'
+ const next=!start&&run&&run.plan.status!=='ready'
  const chosen=locked?run.plan.backend:backend
  const readonly=locked?'disabled':''
  modal(start?'Start autonomous review':'Agent settings',
@@ -276,19 +277,22 @@ function configure(start=false){
   '<p class="sub">Held in this local server’s memory. Other users of this desk can run the connected agent. API usage may incur charges.</p>'+
   (connected?'<button type="button" id="forget">Disconnect key</button>':'')+
   (start?'<br><br><label><input type="checkbox" id="consent"> Send the objective, recent activity, contour edits and image previews to Anthropic for this run.</label>':'')+'</div>'+
-  (locked?'<small>Agent and budget are fixed for this run. Branch to change them.</small>':''),
+  (locked?'<small>Agent and budget are fixed for this run. Branch to change them.</small>':next?'<small>Settings apply to your next investigation or branch in this tab. The key is shared by this server.</small>':''),
   start?(locked?'Resume agent':'Start agent'):'Save settings',async()=>{
-   backend=$('provider').value;limit=+$('limit').value
-   if(backend==='claude'){
-    model=$('model').value.trim()
+   const provider=$('provider').value
+   if(provider==='claude'){
+    if(!/^claude-[a-zA-Z0-9.-]{2,80}$/.test($('model').value.trim()))throw Error('Enter a Claude model ID.')
     if($('apiKey').value){
      await api('connection',{key:$('apiKey').value.trim()});connected=true;$('apiKey').value=''
     }
     if(!connected)throw Error('Enter a key or set ANTHROPIC_API_KEY on the server.')
     if(start&&!$('consent').checked)throw Error('Confirm what will be sent before starting.')
    }
+   backend=provider;limit=+$('limit').value
+   if(backend==='claude')model=$('model').value.trim()
    if(start)await command(locked?'resume':'start',{backend,limit,model,consent:backend==='claude'})
    display()
+   if(next)notice('Saved for the next investigation. Open New investigation or Branch run.')
   })
  $('provider').value=chosen
  $('provider').onchange=()=>{
@@ -358,7 +362,7 @@ $('palette').onclick=()=>{
   })
  $('operation').onchange=()=>{
   const op=$('operation').value,spec=schema.tools[op]
-  const defaults={...views.location(),station:views.trackPoint(),...views.cutParams(),verdict:'Unresolved'}
+  const defaults={...views.location(),size:+$('size').value,station:views.trackPoint(),...views.cutParams(),verdict:'Unresolved'}
   $('params').innerHTML='<small>'+(schema.agent_tools.includes(op)?'Researcher + agent':'Researcher only')+'</small><p>'+esc(spec.description)+'</p>'+
    Object.entries(spec.input_schema.properties).map(([key,v])=>{
     const field=v.enum?'<select name="'+key+'">'+v.enum.map(n=>'<option '+(defaults[key]===n?'selected':'')+' value="'+n+'">'+esc(schema.views[n]?.field||n)+'</option>').join('')+'</select>':

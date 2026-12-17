@@ -1,17 +1,18 @@
 const $=id=>document.getElementById(id)
 const cache=new Map()
-let schema, edits={}, generation=0, station=142, editing=false, draft, section, recorded
+let schema, edits={}, generation=0, station=142, editing=false, draft, section, recorded, inference
 const initial={bend:[491,377],gap:[516,441],adjacent:[481,326],contrast:[449,311]}
 export const currentView=()=>$('sampleView').value==='tem'?$('tem').value:$('face').value
 export const location=()=>({view:currentView(),x:+$('x').value,y:+$('y').value})
 export const trackPoint=()=>station
 export const cutParams=()=>({angle:+$('angle').value,step_nm:+$('step').value,omit:$('omit').value})
 export function tab(name){
- for(const id of ['measure','cut','record']){
+ for(const id of ['measure','infer','cut','record']){
   $(id+'Tab').classList.toggle('on',name===id)
   $(id+'Panel').hidden=name!==id
  }
  if(name==='measure')drawProfile()
+ if(name==='infer')render()
 }
 function pixels(name){
  if(!cache.has(name)){
@@ -76,9 +77,23 @@ export async function render(){
  if(draft)dot(b,draft.x,draft.y,10,'#f58bac')
  const {view,x,y}=location()
  const ctx=view===tem?a:b
- line(ctx,[[x-50,y],[x+50,y]],'#0f192d',8)
- line(ctx,[[x-50,y],[x+50,y]],'#fff',4)
- dot(ctx,x,y,7,'#ffb650')
+ if(!$('inferPanel').hidden){
+  const size=+$('size').value,left=x-Math.floor(size/2),top=y-Math.floor(size/2)
+  $('inputView').textContent=schema.views[view].field+' · ('+x+', '+y+')'
+  const show=inference&&inference.view===view&&inference.width_px===size&&inference.crop_xy[0]===left&&inference.crop_xy[1]===top
+  if(show){
+   ctx.fillStyle='#bb84ffdf'
+   inference.mask_runs.forEach((row,j)=>{
+    for(let i=0;i<row.length;i+=2)ctx.fillRect(left+row[i],top+j,row[i+1]-row[i],1)
+   })
+  }
+  ctx.strokeStyle='#f9cd5b';ctx.lineWidth=4;ctx.strokeRect(left,top,size,size)
+  $('inference').textContent=show?inference.summary+'. Violet shows fresh inference. '+(inference.edge_reflection?'Context reflects at the crop boundary.':'Full native context available.'):'Click an image to centre the square. Run the fitted W model on raw pixels. Serial faces use exploratory transfer.'
+ }else if(!$('measurePanel').hidden){
+  line(ctx,[[x-50,y],[x+50,y]],'#0f192d',8)
+  line(ctx,[[x-50,y],[x+50,y]],'#fff',4)
+  dot(ctx,x,y,7,'#ffb650')
+ }
  $('temScale').textContent=schema.views[tem].pitch.toFixed(2)+' nm/px'
  $('serialScale').textContent=editing?'Click a new position · station '+station:'7 nm/px · station '+station
  $('prev').disabled=face==='25';$('next').disabled=face==='31'
@@ -129,7 +144,7 @@ function coord(canvas,event){
 export function setEdits(value){edits=value;render()}
 export function reset(value){
  endEdit()
- edits=value;section=null;recorded=null;station=142
+ edits=value;section=null;recorded=null;station=142;inference=null
  $('tem').value='bend';$('face').value='28';$('sampleView').value='tem'
  $('mask').checked=true;$('drawing').checked=false;$('trace').checked=true
  $('cutResult').textContent='Cut through 0028 using an assumed depth increment. Omit a face to test contour support.'
@@ -140,12 +155,13 @@ export function endEdit(){
  editing=false;draft=null;$('edit').textContent='Edit';$('edit').classList.remove('on')
 }
 export function snapshot(){
- return {tem:$('tem').value,face:$('face').value,station,section,recorded,point:location(),cutText:$('cutResult').textContent,
+ return {tem:$('tem').value,face:$('face').value,station,section,recorded,inference,size:$('size').value,point:location(),cutText:$('cutResult').textContent,
   mask:$('mask').checked,drawing:$('drawing').checked,trace:$('trace').checked,cut:cutParams(),
-  panel:['measure','cut','record'].find(n=>!$(n+'Panel').hidden)}
+  panel:['measure','infer','cut','record'].find(n=>!$(n+'Panel').hidden)}
 }
 export function restore(v){
  endEdit();station=v.station;section=v.section
+ inference=v.inference;$('size').value=v.size
  $('tem').value=v.tem;$('face').value=v.face
  for(const k of ['mask','drawing','trace'])$(k).checked=v[k]
  $('sampleView').value=v.point.view===v.tem?'tem':'serial'
@@ -174,7 +190,12 @@ export function show(e,history){
   if(tem){$('mask').checked=e.op!=='inspect';$('drawing').checked=e.op==='overlap'}
   else $('trace').checked=e.op!=='inspect'
  }
- if(e.op==='profile'&&r.values){
+ if(e.op==='infer'&&r.mask_runs){
+  selectPoint(v,[a.x,a.y]);$('size').value=a.size;inference=r
+  if(v in initial)$('mask').checked=false
+  else $('trace').checked=false
+  tab('infer')
+ }else if(e.op==='profile'&&r.values){
   selectPoint(v,[a.x,a.y]);recorded=r;tab('measure')
  }else if(e.op==='section'&&r.path){
   section=r
@@ -191,7 +212,9 @@ export function init(contract,act,manual,revise){
   else for(const id of ['face','omit'])$(id).add(new Option(v.field,k))
  }
  $('tem').value='bend';$('face').value='28'
- for(const n of ['measure','cut','record'])$(n+'Tab').onclick=()=>tab(n)
+ for(const n of ['measure','infer','cut','record'])$(n+'Tab').onclick=()=>{tab(n);render()}
+ $('size').oninput=()=>{manual();render()}
+ $('infer').onclick=()=>act('infer',{...location(),size:+$('size').value})
  for(const k of ['mask','drawing','trace','x','y'])$(k).oninput=()=>{manual();recorded=null;render()}
  $('tem').onchange=()=>{manual();$('sampleView').value='tem';selectPoint(currentView(),initial[currentView()]);tab('measure');render()}
  $('face').onchange=()=>{
@@ -204,7 +227,7 @@ export function init(contract,act,manual,revise){
  $('temImage').onclick=event=>{
   const xy=coord($('temImage'),event)
   if(!xy)return
-  manual();$('sampleView').value='tem';selectPoint(currentView(),xy);tab('measure');render()
+  manual();$('sampleView').value='tem';selectPoint(currentView(),xy);if($('inferPanel').hidden)tab('measure');render()
  }
  $('serialImage').onclick=event=>{
   const xy=coord($('serialImage'),event)
@@ -217,7 +240,7 @@ export function init(contract,act,manual,revise){
   }
   const dist=points(view).map(([x,y])=>Math.hypot(x-xy[0],y-xy[1]))
   station=dist.indexOf(Math.min(...dist))
-  $('sampleView').value='serial';selectPoint(view,xy);tab('measure');render()
+  $('sampleView').value='serial';selectPoint(view,xy);if($('inferPanel').hidden)tab('measure');render()
  }
  $('edit').onclick=()=>{
   manual()
