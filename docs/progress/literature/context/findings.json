@@ -61,6 +61,12 @@
   "proposals": [
     {
       "title": "Check whether the seam moves when cores overlap",
+      "id": "moving-seam",
+      "threads": ["overlap", "grid"],
+      "stage": "diagnostic",
+      "reason": "The route prediction failed. A score jump at the old grid and a jump moving to the new grid have different implications. The existing maps can distinguish them.",
+      "requires": "Verify the first-draw map identities, common score units and complete periods. Freeze the axis and phase comparisons before reading pixel differences.",
+      "depends_on": [],
       "prediction": "If equal averaging repairs true stitching jumps, excess score gradients at old core boundaries should fall without an offsetting rise at the new half-stride boundaries.",
       "control": "Use the same saved logits under both grids. For each axis compare one-pixel normal jumps at phases 0 and 112 of each complete 224-pixel period with all other 14-pixel-aligned phases. Match the same positions across maps and inspect the corresponding clean-image jumps.",
       "measure": "Keep the existing whole-field Dice as the segmentation endpoint. Report differences in mean absolute normal score jumps by phase, axis, field and region alongside the existing seam and interior route preferences. Describe this as a diagnostic.",
@@ -70,6 +76,12 @@
     },
     {
       "title": "Test the reliability of central versus peripheral core predictions",
+      "id": "core-weighting",
+      "threads": ["overlap", "grid"],
+      "stage": "conditional",
+      "reason": "A mask gain by itself does not establish that the peripheral scores are worse. A reversed-weight control is needed to distinguish location from averaging.",
+      "requires": "Establish a location-dependent effect first. Register weighting and the matched reversal in a future protocol. Phase 5 G specifies uniform averaging.",
+      "depends_on": ["moving-seam"],
       "prediction": "If central context is more reliable, weighting central contributions should improve equal-region Dice over uniform and reversed weighting, with better preference on the same seam routes.",
       "control": "Keep the same cores, token arrays, frozen heads and native term. Compare normalized separable Hann weights with the existing uniform blend and a reversed assignment that swaps weights across covered positions on each axis. Reuse the parent threshold protocol independently for each arm.",
       "measure": "Use equal-region Dice across all four development folds, followed by precision, recall and changes in seam and interior route preference, faint reach, displacement and retrieval. Compare both changed maps with the uniform parent and with each other.",

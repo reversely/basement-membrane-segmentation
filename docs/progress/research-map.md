@@ -4,7 +4,7 @@ The common question is how well a predicted lung basal lamina mask follows the s
 
 **41.04% → 43.59% Dice** (+2.55 pp, +6.20% relative) in the [five-region overlap comparison](../../artifacts/reports/overlap01/report.md). These fields already informed the design. The adaptive procedure has no released score.
 
-[Open the map](http://127.0.0.1:8765/research) · [Chronological journal](research-journal.md) · [Valency research](literature/README.md) · [Research API](../RESEARCH_API.md)
+[Open the map](http://127.0.0.1:8765/research) · [Chronological journal](research-journal.md) · [Experiment proposals](literature/agenda.md) · [Papers by area](literature/papers.md) · [Research API](../RESEARCH_API.md)
 
 ## How the investigation moves
 
@@ -41,7 +41,7 @@ Why does more context improve overlap while some traces leave the marked course?
 | [Frozen features and local context](threads/encoder.md) | Retain | The encoder supplied most of the improvement. Adding W to E helped three fixed regions and hurt two. The original development leaders beat W on a second draw. |
 | [Wider native support](threads/native.md) | Mixed | W improved Dice and precision while losing marked pixels. It remains the common comparator. The directional refit criterion was not met. |
 
-[Area review](literature/context/README.md) · 4 searches · 28 distinct IDs · 6 retained abstracts · 2 proposals awaiting a decision
+[Area review](literature/context/README.md) · 4 searches · 28 distinct IDs · 6 retained abstracts · [2 proposals](literature/agenda.md#context)
 
 ## Contrast and physical scale
 
@@ -54,7 +54,7 @@ Which changes recover faint stretches across different brightness and sampling c
 | [Does the encoder change the brightness effect?](threads/interaction.md) | Mixed | With T40 excluded, the local gain shrank by 0.421 percentage points after adding the encoder. The global control reversed in the opposite direction. The local combination lost to W+E. This is a retrospective contrast in one search, with no causal claim. |
 | [Pixel pitch versus information loss](threads/sampling.md) | Inconclusive | A grid-specific loss did not recur across two regions within a search. The probe did not authorize fixed-pitch training. |
 
-[Area review](literature/robustness/README.md) · 9 searches · 82 distinct IDs · 10 retained abstracts · 2 proposals awaiting a decision
+[Area review](literature/robustness/README.md) · 9 searches · 82 distinct IDs · 10 retained abstracts · [2 proposals](literature/agenda.md#robustness)
 
 ## Continuity and measurement
 
@@ -67,7 +67,7 @@ When does a better mask preserve the same course and the image evidence a reader
 | [Smoothing and profile placement](threads/smoothing.md) | Discard | No region met the joint placement criteria. Three comparisons improved recovery or faint reach. Their shared-site error was unavailable and raw ten-slot retrieval was already zero. |
 | [Repeat-view stability](threads/repeats.md) | Inconclusive | Reach varied by pair. The original drawings do not independently mark the repeat images or supply true anatomical thickness. |
 
-[Area review](literature/morphology/README.md) · 8 searches · 83 distinct IDs · 16 retained abstracts · 2 proposals awaiting a decision
+[Area review](literature/morphology/README.md) · 8 searches · 83 distinct IDs · 16 retained abstracts · [2 proposals](literature/agenda.md#morphology)
 
 ## Experiment design and execution
 

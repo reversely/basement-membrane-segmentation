@@ -29,6 +29,10 @@ Keep repeat stability separate from independent edge agreement and disease claim
 
 [Screened literature and proposals](../literature/morphology/README.md) · [Screening decisions](../literature/morphology/screening.json)
 
+**Future protocol** · [Measure how normal direction affects apparent edge spacing](../literature/agenda.md#profile-direction)
+
+Freeze the image-edge definition, paired coverage and placement sensitivity rules, then verify registered repeats for an identical frozen parent in the same evaluation group.
+
 ## Worklog
 
 ### Comparing repeated acquisitions
@@ -42,6 +46,12 @@ All four translated pairs matched the expected counts of eligible original and r
 2026-12-16 · 22:48 ET · Research · [Full entry](../research-journal.md#2026-12-16--2248-et--distinguishing-lost-course-from-genuine-tissue-gaps)
 
 The morphology worker screened 83 distinct IDs across eight searches and retained sixteen abstracts. Human lung observations describe genuine gaps beneath a continuous epithelial layer. That observation undermines a rule that connects every gap. The current drawings cannot establish whether an individual interruption is biological.
+
+### Six literature proposals now have explicit decision criteria
+
+2026-12-16 · 23:18 ET · Review · [Full entry](../research-journal.md#2026-12-16--2318-et--six-literature-proposals-now-have-explicit-decision-criteria)
+
+The three area reviews yielded 223 hits across 21 Valency searches, 167 distinct source IDs and 31 distinct retained IDs. One topology paper was selected for two questions. It counts as two readings and one source. Each of the 21 original response digests matched before adding the first author and the reported date and precision. No query was repeated. The evidence is at abstract level.
 
 ## Related questions
 

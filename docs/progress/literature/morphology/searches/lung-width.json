@@ -26,84 +26,168 @@
       "title": "Composite epithelial and endothelial basal laminas in human lungs. A structural basis for their separation and apposition in reaction to injury.",
       "doi": "",
       "source": "pubmed",
-      "base_id": "362944"
+      "base_id": "362944",
+      "first_author": "Huang, T W",
+      "author_count": 1,
+      "first_available": {
+        "value": "1978-12",
+        "precision": "month",
+        "basis": "journal_issue"
+      }
     },
     {
       "id": "3158699",
       "title": "Localization and quantitation of anionic charge sites in fetal and neonatal alveolar basement membranes.",
       "doi": "",
       "source": "pubmed",
-      "base_id": "3158699"
+      "base_id": "3158699",
+      "first_author": "Ferrara, T B",
+      "author_count": 3,
+      "first_available": {
+        "value": "1985-06",
+        "precision": "month",
+        "basis": "journal_issue"
+      }
     },
     {
       "id": "7198126",
       "title": "Structural features of alveolar wall basement membrane in the adult rat lung.",
       "doi": "",
       "source": "pubmed",
-      "base_id": "7198126"
+      "base_id": "7198126",
+      "first_author": "Vaccaro, C A",
+      "author_count": 2,
+      "first_available": {
+        "value": "1981-11",
+        "precision": "month",
+        "basis": "journal_issue"
+      }
     },
     {
       "id": "7142296",
       "title": "Alterations in alveolar basement membranes during postnatal lung growth.",
       "doi": "",
       "source": "pubmed",
-      "base_id": "7142296"
+      "base_id": "7142296",
+      "first_author": "Brody, J S",
+      "author_count": 4,
+      "first_available": {
+        "value": "1982-11",
+        "precision": "month",
+        "basis": "journal_issue"
+      }
     },
     {
       "id": "16415275",
       "title": "Alteration of fibroblast architecture and loss of Basal lamina apertures in human emphysematous lung.",
       "doi": "10.1164/rccm.200509-1434OC",
       "source": "pubmed",
-      "base_id": "16415275"
+      "base_id": "16415275",
+      "first_author": "Sirianni, Faye E",
+      "author_count": 4,
+      "first_available": {
+        "value": "2006-01-13",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
     },
     {
       "id": "14551162",
       "title": "Human alveolar wall fibroblasts directly link epithelial type 2 cells to capillary endothelium.",
       "doi": "",
       "source": "pubmed",
-      "base_id": "14551162"
+      "base_id": "14551162",
+      "first_author": "Sirianni, Faye E",
+      "author_count": 3,
+      "first_available": {
+        "value": "2003-10-09",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
     },
     {
       "id": "507532",
       "title": "Basal lamina of alveolar epithelium and capillaries: quantitative changes with aging and in diabetes mellitus.",
       "doi": "",
       "source": "pubmed",
-      "base_id": "507532"
+      "base_id": "507532",
+      "first_author": "Vracko, R",
+      "author_count": 3,
+      "first_available": {
+        "value": "1979-11",
+        "precision": "month",
+        "basis": "journal_issue"
+      }
     },
     {
       "id": "11159204",
       "title": "Basement membrane pores in human bronchial epithelium: a conduit for infiltrating cells?",
       "doi": "",
       "source": "pubmed",
-      "base_id": "11159204"
+      "base_id": "11159204",
+      "first_author": "Howat, W J",
+      "author_count": 4,
+      "first_available": {
+        "value": "2001-02",
+        "precision": "month",
+        "basis": "journal_issue"
+      }
     },
     {
       "id": "2413792",
       "title": "Alveolar wall basement membranes in bleomycin-induced pulmonary fibrosis.",
       "doi": "",
       "source": "pubmed",
-      "base_id": "2413792"
+      "base_id": "2413792",
+      "first_author": "Vaccaro, C A",
+      "author_count": 3,
+      "first_available": {
+        "value": "1985-10",
+        "precision": "month",
+        "basis": "journal_issue"
+      }
     },
     {
       "id": "6840397",
       "title": "Alterations in lung basement membrane during fetal growth and type 2 cell development.",
       "doi": "",
       "source": "pubmed",
-      "base_id": "6840397"
+      "base_id": "6840397",
+      "first_author": "Grant, M M",
+      "author_count": 3,
+      "first_available": {
+        "value": "1983-05",
+        "precision": "month",
+        "basis": "journal_issue"
+      }
     },
     {
       "id": "7103257",
       "title": "Thin alveolar epithelial partitions across connective tissue gaps in the alveolar wall of the human lung: ultrastructural observations.",
       "doi": "",
       "source": "pubmed",
-      "base_id": "7103257"
+      "base_id": "7103257",
+      "first_author": "Takaro, T",
+      "author_count": 3,
+      "first_available": {
+        "value": "1982-08",
+        "precision": "month",
+        "basis": "journal_issue"
+      }
     },
     {
       "id": "2625041",
       "title": "A new computer method for the measurement of the thickness of basement membranes.",
       "doi": "",
       "source": "pubmed",
-      "base_id": "2625041"
+      "base_id": "2625041",
+      "first_author": "Hayes, B P",
+      "author_count": 3,
+      "first_available": {
+        "value": "1989",
+        "precision": "year",
+        "basis": "journal_issue"
+      }
     }
   ]
 }

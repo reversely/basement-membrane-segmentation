@@ -26,84 +26,168 @@
       "title": "Visual Correspondences for Unsupervised Domain Adaptation on Electron Microscopy Images.",
       "doi": "10.1109/TMI.2019.2946462",
       "source": "pubmed",
-      "base_id": "31603817"
+      "base_id": "31603817",
+      "first_author": "Bermudez-Chacon, Roger",
+      "author_count": 5,
+      "first_available": {
+        "value": "2019-10-09",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
     },
     {
       "id": "1810.09734v2",
       "title": "Domain Adaptive Segmentation in Volume Electron Microscopy Imaging",
       "doi": "",
       "source": "arxiv",
-      "base_id": "1810.09734"
+      "base_id": "1810.09734",
+      "first_author": "Joris Roels",
+      "author_count": 5,
+      "first_available": {
+        "value": "2018-10-23",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "2004.02134v1",
       "title": "Adversarial-Prediction Guided Multi-task Adaptation for Semantic Segmentation of Electron Microscopy Images",
       "doi": "10.1109/JSTSP.2020.3005317",
       "source": "arxiv",
-      "base_id": "2004.02134"
+      "base_id": "2004.02134",
+      "first_author": "Jiajin Yi",
+      "author_count": 3,
+      "first_available": {
+        "value": "2020-04-05",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "2202.10773v2",
       "title": "Deep learning based domain adaptation for mitochondria segmentation on EM volumes",
       "doi": "",
       "source": "arxiv",
-      "base_id": "2202.10773"
+      "base_id": "2202.10773",
+      "first_author": "Daniel Franco-Barranco",
+      "author_count": 5,
+      "first_available": {
+        "value": "2022-02-22",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "35753105",
       "title": "Deep learning based domain adaptation for mitochondria segmentation on EM volumes.",
       "doi": "10.1016/j.cmpb.2022.106949",
       "source": "pubmed",
-      "base_id": "35753105"
+      "base_id": "35753105",
+      "first_author": "Franco-Barranco, Daniel",
+      "author_count": 5,
+      "first_available": {
+        "value": "2022-06-14",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
     },
     {
       "id": "42113097",
       "title": "Instance-Aware Pseudo-Labeling and Class-Focused Contrastive Learning for Weakly Supervised Domain Adaptive Segmentation of Electron Microscopy.",
       "doi": "10.1007/s12021-026-09786-1",
       "source": "pubmed",
-      "base_id": "42113097"
+      "base_id": "42113097",
+      "first_author": "Xiong, Shan",
+      "author_count": 4,
+      "first_available": {
+        "value": "2026-05-11",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
     },
     {
       "id": "2510.16450v2",
       "title": "Instance-Aware Pseudo-Labeling and Class-Focused Contrastive Learning for Weakly Supervised Domain Adaptive Segmentation of Electron Microscopy",
       "doi": "",
       "source": "arxiv",
-      "base_id": "2510.16450"
+      "base_id": "2510.16450",
+      "first_author": "Shan Xiong",
+      "author_count": 4,
+      "first_available": {
+        "value": "2025-10-18",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "25474809",
       "title": "Domain adaptation for microscopy imaging.",
       "doi": "10.1109/TMI.2014.2376872",
       "source": "pubmed",
-      "base_id": "25474809"
+      "base_id": "25474809",
+      "first_author": "Becker, Carlos",
+      "author_count": 3,
+      "first_available": {
+        "value": "2014-12-02",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
     },
     {
       "id": "2210.13109v4",
       "title": "WDA-Net: Weakly-Supervised Domain Adaptive Segmentation of Electron Microscopy",
       "doi": "",
       "source": "arxiv",
-      "base_id": "2210.13109"
+      "base_id": "2210.13109",
+      "first_author": "Dafei Qiu",
+      "author_count": 3,
+      "first_available": {
+        "value": "2022-10-24",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "2305.02569v1",
       "title": "Unsupervised Domain Adaptation for Neuron Membrane Segmentation based on Structural Features",
       "doi": "",
       "source": "arxiv",
-      "base_id": "2305.02569"
+      "base_id": "2305.02569",
+      "first_author": "Yuxiang An",
+      "author_count": 3,
+      "first_available": {
+        "value": "2023-05-04",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "2403.07951v1",
       "title": "SAMDA: Leveraging SAM on Few-Shot Domain Adaptation for Electronic Microscopy Segmentation",
       "doi": "",
       "source": "arxiv",
-      "base_id": "2403.07951"
+      "base_id": "2403.07951",
+      "first_author": "Yiran Wang",
+      "author_count": 2,
+      "first_available": {
+        "value": "2024-03-12",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "2503.06196v1",
       "title": "NeuroADDA: Active Discriminative Domain Adaptation in Connectomic",
       "doi": "",
       "source": "arxiv",
-      "base_id": "2503.06196"
+      "base_id": "2503.06196",
+      "first_author": "Shashata Sawmya",
+      "author_count": 4,
+      "first_available": {
+        "value": "2025-03-08",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     }
   ]
 }

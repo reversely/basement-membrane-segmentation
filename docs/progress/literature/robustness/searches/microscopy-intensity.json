@@ -24,84 +24,168 @@
       "title": "Adversarial Stain Transfer to Study the Effect of Color Variation on Cell Instance Segmentation",
       "doi": "",
       "source": "arxiv",
-      "base_id": "2209.00585"
+      "base_id": "2209.00585",
+      "first_author": "Huaqian Wu",
+      "author_count": 6,
+      "first_available": {
+        "value": "2022-09-01",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "2406.02077v3",
       "title": "Multi-target stain normalization for histology slides",
       "doi": "",
       "source": "arxiv",
-      "base_id": "2406.02077"
+      "base_id": "2406.02077",
+      "first_author": "Desislav Ivanov",
+      "author_count": 3,
+      "first_available": {
+        "value": "2024-06-04",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "35877646",
       "title": "StainCUT: Stain Normalization with Contrastive Learning.",
       "doi": "10.3390/jimaging8070202",
       "source": "pubmed",
-      "base_id": "35877646"
+      "base_id": "35877646",
+      "first_author": "Gutiérrez Pérez, José Carlos",
+      "author_count": 3,
+      "first_available": {
+        "value": "2022-07-20",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
     },
     {
       "id": "2506.19106v1",
       "title": "Staining normalization in histopathology: Method benchmarking using multicenter dataset",
       "doi": "",
       "source": "arxiv",
-      "base_id": "2506.19106"
+      "base_id": "2506.19106",
+      "first_author": "Umair Khan",
+      "author_count": 6,
+      "first_available": {
+        "value": "2025-06-23",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "21077885",
       "title": "Gradient based intensity normalization.",
       "doi": "10.1111/j.1365-2818.2010.03415.x",
       "source": "pubmed",
-      "base_id": "21077885"
+      "base_id": "21077885",
+      "first_author": "Sintorn, I-M",
+      "author_count": 5,
+      "first_available": {
+        "value": "2010-12",
+        "precision": "month",
+        "basis": "journal_issue"
+      }
     },
     {
       "id": "41748767",
       "title": "Staining normalization in histopathology: Method benchmarking using multicenter dataset.",
       "doi": "10.1038/s41598-026-40943-3",
       "source": "pubmed",
-      "base_id": "41748767"
+      "base_id": "41748767",
+      "first_author": "Khan, Umair",
+      "author_count": 7,
+      "first_available": {
+        "value": "2026-02-26",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
     },
     {
       "id": "2309.06143v2",
       "title": "Improving Generalization Capability of Deep Learning-Based Nuclei Instance Segmentation by Non-deterministic Train Time and Deterministic Test Time Stain Normalization",
       "doi": "10.1016/j.csbj.2023.12.042",
       "source": "arxiv",
-      "base_id": "2309.06143"
+      "base_id": "2309.06143",
+      "first_author": "Amirreza Mahbod",
+      "author_count": 5,
+      "first_available": {
+        "value": "2023-09-12",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "2503.08603v2",
       "title": "CellStyle: Improved Zero-Shot Cell Segmentation via Style Transfer",
       "doi": "",
       "source": "arxiv",
-      "base_id": "2503.08603"
+      "base_id": "2503.08603",
+      "first_author": "Ruveyda Yilmaz",
+      "author_count": 4,
+      "first_available": {
+        "value": "2025-03-11",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "2411.15213v1",
       "title": "Image Harmonization using Robust Restricted CDF Matching",
       "doi": "",
       "source": "arxiv",
-      "base_id": "2411.15213"
+      "base_id": "2411.15213",
+      "first_author": "Roman Stoklasa",
+      "author_count": 1,
+      "first_available": {
+        "value": "2024-11-20",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "26745946",
       "title": "A method for normalizing pathology images to improve feature extraction for quantitative pathology.",
       "doi": "10.1118/1.4939130",
       "source": "pubmed",
-      "base_id": "26745946"
+      "base_id": "26745946",
+      "first_author": "Tam, Allison",
+      "author_count": 3,
+      "first_available": {
+        "value": "2016-01",
+        "precision": "month",
+        "basis": "journal_issue"
+      }
     },
     {
       "id": "2311.06552v1",
       "title": "Stain Consistency Learning: Handling Stain Variation for Automatic Digital Pathology Segmentation",
       "doi": "",
       "source": "arxiv",
-      "base_id": "2311.06552"
+      "base_id": "2311.06552",
+      "first_author": "Michael Yeung",
+      "author_count": 7,
+      "first_available": {
+        "value": "2023-11-11",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "2402.04426v1",
       "title": "Quantitative Metrics for Benchmarking Medical Image Harmonization",
       "doi": "10.1109/ISBI56570.2024.10635289",
       "source": "arxiv",
-      "base_id": "2402.04426"
+      "base_id": "2402.04426",
+      "first_author": "Abhijeet Parida",
+      "author_count": 6,
+      "first_available": {
+        "value": "2024-02-06",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     }
   ]
 }

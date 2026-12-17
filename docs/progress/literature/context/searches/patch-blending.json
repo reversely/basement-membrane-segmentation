@@ -24,42 +24,84 @@
       "title": "Introducing Hann windows for reducing edge-effects in patch-based image segmentation",
       "doi": "10.1371/journal.pone.0229839",
       "source": "arxiv",
-      "base_id": "1910.07831"
+      "base_id": "1910.07831",
+      "first_author": "Nicolas Pielawski",
+      "author_count": 2,
+      "first_available": {
+        "value": "2019-10-17",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "32163435",
       "title": "Introducing Hann windows for reducing edge-effects in patch-based image segmentation.",
       "doi": "10.1371/journal.pone.0229839",
       "source": "pubmed",
-      "base_id": "32163435"
+      "base_id": "32163435",
+      "first_author": "Pielawski, Nicolas",
+      "author_count": 2,
+      "first_available": {
+        "value": "2020-03-12",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
     },
     {
       "id": "2607.18990v1",
       "title": "SWITi: Quantifying and Reducing Tiling Artifacts with Sliding Window Inner Tiling",
       "doi": "",
       "source": "arxiv",
-      "base_id": "2607.18990"
+      "base_id": "2607.18990",
+      "first_author": "Federico Carrara",
+      "author_count": 5,
+      "first_available": {
+        "value": "2026-07-21",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "2503.19545v1",
       "title": "Tiling artifacts and trade-offs of feature normalization in the segmentation of large biological images",
       "doi": "",
       "source": "arxiv",
-      "base_id": "2503.19545"
+      "base_id": "2503.19545",
+      "first_author": "Elena Buglakova",
+      "author_count": 6,
+      "first_available": {
+        "value": "2025-03-25",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "35988009",
       "title": "Weighted average ensemble-based semantic segmentation in biological electron microscopy images.",
       "doi": "10.1007/s00418-022-02148-3",
       "source": "pubmed",
-      "base_id": "35988009"
+      "base_id": "35988009",
+      "first_author": "Shaga Devan, Kavitha",
+      "author_count": 4,
+      "first_available": {
+        "value": "2022-08-20",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
     },
     {
       "id": "2610.12216v2",
       "title": "Stride Independent Patching for Deep Learning",
       "doi": "",
       "source": "arxiv",
-      "base_id": "2610.12216"
+      "base_id": "2610.12216",
+      "first_author": "Olivier Rukundo",
+      "author_count": 1,
+      "first_available": {
+        "value": "2026-10-08",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     }
   ]
 }

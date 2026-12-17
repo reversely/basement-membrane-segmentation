@@ -24,84 +24,158 @@
       "title": "A semi-automatic algorithm for measurement of basement membrane thickness in kidneys in electron microscopy images.",
       "doi": "10.1016/j.cmpb.2009.07.002",
       "source": "pubmed",
-      "base_id": "19646774"
+      "base_id": "19646774",
+      "first_author": "Wu, Hai-Shan",
+      "author_count": 3,
+      "first_available": {
+        "value": "2009-07-30",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
     },
     {
       "id": "20675608",
       "title": "Segmentation and thickness measurement of glomerular basement membranes from electron microscopy images.",
       "doi": "10.1093/jmicro/dfq060",
       "source": "pubmed",
-      "base_id": "20675608"
+      "base_id": "20675608",
+      "first_author": "Wu, Hai-Shan",
+      "author_count": 2
     },
     {
       "id": "19163353",
       "title": "Segmentation and analysis of the glomerular basement membrane using the split and merge method.",
       "doi": "10.1109/IEMBS.2008.4649850",
       "source": "pubmed",
-      "base_id": "19163353"
+      "base_id": "19163353",
+      "first_author": "Kamenetsky, Ilya",
+      "author_count": 3,
+      "first_available": {
+        "value": "2008",
+        "precision": "year",
+        "basis": "journal_issue"
+      }
     },
     {
       "id": "19225841",
       "title": "Segmentation and analysis of the glomerular basement membrane in renal biopsy samples using active contours: a pilot study.",
       "doi": "10.1007/s10278-009-9188-6",
       "source": "pubmed",
-      "base_id": "19225841"
+      "base_id": "19225841",
+      "first_author": "Rangayyan, Rangaraj M",
+      "author_count": 3,
+      "first_available": {
+        "value": "2009-02-19",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
     },
     {
       "id": "31019546",
       "title": "Automatic Segmentation of Pathological Glomerular Basement Membrane in Transmission Electron Microscopy Images with Random Forest Stacks.",
       "doi": "10.1155/2019/1684218",
       "source": "pubmed",
-      "base_id": "31019546"
+      "base_id": "31019546",
+      "first_author": "Cao, Lei",
+      "author_count": 4,
+      "first_available": {
+        "value": "2019-03-25",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
     },
     {
       "id": "40292949",
       "title": "A Self-Adaptive Strip Pooling Network for Segmenting the Kidney Glomerular Basement Membrane.",
       "doi": "10.3390/s25061829",
       "source": "pubmed",
-      "base_id": "40292949"
+      "base_id": "40292949",
+      "first_author": "Song, Caifang",
+      "author_count": 3,
+      "first_available": {
+        "value": "2025-03-14",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
     },
     {
       "id": "19760293",
       "title": "Analysis of the glomerular basement membrane in images of renal biopsies using the split-and-merge method: a pilot study.",
       "doi": "10.1007/s10278-009-9233-5",
       "source": "pubmed",
-      "base_id": "19760293"
+      "base_id": "19760293",
+      "first_author": "Kamenetsky, Ilya",
+      "author_count": 3,
+      "first_available": {
+        "value": "2009-09-04",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
     },
     {
       "id": "40233733",
       "title": "Glomerular Basement Membrane Thickness Estimation and Stratification via Active Semi-Supervised Learning Model.",
       "doi": "10.1159/000542658",
       "source": "pubmed",
-      "base_id": "40233733"
+      "base_id": "40233733",
+      "first_author": "Curti, Nico",
+      "author_count": 9
     },
     {
       "id": "10.1101/2025.11.05.686793v2",
       "title": "Deep Learning Enables Automated Segmentation and Quantification of Ultrastructure from Transmission Electron Microscopy Images",
       "doi": "10.1101/2025.11.05.686793",
       "source": "biorxiv",
-      "base_id": "10.1101/2025.11.05.686793"
+      "base_id": "10.1101/2025.11.05.686793",
+      "first_author": "Zou, A.",
+      "author_count": 14,
+      "first_available": {
+        "value": "2025-11-06",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "42039458",
       "title": "Deep Learning Enables Automated Segmentation and Quantification of Ultrastructure from Transmission Electron Microscopy Images.",
       "doi": "10.1101/2025.11.05.686793",
       "source": "pubmed",
-      "base_id": "42039458"
+      "base_id": "42039458",
+      "first_author": "Zou, Anqi",
+      "author_count": 14,
+      "first_available": {
+        "value": "2026-04-17",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
     },
     {
       "id": "2406.16271v1",
       "title": "Feature-prompting GBMSeg: One-Shot Reference Guided Training-Free Prompt Engineering for Glomerular Basement Membrane Segmentation",
       "doi": "",
       "source": "arxiv",
-      "base_id": "2406.16271"
+      "base_id": "2406.16271",
+      "first_author": "Xueyu Liu",
+      "author_count": 11,
+      "first_available": {
+        "value": "2024-06-24",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "29714917",
       "title": "[Distortion Correction and Intensity Inhomogeneity Correction of Glomerulus Transmission Electron Microscope Image].",
       "doi": "",
       "source": "pubmed",
-      "base_id": "29714917"
+      "base_id": "29714917",
+      "first_author": "Wu, Zhuobin",
+      "author_count": 4,
+      "first_available": {
+        "value": "2016-08",
+        "precision": "month",
+        "basis": "journal_issue"
+      }
     }
   ]
 }

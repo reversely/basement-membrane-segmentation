@@ -97,6 +97,12 @@
   "proposals": [
     {
       "title": "Test brightness alignment at the encoder input",
+      "id": "encoder-alignment",
+      "threads": ["joint-brightness", "interaction", "brightness"],
+      "stage": "future-protocol",
+      "reason": "The earlier local feature was added after encoding. That combination lost to W+E in the only complete search. It does not test input intensity alignment.",
+      "requires": "Specify a training-only reference, verify an eligible acquisition-linked loss and register both transformations for the frozen encoder in a new protocol.",
+      "depends_on": [],
       "prediction": "If differences in the shape of the gray-level distribution mask useful features, matching the encoder input to the training-region distribution will improve clean-image Dice and faint-site reach over both unchanged W+E and linear intensity scaling.",
       "control": "Change only the frozen encoder input. Compare a monotone histogram mapping with a mean-and-standard-deviation mapping to the same reference and with the original input. Keep W, sampling, grid, encoder weights, head recipe and scoring fixed. Build the reference from the training regions only.",
       "measure": "Compare equal-region Dice, precision and recall on untouched validation fields. Then compare faint-site reach at 2% area, route preference and profile error on the original pixels. Record clipping, merged gray levels and competition from adjacent tissue.",
@@ -106,6 +112,12 @@
     },
     {
       "title": "Separate encoder working pitch from loss of fine detail",
+      "id": "encoder-pitch",
+      "threads": ["sampling"],
+      "stage": "deferred",
+      "reason": "The required grid-specific loss appeared in one fine-region comparison and did not recur within a search.",
+      "requires": "Two distinct regions in the same search must show the relative grid loss. A branch-specific refit also requires a prospective protocol decision.",
+      "depends_on": [],
       "prediction": "If the encoder's physical support limits recognition on fine fields, coarser encoder input during fitting and prediction will outperform an equally degraded image returned to its original grid while the native W features remain at their original pitch.",
       "control": "Keep the original W+E parent. On 3.377 nm fields compare the encoder at the realized coarse pitch with the same area-averaged input interpolated back to its native grid before encoding. Keep other fields unchanged. Sample each branch at the same original physical locations and recalibrate on the training fields.",
       "measure": "Lead with equal-region whole-field Dice, precision and recall. Show the fine-field subset, faint reach, displacement and lost stretches in nanometres. Keep original coordinates and contrasts throughout measurement.",

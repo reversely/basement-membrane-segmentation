@@ -150,7 +150,45 @@ def papers(result):
 def bibliography(result):
     metadata = ('id', 'paper_id', 'title', 'doi', 'source', 'published', 'published_date', 'year',
                 'base_id', 'matched_queries', 'pmid', 'pmcid', 'arxiv_id')
-    return [{k: p[k] for k in metadata if p.get(k) is not None} for p in papers(result)]
+    entries = []
+    for paper in papers(result):
+        entry = {k: paper[k] for k in metadata if paper.get(k) is not None}
+        authors = paper.get('authors') or []
+        if authors:
+            entry.update(first_author=authors[0], author_count=len(authors))
+        date = (paper.get('dates') or {}).get('first_available')
+        if date and date.get('value'):
+            # A journal issue known to the month must stay at month precision.
+            entry['first_available'] = {k: date[k] for k in ('value','precision','basis') if k in date}
+        entries.append(entry)
+    return entries
+
+
+def publish_metadata(area):
+    """Enrich receipts only from their exact recorded responses. No provider calls."""
+    directory = AREAS / slug(area)
+    local = CACHE / area
+    updates = {}
+    with (local / 'search.lock').open('a+b') as handle:
+        lock_controller(handle)
+        for query in json.loads((directory / 'queries.json').read_text(encoding='utf-8')):
+            name = slug(query['id']) + '.json'
+            path = directory / 'searches' / name
+            report = json.loads(path.read_text(encoding='utf-8'))
+            response = json.loads((local/name).read_text(encoding='utf-8'))
+            if (report['query'] != query or report['server'] != 'valency'
+                    or report['response_digest'] != digest(response)):
+                raise ValueError('Changed Valency search or response ' + name)
+            entries = bibliography(response)
+            if len(entries) != len(report['papers']) or any(
+                    any(entry.get(k) != v for k,v in previous.items())
+                    for previous,entry in zip(report['papers'],entries)):
+                raise ValueError('Bibliography conflicts with original receipt ' + name)
+            if report['papers'] != entries:
+                updates[path] = dict(report, papers=entries)
+        for path, report in updates.items():
+            write(path,report)
+    print('Updated',len(updates),'search bibliographies for',area)
 
 
 def collect(area):

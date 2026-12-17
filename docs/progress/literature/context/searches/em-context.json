@@ -26,70 +26,140 @@
       "title": "Learning context cues for synapse segmentation.",
       "doi": "10.1109/TMI.2013.2267747",
       "source": "pubmed",
-      "base_id": "23771317"
+      "base_id": "23771317",
+      "first_author": "Becker, Carlos",
+      "author_count": 4,
+      "first_available": {
+        "value": "2013-06-11",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
     },
     {
       "id": "40853789",
       "title": "Glancing Beyond Patch: Spatial Contextual Cues for 3D Neuron Segmentation.",
       "doi": "10.1109/TMI.2025.3602097",
       "source": "pubmed",
-      "base_id": "40853789"
+      "base_id": "40853789",
+      "first_author": "Yan, Haiyang",
+      "author_count": 12,
+      "first_available": {
+        "value": "2026-02",
+        "precision": "month",
+        "basis": "journal_issue"
+      }
     },
     {
       "id": "25333102",
       "title": "Exploiting enclosing membranes and contextual cues for mitochondria segmentation.",
       "doi": "",
       "source": "pubmed",
-      "base_id": "25333102"
+      "base_id": "25333102",
+      "first_author": "Lucchi, Aurélien",
+      "author_count": 4,
+      "first_available": {
+        "value": "2014",
+        "precision": "year",
+        "basis": "journal_issue"
+      }
     },
     {
       "id": "23285599",
       "title": "Learning context cues for synapse segmentation in EM volumes.",
       "doi": "",
       "source": "pubmed",
-      "base_id": "23285599"
+      "base_id": "23285599",
+      "first_author": "Becker, Carlos",
+      "author_count": 4,
+      "first_available": {
+        "value": "2012",
+        "precision": "year",
+        "basis": "journal_issue"
+      }
     },
     {
       "id": "31871001",
       "title": "Mitochondria Segmentation From EM Images via Hierarchical Structured Contextual Forest.",
       "doi": "10.1109/JBHI.2019.2961792",
       "source": "pubmed",
-      "base_id": "31871001"
+      "base_id": "31871001",
+      "first_author": "Peng, Jialin",
+      "author_count": 2,
+      "first_available": {
+        "value": "2019-12-23",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
     },
     {
       "id": "24579168",
       "title": "Learning to segment neurons with non-local quality measures.",
       "doi": "",
       "source": "pubmed",
-      "base_id": "24579168"
+      "base_id": "24579168",
+      "first_author": "Kroeger, Thorben",
+      "author_count": 5,
+      "first_available": {
+        "value": "2013",
+        "precision": "year",
+        "basis": "journal_issue"
+      }
     },
     {
       "id": "22003676",
       "title": "Detection of neuron membranes in electron microscopy images using multi-scale context and radon-like features.",
       "doi": "",
       "source": "pubmed",
-      "base_id": "22003676"
+      "base_id": "22003676",
+      "first_author": "Seyedhosseini, Mojtaba",
+      "author_count": 7,
+      "first_available": {
+        "value": "2011",
+        "precision": "year",
+        "basis": "journal_issue"
+      }
     },
     {
       "id": "1506.05849v1",
       "title": "An Iterative Convolutional Neural Network Algorithm Improves Electron Microscopy Image Segmentation",
       "doi": "",
       "source": "arxiv",
-      "base_id": "1506.05849"
+      "base_id": "1506.05849",
+      "first_author": "Xundong Wu",
+      "author_count": 1,
+      "first_available": {
+        "value": "2015-06-18",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "2206.02392v1",
       "title": "Semi-Supervised Segmentation of Mitochondria from Electron Microscopy Images Using Spatial Continuity",
       "doi": "10.1109/ISBI52829.2022.9761519",
       "source": "arxiv",
-      "base_id": "2206.02392"
+      "base_id": "2206.02392",
+      "first_author": "Yunpeng Xiao",
+      "author_count": 3,
+      "first_available": {
+        "value": "2022-06-06",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "37505461",
       "title": "PS-Net: human perception-guided segmentation network for EM cell membrane.",
       "doi": "10.1093/bioinformatics/btad464",
       "source": "pubmed",
-      "base_id": "37505461"
+      "base_id": "37505461",
+      "first_author": "Shi, Ruohua",
+      "author_count": 8,
+      "first_available": {
+        "value": "2023-08-01",
+        "precision": "day",
+        "basis": "journal_issue"
+      }
     }
   ]
 }

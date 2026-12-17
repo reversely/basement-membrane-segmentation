@@ -27,84 +27,168 @@
       "title": "CAPE: Connectivity-Aware Path Enforcement Loss for Curvilinear Structure Delineation",
       "doi": "10.1007/978-3-032-05162-2_18",
       "source": "arxiv",
-      "base_id": "2504.00753"
+      "base_id": "2504.00753",
+      "first_author": "Elyar Esmaeilzadeh",
+      "author_count": 4,
+      "first_available": {
+        "value": "2025-04-01",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "2610.22210v1",
       "title": "TRACE: Topology-Aware Reconnection via Prediction-Adaptive Connectivity Enforcement for Thin-Structure Segmentation",
       "doi": "",
       "source": "arxiv",
-      "base_id": "2610.22210"
+      "base_id": "2610.22210",
+      "first_author": "Junho Moon",
+      "author_count": 2,
+      "first_available": {
+        "value": "2026-10-15",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "2003.07311v7",
       "title": "clDice -- A Novel Topology-Preserving Loss Function for Tubular Structure Segmentation",
       "doi": "10.1109/CVPR46437.2021.01629",
       "source": "arxiv",
-      "base_id": "2003.07311"
+      "base_id": "2003.07311",
+      "first_author": "Suprosanna Shit",
+      "author_count": 9,
+      "first_available": {
+        "value": "2020-03-16",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "2607.07123v1",
       "title": "Widest-Path Reachability Fields for Connectivity-Preserving Slender Structure Segmentation",
       "doi": "",
       "source": "arxiv",
-      "base_id": "2607.07123"
+      "base_id": "2607.07123",
+      "first_author": "Youcheng Zong",
+      "author_count": 5,
+      "first_available": {
+        "value": "2026-07-08",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "2407.01517v1",
       "title": "Centerline Boundary Dice Loss for Vascular Segmentation",
       "doi": "",
       "source": "arxiv",
-      "base_id": "2407.01517"
+      "base_id": "2407.01517",
+      "first_author": "Pengcheng Shi",
+      "author_count": 6,
+      "first_available": {
+        "value": "2024-07-01",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "2404.03010v2",
       "title": "Skeleton Recall Loss for Connectivity Conserving and Resource Efficient Segmentation of Thin Tubular Structures",
       "doi": "",
       "source": "arxiv",
-      "base_id": "2404.03010"
+      "base_id": "2404.03010",
+      "first_author": "Yannick Kirchhoff",
+      "author_count": 11,
+      "first_available": {
+        "value": "2024-04-03",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "2611.13511v1",
       "title": "TMAL: Topology-preserving Multi-offset Affinity Learning for Curvilinear Structure Segmentation",
       "doi": "",
       "source": "arxiv",
-      "base_id": "2611.13511"
+      "base_id": "2611.13511",
+      "first_author": "Suho Han",
+      "author_count": 4,
+      "first_available": {
+        "value": "2026-11-10",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "2205.11115v2",
       "title": "DTU-Net: Learning Topological Similarity for Curvilinear Structure Segmentation",
       "doi": "",
       "source": "arxiv",
-      "base_id": "2205.11115"
+      "base_id": "2205.11115",
+      "first_author": "Manxi Lin",
+      "author_count": 5,
+      "first_available": {
+        "value": "2022-05-23",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "2503.05541v2",
       "title": "Disconnect to Connect: A Data Augmentation Method for Improving Topology Accuracy in Image Segmentation",
       "doi": "",
       "source": "arxiv",
-      "base_id": "2503.05541"
+      "base_id": "2503.05541",
+      "first_author": "Juan Miguel Valverde",
+      "author_count": 7,
+      "first_available": {
+        "value": "2025-03-07",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "2507.21328v1",
       "title": "GLCP: Global-to-Local Connectivity Preservation for Tubular Structure Segmentation",
       "doi": "",
       "source": "arxiv",
-      "base_id": "2507.21328"
+      "base_id": "2507.21328",
+      "first_author": "Feixiang Zhou",
+      "author_count": 8,
+      "first_available": {
+        "value": "2025-07-28",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "2204.00944v2",
       "title": "Progressive Minimal Path Method with Embedded CNN",
       "doi": "",
       "source": "arxiv",
-      "base_id": "2204.00944"
+      "base_id": "2204.00944",
+      "first_author": "Wei Liao",
+      "author_count": 1,
+      "first_available": {
+        "value": "2022-04-02",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "42341831",
       "title": "Topology-aware segmentation for tubular structure in 3D microscopy.",
       "doi": "10.1088/1361-6560/ae8216",
       "source": "pubmed",
-      "base_id": "42341831"
+      "base_id": "42341831",
+      "first_author": "Sun, Yiwen",
+      "author_count": 8,
+      "first_available": {
+        "value": "2026-07-08",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
     }
   ]
 }

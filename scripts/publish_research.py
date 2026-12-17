@@ -71,6 +71,10 @@ def thread_page(data, area, topic, topics):
     if area['literature']:
         lines += [f"[Screened literature and proposals](../literature/{area['id']}/README.md) · "+
                   f"[Screening decisions](../literature/{area['id']}/screening.json)",'']
+        for p in area['literature']['proposals']:
+            if p['id'] in topic['proposals']:
+                lines += [f"**{p['stage_label']}** · [{p['title']}](../literature/agenda.md#{p['id']})",
+                          '',p['requires'],'']
     lines += ['## Worklog','']
     for entry in data['entries']:
         if tid in entry['threads']:
@@ -91,7 +95,7 @@ def overview(data):
              f"[five-region overlap comparison](../../artifacts/reports/{result['run']}/report.md). "+
              'These fields already informed the design. The adaptive procedure has no released score.','',
              '[Open the map](http://127.0.0.1:8765/research) · [Chronological journal](research-journal.md) · '+
-             '[Valency research](literature/README.md) · [Research API](../RESEARCH_API.md)','',
+             '[Experiment proposals](literature/agenda.md) · [Papers by area](literature/papers.md) · [Research API](../RESEARCH_API.md)','',
              '## How the investigation moves','',
              '```mermaid','flowchart TD',
              '    observation["Paired observation and error stage"] --> review["Check existing threads and prior evidence"]',
@@ -122,7 +126,7 @@ def overview(data):
         if lit:
             lines += [f"[Area review](literature/{area['id']}/README.md) · {len(lit['searches'])} searches · "+
                       f"{lit['records']} distinct IDs · {lit['counts']['included']} retained abstracts · "+
-                      f"{len(lit['proposals'])} proposals awaiting a decision",'']
+                      f"[{len(lit['proposals'])} proposals](literature/agenda.md#{area['id']})",'']
     lines += ['## What runs today','',*table(['Step','Owner','Output','Status'],
               [[s['title'],s['owner'],s['output'],s['state']] for s in data['loop']])]
     lines += ['## Decision rules','']
@@ -130,6 +134,69 @@ def overview(data):
         lines += ['### '+branch['case'],'',branch['action'],'']
     lines += ['## Maintenance','',
               'Edit [thread definitions](research-areas.json), the [journal](research-journal.md) and the corresponding evidence files. Run `python scripts/publish_research.py` to refresh this map and the thread pages. The dashboard reads the same sources.']
+    return lines
+
+
+def author(paper):
+    return paper.get('first_author','Unlisted author')+(' et al.' if paper.get('author_count',0)>1 else '')
+
+
+def paper_id(area, key):
+    return area+'-'+re.sub('[^a-z0-9]+','-',key.lower()).strip('-')
+
+
+def bibliography(data):
+    index = data['review']
+    lines = ['# Reviewed papers by area','',
+             f"{index['queries']} Valency searches returned {index['hits']} records and {index['distinct']} distinct source IDs. "+
+             f"The workers retained {index['included']} distinct IDs for {index['readings']} area reviews. "+
+             'These counts use source IDs, so two versions of a study need separate screening.','',
+             'Dates refer to the first availability reported by Valency. Month and year precision are preserved. These readings cover the abstracts. Follow the linked titles for the primary sources.','',
+             '[Experiment proposals](agenda.md) · [Screening protocol](README.md) · [Research map](../research-map.md)','']
+    for a in data['areas']:
+        lit, key = a['literature'],a['id']
+        if not lit:
+            continue
+        lines += ['## '+a['title'],'',lit['question'],'',lit['limitations'],'',
+                  f"[Review]({key}/README.md) · [Queries]({key}/queries.json) · [All screening decisions]({key}/screening.json)",'']
+        for p in lit['papers']:
+            if p['status']!='included':
+                continue
+            date = p.get('first_available',{})
+            when = date.get('value','Undated')+' · '+date.get('basis','date basis unavailable').replace('_',' ')
+            lines += [f'<a id="{paper_id(key,p["id"])}"></a>','',
+                      f"### {author(p)} · {when}",'',f"[{p['title']}]({p['url']})",'',
+                      p['method']+' '+p['finding'],'','**Transfer limit** · '+p['limits'],'']
+            links = [f"[{p['source']} {p['id']}]({key}/searches/{p['query']}.json)"]
+            links += [f"[{idea['title']}](agenda.md#{idea['id']})" for idea in lit['proposals'] if p['id'] in idea['sources']]
+            links += [f"[Also reviewed in {other}](#{paper_id(other,p['id'])})" for other in p['also_included']]
+            lines += [' · '.join(links),'']
+    return lines
+
+
+def agenda(data):
+    lines = ['# Which question does each experiment answer?', '',
+             'Each proposal follows a measured problem and a screened area review. The decision describes what evidence is missing. A proposal has no score and does not authorize a job.','',
+             '[Research map](../research-map.md) · [Reviewed papers](papers.md) · [Search procedures](README.md)','']
+    topics = {t['id']:t['title'] for a in data['areas'] for t in a['threads']}
+    ideas = {p['id']:p for a in data['areas'] if a['literature'] for p in a['literature']['proposals']}
+    lines += table(['Question','Decision','Why'],[[f"[{p['title']}](#{key})",p['stage_label'],p['reason']] for key,p in ideas.items()])
+    for a in data['areas']:
+        key,lit = a['id'],a['literature']
+        if not lit:
+            continue
+        papers = {p['id']:p for p in lit['papers']}
+        lines += [f'<a id="{key}"></a>','','## '+a['title'],'',lit['conclusion'],'']
+        for p in lit['proposals']:
+            lines += [f'<a id="{p["id"]}"></a>','','### '+p['title'],'',
+                      ' · '.join(f'[{topics[k]}](../threads/{k}.md)' for k in p['threads']),'',
+                      '**'+p['stage_label']+'** · '+p['requires'],'']
+            if p['depends_on']:
+                lines += ['First resolve '+' and '.join(f"[{ideas[d]['title']}](#{d})" for d in p['depends_on'])+'.','']
+            for k,name in [('prediction','Prediction'),('control','Matched comparison'),('measure','Measurement'),
+                           ('reject','When to reject'),('cost','Cost and data')]:
+                lines += ['**'+name+'** · '+p[k],'']
+            lines += [' · '.join(f'[{author(papers[k])}](papers.md#{paper_id(key,k)})' for k in p['sources']),'']
     return lines
 
 
@@ -168,6 +235,8 @@ def publish(check=False):
     data = research()
     report = data['comparison']
     pages = {DOCS/'research-map.md':overview(data), REPORTS/report['run']/'report.md':experiment(report)}
+    pages[DOCS/'literature'/'papers.md'] = bibliography(data)
+    pages[DOCS/'literature'/'agenda.md'] = agenda(data)
     topics = {t['id']:t for a in data['areas'] for t in a['threads']}
     for area in data['areas']:
         for topic in area['threads']:

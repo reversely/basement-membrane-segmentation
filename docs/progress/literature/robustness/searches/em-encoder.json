@@ -26,84 +26,168 @@
       "title": "Are Vision Foundation Models Foundational for Electron Microscopy Image Segmentation?",
       "doi": "",
       "source": "arxiv",
-      "base_id": "2602.08505"
+      "base_id": "2602.08505",
+      "first_author": "Caterina Fuster-Barcel'o",
+      "author_count": 2,
+      "first_available": {
+        "value": "2026-02-09",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "2606.21605v1",
       "title": "$\\mu$Match: Foundation Models for Semi-supervised Learning and Domain Adaptation in EM",
       "doi": "",
       "source": "arxiv",
-      "base_id": "2606.21605"
+      "base_id": "2606.21605",
+      "first_author": "Marei Freitag",
+      "author_count": 5,
+      "first_available": {
+        "value": "2026-06-19",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "10.1101/2025.04.13.648639v5",
       "title": "Unifying the Electron Microscopy Multiverse through a Large-scale Foundation Model",
       "doi": "10.1101/2025.04.13.648639",
       "source": "biorxiv",
-      "base_id": "10.1101/2025.04.13.648639"
+      "base_id": "10.1101/2025.04.13.648639",
+      "first_author": "He, L.",
+      "author_count": 6,
+      "first_available": {
+        "value": "2025-04-19",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "2505.14105v3",
       "title": "Mitigating Pretraining-Induced Attention Asymmetry in 2D+ Electron Microscopy Image Segmentation",
       "doi": "",
       "source": "arxiv",
-      "base_id": "2505.14105"
+      "base_id": "2505.14105",
+      "first_author": "Zs'ofia Moln'ar",
+      "author_count": 3,
+      "first_available": {
+        "value": "2025-05-20",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "38076794",
       "title": "Towards Generalizability and Robustness in Biological Object Detection in Electron Microscopy Images.",
       "doi": "10.1101/2023.11.27.568889",
       "source": "pubmed",
-      "base_id": "38076794"
+      "base_id": "38076794",
+      "first_author": "Giannios, Katya",
+      "author_count": 10,
+      "first_available": {
+        "value": "2023-11-27",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
     },
     {
       "id": "2403.07951v1",
       "title": "SAMDA: Leveraging SAM on Few-Shot Domain Adaptation for Electronic Microscopy Segmentation",
       "doi": "",
       "source": "arxiv",
-      "base_id": "2403.07951"
+      "base_id": "2403.07951",
+      "first_author": "Yiran Wang",
+      "author_count": 2,
+      "first_available": {
+        "value": "2024-03-12",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "10.1101/2023.11.27.568889v1",
       "title": "Towards Generalizability and Robustness in Biological Object Detection in Electron Microscopy Images",
       "doi": "10.1101/2023.11.27.568889",
       "source": "biorxiv",
-      "base_id": "10.1101/2023.11.27.568889"
+      "base_id": "10.1101/2023.11.27.568889",
+      "first_author": "GIANNIOS, K.",
+      "author_count": 10,
+      "first_available": {
+        "value": "2023-11-27",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "2004.02134v1",
       "title": "Adversarial-Prediction Guided Multi-task Adaptation for Semantic Segmentation of Electron Microscopy Images",
       "doi": "10.1109/JSTSP.2020.3005317",
       "source": "arxiv",
-      "base_id": "2004.02134"
+      "base_id": "2004.02134",
+      "first_author": "Jiajin Yi",
+      "author_count": 3,
+      "first_available": {
+        "value": "2020-04-05",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "2308.09917v3",
       "title": "Learning Multiscale Consistency for Self-supervised Electron Microscopy Instance Segmentation",
       "doi": "",
       "source": "arxiv",
-      "base_id": "2308.09917"
+      "base_id": "2308.09917",
+      "first_author": "Yinda Chen",
+      "author_count": 6,
+      "first_available": {
+        "value": "2023-08-19",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "10.1101/2025.06.25.661425v1",
       "title": "Unsupervised Multi-scale Segmentation of Cellular Cryo-electron Tomograms with Stable Diffusion Foundation Model",
       "doi": "10.1101/2025.06.25.661425",
       "source": "biorxiv",
-      "base_id": "10.1101/2025.06.25.661425"
+      "base_id": "10.1101/2025.06.25.661425",
+      "first_author": "Uddin, M. R.",
+      "author_count": 5,
+      "first_available": {
+        "value": "2025-06-28",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "2611.35228v1",
       "title": "CryoDINO: A generalizable 3D foundation model for cryo-electron tomography",
       "doi": "",
       "source": "arxiv",
-      "base_id": "2611.35228"
+      "base_id": "2611.35228",
+      "first_author": "Ahmadreza Attarpour",
+      "author_count": 14,
+      "first_available": {
+        "value": "2026-11-25",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "1810.09734v2",
       "title": "Domain Adaptive Segmentation in Volume Electron Microscopy Imaging",
       "doi": "",
       "source": "arxiv",
-      "base_id": "1810.09734"
+      "base_id": "1810.09734",
+      "first_author": "Joris Roels",
+      "author_count": 5,
+      "first_available": {
+        "value": "2018-10-23",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     }
   ]
 }

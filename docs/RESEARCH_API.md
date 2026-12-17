@@ -64,6 +64,23 @@ verification fits. Counting the latter as new scientific experiments would
 count the same comparison twice. Detailed verification records live under
 `verification/T01/`.
 
+## How the UI reads the investigation
+
+The read-only [research record](http://127.0.0.1:8765/api/research) is also
+the input to `scripts/publish_research.py`. Its top-level `review` counts
+hits, distinct source IDs, included IDs and readings across areas.
+`areas[].threads[].proposals` lists IDs in that area's
+`literature.proposals`. Each includes `stage`, `stage_label`, `reason`,
+`requires`, `depends_on` and `threads`. An ID in `sources` identifies a
+screened record in `literature.papers`. Where available, `first_available`
+includes the date, precision and basis reported by Valency. `also_included`
+identifies another area that selected the same paper.
+
+The [overview record](http://127.0.0.1:8765/api/overview) includes
+`commands` with local job ID, scoped label, timestamps, status and exit
+code. The local command history and the scientific ledger answer different
+questions. An exited command may have contributed no additional evidence.
+
 ## Where autonomy ends
 
 [The built-in submission](../src/nomad_harness/operator_build.py) uses a

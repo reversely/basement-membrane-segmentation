@@ -25,73 +25,152 @@
       "id": "423237",
       "title": "Determination of membrane thickness distribution from orthogonal intercepts.",
       "doi": "",
-      "source": "pubmed"
+      "source": "pubmed",
+      "first_author": "Jensen, E B",
+      "author_count": 3,
+      "first_available": {
+        "value": "1979-01",
+        "precision": "month",
+        "basis": "journal_issue"
+      }
     },
     {
       "id": "10871206",
       "title": "Endothelin receptor blockade prevents augmented extracellular matrix component mRNA expression and capillary basement membrane thickening in the retina of diabetic and galactose-fed rats.",
       "doi": "",
-      "source": "pubmed"
+      "source": "pubmed",
+      "first_author": "Evans, T",
+      "author_count": 4,
+      "first_available": {
+        "value": "2000-04",
+        "precision": "month",
+        "basis": "journal_issue"
+      }
     },
     {
       "id": "8986297",
       "title": "Ultrastructural and functional analyses of nephropathy in calmodulin-induced diabetic transgenic mice.",
       "doi": "",
-      "source": "pubmed"
+      "source": "pubmed",
+      "first_author": "Carlson, E C",
+      "author_count": 5,
+      "first_available": {
+        "value": "1997-01",
+        "precision": "month",
+        "basis": "journal_issue"
+      }
     },
     {
       "id": "8591814",
       "title": "The long-term metabolic function of intraportal and renal subcapsular islet isografts and the effect on glomerular basement membrane thickness in rats.",
       "doi": "10.1007/BF00402170",
-      "source": "pubmed"
+      "source": "pubmed",
+      "first_author": "Leow, C K",
+      "author_count": 3,
+      "first_available": {
+        "value": "1995-09",
+        "precision": "month",
+        "basis": "journal_issue"
+      }
     },
     {
       "id": "2312748",
       "title": "Thin basement membranes in minimally abnormal glomeruli.",
       "doi": "",
-      "source": "pubmed"
+      "source": "pubmed",
+      "first_author": "Saxena, S",
+      "author_count": 3,
+      "first_available": {
+        "value": "1990-01",
+        "precision": "month",
+        "basis": "journal_issue"
+      }
     },
     {
       "id": "8672019",
       "title": "Glomerular basement membrane thickness - a comparison of two methods of measurement in patients with unexplained haematuria.",
       "doi": "",
-      "source": "pubmed"
+      "source": "pubmed",
+      "first_author": "Das, A K",
+      "author_count": 3,
+      "first_available": {
+        "value": "1996-07",
+        "precision": "month",
+        "basis": "journal_issue"
+      }
     },
     {
       "id": "33352010",
       "title": "Combining glomerular basement membrane and tubular basement membrane assessment improves the prediction of diabetic end-stage renal disease.",
       "doi": "10.1111/1753-0407.13150",
-      "source": "pubmed"
+      "source": "pubmed",
+      "first_author": "Zhao, Lijun",
+      "author_count": 14,
+      "first_available": {
+        "value": "2021-01-05",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
     },
     {
       "id": "12164871",
       "title": "Glomerular basement membrane thickness in children: a stereologic assessment.",
       "doi": "",
-      "source": "pubmed"
+      "source": "pubmed",
+      "first_author": "Ramage, Ian J",
+      "author_count": 6,
+      "first_available": {
+        "value": "2002-09",
+        "precision": "month",
+        "basis": "journal_issue"
+      }
     },
     {
       "id": "12629676",
       "title": "Ultrastructural morphometry of capillary basement membrane thickness in normal and transgenic diabetic mice.",
       "doi": "",
-      "source": "pubmed"
+      "source": "pubmed",
+      "first_author": "Carlson, Edward C",
+      "author_count": 6,
+      "first_available": {
+        "value": "2003-04",
+        "precision": "month",
+        "basis": "journal_issue"
+      }
     },
     {
       "id": "16366093",
       "title": "Glomerular basement membrane thickness in normal adults and its application to the diagnosis of thin basement membrane disease: an Indian study.",
       "doi": "",
-      "source": "pubmed"
+      "source": "pubmed",
+      "first_author": "Rayat, C S",
+      "author_count": 4,
+      "first_available": {
+        "value": "2005-10",
+        "precision": "month",
+        "basis": "journal_issue"
+      }
     },
     {
       "id": "7453942",
       "title": "The mitochondrial content of endothelial cells and the basement membrane thickness of rat brain capillaries after portocaval anastomosis.",
       "doi": "",
-      "source": "pubmed"
+      "source": "pubmed",
+      "first_author": "Laursen, H",
+      "author_count": 1
     },
     {
       "id": "35012461",
       "title": "A comparative study of human glomerular basement membrane thickness using direct measurement and orthogonal intercept methods.",
       "doi": "10.1186/s12882-021-02634-1",
-      "source": "pubmed"
+      "source": "pubmed",
+      "first_author": "Viana, Débora Leal",
+      "author_count": 4,
+      "first_available": {
+        "value": "2022-01-10",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
     }
   ]
 }

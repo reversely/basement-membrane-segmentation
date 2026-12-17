@@ -25,84 +25,163 @@
       "title": "A semi-automatic algorithm for measurement of basement membrane thickness in kidneys in electron microscopy images.",
       "doi": "10.1016/j.cmpb.2009.07.002",
       "source": "pubmed",
-      "base_id": "19646774"
+      "base_id": "19646774",
+      "first_author": "Wu, Hai-Shan",
+      "author_count": 3,
+      "first_available": {
+        "value": "2009-07-30",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
     },
     {
       "id": "2625041",
       "title": "A new computer method for the measurement of the thickness of basement membranes.",
       "doi": "",
       "source": "pubmed",
-      "base_id": "2625041"
+      "base_id": "2625041",
+      "first_author": "Hayes, B P",
+      "author_count": 3,
+      "first_available": {
+        "value": "1989",
+        "precision": "year",
+        "basis": "journal_issue"
+      }
     },
     {
       "id": "20675608",
       "title": "Segmentation and thickness measurement of glomerular basement membranes from electron microscopy images.",
       "doi": "10.1093/jmicro/dfq060",
       "source": "pubmed",
-      "base_id": "20675608"
+      "base_id": "20675608",
+      "first_author": "Wu, Hai-Shan",
+      "author_count": 2
     },
     {
       "id": "3499284",
       "title": "A rapid reproducible method for determination of basement membrane thickness in biological structures.",
       "doi": "",
       "source": "pubmed",
-      "base_id": "3499284"
+      "base_id": "3499284",
+      "first_author": "McEwen, T A",
+      "author_count": 3,
+      "first_available": {
+        "value": "1987",
+        "precision": "year",
+        "basis": "journal_issue"
+      }
     },
     {
       "id": "19225841",
       "title": "Segmentation and analysis of the glomerular basement membrane in renal biopsy samples using active contours: a pilot study.",
       "doi": "10.1007/s10278-009-9188-6",
       "source": "pubmed",
-      "base_id": "19225841"
+      "base_id": "19225841",
+      "first_author": "Rangayyan, Rangaraj M",
+      "author_count": 3,
+      "first_available": {
+        "value": "2009-02-19",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
     },
     {
       "id": "423237",
       "title": "Determination of membrane thickness distribution from orthogonal intercepts.",
       "doi": "",
       "source": "pubmed",
-      "base_id": "423237"
+      "base_id": "423237",
+      "first_author": "Jensen, E B",
+      "author_count": 3,
+      "first_available": {
+        "value": "1979-01",
+        "precision": "month",
+        "basis": "journal_issue"
+      }
     },
     {
       "id": "2048778",
       "title": "Demonstration of uniform capillary basal lamina thickness by computer technology.",
       "doi": "",
       "source": "pubmed",
-      "base_id": "2048778"
+      "base_id": "2048778",
+      "first_author": "Netto, D J",
+      "author_count": 4,
+      "first_available": {
+        "value": "1991",
+        "precision": "year",
+        "basis": "journal_issue"
+      }
     },
     {
       "id": "19163353",
       "title": "Segmentation and analysis of the glomerular basement membrane using the split and merge method.",
       "doi": "10.1109/IEMBS.2008.4649850",
       "source": "pubmed",
-      "base_id": "19163353"
+      "base_id": "19163353",
+      "first_author": "Kamenetsky, Ilya",
+      "author_count": 3,
+      "first_available": {
+        "value": "2008",
+        "precision": "year",
+        "basis": "journal_issue"
+      }
     },
     {
       "id": "19760293",
       "title": "Analysis of the glomerular basement membrane in images of renal biopsies using the split-and-merge method: a pilot study.",
       "doi": "10.1007/s10278-009-9233-5",
       "source": "pubmed",
-      "base_id": "19760293"
+      "base_id": "19760293",
+      "first_author": "Kamenetsky, Ilya",
+      "author_count": 3,
+      "first_available": {
+        "value": "2009-09-04",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
     },
     {
       "id": "691043",
       "title": "Distribution of membrane thickness determined by lineal analysis.",
       "doi": "",
       "source": "pubmed",
-      "base_id": "691043"
+      "base_id": "691043",
+      "first_author": "Gundersen, H J",
+      "author_count": 3,
+      "first_available": {
+        "value": "1978-05",
+        "precision": "month",
+        "basis": "journal_issue"
+      }
     },
     {
       "id": "31019546",
       "title": "Automatic Segmentation of Pathological Glomerular Basement Membrane in Transmission Electron Microscopy Images with Random Forest Stacks.",
       "doi": "10.1155/2019/1684218",
       "source": "pubmed",
-      "base_id": "31019546"
+      "base_id": "31019546",
+      "first_author": "Cao, Lei",
+      "author_count": 4,
+      "first_available": {
+        "value": "2019-03-25",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
     },
     {
       "id": "7323424",
       "title": "Precise quantitation of glomerular basement membrane morphology.",
       "doi": "",
       "source": "pubmed",
-      "base_id": "7323424"
+      "base_id": "7323424",
+      "first_author": "Gundersen, H J",
+      "author_count": 2,
+      "first_available": {
+        "value": "1980",
+        "precision": "year",
+        "basis": "journal_issue"
+      }
     }
   ]
 }

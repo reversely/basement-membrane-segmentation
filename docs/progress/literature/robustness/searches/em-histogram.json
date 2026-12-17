@@ -26,7 +26,14 @@
       "id": "20854911",
       "title": "Matching structural densities from different biophysical origins with gain and bias.",
       "doi": "10.1016/j.jsb.2010.09.012",
-      "source": "pubmed"
+      "source": "pubmed",
+      "first_author": "Wriggers, Willy",
+      "author_count": 3,
+      "first_available": {
+        "value": "2010-09-18",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
     }
   ]
 }

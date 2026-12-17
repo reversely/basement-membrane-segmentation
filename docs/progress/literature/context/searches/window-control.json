@@ -26,27 +26,55 @@
       "id": "32163435",
       "title": "Introducing Hann windows for reducing edge-effects in patch-based image segmentation.",
       "doi": "10.1371/journal.pone.0229839",
-      "source": "pubmed"
+      "source": "pubmed",
+      "first_author": "Pielawski, Nicolas",
+      "author_count": 2,
+      "first_available": {
+        "value": "2020-03-12",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
     },
     {
       "id": "1910.07831v1",
       "title": "Introducing Hann windows for reducing edge-effects in patch-based image segmentation",
       "doi": "10.1371/journal.pone.0229839",
-      "source": "arxiv"
+      "source": "arxiv",
+      "first_author": "Nicolas Pielawski",
+      "author_count": 2,
+      "first_available": {
+        "value": "2019-10-17",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "1902.01053v1",
       "title": "Overlap-Add Windows with Maximum Energy Concentration for Speech and Audio Processing",
       "doi": "",
       "source": "arxiv",
-      "base_id": "1902.01053"
+      "base_id": "1902.01053",
+      "first_author": "Tom Backstrom",
+      "author_count": 1,
+      "first_available": {
+        "value": "2019-02-04",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "2203.01819v1",
       "title": "Speech segmentation using multilevel hybrid filters",
       "doi": "",
       "source": "arxiv",
-      "base_id": "2203.01819"
+      "base_id": "2203.01819",
+      "first_author": "Marcos Faundez-Zanuy",
+      "author_count": 2,
+      "first_available": {
+        "value": "2022-02-24",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     }
   ]
 }

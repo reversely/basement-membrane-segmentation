@@ -9,6 +9,8 @@ results out of adaptive development decisions.
 
 The three area workers have screened the first Valency searches. Check the
 primary methods and their transfer limitations before adopting a proposal.
+The [experiment agenda](../progress/literature/agenda.md) lists which
+observations are missing. Start with the one check on existing maps.
 The [context](../progress/literature/context/README.md) map distinguishes a
 moving score discontinuity from a wrong turn. The [robustness](../progress/literature/robustness/README.md)
 map distinguishes input alignment from a downstream feature. The

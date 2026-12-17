@@ -151,6 +151,12 @@
   "proposals": [
     {
       "title": "Give represented centreline locations equal training weight",
+      "id": "course-weighting",
+      "threads": ["retrieval", "tracing"],
+      "stage": "conditional",
+      "reason": "Many intervals were lost before tracing. A longer unbroken prediction could still cross to another structure. Retain the observed gaps and check the route.",
+      "requires": "Establish recurring missed drawn length within a search. Specify a prospective training rule that conserves class mass and includes permuted weights on the same sampled points.",
+      "depends_on": [],
       "prediction": "Where calibrated masks repeatedly omit long stretches, equalizing the contribution of sampled centreline locations will reduce missed length and raise mean Dice relative to the same model with unchanged or randomly reassigned weights.",
       "control": "Use the accepted W+E overlap parent only in a search where it qualifies. Keep the training rows, classifier, scaling, features and tile geometry fixed. Compare uniform weights with inverse occupancy per represented training skeleton point and a seeded within-field permutation of those positive weights. Keep the total class weights identical.",
       "measure": "Report equal-region mean Dice, precision and recall, then the longest missed run per reference chain in nm, skeleton recovery, route preference and profile error on shared sites. Inspect gains on actual bends and changes in predictions outside the drawing.",
@@ -166,6 +172,12 @@
     },
     {
       "title": "Measure how normal direction affects apparent edge spacing",
+      "id": "profile-direction",
+      "threads": ["repeats", "smoothing"],
+      "stage": "future-protocol",
+      "reason": "The current profiles measure agreement with drawn sites. They provide no independent anatomical thickness reference.",
+      "requires": "Freeze the image-edge definition, paired coverage and placement sensitivity rules, then verify registered repeats for an identical frozen parent in the same evaluation group.",
+      "depends_on": [],
       "prediction": "At the same predicted centres, choosing the normal from the image structure tensor instead of the predicted chain tangent will reduce repeat-view disagreement in apparent paired-edge spacing without losing usable profiles.",
       "control": "Freeze the mask, chain proposals and their centres. Apply the same signed-gradient edge detector along both normal directions on the original images. Use the calibrated, registered repeat pairs from the current evaluation group. Carry the original centre into the second image, then estimate each direction on that view. Keep the reference normal confined to evaluator diagnostics.",
       "measure": "Dice, precision and recall are identical by construction. Report the fraction of proposed sites with two unambiguous edges, signed and absolute spacing differences in nm on paired sites, and profile losses per view. Separate the direction effect from a one-pixel centre perturbation.",

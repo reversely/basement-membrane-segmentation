@@ -1,6 +1,7 @@
 """Connect the journal, measured comparisons and screened literature by scientific question."""
 from collections import Counter
 from functools import lru_cache
+from graphlib import TopologicalSorter
 import json
 import re
 from urllib.parse import quote, urlparse
@@ -8,11 +9,17 @@ from urllib.parse import quote, urlparse
 from .comparisons import compare, paired, read_training
 from .data import GROUPS, ROOT
 from .factor_design import existing_interactions
-from .valency import digest
+from .valency import digest, slug
 
 
 DOCS = ROOT / 'docs' / 'progress'
 REPORTS = ROOT / 'artifacts' / 'reports'
+STAGES = {
+    'diagnostic': 'Check existing maps',
+    'conditional': 'Requires evidence',
+    'deferred': 'Trigger absent',
+    'future-protocol': 'Future protocol',
+}
 
 
 def read(path):
@@ -93,11 +100,54 @@ def literature(directory):
     for idea in findings.get('proposals', []):
         if not idea['sources'] or set(idea['sources']) - reviewed.keys():
             raise ValueError('Proposal requires screened evidence')
+        if (idea.get('stage') not in STAGES or not idea.get('threads')
+                or not all(idea.get(k,'').strip() for k in (
+                    'title','prediction','control','measure','reject','cost','reason','requires'))):
+            raise ValueError('Incomplete proposal or decision')
+        idea['stage_label'] = STAGES[idea['stage']]
     counts = Counter(p['status'] for p in papers.values())
+    ordered = sorted(papers.values(), key=lambda p:(p.get('first_available',{}).get('value') or 'unknown', p['id']))
     return dict(searches=queries, hits=sum(len(q['ids']) for q in queries), records=len(papers), counts=dict(counts),
-                papers=list(papers.values()), question=findings.get('question'), conclusion=findings.get('conclusion'),
+                papers=ordered, question=findings.get('question'), conclusion=findings.get('conclusion'),
                 limitations=findings.get('limitations'), proposals=findings.get('proposals', []),
                 protocol=protocol, screened=len(papers)-counts['unscreened'])
+
+
+def index_reviews(areas):
+    """Join independent area reviews. A cross-listed source is still a single paper."""
+    records, included, proposals = set(), {}, {}
+    hits = queries = 0
+    for area in areas:
+        topics = {t['id']: t for t in area['threads']}
+        for t in topics.values():
+            t['proposals'] = []
+        lit = area['literature']
+        if not lit:
+            continue
+        hits += lit['hits']
+        queries += sum(q['status']=='recorded' for q in lit['searches'])
+        for paper in lit['papers']:
+            source = paper['source'],paper['id']
+            records.add(source)
+            if paper['status']=='included':
+                included.setdefault(source,[]).append((area['id'],paper))
+        for idea in lit['proposals']:
+            key = slug(idea['id'])
+            if key in proposals or set(idea['threads'])-topics.keys():
+                raise ValueError('Duplicate proposal or unrelated thread for '+key)
+            proposals[key] = idea
+            for name in idea['threads']:
+                topics[name]['proposals'].append(key)
+    graph = {k:p['depends_on'] for k,p in proposals.items()}
+    if any(set(deps)-graph.keys() for deps in graph.values()):
+        raise ValueError('Unresolved proposal prerequisite')
+    order = list(TopologicalSorter(graph).static_order())
+    for uses in included.values():
+        for own, paper in uses:
+            paper['also_included'] = [other for other,_ in uses if other != own]
+    return dict(hits=hits, distinct=len(records), queries=queries, included=len(included),
+                readings=sum(map(len,included.values())), proposal_order=order,
+                stages=dict(Counter(p['stage'] for p in proposals.values())))
 
 
 def measured(studies, topics):
@@ -263,6 +313,7 @@ def _research(version):
                 raise ValueError('Duplicate hypothesis')
             topics[thread['id']] = thread
             thread.update(area=area['id'], effects=[])
+    review = index_reviews(config['areas'])
     entries = journal((DOCS/'research-journal.md').read_text(encoding='utf-8'),topics)
     for key, topic in topics.items():
         topic['entries'] = [e['slug'] for e in entries if key in e['threads']]
@@ -270,4 +321,4 @@ def _research(version):
             raise ValueError('Missing journal entry or related question for '+key)
     comparison = measured(config['studies'],topics)
     diagnostics(config['studies'],topics)
-    return dict(config, entries=entries, comparison=comparison)
+    return dict(config, entries=entries, comparison=comparison, review=review)

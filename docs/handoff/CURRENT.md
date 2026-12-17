@@ -13,8 +13,9 @@ screen the literature by area. The [map](../progress/research-map.md)
 links the hypothesis threads to their matched evidence, the
 [screened abstracts](../progress/literature/README.md) and the dated journal.
 The six proposed tests have no results. Each records the anticipated effect,
-control, rejection rule, costs and limitations. No paper was treated as
-authorization to change an active search.
+control, rejection rule, costs and limitations. The [experiment agenda](../progress/literature/agenda.md)
+links those decisions to the [dated reading index](../progress/literature/papers.md).
+No paper was treated as authorization to change an active search.
 
 | Question | Current answer |
 |---|---|

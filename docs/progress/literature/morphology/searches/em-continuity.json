@@ -28,84 +28,168 @@
       "title": "TopoFuse: Topology-Aware Tri-Planar Fusion for 3D Cryo-Electron Tomography Segmentation",
       "doi": "",
       "source": "arxiv",
-      "base_id": "2609.29717"
+      "base_id": "2609.29717",
+      "first_author": "Rohit Kumar Salla",
+      "author_count": 4,
+      "first_available": {
+        "value": "2026-08-31",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "2002.01036v1",
       "title": "Efficient 2D neuron boundary segmentation with local topological constraints",
       "doi": "",
       "source": "arxiv",
-      "base_id": "2002.01036"
+      "base_id": "2002.01036",
+      "first_author": "Thanuja D. Ambegoda",
+      "author_count": 2,
+      "first_available": {
+        "value": "2020-02-03",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "1708.02599v2",
       "title": "An Error Detection and Correction Framework for Connectomics",
       "doi": "",
       "source": "arxiv",
-      "base_id": "1708.02599"
+      "base_id": "1708.02599",
+      "first_author": "Jonathan Zung",
+      "author_count": 4,
+      "first_available": {
+        "value": "2017-08-08",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "25143802",
       "title": "Neuron Segmentation in Electron Microscopy Images Using Partial Differential Equations.",
       "doi": "",
       "source": "pubmed",
-      "base_id": "25143802"
+      "base_id": "25143802",
+      "first_author": "Jones, Cory",
+      "author_count": 4,
+      "first_available": {
+        "value": "2013",
+        "precision": "year",
+        "basis": "journal_issue"
+      }
     },
     {
       "id": "37961670",
       "title": "A Novel Semi-automated Proofreading and Mesh Error Detection Pipeline for Neuron Extension.",
       "doi": "10.1101/2023.10.20.563359",
       "source": "pubmed",
-      "base_id": "37961670"
+      "base_id": "37961670",
+      "first_author": "Joyce, Justin",
+      "author_count": 13,
+      "first_available": {
+        "value": "2023-10-23",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
     },
     {
       "id": "1704.00848v1",
       "title": "Guided Proofreading of Automatic Segmentations for Connectomics",
       "doi": "",
       "source": "arxiv",
-      "base_id": "1704.00848"
+      "base_id": "1704.00848",
+      "first_author": "Daniel Haehn",
+      "author_count": 5,
+      "first_available": {
+        "value": "2017-04-04",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "2404.18539v2",
       "title": "Enhancing Boundary Segmentation for Topological Accuracy with Skeleton-based Methods",
       "doi": "10.24963/ijcai.2024/121",
       "source": "arxiv",
-      "base_id": "2404.18539"
+      "base_id": "2404.18539",
+      "first_author": "Chuni Liu",
+      "author_count": 8,
+      "first_available": {
+        "value": "2024-04-29",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "25769273",
       "title": "Efficient semi-automatic 3D segmentation for neuron tracing in electron microscopy images.",
       "doi": "10.1016/j.jneumeth.2015.03.005",
       "source": "pubmed",
-      "base_id": "25769273"
+      "base_id": "25769273",
+      "first_author": "Jones, Cory",
+      "author_count": 5,
+      "first_available": {
+        "value": "2015-03-10",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
     },
     {
       "id": "2509.26585v1",
       "title": "Autoproof: Automated Segmentation Proofreading for Connectomics",
       "doi": "",
       "source": "arxiv",
-      "base_id": "2509.26585"
+      "base_id": "2509.26585",
+      "first_author": "Gary B Huang",
+      "author_count": 4,
+      "first_available": {
+        "value": "2025-09-30",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "1506.05849v1",
       "title": "An Iterative Convolutional Neural Network Algorithm Improves Electron Microscopy Image Segmentation",
       "doi": "",
       "source": "arxiv",
-      "base_id": "1506.05849"
+      "base_id": "1506.05849",
+      "first_author": "Xundong Wu",
+      "author_count": 1,
+      "first_available": {
+        "value": "2015-06-18",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "21616152",
       "title": "A differential structure approach to membrane segmentation in electron tomography.",
       "doi": "10.1016/j.jsb.2011.05.010",
       "source": "pubmed",
-      "base_id": "21616152"
+      "base_id": "21616152",
+      "first_author": "Martinez-Sanchez, Antonio",
+      "author_count": 3,
+      "first_available": {
+        "value": "2011-05-17",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
     },
     {
       "id": "25485310",
       "title": "Watershed Merge Tree Classification for Electron Microscopy Image Segmentation.",
       "doi": "",
       "source": "pubmed",
-      "base_id": "25485310"
+      "base_id": "25485310",
+      "first_author": "Liu, Ting",
+      "author_count": 5,
+      "first_available": {
+        "value": "2012-11",
+        "precision": "month",
+        "basis": "journal_issue"
+      }
     }
   ]
 }

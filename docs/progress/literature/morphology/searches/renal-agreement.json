@@ -25,84 +25,158 @@
       "title": "Glomerular Basement Membrane Thickness Estimation and Stratification via Active Semi-Supervised Learning Model.",
       "doi": "10.1159/000542658",
       "source": "pubmed",
-      "base_id": "40233733"
+      "base_id": "40233733",
+      "first_author": "Curti, Nico",
+      "author_count": 9
     },
     {
       "id": "40354728",
       "title": "AI-driven glomerular morphology quantification: a novel pipeline for assessing basement membrane thickness and podocyte foot process effacement in kidney diseases.",
       "doi": "10.1016/j.cmpb.2025.108842",
       "source": "pubmed",
-      "base_id": "40354728"
+      "base_id": "40354728",
+      "first_author": "Yamashita, Michifumi",
+      "author_count": 8,
+      "first_available": {
+        "value": "2025-05-07",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
     },
     {
       "id": "19225841",
       "title": "Segmentation and analysis of the glomerular basement membrane in renal biopsy samples using active contours: a pilot study.",
       "doi": "10.1007/s10278-009-9188-6",
       "source": "pubmed",
-      "base_id": "19225841"
+      "base_id": "19225841",
+      "first_author": "Rangayyan, Rangaraj M",
+      "author_count": 3,
+      "first_available": {
+        "value": "2009-02-19",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
     },
     {
       "id": "19760293",
       "title": "Analysis of the glomerular basement membrane in images of renal biopsies using the split-and-merge method: a pilot study.",
       "doi": "10.1007/s10278-009-9233-5",
       "source": "pubmed",
-      "base_id": "19760293"
+      "base_id": "19760293",
+      "first_author": "Kamenetsky, Ilya",
+      "author_count": 3,
+      "first_available": {
+        "value": "2009-09-04",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
     },
     {
       "id": "19163353",
       "title": "Segmentation and analysis of the glomerular basement membrane using the split and merge method.",
       "doi": "10.1109/IEMBS.2008.4649850",
       "source": "pubmed",
-      "base_id": "19163353"
+      "base_id": "19163353",
+      "first_author": "Kamenetsky, Ilya",
+      "author_count": 3,
+      "first_available": {
+        "value": "2008",
+        "precision": "year",
+        "basis": "journal_issue"
+      }
     },
     {
       "id": "19646774",
       "title": "A semi-automatic algorithm for measurement of basement membrane thickness in kidneys in electron microscopy images.",
       "doi": "10.1016/j.cmpb.2009.07.002",
       "source": "pubmed",
-      "base_id": "19646774"
+      "base_id": "19646774",
+      "first_author": "Wu, Hai-Shan",
+      "author_count": 3,
+      "first_available": {
+        "value": "2009-07-30",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
     },
     {
       "id": "20675608",
       "title": "Segmentation and thickness measurement of glomerular basement membranes from electron microscopy images.",
       "doi": "10.1093/jmicro/dfq060",
       "source": "pubmed",
-      "base_id": "20675608"
+      "base_id": "20675608",
+      "first_author": "Wu, Hai-Shan",
+      "author_count": 2
     },
     {
       "id": "31019546",
       "title": "Automatic Segmentation of Pathological Glomerular Basement Membrane in Transmission Electron Microscopy Images with Random Forest Stacks.",
       "doi": "10.1155/2019/1684218",
       "source": "pubmed",
-      "base_id": "31019546"
+      "base_id": "31019546",
+      "first_author": "Cao, Lei",
+      "author_count": 4,
+      "first_available": {
+        "value": "2019-03-25",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
     },
     {
       "id": "35012461",
       "title": "A comparative study of human glomerular basement membrane thickness using direct measurement and orthogonal intercept methods.",
       "doi": "10.1186/s12882-021-02634-1",
       "source": "pubmed",
-      "base_id": "35012461"
+      "base_id": "35012461",
+      "first_author": "Viana, Débora Leal",
+      "author_count": 4,
+      "first_available": {
+        "value": "2022-01-10",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
     },
     {
       "id": "37774924",
       "title": "Development of an automated estimation of foot process width using deep learning in kidney biopsies from patients with Fabry, minimal change, and diabetic kidney diseases.",
       "doi": "10.1016/j.kint.2023.09.011",
       "source": "pubmed",
-      "base_id": "37774924"
+      "base_id": "37774924",
+      "first_author": "Smerkous, David",
+      "author_count": 9,
+      "first_available": {
+        "value": "2023-09-27",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
     },
     {
       "id": "40223818",
       "title": "Digital pathology assessment of kidney glomerular filtration barrier ultrastructure in an animal model of podocytopathy.",
       "doi": "10.1093/biomethods/bpaf024",
       "source": "pubmed",
-      "base_id": "40223818"
+      "base_id": "40223818",
+      "first_author": "Laudon, Aksel",
+      "author_count": 14,
+      "first_available": {
+        "value": "2025-03-28",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
     },
     {
       "id": "34387014",
       "title": "Quality assurance: Evaluation and comparison of methods for electron microscopic measurement of GBM width and the effect of in-lab calibration in diagnostic renal pathology.",
       "doi": "10.1002/jemt.23904",
       "source": "pubmed",
-      "base_id": "34387014"
+      "base_id": "34387014",
+      "first_author": "Uner, Meral",
+      "author_count": 3,
+      "first_available": {
+        "value": "2021-08-12",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
     }
   ]
 }

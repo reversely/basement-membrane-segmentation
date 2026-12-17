@@ -27,84 +27,168 @@
       "title": "Pitfalls of topology-aware image segmentation",
       "doi": "",
       "source": "arxiv",
-      "base_id": "2412.14619"
+      "base_id": "2412.14619",
+      "first_author": "Alexander H. Berger",
+      "author_count": 6,
+      "first_available": {
+        "value": "2024-12-19",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "2003.07311v7",
       "title": "clDice -- A Novel Topology-Preserving Loss Function for Tubular Structure Segmentation",
       "doi": "10.1109/CVPR46437.2021.01629",
       "source": "arxiv",
-      "base_id": "2003.07311"
+      "base_id": "2003.07311",
+      "first_author": "Suprosanna Shit",
+      "author_count": 9,
+      "first_available": {
+        "value": "2020-03-16",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "2503.03365v2",
       "title": "TopoMortar: A dataset to evaluate image segmentation methods focused on topology accuracy",
       "doi": "",
       "source": "arxiv",
-      "base_id": "2503.03365"
+      "base_id": "2503.03365",
+      "first_author": "Juan Miguel Valverde",
+      "author_count": 4,
+      "first_available": {
+        "value": "2025-03-05",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "2506.11134v1",
       "title": "ContextLoss: Context Information for Topology-Preserving Segmentation",
       "doi": "",
       "source": "arxiv",
-      "base_id": "2506.11134"
+      "base_id": "2506.11134",
+      "first_author": "Benedict Schacht",
+      "author_count": 5,
+      "first_available": {
+        "value": "2025-06-10",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "1906.05404v1",
       "title": "Topology-Preserving Deep Image Segmentation",
       "doi": "",
       "source": "arxiv",
-      "base_id": "1906.05404"
+      "base_id": "1906.05404",
+      "first_author": "Xiaoling Hu",
+      "author_count": 4,
+      "first_available": {
+        "value": "2019-06-12",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "43083645",
       "title": "Limitations of clDice for Evaluating Pancreatic Duct Segmentation in CT.",
       "doi": "10.3390/tomography12110155",
       "source": "pubmed",
-      "base_id": "43083645"
+      "base_id": "43083645",
+      "first_author": "Adhikary, Souraj",
+      "author_count": 3,
+      "first_available": {
+        "value": "2026-10-27",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
     },
     {
       "id": "2503.05541v2",
       "title": "Disconnect to Connect: A Data Augmentation Method for Improving Topology Accuracy in Image Segmentation",
       "doi": "",
       "source": "arxiv",
-      "base_id": "2503.05541"
+      "base_id": "2503.05541",
+      "first_author": "Juan Miguel Valverde",
+      "author_count": 7,
+      "first_available": {
+        "value": "2025-03-07",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "2411.03228v2",
       "title": "Topograph: An efficient Graph-Based Framework for Strictly Topology Preserving Image Segmentation",
       "doi": "",
       "source": "arxiv",
-      "base_id": "2411.03228"
+      "base_id": "2411.03228",
+      "first_author": "Laurin Lux",
+      "author_count": 7,
+      "first_available": {
+        "value": "2024-11-05",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "2403.11001v2",
       "title": "Topologically Faithful Multi-class Segmentation in Medical Images",
       "doi": "10.1007/978-3-031-72111-3_68",
       "source": "arxiv",
-      "base_id": "2403.11001"
+      "base_id": "2403.11001",
+      "first_author": "Alexander H. Berger",
+      "author_count": 9,
+      "first_available": {
+        "value": "2024-03-16",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "2609.04454v1",
       "title": "Topology-Aware Training and Spatial Diagnostics for Fiber Bundle Segmentation in Tracer Histology",
       "doi": "",
       "source": "arxiv",
-      "base_id": "2609.04454"
+      "base_id": "2609.04454",
+      "first_author": "Joselyn Romero Avila",
+      "author_count": 6,
+      "first_available": {
+        "value": "2026-09-03",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "2609.31740v1",
       "title": "Beyond Volume Overlap: Surface Matching for Topology-Aware Coronary Artery Segmentation",
       "doi": "",
       "source": "arxiv",
-      "base_id": "2609.31740"
+      "base_id": "2609.31740",
+      "first_author": "Rafael Velasquez",
+      "author_count": 3,
+      "first_available": {
+        "value": "2026-09-22",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "42479323",
       "title": "A study of cross-dataset generalization on liver vessel segmentation improved by a topological loss.",
       "doi": "10.1007/s11517-026-03636-7",
       "source": "pubmed",
-      "base_id": "42479323"
+      "base_id": "42479323",
+      "first_author": "Saavedra, Jose M",
+      "author_count": 7,
+      "first_available": {
+        "value": "2026-07-21",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
     }
   ]
 }

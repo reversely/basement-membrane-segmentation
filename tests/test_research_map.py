@@ -45,6 +45,19 @@ def test_every_screened_id_and_journal_thread_is_reachable():
                 assert paper['evidence'] and paper['limits'] and paper['url'].startswith('https://')
         reviewed = {p['id'] for p in lit['papers'] if p['status']=='included'}
         assert all(set(t['sources']) <= reviewed and t['control'] and t['reject'] for t in lit['proposals'])
+        dates = [p['first_available']['value'] for p in lit['papers'] if p.get('first_available')]
+        assert dates == sorted(dates)
+        for idea in lit['proposals']:
+            assert all(idea['id'] in topics[t]['proposals'] for t in idea['threads'])
+            order = data['review']['proposal_order']
+            assert all(order.index(k) < order.index(idea['id']) for k in idea['depends_on'])
+    retained = [(a['id'],p) for a in data['areas'] if a['literature']
+                for p in a['literature']['papers'] if p['status']=='included']
+    assert len(retained) == data['review']['readings']
+    assert len({(p['source'],p['id']) for _,p in retained}) == data['review']['included']
+    for area,p in retained:
+        assert set(p['also_included']) == {a for a,q in retained if
+            (p['source'],p['id']) == (q['source'],q['id']) and area!=a}
 
 
 def test_interaction_only_uses_complete_matched_draws():

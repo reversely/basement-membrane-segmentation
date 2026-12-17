@@ -28,6 +28,10 @@ Explain which new proposals displaced useful targets before changing orientation
 
 [Screened literature and proposals](../literature/morphology/README.md) · [Screening decisions](../literature/morphology/screening.json)
 
+**Requires evidence** · [Give represented centreline locations equal training weight](../literature/agenda.md#course-weighting)
+
+Establish recurring missed drawn length within a search. Specify a prospective training rule that conserves class mass and includes permuted weights on the same sampled points.
+
 ## Worklog
 
 ### Where faint stretches disappear

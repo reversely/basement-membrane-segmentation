@@ -33,6 +33,14 @@ Keep patch origin, visible context and spatial blending distinct when interpreti
 
 [Screened literature and proposals](../literature/context/README.md) · [Screening decisions](../literature/context/screening.json)
 
+**Check existing maps** · [Check whether the seam moves when cores overlap](../literature/agenda.md#moving-seam)
+
+Verify the first-draw map identities, common score units and complete periods. Freeze the axis and phase comparisons before reading pixel differences.
+
+**Requires evidence** · [Test the reliability of central versus peripheral core predictions](../literature/agenda.md#core-weighting)
+
+Establish a location-dependent effect first. Register weighting and the matched reversal in a future protocol. Phase 5 G specifies uniform averaging.
+
 ## Worklog
 
 ### Separating token alignment from tile context

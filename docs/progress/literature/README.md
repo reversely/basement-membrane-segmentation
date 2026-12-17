@@ -1,5 +1,7 @@
 # Evidence by research area
 
+[Which tests are worth doing?](agenda.md) · [Papers and transfer limits](papers.md) · [Hypothesis threads](../research-map.md)
+
 Three research workers used the installed Valency MCP on 17 December 2026
 UTC. Each started with the local result and the existing Phase 2 review,
 then registered its own question, public sources, searches and limits.
@@ -19,7 +21,17 @@ Each folder has a human-readable account, a `protocol.md`, the exact public
 decision per distinct ID, and `findings.json` linking interpretations and
 proposals to selected records. The selection includes conflicting and
 indirect evidence. Follow each primary-source link for the paper. A
-proposal is a question for the investigator. It has no experimental score.
+proposal carries a stable ID, its originating threads, the decision and its
+prerequisites. It has no experimental score. The decisions distinguish a
+check on existing maps, a missing observation, an absent trigger and a
+change requiring a future protocol.
+
+The [paper index](papers.md) uses Valency’s first available date, precision
+and date basis. The same source ID may be read for more than one question.
+The count of unique retained sources uses the pair of provider and ID.
+For an existing local cache, `.\nomad.cmd literature --area context --publish-metadata`
+verifies each response digest and rejects conflicts with published metadata.
+This operation makes no network request.
 
 ## How to collect an extension
 

@@ -42,6 +42,10 @@ Keep the missing replications visible. A changed input to the encoder tests a di
 
 [Screened literature and proposals](../literature/robustness/README.md) · [Screening decisions](../literature/robustness/screening.json)
 
+**Future protocol** · [Test brightness alignment at the encoder input](../literature/agenda.md#encoder-alignment)
+
+Specify a training-only reference, verify an eligible acquisition-linked loss and register both transformations for the frozen encoder in a new protocol.
+
 ## Worklog
 
 ### The local brightness gain shrank by 0.421 points with the encoder

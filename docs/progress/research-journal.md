@@ -699,3 +699,17 @@ The asynchronous morphology request returned to the caller after the pane starte
 ### What remains
 
 The command record distinguishes starting, running, completed, failed and interrupted processes. An exit code alone cannot establish complete folds, successful matching, improved Dice or authorization for the next trial. The experiment controller must decide those questions from the evidence.
+
+## 2026-12-16 · 23:18 ET | Six literature proposals now have explicit decision criteria
+
+**Review** · [Overlapping encoder tiles](threads/overlap.md) · [Brightness with the encoder](threads/joint-brightness.md) · [Pixel pitch versus information loss](threads/sampling.md) · [Finding faint stretches for review](threads/retrieval.md) · [Repeat-view stability](threads/repeats.md)
+
+The three area reviews yielded 223 hits across 21 Valency searches, 167 distinct source IDs and 31 distinct retained IDs. One topology paper was selected for two questions. It counts as two readings and one source. Each of the 21 original response digests matched before adding the first author and the reported date and precision. No query was repeated. The evidence is at abstract level.
+
+### Context and acquisition
+
+The unresolved context question is whether an edge discontinuity disappeared or moved to the intermediate core boundaries. That can be checked on existing maps. A change in blending requires separate evidence about location, with reversed weights to control for averaging. Encoder input normalization would change a different part of the model from the local native channel. The physical sampling trial lacks a recurring loss within a search.
+
+### Measurement and decision
+
+A training weight tied to represented course length needs evidence of recurring missed length and a matched permutation. It cannot assume that every interruption is a model error. Comparing apparent edge spacing requires paired coverage, a specific edge definition and placement sensitivity. Neither proposal supplies a thickness reference. The research map connects each of the six decisions to its originating thread and cited abstracts. No new fits or inference ran.

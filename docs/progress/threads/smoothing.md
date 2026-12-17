@@ -45,6 +45,10 @@ Keep the missing measurement explicit. The separate search and placement test ha
 
 [Screened literature and proposals](../literature/morphology/README.md) · [Screening decisions](../literature/morphology/screening.json)
 
+**Future protocol** · [Measure how normal direction affects apparent edge spacing](../literature/agenda.md#profile-direction)
+
+Freeze the image-edge definition, paired coverage and placement sensitivity rules, then verify registered repeats for an identical frozen parent in the same evaluation group.
+
 ## Worklog
 
 ### Testing whether smoothing helps

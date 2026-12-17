@@ -34,6 +34,10 @@ Require an explanation and a new discriminator before another brightness refit o
 
 [Screened literature and proposals](../literature/robustness/README.md) · [Screening decisions](../literature/robustness/screening.json)
 
+**Future protocol** · [Test brightness alignment at the encoder input](../literature/agenda.md#encoder-alignment)
+
+Specify a training-only reference, verify an eligible acquisition-linked loss and register both transformations for the frozen encoder in a new protocol.
+
 ## Worklog
 
 ### The local channel lost its advantage alongside the encoder
@@ -65,6 +69,12 @@ Nine Valency searches returned 97 hits. The robustness worker screened 82 distin
 2026-12-16 · 23:06 ET · Diagnosis · [Full entry](../research-journal.md#2026-12-16--2306-et--the-local-brightness-gain-shrank-by-0421-points-with-the-encoder)
 
 One existing development search contains all six matched arms. With T40 excluded, W scored 13.647% and local brightness scored 14.032%. W+E scored 37.211% and its local variant scored 37.175%. The relative effect of adding the local channel went from +2.820% to −0.097%. The absolute interaction was −0.421 percentage points.
+
+### Six literature proposals now have explicit decision criteria
+
+2026-12-16 · 23:18 ET · Review · [Full entry](../research-journal.md#2026-12-16--2318-et--six-literature-proposals-now-have-explicit-decision-criteria)
+
+The three area reviews yielded 223 hits across 21 Valency searches, 167 distinct source IDs and 31 distinct retained IDs. One topology paper was selected for two questions. It counts as two readings and one source. Each of the 21 original response digests matched before adding the first author and the reported date and precision. No query was repeated. The evidence is at abstract level.
 
 ## Related questions
 

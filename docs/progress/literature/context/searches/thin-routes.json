@@ -26,70 +26,140 @@
       "title": "clDice -- A Novel Topology-Preserving Loss Function for Tubular Structure Segmentation",
       "doi": "10.1109/CVPR46437.2021.01629",
       "source": "arxiv",
-      "base_id": "2003.07311"
+      "base_id": "2003.07311",
+      "first_author": "Suprosanna Shit",
+      "author_count": 9,
+      "first_available": {
+        "value": "2020-03-16",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "2609.31740v1",
       "title": "Beyond Volume Overlap: Surface Matching for Topology-Aware Coronary Artery Segmentation",
       "doi": "",
       "source": "arxiv",
-      "base_id": "2609.31740"
+      "base_id": "2609.31740",
+      "first_author": "Rafael Velasquez",
+      "author_count": 3,
+      "first_available": {
+        "value": "2026-09-22",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "2503.05541v2",
       "title": "Disconnect to Connect: A Data Augmentation Method for Improving Topology Accuracy in Image Segmentation",
       "doi": "",
       "source": "arxiv",
-      "base_id": "2503.05541"
+      "base_id": "2503.05541",
+      "first_author": "Juan Miguel Valverde",
+      "author_count": 7,
+      "first_available": {
+        "value": "2025-03-07",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "2412.14619v1",
       "title": "Pitfalls of topology-aware image segmentation",
       "doi": "",
       "source": "arxiv",
-      "base_id": "2412.14619"
+      "base_id": "2412.14619",
+      "first_author": "Alexander H. Berger",
+      "author_count": 6,
+      "first_available": {
+        "value": "2024-12-19",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "2304.00801v3",
       "title": "Noisy Image Segmentation With Soft-Dice",
       "doi": "",
       "source": "arxiv",
-      "base_id": "2304.00801"
+      "base_id": "2304.00801",
+      "first_author": "Marcus Nordstrom",
+      "author_count": 4,
+      "first_available": {
+        "value": "2023-04-03",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "1911.02278v1",
       "title": "Optimization with soft Dice can lead to a volumetric bias",
       "doi": "10.1007/978-3-030-46640-4_9",
       "source": "arxiv",
-      "base_id": "1911.02278"
+      "base_id": "1911.02278",
+      "first_author": "Jeroen Bertels",
+      "author_count": 4,
+      "first_available": {
+        "value": "2019-11-06",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "2609.29779v1",
       "title": "Mind the Gap: Mesh-Guided Repair of Broken Vessels",
       "doi": "",
       "source": "arxiv",
-      "base_id": "2609.29779"
+      "base_id": "2609.29779",
+      "first_author": "Gniewosz Drwiega",
+      "author_count": 3,
+      "first_available": {
+        "value": "2026-09-24",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "2111.00533v1",
       "title": "Incorporating Boundary Uncertainty into loss functions for biomedical image segmentation",
       "doi": "",
       "source": "arxiv",
-      "base_id": "2111.00533"
+      "base_id": "2111.00533",
+      "first_author": "Michael Yeung",
+      "author_count": 5,
+      "first_available": {
+        "value": "2021-10-31",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "2607.07123v1",
       "title": "Widest-Path Reachability Fields for Connectivity-Preserving Slender Structure Segmentation",
       "doi": "",
       "source": "arxiv",
-      "base_id": "2607.07123"
+      "base_id": "2607.07123",
+      "first_author": "Youcheng Zong",
+      "author_count": 5,
+      "first_available": {
+        "value": "2026-07-08",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "2103.06205v4",
       "title": "Are we using appropriate segmentation metrics? Identifying correlates of human expert perception for CNN training beyond rolling the DICE coefficient",
       "doi": "",
       "source": "arxiv",
-      "base_id": "2103.06205"
+      "base_id": "2103.06205",
+      "first_author": "Florian Kofler",
+      "author_count": 19,
+      "first_available": {
+        "value": "2021-03-10",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     }
   ]
 }

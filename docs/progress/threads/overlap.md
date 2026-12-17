@@ -34,6 +34,14 @@ Distinguish the benefit of additional views from the effect of weighting those v
 
 [Screened literature and proposals](../literature/context/README.md) · [Screening decisions](../literature/context/screening.json)
 
+**Check existing maps** · [Check whether the seam moves when cores overlap](../literature/agenda.md#moving-seam)
+
+Verify the first-draw map identities, common score units and complete periods. Freeze the axis and phase comparisons before reading pixel differences.
+
+**Requires evidence** · [Test the reliability of central versus peripheral core predictions](../literature/agenda.md#core-weighting)
+
+Establish a location-dependent effect first. Register weighting and the matched reversal in a future protocol. Phase 5 G specifies uniform averaging.
+
 ## Worklog
 
 ### Both tile shifts lost seam routes in T32
@@ -83,6 +91,12 @@ The context worker screened 28 Valency IDs from four searches. Six abstracts inf
 2026-12-16 · 22:59 ET · Result · [Full entry](../research-journal.md#2026-12-16--2259-et--linking-the-worklog-to-the-masks-and-evidence)
 
 The browser now groups journal entries by question while preserving their time order. Each thread connects a prediction, control and decision to the measured results. The research view exposes exact Valency searches, included records and exclusion reasons. A proposal links to its supporting papers and remains separate from completed results.
+
+### Six literature proposals now have explicit decision criteria
+
+2026-12-16 · 23:18 ET · Review · [Full entry](../research-journal.md#2026-12-16--2318-et--six-literature-proposals-now-have-explicit-decision-criteria)
+
+The three area reviews yielded 223 hits across 21 Valency searches, 167 distinct source IDs and 31 distinct retained IDs. One topology paper was selected for two questions. It counts as two readings and one source. Each of the 21 original response digests matched before adding the first author and the reported date and precision. No query was repeated. The evidence is at abstract level.
 
 ## Related questions
 

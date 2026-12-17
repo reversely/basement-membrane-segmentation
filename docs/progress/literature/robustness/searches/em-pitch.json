@@ -26,84 +26,163 @@
       "title": "ReScale4DL: Balancing Pixel and Contextual Information for Enhanced Bioimage Segmentation",
       "doi": "10.1101/2025.04.09.647871",
       "source": "biorxiv",
-      "base_id": "10.1101/2025.04.09.647871"
+      "base_id": "10.1101/2025.04.09.647871",
+      "first_author": "Ferreira, M. G.",
+      "author_count": 6,
+      "first_available": {
+        "value": "2025-04-10",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "42897196",
       "title": "ReScale4DL: balancing pixel and contextual information for enhanced bioimage segmentation.",
       "doi": "10.1038/s41467-026-77930-1",
       "source": "pubmed",
-      "base_id": "42897196"
+      "base_id": "42897196",
+      "first_author": "Ferreira, Mariana G",
+      "author_count": 6,
+      "first_available": {
+        "value": "2026-09-18",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
     },
     {
       "id": "2308.09917v3",
       "title": "Learning Multiscale Consistency for Self-supervised Electron Microscopy Instance Segmentation",
       "doi": "",
       "source": "arxiv",
-      "base_id": "2308.09917"
+      "base_id": "2308.09917",
+      "first_author": "Yinda Chen",
+      "author_count": 6,
+      "first_available": {
+        "value": "2023-08-19",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "2505.14105v3",
       "title": "Mitigating Pretraining-Induced Attention Asymmetry in 2D+ Electron Microscopy Image Segmentation",
       "doi": "",
       "source": "arxiv",
-      "base_id": "2505.14105"
+      "base_id": "2505.14105",
+      "first_author": "Zs'ofia Moln'ar",
+      "author_count": 3,
+      "first_available": {
+        "value": "2025-05-20",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "2004.02134v1",
       "title": "Adversarial-Prediction Guided Multi-task Adaptation for Semantic Segmentation of Electron Microscopy Images",
       "doi": "10.1109/JSTSP.2020.3005317",
       "source": "arxiv",
-      "base_id": "2004.02134"
+      "base_id": "2004.02134",
+      "first_author": "Jiajin Yi",
+      "author_count": 3,
+      "first_available": {
+        "value": "2020-04-05",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "39405188",
       "title": "Enhancing Semantic Segmentation in High-Resolution TEM Images: A Comparative Study of Batch Normalization and Instance Normalization.",
       "doi": "10.1093/mam/ozae093",
       "source": "pubmed",
-      "base_id": "39405188"
+      "base_id": "39405188",
+      "first_author": "Kazimi, Bashir",
+      "author_count": 2,
+      "first_available": {
+        "value": "2025-02-17",
+        "precision": "day",
+        "basis": "journal_issue"
+      }
     },
     {
       "id": "40030457",
       "title": "Re-Isotropic Segmentation for Subcellular Ultrastructure in Anisotropic EM Images.",
       "doi": "10.1109/TMI.2024.3511599",
       "source": "pubmed",
-      "base_id": "40030457"
+      "base_id": "40030457",
+      "first_author": "Guo, Jinyue",
+      "author_count": 6
     },
     {
       "id": "2206.07171v3",
       "title": "Segmentation in large-scale cellular electron microscopy with deep learning: A literature survey",
       "doi": "10.1016/j.media.2023.102920",
       "source": "arxiv",
-      "base_id": "2206.07171"
+      "base_id": "2206.07171",
+      "first_author": "Anusha Aswath",
+      "author_count": 4,
+      "first_available": {
+        "value": "2022-06-14",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "2503.19545v1",
       "title": "Tiling artifacts and trade-offs of feature normalization in the segmentation of large biological images",
       "doi": "",
       "source": "arxiv",
-      "base_id": "2503.19545"
+      "base_id": "2503.19545",
+      "first_author": "Elena Buglakova",
+      "author_count": 6,
+      "first_available": {
+        "value": "2025-03-25",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "38076794",
       "title": "Towards Generalizability and Robustness in Biological Object Detection in Electron Microscopy Images.",
       "doi": "10.1101/2023.11.27.568889",
       "source": "pubmed",
-      "base_id": "38076794"
+      "base_id": "38076794",
+      "first_author": "Giannios, Katya",
+      "author_count": 10,
+      "first_available": {
+        "value": "2023-11-27",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
     },
     {
       "id": "2402.18286v2",
       "title": "Self-Supervised Learning with Generative Adversarial Networks for Electron Microscopy",
       "doi": "",
       "source": "arxiv",
-      "base_id": "2402.18286"
+      "base_id": "2402.18286",
+      "first_author": "Bashir Kazimi",
+      "author_count": 3,
+      "first_available": {
+        "value": "2024-02-28",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     },
     {
       "id": "1810.09734v2",
       "title": "Domain Adaptive Segmentation in Volume Electron Microscopy Imaging",
       "doi": "",
       "source": "arxiv",
-      "base_id": "1810.09734"
+      "base_id": "1810.09734",
+      "first_author": "Joris Roels",
+      "author_count": 5,
+      "first_available": {
+        "value": "2018-10-23",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
     }
   ]
 }

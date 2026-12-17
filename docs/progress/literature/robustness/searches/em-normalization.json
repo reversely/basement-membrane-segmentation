@@ -26,73 +26,152 @@
       "id": "17389511",
       "title": "Preclinical safety evaluation of intravitreal injection of full-length humanized vascular endothelial growth factor antibody in rabbit eyes.",
       "doi": "",
-      "source": "pubmed"
+      "source": "pubmed",
+      "first_author": "Inan, Umit Ubeyt",
+      "author_count": 6,
+      "first_available": {
+        "value": "2007-04",
+        "precision": "month",
+        "basis": "journal_issue"
+      }
     },
     {
       "id": "1640495",
       "title": "Immunohistochemical localization of beta-amyloid precursor protein sequences in Alzheimer and normal brain tissue by light and electron microscopy.",
       "doi": "",
-      "source": "pubmed"
+      "source": "pubmed",
+      "first_author": "McGeer, P L",
+      "author_count": 6,
+      "first_available": {
+        "value": "1992-03",
+        "precision": "month",
+        "basis": "journal_issue"
+      }
     },
     {
       "id": "9219682",
       "title": "Immunolocalization of type IX collagen in normal and spontaneously osteoarthritic canine tibial cartilage and isolated chondrons.",
       "doi": "",
-      "source": "pubmed"
+      "source": "pubmed",
+      "first_author": "Poole, C A",
+      "author_count": 4,
+      "first_available": {
+        "value": "1997-05",
+        "precision": "month",
+        "basis": "journal_issue"
+      }
     },
     {
       "id": "9502381",
       "title": "Normal ultrastructure of the kidney and lower urinary tract.",
       "doi": "",
-      "source": "pubmed"
+      "source": "pubmed",
+      "first_author": "Verlander, J W",
+      "author_count": 1
     },
     {
       "id": "9724423",
       "title": "Human articular cartilage: in vitro correlation of MRI and histologic findings.",
       "doi": "",
-      "source": "pubmed"
+      "source": "pubmed",
+      "first_author": "Uhl, M",
+      "author_count": 7,
+      "first_available": {
+        "value": "1998",
+        "precision": "year",
+        "basis": "journal_issue"
+      }
     },
     {
       "id": "8843911",
       "title": "Retinal light damage in rats with altered levels of rod outer segment docosahexaenoate.",
       "doi": "",
-      "source": "pubmed"
+      "source": "pubmed",
+      "first_author": "Organisciak, D T",
+      "author_count": 4,
+      "first_available": {
+        "value": "1996-10",
+        "precision": "month",
+        "basis": "journal_issue"
+      }
     },
     {
       "id": "6394876",
       "title": "Spontaneous glomerulonephritis in rabbits: role of a glomerular capillary antigen.",
       "doi": "",
-      "source": "pubmed"
+      "source": "pubmed",
+      "first_author": "Neale, T J",
+      "author_count": 3,
+      "first_available": {
+        "value": "1984-11",
+        "precision": "month",
+        "basis": "journal_issue"
+      }
     },
     {
       "id": "3534448",
       "title": "Nephronophthisis. A primary tubular basement membrane defect.",
       "doi": "",
-      "source": "pubmed"
+      "source": "pubmed",
+      "first_author": "Cohen, A H",
+      "author_count": 2,
+      "first_available": {
+        "value": "1986-11",
+        "precision": "month",
+        "basis": "journal_issue"
+      }
     },
     {
       "id": "8344788",
       "title": "Effect of vitamin A deficiency on the adhesion of rat corneal epithelium and the basement membrane complex.",
       "doi": "",
-      "source": "pubmed"
+      "source": "pubmed",
+      "first_author": "Shams, N B",
+      "author_count": 7,
+      "first_available": {
+        "value": "1993-08",
+        "precision": "month",
+        "basis": "journal_issue"
+      }
     },
     {
       "id": "8898022",
       "title": "Specific effect of maleate on an apical membrane glycoprotein (gp330) in proximal tubule of rat kidneys.",
       "doi": "",
-      "source": "pubmed"
+      "source": "pubmed",
+      "first_author": "Bergeron, M",
+      "author_count": 3,
+      "first_available": {
+        "value": "1996-10",
+        "precision": "month",
+        "basis": "journal_issue"
+      }
     },
     {
       "id": "16052170",
       "title": "Predominant rod photoreceptor degeneration in Leber congenital amaurosis.",
       "doi": "",
-      "source": "pubmed"
+      "source": "pubmed",
+      "first_author": "van der Spuy, Jacqueline",
+      "author_count": 7,
+      "first_available": {
+        "value": "2005-07-22",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
     },
     {
       "id": "22206455",
       "title": "Immunolocalization of aquaporin 7 in human sperm and its relationship with semen parameters.",
       "doi": "10.3109/19396368.2011.644385",
-      "source": "pubmed"
+      "source": "pubmed",
+      "first_author": "Moretti, Elena",
+      "author_count": 5,
+      "first_available": {
+        "value": "2011-12-30",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
     }
   ]
 }
