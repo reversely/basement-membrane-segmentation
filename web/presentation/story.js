@@ -3,36 +3,25 @@
 const $ = (selector) => document.querySelector(selector)
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)')
 const chapters = [
-  [
-    'Introduction',
-    'Tracing the basement membrane',
-    'When researchers examine a basement membrane under a transmission electron microscope, they see a two-dimensional view of a three-dimensional structure.'
-  ],
-  [
-    'TEM',
-    'Basal lamina in a TEM image',
-    'The drawing shows where the basal lamina runs through this section of human lung tissue. To find its edges, researchers examine changes in contrast across the band.'
-  ],
+  ['Introduction', 'Basement membrane segmentation',
+    'Can 3D structure from serial electron microscopy improve segmentation of basal lamina in human lung TEM images?'],
+  ['TEM', 'Localization and boundary estimation',
+    'Transmission electron microscopy shows a 2D section. Move the gold line to compare local contrast with the supplied drawing.'],
   ['Segmentation', 'Segmentation challenges'],
-  [
-    'SBF-SEM',
-    'Serial block-face electron microscopy',
-    'At a different site in the lung, we start with the drawing on face 0031 and estimate the contour in six earlier images. Move the slider to compare each face with its position in the stack.'
-  ],
-  [
-    'Virtual sectioning',
-    'Virtual sectioning',
-    'We reconstruct a local surface from the seven contours. Tilt the cutting plane to see how the same surface appears in two dimensions at different angles.'
-  ]
+  ['SBF-SEM', 'Serial block-face scanning electron microscopy',
+    'At a separate lung site, optical flow tracks a drawing from face 0031 back through six earlier faces. Contour identity across depth remains unverified.'],
+  ['Virtual sectioning', 'Virtual sectioning',
+    'Tilt a plane through the surface estimated from seven contours. Depth is expanded for display because serial spacing is unknown.'],
+  ['Protocol', 'Predicting a hidden TEM interval',
+    'Can serial geometry improve a TEM mask? This test uses automatic serial patches, separate from the drawing-based 3D illustration.']
 ]
-// Focus positions are fractions of the verified TEM crops.
 const challenges = [
-  ['bend', 'Curvature', 'A trace can cut across a bend and miss part of the membrane.', 0.45, 0.54],
-  ['contrast', 'Weak contrast', 'The algorithm can lose track of the membrane as it fades.', 0.61, 0.76],
-  ['adjacent', 'Nearby boundaries', 'The trace can switch to a neighbouring cell boundary.', 0.60, 0.41],
-  ['gap', 'Apparent gap', 'A gap in the trace alone cannot confirm a genuine opening.', 0.62, 0.58]
+  ['bend', 'Curvature', 'Compare a predicted bend with straight interpolation between flanks.'],
+  ['contrast', 'Weak contrast', 'Retain the original mask where opposing intensity edges are unclear.'],
+  ['adjacent', 'Adjacent boundaries', 'Check that proposed edges follow the same band on both flanks.'],
+  ['gap', 'Apparent gap', 'Preserve interruptions. A break in a drawing cannot establish an opening.']
 ]
-const sections = ['introduction', 'tem', 'segmentation', 'sbf-sem', 'virtual-section']
+const sections = ['introduction', 'tem', 'segmentation', 'sbf-sem', 'virtual-section', 'protocol']
 
 let chapter = 0, drawn = true, value = 31
 let study, renderVolume, start, request, traceStart
@@ -48,14 +37,16 @@ const buttons = chapters.map(([name], i) => {
   return button
 })
 
-const examples = challenges.map(([key, name, note, x, y]) => {
+const examples = challenges.map(([key, name, note]) => {
   const figure = document.createElement('figure')
-  figure.innerHTML = `<div class="crop"><canvas></canvas><span class="field"></span><span class="scale"></span></div>
-    <figcaption><strong></strong><span></span></figcaption>`
-  figure.querySelector('strong').textContent = name
-  figure.querySelector('figcaption span').textContent = note
+  figure.innerHTML = `<h2>${name}<span></span></h2>
+    <div class="pair">
+      <div class="crop"><canvas></canvas><span class="field"></span><span class="scale"></span></div>
+      <div class="crop"><canvas aria-label="${name} pixel agreement map"></canvas><span class="field">Model vs drawing</span></div>
+    </div><figcaption>${note}</figcaption>`
   $('#examples').append(figure)
-  return { key, name, x, y, figure, canvas: figure.querySelector('canvas') }
+  const [canvas, comparison] = figure.querySelectorAll('canvas')
+  return { key, name, figure, canvas, comparison }
 })
 
 async function load(key) {
@@ -136,6 +127,27 @@ async function prepareTEM(key) {
     }
     mask.putImageData(pixels, 0, 0)
   }
+  if (key === 'field') {
+    frames.set(key, { image, overlay, reveal, drawing })
+    return
+  }
+  const { comparison, figure } = examples.find(e => e.key === key)
+  comparison.width = image.width
+  comparison.height = image.height
+  const ctx = comparison.getContext('2d')
+  ctx.drawImage(await load(key + '-prediction'), 0, 0)
+  const map = ctx.getImageData(0, 0, image.width, image.height)
+  const colors = [[14, 26, 34], [255, 196, 114], [225, 144, 206], [105, 242, 201]]
+  let shared = 0, total = 0
+  for (let i = 0; i < map.data.length; i += 4) {
+    const reference = Number(pixels.data[i] > 0)
+    const prediction = Number(map.data[i] > 0)
+    shared += reference * prediction
+    total += reference + prediction
+    map.data.set(colors[reference + 2 * prediction], i)
+  }
+  ctx.putImageData(map, 0, 0)
+  figure.querySelector('h2 span').textContent = 'Crop Dice ' + (200 * shared / total).toFixed(1) + '%'
   frames.set(key, { image, overlay, reveal })
 }
 
@@ -146,32 +158,53 @@ function scaleBar(element, widthNm) {
   element.style.width = (nm * 100) / widthNm + '%'
 }
 
-// Fit each panel without stretching the image. Both layers and the scale bar
-// use the same native-pixel window, including after a resize or full screen.
+// Keep each pair registered over the complete evaluation crop.
 function drawExamples(progress) {
-  if (!study || chapter !== 2) return
-  for (const { key, name, x, y, figure, canvas } of examples) {
+  for (const { key, name, figure, canvas } of examples) {
     const { field, pitch } = study.tem[key]
     const { image, overlay, reveal } = frames.get(key)
-    const ratio = canvas.clientWidth / canvas.clientHeight
-    if (!Number.isFinite(ratio) || !ratio) continue
-    const w = Math.min(image.width, Math.round(image.height * ratio))
-    const h = Math.min(image.height, Math.round(image.width / ratio))
-    const left = Math.round(Math.max(0, Math.min(image.width - w, image.width * x - w / 2)))
-    const top = Math.round(Math.max(0, Math.min(image.height - h, image.height * y - h / 2)))
-    if (canvas.width !== w) canvas.width = w
-    if (canvas.height !== h) canvas.height = h
+    if (canvas.width !== image.width) {
+      canvas.width = image.width
+      canvas.height = image.height
+    }
     const ctx = canvas.getContext('2d')
-    ctx.drawImage(image, -left, -top)
+    ctx.drawImage(image, 0, 0)
     if (drawn) {
       reveal(progress)
-      ctx.drawImage(overlay, -left, -top)
+      ctx.drawImage(overlay, 0, 0)
     }
     canvas.setAttribute('aria-label', name + ' in TEM ' + field)
-    figure.querySelector('.field').textContent = 'TEM ' + field
-    scaleBar(figure.querySelector('.scale'), w * pitch)
+    figure.querySelector('.field').textContent = 'TEM ' + field + (drawn ? ' + drawing' : '')
+    scaleBar(figure.querySelector('.scale'), image.width * pitch)
   }
 }
+
+function sampleColumn() {
+  if (!study || chapter !== 1) return
+  const x = Number($('#intensity input').value)
+  const { image, drawing } = frames.get('field')
+  const detail = $('#detail').getContext('2d')
+  // Rotate a native patch so its central column runs along the plot axis.
+  detail.setTransform(0, -1, 1, 0, -260, x + 55)
+  detail.drawImage(drawing, 0, 0)
+  const mask = detail.getImageData(0, 54, 360, 1).data
+  detail.drawImage(image, 0, 0)
+  const line = detail.getImageData(0, 54, 360, 1).data
+  detail.resetTransform()
+  detail.fillStyle = '#ffd395'
+  detail.fillRect(0, 54, 360, 1)
+  let path = '', bands = ''
+  for (let i = 0; i < 360; i++) {
+    const u = (i * 390 / 359).toFixed(2)
+    path += (i ? 'L' : 'M') + u + ' ' + (255 - line[i * 4]) * 0.5
+    if (mask[i * 4]) bands += 'M' + u + ' 0v128'
+  }
+  $('#intensity output').textContent = x
+  $('#signal').setAttribute('d', path)
+  $('#bands').innerHTML = drawn ? `<path d="${bands}" stroke="#85f5d25c" stroke-width="1.1"/>` : ''
+  $('#sample').style.left = 100 * (x + 0.5) / image.width + '%'
+}
+$('#intensity input').oninput = sampleColumn
 const resize = new ResizeObserver(() => { if (chapter === 2) invalidate() })
 for (const { canvas } of examples) resize.observe(canvas)
 
@@ -210,6 +243,7 @@ function drawImage(progress) {
 
 function toggleDrawing() {
   drawn = !drawn
+  sampleColumn()
   traceStart = performance.now()
   if (!drawn) drawImage(0)
   updateDrawing()
@@ -225,6 +259,7 @@ function slider(n) {
   value = n
   $('#slider input').value = n
   $('#slider output').textContent = chapter === 3 ? '00' + n : n + '°'
+  if (chapter === 4) $('#profile h2 span').textContent = n + '°'
   if (chapter === 3) {
     $('#faceTitle span').textContent = '00' + n + (n === 31 ? ' (drawn)' : ' (estimated)')
     $('#lamina').textContent = 'Face 00' + n
@@ -232,6 +267,7 @@ function slider(n) {
 }
 
 function showChapter(index) {
+  window.scrollTo(0, 0)
   chapter = index
   const hash = '#' + sections[index]
   if (location.hash !== hash && (index || location.hash)) history.replaceState(null, '', hash)
@@ -241,13 +277,17 @@ function showChapter(index) {
   $('h1').textContent = title
   $('#description').hidden = grid
   $('#description').textContent = copy ?? ''
-  $('#examples').hidden = $('#drawings').hidden = !grid
-  $('#visual').hidden = grid
+  $('#examples').hidden = $('#drawings').hidden = $('#key').hidden = !grid
+  $('#visual').hidden = grid || index === 5
+  $('#protocol').hidden = index !== 5
+  $('#inputs').hidden = index !== 0
+  $('#sample').hidden = $('#intensity').hidden = index !== 1
+  $('main').dataset.section = sections[index]
   const serial = index === 3
   $('main').classList.toggle('serial', serial)
   $('#stackTitle').hidden = $('#faceTitle').hidden = !serial
   $('#micrograph').hidden = $('#annotation').hidden = index !== 1 && !serial
-  $('#scene').hidden = $('#rotate').hidden = index === 1 || grid
+  $('#scene').hidden = $('#rotate').hidden = index === 1 || grid || index === 5
   buttons.forEach((button, i) => {
     if (i === chapter) button.setAttribute('aria-current', 'step')
     else button.removeAttribute('aria-current')
@@ -258,10 +298,11 @@ function showChapter(index) {
   $('#lamina').hidden = index === 4
   $('#stack').hidden = index !== 0
   $('#leaders').toggleAttribute('hidden', index === 4)
-  $('#slider').hidden = index < 3
+  $('#slider').hidden = index < 3 || index === 5
   if (index === 0) $('#lamina').textContent = 'Basal lamina'
   drawn = true
-  if (index >= 3) {
+  sampleColumn()
+  if (serial || index === 4) {
     const input = $('#slider input')
     $('#slider span').textContent = index === 3 ? 'Block face' : 'Section angle'
     input.min = index === 3 ? 25 : -40
@@ -313,14 +354,73 @@ function openSection() {
 }
 window.addEventListener('hashchange', openSection)
 
+async function prepareProtocol(pilot) {
+  const field = await load('t38')
+  $('#context image').setAttribute('href', field.src)
+  $('#context path:last-child').setAttribute('d', pilot.edges.map(([row, a, b]) =>
+    `M${a + .5} ${row + .5}H${b + .5}`).join(''))
+  for (const { name, distance, weight } of pilot.references) {
+    const row = $('tbody').insertRow()
+    row.insertCell().textContent = name
+    const patch = await load(name.toLowerCase())
+    patch.alt = 'Aligned projection of ' + name
+    row.insertCell().append(patch)
+    row.insertCell().textContent = distance.toFixed(1) + ' nm'
+    row.insertCell().textContent = (weight * 100).toFixed(1) + '%'
+  }
+  for (const [key, label] of [
+    ['geometry', 'Frozen prediction'], ['image', 'Original mask'],
+    ['guided_geometry', 'Refined mask'], ['drawing', 'Drawing']
+  ]) {
+    const mask = pilot.masks[key]
+    const canvas = document.createElement('canvas')
+    canvas.width = mask[0].length
+    canvas.height = mask.length
+    const ctx = canvas.getContext('2d')
+    ctx.fillStyle = key === 'drawing' ? '#85f5d2' : key === 'geometry' ? '#ffd395' : '#c9e2fa'
+    mask.forEach((row, y) => row.forEach((v, x) => { if (v) ctx.fillRect(x, y, 1, 1) }))
+    const strip = document.createElement('div')
+    strip.append(label, canvas)
+    $('#strips').append(strip)
+  }
+  $('#sampleSize').textContent = `Only ${pilot.marked} of ${pilot.paired} windows contained drawn pixels.`
+  const sites = Object.entries(pilot.windows)
+  const header = $('#windows').createTHead().insertRow()
+  for (const name of ['Window', ...Object.keys(pilot.windows)]) {
+    const th = document.createElement('th')
+    th.textContent = name
+    header.append(th)
+  }
+  const body = $('#windows').createTBody()
+  for (let i = 0; i < sites[0][1].length; i++) {
+    const row = body.insertRow()
+    row.insertCell().textContent = i + 1
+    for (const [, counts] of sites) {
+      const cell = row.insertCell()
+      cell.textContent = counts[i]
+      if (counts[i]) cell.className = 'marked'
+    }
+  }
+  for (const [key, label] of [
+    ['linear', 'Straight interpolation'], ['tem', 'TEM library'], ['geometry', 'Serial geometry'],
+    ['image', 'Original mask'], ['guided_geometry', 'Refined mask']
+  ]) {
+    const score = pilot.dice[key] * 100
+    $('#scores').insertAdjacentHTML('beforeend',
+      `<div>${label}<span><b style="width:${score}%"></b></span><strong>${score.toFixed(2)}%</strong></div>`)
+  }
+}
+
 async function init() {
   openSection()
   const data = window.embeddedStudy?.data ?? (await (await fetch('/presentation/data/study.json')).json())
   await Promise.all([
+    prepareProtocol(window.embeddedStudy?.pilot ?? (await (await fetch('/presentation/data/pilot.json')).json())),
     ...data.traces.map(async (_, i) => { faces[i] = await load(31 - i) }),
     ...Object.keys(data.tem).map(prepareTEM)
   ])
   study = data
+  sampleColumn()
   start = traceStart = performance.now()
   invalidate()
   try {

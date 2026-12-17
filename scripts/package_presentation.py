@@ -30,6 +30,7 @@ def package():
     study = {
         "images": {p.stem: uri(p.read_bytes(), "image/png") for p in sorted(assets.glob("*.png"))},
         "data": json.loads((assets / "study.json").read_text()),
+        "pilot": json.loads((assets / "pilot.json").read_text()),
     }
     css = (STORY / "story.css").read_text(encoding="utf-8-sig")
     css = css.replace("/instrument-sans.woff2", uri((WEB / "instrument-sans.woff2").read_bytes(), "font/woff2"))

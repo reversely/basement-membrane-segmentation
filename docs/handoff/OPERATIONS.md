@@ -9,15 +9,19 @@ does not qualify as a withheld prediction.
 ## Visual presentation
 
 Choose **Open presentation** on the dashboard or open
-[Tracing the basement membrane](http://127.0.0.1:8765/presentation).
+[Basement membrane segmentation](http://127.0.0.1:8765/presentation).
 The Three.js viewer uses WebGL 2. Select a section or use **Previous** and
 **Next** to move at your own pace. Press F for full screen. Drag to rotate.
-**Segmentation** shows all four TEM examples together. **Hide drawings** reveals
-the original pixels. In [SBF-SEM](http://127.0.0.1:8765/presentation#sbf-sem),
+In **TEM**, move **Sample column** to inspect 360 native grey values in T11.
+**Segmentation** pairs four TEM examples with pixel agreement maps for the
+fixed overlap01 W+E masks. **Hide drawings** reveals the original pixels and
+leaves the comparisons visible. In [SBF-SEM](http://127.0.0.1:8765/presentation#sbf-sem),
 the stack and single face share one **Block face** slider. **Hide contours**
 clears both views. **Show contours** traces the selection once. Reduced motion
-shows the completed trace immediately. **Virtual sectioning** updates the projected profile as you tilt
-the plane. The source panel explains the evidence limits.
+shows the completed trace immediately. **Virtual sectioning** compares each
+tilt with a fixed 0° profile. **Protocol** shows the archived T38-1 example
+and pooled results for 36 windows from the [automatic development study](../progress/microscopy-interplane.md).
+The source panel explains the evidence limits.
 
 The page ships with local assets. To present away from the dashboard, run
 `python scripts/package_presentation.py` and open
@@ -35,6 +39,14 @@ TEM crop origins and pitches are in `web/presentation/data/study.json`.
 The SBF-SEM crop begins at column 2160, row 0 on each face. The exporter tracks
 the 0031 drawing centre back through 0025 with iterative Lucas–Kanade optical
 flow. This demonstration is separate from model training and scoring.
+
+To regenerate the comparison masks and protocol figure, run
+`$env:PYTHONPATH='src;.'` and
+`uv run --project microscopy --locked python -m scripts.export_presentation_evidence`
+from the repository root. This reads verified scores in `.nomad/overlap01`
+and the automatic study archive in `.nomad/microscopy` named by the
+[receipt](../progress/microscopy-interplane.json). The dashboard and offline
+copy use the exported assets directly.
 
 ## Microscopy workspace
 

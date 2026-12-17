@@ -140,6 +140,14 @@ function section(group, bands, slope) {
   plane.renderOrder = 30
   plane.children[0].renderOrder = 31
   group.add(plane)
+  function project(selector, tilt) {
+    const points = intersect(bands, Math.tan(tilt))
+    const xScale = 1024 / Math.cos(tilt)
+    $(selector).setAttribute('d', points.map((p, i) =>
+      (i % 2 ? 'L' : 'M') + (p.x * xScale).toFixed(2) + ' ' + (p.z * 1024).toFixed(2)
+    ).join(''))
+  }
+  project('#baseline', 0)
   let last
   return (angle) => {
     if (last === angle) return
@@ -149,14 +157,7 @@ function section(group, bands, slope) {
     if (angle == null) return
     const tilt = T.MathUtils.degToRad(angle)
     plane.rotation.z = tilt
-    const points = intersect(bands, slope.value)
-    const xScale = 1024 / Math.cos(tilt)
-    $('#profile path').setAttribute(
-      'd',
-      points
-        .map((p, i) => (i % 2 ? 'L' : 'M') + (p.x * xScale).toFixed(2) + ' ' + (p.z * 1024).toFixed(2))
-        .join('')
-    )
+    project('#cut', tilt)
   }
 }
 

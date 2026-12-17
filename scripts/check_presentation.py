@@ -28,7 +28,8 @@ def check(page, url, output):
         assert "Instrument Sans" in page.locator("h1").evaluate("e => getComputedStyle(e).fontFamily")
         assert page.evaluate("document.body.scrollWidth <= innerWidth")
         if output:
-            page.screenshot(path=output / f"chapter-{index}-{page.viewport_size['width']}.png")
+            page.screenshot(path=output / f"chapter-{index}-{page.viewport_size['width']}.png",
+                            full_page=index == 5)
 
     chapter(0)
     leader = page.locator("#leaders path").first
@@ -41,15 +42,22 @@ def check(page, url, output):
 
     chapter(1)
     expect(page.locator("#field")).to_contain_text("T11")
+    signal = page.locator("#signal")
+    first = signal.get_attribute("d")
+    page.locator("#intensity input").press("End")
+    expect(signal).not_to_have_attribute("d", first)
+    expect(page.locator("#intensity output")).to_have_text("700")
     chapter(2)
-    expect(page.locator("#examples .field")).to_have_text(["TEM T44", "TEM T11", "TEM T39", "TEM T17"])
+    expect(page.locator("#examples .crop:first-child .field")).to_contain_text(["TEM T44", "TEM T11", "TEM T39", "TEM T17"])
+    expect(page.locator("#examples h2 span")).to_have_text(
+        ["Crop Dice 73.0%", "Crop Dice 47.5%", "Crop Dice 40.1%", "Crop Dice 25.7%"])
     panels = page.locator("#examples figure")
     boxes = [panel.bounding_box() for panel in panels.all()]
     assert boxes[0]["x"] == boxes[2]["x"] < boxes[1]["x"] == boxes[3]["x"]
     assert boxes[0]["y"] == boxes[1]["y"] < boxes[2]["y"] == boxes[3]["y"]
     for panel in panels.all():
         expect(panel).to_be_in_viewport(ratio=0.99)
-    images = page.locator("#examples canvas")
+    images = page.locator("#examples .crop:first-child canvas")
     # The source pixels are greyscale. Only the drawing adds colour.
     has_drawing = """list => list.map(c => {
         const pixels = c.getContext('2d').getImageData(0, 0, c.width, c.height).data
@@ -83,12 +91,20 @@ def check(page, url, output):
     expect(page.locator("#annotation")).to_have_text("Show contours")
     chapter(4)
     expect(page.locator("#leaders")).to_be_hidden()
-    path = page.locator("#profile path")
+    path = page.locator("#cut")
+    baseline = page.locator("#baseline").get_attribute("d")
     page.wait_for_function("document.querySelector('#profile path').getTotalLength() > 0")
     first = path.get_attribute("d")
     slider.press("End")
     expect(path).not_to_have_attribute("d", first)
+    slider.fill("0")
+    expect(path).to_have_attribute("d", baseline)
     assert page.evaluate("document.querySelector('#profile path').getTotalLength() > 0")
+    chapter(5)
+    expect(page.locator(".process tbody tr td:first-child")).to_have_text(["S05", "S06", "S01"])
+    expect(page.locator("#strips canvas")).to_have_count(4)
+    expect(page.locator("#windows .marked")).to_have_count(5)
+    expect(page.locator("#scores strong")).to_have_text(["5.39%", "0.00%", "6.73%", "42.42%", "42.39%"])
     # Sample the actual marked pixels during and after one pass.
     page.emulate_media(reduced_motion="no-preference")
     for i in (1, 2, 3):
@@ -120,7 +136,7 @@ if __name__ == "__main__":
         browser = api.chromium.launch(headless=False, channel="msedge" if sys.platform == "win32" else None)
         page = browser.new_page(reduced_motion="reduce")
         try:
-            for width, height in ((1440, 900), (390, 844)):
+            for width, height in ((1440, 900), (1280, 720), (390, 844)):
                 page.set_viewport_size(dict(width=width, height=height))
                 check(page, args.url, args.output)
                 print(f"Presentation checked at {width} x {height}")

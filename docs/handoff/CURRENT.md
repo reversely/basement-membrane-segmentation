@@ -550,8 +550,12 @@ Full study dispatch and the coding backend still require end-to-end verification
 
 ## Virtual section evidence
 
-The [presentation](http://127.0.0.1:8765/presentation) shows four TEM
-segmentation challenges in a single grid and a separate SBF-SEM surface. Its optical
+The [presentation](http://127.0.0.1:8765/presentation) pairs a movable T11
+profile with native pixels and four TEM challenges with fixed W+E agreement
+maps. Crop Dice measures drawing overlap in each displayed field of view.
+The [protocol figure](http://127.0.0.1:8765/presentation#protocol) uses the
+automatic T38-1 archive and reports 36-window pooled Dice separately.
+The SBF-SEM surface illustrates section angle effects. Its optical
 flow starts from the drawing on 0031. The six propagated contours and expanded
 depth are illustrative. They supply no independent validation of the serial
 detector or a TEM prediction. Windows browser checks covered the side-by-side
