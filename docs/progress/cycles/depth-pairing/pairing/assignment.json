@@ -1,0 +1,23 @@
+{
+  "response_digest": "25b4deb54d4879ed3ea1c7b91e403b153fd4d620f252edc5c91c49e8c9a9b4a0",
+  "turn": "028027d4afbbe4de7db0bb9cbf846a5b25e4c354d04c1e10d7573bb96bff5e19",
+  "usage": {
+    "input_tokens": 16102,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 478,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T19:14:17.915763+00:00",
+  "screening": "ae055fc90e2e118baad9d86259deaa778e94b4af1810a4e81c1df2679f0c1114",
+  "review": {
+    "action": "compare",
+    "fit": "exact",
+    "data": "available",
+    "reason": "The controlled protocol addresses a distinct attribution question. The released late blend beats M, F, split, reversed and early on both grids. Original/overlap Dice gains in percentage points are respectively 2.578/3.497, 4.934/4.914, 0.582/0.531, 0.841/0.420 and 1.138/0.959. T01, T24 and T32 satisfy the common-region trigger. Matched supervision and schedules support the comparison. Both same-depth ensembles, crossed orientations, shared schedules and singles adequately control for ordinary ensembling. The training pilot and margin-inclusive reservation of 32,429 CPU seconds, 32,629 wall seconds and 22,929,155,310 bytes fit the caps for 100 fits.",
+    "prediction": "Across five fresh schedule pairs, complementary depth information will produce positive mean overlap Dice C − (U + V)/2, with a positive lower 95% Student interval limit and C strictly above both U and V. C averages separately scored crossed maps.",
+    "counterexample": "T28 loses 2.178/0.176 Dice points against M and lengthens omission by 396.44/174.80 nm despite improved overlap precision. Mean overlap omission increases 71.34 nm. T40 loses 1.279 original Dice points against F and 1.553 overlap points against split. Removing T32 reverses the original advantage over split. Ordinary ensemble diversity or precision gains masking lost coverage could explain the apparent benefit.",
+    "falsifier": "A nonpositive primary mean contradicts the prediction. A positive mean whose interval includes zero remains unresolved. Require superiority over both rivals, positive balanced means on both grids, three common regions and every leave-one-region-out mean. Withhold advancement for longer mean or T28 omission versus U or the M-single mean on either grid, lower held recall versus U after training-recall matching, or missing decision evidence.",
+    "limitation": "Admission supports a controlled exploratory comparison conditional on nine reused drawings. Five schedule pairs measure optimization variability. They cannot establish generalization, true anatomical boundaries or superiority to a wider single model. The supplied audit supports the trigger, but raw count triples were unavailable for independent reconstruction."
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "operator": "depth-pairing",
+  "cycle": "depth-pairing",
+  "branch": "pairing",
+  "area": "representation",
+  "proposal": "five-depth-pairing",
+  "study": "overlap01",
+  "source_trial": "five-split-depth",
+  "trigger": "0c9dc5d50bc1f50f13d44d7bdc7898af316855fb93a9244e2ddc1fcbb2048094",
+  "search": "all",
+  "seed_offset": 0,
+  "primary": "c-minus-balanced",
+  "limits": {
+    "max_attempts": 2,
+    "max_fits": 100,
+    "fit_seconds": 1200,
+    "max_cpu_hours": 54,
+    "max_seconds": 86400,
+    "max_gb": 64
+  },
+  "arms": [
+    "ma",
+    "fa",
+    "mb",
+    "fb",
+    "u",
+    "v",
+    "cross-ab",
+    "cross-ba",
+    "shared-a",
+    "shared-b"
+  ],
+  "assignment": "994f892e7a23c1ab39da604918348fbd55a96f165937146881205c45a24fbbe9",
+  "pilot": {
+    "trial": "depth-pair-cost",
+    "registration": "d67cbcbc5377f8759b88e0f275ee98bf32704132c693dcb60f86622f8eb25c80",
+    "result": "e7594b7e451f8b11fd95fa538c155c28baaedbe6d0b7e3c6c670d810534475e8"
+  }
+}

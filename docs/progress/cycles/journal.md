@@ -2842,3 +2842,101 @@ Intensity alone may explain any improvement. Constant late averaging already bea
 The inventory establishes eligibility only. Bounded marked omissions need not be short, directionally aligned, intensity-supported or anatomically continuous. They provide no evidence of a real anatomical interruption. The nine reused drawings cannot establish independent efficacy, connectivity, false-bridge rates or noise robustness.
 
 Register a separate controlled protocol for the exact proposed correction. The completed audit authorizes no fit. Preserve frozen inputs, training-only parameter selection and calibration, unchanged late averaging and the equal-budget intensity-only control. Match training recall within 0.000001. Against either control on either grid, close for nonnegative mean regional, T28 or any leave-one-region-out omission difference, negative overlap Dice difference or negative matched-training-recall evaluation recall difference. Preserve every failure without threshold rescue.
+
+<a id="depth-pair-cost-result"></a>
+
+## 2026-12-17 · 19:13 UTC | How much work does an independent pairing cost?
+
+Measured result · [depth-pair-cost](../threads/depth-pair-cost.md) · [five-split-depth](../threads/five-split-depth.md) · [Source](../experiments/depth-pair-cost/results.json)
+
+The rehearsal verified 6 operating points. The projected 100 fits and 900 held score planes fit within the allowance.
+
+Projected from T01 training only. Extrapolated storage includes ledger and receipt copies. The first training field supplies the measured proposal and assessment sizes.
+
+Resource · Estimate · With margin · Allowance
+
+CPU hours · 6.01 · 9.01 · 54.00
+
+Elapsed hours · 6.04 · 9.06 · 24.00
+
+GB · 15.29 · 22.93 · 64.00
+
+7 attempts · 302.6 CPU seconds · 310.1 elapsed seconds · 102,393,978 local bytes.
+
+<a id="correspondence-capacity-proof"></a>
+
+## 2026-12-17 · 19:13 UTC | Can the proposed equal-area exchange draw its registered band from the frozen late masks?
+
+Feasibility · [correspondence-capacity](../threads/correspondence-capacity.md) · [five-local-references](../threads/five-local-references.md) · [Source](../cycles/correspondence-capacity/check.json)
+
+The required band exceeds both selection budgets in every region.
+
+Pixel counts favor the proposal by rounding the band down and available area up. Both controls remain untested. There is no effect estimate.
+
+Region · Routes · Band per side ≥ · Selected · Shortfall · Fixed-area shortfall
+
+T01 · 127 · 629,145 · 248,384 · 380,761 · 377,486
+
+T24 · 17 · 209,715 · 130,581 · 79,134 · 125,828
+
+T28 · 31 · 209,715 · 99,810 · 109,905 · 125,828
+
+T32 · 34 · 419,430 · 199,858 · 219,572 · 251,657
+
+T40 · 29 · 419,430 · 137,326 · 282,104 · 251,657
+
+<a id="correspondence-capacity-review"></a>
+
+## 2026-12-17 · 19:13 UTC | Can the proposed equal-area exchange draw its registered band from the frozen late masks?
+
+Reassessment · [correspondence-capacity](../threads/correspondence-capacity.md) · [five-local-references](../threads/five-local-references.md) · [Source](../cycles/correspondence-capacity/assessment.json)
+
+The controller’s infeasibility decision is correct. A symmetric 5% band requires at least floor(N/20) pixels on each side. The selected side binds in all nine fields and all five regions. Even rounding the requirement down, deployed regional shortfalls are T01 380,761, T24 79,134, T28 109,905, T32 219,572 and T40 282,104 pixels, totaling 1,071,476. Even the closest field has only 130,581 of 209,715 required pixels. At fixed 2% area, rounding selection up gives 83,887 per field, still 125,828 short. Regional shortfalls total 1,132,456, or 1,132,452 with independent field rounding.
+
+The strongest favorable evidence is that all 238 drawn routes are evaluable across five region-disjoint regions, with nine held traces and baseline route preference reaching 1.0 in T39. These support evaluation readiness but cannot supply the missing selected pixels. T39 also has no field-level headroom for strict preference improvement.
+
+Correspondence consistency remains scientifically untested. Winner selection, view aggregation, matched coordinates, displacement, neighborhood handling and permutation assignment remain underspecified. Local verification is outstanding. Resolving these ambiguities cannot remove the arithmetic impossibility.
+
+Close this exact proposal as infeasible before permutation. Zero of 100 permutations ran. Neither the predicted benefit nor its empirical rejection criterion was evaluated. No conclusion about native-edge accuracy follows.
+
+<a id="five-depth-pairing-screen"></a>
+
+## 2026-12-17 · 19:14 UTC | Does averaging two depths beat two heads at one depth?
+
+Cost review · [five-depth-pairing](../threads/five-depth-pairing.md) · [five-split-depth](../threads/five-split-depth.md) · [depth-pair-cost](../threads/depth-pair-cost.md) · [Source](../cycles/depth-pairing/pairing/screening.json)
+
+Original grid · Late average 50.69% Dice. Change against the middle head +2.578 pp, final head +4.934 pp and split head +0.582 pp.
+
+Overlap grid · Late average 52.30% Dice. Change against the middle head +3.497 pp, final head +4.914 pp and split head +0.531 pp.
+
+Regions beating both constituents on both grids · T01, T24, T32.
+
+The rehearsal verified 6 operating points. The projected 100 fits and 900 held score planes fit within the allowance.
+
+<a id="five-depth-pairing-review"></a>
+
+## 2026-12-17 · 19:14 UTC | Does averaging two depths beat two heads at one depth?
+
+Investigator · [five-depth-pairing](../threads/five-depth-pairing.md) · [five-split-depth](../threads/five-split-depth.md) · [depth-pair-cost](../threads/depth-pair-cost.md) · [Source](../cycles/depth-pairing/pairing/assignment.json)
+
+The controlled protocol addresses a distinct attribution question. The released late blend beats M, F, split, reversed and early on both grids. Original/overlap Dice gains in percentage points are respectively 2.578/3.497, 4.934/4.914, 0.582/0.531, 0.841/0.420 and 1.138/0.959. T01, T24 and T32 satisfy the common-region trigger. Matched supervision and schedules support the comparison. Both same-depth ensembles, crossed orientations, shared schedules and singles adequately control for ordinary ensembling. The training pilot and margin-inclusive reservation of 32,429 CPU seconds, 32,629 wall seconds and 22,929,155,310 bytes fit the caps for 100 fits.
+
+Across five fresh schedule pairs, complementary depth information will produce positive mean overlap Dice C − (U + V)/2, with a positive lower 95% Student interval limit and C strictly above both U and V. C averages separately scored crossed maps.
+
+T28 loses 2.178/0.176 Dice points against M and lengthens omission by 396.44/174.80 nm despite improved overlap precision. Mean overlap omission increases 71.34 nm. T40 loses 1.279 original Dice points against F and 1.553 overlap points against split. Removing T32 reverses the original advantage over split. Ordinary ensemble diversity or precision gains masking lost coverage could explain the apparent benefit.
+
+A nonpositive primary mean contradicts the prediction. A positive mean whose interval includes zero remains unresolved. Require superiority over both rivals, positive balanced means on both grids, three common regions and every leave-one-region-out mean. Withhold advancement for longer mean or T28 omission versus U or the M-single mean on either grid, lower held recall versus U after training-recall matching, or missing decision evidence.
+
+Admission supports a controlled exploratory comparison conditional on nine reused drawings. Five schedule pairs measure optimization variability. They cannot establish generalization, true anatomical boundaries or superiority to a wider single model. The supplied audit supports the trigger, but raw count triples were unavailable for independent reconstruction.
+
+<a id="five-depth-pairing-registered"></a>
+
+## 2026-12-17 · 19:14 UTC | Does averaging two depths beat two heads at one depth?
+
+Registration · [five-depth-pairing](../threads/five-depth-pairing.md) · [five-split-depth](../threads/five-split-depth.md) · [depth-pair-cost](../threads/depth-pair-cost.md) · [Source](../cycles/depth-pairing/pairing/registration.json)
+
+100 reserved fits and 69,120 updates. Ten fixed schedules.
+
+500 training cutoffs and 900 sealed planes.
+
+The original schedule contributes no estimate. All outer groups must finish before scoring.

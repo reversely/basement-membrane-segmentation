@@ -4,14 +4,15 @@
 
 Read the [document of record](../INTERPLANE.md) and [evidence map](../progress/maps/interplane.md).
 
-The shared supervisor now owns two additional score-driven questions.
-Each requires both a reproduced numerical trigger and an investigator's
-decision before registration. Neither can renew the parent allowance.
+The shared supervisor requires both a reproduced numerical trigger and
+an investigator's decision before registering a follow-up. Each
+comparison needs its own allowance.
 
 - [Full-image rank fusion](../progress/maps/reference-result.md) lost
   in all five regions. The [signed follow-up](../progress/cycles/training-references/references/followup/review.json)
-  proposes a restricted correspondence test. Verify that signed source
-  matches support the neighborhood operation before authorizing it.
+  proposed a restricted correspondence test. The [capacity review](../progress/threads/correspondence-capacity.md)
+  closed it in every region. Preserve the shortfalls and the original
+  band. Any different exchange would need a new question and controls.
 - [Native flank evidence](../progress/cycles/flank-boundaries/protocol.md)
   requires lower held-row error, joint edge support and all-site coverage.
   Keep anatomical boundary accuracy unresolved.
@@ -27,7 +28,9 @@ the rejected experiment. The [omission inventory](../progress/cycles/omission-ch
 resolved the missing-assignment deferral. Neither is
 a mask candidate. Keep the original decision, the new evidence and the
 reassessment together. The [two-depth pairing proposal](../progress/maps/depth-pairing.md)
-needs a separate training budget, schedule proof and admission.
+passed schedule verification, budget review and admission. Retain
+the five paired comparisons and the strongest single-depth control
+when evaluating the held predictions.
 
 1. Follow the score-driven TEM investigation through both matched controls.
    Retain absolute percentage points, relative change and every regional loss.

@@ -25,12 +25,16 @@ and cannot establish the frequency of internal gaps.
 
 The [paired-depth trigger](../progress/cycles/depth-pairing/trigger.json)
 reproduced wins against five rivals and gains against both constituent
-heads in T01, T24 and T32 on both grids. The supervisor registered a
-[training-only cost check](../progress/threads/depth-pair-cost.md) at
-19:02 UTC. No new fits are charged by that check. The [paired protocol](../progress/cycles/depth-pairing/protocol.md)
-requires a cost forecast and a separate admission before training.
-The controller recorded the capacity wait, then started the rehearsal
-at 19:07 UTC when the omission inventory released its slot.
+heads in T01, T24 and T32 on both grids. The [cost check](../progress/threads/depth-pair-cost.md)
+reproduced all six training cutoffs. Sharing the score ordering reduced
+the measured sweep from 66.47 to 36.21 seconds. All seven jobs replayed.
+The forecast including margin was 9.06 hours and 22.93 GB. The
+[independent admission](../progress/cycles/depth-pairing/pairing/assignment.json)
+authorized 100 fits using five pairs of training schedules and five
+regional holdouts. The supervisor started [the comparison](../progress/threads/five-depth-pairing.md)
+at 19:15 UTC. It tests whether depth diversity improves on an equal
+number of independently trained heads at a single depth. The schedules
+measure sensitivity to optimization on the existing nine fields.
 
 The [omission inventory](../progress/threads/late-gap-inventory.md)
 replayed all 14 jobs. Every region has bounded marked misses in training
@@ -56,7 +60,12 @@ The [reference comparison](../progress/maps/reference-result.md)
 finished at 18:46 UTC. All 130 jobs replayed. Full-image rank fusion
 reduced Dice from **48.81% to 36.64%**. None of the three target regions
 recovered both recall and route preference. The investigator proposed
-testing correspondence consistency near the late-average cutoff.
+testing correspondence consistency near the late-average cutoff. The
+[area check](../progress/threads/correspondence-capacity.md) closed
+that proposal at 19:13 UTC. Even the nearest region fell 79,134 pixels
+short of the required exchange on the selected side. All 238 routes
+are evaluable. Local verification of 36 training banks and nine held
+match traces confirmed availability. No exchange was performed.
 The [sampling check](../progress/threads/matched-dispersion-bound.md)
 closed the proposed 105-fit experiment. Even the most generous allowed
 weight changes permit at most 2.06–2.64% less concentration across folds.

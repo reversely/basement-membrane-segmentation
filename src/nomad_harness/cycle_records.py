@@ -240,9 +240,9 @@ def attach(areas,topics):
         fusion_records.attach(root,program,topics,by_area,append)
         spatial_records.attach(root,program,topics,by_area,append)
         from . import directional_records, frontier_records, replication_records
-        from interplane import evidence_records, paired_records, prerequisite_records, serial_records, successor
+        from interplane import capacity_review, evidence_records, paired_records, prerequisite_records, serial_records, successor
         owners = (replication_records,directional_records,frontier_records,serial_records,evidence_records,
-                  prerequisite_records,paired_records)
+                  prerequisite_records,paired_records,capacity_review)
         if any(m.attach(root,program,topics,by_area,append) for m in owners):
             successor.attach(root,program,topics,append)
             continue

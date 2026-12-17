@@ -1,0 +1,255 @@
+{
+  "question": {
+    "trigger": {
+      "eligible": true,
+      "source_trial": "five-split-depth",
+      "registration": "c48f6ad2f58b724a6262a6da0f94bdf18c2e38599f6c86e3cf0352cf9ee06dd2",
+      "result": "7673fe15641eb3a4642fa50713bb462ce75c0367db303a73a1bc4976cc5900cb",
+      "controls": [
+        "centerline-course-depth-examples-head",
+        "centerline-course-examples-head"
+      ],
+      "paired": {
+        "source": "c48f6ad2f58b724a6262a6da0f94bdf18c2e38599f6c86e3cf0352cf9ee06dd2",
+        "anchor": "u",
+        "heads": {
+          "ma": {
+            "arm": "centerline-course-depth-examples-head",
+            "schedule": "a"
+          },
+          "fa": {
+            "arm": "centerline-course-examples-head",
+            "schedule": "a"
+          },
+          "mb": {
+            "arm": "centerline-course-depth-examples-head",
+            "schedule": "b"
+          },
+          "fb": {
+            "arm": "centerline-course-examples-head",
+            "schedule": "b"
+          }
+        },
+        "blends": {
+          "u": [
+            "ma",
+            "mb"
+          ],
+          "v": [
+            "fa",
+            "fb"
+          ],
+          "cross-ab": [
+            "ma",
+            "fb"
+          ],
+          "cross-ba": [
+            "mb",
+            "fa"
+          ],
+          "shared-a": [
+            "ma",
+            "fa"
+          ],
+          "shared-b": [
+            "mb",
+            "fb"
+          ]
+        }
+      },
+      "grids": {
+        "original": {
+          "late": {
+            "dice": 0.506941135387588,
+            "precision": 0.5980790298236269,
+            "recall": 0.5217346939838853
+          },
+          "delta": {
+            "centerline-course-depth-examples-head": 0.025779305953377074,
+            "centerline-course-examples-head": 0.04934297180557806,
+            "split": 0.005823060056822427,
+            "reversed": 0.008407901303480014,
+            "early": 0.01138042975404513
+          },
+          "regions": {
+            "T01": {
+              "m": 0.040439684683820754,
+              "f": 0.08066323434270278,
+              "omission_nm": 69.8673124675898
+            },
+            "T24": {
+              "m": 0.031692367944844535,
+              "f": 0.040087147608628415,
+              "omission_nm": -40.29145800312887
+            },
+            "T28": {
+              "m": -0.02177815228586033,
+              "f": 0.047449806418769946,
+              "omission_nm": 396.4365177589989
+            },
+            "T32": {
+              "m": 0.06281107727546797,
+              "f": 0.09130345599635481,
+              "omission_nm": 200.46070888438808
+            },
+            "T40": {
+              "m": 0.015731552148612382,
+              "f": -0.012788785338565534,
+              "omission_nm": 198.78829792858363
+            }
+          }
+        },
+        "overlap": {
+          "late": {
+            "dice": 0.5230384784945923,
+            "precision": 0.6056023376211526,
+            "recall": 0.5417513105016476
+          },
+          "delta": {
+            "centerline-course-depth-examples-head": 0.03497006100864364,
+            "centerline-course-examples-head": 0.049137618009192474,
+            "split": 0.005310861524540522,
+            "reversed": 0.0042024318273412575,
+            "early": 0.009592961780688358
+          },
+          "regions": {
+            "T01": {
+              "m": 0.04813640762428445,
+              "f": 0.0846333644979308,
+              "omission_nm": -4.632083293816588
+            },
+            "T24": {
+              "m": 0.040392498749539096,
+              "f": 0.03993047552925855,
+              "omission_nm": 41.464004008847155
+            },
+            "T28": {
+              "m": -0.0017637184356101843,
+              "f": 0.04290800906890235,
+              "omission_nm": 174.79929997582394
+            },
+            "T32": {
+              "m": 0.050398930715431,
+              "f": 0.07031184461388196,
+              "omission_nm": 99.09005267489212
+            },
+            "T40": {
+              "m": 0.03768618638957377,
+              "f": 0.007904396335988606,
+              "omission_nm": 45.956133735574895
+            }
+          }
+        }
+      },
+      "common": [
+        "T01",
+        "T24",
+        "T32"
+      ],
+      "required": 3,
+      "schedules": {
+        "p1": {
+          "a": 1338316461,
+          "b": 35383146
+        },
+        "p2": {
+          "a": 497674850,
+          "b": 315082522
+        },
+        "p3": {
+          "a": 2445600107,
+          "b": 2690554383
+        },
+        "p4": {
+          "a": 3597058900,
+          "b": 3983483014
+        },
+        "p5": {
+          "a": 3693567187,
+          "b": 88604443
+        }
+      },
+      "training_fields": 36,
+      "original_usage": {
+        "T01": {
+          "wall_seconds": 75.37854909999805,
+          "cpu_seconds": 62.984375
+        },
+        "T24": {
+          "wall_seconds": 55.46514449999813,
+          "cpu_seconds": 87.0625
+        },
+        "T28": {
+          "wall_seconds": 52.81388099999822,
+          "cpu_seconds": 80.71875
+        },
+        "T32": {
+          "wall_seconds": 45.20914900000207,
+          "cpu_seconds": 68.96875
+        },
+        "T40": {
+          "wall_seconds": 42.719289699998626,
+          "cpu_seconds": 64.109375
+        }
+      },
+      "steps": 69120,
+      "evidence": "8a0593a8725804413f334cc2f10e04b411e3998ae772482b6642d2f3a200cb99",
+      "protocol": "75215cf2ba58d3fca3095c8eec492299588976937a5918fbe9702033c824f415",
+      "plan": "0208612e0d1179a5f54e650afaad2228fb6b4efb40bb4f63cca167bb341b8757"
+    },
+    "pilot": {
+      "trial": "depth-pair-cost",
+      "registration": "d67cbcbc5377f8759b88e0f275ee98bf32704132c693dcb60f86622f8eb25c80",
+      "result": "e7594b7e451f8b11fd95fa538c155c28baaedbe6d0b7e3c6c670d810534475e8"
+    },
+    "forecast": {
+      "parts": {
+        "cpu_seconds": {
+          "fit": 3638.4375,
+          "verification": 461.5625,
+          "projection": 12169.921875,
+          "calibration": 3556.25,
+          "sealing": 803.90625,
+          "assessment": 989.0625
+        },
+        "wall_seconds": {
+          "fit": 2715.860132999951,
+          "verification": 325.35633600025903,
+          "projection": 13204.142422500081,
+          "calibration": 3620.6620400000247,
+          "sealing": 874.4901750007557,
+          "assessment": 1011.646755000038
+        },
+        "bytes": {
+          "maps": 15099609600,
+          "proposals": 106410300,
+          "details": 64748100,
+          "states": 6141590,
+          "records": 9193950
+        }
+      },
+      "estimates": {
+        "cpu_seconds": 21619.140625,
+        "wall_seconds": 21752.15786150111,
+        "bytes": 15286103540
+      },
+      "margin": 1.5,
+      "request": {
+        "cpu_seconds": 32429,
+        "wall_seconds": 32629,
+        "bytes": 22929155310
+      },
+      "caps": {
+        "cpu_seconds": 194400,
+        "wall_seconds": 86400,
+        "bytes": 64000000000
+      },
+      "fits": 100,
+      "training_cutoffs": 500,
+      "held_planes": 900,
+      "eligible": true
+    },
+    "eligible": true
+  },
+  "completed": "2026-12-17T19:14:04.780831+00:00"
+}

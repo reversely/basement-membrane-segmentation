@@ -1,0 +1,29 @@
+{
+  "id": "correspondence-capacity",
+  "purpose": "Can the proposed equal-area exchange draw its registered band from the frozen late masks?",
+  "seeds": [
+    "five-local-references"
+  ],
+  "policy": {
+    "kind": "correspondence-capacity",
+    "predecessor": "model-investigations",
+    "evidence": "reference-consistency.md",
+    "branch": "references",
+    "area": "representation",
+    "review": "5d662b6788b02f5a398281f229d63eabebdf4d0b2aced6102bb0743499f09680"
+  },
+  "limits": {
+    "active_investigators": 1,
+    "active_trials": 3,
+    "dispatch_attempts": 2,
+    "turns": 2,
+    "attempts_per_review": 2,
+    "max_output_tokens": 2200,
+    "max_input_tokens": 24000,
+    "max_response_chars": 9500,
+    "turn_seconds": 240,
+    "output_tokens": 4400,
+    "input_tokens": 48000,
+    "max_seconds": 86400
+  }
+}

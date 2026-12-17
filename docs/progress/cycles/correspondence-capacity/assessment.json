@@ -1,0 +1,21 @@
+{
+  "response_digest": "9e910a5499e1471a5dd9f231d2ffb9c2708f5b2a79977d847d6c01a4c8801b92",
+  "turn": "5671af944630ece588cbe7ae204ae507dadbcc9d2357b967ac5ff8cbae521f4d",
+  "usage": {
+    "input_tokens": 13411,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 379,
+    "reasoning_output_tokens": 42
+  },
+  "completed": "2026-12-17T19:13:44.761812+00:00",
+  "assessment": {
+    "action": "close",
+    "finding": "The controller’s infeasibility decision is correct. A symmetric 5% band requires at least floor(N/20) pixels on each side. The selected side binds in all nine fields and all five regions. Even rounding the requirement down, deployed regional shortfalls are T01 380,761, T24 79,134, T28 109,905, T32 219,572 and T40 282,104 pixels, totaling 1,071,476. Even the closest field has only 130,581 of 209,715 required pixels. At fixed 2% area, rounding selection up gives 83,887 per field, still 125,828 short. Regional shortfalls total 1,132,456, or 1,132,452 with independent field rounding.",
+    "counterexample": "The strongest favorable evidence is that all 238 drawn routes are evaluable across five region-disjoint regions, with nine held traces and baseline route preference reaching 1.0 in T39. These support evaluation readiness but cannot supply the missing selected pixels. T39 also has no field-level headroom for strict preference improvement.",
+    "limitation": "Correspondence consistency remains scientifically untested. Winner selection, view aggregation, matched coordinates, displacement, neighborhood handling and permutation assignment remain underspecified. Local verification is outstanding. Resolving these ambiguities cannot remove the arithmetic impossibility.",
+    "next": "Close this exact proposal as infeasible before permutation. Zero of 100 permutations ran. Neither the predicted benefit nor its empirical rejection criterion was evaluated. No conclusion about native-edge accuracy follows."
+  },
+  "packet": "fdd40002cd7ea1f240300e621aad074c1450b82da718a56874e4cf92b7e6b450",
+  "check": "c418619652a082777693dedd5a04d8e7676d309fb432807ff164a25a2e8c1ac6"
+}

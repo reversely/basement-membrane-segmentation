@@ -235,10 +235,35 @@ Internal omissions were verified in both partitions on both grids.
 
 The supplied audit resolves the assignment concern. All fifteen routed fits retained their recorded parent weights. Both original classifier state hashes are recorded per fold. Late averaging uses the two parent logits before thresholding. No reassignment or reconstruction is needed. The audit confirms frozen provenance, separated training and evaluation, calibration, registered drawings, physical scales and signed masks. Distinct bounded marked omissions occur in every fold and partition on both grids. T28 has 50 original and 47 overlap held spans, with training coverage confirmed. The acquired images and drawings support investigating intensity profiles, training-only correction and calibration. The controls are derivable from the frozen inputs.
 
+### How much work does an independent pairing cost?
+
+2026-12-17 · 19:13 UTC · Measured result · [Full entry](../cycles/journal.md#depth-pair-cost-result)
+
+The rehearsal verified 6 operating points. The projected 100 fits and 900 held score planes fit within the allowance.
+
+### Does averaging two depths beat two heads at one depth?
+
+2026-12-17 · 19:14 UTC · Cost review · [Full entry](../cycles/journal.md#five-depth-pairing-screen)
+
+Original grid · Late average 50.69% Dice. Change against the middle head +2.578 pp, final head +4.934 pp and split head +0.582 pp.
+
+### Does averaging two depths beat two heads at one depth?
+
+2026-12-17 · 19:14 UTC · Investigator · [Full entry](../cycles/journal.md#five-depth-pairing-review)
+
+The controlled protocol addresses a distinct attribution question. The released late blend beats M, F, split, reversed and early on both grids. Original/overlap Dice gains in percentage points are respectively 2.578/3.497, 4.934/4.914, 0.582/0.531, 0.841/0.420 and 1.138/0.959. T01, T24 and T32 satisfy the common-region trigger. Matched supervision and schedules support the comparison. Both same-depth ensembles, crossed orientations, shared schedules and singles adequately control for ordinary ensembling. The training pilot and margin-inclusive reservation of 32,429 CPU seconds, 32,629 wall seconds and 22,929,155,310 bytes fit the caps for 100 fits.
+
+### Does averaging two depths beat two heads at one depth?
+
+2026-12-17 · 19:14 UTC · Registration · [Full entry](../cycles/journal.md#five-depth-pairing-registered)
+
+100 reserved fits and 69,120 updates. Ten fixed schedules.
+
 ## Related questions
 
 - [Can centerline supervision improve the joint classifier?](centerline-joint-t28-0.md)
 - [Do separate depth projections and local ranks reinforce each other?](five-split-ranking.md)
 - [How much work does an independent pairing cost?](depth-pair-cost.md)
+- [Does averaging two depths beat two heads at one depth?](five-depth-pairing.md)
 - [Do the same two frozen heads produce measurable internal omissions in both training and held fields?](late-gap-inventory.md)
 - [Can annotated local references recover the correct course?](five-local-references.md)

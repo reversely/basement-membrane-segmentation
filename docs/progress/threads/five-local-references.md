@@ -68,13 +68,13 @@ Changes are against the frozen classifier on the same fields. Shorter omissions 
 
 ## Next decision
 
-Eligible for a feasibility check · Freeze late depth averaging and the reference library. Within each region, permit exchanges only between pixels immediately above and below the baseline area cutoff, using a band containing 5% of image pixels on each side. Rank these pixels by the fraction of their eight neighbors whose nearest reference patch belongs to the same reference image and preserves the query displacement within one feature-grid step. Keep the original classifier rank for ties. This tests correspondence consistency without adding similarity scores.
+Close · Close this exact proposal as infeasible before permutation. Zero of 100 permutations ran. Neither the predicted benefit nor its empirical rejection criterion was evaluated. No conclusion about native-edge accuracy follows.
 
 [Screened literature and proposals](../literature/representation/README.md) · [Screening decisions](../literature/representation/screening.json)
 
-**Future protocol** · [Does retrieval add native edge evidence beyond complementary depths? On independent acquisition regions, compare frozen depth averaging with and without aligned retrieval and a shifted retrieval control at identical predicted area. Prespecify lower native edge error and shorter omission against both controls, using blinded independent boundary annotations and retaining route preference as a recognition endpoint.](../literature/agenda.md#after-five-local-references)
+**Withheld** · [Does retrieval add native edge evidence beyond complementary depths? On independent acquisition regions, compare frozen depth averaging with and without aligned retrieval and a shifted retrieval control at identical predicted area. Prespecify lower native edge error and shorter omission against both controls, using blinded independent boundary annotations and retaining route preference as a recognition endpoint.](../literature/agenda.md#after-five-local-references)
 
-Verify recoverable reference coordinates, common feature grids, region-disjoint reference provenance, frozen classifier maps and five regions with evaluable drawn routes. Defer if any are unavailable. The 5% band and decision thresholds are proposed design choices. Independent acquisition regions and blinded boundary annotations remain necessary for a subsequent native-edge claim.
+Close this exact proposal as infeasible before permutation. Zero of 100 permutations ran. Neither the predicted benefit nor its empirical rejection criterion was evaluated. No conclusion about native-edge accuracy follows.
 
 ## Worklog
 
@@ -130,7 +130,20 @@ Test whether spatially coherent reference matches can resolve ambiguous classifi
 
 The investigation requires recoverable reference matches and classifier maps linked to supplied images and drawn routes across five regions. Permuting existing coordinates produces a derived control without fabricating examples. Independent acquisition regions and blinded boundary annotations are reserved for a subsequent claim and are not required for this exploratory measurement.
 
+### Can the proposed equal-area exchange draw its registered band from the frozen late masks?
+
+2026-12-17 · 19:13 UTC · Feasibility · [Full entry](../cycles/journal.md#correspondence-capacity-proof)
+
+The required band exceeds both selection budgets in every region.
+
+### Can the proposed equal-area exchange draw its registered band from the frozen late masks?
+
+2026-12-17 · 19:13 UTC · Reassessment · [Full entry](../cycles/journal.md#correspondence-capacity-review)
+
+The controller’s infeasibility decision is correct. A symmetric 5% band requires at least floor(N/20) pixels on each side. The selected side binds in all nine fields and all five regions. Even rounding the requirement down, deployed regional shortfalls are T01 380,761, T24 79,134, T28 109,905, T32 219,572 and T40 282,104 pixels, totaling 1,071,476. Even the closest field has only 130,581 of 209,715 required pixels. At fixed 2% area, rounding selection up gives 83,887 per field, still 125,828 short. Regional shortfalls total 1,132,456, or 1,132,452 with independent field rounding.
+
 ## Related questions
 
 - [Can centerline supervision improve the joint classifier?](centerline-joint-t28-0.md)
 - [Can one head use two depths without losing T40?](five-split-depth.md)
+- [Can the proposed equal-area exchange draw its registered band from the frozen late masks?](correspondence-capacity.md)

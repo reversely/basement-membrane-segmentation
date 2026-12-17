@@ -1,0 +1,892 @@
+{
+  "evidence": {
+    "plan": "ec497041fff9502c2e083cb3d4057c7233f0631cf49aa8197846a38175713d47",
+    "review": "5d662b6788b02f5a398281f229d63eabebdf4d0b2aced6102bb0743499f09680",
+    "protocol": "26b6d810791a1445dc85fbafc9e0ebb0c9654b7822fc6ffe89affb3e9f994374",
+    "method": "56dada5858ff18b6e00e6d0b55093de57e752db424b456b4a81bc54d9504a42f",
+    "operator": "42c469487ba6dbce3c41494c87b0bc7515726ea1598ace5316eb19e52398e05b",
+    "result": {
+      "decision": "infeasible",
+      "executable": false,
+      "source": {
+        "trial": "five-local-references",
+        "registration": "b99963291bd6f9a3b5e7e8ef0b11660f3aa32c5741c3026b8f8ac559e94a3969",
+        "outcome": "d3e1b74e258f64ddbacced556613759ddae92bcb2c0d1c52b5295d1ba3f5b08d",
+        "origin": {
+          "centerline-joint-t28-0": {
+            "registration": "cb148aa59fa36a3dcdd3f2652013a05c1df12e58810a0a29447623734731195f",
+            "result": "f5440f38564e3c14f6674cad3deb1b9eb772867e6490b082643bbdbcb514d164"
+          },
+          "five-split-depth": {
+            "registration": "c48f6ad2f58b724a6262a6da0f94bdf18c2e38599f6c86e3cf0352cf9ee06dd2",
+            "result": "7673fe15641eb3a4642fa50713bb462ce75c0367db303a73a1bc4976cc5900cb"
+          }
+        },
+        "interpretation": "b17c0852e552234fdd83f0262c061243432317e614e862b892a718f08b3d7fbc",
+        "review": "5d662b6788b02f5a398281f229d63eabebdf4d0b2aced6102bb0743499f09680",
+        "inputs": "9adfa65c39ccdb14296fb72166757cd73bbd555bad92c22c23c8d0a6aa1968c5",
+        "searches": [
+          "8969898ee708c12a6ecbf76ef21a40e5e6928f6d8c3f87036bdb384662278469",
+          "e27fef49ec84a27e44db73485c298a564b05524aaf1eff3dac7688f59d515876"
+        ]
+      },
+      "area": {
+        "band_per_side": {
+          "numerator": 1,
+          "denominator": 20,
+          "floor": 0,
+          "ceil": 1
+        },
+        "fixed_fraction": {
+          "numerator": 1,
+          "denominator": 50,
+          "floor": 0,
+          "ceil": 1
+        },
+        "field_order": [
+          "T05",
+          "T11",
+          "T17",
+          "T26",
+          "T28",
+          "T38",
+          "T39",
+          "T44",
+          "T46"
+        ],
+        "region_order": [
+          "T01",
+          "T24",
+          "T28",
+          "T32",
+          "T40"
+        ],
+        "fields": {
+          "T05": {
+            "pixels": 4194304,
+            "routes": 96,
+            "band": {
+              "numerator": 1048576,
+              "denominator": 5,
+              "floor": 209715,
+              "ceil": 209716
+            },
+            "deployed": {
+              "selected": {
+                "numerator": 119059,
+                "denominator": 1,
+                "floor": 119059,
+                "ceil": 119059
+              },
+              "unselected": {
+                "numerator": 4075245,
+                "denominator": 1,
+                "floor": 4075245,
+                "ceil": 4075245
+              },
+              "maximum_exchanges": 119059,
+              "minimum_shortfall": 90656,
+              "feasible": false
+            },
+            "fixed": {
+              "selected": {
+                "numerator": 2097152,
+                "denominator": 25,
+                "floor": 83886,
+                "ceil": 83887
+              },
+              "unselected": {
+                "numerator": 102760448,
+                "denominator": 25,
+                "floor": 4110417,
+                "ceil": 4110418
+              },
+              "maximum_exchanges": 83887,
+              "minimum_shortfall": 125828,
+              "feasible": false
+            },
+            "fold": "T01",
+            "threshold": 2.5783891677856445,
+            "route_preference": 0.640625
+          },
+          "T11": {
+            "pixels": 4194304,
+            "routes": 22,
+            "band": {
+              "numerator": 1048576,
+              "denominator": 5,
+              "floor": 209715,
+              "ceil": 209716
+            },
+            "deployed": {
+              "selected": {
+                "numerator": 83530,
+                "denominator": 1,
+                "floor": 83530,
+                "ceil": 83530
+              },
+              "unselected": {
+                "numerator": 4110774,
+                "denominator": 1,
+                "floor": 4110774,
+                "ceil": 4110774
+              },
+              "maximum_exchanges": 83530,
+              "minimum_shortfall": 126185,
+              "feasible": false
+            },
+            "fixed": {
+              "selected": {
+                "numerator": 2097152,
+                "denominator": 25,
+                "floor": 83886,
+                "ceil": 83887
+              },
+              "unselected": {
+                "numerator": 102760448,
+                "denominator": 25,
+                "floor": 4110417,
+                "ceil": 4110418
+              },
+              "maximum_exchanges": 83887,
+              "minimum_shortfall": 125828,
+              "feasible": false
+            },
+            "fold": "T01",
+            "threshold": 2.5783891677856445,
+            "route_preference": 0.8181818181818182
+          },
+          "T17": {
+            "pixels": 4194304,
+            "routes": 9,
+            "band": {
+              "numerator": 1048576,
+              "denominator": 5,
+              "floor": 209715,
+              "ceil": 209716
+            },
+            "deployed": {
+              "selected": {
+                "numerator": 45795,
+                "denominator": 1,
+                "floor": 45795,
+                "ceil": 45795
+              },
+              "unselected": {
+                "numerator": 4148509,
+                "denominator": 1,
+                "floor": 4148509,
+                "ceil": 4148509
+              },
+              "maximum_exchanges": 45795,
+              "minimum_shortfall": 163920,
+              "feasible": false
+            },
+            "fixed": {
+              "selected": {
+                "numerator": 2097152,
+                "denominator": 25,
+                "floor": 83886,
+                "ceil": 83887
+              },
+              "unselected": {
+                "numerator": 102760448,
+                "denominator": 25,
+                "floor": 4110417,
+                "ceil": 4110418
+              },
+              "maximum_exchanges": 83887,
+              "minimum_shortfall": 125828,
+              "feasible": false
+            },
+            "fold": "T01",
+            "threshold": 2.5783891677856445,
+            "route_preference": 0.8888888888888888
+          },
+          "T26": {
+            "pixels": 4194304,
+            "routes": 17,
+            "band": {
+              "numerator": 1048576,
+              "denominator": 5,
+              "floor": 209715,
+              "ceil": 209716
+            },
+            "deployed": {
+              "selected": {
+                "numerator": 130581,
+                "denominator": 1,
+                "floor": 130581,
+                "ceil": 130581
+              },
+              "unselected": {
+                "numerator": 4063723,
+                "denominator": 1,
+                "floor": 4063723,
+                "ceil": 4063723
+              },
+              "maximum_exchanges": 130581,
+              "minimum_shortfall": 79134,
+              "feasible": false
+            },
+            "fixed": {
+              "selected": {
+                "numerator": 2097152,
+                "denominator": 25,
+                "floor": 83886,
+                "ceil": 83887
+              },
+              "unselected": {
+                "numerator": 102760448,
+                "denominator": 25,
+                "floor": 4110417,
+                "ceil": 4110418
+              },
+              "maximum_exchanges": 83887,
+              "minimum_shortfall": 125828,
+              "feasible": false
+            },
+            "fold": "T24",
+            "threshold": 2.6829240322113037,
+            "route_preference": 0.9411764705882353
+          },
+          "T28": {
+            "pixels": 4194304,
+            "routes": 31,
+            "band": {
+              "numerator": 1048576,
+              "denominator": 5,
+              "floor": 209715,
+              "ceil": 209716
+            },
+            "deployed": {
+              "selected": {
+                "numerator": 99810,
+                "denominator": 1,
+                "floor": 99810,
+                "ceil": 99810
+              },
+              "unselected": {
+                "numerator": 4094494,
+                "denominator": 1,
+                "floor": 4094494,
+                "ceil": 4094494
+              },
+              "maximum_exchanges": 99810,
+              "minimum_shortfall": 109905,
+              "feasible": false
+            },
+            "fixed": {
+              "selected": {
+                "numerator": 2097152,
+                "denominator": 25,
+                "floor": 83886,
+                "ceil": 83887
+              },
+              "unselected": {
+                "numerator": 102760448,
+                "denominator": 25,
+                "floor": 4110417,
+                "ceil": 4110418
+              },
+              "maximum_exchanges": 83887,
+              "minimum_shortfall": 125828,
+              "feasible": false
+            },
+            "fold": "T28",
+            "threshold": 2.7120494842529297,
+            "route_preference": 0.8064516129032258
+          },
+          "T38": {
+            "pixels": 4194304,
+            "routes": 14,
+            "band": {
+              "numerator": 1048576,
+              "denominator": 5,
+              "floor": 209715,
+              "ceil": 209716
+            },
+            "deployed": {
+              "selected": {
+                "numerator": 120638,
+                "denominator": 1,
+                "floor": 120638,
+                "ceil": 120638
+              },
+              "unselected": {
+                "numerator": 4073666,
+                "denominator": 1,
+                "floor": 4073666,
+                "ceil": 4073666
+              },
+              "maximum_exchanges": 120638,
+              "minimum_shortfall": 89077,
+              "feasible": false
+            },
+            "fixed": {
+              "selected": {
+                "numerator": 2097152,
+                "denominator": 25,
+                "floor": 83886,
+                "ceil": 83887
+              },
+              "unselected": {
+                "numerator": 102760448,
+                "denominator": 25,
+                "floor": 4110417,
+                "ceil": 4110418
+              },
+              "maximum_exchanges": 83887,
+              "minimum_shortfall": 125828,
+              "feasible": false
+            },
+            "fold": "T32",
+            "threshold": 2.539827346801758,
+            "route_preference": 0.8571428571428571
+          },
+          "T39": {
+            "pixels": 4194304,
+            "routes": 20,
+            "band": {
+              "numerator": 1048576,
+              "denominator": 5,
+              "floor": 209715,
+              "ceil": 209716
+            },
+            "deployed": {
+              "selected": {
+                "numerator": 79220,
+                "denominator": 1,
+                "floor": 79220,
+                "ceil": 79220
+              },
+              "unselected": {
+                "numerator": 4115084,
+                "denominator": 1,
+                "floor": 4115084,
+                "ceil": 4115084
+              },
+              "maximum_exchanges": 79220,
+              "minimum_shortfall": 130495,
+              "feasible": false
+            },
+            "fixed": {
+              "selected": {
+                "numerator": 2097152,
+                "denominator": 25,
+                "floor": 83886,
+                "ceil": 83887
+              },
+              "unselected": {
+                "numerator": 102760448,
+                "denominator": 25,
+                "floor": 4110417,
+                "ceil": 4110418
+              },
+              "maximum_exchanges": 83887,
+              "minimum_shortfall": 125828,
+              "feasible": false
+            },
+            "fold": "T32",
+            "threshold": 2.539827346801758,
+            "route_preference": 1.0
+          },
+          "T44": {
+            "pixels": 4194304,
+            "routes": 19,
+            "band": {
+              "numerator": 1048576,
+              "denominator": 5,
+              "floor": 209715,
+              "ceil": 209716
+            },
+            "deployed": {
+              "selected": {
+                "numerator": 111253,
+                "denominator": 1,
+                "floor": 111253,
+                "ceil": 111253
+              },
+              "unselected": {
+                "numerator": 4083051,
+                "denominator": 1,
+                "floor": 4083051,
+                "ceil": 4083051
+              },
+              "maximum_exchanges": 111253,
+              "minimum_shortfall": 98462,
+              "feasible": false
+            },
+            "fixed": {
+              "selected": {
+                "numerator": 2097152,
+                "denominator": 25,
+                "floor": 83886,
+                "ceil": 83887
+              },
+              "unselected": {
+                "numerator": 102760448,
+                "denominator": 25,
+                "floor": 4110417,
+                "ceil": 4110418
+              },
+              "maximum_exchanges": 83887,
+              "minimum_shortfall": 125828,
+              "feasible": false
+            },
+            "fold": "T40",
+            "threshold": 2.8096108436584473,
+            "route_preference": 0.7894736842105263
+          },
+          "T46": {
+            "pixels": 4194304,
+            "routes": 10,
+            "band": {
+              "numerator": 1048576,
+              "denominator": 5,
+              "floor": 209715,
+              "ceil": 209716
+            },
+            "deployed": {
+              "selected": {
+                "numerator": 26073,
+                "denominator": 1,
+                "floor": 26073,
+                "ceil": 26073
+              },
+              "unselected": {
+                "numerator": 4168231,
+                "denominator": 1,
+                "floor": 4168231,
+                "ceil": 4168231
+              },
+              "maximum_exchanges": 26073,
+              "minimum_shortfall": 183642,
+              "feasible": false
+            },
+            "fixed": {
+              "selected": {
+                "numerator": 2097152,
+                "denominator": 25,
+                "floor": 83886,
+                "ceil": 83887
+              },
+              "unselected": {
+                "numerator": 102760448,
+                "denominator": 25,
+                "floor": 4110417,
+                "ceil": 4110418
+              },
+              "maximum_exchanges": 83887,
+              "minimum_shortfall": 125828,
+              "feasible": false
+            },
+            "fold": "T40",
+            "threshold": 2.8096108436584473,
+            "route_preference": 0.8
+          }
+        },
+        "regions": {
+          "T01": {
+            "pixels": 12582912,
+            "routes": 127,
+            "band": {
+              "numerator": 3145728,
+              "denominator": 5,
+              "floor": 629145,
+              "ceil": 629146
+            },
+            "deployed": {
+              "selected": {
+                "numerator": 248384,
+                "denominator": 1,
+                "floor": 248384,
+                "ceil": 248384
+              },
+              "unselected": {
+                "numerator": 12334528,
+                "denominator": 1,
+                "floor": 12334528,
+                "ceil": 12334528
+              },
+              "maximum_exchanges": 248384,
+              "minimum_shortfall": 380761,
+              "feasible": false,
+              "sum_field_shortfalls": 380761
+            },
+            "fixed": {
+              "selected": {
+                "numerator": 6291456,
+                "denominator": 25,
+                "floor": 251658,
+                "ceil": 251659
+              },
+              "unselected": {
+                "numerator": 308281344,
+                "denominator": 25,
+                "floor": 12331253,
+                "ceil": 12331254
+              },
+              "maximum_exchanges": 251659,
+              "minimum_shortfall": 377486,
+              "feasible": false,
+              "sum_field_shortfalls": 377484
+            },
+            "fields": [
+              "T05",
+              "T11",
+              "T17"
+            ]
+          },
+          "T24": {
+            "pixels": 4194304,
+            "routes": 17,
+            "band": {
+              "numerator": 1048576,
+              "denominator": 5,
+              "floor": 209715,
+              "ceil": 209716
+            },
+            "deployed": {
+              "selected": {
+                "numerator": 130581,
+                "denominator": 1,
+                "floor": 130581,
+                "ceil": 130581
+              },
+              "unselected": {
+                "numerator": 4063723,
+                "denominator": 1,
+                "floor": 4063723,
+                "ceil": 4063723
+              },
+              "maximum_exchanges": 130581,
+              "minimum_shortfall": 79134,
+              "feasible": false,
+              "sum_field_shortfalls": 79134
+            },
+            "fixed": {
+              "selected": {
+                "numerator": 2097152,
+                "denominator": 25,
+                "floor": 83886,
+                "ceil": 83887
+              },
+              "unselected": {
+                "numerator": 102760448,
+                "denominator": 25,
+                "floor": 4110417,
+                "ceil": 4110418
+              },
+              "maximum_exchanges": 83887,
+              "minimum_shortfall": 125828,
+              "feasible": false,
+              "sum_field_shortfalls": 125828
+            },
+            "fields": [
+              "T26"
+            ]
+          },
+          "T28": {
+            "pixels": 4194304,
+            "routes": 31,
+            "band": {
+              "numerator": 1048576,
+              "denominator": 5,
+              "floor": 209715,
+              "ceil": 209716
+            },
+            "deployed": {
+              "selected": {
+                "numerator": 99810,
+                "denominator": 1,
+                "floor": 99810,
+                "ceil": 99810
+              },
+              "unselected": {
+                "numerator": 4094494,
+                "denominator": 1,
+                "floor": 4094494,
+                "ceil": 4094494
+              },
+              "maximum_exchanges": 99810,
+              "minimum_shortfall": 109905,
+              "feasible": false,
+              "sum_field_shortfalls": 109905
+            },
+            "fixed": {
+              "selected": {
+                "numerator": 2097152,
+                "denominator": 25,
+                "floor": 83886,
+                "ceil": 83887
+              },
+              "unselected": {
+                "numerator": 102760448,
+                "denominator": 25,
+                "floor": 4110417,
+                "ceil": 4110418
+              },
+              "maximum_exchanges": 83887,
+              "minimum_shortfall": 125828,
+              "feasible": false,
+              "sum_field_shortfalls": 125828
+            },
+            "fields": [
+              "T28"
+            ]
+          },
+          "T32": {
+            "pixels": 8388608,
+            "routes": 34,
+            "band": {
+              "numerator": 2097152,
+              "denominator": 5,
+              "floor": 419430,
+              "ceil": 419431
+            },
+            "deployed": {
+              "selected": {
+                "numerator": 199858,
+                "denominator": 1,
+                "floor": 199858,
+                "ceil": 199858
+              },
+              "unselected": {
+                "numerator": 8188750,
+                "denominator": 1,
+                "floor": 8188750,
+                "ceil": 8188750
+              },
+              "maximum_exchanges": 199858,
+              "minimum_shortfall": 219572,
+              "feasible": false,
+              "sum_field_shortfalls": 219572
+            },
+            "fixed": {
+              "selected": {
+                "numerator": 4194304,
+                "denominator": 25,
+                "floor": 167772,
+                "ceil": 167773
+              },
+              "unselected": {
+                "numerator": 205520896,
+                "denominator": 25,
+                "floor": 8220835,
+                "ceil": 8220836
+              },
+              "maximum_exchanges": 167773,
+              "minimum_shortfall": 251657,
+              "feasible": false,
+              "sum_field_shortfalls": 251656
+            },
+            "fields": [
+              "T38",
+              "T39"
+            ]
+          },
+          "T40": {
+            "pixels": 8388608,
+            "routes": 29,
+            "band": {
+              "numerator": 2097152,
+              "denominator": 5,
+              "floor": 419430,
+              "ceil": 419431
+            },
+            "deployed": {
+              "selected": {
+                "numerator": 137326,
+                "denominator": 1,
+                "floor": 137326,
+                "ceil": 137326
+              },
+              "unselected": {
+                "numerator": 8251282,
+                "denominator": 1,
+                "floor": 8251282,
+                "ceil": 8251282
+              },
+              "maximum_exchanges": 137326,
+              "minimum_shortfall": 282104,
+              "feasible": false,
+              "sum_field_shortfalls": 282104
+            },
+            "fixed": {
+              "selected": {
+                "numerator": 4194304,
+                "denominator": 25,
+                "floor": 167772,
+                "ceil": 167773
+              },
+              "unselected": {
+                "numerator": 205520896,
+                "denominator": 25,
+                "floor": 8220835,
+                "ceil": 8220836
+              },
+              "maximum_exchanges": 167773,
+              "minimum_shortfall": 251657,
+              "feasible": false,
+              "sum_field_shortfalls": 251656
+            },
+            "fields": [
+              "T44",
+              "T46"
+            ]
+          }
+        },
+        "all_routes_evaluable": true,
+        "impossible": true
+      },
+      "geometry": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "token_step_px": 14,
+        "token_side": 18,
+        "source_core_px": 224,
+        "view_stride_px": 112,
+        "views": 361,
+        "aligned_view_origins": true,
+        "tokens_per_view_pixel": 4,
+        "classes_per_field": 2
+      },
+      "queries": {
+        "T05": {
+          "fold": "T01",
+          "trace": "b27abe072c0a6dad0b3034be94ee0f4c7aeb0b255aeae0a549753e39a020c45e",
+          "source_fields": 6,
+          "source_regions": 4,
+          "same_pitch_sources": 0,
+          "token_step_nm": 218.5404773626942,
+          "prototypes": 762,
+          "support_samples": 49152,
+          "minimum_terms_per_pixel": 48
+        },
+        "T11": {
+          "fold": "T01",
+          "trace": "f7c342ecad22eb73d655dfb5bbdb00e64a23670478f940c3140fe5a02dc4a49d",
+          "source_fields": 6,
+          "source_regions": 4,
+          "same_pitch_sources": 3,
+          "token_step_nm": 77.14480580034439,
+          "prototypes": 762,
+          "support_samples": 49152,
+          "minimum_terms_per_pixel": 48
+        },
+        "T17": {
+          "fold": "T01",
+          "trace": "4477be047b028c9f68eabc08e05389146661052ec6367b52ba6fa8c602e410d4",
+          "source_fields": 6,
+          "source_regions": 4,
+          "same_pitch_sources": 3,
+          "token_step_nm": 47.27869372800336,
+          "prototypes": 762,
+          "support_samples": 49152,
+          "minimum_terms_per_pixel": 48
+        },
+        "T26": {
+          "fold": "T24",
+          "trace": "48f1bc49aedc30a1887f871cfc0eb30cc4755b28dd58cc8920b7580f0d0f3ad5",
+          "source_fields": 8,
+          "source_regions": 4,
+          "same_pitch_sources": 3,
+          "token_step_nm": 47.27869372800336,
+          "prototypes": 1027,
+          "support_samples": 65536,
+          "minimum_terms_per_pixel": 64
+        },
+        "T28": {
+          "fold": "T28",
+          "trace": "296cdbb2e86433fb1f93ca720e8decf46a57fcd0931c17da8db8ac6c93c5de02",
+          "source_fields": 8,
+          "source_regions": 4,
+          "same_pitch_sources": 3,
+          "token_step_nm": 77.14480580034439,
+          "prototypes": 1028,
+          "support_samples": 65536,
+          "minimum_terms_per_pixel": 64
+        },
+        "T38": {
+          "fold": "T32",
+          "trace": "46774e610be1de2afffbcd434b1602b4c238e3ad8cd20b1599461076b8f2820d",
+          "source_fields": 7,
+          "source_regions": 4,
+          "same_pitch_sources": 2,
+          "token_step_nm": 77.14480580034439,
+          "prototypes": 917,
+          "support_samples": 57344,
+          "minimum_terms_per_pixel": 56
+        },
+        "T39": {
+          "fold": "T32",
+          "trace": "d52ddd2560dc0fb8533036c4e5d5f7f4d7b70055a20ba9ce690b85ee3931f974",
+          "source_fields": 7,
+          "source_regions": 4,
+          "same_pitch_sources": 2,
+          "token_step_nm": 77.14480580034439,
+          "prototypes": 917,
+          "support_samples": 57344,
+          "minimum_terms_per_pixel": 56
+        },
+        "T44": {
+          "fold": "T40",
+          "trace": "b54ae122cc6825390cc566d979d2fbc31a4ea50e34445320de3b9ea406d80dd0",
+          "source_fields": 7,
+          "source_regions": 4,
+          "same_pitch_sources": 2,
+          "token_step_nm": 47.27869372800336,
+          "prototypes": 898,
+          "support_samples": 57344,
+          "minimum_terms_per_pixel": 56
+        },
+        "T46": {
+          "fold": "T40",
+          "trace": "fc48d6e5c16eed3258119b2c90d325ac295562112d8525eb9589b0567580f7e6",
+          "source_fields": 7,
+          "source_regions": 4,
+          "same_pitch_sources": 2,
+          "token_step_nm": 47.27869372800336,
+          "prototypes": 898,
+          "support_samples": 57344,
+          "minimum_terms_per_pixel": 56
+        }
+      },
+      "available": {
+        "region_disjoint": true,
+        "regions": 5,
+        "routes": true,
+        "held_traces": 9,
+        "local_verified": false
+      },
+      "local_traces": null,
+      "missing_inputs": [],
+      "controls": {
+        "baseline": "overlap-late",
+        "unchanged": true,
+        "permutations": 100,
+        "within": "reference image",
+        "preserve": [
+          "match identity",
+          "similarity",
+          "image membership"
+        ],
+        "statistic": "median endpoint per region",
+        "executed": 0
+      },
+      "missing_decisions": {
+        "winner": "No single reference image or class is chosen across signed class maxima.",
+        "views": "No reduction across the contributing tokens, overlapping views or exact ties.",
+        "coordinate": "Core origins and support sets exist. No individual matched location is selected.",
+        "displacement": "No shared displacement unit or distance rule for query pixels and source cores.",
+        "neighbors": "Eight neighbors are named. The comparison lattice and edge handling are unspecified.",
+        "permutation": "No exchange unit, coordinate assignment or predetermined sequence is registered."
+      },
+      "receipt": "833ee20cc51ee85e9b0e6d5ecdcb7bf8c71311732c5fb0316a6b2293bd588281"
+    }
+  },
+  "completed": "2026-12-17T19:13:32.324431+00:00"
+}
