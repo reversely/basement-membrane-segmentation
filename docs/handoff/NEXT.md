@@ -74,6 +74,16 @@ gained 0.408 Dice points. The interaction was negative. Track the
 [request for independent drawings](../progress/cycles/model-investigations/objective-matrix/centerline-joint-t28-0/report.json)
 separately from the same-field training replication. Keep the unqualified
 foreground crossing closed.
+
+Two investigators traced failures of the released joint classifier to
+testable alternatives. The [representation map](../progress/maps/frontier-representation.md)
+isolates the precision and recall trade-off between two depths. The
+[sampling map](../progress/maps/frontier-sampling.md) follows seven fields
+where emphasis on hard examples costs recall. Both give article screening,
+matched controls, rejection rules and cost estimates. Treat them as proposed
+reused-field experiments pending controller admission. A new specimen
+comparison still needs independent material.
+
 Keep those results separate from prospective adaptive decisions.
 Diagnose the shell and file-edit
 failure in `agentcheck04` before another macOS attempt. Keep coding backend
@@ -106,8 +116,9 @@ do not turn faintness or a review ranking into the sole research objective.
 
 ## 3. Monitor supervision, budgets, replay and GUI
 
-- Follow the matched smoothing comparison in `lung01` through the
-  [scheduler](../progress/maps/study-policy.md) decision. Sampling finished.
+- Follow the grid shifts in `lung01` through the
+  [scheduler](../progress/maps/study-policy.md) decision. Sampling,
+  smoothing and the first two ranking comparisons finished for T01.
   Timing grants and efficacy comparisons count separately.
 - The [localization decision](../progress/maps/directional-continuity.md)
   rejected the filter. Keep the perturbation proposal deferred. New
