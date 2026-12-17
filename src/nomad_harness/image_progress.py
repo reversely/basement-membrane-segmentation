@@ -8,7 +8,7 @@ import sqlite3
 
 import numpy as np
 
-from .data import MARKED, study_field
+from .data import GROUPS, MARKED, study_field
 from .encoder import sha256
 from .valency import digest
 
@@ -42,6 +42,19 @@ def score_rows(root, identity):
         """).fetchall()
 
 
+def candidate_format(design, record):
+    candidate = record['results'].get('candidate','')
+    if not isinstance(candidate,str) or not re.fullmatch(r'[a-z0-9-]+',candidate):
+        raise ValueError('Invalid published prediction arm')
+    if design.get('operator')=='five-region' and design.get('search')=='all':
+        arm = candidate.removeprefix('overlap-')
+        if arm and candidate.startswith('overlap-') and arm in design['arms']:
+            return arm,'overlap.npy'
+    elif design.get('search') in GROUPS and candidate in design.get('arms',()):
+        return candidate,'score.npy'
+    raise ValueError('Unsupported published prediction format')
+
+
 def candidate_fields(design, record):
     result = record['results']
     candidate = result.get('candidate')
@@ -63,14 +76,15 @@ def trial_previews(project):
             fields = candidate_fields(design,record)
             if not fields:
                 continue
-            candidate = record['results']['candidate']
+            candidate, filename = candidate_format(design,record)
             keys = {(fold,method) for _,fold,method,_,_,_ in score_rows(root,identity)}
             completed = record['completed']
             for field,metrics in fields.items():
                 if (MARKED[field]['group'],candidate+'-'+field) not in keys:
                     continue
                 if field not in previews or completed > previews[field]['completed']:
-                    previews[field] = dict(trial=name,candidate=candidate,completed=completed,dice=metrics['dice'])
+                    previews[field] = dict(trial=name,candidate=candidate,completed=completed,dice=metrics['dice'],
+                                           grid='overlap' if filename=='overlap.npy' else None)
         except (OSError, ValueError, KeyError, sqlite3.Error):
             continue
     return previews
@@ -81,7 +95,7 @@ def trial_overlay(project, name, field, preview):
     metrics = candidate_fields(design,record)
     if field not in metrics:
         raise PermissionError('Field is outside the published comparison')
-    candidate = record['results']['candidate']
+    candidate, filename = candidate_format(design,record)
     fold = MARKED[field]['group']
     matches = [row for row in score_rows(root,identity) if row[1:3]==(fold,candidate+'-'+field)]
     if len(matches)!=1:
@@ -98,15 +112,15 @@ def trial_overlay(project, name, field, preview):
     if (sha256(receipt_path)!=receipt_hash or read(receipt_path)!=receipt
             or receipt['registration']!=identity or receipt['key']!=key):
         raise ValueError('Changed prediction receipt')
-    score_path = attempt_dir/'artifacts'/'score.npy'
-    if sha256(score_path)!=receipt['products'].get('score.npy'):
+    score_path = attempt_dir/'artifacts'/filename
+    if sha256(score_path)!=receipt['products'].get(filename):
         raise ValueError('Changed prediction artifact')
     if not re.fullmatch(r'[A-Za-z0-9_-]{1,64}',design['study']):
         raise ValueError('Invalid comparison source run')
     config = read(project/'.nomad'/design['study']/'config.json')
     image, truth, _ = study_field(field,Path(config['data_root']))
     score = np.load(score_path,allow_pickle=False)
-    threshold = record['results']['fields'][field]['thresholds'][candidate]
+    threshold = record['results']['fields'][field]['thresholds'][record['results']['candidate']]
     if score.shape!=truth.shape or not np.isfinite(threshold):
         raise ValueError('Invalid comparison score map')
     selected = score>=threshold

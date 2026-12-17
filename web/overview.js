@@ -196,7 +196,8 @@ function showImagePreviews(){
     ['W+E · fixed','Dice '+percent(fixed.parent),fixedImage('original'),overlap],
     ['Overlap · fixed','Dice '+percent(fixed.changed)+' · '+changes(fixed.delta),fixedImage('overlap'),overlap],
     ['Overlap · development',development?'Dice '+percent(development.dice)+' · '+development.search+' sealed':'No image for this field',developmentImage,developmentLink],
-    ['Latest trial image',trial?trial.trial.replaceAll('-',' ')+' · '+trial.candidate+' · Dice '+percent(trial.dice):'No published image for this field',
+    ['Latest trial image',trial?[trial.trial.replaceAll('-',' '),trial.candidate,trial.grid,'Dice '+percent(trial.dice)]
+      .filter(Boolean).join(' · '):'No published image for this field',
       trialImage?trialImage+'&preview=1':null,trialImage]
   ];
   $('openOverlap').href=overlap;

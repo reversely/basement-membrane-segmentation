@@ -1,5 +1,6 @@
 import json
 
+import numpy as np
 import pytest
 
 from nomad_harness import dashboard
@@ -46,6 +47,54 @@ def test_trial_preview_requires_published_validation_field():
     with pytest.raises(PermissionError):
         trial_overlay(project,'encoder-depth','T28',preview=True)
     assert trial_overlay(project,'encoder-depth','T46',preview=True).shape == (512,512,3)
+
+
+def test_five_region_preview_uses_released_overlap_artifact(tmp_path, monkeypatch):
+    from nomad_harness import image_progress
+    from nomad_harness.encoder import sha256
+    from nomad_harness.valency import digest
+
+    name,arm,field = 'five-example','nonlinear-mix','T28'
+    candidate = 'overlap-'+arm
+    registration = {'design': {'operator':'five-region','search':'all','study':'overlap01',
+                               'seed_offset':0,'arms':['linear',arm]}}
+    root = tmp_path/'.nomad/trials'/name
+    ledger = Ledger(root/'ledger.sqlite')
+    ledger.init(name,registration)
+    ledger.set_state('running')
+    key = ledger.enqueue('predict','all','T28',arm+'-'+field)
+    assert ledger.lease(key,'worker')
+    attempt = root/'work'/key/'1'
+    output = attempt/'artifacts'/'overlap.npy'
+    output.parent.mkdir(parents=True)
+    np.save(output,np.array([[1,0],[1,0]],dtype=np.float32))
+    receipt = dict(key=key,registration=digest(registration),products={output.name:sha256(output)})
+    receipt_path = attempt/'receipt.json'
+    receipt_path.write_text(json.dumps(receipt),encoding='utf-8')
+    assert ledger.commit(key,'worker',receipt_path,receipt)
+
+    public = tmp_path/'docs/progress/experiments'/name
+    public.mkdir(parents=True)
+    (public/'registration.json').write_text(json.dumps(registration),encoding='utf-8')
+    result = {'candidate':candidate,'fields':{field:{'thresholds':{candidate:.5},
+              'metrics':{candidate:{'whole':{'painted':2,'predicted':2,'intersection':1,'dice':.5}}}}}}
+    (public/'results.json').write_text(json.dumps(dict(registration=digest(registration),
+        completed='2026-12-17T00:00:00Z',result_digest=digest(result),results=result)),encoding='utf-8')
+    assert image_progress.trial_previews(tmp_path)=={}
+    with pytest.raises(PermissionError):
+        image_progress.trial_overlay(tmp_path,name,field,preview=True)
+    ledger.set_state('complete')
+    ledger.close()
+
+    source = tmp_path/'.nomad/overlap01'
+    source.mkdir()
+    (source/'config.json').write_text(json.dumps({'data_root':str(tmp_path)}),encoding='utf-8')
+    truth = np.array([[True,True],[False,False]])
+    monkeypatch.setattr(image_progress,'study_field',lambda field,root:(np.zeros((2,2),dtype=np.uint8),truth,1))
+    preview = image_progress.trial_previews(tmp_path)[field]
+    assert (preview['trial'],preview['candidate'],preview['grid'],preview['dice'])==(name,arm,'overlap',.5)
+    rgb = image_progress.trial_overlay(tmp_path,name,field,preview=True)
+    assert rgb.tolist()==[[[37,230,169],[255,162,44]],[[234,85,138],[0,0,0]]]
 
 
 def test_real_frozen_comparisons_include_only_unsealed_development_images():
