@@ -4,8 +4,8 @@
 
 The common five-region reference is **43.59% Dice**, up from 41.04% with
 the same fitted models. The [current score table](../progress/five-region.md)
-shows the strongest registered secondary combination at **48.40%**.
-Its study's primary lost to the simpler classifier. The [area diagrams](../progress/maps/README.md)
+shows the registered centerline combination at **48.81%**, up 0.41
+points over its four-way parent. The [area diagrams](../progress/maps/README.md)
 and [controller journal](../progress/cycles/journal.md) show what is
 being tested against it. The Windows entry point is `.\nomad.cmd desk --open`.
 It attaches a single psmux workspace. Check its Trials view before starting work.

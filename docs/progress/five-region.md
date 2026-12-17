@@ -1,6 +1,6 @@
 # Five regions, nine marked lung images
 
-**48.40% Dice** for [overlap-course-depth-examples-head](threads/five-joint-t28-0.md), +4.81 pp (+11.04% relative) over archived overlap. Precision changed by +9.19 pp, recall by +2.32 pp. 4 of 5 regions improved.
+**48.81% Dice** for [overlap-centerline-course-depth-examples-head](threads/centerline-joint-t28-0.md), +5.22 pp (+11.98% relative) over archived overlap. Precision changed by +9.97 pp, recall by +2.49 pp. 4 of 5 regions improved.
 
 [Research map](research-map.md) · [Controller journal](cycles/journal.md) · [Original and overlap reference](../../artifacts/reports/overlap01/report.md)
 
@@ -12,10 +12,16 @@ The leading candidate must improve on archived overlap and every registered matc
 
 | Candidate | Dice | vs archive | Relative | Precision | Recall | Regions improved | All controls beaten |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| [overlap-centerline-course-depth-examples-head](threads/centerline-joint-t28-0.md) | 48.81% | +5.22 pp | +11.98% | 54.61% | 53.23% | 4/5 | Yes |
+| [overlap-centerline-depth-examples-head](threads/centerline-joint-t28-0.md) | 48.64% | +5.06 pp | +11.61% | 54.47% | 53.05% | 4/5 | Yes |
 | [overlap-course-depth-examples-head](threads/five-joint-t28-0.md) | 48.40% | +4.81 pp | +11.04% | 53.83% | 53.06% | 4/5 | Yes |
 | [overlap-depth-examples-head](threads/five-joint-t28-0.md) | 48.24% | +4.66 pp | +10.68% | 54.00% | 53.18% | 4/5 | Yes |
 | [overlap-course-depth-head](threads/five-joint-t28-0.md) | 48.09% | +4.50 pp | +10.33% | 53.36% | 53.66% | 4/5 | Yes |
+| [overlap-centerline-course-depth-head](threads/centerline-joint-t28-0.md) | 48.08% | +4.49 pp | +10.30% | 53.13% | 54.20% | 4/5 | No |
+| [overlap-centerline-depth-head](threads/centerline-joint-t28-0.md) | 48.02% | +4.44 pp | +10.18% | 53.34% | 53.91% | 4/5 | No |
 | [overlap-depth-head](threads/five-joint-t28-0.md) | 47.66% | +4.07 pp | +9.34% | 53.17% | 53.47% | 4/5 | Yes |
+| [overlap-centerline-course-examples-head](threads/centerline-joint-t28-0.md) | 47.39% | +3.80 pp | +8.73% | 51.76% | 51.64% | 5/5 | No |
+| [overlap-centerline-course-head](threads/centerline-joint-t28-0.md) | 46.81% | +3.23 pp | +7.40% | 50.37% | 52.92% | 4/5 | No |
 | [Skeleton recall · overlap-penalty](threads/loss-five-nonlinear-head-layout.md) | 46.78% | +3.19 pp | +7.32% | 50.59% | 52.29% | 4/5 | Yes |
 | [overlap-course-examples-head](threads/five-joint-t28-0.md) | 46.34% | +2.76 pp | +6.33% | 50.06% | 50.79% | 5/5 | Yes |
 | [overlap-course-head](threads/five-joint-t28-0.md) | 46.12% | +2.53 pp | +5.81% | 49.96% | 51.29% | 4/5 | Yes |
@@ -34,10 +40,16 @@ Changes below use archived overlap on the same fields. Recovery measures coverag
 
 | Arm | Recovery | Faint reach | Route preference | Ten-slot retrieval | Placement error (nm) |
 | --- | --- | --- | --- | --- | --- |
+| overlap-centerline-course-depth-examples-head | +10.77 pp | +8.26 pp | +0.34 pp | +13.71 pp | -3.71 |
+| overlap-centerline-depth-examples-head | +10.78 pp | +7.78 pp | +0.48 pp | +2.24 pp | -4.08 |
 | overlap-course-depth-examples-head | +9.46 pp | +7.91 pp | -1.86 pp | -0.62 pp | -4.08 |
 | overlap-depth-examples-head | +9.39 pp | +7.78 pp | -1.29 pp | -3.45 pp | -4.08 |
 | overlap-course-depth-head | +9.63 pp | +7.08 pp | -1.36 pp | +3.35 pp | -3.65 |
+| overlap-centerline-course-depth-head | +10.52 pp | +7.49 pp | +1.52 pp | -0.44 pp | -3.71 |
+| overlap-centerline-depth-head | +10.54 pp | +7.07 pp | +2.65 pp | +15.52 pp | -3.98 |
 | overlap-depth-head | +9.37 pp | +6.22 pp | +0.67 pp | +11.68 pp | -3.74 |
+| overlap-centerline-course-examples-head | +6.67 pp | +3.26 pp | +3.23 pp | +3.97 pp | -3.81 |
+| overlap-centerline-course-head | +6.11 pp | +2.12 pp | +1.52 pp | +8.35 pp | -3.13 |
 | Skeleton recall · overlap-penalty | +5.53 pp | +2.66 pp | +2.66 pp | +14.68 pp | -3.47 |
 | overlap-course-examples-head | +4.96 pp | +2.28 pp | +0.72 pp | +5.38 pp | -3.03 |
 | overlap-course-head | +4.44 pp | +1.44 pp | +1.51 pp | +10.94 pp | -3.58 |
@@ -628,3 +640,245 @@ Protecting rejected foreground from negative sampling will shorten final longest
 Positive omission changes mean longer missed stretches along the drawing. The microscope scale converts lengths to nanometres. These values do not measure membrane thickness.
 
 **Next question** · Propose · Train the coarse recognizer with a feature-fusion head that bilinearly aligns shallow, intermediate and deep encoder maps to the prediction grid, projects each to equal width and concatenates them before classification. Prespecify repeated group-disjoint support draws and paired initialization seeds. Change only the feature inputs to the head.
+
+## overlap-centerline-course-depth-examples-head
+
+2026-12-17 14:58:48 UTC · Primary candidate · [Protocol](experiments/centerline-joint-t28-0/protocol.md) · [All scores](experiments/centerline-joint-t28-0/results.json)
+
+Predict positive complementarity for the full primary. Dice should exceed the additive reference of 0.49384, mean omission shortening should exceed 158.48 nm relative to its parent, and faint-reach improvement should exceed the objective-alone improvement, with improved route preference. Report signed interactions for every admitted combination.
+
+| Control | Control Dice | Dice gain | Relative | Precision change | Recall change | Wins |
+| --- | --- | --- | --- | --- | --- | --- |
+| overlap-archive | 43.59% | +5.22 pp | +11.98% | +9.97 pp | +2.49 pp | 4 |
+| overlap-linear | 43.60% | +5.20 pp | +11.93% | +9.90 pp | +2.52 pp | 4 |
+| overlap-head | 45.79% | +3.02 pp | +6.59% | +4.42 pp | +2.99 pp | 4 |
+| overlap-centerline | 46.78% | +2.03 pp | +4.34% | +4.02 pp | +0.94 pp | 4 |
+| overlap-course-depth-examples-head | 48.40% | +0.41 pp | +0.84% | +0.78 pp | +0.17 pp | 2 |
+| overlap-centerline-depth-examples-head | 48.64% | +0.16 pp | +0.33% | +0.13 pp | +0.18 pp | 3 |
+| overlap-centerline-course-examples-head | 47.39% | +1.42 pp | +2.99% | +2.85 pp | +1.59 pp | 3 |
+| overlap-centerline-course-depth-head | 48.08% | +0.73 pp | +1.52% | +1.48 pp | -0.98 pp | 4 |
+
+| Region | Archive | Candidate | Dice change | Precision change | Recall change |
+| --- | --- | --- | --- | --- | --- |
+| T01 | 31.31% | 39.47% | +8.16 pp | +4.65 pp | +13.41 pp |
+| T24 | 57.92% | 64.07% | +6.15 pp | +7.28 pp | +5.18 pp |
+| T28 | 49.66% | 59.03% | +9.37 pp | +6.53 pp | +9.80 pp |
+| T32 | 33.29% | 38.47% | +5.18 pp | +4.44 pp | -2.74 pp |
+| T40 | 45.75% | 42.99% | -2.76 pp | +26.93 pp | -13.22 pp |
+
+| Field | Region | Archive | Candidate | Dice change | Precision | Recall | Longest omission change (nm) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| T05 | T01 | 19.10% | 29.35% | +10.25 pp | 20.81% | 49.82% | +47.1 |
+| T11 | T01 | 48.27% | 46.01% | -2.26 pp | 38.09% | 58.09% | -77.2 |
+| T17 | T01 | 26.55% | 43.05% | +16.50 pp | 32.79% | 62.68% | -902.3 |
+| T26 | T24 | 57.92% | 64.07% | +6.15 pp | 67.39% | 61.06% | -198.8 |
+| T28 | T28 | 49.66% | 59.03% | +9.37 pp | 74.15% | 49.03% | -1097.7 |
+| T38 | T32 | 30.65% | 35.62% | +4.98 pp | 23.54% | 73.17% | +101.0 |
+| T39 | T32 | 35.93% | 41.32% | +5.39 pp | 31.10% | 61.56% | -983.8 |
+| T44 | T40 | 47.49% | 58.50% | +11.00 pp | 79.06% | 46.42% | -157.6 |
+| T46 | T40 | 44.01% | 27.48% | -16.53 pp | 68.16% | 17.21% | -52.9 |
+
+Positive omission changes mean longer missed stretches along the drawing. The microscope scale converts lengths to nanometres. These values do not measure membrane thickness.
+
+**Next question** · Propose · Run one paired, multi-seed objective comparison across all six combinations on independent drawings, preregistering the full primary and regional recall safeguards.
+
+## overlap-centerline-course-depth-head
+
+2026-12-17 14:58:48 UTC · Additional registered candidate · [Protocol](experiments/centerline-joint-t28-0/protocol.md) · [All scores](experiments/centerline-joint-t28-0/results.json)
+
+Predict positive complementarity for the full primary. Dice should exceed the additive reference of 0.49384, mean omission shortening should exceed 158.48 nm relative to its parent, and faint-reach improvement should exceed the objective-alone improvement, with improved route preference. Report signed interactions for every admitted combination.
+
+| Control | Control Dice | Dice gain | Relative | Precision change | Recall change | Wins |
+| --- | --- | --- | --- | --- | --- | --- |
+| overlap-archive | 43.59% | +4.49 pp | +10.30% | +8.49 pp | +3.46 pp | 4 |
+| overlap-linear | 43.60% | +4.47 pp | +10.25% | +8.42 pp | +3.49 pp | 4 |
+| overlap-head | 45.79% | +2.28 pp | +4.99% | +2.95 pp | +3.97 pp | 4 |
+| overlap-centerline | 46.78% | +1.30 pp | +2.78% | +2.54 pp | +1.91 pp | 4 |
+| overlap-course-depth-head | 48.09% | -0.010 pp | -0.021% | -0.23 pp | +0.55 pp | 1 |
+| overlap-course-depth-examples-head | 48.40% | -0.32 pp | -0.67% | -0.70 pp | +1.15 pp | 1 |
+| overlap-centerline-depth-head | 48.02% | +0.053 pp | +0.11% | -0.21 pp | +0.29 pp | 1 |
+| overlap-centerline-course-head | 46.81% | +1.26 pp | +2.70% | +2.76 pp | +1.28 pp | 4 |
+
+| Region | Archive | Candidate | Dice change | Precision change | Recall change |
+| --- | --- | --- | --- | --- | --- |
+| T01 | 31.31% | 39.02% | +7.71 pp | +3.46 pp | +16.15 pp |
+| T24 | 57.92% | 63.86% | +5.93 pp | +4.81 pp | +6.94 pp |
+| T28 | 49.66% | 59.33% | +9.68 pp | +4.17 pp | +11.33 pp |
+| T32 | 33.29% | 38.41% | +5.12 pp | +4.19 pp | -1.03 pp |
+| T40 | 45.75% | 39.76% | -5.99 pp | +25.82 pp | -16.07 pp |
+
+| Field | Region | Archive | Candidate | Dice change | Precision | Recall | Longest omission change (nm) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| T05 | T01 | 19.10% | 28.79% | +9.69 pp | 19.89% | 52.12% | -18.7 |
+| T11 | T01 | 48.27% | 46.23% | -2.05 pp | 37.43% | 60.42% | -134.1 |
+| T17 | T01 | 26.55% | 42.04% | +15.49 pp | 30.79% | 66.27% | -923.6 |
+| T26 | T24 | 57.92% | 63.86% | +5.93 pp | 64.92% | 62.83% | -230.8 |
+| T28 | T28 | 49.66% | 59.33% | +9.68 pp | 71.79% | 50.56% | -1062.3 |
+| T38 | T32 | 30.65% | 35.07% | +4.42 pp | 22.84% | 75.42% | +24.9 |
+| T39 | T32 | 35.93% | 41.75% | +5.82 pp | 31.29% | 62.72% | -995.8 |
+| T44 | T40 | 47.49% | 55.43% | +7.94 pp | 77.05% | 43.29% | -147.8 |
+| T46 | T40 | 44.01% | 24.08% | -19.93 pp | 67.96% | 14.63% | -39.5 |
+
+Positive omission changes mean longer missed stretches along the drawing. The microscope scale converts lengths to nanometres. These values do not measure membrane thickness.
+
+**Next question** · Propose · Run one paired, multi-seed objective comparison across all six combinations on independent drawings, preregistering the full primary and regional recall safeguards.
+
+## overlap-centerline-course-examples-head
+
+2026-12-17 14:58:48 UTC · Additional registered candidate · [Protocol](experiments/centerline-joint-t28-0/protocol.md) · [All scores](experiments/centerline-joint-t28-0/results.json)
+
+Predict positive complementarity for the full primary. Dice should exceed the additive reference of 0.49384, mean omission shortening should exceed 158.48 nm relative to its parent, and faint-reach improvement should exceed the objective-alone improvement, with improved route preference. Report signed interactions for every admitted combination.
+
+| Control | Control Dice | Dice gain | Relative | Precision change | Recall change | Wins |
+| --- | --- | --- | --- | --- | --- | --- |
+| overlap-archive | 43.59% | +3.80 pp | +8.73% | +7.12 pp | +0.90 pp | 5 |
+| overlap-linear | 43.60% | +3.79 pp | +8.68% | +7.05 pp | +0.93 pp | 5 |
+| overlap-head | 45.79% | +1.60 pp | +3.49% | +1.58 pp | +1.41 pp | 5 |
+| overlap-centerline | 46.78% | +0.61 pp | +1.31% | +1.17 pp | -0.65 pp | 4 |
+| overlap-course-examples-head | 46.34% | +1.05 pp | +2.26% | +1.70 pp | +0.85 pp | 4 |
+| overlap-course-depth-examples-head | 48.40% | -1.01 pp | -2.08% | -2.07 pp | -1.42 pp | 1 |
+| overlap-centerline-examples-head | 46.94% | +0.45 pp | +0.95% | -0.081 pp | +0.62 pp | 4 |
+| overlap-centerline-course-head | 46.81% | +0.58 pp | +1.23% | +1.39 pp | -1.28 pp | 4 |
+
+| Region | Archive | Candidate | Dice change | Precision change | Recall change |
+| --- | --- | --- | --- | --- | --- |
+| T01 | 31.31% | 35.82% | +4.51 pp | +6.76 pp | -1.73 pp |
+| T24 | 57.92% | 64.12% | +6.20 pp | +2.11 pp | +10.25 pp |
+| T28 | 49.66% | 54.56% | +4.91 pp | +7.73 pp | +3.53 pp |
+| T32 | 33.29% | 36.48% | +3.19 pp | +3.05 pp | +0.066 pp |
+| T40 | 45.75% | 45.97% | +0.22 pp | +15.94 pp | -7.61 pp |
+
+| Field | Region | Archive | Candidate | Dice change | Precision | Recall | Longest omission change (nm) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| T05 | T01 | 19.10% | 23.83% | +4.72 pp | 18.28% | 34.20% | -7.0 |
+| T11 | T01 | 48.27% | 51.06% | +2.78 pp | 43.84% | 61.12% | +67.0 |
+| T17 | T01 | 26.55% | 32.58% | +6.03 pp | 35.90% | 29.83% | -477.3 |
+| T26 | T24 | 57.92% | 64.12% | +6.20 pp | 62.22% | 66.14% | -74.0 |
+| T28 | T28 | 49.66% | 54.56% | +4.91 pp | 75.35% | 42.76% | -827.5 |
+| T38 | T32 | 30.65% | 33.36% | +2.72 pp | 20.69% | 86.06% | +23.4 |
+| T39 | T32 | 35.93% | 39.60% | +3.66 pp | 31.17% | 54.28% | -440.0 |
+| T44 | T40 | 47.49% | 49.41% | +1.92 pp | 56.12% | 44.13% | +125.0 |
+| T46 | T40 | 44.01% | 42.53% | -1.48 pp | 69.13% | 30.71% | +83.1 |
+
+Positive omission changes mean longer missed stretches along the drawing. The microscope scale converts lengths to nanometres. These values do not measure membrane thickness.
+
+**Next question** · Propose · Run one paired, multi-seed objective comparison across all six combinations on independent drawings, preregistering the full primary and regional recall safeguards.
+
+## overlap-centerline-course-head
+
+2026-12-17 14:58:48 UTC · Additional registered candidate · [Protocol](experiments/centerline-joint-t28-0/protocol.md) · [All scores](experiments/centerline-joint-t28-0/results.json)
+
+Predict positive complementarity for the full primary. Dice should exceed the additive reference of 0.49384, mean omission shortening should exceed 158.48 nm relative to its parent, and faint-reach improvement should exceed the objective-alone improvement, with improved route preference. Report signed interactions for every admitted combination.
+
+| Control | Control Dice | Dice gain | Relative | Precision change | Recall change | Wins |
+| --- | --- | --- | --- | --- | --- | --- |
+| overlap-archive | 43.59% | +3.23 pp | +7.40% | +5.72 pp | +2.18 pp | 4 |
+| overlap-linear | 43.60% | +3.21 pp | +7.36% | +5.66 pp | +2.21 pp | 4 |
+| overlap-head | 45.79% | +1.02 pp | +2.23% | +0.18 pp | +2.69 pp | 4 |
+| overlap-centerline | 46.78% | +0.037 pp | +0.078% | -0.22 pp | +0.63 pp | 3 |
+| overlap-course-head | 46.12% | +0.70 pp | +1.51% | +0.41 pp | +1.63 pp | 4 |
+| overlap-course-depth-examples-head | 48.40% | -1.59 pp | -3.28% | -3.46 pp | -0.14 pp | 1 |
+
+| Region | Archive | Candidate | Dice change | Precision change | Recall change |
+| --- | --- | --- | --- | --- | --- |
+| T01 | 31.31% | 35.56% | +4.25 pp | +5.99 pp | -0.69 pp |
+| T24 | 57.92% | 63.61% | +5.69 pp | -0.76 pp | +12.64 pp |
+| T28 | 49.66% | 55.03% | +5.38 pp | +6.19 pp | +4.64 pp |
+| T32 | 33.29% | 35.78% | +2.49 pp | +1.83 pp | +3.41 pp |
+| T40 | 45.75% | 44.08% | -1.67 pp | +15.37 pp | -9.09 pp |
+
+| Field | Region | Archive | Candidate | Dice change | Precision | Recall | Longest omission change (nm) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| T05 | T01 | 19.10% | 23.83% | +4.73 pp | 17.61% | 36.84% | -96.8 |
+| T11 | T01 | 48.27% | 50.54% | +2.26 pp | 42.82% | 61.64% | +65.3 |
+| T17 | T01 | 26.55% | 32.30% | +5.75 pp | 35.25% | 29.81% | -479.5 |
+| T26 | T24 | 57.92% | 63.61% | +5.69 pp | 59.35% | 68.52% | +109.0 |
+| T28 | T28 | 49.66% | 55.03% | +5.38 pp | 73.81% | 43.87% | -394.3 |
+| T38 | T32 | 30.65% | 32.25% | +1.60 pp | 19.69% | 89.02% | -48.8 |
+| T39 | T32 | 35.93% | 39.32% | +3.38 pp | 29.74% | 58.01% | -846.1 |
+| T44 | T40 | 47.49% | 48.59% | +1.10 pp | 53.74% | 44.35% | +111.6 |
+| T46 | T40 | 44.01% | 39.57% | -4.44 pp | 70.37% | 27.53% | +271.7 |
+
+Positive omission changes mean longer missed stretches along the drawing. The microscope scale converts lengths to nanometres. These values do not measure membrane thickness.
+
+**Next question** · Propose · Run one paired, multi-seed objective comparison across all six combinations on independent drawings, preregistering the full primary and regional recall safeguards.
+
+## overlap-centerline-depth-examples-head
+
+2026-12-17 14:58:48 UTC · Additional registered candidate · [Protocol](experiments/centerline-joint-t28-0/protocol.md) · [All scores](experiments/centerline-joint-t28-0/results.json)
+
+Predict positive complementarity for the full primary. Dice should exceed the additive reference of 0.49384, mean omission shortening should exceed 158.48 nm relative to its parent, and faint-reach improvement should exceed the objective-alone improvement, with improved route preference. Report signed interactions for every admitted combination.
+
+| Control | Control Dice | Dice gain | Relative | Precision change | Recall change | Wins |
+| --- | --- | --- | --- | --- | --- | --- |
+| overlap-archive | 43.59% | +5.06 pp | +11.61% | +9.83 pp | +2.31 pp | 4 |
+| overlap-linear | 43.60% | +5.04 pp | +11.56% | +9.77 pp | +2.34 pp | 4 |
+| overlap-head | 45.79% | +2.85 pp | +6.23% | +4.29 pp | +2.81 pp | 4 |
+| overlap-centerline | 46.78% | +1.87 pp | +3.99% | +3.89 pp | +0.76 pp | 4 |
+| overlap-depth-examples-head | 48.24% | +0.40 pp | +0.84% | +0.47 pp | -0.13 pp | 4 |
+| overlap-course-depth-examples-head | 48.40% | +0.25 pp | +0.51% | +0.65 pp | -0.009 pp | 2 |
+| overlap-centerline-examples-head | 46.94% | +1.70 pp | +3.62% | +2.63 pp | +2.03 pp | 4 |
+| overlap-centerline-depth-head | 48.02% | +0.62 pp | +1.30% | +1.14 pp | -0.86 pp | 3 |
+
+| Region | Archive | Candidate | Dice change | Precision change | Recall change |
+| --- | --- | --- | --- | --- | --- |
+| T01 | 31.31% | 39.39% | +8.08 pp | +4.50 pp | +13.46 pp |
+| T24 | 57.92% | 64.54% | +6.62 pp | +6.81 pp | +6.43 pp |
+| T28 | 49.66% | 59.27% | +9.61 pp | +5.76 pp | +10.47 pp |
+| T32 | 33.29% | 38.24% | +4.95 pp | +4.53 pp | -4.49 pp |
+| T40 | 45.75% | 41.79% | -3.96 pp | +27.57 pp | -14.34 pp |
+
+| Field | Region | Archive | Candidate | Dice change | Precision | Recall | Longest omission change (nm) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| T05 | T01 | 19.10% | 29.45% | +10.35 pp | 21.02% | 49.19% | +5.3 |
+| T11 | T01 | 48.27% | 45.93% | -2.34 pp | 37.87% | 58.36% | -127.1 |
+| T17 | T01 | 26.55% | 42.78% | +16.23 pp | 32.34% | 63.19% | -906.7 |
+| T26 | T24 | 57.92% | 64.54% | +6.62 pp | 66.92% | 62.32% | -197.9 |
+| T28 | T28 | 49.66% | 59.27% | +9.61 pp | 73.38% | 49.71% | -1101.6 |
+| T38 | T32 | 30.65% | 35.69% | +5.04 pp | 23.73% | 71.93% | +46.6 |
+| T39 | T32 | 35.93% | 40.80% | +4.87 pp | 31.10% | 59.29% | -987.1 |
+| T44 | T40 | 47.49% | 57.90% | +10.41 pp | 79.23% | 45.62% | -180.1 |
+| T46 | T40 | 44.01% | 25.68% | -18.33 pp | 69.28% | 15.76% | -47.0 |
+
+Positive omission changes mean longer missed stretches along the drawing. The microscope scale converts lengths to nanometres. These values do not measure membrane thickness.
+
+**Next question** · Propose · Run one paired, multi-seed objective comparison across all six combinations on independent drawings, preregistering the full primary and regional recall safeguards.
+
+## overlap-centerline-depth-head
+
+2026-12-17 14:58:48 UTC · Additional registered candidate · [Protocol](experiments/centerline-joint-t28-0/protocol.md) · [All scores](experiments/centerline-joint-t28-0/results.json)
+
+Predict positive complementarity for the full primary. Dice should exceed the additive reference of 0.49384, mean omission shortening should exceed 158.48 nm relative to its parent, and faint-reach improvement should exceed the objective-alone improvement, with improved route preference. Report signed interactions for every admitted combination.
+
+| Control | Control Dice | Dice gain | Relative | Precision change | Recall change | Wins |
+| --- | --- | --- | --- | --- | --- | --- |
+| overlap-archive | 43.59% | +4.44 pp | +10.18% | +8.70 pp | +3.17 pp | 4 |
+| overlap-linear | 43.60% | +4.42 pp | +10.13% | +8.63 pp | +3.20 pp | 4 |
+| overlap-head | 45.79% | +2.23 pp | +4.87% | +3.15 pp | +3.68 pp | 4 |
+| overlap-centerline | 46.78% | +1.25 pp | +2.66% | +2.75 pp | +1.62 pp | 4 |
+| overlap-depth-head | 47.66% | +0.37 pp | +0.77% | +0.17 pp | +0.44 pp | 4 |
+| overlap-course-depth-examples-head | 48.40% | -0.38 pp | -0.78% | -0.49 pp | +0.85 pp | 1 |
+
+| Region | Archive | Candidate | Dice change | Precision change | Recall change |
+| --- | --- | --- | --- | --- | --- |
+| T01 | 31.31% | 39.05% | +7.74 pp | +3.68 pp | +15.35 pp |
+| T24 | 57.92% | 63.89% | +5.97 pp | +4.90 pp | +6.93 pp |
+| T28 | 49.66% | 59.84% | +10.19 pp | +4.05 pp | +12.13 pp |
+| T32 | 33.29% | 38.46% | +5.17 pp | +4.31 pp | -1.59 pp |
+| T40 | 45.75% | 38.86% | -6.89 pp | +26.53 pp | -16.96 pp |
+
+| Field | Region | Archive | Candidate | Dice change | Precision | Recall | Longest omission change (nm) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| T05 | T01 | 19.10% | 29.22% | +10.12 pp | 20.39% | 51.52% | +38.3 |
+| T11 | T01 | 48.27% | 46.06% | -2.22 pp | 37.59% | 59.45% | -134.3 |
+| T17 | T01 | 26.55% | 41.88% | +15.33 pp | 30.80% | 65.44% | -912.8 |
+| T26 | T24 | 57.92% | 63.89% | +5.97 pp | 65.01% | 62.81% | +1.9 |
+| T28 | T28 | 49.66% | 59.84% | +10.19 pp | 71.67% | 51.36% | -1258.5 |
+| T38 | T32 | 30.65% | 35.28% | +4.63 pp | 23.08% | 74.85% | +28.6 |
+| T39 | T32 | 35.93% | 41.64% | +5.71 pp | 31.31% | 62.17% | -984.7 |
+| T44 | T40 | 47.49% | 54.77% | +7.28 pp | 77.45% | 42.37% | -147.3 |
+| T46 | T40 | 44.01% | 22.95% | -21.06 pp | 68.99% | 13.77% | -4.6 |
+
+Positive omission changes mean longer missed stretches along the drawing. The microscope scale converts lengths to nanometres. These values do not measure membrane thickness.
+
+**Next question** · Propose · Run one paired, multi-seed objective comparison across all six combinations on independent drawings, preregistering the full primary and regional recall safeguards.

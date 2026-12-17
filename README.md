@@ -7,17 +7,19 @@ checks ask which stretches were missed and whether review positions are useful.
 
 **[Five-region results](docs/progress/five-region.md)** · Overlapping encoder tiles
 raised equal-region Dice from **41.04% to 43.59%** on the nine original images.
-The best [registered combination](docs/progress/threads/five-joint-t28-0.md)
-reached **48.40% Dice**, **53.83% precision** and **53.06% recall**. It uses
-block 6 of the frozen encoder, a nonlinear classifier, positive weights
-along the drawing and extra weight on difficult unmarked examples.
-It gained 4.81 Dice points (11.04% relative) over archived overlap.
-Four regions improved. T40 lost 4.12 points as recall fell 14.21 points.
+The [registered centerline comparison](docs/progress/threads/centerline-joint-t28-0.md)
+reached **48.81% Dice**, **54.61% precision** and **53.23% recall**.
+That is a 5.22 point gain over archived overlap (11.98% relative).
+The [48.40% parent](docs/progress/threads/five-joint-t28-0.md) uses block 6
+of the frozen encoder, a nonlinear classifier, weights along the drawing
+and extra weight on difficult unmarked examples. Adding supervision along
+the centerline gained 0.41 points overall. Only T28 and T40 improved
+against this parent. T40 still lost 2.76 points against archived overlap.
 
-The prespecified primary, difficult examples plus the nonlinear classifier,
-lost 0.21 points to the classifier alone. Six secondary combinations passed
-every registered comparison. The [46.78% centerline result](docs/progress/threads/loss-five-nonlinear-head-layout.md)
-is a separate experiment. The four-way model does not use that penalty.
+The [interaction analysis](docs/progress/maps/classifier.md) measures how
+the penalty's contribution changed across six combinations. The
+[five-draw replication](docs/progress/threads/paired-draws.md) tests
+omissions on that simpler classifier independently of the new combination.
 All these scores are exploratory. An external ranking and the adaptive
 procedure's final score are both unknown.
 

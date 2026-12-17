@@ -100,6 +100,18 @@ Connectivity-aware supervision can reduce discontinuities in elongated structure
 
 100 fits across 5 paired draws. All comparisons use the same nine fields.
 
+### Centerline versus painted support · Draw 2
+
+2026-12-17 · 15:04 UTC · Measured result · [Full entry](../cycles/journal.md#paired-draws-2-result)
+
+Centerline minus equal-count painted support changed the mean longest omission by -59.93 nm. Dice changed +0.866 pp (+1.91% relative), precision +1.049 pp and recall +0.852 pp.
+
+### Centerline versus painted support · Draw 1
+
+2026-12-17 · 15:04 UTC · Measured result · [Full entry](../cycles/journal.md#paired-draws-1-result)
+
+Centerline minus equal-count painted support changed the mean longest omission by -88.17 nm. Dice changed +0.533 pp (+1.18% relative), precision +1.434 pp and recall +0.316 pp.
+
 ## Related questions
 
 - [Compare centerline and uniform foreground supervision](foreground-five-nonlinear-head.md)

@@ -68,10 +68,11 @@ requires every draw before the aggregate and final interpretation.
 Check the [sign rules and uncertainty](../progress/cycles/paired-draws/protocol.md)
 for both measures and the T40 exception. The registered
 [joint objective study](../progress/cycles/model-investigations/objective-matrix.md)
-asks a different question. Report the incremental Dice against each
-untreated model and subtract the objective-alone increment before claiming
-a positive interaction. Keep the unqualified foreground crossing closed.
-Report both field and region weighting for omission length and check T40.
+has [released](../progress/maps/classifier.md). The complete combination
+gained 0.408 Dice points. The interaction was negative. Track the
+[request for independent drawings](../progress/cycles/model-investigations/objective-matrix/centerline-joint-t28-0/report.json)
+separately from the same-field training replication. Keep the unqualified
+foreground crossing closed.
 Keep those results separate from prospective adaptive decisions.
 Diagnose the shell and file-edit
 failure in `agentcheck04` before another macOS attempt. Keep coding backend

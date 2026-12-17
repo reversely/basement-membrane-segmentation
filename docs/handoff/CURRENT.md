@@ -14,16 +14,17 @@ The [paired replication](../progress/threads/paired-draws.md) opened
 from the investigator's signed request. Two Valency searches and a
 [recorded review](../progress/cycles/paired-draws/review/review.json)
 preceded registration of five fresh training draws. All 100 fits are
-reserved. The first two draws finished their ordinary references and
-began the three supervision arms. No replication estimate is available yet.
+reserved. Draws 1 and 2 completed and the controller admitted 3 and 4.
+The aggregate waits for the fifth complete comparison.
 The [training map](../progress/maps/replication-fit.md) explains the
 earlier 80.99 nm reduction in the mean longest gap and the reversal in
 T40. This replication and the seven joint classifiers address separate
 questions on the same images.
 
-The visible [activity view](http://127.0.0.1:8765/) distinguished two
-active sessions, three numeric trials and zero outstanding failures.
-The controller resumed and republished 59 threads from 173 entries.
+The [activity view](http://127.0.0.1:8765/) tracks active sessions
+independently of numeric trials. The repaired controller finished all
+25 model investigation turns and published 59 threads from 177 entries
+after the second paired draw.
 Registration links now cover the block and every individual draw.
 
 The [isolated worker replay](../progress/maps/study-roles.md) matched
@@ -95,7 +96,15 @@ timed all 17 roles for a real T24 pair with T28 excluded. The 145-fit
 reserve projected 21.39 elapsed hours, 51.04 CPU hours and 53.06 GB on
 that build. An updated runtime requires a matching local timing receipt.
 
-**[Five-region score table](../progress/five-region.md)** · The best
+**[Five-region score table](../progress/five-region.md)** · The
+[centerline comparison](../progress/maps/classifier.md) reached
+**48.81% Dice**, 54.61% precision and 53.23% recall. Two of six combinations
+beat every required comparator. The primary gained 0.408 points over its
+untreated parent and 5.221 over archived overlap (11.98% relative).
+T01, T24 and T32 lost Dice relative to the parent. The gain in the mean
+comes from T28 and T40. This is one training draw on nine reused fields.
+
+The best untreated
 [four-way combination](../progress/threads/five-joint-t28-0.md) reached
 **48.40% Dice**, 53.83% precision and 53.06% recall. It gained 4.813 points
 (11.04% relative) over archived overlap. The full model uses course weights,
@@ -138,8 +147,9 @@ The [decision tree](../progress/maps/classifier.md) shows both signed
 comparisons and the investigator's request for a repeat.
 
 The [centerline interaction study](../progress/threads/centerline-joint-t28-0.md)
-has reserved 35 fits for six five-region tests and one shared control.
-The primary adds the penalty to the full 48.40% combination. The parallel
+completed 35 fits for six five-region tests and one shared control.
+Its [review](../progress/cycles/model-investigations/objective-matrix/centerline-joint-t28-0/report.json)
+requests new drawings and repeated training with matched supervision. The parallel
 [foreground study](../progress/threads/foreground-joint-t28-0.md) closed
 at screening. Its failed centerline comparison precludes a crossing.
 

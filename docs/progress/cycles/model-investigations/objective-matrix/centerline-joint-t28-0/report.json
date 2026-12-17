@@ -1,0 +1,26 @@
+{
+  "response_digest": "65eee7769350fc28fba72d99445dce4c7c3f3466128e98efc834d98691a17375",
+  "turn": "019772f02b3053f85bd687736b2ed9211ef7dff503798948732b596332a18284",
+  "usage": {
+    "input_tokens": 20296,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1152,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T14:59:19.646506+00:00",
+  "registration": "cb148aa59fa36a3dcdd3f2652013a05c1df12e58810a0a29447623734731195f",
+  "outcome": "f5440f38564e3c14f6674cad3deb1b9eb772867e6490b082643bbdbcb514d164",
+  "packet": "65db3e031d48fb6ce63af6d851d3bbb75f9c36f1a92339833ca910227e9d3303",
+  "review": {
+    "finding": "The registered primary succeeds on Dice but fails the complementarity prediction. Only depth plus examples independently supports a secondary case. All six beat the archive, but only two beat the strongest untreated model.\n\nScores below are Dice/precision/recall. Each comparison gives absolute changes in that order, followed by relative Dice change in parentheses. A denotes archive (0.43586/0.44642/0.50741), U the strongest untreated model (0.48398/0.53829/0.53057).\n\nPRIMARY — Course+depth+examples: 0.48807/0.54607/0.53227. A +0.05221/+0.09965/+0.02486 (+0.11979). U +0.00408/+0.00778/+0.00170 (+0.00844).\n\nSUPPORTED SECONDARY — Depth+examples: 0.48645/0.54474/0.53048. A +0.05059/+0.09832/+0.02307 (+0.11608). U +0.00246/+0.00645/−0.00009 (+0.00509).\n\nREJECTED — Course+depth: 0.48076/0.53131/0.54204. A +0.04490/+0.08490/+0.03463 (+0.10302). U −0.00323/−0.00697/+0.01147 (−0.00667).\nDepth: 0.48023/0.53337/0.53912. A +0.04437/+0.08696/+0.03171 (+0.10180). U −0.00376/−0.00491/+0.00855 (−0.00776).\nCourse+examples: 0.47390/0.51760/0.51641. A +0.03804/+0.07118/+0.00900 (+0.08729). U −0.01008/−0.02069/−0.01416 (−0.02084).\nCourse: 0.46813/0.50366/0.52921. A +0.03228/+0.05725/+0.02180 (+0.07405). U −0.01585/−0.03462/−0.00137 (−0.03276).",
+    "interaction": "In the same case order, matched-parent Dice effects are +0.00408, +0.00404, −0.00010, +0.00367, +0.01045, +0.00696. Subtracting objective-alone effects gives signed interactions (Dice/field omission nm/faint reach): −0.00577/+151.20/−0.00856, −0.00582/+128.18/−0.01202, −0.00996/+130.78/−0.00789, −0.00618/+126.84/−0.00351, +0.00060/+28.74/−0.00228, −0.00290/+43.80/−0.00524. Positive omission interactions mean less shortening than additive. Only rejected course+examples shows positive Dice interaction. Primary misses 0.49384, with precision interaction +0.00377 and recall −0.01885. The evidence favors attenuation.",
+    "contrary": "The strongest evidence for anatomical benefit is primary route preference +0.02203, exceeding objective-alone +0.01221, alongside profile error −0.19546 and Q10 +0.14325. Yet faint reach rises just 0.00346 and omissions shorten only 7.27 nm field-weighted or 10.99 nm region-weighted. The untreated parent already gained 0.07911 faint reach while losing 0.01863 route preference. Rejected course+depth improves route preference 0.02877 despite losing matched Dice. Morphology and overlap disagree.",
+    "risk": "Primary matched Dice falls in T01, T24 and T32, rising in T28 and T40. Only T40 has positive Dice interaction (+0.02079). There, versus archive, omissions shorten 105.29 nm while precision rises 0.26927, recall falls 0.13216 and Dice falls 0.02762. T24 loses 0.03787 matched recall despite gaining 0.02326 precision. T32 omissions lengthen 18.85 nm despite recall recovery.",
+    "limitation": "The original grid gives primary gain +0.07076 and interaction −0.00320 versus +0.05221 and −0.00577 here. Direction persists, magnitude depends on grid. One training draw and nine reused drawings cannot establish seed stability, independent replication or generalization.",
+    "action": "propose",
+    "next_experiment": "Run one paired, multi-seed objective comparison across all six combinations on independent drawings, preregistering the full primary and regional recall safeguards.",
+    "control": "Compare centerline, count-matched uniform foreground and zero-weight supervision under identical training and calibration. Compare morphology at matched precision on both grids.",
+    "reject_if": "Reject centerline-specific complementarity if uniform weighting reproduces omission and faint-reach gains without inferior route preference, or if the primary fails to reproduce positive Dice and faint-reach interactions with greater-than-additive omission shortening."
+  }
+}

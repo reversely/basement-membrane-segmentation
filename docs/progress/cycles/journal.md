@@ -1989,3 +1989,78 @@ Registration · [paired-draws](../threads/paired-draws.md) · [foreground-five-n
 100 fits across 5 paired draws. All comparisons use the same nine fields.
 
 Each fold has an ordinary reference, a zero-weight reproduction and two equal-count supervision arms. Every draw must finish before the effect across draws is assessed.
+
+<a id="model-investigations-interaction-centerline-joint-t28-0-results"></a>
+
+## 2026-12-17 · 14:58 UTC | Can centerline supervision improve the joint classifier?
+
+Measured result · [centerline-joint-t28-0](../threads/centerline-joint-t28-0.md) · [five-joint-t28-0](../threads/five-joint-t28-0.md) · [loss-five-nonlinear-head-layout](../threads/loss-five-nonlinear-head-layout.md) · [five-nonlinear-head](../threads/five-nonlinear-head.md) · [Source](../experiments/centerline-joint-t28-0/results.json)
+
+Primary · overlap-centerline-course-depth-examples-head · 48.81% Dice, 54.61% precision, 53.23% recall. +5.221 pp against archive (+11.98% relative). +0.162 pp against overlap-centerline-depth-examples-head. Interaction -0.577 pp. Passed all controls. 2 of 6 passed.
+
+overlap-centerline-course-depth-head · 48.08% Dice, 53.13% precision, 54.20% recall. +4.490 pp against archive (+10.30% relative). -0.323 pp against overlap-course-depth-examples-head. Interaction -0.996 pp. Did not pass all controls.
+
+overlap-centerline-course-examples-head · 47.39% Dice, 51.76% precision, 51.64% recall. +3.804 pp against archive (+8.73% relative). -1.008 pp against overlap-course-depth-examples-head. Interaction +0.060 pp. Did not pass all controls.
+
+overlap-centerline-course-head · 46.81% Dice, 50.37% precision, 52.92% recall. +3.228 pp against archive (+7.40% relative). -1.585 pp against overlap-course-depth-examples-head. Interaction -0.290 pp. Did not pass all controls.
+
+overlap-centerline-depth-examples-head · 48.64% Dice, 54.47% precision, 53.05% recall. +5.059 pp against archive (+11.61% relative). +0.246 pp against overlap-course-depth-examples-head. Interaction -0.582 pp. Passed all controls.
+
+overlap-centerline-depth-head · 48.02% Dice, 53.34% precision, 53.91% recall. +4.437 pp against archive (+10.18% relative). -0.376 pp against overlap-course-depth-examples-head. Interaction -0.618 pp. Did not pass all controls.
+
+overlap-centerline-course-depth-examples-head against overlap-course-depth-examples-head · T01 Dice -0.170 pp, recall -0.689 pp, longest omission -9.0 nm, T24 Dice -0.886 pp, recall -3.787 pp, longest omission -13.4 nm, T28 Dice +1.837 pp, recall +2.480 pp, longest omission -40.1 nm, T32 Dice -0.099 pp, recall +1.851 pp, longest omission +18.8 nm, T40 Dice +1.359 pp, recall +0.996 pp, longest omission -11.3 nm.
+
+Recovery +1.311 pp, faint reach +0.346 pp, route preference +2.203 pp, ten-slot retrieval +14.325 pp. Original-grid interaction -0.320 pp.
+
+<a id="model-investigations-interaction-centerline-joint-t28-0-report"></a>
+
+## 2026-12-17 · 14:59 UTC | Can centerline supervision improve the joint classifier? · propose
+
+Investigator · [centerline-joint-t28-0](../threads/centerline-joint-t28-0.md) · [five-joint-t28-0](../threads/five-joint-t28-0.md) · [loss-five-nonlinear-head-layout](../threads/loss-five-nonlinear-head-layout.md) · [five-nonlinear-head](../threads/five-nonlinear-head.md) · [Source](../cycles/model-investigations/objective-matrix/centerline-joint-t28-0/report.json)
+
+The registered primary succeeds on Dice but fails the complementarity prediction. Only depth plus examples independently supports a secondary case. All six beat the archive, but only two beat the strongest untreated model.
+
+Scores below are Dice/precision/recall. Each comparison gives absolute changes in that order, followed by relative Dice change in parentheses. A denotes archive (0.43586/0.44642/0.50741), U the strongest untreated model (0.48398/0.53829/0.53057).
+
+PRIMARY — Course+depth+examples: 0.48807/0.54607/0.53227. A +0.05221/+0.09965/+0.02486 (+0.11979). U +0.00408/+0.00778/+0.00170 (+0.00844).
+
+SUPPORTED SECONDARY — Depth+examples: 0.48645/0.54474/0.53048. A +0.05059/+0.09832/+0.02307 (+0.11608). U +0.00246/+0.00645/−0.00009 (+0.00509).
+
+REJECTED — Course+depth: 0.48076/0.53131/0.54204. A +0.04490/+0.08490/+0.03463 (+0.10302). U −0.00323/−0.00697/+0.01147 (−0.00667).
+Depth: 0.48023/0.53337/0.53912. A +0.04437/+0.08696/+0.03171 (+0.10180). U −0.00376/−0.00491/+0.00855 (−0.00776).
+Course+examples: 0.47390/0.51760/0.51641. A +0.03804/+0.07118/+0.00900 (+0.08729). U −0.01008/−0.02069/−0.01416 (−0.02084).
+Course: 0.46813/0.50366/0.52921. A +0.03228/+0.05725/+0.02180 (+0.07405). U −0.01585/−0.03462/−0.00137 (−0.03276).
+
+In the same case order, matched-parent Dice effects are +0.00408, +0.00404, −0.00010, +0.00367, +0.01045, +0.00696. Subtracting objective-alone effects gives signed interactions (Dice/field omission nm/faint reach): −0.00577/+151.20/−0.00856, −0.00582/+128.18/−0.01202, −0.00996/+130.78/−0.00789, −0.00618/+126.84/−0.00351, +0.00060/+28.74/−0.00228, −0.00290/+43.80/−0.00524. Positive omission interactions mean less shortening than additive. Only rejected course+examples shows positive Dice interaction. Primary misses 0.49384, with precision interaction +0.00377 and recall −0.01885. The evidence favors attenuation.
+
+The strongest evidence for anatomical benefit is primary route preference +0.02203, exceeding objective-alone +0.01221, alongside profile error −0.19546 and Q10 +0.14325. Yet faint reach rises just 0.00346 and omissions shorten only 7.27 nm field-weighted or 10.99 nm region-weighted. The untreated parent already gained 0.07911 faint reach while losing 0.01863 route preference. Rejected course+depth improves route preference 0.02877 despite losing matched Dice. Morphology and overlap disagree.
+
+Primary matched Dice falls in T01, T24 and T32, rising in T28 and T40. Only T40 has positive Dice interaction (+0.02079). There, versus archive, omissions shorten 105.29 nm while precision rises 0.26927, recall falls 0.13216 and Dice falls 0.02762. T24 loses 0.03787 matched recall despite gaining 0.02326 precision. T32 omissions lengthen 18.85 nm despite recall recovery.
+
+The original grid gives primary gain +0.07076 and interaction −0.00320 versus +0.05221 and −0.00577 here. Direction persists, magnitude depends on grid. One training draw and nine reused drawings cannot establish seed stability, independent replication or generalization.
+
+Run one paired, multi-seed objective comparison across all six combinations on independent drawings, preregistering the full primary and regional recall safeguards.
+
+Compare centerline, count-matched uniform foreground and zero-weight supervision under identical training and calibration. Compare morphology at matched precision on both grids.
+
+Reject centerline-specific complementarity if uniform weighting reproduces omission and faint-reach gains without inferior route preference, or if the primary fails to reproduce positive Dice and faint-reach interactions with greater-than-additive omission shortening.
+
+<a id="paired-draws-2-result"></a>
+
+## 2026-12-17 · 15:04 UTC | Centerline versus painted support · Draw 2
+
+Measured result · [paired-draws-2](../threads/paired-draws-2.md) · [paired-draws](../threads/paired-draws.md) · [foreground-five-nonlinear-head-grids](../threads/foreground-five-nonlinear-head-grids.md) · [five-nonlinear-head](../threads/five-nonlinear-head.md) · [Source](../experiments/paired-draws-2/results.json)
+
+Centerline minus equal-count painted support changed the mean longest omission by -59.93 nm. Dice changed +0.866 pp (+1.91% relative), precision +1.049 pp and recall +0.852 pp.
+
+With equal field weights the omission change was -49.69 nm. T40 changed -29.95 nm.
+
+<a id="paired-draws-1-result"></a>
+
+## 2026-12-17 · 15:04 UTC | Centerline versus painted support · Draw 1
+
+Measured result · [paired-draws-1](../threads/paired-draws-1.md) · [paired-draws](../threads/paired-draws.md) · [foreground-five-nonlinear-head-grids](../threads/foreground-five-nonlinear-head-grids.md) · [five-nonlinear-head](../threads/five-nonlinear-head.md) · [Source](../experiments/paired-draws-1/results.json)
+
+Centerline minus equal-count painted support changed the mean longest omission by -88.17 nm. Dice changed +0.533 pp (+1.18% relative), precision +1.434 pp and recall +0.316 pp.
+
+With equal field weights the omission change was -77.27 nm. T40 changed +60.14 nm.

@@ -125,3 +125,38 @@ improve on every registered removal. To establish positive interaction
 the gain also needs to exceed the exact objective-alone gain of about
 0.986 points. The investigator's 158.48 nm forecast uses field weighting.
 The paired regional reference is 148.17 nm.
+
+## Does centerline supervision still help the strongest classifier?
+
+The [signed investigation](../cycles/model-investigations/objective-matrix/centerline-joint-t28-0/report.json)
+closed on 17 December after 35 fits. The [complete comparisons](../threads/centerline-joint-t28-0.md)
+include every untreated parent, shared control and single removal. Each row
+below measures the change from adding the penalty to that row's **own**
+model on overlapping tiles. All models include the nonlinear head. Negative
+length changes mean shorter longest missed stretches. The interaction
+subtracts the +0.9856 point effect on the head alone from each paired gain.
+
+| Other components | Dice change (pp) | Interaction (pp) | Gap, equal regions (nm) | Gap, equal fields (nm) | T40 gap (nm) | Beat all controls |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Course, depth, examples | +0.408 | −0.577 | −10.99 | −7.27 | −11.30 | Yes |
+| Course, depth | −0.010 | −0.996 | −15.63 | −27.70 | −20.94 | No |
+| Course, examples | +1.045 | +0.060 | −208.19 | −129.73 | +179.80 | No |
+| Course | +0.696 | −0.290 | −112.16 | −114.68 | +99.49 | No |
+| Depth, examples | +0.404 | −0.582 | −15.54 | −30.29 | −28.26 | Yes |
+| Depth | +0.367 | −0.618 | −17.91 | −31.64 | −39.72 | No |
+
+The primary reached 48.81% Dice. Precision rose 0.778 points over the
+48.40% parent and recall rose 0.170. The only row with positive interaction
+failed the complete comparison and lengthened gaps in T40. The experiment
+supports incremental overlap gains on these fields. It does not establish
+synergy or a cause for the smaller gain. On the original grid the primary
+interaction was also negative (−0.320 points).
+
+Against archived overlap the primary shortened the longest omission by
+430.78 nm with equal region weights and 369.13 nm with equal field weights.
+T40 omissions shortened 105.29 nm while recall lost 13.22 points and Dice
+lost 2.76 points. The [review](../cycles/model-investigations/objective-matrix/centerline-joint-t28-0/report.json)
+therefore requests a precision-matched test on new drawings with repeated
+training, zero weight and count-matched foreground controls. The ongoing
+[paired draws](../cycles/paired-draws/protocol.md) address seed variability
+on the simpler head, on the same drawings.
