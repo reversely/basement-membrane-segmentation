@@ -2,6 +2,13 @@
 
 ## Microscopy workspace
 
+The research desk serves the [organizers’ brief](http://127.0.0.1:8765/challenge)
+from the source Markdown and figure in `.nomad`. The input fetcher checks both
+against [the recorded upload](../../config/challenge.json). The browser renders
+them offline with the [pinned renderer](../../third_party/markdown-it/SOURCE.json).
+Its [study inputs](http://127.0.0.1:8765/challenge#study) use the NeXus axes for
+each of the 13 TEM fields, including the four unmarked repeat views.
+
 From the repository root, use uv, Python 3.13 and curl. The first command
 reads available NeXus inputs and fetches missing lung files from NOMAD.
 Repeat it to check the pinned sources and repair damaged array copies.

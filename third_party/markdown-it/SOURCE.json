@@ -1,0 +1,10 @@
+{
+  "name": "markdown-it",
+  "version": "15.1.0",
+  "url": "https://registry.npmjs.org/markdown-it/-/markdown-it-15.1.0.tgz",
+  "integrity": "sha512-E6taz2PK9J4gjjLUWLEbUO3l6wnlxUMY4rD221N9SQgusthhVyumVewMFdH+qSnIvD6y4Gq5pcEpIhUCeVnsCQ==",
+  "files": {
+    "package/LICENSE": "792c48c5a849a15fdf9e37e8bcf9e6d1dd13b32b46c642a748a0a46a9919d473",
+    "package/dist/browser/markdown-it.umd.min.js": "477bf88cf6f75fe1d90c7e9f64e6494b4bb5f61c8502a13ac85257ec803f2d1c"
+  }
+}

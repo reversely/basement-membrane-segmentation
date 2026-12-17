@@ -41,6 +41,23 @@ def inspect(url, output):
             assert page.locator('#currentBreakdown').inner_text()
             assert page.get_by_role('link',name='Microscopy').get_attribute('href')=='/microscopy'
             snapshot('dashboard-links')
+            page.get_by_role('link',name='Challenge',exact=True).click()
+            page.wait_for_selector('#brief h1')
+            source=page.request.get(url+'/api/challenge').json()
+            sections=[s[3:] for s in source['markdown'].splitlines() if s.startswith('## ')]
+            assert page.locator('#brief h2').all_inner_texts()==sections
+            assert page.locator('#brief table').count()==source['markdown'].count('|---|---|---|')
+            page.wait_for_function("document.querySelector('#brief figure img')?.naturalWidth>0")
+            snapshot('challenge')
+            page.get_by_role('link',name='Study inputs',exact=True).click()
+            page.wait_for_selector('#calibrations a')
+            assert page.locator('#calibrations a').count()==sum(f['marked'] for f in source['study']['fields'])
+            snapshot('challenge-inputs')
+            field=next(f['field'] for f in source['study']['fields'] if f['marked'])
+            page.locator('#calibrations').get_by_text(field,exact=True).click()
+            page.wait_for_selector('#imagePreviews img')
+            assert page.locator('#imageField').input_value()==field
+            page.wait_for_selector('#workLanes')
             page.locator('#work-heading').evaluate("(header)=>header.scrollIntoView({block:'start'})")
             snapshot('overview')
             page.locator('#workFilters [data-view="active"]').click()

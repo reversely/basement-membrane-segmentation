@@ -5,6 +5,12 @@ micrographs follows the marked basal lamina, including faint stretches and
 bends. Dice, precision and recall measure agreement with the drawings. Other
 checks ask which stretches were missed and whether review positions are useful.
 
+Open the [challenge brief](http://127.0.0.1:8765/challenge) for the organizers’
+instructions, micrograph and acquisition tables. The [study inputs](http://127.0.0.1:8765/challenge#study)
+show the calibration recorded for each local field. Select any marked field
+to inspect its masks. Use [Microscopy](http://127.0.0.1:8765/microscopy)
+for TEM and SBF-SEM acquisition views.
+
 **[Five-region results](docs/progress/five-region.md)** · Overlapping encoder tiles
 raised equal-region Dice from **41.04% to 43.59%** on the nine original images.
 The [registered centerline comparison](docs/progress/threads/centerline-joint-t28-0.md)

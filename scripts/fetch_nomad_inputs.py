@@ -13,8 +13,9 @@ import h5py
 import numpy as np
 
 from nomad_harness.data import MANIFEST, study_field
+from nomad_harness import challenge
 
-BASE = 'https://nomad.physik.hu-berlin.de/backend/api/v1/uploads/NE1mfyAZTMGXYMzBg_bhCQ/raw/'
+BASE = challenge.SOURCE['raw']
 parser = argparse.ArgumentParser()
 parser.add_argument('--data-root', type=Path, default=Path('.nomad/inputs/nomad'))
 args = parser.parse_args()
@@ -56,12 +57,5 @@ report = {'source': BASE, 'files': records, 'fields_verified': len(MANIFEST['fie
 (args.data_root / 'verified-inventory.json').write_text(json.dumps(report, indent=2))
 print(f'All {len(records)} files verified; inventory: {args.data_root / "verified-inventory.json"}')
 
-# Keep the organizers' reference figure separate from all model inputs.
-figure = Path(__file__).resolve().parents[1]/'.nomad/figure1_lung_basal_lamina.jpg'
-figure.parent.mkdir(exist_ok=True)
-if not figure.exists():
-    pending = figure.with_suffix('.download')
-    download(BASE + figure.name, pending)
-    if hashlib.sha256(pending.read_bytes()).hexdigest() != '7ca97f4af2a731ac42b6c1defc8446c99bd8d8145d5bab328c53f4c4505724ba':
-        raise ValueError('Challenge reference image changed')
-    pending.replace(figure)
+# The reference material is displayed verbatim, outside the model inputs.
+challenge.fetch(Path(__file__).resolve().parents[1]/'.nomad')

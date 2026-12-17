@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Challenge brief · Basement Membrane Research</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/overview.css">
+  <link rel="stylesheet" href="/challenge.css">
+  <script defer src="/markdown-it.umd.min.js"></script>
+  <script defer src="/challenge.js"></script>
+</head>
+<body>
+<header><div class="shell top">
+  <a class="brand" href="/">Basement Membrane Research</a>
+  <nav class="site-nav" aria-label="Main navigation"><a href="/">Dashboard</a><a href="/challenge" aria-current="page">Challenge</a><a href="/research">Research map</a><a href="/monitor">Run monitor</a><a href="/journal">Worklog</a><a class="microscopy" href="/microscopy">Microscopy ↗</a></nav>
+  <small id="connection" role="status">Opening source…</small>
+</div></header>
+<main class="shell">
+  <div id="alert" role="alert" hidden></div>
+  <div class="briefLayout">
+    <aside>
+      <h2>Challenge brief</h2>
+      <nav id="sections" aria-label="Brief sections"></nav>
+      <nav id="sourceLinks" aria-label="Original files"></nav>
+    </aside>
+    <div class="readingColumn">
+      <article id="brief" aria-label="Organizers’ brief"></article>
+      <section id="study" aria-labelledby="inputs" hidden>
+        <small>Study records · Separate from the organizers’ brief</small>
+        <h2 id="inputs">Which fields enter the score?</h2>
+        <p id="scope"></p>
+        <div id="calibrations"></div>
+        <p>Choose a marked field to compare the original with its masks. A field without a drawing can help check consistency across views. It cannot supply Dice.</p>
+        <a href="/microscopy">Inspect acquisitions in Microscopy ↗</a>
+      </section>
+    </div>
+  </div>
+</main>
+</body>
+</html>

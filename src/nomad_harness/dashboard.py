@@ -15,7 +15,7 @@ from urllib.parse import parse_qs, urlparse
 import numpy as np
 import psutil
 
-from . import adaptive_progress
+from . import adaptive_progress, challenge
 from .data import GROUPS, MARKED, study_field
 from .progress import latest_event
 from .research_map import research
@@ -500,6 +500,19 @@ class Handler(BaseHTTPRequestHandler):
                              'text/html',200 if targets else 503)
             elif request.path == '/api/overview':
                 self.respond(json.dumps(overview()).encode(), 'application/json')
+            elif request.path == '/api/challenge':
+                try:
+                    payload = challenge.document(PROJECT/'.nomad')
+                except (OSError,ValueError) as exc:
+                    message = ('Fetch the NOMAD input references to open a local copy.'
+                               if isinstance(exc,OSError) else str(exc))
+                    payload = dict(source=challenge.SOURCE,error=message)
+                    self.respond(json.dumps(payload).encode(),'application/json',503)
+                    return
+                self.respond(json.dumps(payload,allow_nan=False).encode(),'application/json')
+            elif request.path == '/markdown-it.umd.min.js':
+                self.respond((PROJECT/'third_party/markdown-it/markdown-it.umd.min.js').read_bytes(),
+                             'text/javascript')
             elif request.path == '/api/research':
                 from .image_progress import DIRECTIONAL, directional_preview_fields, fixed_preview_fields
                 payload = live_trials(research(),commands=COMMANDS.read())
@@ -525,7 +538,8 @@ class Handler(BaseHTTPRequestHandler):
             elif request.path == '/api/journey':
                 self.respond(json.dumps(journey()).encode(), 'application/json')
             elif request.path == '/figure.jpg':
-                self.respond((PROJECT/'.nomad/figure1_lung_basal_lamina.jpg').read_bytes(), 'image/jpeg')
+                path = PROJECT/'.nomad'/challenge.SOURCE['figure']['path']
+                self.respond(challenge.verified(path,'figure'), 'image/jpeg')
             elif request.path == '/api/agent-activity':
                 from .agent_activity import agent_activity
                 output_for = parse_qs(request.query).get('output', [None])[0]
@@ -554,6 +568,8 @@ class Handler(BaseHTTPRequestHandler):
             else:
                 files = {'/': 'index.html' if 'run' in parse_qs(request.query) else 'overview.html',
                          '/monitor': 'index.html', '/journal': 'overview.html',
+                         '/challenge': 'challenge.html', '/challenge.js': 'challenge.js',
+                         '/challenge.css': 'challenge.css',
                          '/research': 'research.html', '/research.js': 'research.js',
                          '/research.css': 'research.css',
                          '/overview.js': 'overview.js', '/overview.css': 'overview.css',
