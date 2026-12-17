@@ -1,16 +1,16 @@
 # Start here
 
-This is the current handover for the NOMAD basal lamina research repository.
-It is a navigation layer, not another research specification or conversation dump.
+**Start with the [research API walkthrough](../RESEARCH_API.md)** to see
+what the controller, worker and evaluator each do on a real field. A built-in
+revision produced eight isolated fits and 12 verified predictions. The
+external coding adapter and the complete five-search loop remain open.
 
-**Status:** the real four-method benchmark is complete. The requested autonomous
-research harness is **not complete**. The [transfer report](../progress/windows-reproduction.md)
-covers native Windows reproduction. The [journal](../progress/research-journal.md)
-records 80 first-draw fits, 40 second-draw fits, 48 further brightness fits
-and the frozen grid tests. All five original challengers beat W in confirmation.
-An improvement over the strongest fixed baseline remains unproven.
+**For the science**, [CURRENT](CURRENT.md) separates the fixed benchmark,
+development experiments and unreleased adaptive comparison. The
+[transfer report](../progress/windows-reproduction.md) covers Windows
+reproduction. The [journal](../progress/research-journal.md) records decisions.
 
-**Intent:** improve one segmentation objective through complementary work on
+**The goal** is to improve one segmentation objective through complementary work on
 robust recognition and morphological usefulness. Dice, precision and recall are
 the common score. A research agent should implement successive controlled
 candidates, receive independent evidence, retain findings and investigate the

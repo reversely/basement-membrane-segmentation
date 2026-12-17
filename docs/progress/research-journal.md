@@ -447,3 +447,51 @@ The controller reconstructs the training coordinates and checks the training sca
 ### Evidence barrier
 
 The evaluator must see both methods in all four splits and sealed proposal lists before it opens validation drawings. It scores the received maps separately from the pixel-by-pixel comparison with archived predictions. The subsequent frozen half-contrast check uses the same accepted code in a fresh process for each field. The full suite passed 98 tests during execution. A further targeted check reproduced the registered contrast decision from the earlier measurements.
+
+## 2026-12-16 · 22:17 ET | Completing the review test for smoothed maps
+
+Three of 80 smoothing and region comparisons gained recovery or faint-site reach. All three involved W evaluated on T01. That region had no faint targets retrieved by W in the first ten slots and no complete shared-site error estimate. The error criterion is unavailable, and retrieval cannot fall below zero.
+
+### Why measure the full worklists?
+
+The existing comparison answered the segmentation and placement-error questions, but omitted retrieval. Score the two smoothing widths on both native and joint parents across all four folds of each search. This gives 144 lists. Reconstruct the same images, original pitch, masks and training thresholds. Keep target identities fixed. Compare Q5, Q10 and Q20 with the original list and count targets gained and lost at each stage.
+
+### Evidence needed for the next action
+
+An increase in recovery or faint reach with higher paired profile error opens a comparison that keeps the smoothed search map and places on the original map. A loss after proposal generation points to ranking. A nearby selected response without a proposal points to tracing. Record an unavailable measurement as such. No placement change is justified from a missing error estimate alone.
+
+## 2026-12-16 · 22:22 ET | The brightness comparison survived independent execution
+
+The accepted implementation in inner01 produced exactly the same 12 score arrays, thresholds and masks as the trusted run. The eight verification fits establish that submitted code can reach the evaluator. They add no independent image evidence to the original 48 brightness fits.
+
+### What the comparison says
+
+With T01 excluded, local standardization improved Dice by 0.43 points over the global control. Precision rose 0.33 points and recall fell 0.96. Local recovered 2.02 points more faint sites on the untouched fields. It retained 3.11 points more faint-site reach when contrast was halved. T24 and T32 supported both predictions, T28 had no original faint-site benefit and T40 gained originally without improved retention.
+
+### Decision
+
+Keep the native effect and its recall cost. Directional losses qualified in only T32. A four-split directional refit requires recurrence in another region. In the parallel smoothing trial all 144 additional lists are complete. None met the paired placement criterion.
+
+## 2026-12-16 · 22:25 ET | Overlap improved seven images on the second training draw
+
+With T28 excluded from inner01, mean Dice rose from 37.05% to 39.39% on the second draw. The gain was 2.35 percentage points, or 6.33% relative to the original grid. Precision rose 3.63 points and recall rose 0.25. The first draw gained 2.07 points.
+
+### What stayed fixed
+
+Use each W+E head already fitted on the second sample of coordinates. Change the spacing of the 224-pixel cores to 112 pixels and average coincident scores. Recalibrate on the same three training regions in each split. Keeping the old threshold as a diagnostic still gained 2.30 Dice points. Threshold choice alone cannot explain the improvement.
+
+### Counterexample and decision
+
+T24 gained 2.42 points, T32 gained 4.74 and T40 gained 3.84. T01 lost 1.62. Within T01, T05 and T11 improved while T17 lost 7.60 points. Keep the effect for a fixed comparison. Reject the prediction that seam preference would consistently improve. The two draws use the same images, so they measure sensitivity to sampling.
+
+## 2026-12-16 · 22:28 ET | Comparing one grid change across all five regions
+
+The fixed overlap01 comparison applies the same half-stride recipe to all five archived W+E heads. The decision is whether equal-region mean Dice rises over the original grid. Report precision, recall, recovered and lost painted pixels, and predictions added or removed outside the drawing.
+
+### Scope and controls
+
+This exploratory comparison uses previously studied images. It cannot estimate the performance of an autonomous choice or count as replication on new tissue. It supplies no scores to the sealed searches. The original transfer01 run used an older scientific runtime. Regenerate the 20 original score sets from the archived heads and thresholds under the current revision, then freeze all five comparisons before producing any changed score.
+
+### Execution
+
+Read matching image-only encoder features for eight originals and extract every required overlapping tile for T28. Recalibrate each threshold on the four training regions. Save every held-out prediction before opening the evaluation step. Report all nine fields, including losses.

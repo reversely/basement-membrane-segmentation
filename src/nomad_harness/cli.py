@@ -173,6 +173,13 @@ def main():
     grid_infer.add_argument("--id",required=True)
     grid_score = sub.add_parser("grid-score",help="Evaluate the sealed grid interventions")
     grid_score.add_argument("--id",required=True)
+    repeat_grid = sub.add_parser("grid-repeat",help="Measure a positive grid result on the second training draw")
+    repeat_grid.add_argument("--id",required=True)
+    overlap = sub.add_parser("fixed-overlap", help="Compare half-stride and original W+E on every fixed benchmark fold")
+    overlap.add_argument("--id", required=True, help="Completed native benchmark or reproduction")
+    overlap.add_argument("--weights", required=True, type=Path)
+    overlap.add_argument("--features", type=Path, help="Optional read-only grid feature cache")
+    overlap.add_argument("--receipts", type=Path, help="Original receipts for a reproduced benchmark")
     assessment = sub.add_parser("assess",help="Compare new segmentations with parent, control and W")
     assessment.add_argument("--id",required=True)
     operator = sub.add_parser("operator-build",help="Verify isolated execution of an eligible development revision")
@@ -191,6 +198,8 @@ def main():
     operator_probe.add_argument("--replay",action="store_true")
     smoothing = sub.add_parser("smoothing", help="Evaluate calibrated smoothing and conditional placement")
     smoothing.add_argument("--id", required=True)
+    smooth_review = sub.add_parser("smooth-review",help="Check smoothed worklists and paired placement triggers")
+    smooth_review.add_argument("--id",required=True)
     development = sub.add_parser("develop", help="Run the real inner comparisons with sealed outer groups")
     development.add_argument("--id", required=True)
     development.add_argument("--data-root", type=Path, default=PROJECT/".nomad/inputs/nomad")
@@ -234,6 +243,12 @@ def main():
     if args.command == "grid-score":
         from .grid_scoring import score
         return score(args.id)
+    if args.command == "grid-repeat":
+        from .grid_repeat import investigate
+        return investigate(args.id)
+    if args.command == "fixed-overlap":
+        from .fixed_overlap import compare
+        return compare(args.id, args.weights, args.features, args.receipts)
     if args.command == "assess":
         from .adaptive_assessment import investigate
         return investigate(args.id)
@@ -251,6 +266,9 @@ def main():
         from .operator_probe import run as probe_accepted
         probe_accepted(args.id,args.search,args.replay)
         return 0
+    if args.command == "smooth-review":
+        from .smooth_review import investigate
+        return investigate(args.id)
     if args.command == "confirm":
         from .confirmation import confirm
         return confirm(args.id)

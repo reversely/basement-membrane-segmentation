@@ -1,21 +1,57 @@
-# NOMAD basal lamina research harness
+# NOMAD 1.12 — Basement membrane segmentation and quantification
 
-**Continuing this work? Start with [the handover](docs/handoff/README.md).** It
-separates current state, next work and operating instructions from the full history.
+The project asks how well an automatic segmentation of human lung electron
+micrographs follows the marked basal lamina, including faint stretches and
+bends. Dice, precision and recall measure agreement with the drawings. Other
+checks ask which stretches were missed and whether review positions are useful.
 
-The first commit contains the six unzipped handoff phases in [`docs/`](docs/README.md), with their audited input manifest and geometry reference. The source export and pretrained weights are separate inputs. The supplied ZIP and paper are kept outside Git.
+## What can the research API do today?
 
-## Real data on Windows
+**A built-in implementation can take an authorized experiment from a code
+change to measured predictions.** The controller still has to be told which
+experiment to run. A fully autonomous study has yet to run.
 
-Use the [Windows reproduction guide](docs/progress/windows-reproduction.md)
-for data preparation, saved-model inference and image review. See
-[Operations](docs/handoff/OPERATIONS.md) for the real development commands.
+A concrete example used the T01 search in `inner01`. The controller kept T01
+out of development and asked whether standardizing brightness in a 500 nm
+neighborhood helped more than standardizing across the whole image.
 
-Read the [chronological worklog](docs/progress/research-journal.md) for the
-research questions, measurements, counterexamples and corrections. The
-[portable evidence](artifacts/reports/inner01/) includes all 80 first-draw
-receipts, 40 paired confirmation fits, the mechanistic comparisons and 144
-field-level review worklists with per-interval retrieval traces.
+1. The built-in worker received the permitted source, paired control and evidence.
+   It submitted a changed feature module and tests through the Python API.
+2. Independent checks ran on real image patches. Acceptance queued two methods
+   across four validation regions, giving eight fits.
+3. On Windows, each fit ran in isolation. A fresh process predicted each
+   validation image. The evaluator checked all 12 score maps against the earlier
+   trusted run. **All 12 matched exactly. Zero mask pixels changed.**
+
+This verifies one implementation path. An external coding agent has yet to
+complete a submission. The controller still needs to choose successive trials,
+account for all costs, lock each search and release the final comparison.
+
+[Research API guide](docs/RESEARCH_API.md) explains the four calls, their
+permissions, the two databases and how to inspect that run.
+[Current results](docs/handoff/CURRENT.md) separate software verification
+from scientific findings. [Next work](docs/handoff/NEXT.md) lists open requirements.
+
+## What has improved?
+
+| Comparison | Measured result | Interpretation |
+|---|---|---|
+| Fixed benchmark across five held-out regions | W+E achieved 41.04% mean Dice | Strongest fixed method measured here |
+| Overlapping tiles with T28 excluded | W+E rose from 37.28% to 39.35% mean Dice across four validation regions | A development gain of 2.07 points. Preference for marked routes near seams declined |
+| Locked adaptive procedure | No released score | Exceeding the fixed benchmark remains unproven |
+
+W uses local image statistics. E uses the frozen DINOv2 encoder. W+E combines
+them. The two percentages in the first two rows have different evaluation sets.
+
+## Run and inspect the project
+
+Start with the [handover](docs/handoff/README.md), [Windows reproduction
+guide](docs/progress/windows-reproduction.md) and
+[commands](docs/handoff/OPERATIONS.md). The [worklog](docs/progress/research-journal.md)
+records the questions, results and counterexamples in order.
+[Development evidence](artifacts/reports/inner01/) covers 80 first-draw fits,
+40 fixed second-draw fits, 48 brightness fits and 230 review lists with
+target-level traces. The eight verification fits repeat an existing comparison.
 
 After input and feature preparation, run the monitor and the built-in
 investigation in separate visible consoles. Use a new ID for new computation.
@@ -38,25 +74,21 @@ evidence. Regenerate the score maps for interactive image inspection.
 ./nomad plan --profile study --data-root "$NOMAD_DATA_ROOT"
 ```
 
-The full adaptive study remains blocked while its policy, coding-agent execution and isolated fit/inference pipeline are connected. Real DINOv2 extraction and the four-method fixed benchmark work. See [`docs/HARNESS_STATUS.md`](docs/HARNESS_STATUS.md) for the implemented scope and remaining Phase 6 work.
+The study preflight currently reports a block. The built-in investigation runs a defined sequence. See [the API guide](docs/RESEARCH_API.md) for the separately tested implementation path and the remaining study requirements.
 
 ## Verify
 
 ```sh
 python3 scripts/check_docs.py
-PYTHONPATH=src uv run --locked --python 3.13 pytest -q
+PYTHONPATH=src uv run --locked --extra encoder --python 3.13 pytest -q
 ```
-
-## Dashboard
-
-Run `PYTHONPATH=src uv run --locked --python 3.13 python -m nomad_harness.dashboard --port 8765`, then open http://127.0.0.1:8765/. The image monitor reads the current ledger and refreshes every three seconds.
 
 ## Audited real TEM baseline
 
 The public NOMAD files are available online. Download and validate them, then run the fixed native L/W benchmark:
 
 ```sh
-PYTHONPATH=src uv run --locked --python 3.13 python scripts/fetch_nomad_inputs.py
+PYTHONPATH=src uv run --locked --extra encoder --python 3.13 python scripts/fetch_nomad_inputs.py
 ./nomad benchmark --id native01 --data-root .nomad/inputs/nomad
 ```
 
@@ -68,6 +100,5 @@ NOMAD_ENCODER=1 ./nomad benchmark --id native02 \
   --data-root .nomad/inputs/nomad --methods L W E W+E
 ```
 
-This measures real held-out-image quality; it is the opening comparison for the
-research harness. See [encoder verification](docs/progress/frozen-encoder.md)
+This is the fixed held-out comparison for the research harness. See [encoder verification](docs/progress/frozen-encoder.md)
 and [the recovered intent and remaining gaps](docs/progress/intent-and-gaps.md).

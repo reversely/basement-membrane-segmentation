@@ -4,35 +4,23 @@ Read the [development journal](../progress/research-journal.md) and replay
 inner01 before promoting any further intervention. Preserve its source identities.
 Keep held-out results out of all development decisions.
 
-## 1. Finish one integrated agent-to-evidence path
+## 1. Turn findings into controlled experiments
 
-The required path is specified in Phase 5 §3 and Phase 6: scoped agent revision,
-independent validation, matched fitting, trusted evidence and subsequent action.
-`coding_agent.py`, `candidate_build.py` and `research.py` contain partial pieces.
-Select and verify execution/isolation adapters for the actual host against those
-same contracts. The `agentcheck04` failure in CURRENT is evidence about the tested
-macOS adapter. Diagnose its shell/file-edit boundary with a small process probe
-before another model turn if continuing on that environment. Backend capability
-and availability belong in preflight; research semantics remain in the protocol.
+Keep separate hypothesis threads. Register the prediction, matched controls,
+eligibility, sample draws, scoring and decision rule before running. The
+harness should execute, resume and close a complete comparison without an
+agent prompt. For any interaction, retain both single changes and their
+common parent. Show the relative percentage change and the absolute
+percentage-point difference, including losses. Keep the fixed exploratory
+matrix separate from the sealed adaptive decisions.
 
-Setup failures now enter accounting and cleanup. Matched source bindings
-are checked when resolving fit jobs. Prove the following integrated path:
-
-1. A scoped agent receives an authorized brief and parent implementation.
-2. It submits a real changed operator and tests.
-3. Independent checks validate bounded numeric outputs and the prescribed
-   operator semantics. Candidate-reported success never constitutes evidence.
-4. Accepted code produces all matched fits across four inner splits through
-   isolated fit and fresh inference workers.
-5. The evaluator scores those outputs without importing candidate code.
-6. Complete paired evidence changes the eligible next action; an informative
-   negative finding and an implementation failure take different paths.
-7. Replay reconstructs the same history without invoking an agent or refitting.
-
-The Windows consumer in `role_dispatch.py` binds the accepted implementation
-and separate global control. Verify the full comparison through independent
-measurement and frozen probe replay before promoting the same path into
-prospective scheduling. Keep family-specific semantic checks.
+The [built-in API path](../RESEARCH_API.md) completed local and global
+brightness training, independent measurement and frozen contrast replay.
+Integrate that path into prospective scheduling. An external coding agent
+still needs a successful submission. Diagnose the shell and file-edit
+failure in `agentcheck04` before another macOS attempt. Keep coding backend
+capability in preflight. A failed implementation and a negative scientific
+result require different outcomes.
 
 ## 2. Complete the scientific policy and operators
 
@@ -48,7 +36,7 @@ follow-ups from the already released `native02` outer scores.
 | S: sampling | Area averaging, identity and round-trip probes | Complete controlled fixed-pitch refits |
 | G: encoder grid | 7/14-pixel shifts, replay, conditional extraction and calibrated overlap evaluation | Integrate actions and finalist selection into isolated prospective searches |
 | N: feature count | Alignment discriminator | Real 384-channel matched expansion and its prerequisite tests |
-| M: placement | Training-calibrated smoothing and conditional placement checks | Full Q10, controls and integrated scheduling |
+| M: placement | Training-calibrated smoothing and conditional placement checks | Integrate the completed Q10 and placement evidence into scheduling |
 | T: tracing | Label-free proposals, per-interval loss stages and conditional tensor orientation for sparse chains | Add the relative F and Q10 trigger alongside the strong-stretch test and replay eligibility |
 | V: ranking | Fixed proposal pool, chain-diverse ordering, suppression, Q5/Q10/Q20 | Integrate paired stage losses into scheduling and replay |
 

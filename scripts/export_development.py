@@ -35,6 +35,28 @@ def export(run_id):
             reports = {p.relative_to(root/'grid-actions').as_posix():json.loads(p.read_text())
                        for p in sorted((root/'grid-actions').glob('*/*/results.json'))}
             save(target/'grid-interventions.json',reports)
+        if (root/'grid-repeat').exists():
+            from nomad_harness.grid_repeat import evaluate, plan_repeat
+            reports = {}
+            for plan in plan_repeat(root, ledger):
+                directory = root/'grid-repeat'/plan['search']/plan['action']
+                result = json.loads((directory/'results.json').read_text())
+                jobs = {r['fold']: r for r in ledger.rows('confirmation')
+                        if r['search']==plan['search'] and r['method']==plan['grid']['parent']}
+                if result['plan']!=plan or evaluate(root, config, plan, result['outputs'], jobs)!=result['results']:
+                    raise ValueError('Changed grid repeat')
+                reports[directory.relative_to(root/'grid-repeat').as_posix()] = result
+            save(target/'grid-repeat.json',reports)
+        if (root/'verification').exists():
+            reports = {}
+            for path in sorted((root/'verification').glob('*/probe/results.json')):
+                baseline = path.parents[1]/'evaluation'/'results.json'
+                probe = json.loads(path.read_text())
+                if probe['baseline'] != sha256(baseline):
+                    raise ValueError('Unmatched verification probe')
+                reports[path.parents[1].name] = dict(evaluation=json.loads(baseline.read_text()),probe=probe)
+            if reports:
+                save(target/'operator-evidence.json',reports)
         if (root/'assessment').exists():
             from nomad_harness.adaptive_assessment import replay
             if not replay(root,ledger)[0]:
@@ -42,6 +64,13 @@ def export(run_id):
             reports = {p.relative_to(root/'assessment').as_posix():json.loads(p.read_text())
                        for p in sorted((root/'assessment').glob('*/*/results.json'))}
             save(target/'assessment-evidence.json',reports)
+        if (root/'smooth-review').exists():
+            from nomad_harness.smooth_review import replay
+            if not replay(root,ledger)[0]:
+                raise ValueError('Incomplete smoothing reviews')
+            reports = {p.relative_to(root/'smooth-review').as_posix():json.loads(p.read_text())
+                       for p in sorted((root/'smooth-review').glob('*/*/*/results.json'))}
+            save(target/'smoothing-reviews.json',reports)
         for phase in ('inner','confirmation','native','adaptive'):
             rows = ledger.rows(phase)
             if not rows or any(row['state']!='committed' for row in rows):

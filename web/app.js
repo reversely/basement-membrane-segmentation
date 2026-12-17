@@ -296,11 +296,29 @@ function renderSmoothing(data){
     for(const [scale,value] of Object.entries(c.scales)){
       const m=value.smoothing.mean;
       const text=x=>x==null?'Unavailable':changeText(x);
+      const effects=Object.entries(value.smoothing.regions);
+      const gained=effects.filter(([,r])=>r.R>0||r.F>0);
+      const unknown=gained.filter(([,r])=>r.Err==null).map(([region])=>region);
+      const review=value.review;
+      const placement=review?.actions.M||value.triggering_regions;
+      let note=placement.length?'Higher paired error after a reach gain in '+placement.join(', ')+'.':
+               !gained.length?'No region improved recovery or faint-site reach.':
+               'No measured rise in paired error where reach improved.';
+      if(unknown.length)note+=' Shared-site error unavailable in '+unknown.join(', ')+'.';
+      if(review?.placement||value.placement)note+=' Placement tested with unchanged search scores.';
       article.append(el('strong',scale+' nm smoothing'),
         el('p','Dice '+text(m.dice)+'\u00a0\u00b7 Precision '+text(m.precision)+'\u00a0\u00b7 Recall '+text(m.recall)),
         el('p','Recovery '+text(m.R)+'\u00a0\u00b7 Faint-site reach '+text(m.F)+'\u00a0\u00b7 Route preference '+text(m.P)),
-        el('p',value.placement?'Placement tested\u00a0\u00b7 '+value.triggering_regions.join(', ')+' triggered the test. Search metrics unchanged.':
-          'Placement test not triggered. '+value.triggering_regions.length+' of 4 regions met both conditions. At least 2 are required.'));
+        el('p',note));
+      if(review){
+        const q=review.mean;
+        article.append(el('p','Retrieval · 5 slots '+text(q.Q5)+' · 10 slots '+text(q.Q10)+' · 20 slots '+text(q.Q20)));
+        const affected=Object.entries(review.regions).filter(([,info])=>info.retrieval_loss||info.faint_gain_without_retrieval);
+        for(const [region,info] of affected){
+          article.append(el('p',region+' · '+(info.retrieval_loss?'Fewer targets retrieved':'No increase in retrieval')+
+            (info.stages.first?' · First net loss at '+info.stages.first:'. No stage lost more targets than it gained.')));
+        }
+      }
     }
     results.append(article)
   }

@@ -192,6 +192,14 @@ def read_run(study_id):
         comparisons = []
         for path in sorted((root/'smoothing').glob('*/*/comparison.json'), key=lambda p: p.stat().st_mtime_ns):
             result = json.loads(path.read_text())
+            for scale,entry in result['scales'].items():
+                review = root/'smooth-review'/result['search']/result['parent']/scale/'results.json'
+                if review.is_file():
+                    checked = json.loads(review.read_text())
+                    if (checked['search']!=result['search'] or checked['parent']!=result['parent']
+                            or checked['scale']!=scale or set(checked['fields'])!=set(result['fields'])):
+                        raise ValueError('Mismatched smoothing review')
+                    entry['review'] = checked['summary']
             comparisons.append({k: result[k] for k in ('search', 'parent', 'scales', 'wall_seconds')})
         interventions,maps = map_results(root) if manifest.get('scope')=='development' else ([],[])
         return {'comparisons': comparisons, 'operations':operations(root), 'trials':development_trials(root),

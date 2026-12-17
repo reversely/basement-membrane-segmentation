@@ -1,0 +1,1554 @@
+{
+  "T28/overlap": {
+    "outputs": {
+      "T01": {
+        "cpu_seconds": 18.390625,
+        "fields": {
+          "T05": {
+            "artifact": "d7e0fe2664b87bbf5b62fe60eb0e20d5dc67e66f5c660b8b40bd13ed832b1739",
+            "cpu_seconds": 2.109375,
+            "dtype": "float32",
+            "features": [
+              "5ab9a4cc8018ea2b042cef377d0c955a48413ebbb1978ab2a3825e8ef0d4f017"
+            ],
+            "score_bytes": "c4d89f1e2d9390b7f277ba1dd2cbba85056ac971f0da69c58d885364d1db09db",
+            "seconds": 2.1214538000058383,
+            "shape": [
+              2048,
+              2048
+            ]
+          },
+          "T11": {
+            "artifact": "028d672553b563c162ea75c3e0b42d6618634e548adf5c6babe0895c9f97bf3c",
+            "cpu_seconds": 1.875,
+            "dtype": "float32",
+            "features": [
+              "a9d806f2ddc4e8d5456d25550eb4ec890b13a61f245a64f99593ad25606702ad"
+            ],
+            "score_bytes": "73b45b78f7fb2ef8d7993b0600f3f996a790bcc818c228830750417ccba41f05",
+            "seconds": 1.9106522999936715,
+            "shape": [
+              2048,
+              2048
+            ]
+          },
+          "T17": {
+            "artifact": "319d010732c86f56a3f4eeb43bbc47667044052ebdd5e1560aed91160ba72407",
+            "cpu_seconds": 1.890625,
+            "dtype": "float32",
+            "features": [
+              "dc565372af9cb9f5f107d2186c2e3d5084f30e7e507e3ce3645d32f6fd89738e"
+            ],
+            "score_bytes": "9e425186735d8d84f8dcc9b26a8bcb72c9e21eef9922e1f3c2994cbcc53cfbe1",
+            "seconds": 1.8995817999821156,
+            "shape": [
+              2048,
+              2048
+            ]
+          }
+        },
+        "fold": "T01",
+        "original_threshold": 2.9807701110839844,
+        "plan": {
+          "action": "overlap",
+          "arms": {
+            "W": {
+              "T01": {
+                "coordinates": "e8d12df23605e1043bde7606498b07de63eaebc7a3aa66cc8530b300ddd80c1c",
+                "dice": 0.052130214732971754,
+                "head": "844af6f52b6d464ae82854a130e715432d5f5986f8856613e8d5b53ad6dcd00f",
+                "parent": "17e941d71efcaf5b52f23676a97e182121808e99ff828f2b72d5c6fadd257040"
+              },
+              "T24": {
+                "coordinates": "3c7436d271c1f3feda3dd2dd5b512b0014973347b8b6ddd9f64150451d529f2d",
+                "dice": 0.3002439717260164,
+                "head": "b9af31f959f406d2c0894103305ba7ed58ee5085160c23627934e5c5b2a1c77a",
+                "parent": "fed99fa27b9a600a046dfb774688d64936500d9fe61dcaad42b10b867cec416f"
+              },
+              "T32": {
+                "coordinates": "57ace20a3244568e09fd70762b6040352ea56dc86d2c8015cffc966eadf424a9",
+                "dice": 0.08446106860953309,
+                "head": "27379631608b89cc1e7f5e9d923a9785619fc039fe60fb01f7d3341dced96cdc",
+                "parent": "80e9c6d2f71e636b529efce4686a56a74e86ef25ddf51759f5cd67b1271ee2d9"
+              },
+              "T40": {
+                "coordinates": "3f9095e0f04eaacf25df2f9e1487402e8b2e1eb1891b59cec38268cf3d92ba38",
+                "dice": 0.23618016080777626,
+                "head": "fe800c37c08c6f78bdfec8a413ade81ae3898abc62aa358c3de05abbe1a715ee",
+                "parent": "a71ba64c49635d67cd75aa2477c75ddb3dc973f0c9605b4e32b5076c08a32825"
+              }
+            },
+            "W+E": {
+              "T01": {
+                "coordinates": "e8d12df23605e1043bde7606498b07de63eaebc7a3aa66cc8530b300ddd80c1c",
+                "dice": 0.2698021320800895,
+                "head": "f250c2c41e554d76e41f26aa86e0cb5090511f566e49feddebe2a09aa734d0cb",
+                "parent": "1a0e623a99b4db8cd2fa7167f5fb25b74aca63c53c0fb73eee724effcca7d4dc"
+              },
+              "T24": {
+                "coordinates": "3c7436d271c1f3feda3dd2dd5b512b0014973347b8b6ddd9f64150451d529f2d",
+                "dice": 0.5382048955382436,
+                "head": "13e0314d26814a6d5209df5dbba42201cdb3ef9350084a33a20fd5321edebf93",
+                "parent": "c08a44a44edd90b009c13e2530420a98e3b89850e97aa315bbd3f660b944e3e2"
+              },
+              "T32": {
+                "coordinates": "57ace20a3244568e09fd70762b6040352ea56dc86d2c8015cffc966eadf424a9",
+                "dice": 0.2751876422089264,
+                "head": "51e55fca9b19fb49649e8e0ee64233ae655bd6c138d04822be9d7c5fd566f8c1",
+                "parent": "aa1f2f40fb7c8a6b3a8114daad27b476b4e11aeee7701a0c0357041329618d2b"
+              },
+              "T40": {
+                "coordinates": "3f9095e0f04eaacf25df2f9e1487402e8b2e1eb1891b59cec38268cf3d92ba38",
+                "dice": 0.3986319034378652,
+                "head": "ea0bb31fb070471dba0029a8895fd34082a31a515eede0fcce04d4b558251d95",
+                "parent": "92de48f88346674ff2f57a3a6ca9299b0607f34d72a80bb6537dc9cd819557ab"
+              }
+            }
+          },
+          "confirmation": "568363c26546dd03e7ef16f2caeb41b09ed0af30aaab24bd3b0dbbbb9e98b5eb",
+          "first": 0.02074010118239679,
+          "grid": {
+            "calibration": "Recalibrate on the three training groups in each split.",
+            "comparators": [
+              "W+E",
+              "W"
+            ],
+            "folds": {
+              "T01": [
+                "T05",
+                "T11",
+                "T17"
+              ],
+              "T24": [
+                "T26"
+              ],
+              "T32": [
+                "T38",
+                "T39"
+              ],
+              "T40": [
+                "T44",
+                "T46"
+              ]
+            },
+            "hypotheses": {
+              "average": "Averaging the aligned half-token map improves interior route preference.",
+              "overlap": "Overlapping cores improve route preference near the original seams."
+            },
+            "offset": 7,
+            "parent": "W+E",
+            "parent_heads": {
+              "T01": "cf6ec9a62db5beb99ba7893c54d9d9004f2ab11d146fdc348196654162790c67",
+              "T24": "cef2ede03b0f81bf5ca953a7f7e8e29174f577950beb1439505083c5a6c885eb",
+              "T32": "2571fe68f32b032c63b01bed62b5059d23bd3630cbd159e2c26ddb073d970a85",
+              "T40": "7bbc2abc3738400fd8f4b6f45dd519baa6835d038994634a7691ddacbf36b103"
+            },
+            "partition": "6d30566b82d5949646f49176b48fb2b036107eedd27df42421d306727e0381ef",
+            "preparation": "7bdb08afd40f5bd11034a1a10b92bf492255cedc5d02d38761bb3cbe2937f575",
+            "projection": "46992fa4061ad37dce6a2ff10ccbb920a29d606197b3162c1831de6fa01f96b4",
+            "questions": {
+              "overlap": [
+                "T32"
+              ]
+            },
+            "search": "T28",
+            "source": "09b4a07a6a29951ff4100137c7b2d74de0eab9e1ca4e5180bf3d37b4ddc4155a",
+            "stride": 112
+          },
+          "implementation": "e14b3039ce2fe0dafbee20f8ddf22f740fee8783e8ceeab73b4639128c54fb67",
+          "offset": 10000,
+          "original": "58c4735d79025311fd38ae8a8bd07119463ef2a9cf4549a1d164dd5f7b12e4f9",
+          "prediction": "Mean paired Dice stays positive versus the original grid on the second draw.",
+          "search": "T28"
+        },
+        "seconds": 18.760989899979904,
+        "threshold": 3.002553939819336,
+        "training": {
+          "T26": {
+            "cpu_seconds": 1.90625,
+            "dtype": "float32",
+            "features": [
+              "e786bb93cc4a2fe8ef39220e919ee8b9d24a7d2d435ffc59d7fcb433a7c6efe2"
+            ],
+            "score_bytes": "b8602f1a7f7aa13d19e16355b057295862e194b2e08b863afb52839e597a56d1",
+            "seconds": 1.9423167000059038,
+            "shape": [
+              2048,
+              2048
+            ]
+          },
+          "T38": {
+            "cpu_seconds": 1.921875,
+            "dtype": "float32",
+            "features": [
+              "f16db2897907d953628c82133740b1414c6731bd069b9ab85dd615e2d0cdea95"
+            ],
+            "score_bytes": "e4b085e264b8b61731677a42464bd47a78f1a49052a15a6fb0d984b60cea1d35",
+            "seconds": 1.9714730000123382,
+            "shape": [
+              2048,
+              2048
+            ]
+          },
+          "T39": {
+            "cpu_seconds": 1.859375,
+            "dtype": "float32",
+            "features": [
+              "d8ae1cf8903b51e4d9c446459b6911a61a84a5f195ee6db34f4a8d366840eebb"
+            ],
+            "score_bytes": "c29eb80c7e392adfecdd87af5997dbd198d8f3660bfdae7d52b53debcaa2ea4e",
+            "seconds": 1.8869870000053197,
+            "shape": [
+              2048,
+              2048
+            ]
+          },
+          "T44": {
+            "cpu_seconds": 1.84375,
+            "dtype": "float32",
+            "features": [
+              "fccef6208e75a881ef72f635044c84621c2d60b361ecbaba831a495244f83367"
+            ],
+            "score_bytes": "90733416b06533d8ac87dbc77ae22ec5cb34a0409870625907a980f67ae8efad",
+            "seconds": 1.8727867000270635,
+            "shape": [
+              2048,
+              2048
+            ]
+          },
+          "T46": {
+            "cpu_seconds": 1.796875,
+            "dtype": "float32",
+            "features": [
+              "4e71ee621cea29ae8ec59b26861aa3be03a918f94c7439860a0dc15ec5f3891b"
+            ],
+            "score_bytes": "5376f7b0fa4f168c1ad15d051de3c43806d821a658f719c963029614930e5d3a",
+            "seconds": 1.8820467999903485,
+            "shape": [
+              2048,
+              2048
+            ]
+          }
+        }
+      },
+      "T24": {
+        "cpu_seconds": 18.609375,
+        "fields": {
+          "T26": {
+            "artifact": "fb43830fea7f12b00781b9844d41e89618d7bc9c0812ead7859640bd409b74d9",
+            "cpu_seconds": 1.78125,
+            "dtype": "float32",
+            "features": [
+              "e786bb93cc4a2fe8ef39220e919ee8b9d24a7d2d435ffc59d7fcb433a7c6efe2"
+            ],
+            "score_bytes": "032457094037054ff5a02ea9a751b15b5fbd56ebfdf28abf1e9ee776ead3a89f",
+            "seconds": 1.7969549000263214,
+            "shape": [
+              2048,
+              2048
+            ]
+          }
+        },
+        "fold": "T24",
+        "original_threshold": 2.9253244400024414,
+        "plan": {
+          "action": "overlap",
+          "arms": {
+            "W": {
+              "T01": {
+                "coordinates": "e8d12df23605e1043bde7606498b07de63eaebc7a3aa66cc8530b300ddd80c1c",
+                "dice": 0.052130214732971754,
+                "head": "844af6f52b6d464ae82854a130e715432d5f5986f8856613e8d5b53ad6dcd00f",
+                "parent": "17e941d71efcaf5b52f23676a97e182121808e99ff828f2b72d5c6fadd257040"
+              },
+              "T24": {
+                "coordinates": "3c7436d271c1f3feda3dd2dd5b512b0014973347b8b6ddd9f64150451d529f2d",
+                "dice": 0.3002439717260164,
+                "head": "b9af31f959f406d2c0894103305ba7ed58ee5085160c23627934e5c5b2a1c77a",
+                "parent": "fed99fa27b9a600a046dfb774688d64936500d9fe61dcaad42b10b867cec416f"
+              },
+              "T32": {
+                "coordinates": "57ace20a3244568e09fd70762b6040352ea56dc86d2c8015cffc966eadf424a9",
+                "dice": 0.08446106860953309,
+                "head": "27379631608b89cc1e7f5e9d923a9785619fc039fe60fb01f7d3341dced96cdc",
+                "parent": "80e9c6d2f71e636b529efce4686a56a74e86ef25ddf51759f5cd67b1271ee2d9"
+              },
+              "T40": {
+                "coordinates": "3f9095e0f04eaacf25df2f9e1487402e8b2e1eb1891b59cec38268cf3d92ba38",
+                "dice": 0.23618016080777626,
+                "head": "fe800c37c08c6f78bdfec8a413ade81ae3898abc62aa358c3de05abbe1a715ee",
+                "parent": "a71ba64c49635d67cd75aa2477c75ddb3dc973f0c9605b4e32b5076c08a32825"
+              }
+            },
+            "W+E": {
+              "T01": {
+                "coordinates": "e8d12df23605e1043bde7606498b07de63eaebc7a3aa66cc8530b300ddd80c1c",
+                "dice": 0.2698021320800895,
+                "head": "f250c2c41e554d76e41f26aa86e0cb5090511f566e49feddebe2a09aa734d0cb",
+                "parent": "1a0e623a99b4db8cd2fa7167f5fb25b74aca63c53c0fb73eee724effcca7d4dc"
+              },
+              "T24": {
+                "coordinates": "3c7436d271c1f3feda3dd2dd5b512b0014973347b8b6ddd9f64150451d529f2d",
+                "dice": 0.5382048955382436,
+                "head": "13e0314d26814a6d5209df5dbba42201cdb3ef9350084a33a20fd5321edebf93",
+                "parent": "c08a44a44edd90b009c13e2530420a98e3b89850e97aa315bbd3f660b944e3e2"
+              },
+              "T32": {
+                "coordinates": "57ace20a3244568e09fd70762b6040352ea56dc86d2c8015cffc966eadf424a9",
+                "dice": 0.2751876422089264,
+                "head": "51e55fca9b19fb49649e8e0ee64233ae655bd6c138d04822be9d7c5fd566f8c1",
+                "parent": "aa1f2f40fb7c8a6b3a8114daad27b476b4e11aeee7701a0c0357041329618d2b"
+              },
+              "T40": {
+                "coordinates": "3f9095e0f04eaacf25df2f9e1487402e8b2e1eb1891b59cec38268cf3d92ba38",
+                "dice": 0.3986319034378652,
+                "head": "ea0bb31fb070471dba0029a8895fd34082a31a515eede0fcce04d4b558251d95",
+                "parent": "92de48f88346674ff2f57a3a6ca9299b0607f34d72a80bb6537dc9cd819557ab"
+              }
+            }
+          },
+          "confirmation": "568363c26546dd03e7ef16f2caeb41b09ed0af30aaab24bd3b0dbbbb9e98b5eb",
+          "first": 0.02074010118239679,
+          "grid": {
+            "calibration": "Recalibrate on the three training groups in each split.",
+            "comparators": [
+              "W+E",
+              "W"
+            ],
+            "folds": {
+              "T01": [
+                "T05",
+                "T11",
+                "T17"
+              ],
+              "T24": [
+                "T26"
+              ],
+              "T32": [
+                "T38",
+                "T39"
+              ],
+              "T40": [
+                "T44",
+                "T46"
+              ]
+            },
+            "hypotheses": {
+              "average": "Averaging the aligned half-token map improves interior route preference.",
+              "overlap": "Overlapping cores improve route preference near the original seams."
+            },
+            "offset": 7,
+            "parent": "W+E",
+            "parent_heads": {
+              "T01": "cf6ec9a62db5beb99ba7893c54d9d9004f2ab11d146fdc348196654162790c67",
+              "T24": "cef2ede03b0f81bf5ca953a7f7e8e29174f577950beb1439505083c5a6c885eb",
+              "T32": "2571fe68f32b032c63b01bed62b5059d23bd3630cbd159e2c26ddb073d970a85",
+              "T40": "7bbc2abc3738400fd8f4b6f45dd519baa6835d038994634a7691ddacbf36b103"
+            },
+            "partition": "6d30566b82d5949646f49176b48fb2b036107eedd27df42421d306727e0381ef",
+            "preparation": "7bdb08afd40f5bd11034a1a10b92bf492255cedc5d02d38761bb3cbe2937f575",
+            "projection": "46992fa4061ad37dce6a2ff10ccbb920a29d606197b3162c1831de6fa01f96b4",
+            "questions": {
+              "overlap": [
+                "T32"
+              ]
+            },
+            "search": "T28",
+            "source": "09b4a07a6a29951ff4100137c7b2d74de0eab9e1ca4e5180bf3d37b4ddc4155a",
+            "stride": 112
+          },
+          "implementation": "e14b3039ce2fe0dafbee20f8ddf22f740fee8783e8ceeab73b4639128c54fb67",
+          "offset": 10000,
+          "original": "58c4735d79025311fd38ae8a8bd07119463ef2a9cf4549a1d164dd5f7b12e4f9",
+          "prediction": "Mean paired Dice stays positive versus the original grid on the second draw.",
+          "search": "T28"
+        },
+        "seconds": 18.77257340005599,
+        "threshold": 3.2214059829711914,
+        "training": {
+          "T05": {
+            "cpu_seconds": 1.84375,
+            "dtype": "float32",
+            "features": [
+              "5ab9a4cc8018ea2b042cef377d0c955a48413ebbb1978ab2a3825e8ef0d4f017"
+            ],
+            "score_bytes": "c4479da311394c5eada86b528fb7427cf6f71301bd172403b3e39144824f29d1",
+            "seconds": 1.883532099891454,
+            "shape": [
+              2048,
+              2048
+            ]
+          },
+          "T11": {
+            "cpu_seconds": 1.921875,
+            "dtype": "float32",
+            "features": [
+              "a9d806f2ddc4e8d5456d25550eb4ec890b13a61f245a64f99593ad25606702ad"
+            ],
+            "score_bytes": "8bb62a81e2a22b65bb820508dd9e66c1e2132853ebcb0973e0b73f1e708a5d10",
+            "seconds": 1.9210676999064162,
+            "shape": [
+              2048,
+              2048
+            ]
+          },
+          "T17": {
+            "cpu_seconds": 1.90625,
+            "dtype": "float32",
+            "features": [
+              "dc565372af9cb9f5f107d2186c2e3d5084f30e7e507e3ce3645d32f6fd89738e"
+            ],
+            "score_bytes": "4f4cd7371053fbee33052072e32916f1a016bcb22772bab91c0d810e3553747f",
+            "seconds": 1.9266712999669835,
+            "shape": [
+              2048,
+              2048
+            ]
+          },
+          "T38": {
+            "cpu_seconds": 1.890625,
+            "dtype": "float32",
+            "features": [
+              "f16db2897907d953628c82133740b1414c6731bd069b9ab85dd615e2d0cdea95"
+            ],
+            "score_bytes": "625693043ad8edaccce60e37e2ca625cbe05eef9c2d4fed2a6251debe94cf5c0",
+            "seconds": 1.8786109000211582,
+            "shape": [
+              2048,
+              2048
+            ]
+          },
+          "T39": {
+            "cpu_seconds": 1.8125,
+            "dtype": "float32",
+            "features": [
+              "d8ae1cf8903b51e4d9c446459b6911a61a84a5f195ee6db34f4a8d366840eebb"
+            ],
+            "score_bytes": "cefda680251b51984baaedc4f374ec40774bdc3ed7684490bc67332bb4b42e23",
+            "seconds": 1.870741199934855,
+            "shape": [
+              2048,
+              2048
+            ]
+          },
+          "T44": {
+            "cpu_seconds": 1.828125,
+            "dtype": "float32",
+            "features": [
+              "fccef6208e75a881ef72f635044c84621c2d60b361ecbaba831a495244f83367"
+            ],
+            "score_bytes": "349a4dc77f5db90704c8a5e72f3cc808bdee4b09380eb688992c59b97608fac4",
+            "seconds": 1.824234600062482,
+            "shape": [
+              2048,
+              2048
+            ]
+          },
+          "T46": {
+            "cpu_seconds": 1.796875,
+            "dtype": "float32",
+            "features": [
+              "4e71ee621cea29ae8ec59b26861aa3be03a918f94c7439860a0dc15ec5f3891b"
+            ],
+            "score_bytes": "ba08cf2157ac1550345a04ee557e9700aeabf500653cb81585eaab2e3f1ca694",
+            "seconds": 1.7875249000499025,
+            "shape": [
+              2048,
+              2048
+            ]
+          }
+        }
+      },
+      "T32": {
+        "cpu_seconds": 17.265625,
+        "fields": {
+          "T38": {
+            "artifact": "da88e1a78ab968ccb0254c47a2cd243ef0beb0ee569e03b8d7e780a78388b7b2",
+            "cpu_seconds": 1.78125,
+            "dtype": "float32",
+            "features": [
+              "f16db2897907d953628c82133740b1414c6731bd069b9ab85dd615e2d0cdea95"
+            ],
+            "score_bytes": "9fb25d792ad93ae7321ee33bb6e4d0277ca2fa8553b41defef01169382467c4b",
+            "seconds": 1.7799564000451937,
+            "shape": [
+              2048,
+              2048
+            ]
+          },
+          "T39": {
+            "artifact": "fe3a7c6886d728b43faedc7e8b38a26f20b5a22ecb4cc94753fdffa0eba2a84d",
+            "cpu_seconds": 1.796875,
+            "dtype": "float32",
+            "features": [
+              "d8ae1cf8903b51e4d9c446459b6911a61a84a5f195ee6db34f4a8d366840eebb"
+            ],
+            "score_bytes": "a4cc925b5de0fa8814c5aaf76708ed72608a22926a491fbaa8bee80635ccea1d",
+            "seconds": 1.8169544000411406,
+            "shape": [
+              2048,
+              2048
+            ]
+          }
+        },
+        "fold": "T32",
+        "original_threshold": 2.8054847717285156,
+        "plan": {
+          "action": "overlap",
+          "arms": {
+            "W": {
+              "T01": {
+                "coordinates": "e8d12df23605e1043bde7606498b07de63eaebc7a3aa66cc8530b300ddd80c1c",
+                "dice": 0.052130214732971754,
+                "head": "844af6f52b6d464ae82854a130e715432d5f5986f8856613e8d5b53ad6dcd00f",
+                "parent": "17e941d71efcaf5b52f23676a97e182121808e99ff828f2b72d5c6fadd257040"
+              },
+              "T24": {
+                "coordinates": "3c7436d271c1f3feda3dd2dd5b512b0014973347b8b6ddd9f64150451d529f2d",
+                "dice": 0.3002439717260164,
+                "head": "b9af31f959f406d2c0894103305ba7ed58ee5085160c23627934e5c5b2a1c77a",
+                "parent": "fed99fa27b9a600a046dfb774688d64936500d9fe61dcaad42b10b867cec416f"
+              },
+              "T32": {
+                "coordinates": "57ace20a3244568e09fd70762b6040352ea56dc86d2c8015cffc966eadf424a9",
+                "dice": 0.08446106860953309,
+                "head": "27379631608b89cc1e7f5e9d923a9785619fc039fe60fb01f7d3341dced96cdc",
+                "parent": "80e9c6d2f71e636b529efce4686a56a74e86ef25ddf51759f5cd67b1271ee2d9"
+              },
+              "T40": {
+                "coordinates": "3f9095e0f04eaacf25df2f9e1487402e8b2e1eb1891b59cec38268cf3d92ba38",
+                "dice": 0.23618016080777626,
+                "head": "fe800c37c08c6f78bdfec8a413ade81ae3898abc62aa358c3de05abbe1a715ee",
+                "parent": "a71ba64c49635d67cd75aa2477c75ddb3dc973f0c9605b4e32b5076c08a32825"
+              }
+            },
+            "W+E": {
+              "T01": {
+                "coordinates": "e8d12df23605e1043bde7606498b07de63eaebc7a3aa66cc8530b300ddd80c1c",
+                "dice": 0.2698021320800895,
+                "head": "f250c2c41e554d76e41f26aa86e0cb5090511f566e49feddebe2a09aa734d0cb",
+                "parent": "1a0e623a99b4db8cd2fa7167f5fb25b74aca63c53c0fb73eee724effcca7d4dc"
+              },
+              "T24": {
+                "coordinates": "3c7436d271c1f3feda3dd2dd5b512b0014973347b8b6ddd9f64150451d529f2d",
+                "dice": 0.5382048955382436,
+                "head": "13e0314d26814a6d5209df5dbba42201cdb3ef9350084a33a20fd5321edebf93",
+                "parent": "c08a44a44edd90b009c13e2530420a98e3b89850e97aa315bbd3f660b944e3e2"
+              },
+              "T32": {
+                "coordinates": "57ace20a3244568e09fd70762b6040352ea56dc86d2c8015cffc966eadf424a9",
+                "dice": 0.2751876422089264,
+                "head": "51e55fca9b19fb49649e8e0ee64233ae655bd6c138d04822be9d7c5fd566f8c1",
+                "parent": "aa1f2f40fb7c8a6b3a8114daad27b476b4e11aeee7701a0c0357041329618d2b"
+              },
+              "T40": {
+                "coordinates": "3f9095e0f04eaacf25df2f9e1487402e8b2e1eb1891b59cec38268cf3d92ba38",
+                "dice": 0.3986319034378652,
+                "head": "ea0bb31fb070471dba0029a8895fd34082a31a515eede0fcce04d4b558251d95",
+                "parent": "92de48f88346674ff2f57a3a6ca9299b0607f34d72a80bb6537dc9cd819557ab"
+              }
+            }
+          },
+          "confirmation": "568363c26546dd03e7ef16f2caeb41b09ed0af30aaab24bd3b0dbbbb9e98b5eb",
+          "first": 0.02074010118239679,
+          "grid": {
+            "calibration": "Recalibrate on the three training groups in each split.",
+            "comparators": [
+              "W+E",
+              "W"
+            ],
+            "folds": {
+              "T01": [
+                "T05",
+                "T11",
+                "T17"
+              ],
+              "T24": [
+                "T26"
+              ],
+              "T32": [
+                "T38",
+                "T39"
+              ],
+              "T40": [
+                "T44",
+                "T46"
+              ]
+            },
+            "hypotheses": {
+              "average": "Averaging the aligned half-token map improves interior route preference.",
+              "overlap": "Overlapping cores improve route preference near the original seams."
+            },
+            "offset": 7,
+            "parent": "W+E",
+            "parent_heads": {
+              "T01": "cf6ec9a62db5beb99ba7893c54d9d9004f2ab11d146fdc348196654162790c67",
+              "T24": "cef2ede03b0f81bf5ca953a7f7e8e29174f577950beb1439505083c5a6c885eb",
+              "T32": "2571fe68f32b032c63b01bed62b5059d23bd3630cbd159e2c26ddb073d970a85",
+              "T40": "7bbc2abc3738400fd8f4b6f45dd519baa6835d038994634a7691ddacbf36b103"
+            },
+            "partition": "6d30566b82d5949646f49176b48fb2b036107eedd27df42421d306727e0381ef",
+            "preparation": "7bdb08afd40f5bd11034a1a10b92bf492255cedc5d02d38761bb3cbe2937f575",
+            "projection": "46992fa4061ad37dce6a2ff10ccbb920a29d606197b3162c1831de6fa01f96b4",
+            "questions": {
+              "overlap": [
+                "T32"
+              ]
+            },
+            "search": "T28",
+            "source": "09b4a07a6a29951ff4100137c7b2d74de0eab9e1ca4e5180bf3d37b4ddc4155a",
+            "stride": 112
+          },
+          "implementation": "e14b3039ce2fe0dafbee20f8ddf22f740fee8783e8ceeab73b4639128c54fb67",
+          "offset": 10000,
+          "original": "58c4735d79025311fd38ae8a8bd07119463ef2a9cf4549a1d164dd5f7b12e4f9",
+          "prediction": "Mean paired Dice stays positive versus the original grid on the second draw.",
+          "search": "T28"
+        },
+        "seconds": 17.7598325998988,
+        "threshold": 2.7523136138916016,
+        "training": {
+          "T05": {
+            "cpu_seconds": 1.75,
+            "dtype": "float32",
+            "features": [
+              "5ab9a4cc8018ea2b042cef377d0c955a48413ebbb1978ab2a3825e8ef0d4f017"
+            ],
+            "score_bytes": "eafcb36b36c51361c6f87a082ff839253bf82345f8777d0b255700f12fd4970e",
+            "seconds": 1.7811962000560015,
+            "shape": [
+              2048,
+              2048
+            ]
+          },
+          "T11": {
+            "cpu_seconds": 1.75,
+            "dtype": "float32",
+            "features": [
+              "a9d806f2ddc4e8d5456d25550eb4ec890b13a61f245a64f99593ad25606702ad"
+            ],
+            "score_bytes": "3e978fe9c87a9b456d391d686590d1f7b8b1230930e036631df8dfe6dfcbad90",
+            "seconds": 1.7688847000245005,
+            "shape": [
+              2048,
+              2048
+            ]
+          },
+          "T17": {
+            "cpu_seconds": 1.671875,
+            "dtype": "float32",
+            "features": [
+              "dc565372af9cb9f5f107d2186c2e3d5084f30e7e507e3ce3645d32f6fd89738e"
+            ],
+            "score_bytes": "3acef83359005a665ddeb5425323fedb36a290e2fe7eec728161f187aae155f7",
+            "seconds": 1.7924331999383867,
+            "shape": [
+              2048,
+              2048
+            ]
+          },
+          "T26": {
+            "cpu_seconds": 1.703125,
+            "dtype": "float32",
+            "features": [
+              "e786bb93cc4a2fe8ef39220e919ee8b9d24a7d2d435ffc59d7fcb433a7c6efe2"
+            ],
+            "score_bytes": "59c1954edb0cbd40ff2b267ca6953ce89b2b104c226912e1ec5d6fd2f5513f06",
+            "seconds": 1.7551844000117853,
+            "shape": [
+              2048,
+              2048
+            ]
+          },
+          "T44": {
+            "cpu_seconds": 1.734375,
+            "dtype": "float32",
+            "features": [
+              "fccef6208e75a881ef72f635044c84621c2d60b361ecbaba831a495244f83367"
+            ],
+            "score_bytes": "3f45e439d8298736ca27d1917725f00008f5bb03a960328a0b8426e7a6bc0eb8",
+            "seconds": 1.8302357000065967,
+            "shape": [
+              2048,
+              2048
+            ]
+          },
+          "T46": {
+            "cpu_seconds": 1.75,
+            "dtype": "float32",
+            "features": [
+              "4e71ee621cea29ae8ec59b26861aa3be03a918f94c7439860a0dc15ec5f3891b"
+            ],
+            "score_bytes": "d8c23fabeb0ce02214a5490d32f771942cc7d801b2c70e603f13640c9a1988d8",
+            "seconds": 1.8341058999067172,
+            "shape": [
+              2048,
+              2048
+            ]
+          }
+        }
+      },
+      "T40": {
+        "cpu_seconds": 18.109375,
+        "fields": {
+          "T44": {
+            "artifact": "62ec781dec12107f4c923c61ac111d557794cc87d1861815650cce69ba62b7e9",
+            "cpu_seconds": 1.84375,
+            "dtype": "float32",
+            "features": [
+              "fccef6208e75a881ef72f635044c84621c2d60b361ecbaba831a495244f83367"
+            ],
+            "score_bytes": "97366050734c8be3e4228b884ef973761621109a162e5dd0786473dce293fa4d",
+            "seconds": 1.8674280000850558,
+            "shape": [
+              2048,
+              2048
+            ]
+          },
+          "T46": {
+            "artifact": "1d3567f9bbcbe939ca767d398323dc0272ec9e2205c03c69d26b1fdc4cb73cb3",
+            "cpu_seconds": 2.0,
+            "dtype": "float32",
+            "features": [
+              "4e71ee621cea29ae8ec59b26861aa3be03a918f94c7439860a0dc15ec5f3891b"
+            ],
+            "score_bytes": "3cd77701b18e9e01eb81636f513a59a1eb5f3cd1b6f00db2b5f21679c2611ff7",
+            "seconds": 2.024291699985042,
+            "shape": [
+              2048,
+              2048
+            ]
+          }
+        },
+        "fold": "T40",
+        "original_threshold": 3.094083786010742,
+        "plan": {
+          "action": "overlap",
+          "arms": {
+            "W": {
+              "T01": {
+                "coordinates": "e8d12df23605e1043bde7606498b07de63eaebc7a3aa66cc8530b300ddd80c1c",
+                "dice": 0.052130214732971754,
+                "head": "844af6f52b6d464ae82854a130e715432d5f5986f8856613e8d5b53ad6dcd00f",
+                "parent": "17e941d71efcaf5b52f23676a97e182121808e99ff828f2b72d5c6fadd257040"
+              },
+              "T24": {
+                "coordinates": "3c7436d271c1f3feda3dd2dd5b512b0014973347b8b6ddd9f64150451d529f2d",
+                "dice": 0.3002439717260164,
+                "head": "b9af31f959f406d2c0894103305ba7ed58ee5085160c23627934e5c5b2a1c77a",
+                "parent": "fed99fa27b9a600a046dfb774688d64936500d9fe61dcaad42b10b867cec416f"
+              },
+              "T32": {
+                "coordinates": "57ace20a3244568e09fd70762b6040352ea56dc86d2c8015cffc966eadf424a9",
+                "dice": 0.08446106860953309,
+                "head": "27379631608b89cc1e7f5e9d923a9785619fc039fe60fb01f7d3341dced96cdc",
+                "parent": "80e9c6d2f71e636b529efce4686a56a74e86ef25ddf51759f5cd67b1271ee2d9"
+              },
+              "T40": {
+                "coordinates": "3f9095e0f04eaacf25df2f9e1487402e8b2e1eb1891b59cec38268cf3d92ba38",
+                "dice": 0.23618016080777626,
+                "head": "fe800c37c08c6f78bdfec8a413ade81ae3898abc62aa358c3de05abbe1a715ee",
+                "parent": "a71ba64c49635d67cd75aa2477c75ddb3dc973f0c9605b4e32b5076c08a32825"
+              }
+            },
+            "W+E": {
+              "T01": {
+                "coordinates": "e8d12df23605e1043bde7606498b07de63eaebc7a3aa66cc8530b300ddd80c1c",
+                "dice": 0.2698021320800895,
+                "head": "f250c2c41e554d76e41f26aa86e0cb5090511f566e49feddebe2a09aa734d0cb",
+                "parent": "1a0e623a99b4db8cd2fa7167f5fb25b74aca63c53c0fb73eee724effcca7d4dc"
+              },
+              "T24": {
+                "coordinates": "3c7436d271c1f3feda3dd2dd5b512b0014973347b8b6ddd9f64150451d529f2d",
+                "dice": 0.5382048955382436,
+                "head": "13e0314d26814a6d5209df5dbba42201cdb3ef9350084a33a20fd5321edebf93",
+                "parent": "c08a44a44edd90b009c13e2530420a98e3b89850e97aa315bbd3f660b944e3e2"
+              },
+              "T32": {
+                "coordinates": "57ace20a3244568e09fd70762b6040352ea56dc86d2c8015cffc966eadf424a9",
+                "dice": 0.2751876422089264,
+                "head": "51e55fca9b19fb49649e8e0ee64233ae655bd6c138d04822be9d7c5fd566f8c1",
+                "parent": "aa1f2f40fb7c8a6b3a8114daad27b476b4e11aeee7701a0c0357041329618d2b"
+              },
+              "T40": {
+                "coordinates": "3f9095e0f04eaacf25df2f9e1487402e8b2e1eb1891b59cec38268cf3d92ba38",
+                "dice": 0.3986319034378652,
+                "head": "ea0bb31fb070471dba0029a8895fd34082a31a515eede0fcce04d4b558251d95",
+                "parent": "92de48f88346674ff2f57a3a6ca9299b0607f34d72a80bb6537dc9cd819557ab"
+              }
+            }
+          },
+          "confirmation": "568363c26546dd03e7ef16f2caeb41b09ed0af30aaab24bd3b0dbbbb9e98b5eb",
+          "first": 0.02074010118239679,
+          "grid": {
+            "calibration": "Recalibrate on the three training groups in each split.",
+            "comparators": [
+              "W+E",
+              "W"
+            ],
+            "folds": {
+              "T01": [
+                "T05",
+                "T11",
+                "T17"
+              ],
+              "T24": [
+                "T26"
+              ],
+              "T32": [
+                "T38",
+                "T39"
+              ],
+              "T40": [
+                "T44",
+                "T46"
+              ]
+            },
+            "hypotheses": {
+              "average": "Averaging the aligned half-token map improves interior route preference.",
+              "overlap": "Overlapping cores improve route preference near the original seams."
+            },
+            "offset": 7,
+            "parent": "W+E",
+            "parent_heads": {
+              "T01": "cf6ec9a62db5beb99ba7893c54d9d9004f2ab11d146fdc348196654162790c67",
+              "T24": "cef2ede03b0f81bf5ca953a7f7e8e29174f577950beb1439505083c5a6c885eb",
+              "T32": "2571fe68f32b032c63b01bed62b5059d23bd3630cbd159e2c26ddb073d970a85",
+              "T40": "7bbc2abc3738400fd8f4b6f45dd519baa6835d038994634a7691ddacbf36b103"
+            },
+            "partition": "6d30566b82d5949646f49176b48fb2b036107eedd27df42421d306727e0381ef",
+            "preparation": "7bdb08afd40f5bd11034a1a10b92bf492255cedc5d02d38761bb3cbe2937f575",
+            "projection": "46992fa4061ad37dce6a2ff10ccbb920a29d606197b3162c1831de6fa01f96b4",
+            "questions": {
+              "overlap": [
+                "T32"
+              ]
+            },
+            "search": "T28",
+            "source": "09b4a07a6a29951ff4100137c7b2d74de0eab9e1ca4e5180bf3d37b4ddc4155a",
+            "stride": 112
+          },
+          "implementation": "e14b3039ce2fe0dafbee20f8ddf22f740fee8783e8ceeab73b4639128c54fb67",
+          "offset": 10000,
+          "original": "58c4735d79025311fd38ae8a8bd07119463ef2a9cf4549a1d164dd5f7b12e4f9",
+          "prediction": "Mean paired Dice stays positive versus the original grid on the second draw.",
+          "search": "T28"
+        },
+        "seconds": 18.324693400063552,
+        "threshold": 3.022378921508789,
+        "training": {
+          "T05": {
+            "cpu_seconds": 1.828125,
+            "dtype": "float32",
+            "features": [
+              "5ab9a4cc8018ea2b042cef377d0c955a48413ebbb1978ab2a3825e8ef0d4f017"
+            ],
+            "score_bytes": "6721b11f384159e6dbcc1050c733418deceea759e46e8adefaa3bb246372f45e",
+            "seconds": 1.823396599967964,
+            "shape": [
+              2048,
+              2048
+            ]
+          },
+          "T11": {
+            "cpu_seconds": 1.8125,
+            "dtype": "float32",
+            "features": [
+              "a9d806f2ddc4e8d5456d25550eb4ec890b13a61f245a64f99593ad25606702ad"
+            ],
+            "score_bytes": "10cfd31beee9e1a4623739556a25b06886e08cc56da9618881b9061b7990787b",
+            "seconds": 1.8410984999500215,
+            "shape": [
+              2048,
+              2048
+            ]
+          },
+          "T17": {
+            "cpu_seconds": 1.8125,
+            "dtype": "float32",
+            "features": [
+              "dc565372af9cb9f5f107d2186c2e3d5084f30e7e507e3ce3645d32f6fd89738e"
+            ],
+            "score_bytes": "7d9d4d145d45e3ece1f0cc7a698945dc9877154f22deb2244307620d86990150",
+            "seconds": 1.8245280999690294,
+            "shape": [
+              2048,
+              2048
+            ]
+          },
+          "T26": {
+            "cpu_seconds": 1.84375,
+            "dtype": "float32",
+            "features": [
+              "e786bb93cc4a2fe8ef39220e919ee8b9d24a7d2d435ffc59d7fcb433a7c6efe2"
+            ],
+            "score_bytes": "defa5e44605fe27ae5b100d0eb0e49032e7012b6aac3539536a80180be2fc4b7",
+            "seconds": 1.8806193000636995,
+            "shape": [
+              2048,
+              2048
+            ]
+          },
+          "T38": {
+            "cpu_seconds": 1.828125,
+            "dtype": "float32",
+            "features": [
+              "f16db2897907d953628c82133740b1414c6731bd069b9ab85dd615e2d0cdea95"
+            ],
+            "score_bytes": "b77b5159ff781424b0b2872761e7a64644e7fc0bd05147a6e61b380666ca98f4",
+            "seconds": 1.8550221000332385,
+            "shape": [
+              2048,
+              2048
+            ]
+          },
+          "T39": {
+            "cpu_seconds": 1.796875,
+            "dtype": "float32",
+            "features": [
+              "d8ae1cf8903b51e4d9c446459b6911a61a84a5f195ee6db34f4a8d366840eebb"
+            ],
+            "score_bytes": "7448dd88d1630a4fec8c14351380ffcb395f883c59d164b7650db9c10f3ee5f6",
+            "seconds": 1.8068690999643877,
+            "shape": [
+              2048,
+              2048
+            ]
+          }
+        }
+      }
+    },
+    "plan": {
+      "action": "overlap",
+      "arms": {
+        "W": {
+          "T01": {
+            "coordinates": "e8d12df23605e1043bde7606498b07de63eaebc7a3aa66cc8530b300ddd80c1c",
+            "dice": 0.052130214732971754,
+            "head": "844af6f52b6d464ae82854a130e715432d5f5986f8856613e8d5b53ad6dcd00f",
+            "parent": "17e941d71efcaf5b52f23676a97e182121808e99ff828f2b72d5c6fadd257040"
+          },
+          "T24": {
+            "coordinates": "3c7436d271c1f3feda3dd2dd5b512b0014973347b8b6ddd9f64150451d529f2d",
+            "dice": 0.3002439717260164,
+            "head": "b9af31f959f406d2c0894103305ba7ed58ee5085160c23627934e5c5b2a1c77a",
+            "parent": "fed99fa27b9a600a046dfb774688d64936500d9fe61dcaad42b10b867cec416f"
+          },
+          "T32": {
+            "coordinates": "57ace20a3244568e09fd70762b6040352ea56dc86d2c8015cffc966eadf424a9",
+            "dice": 0.08446106860953309,
+            "head": "27379631608b89cc1e7f5e9d923a9785619fc039fe60fb01f7d3341dced96cdc",
+            "parent": "80e9c6d2f71e636b529efce4686a56a74e86ef25ddf51759f5cd67b1271ee2d9"
+          },
+          "T40": {
+            "coordinates": "3f9095e0f04eaacf25df2f9e1487402e8b2e1eb1891b59cec38268cf3d92ba38",
+            "dice": 0.23618016080777626,
+            "head": "fe800c37c08c6f78bdfec8a413ade81ae3898abc62aa358c3de05abbe1a715ee",
+            "parent": "a71ba64c49635d67cd75aa2477c75ddb3dc973f0c9605b4e32b5076c08a32825"
+          }
+        },
+        "W+E": {
+          "T01": {
+            "coordinates": "e8d12df23605e1043bde7606498b07de63eaebc7a3aa66cc8530b300ddd80c1c",
+            "dice": 0.2698021320800895,
+            "head": "f250c2c41e554d76e41f26aa86e0cb5090511f566e49feddebe2a09aa734d0cb",
+            "parent": "1a0e623a99b4db8cd2fa7167f5fb25b74aca63c53c0fb73eee724effcca7d4dc"
+          },
+          "T24": {
+            "coordinates": "3c7436d271c1f3feda3dd2dd5b512b0014973347b8b6ddd9f64150451d529f2d",
+            "dice": 0.5382048955382436,
+            "head": "13e0314d26814a6d5209df5dbba42201cdb3ef9350084a33a20fd5321edebf93",
+            "parent": "c08a44a44edd90b009c13e2530420a98e3b89850e97aa315bbd3f660b944e3e2"
+          },
+          "T32": {
+            "coordinates": "57ace20a3244568e09fd70762b6040352ea56dc86d2c8015cffc966eadf424a9",
+            "dice": 0.2751876422089264,
+            "head": "51e55fca9b19fb49649e8e0ee64233ae655bd6c138d04822be9d7c5fd566f8c1",
+            "parent": "aa1f2f40fb7c8a6b3a8114daad27b476b4e11aeee7701a0c0357041329618d2b"
+          },
+          "T40": {
+            "coordinates": "3f9095e0f04eaacf25df2f9e1487402e8b2e1eb1891b59cec38268cf3d92ba38",
+            "dice": 0.3986319034378652,
+            "head": "ea0bb31fb070471dba0029a8895fd34082a31a515eede0fcce04d4b558251d95",
+            "parent": "92de48f88346674ff2f57a3a6ca9299b0607f34d72a80bb6537dc9cd819557ab"
+          }
+        }
+      },
+      "confirmation": "568363c26546dd03e7ef16f2caeb41b09ed0af30aaab24bd3b0dbbbb9e98b5eb",
+      "first": 0.02074010118239679,
+      "grid": {
+        "calibration": "Recalibrate on the three training groups in each split.",
+        "comparators": [
+          "W+E",
+          "W"
+        ],
+        "folds": {
+          "T01": [
+            "T05",
+            "T11",
+            "T17"
+          ],
+          "T24": [
+            "T26"
+          ],
+          "T32": [
+            "T38",
+            "T39"
+          ],
+          "T40": [
+            "T44",
+            "T46"
+          ]
+        },
+        "hypotheses": {
+          "average": "Averaging the aligned half-token map improves interior route preference.",
+          "overlap": "Overlapping cores improve route preference near the original seams."
+        },
+        "offset": 7,
+        "parent": "W+E",
+        "parent_heads": {
+          "T01": "cf6ec9a62db5beb99ba7893c54d9d9004f2ab11d146fdc348196654162790c67",
+          "T24": "cef2ede03b0f81bf5ca953a7f7e8e29174f577950beb1439505083c5a6c885eb",
+          "T32": "2571fe68f32b032c63b01bed62b5059d23bd3630cbd159e2c26ddb073d970a85",
+          "T40": "7bbc2abc3738400fd8f4b6f45dd519baa6835d038994634a7691ddacbf36b103"
+        },
+        "partition": "6d30566b82d5949646f49176b48fb2b036107eedd27df42421d306727e0381ef",
+        "preparation": "7bdb08afd40f5bd11034a1a10b92bf492255cedc5d02d38761bb3cbe2937f575",
+        "projection": "46992fa4061ad37dce6a2ff10ccbb920a29d606197b3162c1831de6fa01f96b4",
+        "questions": {
+          "overlap": [
+            "T32"
+          ]
+        },
+        "search": "T28",
+        "source": "09b4a07a6a29951ff4100137c7b2d74de0eab9e1ca4e5180bf3d37b4ddc4155a",
+        "stride": 112
+      },
+      "implementation": "e14b3039ce2fe0dafbee20f8ddf22f740fee8783e8ceeab73b4639128c54fb67",
+      "offset": 10000,
+      "original": "58c4735d79025311fd38ae8a8bd07119463ef2a9cf4549a1d164dd5f7b12e4f9",
+      "prediction": "Mean paired Dice stays positive versus the original grid on the second draw.",
+      "search": "T28"
+    },
+    "results": {
+      "fields": {
+        "T01": {
+          "T05": {
+            "calibrated": {
+              "extra": 101215,
+              "missed": 44467
+            },
+            "changed": {
+              "dice": 0.19094322018837748,
+              "intersection": 17191,
+              "painted": 61658,
+              "precision": 0.14518689931253484,
+              "predicted": 118406,
+              "recall": 0.27881215738428106
+            },
+            "cutoff_diagnostic": {
+              "dice": 0.023890514456718692,
+              "precision": 0.023623683808504742,
+              "recall": 0.011417820882934915
+            },
+            "delta": {
+              "dice": 0.023956588188820904,
+              "precision": 0.024062053733920646,
+              "recall": 0.010071685750429826
+            },
+            "frozen": {
+              "extra": 102064,
+              "missed": 44384
+            },
+            "frozen_cutoff": {
+              "dice": 0.19087714645627527,
+              "intersection": 17274,
+              "painted": 61658,
+              "precision": 0.14474852938711893,
+              "predicted": 119338,
+              "recall": 0.28015829251678614
+            },
+            "parent": {
+              "dice": 0.16698663199955657,
+              "intersection": 16570,
+              "painted": 61658,
+              "precision": 0.1211248455786142,
+              "predicted": 136801,
+              "recall": 0.26874047163385123
+            }
+          },
+          "T11": {
+            "calibrated": {
+              "extra": 53510,
+              "missed": 33899
+            },
+            "changed": {
+              "dice": 0.4043801489577726,
+              "intersection": 29672,
+              "painted": 63571,
+              "precision": 0.3567117886081123,
+              "predicted": 83182,
+              "recall": 0.46675370845196706
+            },
+            "cutoff_diagnostic": {
+              "dice": 0.003478012105075312,
+              "precision": 0.02309598862549095,
+              "recall": -0.03603844520300137
+            },
+            "delta": {
+              "dice": 0.0034954033221428205,
+              "precision": 0.024190410012621233,
+              "recall": -0.03787890704881158
+            },
+            "frozen": {
+              "extra": 53978,
+              "missed": 33782
+            },
+            "frozen_cutoff": {
+              "dice": 0.40436275774070507,
+              "intersection": 29789,
+              "painted": 63571,
+              "precision": 0.35561736722098203,
+              "predicted": 83767,
+              "recall": 0.4685941702977773
+            },
+            "parent": {
+              "dice": 0.40088474563562976,
+              "intersection": 32080,
+              "painted": 63571,
+              "precision": 0.3325213785954911,
+              "predicted": 96475,
+              "recall": 0.5046326155007786
+            }
+          },
+          "T17": {
+            "calibrated": {
+              "extra": 16587,
+              "missed": 39731
+            },
+            "changed": {
+              "dice": 0.1655603627096545,
+              "intersection": 5587,
+              "painted": 45318,
+              "precision": 0.2519617570127176,
+              "predicted": 22174,
+              "recall": 0.12328434617591244
+            },
+            "cutoff_diagnostic": {
+              "dice": -0.07475269493280012,
+              "precision": -0.049977657094941785,
+              "recall": -0.07661414890330552
+            },
+            "delta": {
+              "dice": -0.07597465589542782,
+              "precision": -0.050034997846714835,
+              "recall": -0.07796019241802374
+            },
+            "frozen": {
+              "extra": 16763,
+              "missed": 39670
+            },
+            "frozen_cutoff": {
+              "dice": 0.16678232367228218,
+              "intersection": 5648,
+              "painted": 45318,
+              "precision": 0.25201909776449066,
+              "predicted": 22411,
+              "recall": 0.12463038969063066
+            },
+            "parent": {
+              "dice": 0.2415350186050823,
+              "intersection": 9120,
+              "painted": 45318,
+              "precision": 0.30199675485943245,
+              "predicted": 30199,
+              "recall": 0.20124453859393618
+            }
+          }
+        },
+        "T24": {
+          "T26": {
+            "calibrated": {
+              "extra": 100383,
+              "missed": 44054
+            },
+            "changed": {
+              "dice": 0.5624062701661158,
+              "intersection": 92817,
+              "painted": 136871,
+              "precision": 0.4804192546583851,
+              "predicted": 193200,
+              "recall": 0.6781348861336587
+            },
+            "cutoff_diagnostic": {
+              "dice": 0.022794710915908345,
+              "precision": 0.03136215122719155,
+              "recall": -0.0024767847096901496
+            },
+            "delta": {
+              "dice": 0.024201374627872196,
+              "precision": 0.047326792915115934,
+              "recall": -0.03255620255569114
+            },
+            "frozen": {
+              "extra": 111771,
+              "missed": 39937
+            },
+            "frozen_cutoff": {
+              "dice": 0.5609996064541519,
+              "intersection": 96934,
+              "painted": 136871,
+              "precision": 0.4644546129704607,
+              "predicted": 208705,
+              "recall": 0.7082143039796597
+            },
+            "parent": {
+              "dice": 0.5382048955382436,
+              "intersection": 97273,
+              "painted": 136871,
+              "precision": 0.43309246174326915,
+              "predicted": 224601,
+              "recall": 0.7106910886893498
+            }
+          }
+        },
+        "T32": {
+          "T38": {
+            "calibrated": {
+              "extra": 121630,
+              "missed": 6120
+            },
+            "changed": {
+              "dice": 0.3236231561781929,
+              "intersection": 30562,
+              "painted": 36682,
+              "precision": 0.20081213204373424,
+              "predicted": 152192,
+              "recall": 0.8331606782618178
+            },
+            "cutoff_diagnostic": {
+              "dice": 0.032855318491615604,
+              "precision": 0.020101034807790852,
+              "recall": 0.08925358486451118
+            },
+            "delta": {
+              "dice": 0.030220651047168978,
+              "precision": 0.017745615848868745,
+              "recall": 0.09465132762662887
+            },
+            "frozen": {
+              "extra": 119089,
+              "missed": 6318
+            },
+            "frozen_cutoff": {
+              "dice": 0.3262578236226395,
+              "intersection": 30364,
+              "painted": 36682,
+              "precision": 0.20316755100265635,
+              "predicted": 149453,
+              "recall": 0.8277629354997001
+            },
+            "parent": {
+              "dice": 0.2934025051310239,
+              "intersection": 27090,
+              "painted": 36682,
+              "precision": 0.1830665161948655,
+              "predicted": 147979,
+              "recall": 0.738509350635189
+            }
+          },
+          "T39": {
+            "calibrated": {
+              "extra": 61917,
+              "missed": 33358
+            },
+            "changed": {
+              "dice": 0.3216205632097974,
+              "intersection": 22585,
+              "painted": 55943,
+              "precision": 0.2672717805495728,
+              "predicted": 84502,
+              "recall": 0.4037144951110952
+            },
+            "cutoff_diagnostic": {
+              "dice": 0.06457733835345808,
+              "precision": 0.07921128265573579,
+              "recall": 0.002019913125860251
+            },
+            "delta": {
+              "dice": 0.06464778392296855,
+              "precision": 0.07739587630742806,
+              "recall": 0.0063099941011386385
+            },
+            "frozen": {
+              "extra": 60695,
+              "missed": 33598
+            },
+            "frozen_cutoff": {
+              "dice": 0.32155011764028696,
+              "intersection": 22345,
+              "painted": 55943,
+              "precision": 0.2690871868978805,
+              "predicted": 83040,
+              "recall": 0.3994244141358168
+            },
+            "parent": {
+              "dice": 0.2569727792868289,
+              "intersection": 22232,
+              "painted": 55943,
+              "precision": 0.18987590424214473,
+              "predicted": 117087,
+              "recall": 0.39740450100995656
+            }
+          }
+        },
+        "T40": {
+          "T44": {
+            "calibrated": {
+              "extra": 71048,
+              "missed": 106689
+            },
+            "changed": {
+              "dice": 0.4317997998766012,
+              "intersection": 67535,
+              "painted": 174224,
+              "precision": 0.4873252852081424,
+              "predicted": 138583,
+              "recall": 0.38763316190651115
+            },
+            "cutoff_diagnostic": {
+              "dice": 0.011287460993930964,
+              "precision": 0.02676332542140125,
+              "recall": 0.0012168243181192029
+            },
+            "delta": {
+              "dice": 0.014987975177015223,
+              "precision": 0.024424365616351418,
+              "recall": 0.008563688125631352
+            },
+            "frozen": {
+              "extra": 69052,
+              "missed": 107969
+            },
+            "frozen_cutoff": {
+              "dice": 0.42809928569351696,
+              "intersection": 66255,
+              "painted": 174224,
+              "precision": 0.4896642450131922,
+              "predicted": 135307,
+              "recall": 0.380286298098999
+            },
+            "parent": {
+              "dice": 0.416811824699586,
+              "intersection": 66043,
+              "painted": 174224,
+              "precision": 0.46290091959179097,
+              "predicted": 142672,
+              "recall": 0.3790694737808798
+            }
+          },
+          "T46": {
+            "calibrated": {
+              "extra": 55964,
+              "missed": 58269
+            },
+            "changed": {
+              "dice": 0.44219171928179735,
+              "intersection": 45278,
+              "painted": 103547,
+              "precision": 0.44722545978941547,
+              "predicted": 101242,
+              "recall": 0.4372700319661603
+            },
+            "cutoff_diagnostic": {
+              "dice": 0.061414572503828924,
+              "precision": 0.08211385134423221,
+              "recall": 0.040609578259148016
+            },
+            "delta": {
+              "dice": 0.06173973710565295,
+              "precision": 0.07699352222430295,
+              "recall": 0.04601775039354111
+            },
+            "frozen": {
+              "extra": 54140,
+              "missed": 58829
+            },
+            "frozen_cutoff": {
+              "dice": 0.4418665546799733,
+              "intersection": 44718,
+              "painted": 103547,
+              "precision": 0.45234578890934474,
+              "predicted": 98858,
+              "recall": 0.4318618598317672
+            },
+            "parent": {
+              "dice": 0.3804519821761444,
+              "intersection": 40513,
+              "painted": 103547,
+              "precision": 0.3702319375651125,
+              "predicted": 109426,
+              "recall": 0.3912522815726192
+            }
+          }
+        }
+      },
+      "means": {
+        "changed": {
+          "dice": 0.3939129500144779,
+          "intersection": 48320.083333333336,
+          "painted": 94729.5,
+          "precision": 0.35825584960790147,
+          "predicted": 126511.70833333333,
+          "recall": 0.49966020177345943
+        },
+        "cutoff_diagnostic": {
+          "dice": 0.02301683332424744,
+          "precision": 0.033592725863697395,
+          "recall": 0.0075820602915846295
+        },
+        "delta": {
+          "dice": 0.023456306698196754,
+          "precision": 0.03625307622005013,
+          "recall": 0.00248984324891092
+        },
+        "parent": {
+          "dice": 0.37045664331628114,
+          "intersection": 48617.166666666664,
+          "painted": 94729.5,
+          "precision": 0.3220027733878513,
+          "predicted": 142752,
+          "recall": 0.4971703585245485
+        }
+      },
+      "positive": true,
+      "regions": {
+        "T01": {
+          "changed": {
+            "dice": 0.2536279106186015,
+            "intersection": 17483.333333333332,
+            "painted": 56849,
+            "precision": 0.25128681497778826,
+            "predicted": 74587.33333333333,
+            "recall": 0.28961673733738685
+          },
+          "cutoff_diagnostic": {
+            "dice": -0.015794722790335374,
+            "precision": -0.0010859948869820317,
+            "recall": -0.03374492440779066
+          },
+          "delta": {
+            "dice": -0.01617422146148803,
+            "precision": -0.0005941780333909852,
+            "recall": -0.03525580457213517
+          },
+          "parent": {
+            "dice": 0.2698021320800895,
+            "intersection": 19256.666666666668,
+            "painted": 56849,
+            "precision": 0.2518809930111792,
+            "predicted": 87825,
+            "recall": 0.32487254190952203
+          }
+        },
+        "T24": {
+          "changed": {
+            "dice": 0.5624062701661158,
+            "intersection": 92817,
+            "painted": 136871,
+            "precision": 0.4804192546583851,
+            "predicted": 193200,
+            "recall": 0.6781348861336587
+          },
+          "cutoff_diagnostic": {
+            "dice": 0.022794710915908345,
+            "precision": 0.03136215122719155,
+            "recall": -0.0024767847096901496
+          },
+          "delta": {
+            "dice": 0.024201374627872196,
+            "precision": 0.047326792915115934,
+            "recall": -0.03255620255569114
+          },
+          "parent": {
+            "dice": 0.5382048955382436,
+            "intersection": 97273,
+            "painted": 136871,
+            "precision": 0.43309246174326915,
+            "predicted": 224601,
+            "recall": 0.7106910886893498
+          }
+        },
+        "T32": {
+          "changed": {
+            "dice": 0.32262185969399515,
+            "intersection": 26573.5,
+            "painted": 46312.5,
+            "precision": 0.23404195629665353,
+            "predicted": 118347,
+            "recall": 0.6184375866864565
+          },
+          "cutoff_diagnostic": {
+            "dice": 0.04871632842253684,
+            "precision": 0.04965615873176332,
+            "recall": 0.045636748995185716
+          },
+          "delta": {
+            "dice": 0.047434217485068764,
+            "precision": 0.0475707460781484,
+            "recall": 0.05048066086388375
+          },
+          "parent": {
+            "dice": 0.2751876422089264,
+            "intersection": 24661,
+            "painted": 46312.5,
+            "precision": 0.1864712102185051,
+            "predicted": 132533,
+            "recall": 0.5679569258225727
+          }
+        },
+        "T40": {
+          "changed": {
+            "dice": 0.4369957595791993,
+            "intersection": 56406.5,
+            "painted": 138885.5,
+            "precision": 0.46727537249877893,
+            "predicted": 119912.5,
+            "recall": 0.4124515969363357
+          },
+          "cutoff_diagnostic": {
+            "dice": 0.036351016748879944,
+            "precision": 0.05443858838281673,
+            "recall": 0.02091320128863361
+          },
+          "delta": {
+            "dice": 0.038363856141334085,
+            "precision": 0.05070894392032718,
+            "recall": 0.027290719259586232
+          },
+          "parent": {
+            "dice": 0.3986319034378652,
+            "intersection": 53278,
+            "painted": 138885.5,
+            "precision": 0.4165664285784517,
+            "predicted": 126049,
+            "recall": 0.3851608776767495
+          }
+        }
+      },
+      "signs": {
+        "contradiction": [
+          "T01"
+        ],
+        "result": "mixed",
+        "support": [
+          "T24",
+          "T32",
+          "T40"
+        ],
+        "tie": [],
+        "unavailable": []
+      }
+    }
+  }
+}

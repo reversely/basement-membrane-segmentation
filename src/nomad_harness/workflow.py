@@ -79,6 +79,7 @@ def replay_trials(root,ledger):
 
 def replay_development(root, ledger):
     from .adaptive_assessment import replay as replay_assessment
+    from .smooth_review import replay as replay_smooth_review
     from .grid_evaluation import replay as replay_grid
     from .grid_scoring import replay as replay_grid_actions
     from .confirmation import plan, decision, replay_head
@@ -129,10 +130,11 @@ def replay_development(root, ledger):
     grid_complete,grids = replay_grid(root,ledger)
     actions_complete,interventions = replay_grid_actions(root,ledger)
     assessments_complete,assessments = replay_assessment(root,ledger)
-    return dict(complete=trials_complete and grid_complete and actions_complete and assessments_complete
+    worklists_complete,worklists = replay_smooth_review(root,ledger)
+    return dict(complete=trials_complete and grid_complete and actions_complete and assessments_complete and worklists_complete
                          and set(rebuilt)==set(recorded)==set(GROUPS),
                 decisions=rebuilt,brightness=summaries,grid=grids,interventions=interventions,
-                assessments=assessments,
+                assessments=assessments,smoothing_reviews=worklists,
                 scope='Development evidence and second draw. Outer scores remain sealed.')
 
 

@@ -1,6 +1,6 @@
 # Harness implementation status
 
-[Current evidence](handoff/CURRENT.md) ? [Operations](handoff/OPERATIONS.md) ? [Open requirements](handoff/NEXT.md)
+[Research API](RESEARCH_API.md) · [Current evidence](handoff/CURRENT.md) · [Operations](handoff/OPERATIONS.md) · [Open requirements](handoff/NEXT.md)
 
 The real human lung TEM export is the source of all dashboard scores. The
 [transfer report](progress/windows-reproduction.md) covers audit, regeneration
@@ -14,6 +14,8 @@ analysis consumes complete matched splits, identifies recurring errors and
 tests physical smoothing, alignment and digital sampling. Per-search development
 scores do not measure final held-out performance.
 
-The full study remains blocked. Cross-process isolation for untrusted submissions,
-all intervention families, complete cost charging, final confirmation and replay
-of the entire adaptive history remain open. See the [implementation evidence](progress/intent-and-gaps.md).
+The built-in brightness submission passed independent validation, isolated
+training, prediction, scoring and contrast replay on Windows. The full study
+still needs external coding integration, remaining intervention families,
+complete cost charging, final confirmation and replay of the adaptive history.
+See the [implementation evidence](progress/intent-and-gaps.md).

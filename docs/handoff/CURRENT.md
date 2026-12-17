@@ -1,29 +1,37 @@
 # Current state
 
-16 December 2026, Toronto. Windows transfer01 regenerated 36 field-method
-outputs from 20 saved heads. [Reproduction and UI evidence](../progress/windows-reproduction.md).
-Real development run inner01 committed all 80 first-draw fits. Each search
-used identical training coordinates across L, W, E and W+E within each fold.
-The trusted controller runs the inner comparisons without releasing outer scores.
-The separate smoothing analysis recalibrates changed maps on training fields.
-All 40 second-draw fits committed. E advanced with T01 sealed and W+E with
-each other region sealed. All 20 regional Dice effects against W were positive.
-These are development results. There are no adaptive outer locks or scores.
-The subsequent recall diagnosis opened 40 further fits against W and eight
-against W+E. All 168 fits are committed. The local brightness channel improved
-native Dice in all five searches and fell 0.036 percentage points short of
-W+E in its one qualifying joint search. The paired global control gained 0.066
-points with lower recall. All 43 field comparisons in the contrast probe ran.
-The review trace now covers 230 image worklists. Replay reconstructed the two
-eligible grid probes from paired coverage, route and retrieval evidence.
-[Grid evidence](../../artifacts/reports/inner01/grid-evidence.json) records
-all 14 validation appearances. Only T32 with T28 sealed lost seam preference
-at both grid shifts. [Overlapping inference](../../artifacts/reports/inner01/grid-interventions.json)
-improved four-region Dice from 37.28% to 39.35% with T28 sealed. Seam preference
-declined in T01 and T32 and tied elsewhere. The original prediction failed.
-Neither result changes the fixed confirmation. The [brightness diagnoses](../../artifacts/reports/inner01/assessment-evidence.json)
-cover 43 appearances. Both new measurement branches passed replay.
-The full agent-directed research loop remains incomplete.
+16 December 2026, Toronto
+
+| Question | Current answer |
+|---|---|
+| Can a worker submit a change and get a measured result? | Yes. The built-in brightness worker completed independent acceptance, eight isolated fits, 12 predictions, scoring and a contrast probe. Read the [API walkthrough](../RESEARCH_API.md). |
+| Can a coding agent run the entire investigation alone? | The external adapter has no successful submission. The complete study scheduler and final release remain open. |
+| What is the reference result? | 41.04% equal-region mean Dice for W+E on nine annotated fields in five groups. [Windows reproduction](../progress/windows-reproduction.md) regenerated all 36 field-method outputs. |
+| What is worth pursuing? | Overlapping tiles improved W+E by 2.07 and 2.35 Dice points on two training draws in the same four development regions. Both draws lost accuracy in T01. |
+| Has the adaptive procedure won? | No adaptive outer decisions or scores have been released. There is no external leaderboard comparison. |
+
+## Development evidence
+
+In `inner01` each search excludes one region. The other four rotate through
+validation. Eighty first-draw fits established L, W, E and W+E on matched
+coordinates. Forty second-draw fits confirmed E over W with T01 excluded
+and W+E over W elsewhere. All 20 regional differences were positive.
+These decisions predate the experimental changes below.
+
+- **Brightness.** Forty-eight additional fits completed the 168-fit ledger.
+  Local scaling improved native Dice in every search. With encoder features
+  it lost 0.036 percentage points to W+E in its one eligible search.
+  [Paired diagnoses](../../artifacts/reports/inner01/assessment-evidence.json)
+  cover 43 validation appearances.
+- **Tile overlap.** With T28 excluded, overlapping 224-pixel cores at
+  112-pixel steps raised mean Dice from 37.28% to 39.35% on the
+  [first draw](../../artifacts/reports/inner01/grid-interventions.json)
+  and 37.05% to 39.39% on the [second](../../artifacts/reports/inner01/grid-repeat.json).
+  The expected seam improvement failed. Seven of eight images gained on
+  the second draw, while T17 lost 7.60 points.
+- **Smoothing.** [All 144 review lists](../../artifacts/reports/inner01/smoothing-reviews.json)
+  were measured. No region met the joint requirements for a placement trial.
+  Missing shared-site error estimates remain unavailable.
 
 ## Results that actually ran
 
@@ -47,7 +55,7 @@ supplied drawings; disease classification was neither trained nor validated.
 
 The numeric models, receipts, scores and source identities are traceable in
 [`artifacts/reports/native02/`](../../artifacts/reports/native02/).
-Full score arrays and detailed site/route records are local under `.nomad/native02/`.
+The Windows reconstruction stores full score arrays in `.nomad/transfer01/`.
 See [run details](../progress/native02-and-agent-boundary.md) for timings and the
 disk-reserve stop/resume. No fitted result was lost.
 
@@ -63,7 +71,7 @@ disk-reserve stop/resume. No fitted result was lost.
 - Explanatory equal-area recovery, route preference, profile reach, placement
   error, bias identity, continuity and distance records. Real route inventories
   reproduce 510/238/105/213. Repeat scoring covers four acquisitions in transfer01.
-  Retrieval traces cover 144 development and 36 benchmark field-method lists.
+  Retrieval traces cover 230 development and 36 benchmark field-method lists.
   Each list has three orderings and three review budgets. See the
   [journal](../progress/research-journal.md) and [evidence](../../artifacts/reports/inner01/).
 - Scoped implementation-agent calls in `research.py`; independent candidate
