@@ -4,7 +4,6 @@ import io
 import json
 import urllib.request
 
-import numpy as np
 from PIL import Image
 
 MODEL = "qwen3-vl:2b"

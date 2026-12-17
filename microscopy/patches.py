@@ -115,6 +115,34 @@ def sources(root, serial, receipts, z, limit=6):
     return accepted,dict(failures)
 
 
+def morphology(features,kind):
+    widths = np.array(features["widths"],float)
+    centres = np.array(features["centres"],float)
+    parts = runs(np.isfinite(widths))
+    lengths,curvature = [],[]
+    for a,b in parts:
+        slope = np.diff(centres[a:b])/10
+        lengths.append(float(np.hypot(10,np.diff(centres[a:b])).sum()))
+        curvature.extend((np.diff(np.arctan(slope))/10).tolist())
+    metrics = dict(measured_stations=int(np.isfinite(widths).sum()),
+                   observed_centreline_nm=sum(lengths),longest_measured_stretch_nm=max(lengths,default=None),
+                   width_sd_nm=float(np.nanstd(widths)) if lengths else None,
+                   max_abs_turn_per_nm=max(map(abs,curvature),default=None),
+                   uncertainty=None,reason="No independent boundary localisation estimate")
+    if kind!="gap":
+        return dict(morphology=metrics,separation=None)
+    # Anchor indices must refer to the final 21 stations, not the wider search grid.
+    gap = next(((int(a),int(b)) for a,b in runs(np.array(features["flags"])=="empty")
+                if a<=10<b and a and b<len(centres) and np.isfinite(centres[a-1]+centres[b])),None)
+    if not gap:
+        return dict(morphology=metrics,separation=None,flanks=[],anchors_nm=[])
+    a,b = gap
+    anchors = [[float(centres[i]),int(STATIONS[i])] for i in (a-1,b)]
+    metrics["empty_extent_nm"] = (b-a)*10
+    return dict(morphology=metrics,flanks=[a-1,b],anchors_nm=anchors,
+                separation=float(np.linalg.norm(np.subtract(*anchors))))
+
+
 def targets(root, record, receipt):
     mask = cached_mask(root,receipt)
     pixel = record["pitch"][0]
@@ -170,11 +198,11 @@ def targets(root, record, receipt):
             kind = "gap"
             raw,full = view(root,record,mask,frame)
             window.update(frame=frame.tolist(),bounds=[n+centre for n in window["bounds"]],
-                          flanks=[a-1,b],path="estimated tangent, gap centred")
+                          path="estimated tangent, gap centred")
         label = record["name"]+"-"+kind
         found[kind] = dict(**window,name=label,field=record["name"],input=record["array"],
                            mask=receipt["product"],modality="TEM",kind=kind,pixel=pixel,
                            calibration=record["pitch"],features=features,
-                           separation=len(features["gaps"])*10 if kind=="gap" else None,
+                           **morphology(features,kind),
                            product=product(root,raw=raw,mask=full,samples=sampled))
     return list(found.values()),dict(failures)

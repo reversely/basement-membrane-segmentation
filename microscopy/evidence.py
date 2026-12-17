@@ -1,11 +1,12 @@
 """Resolve immutable scientific receipts. No fitting or model calls during replay."""
+import csv
 import io
 import json
 import zipfile
 
 import numpy as np
 
-from . import acquire, records, search, store
+from . import acquire, discovery, records, search, store
 
 
 def resolve(db,key,table,identifier):
@@ -39,6 +40,26 @@ def pixels(data):
     return np.where(np.isfinite(data),data,None).tolist()
 
 
+def measurements(receipt):
+    stream = io.StringIO()
+    rows = csv.writer(stream)
+    rows.writerow(["trial","search","target_revision","source_revision","station_nm",
+                   "observed_width_nm","projected_width_nm","residual_nm","observed_flag",
+                   "projected_flag","common_support","jointly_measured"])
+    queries = {q["id"]:q["target"] for q in receipt["search_run"]}
+    targets = {t["id"]:t for t in receipt["observation_revision"]}
+    stations = receipt["analysis"]["plan"]["stations"]
+    for t in receipt["trial"]:
+        target = queries[t["run"]]
+        observed = targets[target]["features"]
+        projected,m = t["profile"],t["metric"]
+        for i,nm in enumerate(stations):
+            rows.writerow([t["id"],t["run"],target,t["source"],nm,observed["widths"][i],
+                           projected["widths"][i],m["residual"][i],observed["flags"][i],
+                           projected["flags"][i],m["support"][i],m["coverage"][i]])
+    return stream.getvalue()
+
+
 def bundle(root,key,batch,output):
     with store.database(root) as db:
         db.execute("BEGIN")
@@ -60,8 +81,10 @@ def bundle(root,key,batch,output):
             (key,batch))]
         ids.update(r["product"] for r in job["result"]["predictions"].values())
     receipt["products"] = sorted(ids)
+    receipt["discovery"] = discovery.discover(root,key,batch)
     with zipfile.ZipFile(output,"w",allowZip64=True) as archive:
         archive.writestr("manifest.json",store.packed(receipt),compress_type=zipfile.ZIP_DEFLATED)
+        archive.writestr("measurements.csv",measurements(receipt),compress_type=zipfile.ZIP_DEFLATED)
         for code in sorted(ids):
             path = root/"products"/(code+".npz")
             if acquire.images.digest(path.read_bytes()) != code:
@@ -72,7 +95,18 @@ def bundle(root,key,batch,output):
 
 def verify(root,key,batch):
     with store.database(root) as db:
+        db.execute("BEGIN")
         job = records.analysis(db,key,batch)
+        for item in store.catalog(root,key)["records"]:
+            acquire.images.verify(root,item)
+        for prediction in job["result"]["predictions"].values():
+            acquire.load(root,prediction["product"])
+        for table in records.TABLES:
+            if table=="trial":
+                continue
+            for receipt in records.items(db,table,batch):
+                if table=="proposal" and receipt.get("image"):
+                    acquire.load(root,receipt["image"])
         trials = records.items(db,"trial",batch)
         hashes = {}
         for t in trials:
@@ -87,7 +121,9 @@ def verify(root,key,batch):
             if saved!=r:
                 raise ValueError("Changed input revision")
             acquire.load(root,r["product"])
+        prior = None
         for row in db.execute("SELECT * FROM workspace_event WHERE workspace=? ORDER BY sequence",(key,)):
-            if records.digest(json.loads(row["payload"]))!=row["hash"]:
+            if row["previous"]!=prior or records.digest(json.loads(row["payload"]))!=row["hash"]:
                 raise ValueError("Event mismatch")
+            prior = row["sequence"]
     return dict(batch=batch,trials=len(trials),projection_products=len(hashes),state=job["state"])

@@ -39,13 +39,15 @@ def render(field, spacing, p, rows=STATIONS, step=2):
     occupied = np.zeros(x.size)
     valid = np.ones(x.size,bool)
     origin = (np.array(field.shape)-1)/2
+    origin[0] = field.shape[0]//2  # The acquisition at floor(n/2) anchors the serial frame.
     supported = np.isfinite(field)
     data = np.nan_to_num(field)
+    partial = not supported.all()
     for offset in ((np.arange(count)+.5)/count-.5)*p["slab"]:
         xyz = base+matrix[:3,2,None]*offset
         coords = xyz[::-1]/np.asarray(spacing)[:,None]+origin[:,None]
         values = map_coordinates(data,coords,order=1,mode="constant",cval=np.nan)
-        if not supported.all():
+        if partial:
             values[map_coordinates(supported,coords,order=1,output=float)<.999999] = np.nan
         valid &= np.isfinite(values)
         occupied += values<=0

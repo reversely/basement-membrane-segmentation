@@ -1,7 +1,6 @@
 """Held-region W inference and patch extraction. Coordinates are always x,y in native pixels."""
 import hashlib
 import json
-import os
 import sys
 import uuid
 from pathlib import Path
@@ -29,7 +28,8 @@ def product(root, **arrays):
     temp = folder / (str(uuid.uuid4())+".tmp")
     with temp.open("wb") as out:
         np.savez_compressed(out, **arrays)
-    key = hashlib.file_digest(temp.open("rb"), "sha256").hexdigest()
+    with temp.open("rb") as stream:
+        key = hashlib.file_digest(stream, "sha256").hexdigest()
     target = folder / (key+".npz")
     if target.exists() and images.digest(target.read_bytes()) == key:
         temp.unlink()
@@ -69,16 +69,19 @@ def segment(root, r):
     folder = root/"predictions"
     folder.mkdir(exist_ok=True)
     cache = folder/(key+".json")
-    if cache.exists():
-        receipt = json.loads(cache.read_text())
-        try:
-            load(root, receipt["product"])
-            return receipt
-        except (OSError, ValueError):
-            pass
     raw = images.array(root,r["array"])
     if images.digest(raw) != r["array"].split("-")[0]:
         raise ValueError("Raw hash mismatch")
+    if cache.exists():
+        try:
+            receipt = json.loads(cache.read_text())
+            if (receipt["input"]!=r["array"] or receipt["calibration"]!=r["pitch"] or
+                    receipt["operator"]!=OPERATOR or receipt["model"]!=MODEL):
+                raise ValueError("Stale mask")
+            load(root, receipt["product"])
+            return receipt
+        except (OSError, ValueError, KeyError):
+            pass
     x,y = r["pitch"]
     if not 1 <= min(x,y) <= max(x,y) <= 40 or max(x,y)/min(x,y)>4:
         raise ValueError("Outside W sampling protocol (1–40 nm/px, aspect ratio ≤4)")

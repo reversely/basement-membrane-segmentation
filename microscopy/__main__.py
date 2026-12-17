@@ -7,7 +7,7 @@ from pathlib import Path
 
 from waitress import create_server
 
-from . import images, store, evidence, records, worker
+from . import images, store, evidence, records, report, worker
 from .nomad_data import PROJECT, lung
 from .server import create_app
 
@@ -27,10 +27,11 @@ def verify(root):
 def main():
     parser = argparse.ArgumentParser(prog="nomad microscopy")
     parser.add_argument("action", choices=["import-lung", "desk", "verify", "submit", "status",
-                                            "pause", "resume", "cancel", "replay", "export"])
+                                            "pause", "resume", "cancel", "replay", "export", "report"])
     parser.add_argument("--collection")
     parser.add_argument("--batch")
     parser.add_argument("--offline", action="store_true", help="Deterministic retrieval without VLM calls")
+    parser.add_argument("--portable", action="store_true", help="Use W and local contrast for all input fields")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--root", type=Path, default=os.getenv("MICROSCOPY_ROOT", PROJECT/".nomad/microscopy"))
     parser.add_argument("--port", type=int, default=8766)
@@ -56,7 +57,8 @@ def main():
             parser.error("Pass --collection with the ID returned by import-lung or verify")
         key = args.collection
         if args.action=="submit":
-            batch = worker.commission(root,key,{"agent":"offline"} if args.offline else {})
+            batch = worker.commission(root,key,dict(agent="offline" if args.offline else "qwen3-vl:2b",
+                                                    portable=args.portable))
             worker.spawn(root,key,batch)
             print(batch)
             return
@@ -67,6 +69,14 @@ def main():
         batch = job["id"]
         if args.action=="replay":
             print(json.dumps(evidence.verify(root,key,batch)))
+        elif args.action=="report":
+            data = json.dumps(report.summary(root,key,batch),indent=2,allow_nan=False)
+            if args.output:
+                with args.output.open("x",encoding="utf8") as out:
+                    print(data,file=out)
+                print(args.output)
+            else:
+                print(data)
         elif args.action=="export":
             target = args.output or root/(batch+".zip")
             with target.open("xb") as output:

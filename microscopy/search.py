@@ -1,7 +1,7 @@
 """Frozen candidate search, trial receipts and review-order controls."""
 import math
 import random
-from collections import Counter
+from collections import Counter, deque
 
 import numpy as np
 from scipy import ndimage as ndi
@@ -22,6 +22,44 @@ def bank_for(root, source, pixel):
                 masks=data["masks"])
 
 
+def trace_path(mask, xy):
+    # A global component can join far outside the projected interruption.
+    # Search only within 35 nm of the segment, including the two flank windows.
+    a,b = xy
+    vector = b-a
+    if not vector.any():
+        return []
+    y,x = np.nonzero(mask)
+    points = np.column_stack((x,y))
+    t = np.clip(((points-a) @ vector)/(vector @ vector),0,1)
+    near = np.linalg.norm(points-a-t[:,None]*vector,axis=1)<=7
+    allowed = set(map(tuple,points[near].tolist()))
+    def anchor(point):
+        return min(allowed,key=lambda q:((point[0]-q[0])**2+(point[1]-q[1])**2,q))
+    if not allowed:
+        return []
+    start,end = anchor(a),anchor(b)
+    if start==end or np.linalg.norm(a-start)>7 or np.linalg.norm(b-end)>7:
+        return []
+    queue = deque([start])
+    parents = {start:None}
+    while queue:
+        point = queue.popleft()
+        if point==end:
+            path = []
+            while point is not None:
+                path.append(list(point))
+                point = parents[point]
+            return path[::-1]
+        x,y = point
+        for i in range(x-1,x+2):
+            for j in range(y-1,y+2):
+                if (i,j) in allowed and (i,j) not in parents:
+                    parents[i,j] = point
+                    queue.append((i,j))
+    return []
+
+
 def support(source, masks, profile, p):
     if not profile["gaps"]:
         return dict(status="no projected gap",paths=[])
@@ -34,24 +72,12 @@ def support(source, masks, profile, p):
     for face,mask in zip(source["faces"],masks):
         if not face["supported"] or np.max(abs(mapped[:,2]-face["z"]))>source["spacing"][0]+p["slab"]/2:
             continue
-        labels,_ = ndi.label(mask,np.ones((3,3)))
-        xy = np.rint(mapped[:,:2]/5+[100,60]).astype(int)
-        if np.any(xy<0) or np.any(xy>=[201,121]):
+        xy = np.rint(mapped[:,:2]/source["spacing"][1:][::-1]+(np.array(mask.shape[::-1])-1)/2).astype(int)
+        if np.any(xy<0) or np.any(xy>=mask.shape[::-1]):
             continue
-        # Both projected flank columns must be reached on this face within 35 nm.
-        track = []
-        for (x0,y0),(x1,y1) in [(xy[0],xy[1])]:
-            for row in range(y0,y1+1):
-                xs = np.flatnonzero(mask[row])
-                if not xs.size:
-                    break
-                ref = x0+(x1-x0)*(row-y0)/max(1,y1-y0)
-                x = int(xs[np.argmin(abs(xs-ref))])
-                if abs(x-ref)>7 or (track and labels[row,x]!=labels[track[0][1],track[0][0]]):
-                    break
-                track.append([x,row])
-            if y1>y0 and len(track)==y1-y0+1:
-                paths.append(dict(face=face["name"],z=face["z"],path=track))
+        track = trace_path(mask,xy)
+        if track:
+            paths.append(dict(face=face["name"],z=face["z"],path=track))
     adjacent = any(abs(b["z"]-a["z"]-source["spacing"][0])<1e-6 for a,b in zip(paths,paths[1:]))
     return dict(status="continuous" if adjacent else "unknown",paths=paths,anchors=mapped.tolist())
 
@@ -141,7 +167,7 @@ def propose(root, target, links, trials, banks, model):
 
 
 def order_review(summaries):
-    gaps = sorted([r for r in summaries if r["kind"]=="gap"],
+    gaps = sorted([r for r in summaries if r["kind"]=="gap" and r["separation"] is not None],
                   key=lambda r:(-r["separation"],r["name"]))
     def order(votes):
         return [r["name"] for r in sorted(gaps,key=lambda r:not votes.get(r["name"]))]

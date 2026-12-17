@@ -8,7 +8,7 @@ import numpy as np
 from flask import jsonify, request, send_file
 from PIL import Image
 
-from . import acquire, evidence, records, search, sectioning as op, store, worker
+from . import acquire, discovery, evidence, records, report, search, sectioning as op, store, worker
 
 BASE = "/api/<key>/join"
 
@@ -170,6 +170,10 @@ def register_join(app,root):
             return jsonify([dict(r) for r in db.execute("SELECT id,state,created,updated,stage,parent FROM analysis "
                            "WHERE workspace=? ORDER BY created DESC",(key,))])
 
+    @app.get(BASE+"/discovery/<batch>")
+    def discovery_result(key,batch):
+        return jsonify(discovery.discover(root,key,batch))
+
     @app.post(BASE+"/submit")
     def submit(key):
         data = body()
@@ -227,6 +231,13 @@ def register_join(app,root):
     def trial(key,identifier):
         with store.database(root) as db:
             _,t,target,source = evidence.cut(db,key,identifier)
+        # Audit only. The ranking and the model never receive the supplied drawings.
+        try:
+            contact = report.drawing_contact(root,store.catalog(root,key),{"targets":[target]})
+            if target["name"] in contact:
+                target["drawing_contact"] = contact[target["name"]]
+        except (OSError,ValueError):
+            target["drawing_unavailable"] = True
         return jsonify(response(t,target,source,evidence.projection(root,t)))
 
     @app.post(BASE+"/preview")

@@ -28,9 +28,10 @@ def initialize(root):
             sequence INTEGER PRIMARY KEY, workspace TEXT, command TEXT UNIQUE, actor TEXT,
             kind TEXT, payload TEXT, hash TEXT, previous INTEGER, created REAL
           );
-          CREATE TABLE IF NOT EXISTS selected_trial (
-            workspace TEXT, client TEXT, state TEXT, PRIMARY KEY(workspace,client)
-          );
+          CREATE TRIGGER IF NOT EXISTS freeze_event BEFORE UPDATE ON workspace_event
+            BEGIN SELECT RAISE(ABORT,'immutable event'); END;
+          CREATE TRIGGER IF NOT EXISTS retain_event BEFORE DELETE ON workspace_event
+            BEGIN SELECT RAISE(ABORT,'immutable event'); END;
         """)
         for table in TABLES:
             db.executescript(f"""
@@ -66,12 +67,17 @@ def read(db,table,key,batch=None):
 
 def items(db,table,batch,search=None):
     assert table in TABLES
-    sql = f"SELECT payload FROM {table} WHERE batch=?"
+    sql = f"SELECT payload,hash FROM {table} WHERE batch=?"
     args = [batch]
     if search:
         sql+=" AND search=?"
         args.append(search)
-    return [json.loads(row[0]) for row in db.execute(sql+" ORDER BY rowid",args)]
+    result = []
+    for row in db.execute(sql+" ORDER BY rowid",args):
+        if images.digest(row["payload"].encode())!=row["hash"]:
+            raise ValueError("Scientific receipt mismatch")
+        result.append(json.loads(row["payload"]))
+    return result
 
 
 def event(db,key,kind,data,actor="worker",command=None):
