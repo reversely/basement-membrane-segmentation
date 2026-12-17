@@ -1,0 +1,46 @@
+{
+  "id": "training-references",
+  "purpose": "Can local training-only examples restore recall and route preference while improving five-region localization?",
+  "seeds": [
+    "centerline-joint-t28-0",
+    "five-split-depth"
+  ],
+  "policy": {
+    "kind": "paired-evidence",
+    "predecessor": "model-investigations",
+    "experiments": {
+      "references": {
+        "area": "representation",
+        "trial": "five-local-references",
+        "title": "Can annotated local references recover the correct course?",
+        "evidence": "reference-recognition.md",
+        "primary": "local",
+        "operator": "reference-recognition",
+        "limits": {
+          "max_attempts": 2,
+          "max_fits": 0,
+          "max_seconds": 21600,
+          "max_cpu_hours": 20,
+          "max_gb": 24
+        },
+        "recurrence": 2
+      }
+    }
+  },
+  "limits": {
+    "active_investigators": 1,
+    "active_trials": 3,
+    "turns": 6,
+    "attempts_per_review": 2,
+    "max_output_tokens": 3500,
+    "max_input_tokens": 24000,
+    "max_response_chars": 14500,
+    "turn_seconds": 240,
+    "output_tokens": 21000,
+    "input_tokens": 144000,
+    "max_seconds": 86400,
+    "searches": 2,
+    "hits_per_search": 6,
+    "dispatch_attempts": 2
+  }
+}

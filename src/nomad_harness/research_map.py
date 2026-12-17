@@ -172,7 +172,7 @@ def score_rounds(area):
     followups.extend((DOCS/'cycles').glob('*/review/review.json'))
     followups.extend((DOCS/'cycles').glob('*/followup/review.json'))
     followups.extend((DOCS/'cycles').glob('*/*/followup/review.json'))
-    for review in sorted(followups):
+    for review in sorted(set(followups)):
         record = read(review)
         folder = review.parent
         branch = folder.parent.name
@@ -552,7 +552,10 @@ def append_investigator_proposals(areas,topics,cycles,index):
         for k in entry['threads']:
             topics[k]['proposals'].append(name)
     for cycle in cycles:
-        for branch,row in cycle.get('readouts',{}).items():
+        experiments = {**cycle.get('readouts',{}),**cycle.get('evidence',{})}
+        if 'recognition' in cycle:
+            experiments['recognition'] = cycle['recognition']
+        for branch,row in experiments.items():
             if 'review' not in row:
                 continue
             spec = cycle['plan']['policy']['experiments'][branch]
@@ -700,6 +703,7 @@ def _research(version):
     from .specificity_records import ranked as control_ranked
     from .objective_records import ranked as objective_ranked
     from .frontier_records import ranked as readout_ranked
+    from interplane.evidence_records import ranked as evidence_ranked
     scores = board(topics,comparison)['fixed_results']
     scores.extend(ranked(topics,comparison))
     scores.extend(native_ranked(topics,comparison))
@@ -707,6 +711,7 @@ def _research(version):
     scores.extend(control_ranked(topics,comparison))
     scores.extend(objective_ranked(topics,comparison))
     scores.extend(readout_ranked(topics,comparison))
+    scores.extend(evidence_ranked(topics,comparison))
     scores.sort(key=lambda r:(-r['candidate']['dice'],r['trial'],r['arm']))
     controls = [dict(row,trial=t['id'],area=t['area']) for t in topics.values()
                 for row in t.get('arm_scores',[]) if row['role']=='Control']

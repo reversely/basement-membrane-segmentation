@@ -42,6 +42,10 @@ def thread_page(data, area, topic, topics):
              ' · [Open in the dashboard](http://127.0.0.1:8765/research?area='+area['id']+'&thread='+tid+')',
              '', '**'+topic['status']+'** · '+topic['decision'], '',
              '## What would distinguish the explanations?', '', topic['prediction'], '', topic['control'], '']
+    if 'criterion' in topic:
+        lines += ['## Why this comparison was opened','',*['- '+s for s in topic['criterion']],'',
+                  f"[Evidence and literature](../maps/{topic['evidence_map']}) · "+
+                  f"[Study protocol](../cycles/{topic['cycle']}/protocol.md)",'']
     for match in topic.get('contrasts',[]):
         lines += ['## How much does the second change add?', '',
                   f"{match['search']} excluded · seed offset {match['offset']} · "+

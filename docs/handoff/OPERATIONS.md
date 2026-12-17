@@ -26,6 +26,31 @@ prediction and outcome. An unavailable local input is reported as a
 skip. See [the study design](../progress/maps/native-boundary-evidence.md)
 for the limitations of this cohort.
 
+## Follow score-triggered comparisons
+
+The same attached supervisor runs [reference recognition](../progress/cycles/training-references/protocol.md)
+and [flank prediction](../progress/cycles/flank-boundaries/protocol.md).
+Use `cycle --id model-investigations` for the parent, including when
+its own allocation is complete. A pause stops admission and preserves
+numeric jobs already dispatched. Resume discovers registered child plans
+and rechecks receipts without adding attempts, fits or research turns.
+Each plan permits one investigator, a review after release and two public
+literature searches. The investigator records the next controlled question
+or a reason to defer or close. Proposals do not authorize unregistered fits.
+
+```powershell
+.\interplane.cmd cycle --id model-investigations pause
+.\interplane.cmd submit cycle --id model-investigations resume
+.\interplane.cmd submit test -q -rs tests/test_evidence_cycles.py tests/test_reference_previews.py
+```
+
+Run the pause and resume pair only to reconnect or load changed plans.
+The [research map](http://127.0.0.1:8765/research) exposes eligibility,
+source studies, live jobs and the release. Corresponding public documents
+are generated from the cycle records. Training and held maps remain in
+the local trial ledger. A six-field timing check can be rerun with
+`.\interplane.cmd submit test -q -s tests/test_reference_study.py`.
+
 ## Visual presentation
 
 Choose **Open presentation** on the dashboard or open

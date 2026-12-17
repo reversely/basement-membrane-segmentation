@@ -1,5 +1,6 @@
 """Build public hypothesis threads and a chronological record from durable research transitions."""
 from datetime import datetime, timezone
+from graphlib import TopologicalSorter
 
 from .cycle import ALLOCATIONS
 from .data import ROOT
@@ -109,6 +110,23 @@ def matrices(root,program,topics,by_area,append):
         by_area[d['area']]['threads'].append(t)
 
 
+def ordered_programs():
+    """Attach a trial's original topic before any cycles that use it as evidence."""
+    plans = {p.parent.name:read(p) for p in sorted(PROGRAMS.glob('*/plan.json'))}
+    dependencies = {}
+    for name,plan in plans.items():
+        if plan['id']!=name:
+            raise ValueError('Mismatched research cycle')
+        parents = {plan['policy'].get('predecessor')}
+        for seed in plan['seeds']:
+            path = PUBLIC/slug(seed)/'design.json'
+            if path.is_file():
+                parents.add(read(path).get('cycle'))
+        dependencies[name] = sorted((parents & plans.keys())-{name})
+    for name in TopologicalSorter(dependencies).static_order():
+        yield PROGRAMS/name,plans[name]
+
+
 def attach(areas,topics):
     by_area = {a['id']:a for a in areas}
     timeline,programs = [],[]
@@ -117,11 +135,7 @@ def attach(areas,topics):
         timeline.append(dict(timestamp=at,date=when.strftime('%Y-%m-%d · %H:%M UTC'),
                         title=label,stage=kind,threads=threads,runs=runs,slug=identifier,
                         blocks=blocks,source=path.relative_to(PUBLIC.parent).as_posix()))
-    for path in sorted(PROGRAMS.glob('*/plan.json')):
-        root = path.parent
-        plan = read(path)
-        if plan['id']!=root.name:
-            raise ValueError('Mismatched research cycle')
+    for root,plan in ordered_programs():
         program = dict(id=plan['id'],plan=plan,decisions=[],assignments=[],reports=[],reviews=[])
         programs.append(program)
         # Repeated and fixed trials are new questions attached to the same scientific area.
@@ -226,8 +240,8 @@ def attach(areas,topics):
         fusion_records.attach(root,program,topics,by_area,append)
         spatial_records.attach(root,program,topics,by_area,append)
         from . import directional_records, frontier_records, replication_records
-        from interplane import serial_records
-        owners = (replication_records,directional_records,frontier_records,serial_records)
+        from interplane import evidence_records, serial_records
+        owners = (replication_records,directional_records,frontier_records,serial_records,evidence_records)
         if any(m.attach(root,program,topics,by_area,append) for m in owners):
             continue
         for name in list(plan['seeds'])+[k for k,_ in records]:
@@ -257,7 +271,7 @@ def local_status(programs):
         state = read(path)
         active = state.get('agent')
         row = {k:state[k] for k in ('id','status','started','used','dispatches','successors','errors','five','matrix',
-                                  'transfer','publication_error','readouts','recognition')
+                                  'transfer','publication_error','readouts','recognition','evidence')
                if k in state}
         row['limits'] = p['plan']['limits']
         row['allocations'] = {name:{k:state[name][k] for k in ('limits','used','entries','errors')}

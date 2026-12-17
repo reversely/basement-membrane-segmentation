@@ -4,6 +4,22 @@
 
 Read the [document of record](../INTERPLANE.md) and [evidence map](../progress/maps/interplane.md).
 
+The shared supervisor now owns two additional score-driven questions.
+Each requires both a reproduced numerical trigger and an investigator's
+decision before registration. Neither can renew the parent allowance.
+
+- [Recognition by local example](../progress/cycles/training-references/protocol.md)
+  must beat the 52.30% late average as well as the weighted parent and
+  seven other controls. Check paired recovery of recall and route
+  preference in the original deficit regions.
+- [Native flank evidence](../progress/cycles/flank-boundaries/protocol.md)
+  requires lower held-row error, joint edge support and all-site coverage.
+  Keep anatomical boundary accuracy unresolved.
+- [The late-average omission follow-up](../progress/maps/depth-readouts-result.md)
+  requires two recovered neighbours around an internal missed drawing
+  span. Authenticate both training projections and the released field
+  maps with the corresponding fold's two frozen heads before fitting.
+
 1. Follow the score-driven TEM investigation through both matched controls.
    Retain absolute percentage points, relative change and every regional loss.
 2. Follow [frozen transfer](../progress/cycles/serial-recognition/protocol.md)

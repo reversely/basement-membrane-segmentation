@@ -1,0 +1,209 @@
+"""Verify public evidence and attach each experiment to its hypothesis and original trigger."""
+from nomad_harness.cycle_records import checked_result
+from nomad_harness.trial_control import PUBLIC, digest, read, source
+from nomad_harness.trial_records import points
+
+from . import boundary, evidence_design as design, evidence_cycle
+
+
+def statement(q):
+    if q['branch']=='boundaries':
+        effects = [f"{name} · at matched recall, direction versus shuffle changed Dice by "
+                   f"{points(v['dice'])} and contrast error by {v['error']:+.3f} grey levels."
+                   for name,v in q['draws'].items()]
+        for k,v in q['losses'].items():
+            a,b = v['image'],v['gradient']
+            effects.append(f"{k} · mismatched pixels fell from {a['error']:.2%} to {b['error']:.2%}, "
+                           f"while overlap with the marked course fell from {a['intersection']} to "
+                           f"{b['intersection']} of {a['marked']} pixels.")
+        return ('Flank-only native profile prediction',
+                'A sloping background should improve hidden-row intensity error and support for both edges.',
+                'Hold the sites fixed. Compare the original gradients, flat band and line without a band.',
+                effects)
+    return ('Local examples from training drawings',
+            'Improve Dice against all controls and recover recall and route preference in the same regions.',
+            'Match source rows, projections and aggregation. Compare the nearest bank with pooled, displaced, '
+            'rank-only, two-classifier and late-average controls.',
+            [f"Hard-example weighting changed mean Dice by {points(q['example_gain']['dice'])} and recall by "
+             f"{points(q['example_gain']['recall'])}.",
+             'Regions losing recall and route preference despite higher precision · '+', '.join(q['targets'])+'.',
+             f"The separate score-average control reached {q['alternative']['dice']:.2%} Dice."])
+
+
+def number(x,percent=False):
+    if x is None:
+        return 'Unavailable'
+    return f'{x:.2%}' if percent else f'{x:.3f}'
+
+
+def measured_boundary(t,reg,result):
+    summary = boundary.summarize(reg['inputs'],result['predictions'],result['outcomes'])
+    if (result['seal']!=digest(result['predictions']) or any(result[k]!=v for k,v in summary.items())):
+        raise ValueError('Reported profile outcome does not reproduce from the locked sites')
+    rows = []
+    labels = dict(gradient='Original gradient',flat='Flat band',sloping='Sloping band',no_band='Line only')
+    for arm in reg['design']['arms']:
+        v,c = summary['metrics'][arm],summary['coverage'][arm]
+        rows.append([labels[arm],number(v['mae']),number(v['joint'],True),number(v['width_nm']),
+                     str(c['available']),str(c['abstained']),str(c['supported']) if c['supported'] is not None else '—'])
+    ok = summary['prediction_met']
+    reason = (summary['unresolved_reason'] or ' '.join(summary['failures']) or
+              'The sloping band passed the intensity and paired-transition criteria.')
+    t.update(status='Unresolved' if ok is None else 'Supported' if ok else 'Discard',
+             decision=f"{summary['common']} of {summary['total']} sites support every comparison. "+reason,
+             observations=dict(run=t['id'],source='experiments/'+t['id']+'/results.json',
+                    columns=['Method','MAE','Both signs','Width (nm)','Available','Abstentions','Supported'],rows=rows,
+                    note='Error, edge signs and apparent width use common sites with equal region weights. '
+                         'Counts include every site. The original segmentation is unchanged.'))
+    lines = [t['decision'],t['observations']['note']]
+    for arm,v in summary['comparisons'].items():
+        change = v['delta']['mae']
+        if change is not None:
+            lines.append(f"Sloping versus {labels[arm]} · error {change:+.3f} grey levels "
+                         f"({number(v['relative']['mae'],True)} relative).")
+    return lines
+
+
+def measured_reference(t,reg,r):
+    from .reference_study import decide,key
+    d = reg['design']
+    verdict = decide(d,r['fields'],r['comparisons'])
+    if (r['candidate']!=key(d['primary']) or r['control']!=key(d['baseline']) or r['reference']!=key('archive')
+            or r['decision']!=verdict or r['prediction_met']!=verdict['supported']):
+        raise ValueError('Altered reference score decision')
+    from .reference_maps import exclusion
+    for f,row in r['queries'].items():
+        g = row['fold']
+        sources = {k:digest(r['references'][g][k]) for k in exclusion(reg['inputs'],g,f,False)}
+        if (row['field']!=f or row['training'] or row['sources']!=sources
+                or any(row['thresholds'][key(a)]!=r['fields'][f]['thresholds'][key(a)]
+                       or r['fields'][f]['thresholds'][key(a)]!=r['calibration'][g][a]['threshold']
+                       for a in d['arms'])):
+            raise ValueError('Altered reference library or training threshold')
+    if set(r['queries'])!=set(r['fields']):
+        raise ValueError('Missing field-level attribution')
+    lines = []
+    for control,row in sorted(r['comparisons'].items(),key=lambda v:v[0]==r['control']):
+        x = row['estimate']
+        t['effects'].append(dict(name=r['candidate']+' vs '+control,scope='Five regions · Overlap',
+                                 trial=t['id'],run=t['id'],evidence='results.json',diagnostic=row['metrics'],**x))
+        lines.append(f"Compared with {control} · {x['parent']['dice']:.2%} → {x['candidate']['dice']:.2%} "
+                     f"Dice ({points(x['delta']['dice'])}, {x['relative']:+.2%} relative).")
+    recovery = 'Recovered recall and route preference in '+(', '.join(verdict['recovered']) or 'no target region')+'.'
+    failed = ' Failed Dice comparisons · '+', '.join(verdict['failed'])+'.' if verdict['failed'] else ''
+    rows = [[k,points(x['dice']),points(x['precision']),points(x['recall']),points(x['route']),number(x['omission_nm'])]
+            for k,x in verdict['regions'].items()]
+    t.update(status='Supported' if r['prediction_met'] else 'Mixed' if not failed else 'Discard',
+             decision=lines[-1]+' '+recovery+failed,
+             observations=dict(run=t['id'],source='experiments/'+t['id']+'/results.json',rows=rows,
+                    columns=['Region','Dice Δ','Precision Δ','Recall Δ','Route Δ','Omission Δ (nm)'],
+                    note='Changes are against the frozen classifier on the same fields. Shorter omissions are better.'))
+    return [recovery+failed,*lines]
+
+
+def attach(root,program,topics,by_area,append):
+    if program['plan']['policy'].get('kind')!=design.KIND:
+        return False
+    plan,branch,spec = design.specification(root)
+    folder = root/branch
+    if not (folder/'screening.json').is_file():
+        return True
+    screen = read(folder/'screening.json')
+    q = design.question(root)
+    name = spec['trial']
+    if screen['question']!=q or name in topics:
+        raise ValueError('Different trigger or duplicate study')
+    records = dict(screening=screen)
+    program.setdefault('evidence',{})[branch] = records
+    method,prediction,controls,lines = statement(q)
+    tags = [name,*plan['seeds']]
+    t = topics[name] = dict(id=name,area=spec['area'],title=spec['title'],method=method,
+                prior=q['source_trial'],related=plan['seeds'],effects=[],proposals=[],
+                status='Review' if q['eligible'] else 'Closed',prediction=prediction,control=controls,
+                decision=' '.join(lines),next='Assess the controlled comparison and the evidence against it.',
+                evidence_map=spec['evidence'],criterion=lines,cycle=plan['id'],
+                screening=(folder/'screening.json').relative_to(PUBLIC.parent).as_posix())
+    by_area[t['area']]['threads'].append(t)
+    for other in t['related']:
+        topics[other]['related'].append(name)
+    append(screen['completed'],'Evidence review',t['title'],tags,t['related'],lines,name+'-screening',folder/'screening.json')
+    if not (folder/'assignment.json').is_file():
+        return True
+    item = records['assignment'] = read(folder/'assignment.json')
+    v = item['review']
+    design.validate(v)
+    if item['screening']!=digest(screen) or item['response_digest']!=digest(v):
+        raise ValueError('Unbound investigator decision')
+    t.update(status='Approved' if v['action']=='compare' else 'Deferred',decision=v['reason'],
+             prediction=v['prediction'],caution=v['counterexample'],falsifier=v['falsifier'],next=v['falsifier'])
+    append(item['completed'],'Investigator','Assess '+t['title'],tags,t['related'],
+           [v[k] for k in ('reason','prediction','counterexample','falsifier','limitation')],
+           name+'-assignment',folder/'assignment.json')
+    if not (folder/'registration.json').exists():
+        return True
+    receipt = records['registration'] = read(folder/'registration.json')
+    path = PUBLIC/name
+    reg = read(path/'registration.json')
+    d = design.authorized(root)
+    if (receipt['registration']!=digest(reg) or receipt['assignment']!=digest(item)
+            or receipt['name']!=name or d!=reg['design'] or d!=read(path/'design.json')
+            or reg['protocol']!=source(path/'protocol.md')):
+        raise ValueError('Unbound measurement registration')
+    t.update(status='Registered',trial=name,registration=dict(identity=digest(reg),design=d),
+             next='Verify all measurements after the prediction lock.')
+    append(receipt['completed'],'Registration',method,tags,[name],[t['prediction'],t['control'],t['falsifier']],
+           name+'-registration',folder/'registration.json')
+    release = checked_result(name,digest(reg))
+    if not release:
+        return True
+    t['outcome'] = release
+    measure = measured_boundary if branch=='boundaries' else measured_reference
+    lines = measure(t,reg,release['results'])
+    cost = release['cost']
+    lines.append(f"{cost['elapsed_seconds']/60:.1f} minutes across {cost['attempts']} attempts. No new fits.")
+    append(release['completed'],'Measured result',t['title'],tags,[name],lines,name+'-result',path/'results.json')
+    if not (folder/'interpretation.json').is_file():
+        return True
+    item = records['interpretation'] = read(folder/'interpretation.json')
+    v = item['hypotheses']
+    if (digest(v)!=item['response_digest'] or item['outcome']!=release['result_digest']
+            or item['packet']!=digest(evidence_cycle.measurement(branch,release['results']))):
+        raise ValueError('Different experiment interpretation')
+    t['next'] = v['question']
+    append(item['completed'],'Interpretation',t['title'],tags,[name],
+           [v[k] for k in ('finding','counterexample','mechanism','limitation','question')],
+           name+'-interpretation',folder/'interpretation.json')
+    follow = folder/'followup'/'review.json'
+    if follow.is_file():
+        report = records['review'] = read(follow)
+        v = report['review']
+        if report['response_digest']!=digest(v) or report['interpretation']!=digest(item):
+            raise ValueError('Tampered measurement review')
+        t['next'] = v['action'].capitalize()+' · '+v['change']
+        append(report['completed'],'Literature review',method+' · '+v['action'],tags,[name],
+               [v[k] for k in ('finding','limitation','change','control','prediction','reject_if','prerequisites')],
+               name+'-followup',follow)
+    return True
+
+
+def ranked(topics,archive):
+    for t in topics.values():
+        if 'outcome' not in t or t.get('registration',{}).get('design',{}).get('operator')!='reference-recognition':
+            continue
+        d = t['registration']['design']
+        r = t['outcome']['results']
+        _,precedent = design.parent(d['latest'])
+        for f,row in r['fields'].items():
+            old = precedent['fields'][f]
+            for k in ('metrics','thresholds','extra'):
+                for control in (r['reference'],r['control'],'overlap-'+d['alternate'],'overlap-late'):
+                    if row[k][control]!=old[k][control]:
+                        raise ValueError('A verified comparator changed')
+        scores = {k:v['estimate']['delta']['dice'] for k,v in r['comparisons'].items()}
+        ref = r['comparisons'][r['reference']]
+        effect = ref['estimate']
+        if effect['parent']!=archive['estimate']['candidate']:
+            raise ValueError('The archive comparison changed')
+        yield dict(trial=t['id'],title=t['title'],arm=r['candidate'],completed=t['outcome']['completed'],
+                   controls=scores,supported=r['prediction_met'],primary=True,reference=effect['parent'],
+                   diagnostics=ref['metrics'],**{k:v for k,v in effect.items() if k!='parent'})

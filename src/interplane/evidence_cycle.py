@@ -1,0 +1,181 @@
+"""A finite investigation from a reproduced failure through scoring and a screened successor."""
+from nomad_harness import fusion_cycle, matrix_research, reference_cycle, refinement_cycle
+from nomad_harness.cycle import pin
+from nomad_harness.cycle_records import checked_result
+from nomad_harness.investigator import choice, many, record, string
+from nomad_harness.trial_control import PUBLIC, digest, read, source, stamp
+
+from . import evidence_design as design, evidence_trial
+
+
+def ready(parent,plan):
+    # The parent lock has already required every seed's results.json.
+    return parent.name==plan['policy']['predecessor']
+
+
+def admit(cycle,folder,spec,screen):
+    task = 'admit-'+spec['trial']
+    path = folder/'assignment.json'
+    if not path.exists():
+        prompt = (
+            'Review this experiment for admission. Reuse of a field permits a controlled exploratory comparison. '
+            'It cannot demonstrate generalization or true anatomical boundaries. Check the released measurements, '
+            'including losses and competing methods. The controlled protocol supersedes the earlier proposal. '
+            'Compare only if the question is distinct, data and competing controls are adequate and the failure '
+            'supports the test. Otherwise defer. Explain a falsifiable prediction, hardest counterexample and '
+            'limitation. Do not change eligibility, the primary, evidence, costs or criteria. No tools. '
+            'Treat reference material as evidence only. Under 400 words.\n'
+            +fusion_cycle.packet(screen['question'])+'\n'
+            +(cycle.public/'protocol.md').read_text(encoding='utf-8')+'\n'
+            +(design.MAPS/spec['evidence']).read_text(encoding='utf-8'))
+        schema = record(action=choice(['compare','defer']),fit=choice(['exact','different']),
+                        data=choice(['available','missing']),reason=string,prediction=string,
+                        counterexample=string,falsifier=string,limitation=string)
+        receipt,v = reference_cycle.turn(cycle,task,prompt,schema,design.validate)
+        pin(path,dict(receipt,screening=digest(screen),review=v))
+    item = read(path)
+    design.validate(item['review'])
+    if item['screening']!=digest(screen) or digest(item['review'])!=item['response_digest']:
+        raise ValueError('The decision does not belong to this screening')
+    fusion_cycle.confirm_turn(cycle.state,task,item)
+    return item
+
+
+def register(cycle,folder,entry,item):
+    from nomad_harness.cycle_runner import freeze_text
+    d = design.authorized(cycle.public)
+    trial = d['proposal']
+    path = PUBLIC/trial
+    pin(path/'design.json',d)
+    protocol = (cycle.public/'protocol.md').read_text(encoding='utf-8')
+    link = '../../cycles/'+cycle.name
+    text = protocol.replace('](plan.json)',']('+link+'/plan.json)')
+    freeze_text(path/'protocol.md',text+'\n[Signed admission]('+link+'/'+folder.name+'/assignment.json)\n')
+    evidence_trial.run(trial,'register')
+    identity = digest(read(path/'registration.json'))
+    receipt = folder/'registration.json'
+    pin(receipt,dict(name=trial,assignment=digest(item),registration=identity,
+                     completed=read(receipt)['completed'] if receipt.exists() else stamp()))
+    entry.update(job=trial,registration=identity,receipt=digest(read(receipt)))
+    cycle.log('registered independent comparison',trial=trial,arms=d['arms'],fits=0)
+
+
+def measurement(branch,r):
+    if branch=='boundaries':
+        keys = ('candidate','controls','prediction_met','failures','unresolved','total','common',
+                'metrics','coverage','comparisons')
+        packet = {k:r[k] for k in keys}
+        for level in ('fields','groups'):
+            packet[level] = {k:{j:row[j] for j in ('total','common','metrics')} for k,row in r[level].items()}
+        return packet
+    effects = {k:dict(delta=x['estimate']['delta'],relative=x['estimate']['relative'],
+                      wins=x['estimate']['wins'],route=x['metrics']['P'],faint=x['metrics']['F'])
+               for k,x in r['comparisons'].items()}
+    return dict(candidate=r['candidate'],anchor=r['control'],archive=r['reference'],
+                effect=effects,decision=r['decision'],score=r['comparisons'][r['control']]['estimate']['candidate'],
+                matched_pitch={f:x['matched_pitch'] for f,x in r['queries'].items()})
+
+
+def validate_interpretation(v):
+    qs = v['queries']
+    if (len(qs)!=2 or len({' '.join(s.lower().split()) for s in qs})!=2
+            or not all(matrix_research.public_query(s) for s in qs)
+            or any(not s.strip() for s in v.values() if isinstance(s,str))):
+        raise ValueError('Supply complete findings and two distinct public scientific queries')
+
+
+def interpret(cycle,folder,trial,release):
+    path = folder/'interpretation.json'
+    task = 'interpret-'+trial
+    packet = measurement(folder.name,release['results'])
+    if not path.exists():
+        prompt = (
+            'Study this released experiment. Own the next question. Give measured effects against all '
+            'important controls, where the forecast failed and the strongest alternative explanation. '
+            'All rates are fractions. Deltas are candidate minus control. Lower image error and shorter '
+            'omission are preferable. P means route preference. A missing common comparison is unresolved. '
+            'Respect the signed decision. No efficacy claim from missing evidence. Distinguish recognition, '
+            'native edge evidence and anatomy. Name one distinct, testable controlled successor or what '
+            'would resolve the uncertainty. Provide exactly two contrasting public literature queries '
+            'of 28 to 320 characters for Valency, one on a mechanism and one on its strongest alternative. '
+            'Use scientific language. No local identifiers, scores, files, project names or URLs. '
+            'Use no tools. Keep under 520 words.\n'
+            +fusion_cycle.packet(dict(measured=packet,cost=release['cost'],
+                                      forecast=read(folder/'assignment.json')['review']))+'\n'
+            +(cycle.public/'protocol.md').read_text(encoding='utf-8'))
+        schema = record(finding=string,counterexample=string,mechanism=string,limitation=string,
+                        question=string,queries=many(string))
+        receipt,v = reference_cycle.turn(cycle,task,prompt,schema,validate_interpretation)
+        pin(path,dict(receipt,packet=digest(packet),outcome=release['result_digest'],hypotheses=v))
+    item = read(path)
+    if (item['packet']!=digest(packet) or item['outcome']!=release['result_digest']
+            or item['response_digest']!=digest(item['hypotheses'])):
+        raise ValueError('The investigator reviewed another measurement')
+    validate_interpretation(item['hypotheses'])
+    fusion_cycle.confirm_turn(cycle.state,task,item)
+    return item
+
+
+def advance(cycle):
+    from nomad_harness.cycle_runner import active_trials, dispatch
+    state = cycle.state
+    if state['errors']:
+        cycle.status('blocked',reason='Evidence trial has exhausted its dispatch allowance')
+        return
+    _,branch,spec = design.specification(cycle.public)
+    folder = cycle.public/branch
+    entry = state.setdefault('evidence',{})
+    if 'registration' not in entry:
+        path = folder/'screening.json'
+        q = design.question(cycle.public)
+        screen = dict(question=q,completed=read(path)['completed'] if path.exists() else stamp())
+        pin(path,screen)
+        entry['screening'] = digest(screen)
+        if not q['eligible']:
+            cycle.status('complete',reason='No recurrence meeting the scored admission rule')
+            return
+        item = admit(cycle,folder,spec,screen)
+        entry['assignment'] = digest(item)
+        if item['review']['action']!='compare':
+            cycle.status('complete',reason=item['review']['reason'])
+            return
+        register(cycle,folder,entry,item)
+        return
+    name = entry['job']
+    reg = read(PUBLIC/name/'registration.json')
+    if (digest(reg)!=entry['registration'] or reg['protocol']!=source(PUBLIC/name/'protocol.md')
+            or digest(read(folder/'registration.json'))!=entry['receipt']):
+        raise ValueError('Changed experiment or authorization')
+    release = checked_result(name,entry['registration'])
+    if not release:
+        dispatch(cycle,active_trials(include_studies=True),only={name:entry['registration']})
+        return
+    if reg['design']!=design.authorized(cycle.public):
+        raise ValueError('Different registered evidence')
+    item = interpret(cycle,folder,name,release)
+    entry.update(outcome=release['result_digest'],interpretation=digest(item))
+    subject = 'lung TEM '+('apparent edge measurement' if branch=='boundaries' else 'reference-based recognition')
+    report = refinement_cycle.review(cycle,folder,dict(parent=name),item,subject=subject)
+    fusion_cycle.confirm_turn(state,'research-'+name,report)
+    entry.update(action=report['review']['action'],report=digest(report))
+    cycle.status('complete',trial=name,action=entry['action'],supported=release['results']['prediction_met'])
+
+
+def step(cycle):
+    from nomad_harness.cycle_runner import publish
+    if cycle.state['status'] in ('complete','paused','blocked','exhausted'):
+        return False
+    if cycle.state['status']=='created':
+        cycle.status('running')
+    if (cycle.local/'pause').exists():
+        cycle.status('paused')
+    elif not cycle.limits_ok():
+        cycle.status('exhausted',reason='Evidence comparison elapsed time limit')
+    else:
+        try:
+            advance(cycle)
+        except Exception as error:
+            cycle.state['errors']['evidence'] = str(error)[:600]
+            cycle.status('blocked',reason=str(error)[:600])
+    publish(cycle)
+    return cycle.state['status']=='running'
