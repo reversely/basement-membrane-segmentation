@@ -1,6 +1,7 @@
 """Independent numeric contract checks for submitted feature modules."""
 import json
 import math
+import os
 import shutil
 import sys
 import tempfile
@@ -8,6 +9,7 @@ import zipfile
 from pathlib import Path
 
 import numpy as np
+from scipy import ndimage as ndi
 
 from .isolation import run_numeric
 from .research import canonical, digest
@@ -20,20 +22,43 @@ def load(name, path):
     spec=importlib.util.spec_from_file_location(name,path)
     module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
     return module
+with np.load(sys.argv[2],allow_pickle=False) as archive:
+    pitch=archive['pitch'].item()
+    frames={k:archive[k] for k in archive.files if k!='pitch'}
 candidate=load('candidate',sys.argv[1])
-y,x=np.indices((48,64));image=((17*x+9*y+(x*y)%53)%256).astype(np.uint8)
 outputs={}
-for name,frame,pitch in [('asymmetric',image,5.51),('rotated',np.rot90(image).copy(),5.51),
-                         ('uniform',np.full((48,64),127,dtype=np.uint8),3.377),
-                         ('border',np.pad(image[8:32,9:41],8,mode='reflect'),15.61)]:
+for name,frame in frames.items():
     outputs[name]=candidate.features(frame.copy(),pitch)
     outputs[name+'_repeat']=candidate.features(frame.copy(),pitch)
 np.savez('features.npz',**outputs)
 '''
 
 
-def checked_arrays(path, dimension=None):
-    shapes = {'asymmetric': (48, 64), 'rotated': (64, 48), 'uniform': (48, 64), 'border': (40, 48)}
+def build_frames(image,pitch):
+    """Read asymmetric, rotated, boundary and constant patches from an authorized image."""
+    if image.dtype!=np.uint8 or image.ndim!=2 or not 0<pitch<np.inf:
+        raise ValueError('A clean calibrated image is required')
+    height,width = image.shape
+    h,w = min(height//2,round(1000/pitch)),min(width//2,round(1500/pitch))
+    y,x = (height-h)//2,(width-w)//2
+    centre = image[y:y+h,x:x+w].copy()
+    uniform = None
+    size = 2
+    while size<=min(h,w):
+        equal = ndi.minimum_filter(image,size)==ndi.maximum_filter(image,size)
+        indices = np.flatnonzero(equal[size//2:height-size//2+1,size//2:width-size//2+1])
+        if not len(indices):
+            break
+        row,column = divmod(int(indices[0]),width-size+1)
+        uniform = image[row:row+size,column:column+size].copy()
+        size *= 2
+    if uniform is None or np.ptp(uniform)!=0 or np.ptp(centre)==0:
+        raise ValueError('Missing usable constant or asymmetric image patch')
+    return dict(asymmetric=centre,rotated=np.rot90(centre).copy(),
+                uniform=uniform,border=image[:h,:w].copy())
+
+
+def checked_arrays(path, shapes, dimension=None):
     expected = {suffix for name in shapes for suffix in (name, name+'_repeat')}
     if Path(path).is_symlink():
         raise ValueError('Candidate outputs must be regular files')
@@ -56,7 +81,7 @@ def checked_arrays(path, dimension=None):
                     raise ValueError('Numeric archive header disagrees with bounded payload')
     with np.load(path, allow_pickle=False) as archive:
         if set(archive.files) != expected:
-            raise ValueError('Candidate omitted or added fixture outputs')
+            raise ValueError('Candidate omitted or added contract outputs')
         arrays = {name: archive[name] for name in expected}
     for name, shape in shapes.items():
         array = arrays[name]
@@ -69,7 +94,7 @@ def checked_arrays(path, dimension=None):
     return arrays
 
 
-def validate_submission(store, revision, root):
+def validate_submission(store, revision, root, *, image, pitch):
     row = store.db.execute('SELECT * FROM submissions WHERE revision=?', (revision,)).fetchone()
     if not row:
         raise ValueError('Unknown revision')
@@ -82,10 +107,14 @@ def validate_submission(store, revision, root):
         raise ValueError('Feature build currently requires the candidate.py scope')
     root = Path(root).resolve()
     root.mkdir(parents=True, exist_ok=True)
+    frames = build_frames(image,pitch)
+    shapes = {name:x.shape for name,x in frames.items()}
     with tempfile.TemporaryDirectory(prefix='build-', dir=root) as temporary:
         directory = Path(temporary)
         source, output = directory/'source', directory/'output'
         source.mkdir()
+        inputs = directory/'patches.npz'
+        np.savez(inputs,pitch=pitch,**frames)
         (source/'parent.py').write_text(brief['parent_files']['candidate.py'])
         (source/'candidate.py').write_text(patch['candidate.py'])
         (source/'contract.py').write_text(CONTRACT)
@@ -98,13 +127,13 @@ def validate_submission(store, revision, root):
         contract_logs = {}
         for module in ('parent', 'candidate'):
             destination = directory/module
-            result = run_numeric([sys.executable, source/'contract.py', source/(module+'.py')],
-                                 [source], destination, timeout=60)
+            result = run_numeric([sys.executable, source/'contract.py', source/(module+'.py'),inputs],
+                                 [source,inputs], destination, timeout=60)
             if result['returncode']:
                 return {'passed': False, 'revision': revision, 'stage': module+'_execution', 'log': result['log']}
             contract_logs[module] = result['log']
             try:
-                arrays[module] = checked_arrays(destination/'features.npz',
+                arrays[module] = checked_arrays(destination/'features.npz',shapes,
                                                  brief['contract']['feature_dimension'] if module=='candidate' else None)
             except (OSError, ValueError, zipfile.BadZipFile) as exc:
                 return {'passed': False, 'revision': revision, 'stage': 'trusted_contract', 'log': str(exc)}
@@ -114,22 +143,17 @@ def validate_submission(store, revision, root):
         if not changed:
             return {'passed': False, 'revision': revision, 'stage': 'trusted_contract',
                     'log': 'Semantically unchanged feature implementation'}
-        if brief['contract'].get('operator') == 'W-no500':
+        if brief['contract'].get('operator') in ('W-no500','B-local','B-global'):
             from .methods import _native
-            y, x = np.indices((48, 64))
-            image = ((17*x+9*y+(x*y)%53)%256).astype(np.uint8)
-            frames = {'asymmetric': (image, 5.51), 'rotated': (np.rot90(image).copy(), 5.51),
-                      'uniform': (np.full((48, 64), 127, dtype=np.uint8), 3.377),
-                      'border': (np.pad(image[8:32, 9:41], 8, mode='reflect'), 15.61)}
-            for name, (frame, pitch) in frames.items():
-                expected = _native(frame, pitch, 'W-no500')
+            for name, frame in frames.items():
+                expected = _native(frame, pitch, brief['contract']['operator'])
                 if not np.allclose(arrays['candidate'][name], expected, atol=2e-6, rtol=2e-6):
                     return {'passed': False, 'revision': revision, 'stage': 'operator_contract',
-                            'log': 'No-500 features differ from the fixed feature recipe: '+name}
+                            'log': 'Candidate differs from the authorized feature recipe: '+name}
         checks = run_numeric([sys.executable, '-c',
                               'import sys;sys.path.insert(0,sys.argv[1]);import pytest;raise SystemExit(pytest.main(sys.argv[2:]))',
                               str(source), '-q', '-p', 'no:cacheprovider',
-                              '-c', '/dev/null', '--rootdir', str(source), '--confcutdir', str(source), str(source/'tests')],
+                              '-c', os.devnull, '--rootdir', str(source), '--confcutdir', str(source), str(source/'tests')],
                              [source], output, timeout=60)
         if checks['returncode']:
             return {'passed': False, 'revision': revision, 'stage': 'candidate_tests', 'log': checks['log']}

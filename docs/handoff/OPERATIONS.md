@@ -2,6 +2,14 @@
 
 ## Windows runtime
 
+The numeric build uses Windows AppContainer. It creates a unique disposable
+profile with no network capabilities, grants read access only to copied
+runtime and input files and modify access to the output directory. It validates
+the token before resuming the worker in a one-process job. Verify on the target
+host with `.venv\Scripts\python -m pytest tests/test_isolation.py tests/test_research.py -q`.
+The real acquisition is required for build-contract tests. No administrator
+change to the installed Python or repository permissions is required.
+
 See [reproduction commands](../progress/windows-reproduction.md). Run
 ` .\nomad.cmd monitor --open` in its own visible console. Visit the overview at
 http://127.0.0.1:8765/, the journal at /journal and the lab monitor at /monitor.

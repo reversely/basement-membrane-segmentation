@@ -9,6 +9,11 @@ The separate smoothing analysis recalibrates changed maps on training fields.
 All 40 second-draw fits committed. E advanced with T01 sealed and W+E with
 each other region sealed. All 20 regional Dice effects against W were positive.
 These are development results. There are no adaptive outer locks or scores.
+The subsequent recall diagnosis opened 40 further fits against W and eight
+against W+E. All 168 fits are committed. The local brightness channel improved
+native Dice in all five searches and fell 0.036 percentage points short of
+W+E in its one qualifying joint search. The paired global control gained 0.066
+points with lower recall. All 43 field comparisons in the contrast probe ran.
 The full agent-directed research loop remains incomplete.
 
 ## Results that actually ran
@@ -86,6 +91,10 @@ continues to reject a full adaptive launch.
 
 ## Verification and history
 
-Windows with pinned PyTorch 2.9.1 CPU passed 69 tests, with six macOS-specific
-boundary tests skipped. Live Codex implementation and independent candidate
-execution remain unverified here. Full adaptive study launch is blocked.
+Windows with pinned PyTorch 2.9.1 CPU passed 76 tests before adding Windows
+isolation. The separate research and isolation suite then passed all 12 tests
+using a capability-free AppContainer, including the six previously skipped on
+Windows. The probe verified an output grant, private read/write denial, source
+write denial and failure to connect to a reachable loopback listener. The
+candidate build now uses measured crops of a permitted real micrograph.
+Full study dispatch and the coding backend still require end-to-end verification.

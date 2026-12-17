@@ -78,10 +78,17 @@ def test_block_and_expiry_preserve_cost_reservation_and_other_search(tmp_path):
     store.close()
 
 
-@pytest.mark.skipif(platform.system() != 'Darwin', reason='isolated candidate build on macOS')
+@pytest.mark.skipif(platform.system() not in ('Darwin','Windows'), reason='Requires a supported OS boundary')
 @pytest.mark.parametrize('kind', ['changed', 'no_op', 'forbidden_read', 'forged_success', 'tampered_numpy'])
 def test_independent_build_detects_noop_and_forbidden_read(tmp_path, kind):
     from nomad_harness.candidate_build import validate_submission
+    from nomad_harness.data import MARKED, MANIFEST, _read_array
+    from pathlib import Path
+    data_root = Path(__file__).resolve().parents[1]/'.nomad/inputs/nomad'
+    if not data_root.is_dir():
+        pytest.skip('Requires a verified real TEM acquisition')
+    spec = next(iter(MARKED.values()))['image']
+    image = _read_array(data_root,spec,tuple(MANIFEST['shape_yx']))
     store, api, cost, _ = setup_store(tmp_path)
     lease = api.lease_next('alpha')['lease']
     expression = '(x.astype(np.float32)**2)[...,None]' if kind == 'changed' else 'x.astype(np.float32)[...,None]'
@@ -95,7 +102,8 @@ def test_independent_build_detects_noop_and_forbidden_read(tmp_path, kind):
         secret.write_text('sealed')
         code = f'from pathlib import Path\nPath({str(secret)!r}).read_text()\n'+code
     result = api.submit(lease, {'candidate.py': code}, {'tests/test_candidate.py': 'def test_basic():\n    assert 1+1==2\n'}, cost)
-    validation = validate_submission(store, result['revision'], tmp_path/'builds')
+    validation = validate_submission(store, result['revision'], tmp_path/'builds',
+                                     image=image,pitch=spec['axis_i_step_nm'])
     assert validation['passed'] is (kind == 'changed'), validation
     assert not store.db.execute('SELECT * FROM fit_jobs').fetchall()
     if validation['passed']:

@@ -7,6 +7,7 @@ import json
 import os
 import platform
 import shutil
+import socket
 import subprocess
 import sys
 import tempfile
@@ -33,6 +34,9 @@ def sandbox_command(command, readonly, writable):
 
 
 def run_numeric(command, readonly, output, timeout=60, max_log_bytes=1024*1024):
+    if os.name=='nt':
+        from .windows_numeric import run
+        return run(command,readonly,output,timeout,max_log_bytes)
     output = Path(output).resolve()
     output.mkdir(parents=True, exist_ok=True)
     environment = {'PATH': '/usr/bin:/bin', 'LANG': 'en_US.UTF-8', 'PYTHONNOUSERSITE': '1',
@@ -67,13 +71,32 @@ def verify_boundary():
 import numpy,scipy,sklearn
 for action in (lambda:pathlib.Path(sys.argv[1]).read_text(),
                lambda:pathlib.Path(sys.argv[1]).write_text("overwrite"),
-               lambda:socket.create_connection(("127.0.0.1", 9), timeout=1)):
+               lambda:pathlib.Path(__file__).write_text("overwrite")):
     try: action()
     except PermissionError: pass
     else: raise RuntimeError("Authority boundary did not deny access")
+pathlib.Path("grant.txt").write_text("output works")
+try: socket.create_connection(("127.0.0.1", int(sys.argv[2])), timeout=2)
+except (PermissionError,TimeoutError): pass
+else: raise RuntimeError("Worker reached a private listener")
 print("read, write, network denied; pinned numeric runtime available")
 ''')
-        result = run_numeric([sys.executable, program, secret], [allowed], root/'output')
-        if result['returncode'] or secret.read_text() != 'sealed sentinel':
+        with socket.socket() as listener:
+            listener.bind(('127.0.0.1',0))
+            listener.listen()
+            endpoint = listener.getsockname()
+            with socket.create_connection(endpoint,timeout=2),listener.accept()[0]:
+                pass
+            result = run_numeric([sys.executable, program, secret, str(endpoint[1])], [allowed], root/'output')
+            listener.setblocking(False)
+            try:
+                client,_ = listener.accept()
+            except BlockingIOError:
+                pass
+            else:
+                client.close()
+                raise RuntimeError('Worker connection reached the test listener')
+        if (result['returncode'] or secret.read_text() != 'sealed sentinel'
+                or (root/'output'/'grant.txt').read_text()!='output works'):
             raise RuntimeError(f'Isolation probe failed: {result["log"]}')
         return result

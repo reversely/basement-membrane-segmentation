@@ -7,6 +7,7 @@ from pathlib import Path
 from nomad_harness.research import ResearchStore, AgentSession, digest
 from nomad_harness.coding_agent import codex_turn
 from nomad_harness.candidate_build import validate_submission
+from nomad_harness.data import MARKED, MANIFEST, _read_array
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -14,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--id', default='agentcheck01')
+    parser.add_argument('--data-root', type=Path, default=ROOT/'.nomad/inputs/nomad')
     args = parser.parse_args()
     if not args.id.replace('-', '').replace('_', '').isalnum():
         parser.error('Invalid ID')
@@ -24,7 +26,7 @@ def main():
     budget = dict(fits=8, cpu_seconds=120, wall_seconds=300, storage_bytes=8*1024**2, agent_tokens=500000)
     store.add_search('acceptance', budget)
     store.publish_evidence('contract-case', 'acceptance', {
-        'profile': 'fixture-acceptance', 'purpose': 'Verify actual code generation and independent validation',
+        'profile': 'operator-acceptance', 'purpose': 'Verify actual code generation and independent validation',
         'scientific_finding': False, 'instruction': 'Implement the defined D no-500 operator; do not train or invent results.'})
     parent = {'candidate.py': '''import numpy as np
 from scipy import ndimage as ndi
@@ -49,7 +51,10 @@ def features(image, pitch):
     store.add_brief('D-contract', 'acceptance', brief, budget)
     response = codex_turn(AgentSession(store, 'acceptance'), root/'agents', timeout=180)
     if response.get('revision'):
-        validation = validate_submission(store, response['revision'], root/'builds')
+        spec = next(iter(MARKED.values()))['image']
+        image = _read_array(args.data_root,spec,tuple(MANIFEST['shape_yx']))
+        validation = validate_submission(store,response['revision'],root/'builds',
+                                         image=image,pitch=spec['axis_i_step_nm'])
         response['validation'] = validation
         if validation['passed']:
             store.accept(response['revision'], validation)
