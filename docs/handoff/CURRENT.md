@@ -4,9 +4,9 @@
 
 The [prospective study](../progress/maps/live-study.md) began in the
 attached workspace at 15:22 UTC with the built-in backend. The controller
-opened 16 T01-excluded benchmark jobs and 48 isolated calls. E completed
-its first fit, both T24 predictions and independent scoring. The private
-comparison still requires all four methods and four development folds.
+assessed all 16 T01-excluded benchmark jobs at 15:43 UTC. It measured
+candidate costs and admitted the first sampling experiment at 15:53 UTC.
+This is an 18-call comparison. It has no released efficacy result yet.
 The [current reserve](../progress/maps/study-timing.md) is 145 protected
 fits, 10.19 elapsed hours, 9.39 CPU hours and 60.12 GB. The figure excludes
 adaptive experiments and is a projection. No outer score has been released.
@@ -18,6 +18,12 @@ with a 0029 draft, two saved revisions, native export and a new SEM import.
 The example lines sample greyscale intensity. Their lengths describe the
 sampling window. The T17 footprint is an exploratory estimate and the
 serial cut step remains unverified.
+
+The [localization protocol](../progress/cycles/profile-localization/protocol.md)
+addresses a signed proposal after the depth controls failed. Both source
+draws reproduced their logits exactly. Eight checks covered the source
+chain, journal and admission alongside existing queue behavior. Investigator
+authorization and a complete comparison are still required.
 
 The [paired replication](../progress/threads/paired-draws.md) opened
 from the investigator's signed request. Two Valency searches and a

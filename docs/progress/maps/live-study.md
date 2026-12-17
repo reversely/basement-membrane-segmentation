@@ -80,6 +80,9 @@ never earns a zero score. A failed implementation retains its failure reason.
 | 15:22:51 | The attached `lung01` controller bound the measured build and the default built-in operators. | New prospective execution |
 | 15:23:38 | E finished its first fit with T01 excluded, T24 held out. The ledger issued prediction on the T25 repeat. | No comparison released |
 | 15:33 | Visible Edge showed 13 fits and 12 scored jobs, with the T45 prediction active. The first 46 of 71 planned operations had committed. | Current work and the study page agreed. No individual score or artifact was available before assessment. |
+| 15:43:09 | The T01 benchmark assessment committed with zero failures. The only successor was a W+E sampling identity timing on T26 in T24. | All four procedures in four folds, followed by the six field observations and one assessment |
+| 15:44–15:52 | The controller measured operation costs before funding the comparison. Sampling and smoothing were timed separately. | Timing grants do not count as scientific improvements |
+| 15:53:00 | The controller granted the first 18 sampling calls and leased the coarse encoder check on T26. | First adaptive experiment, no ranking claim |
 
 The [study monitor](http://127.0.0.1:8765/monitor?run=lung01) counts
 fitting, recalibration, prediction, scoring, field measurement and assessment

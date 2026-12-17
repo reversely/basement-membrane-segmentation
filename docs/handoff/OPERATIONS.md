@@ -154,6 +154,16 @@ draw. Its image link validates both ledgers, the specific source
 receipt and the published thresholds. Both native and recall-matched
 decisions are required before five-region consideration.
 
+The workspace controller checks eligible child plans on each pass. After
+the parent closes it continues serving unfinished children under the same
+writer lock. One investigator can review at a time. The three numeric
+slots include active adaptive studies. The [profile test](../progress/cycles/profile-localization/protocol.md)
+uses only the frozen maps and has no fit allowance. Inspect
+`profile-localization` with `.\nomad.cmd cycle --id profile-localization status`
+after its screen opens. Pause and resume the workspace through
+`model-investigations` to keep the child plans together. A required
+input failure leaves the evidence and spent attempts intact.
+
 The Trials pane shows the separate research allowance for follow-up
 questions. Its leases use the same single investigator slot. Inspect
 `continuations.errors` in local state or `cycle_status[].allocations` in

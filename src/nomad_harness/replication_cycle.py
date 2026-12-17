@@ -1,8 +1,6 @@
 """One bounded, score-triggered continuation under the workspace's single writer."""
-import time
-
 from . import matrix_research, reference_cycle, replication_design as design, specificity_design
-from .cycle import Cycle, PLANS, pin
+from .cycle import pin
 from .investigator import choice, many, record, string
 from .specificity_cycle import packet
 from .trial_control import PUBLIC, digest, read, slug, stamp
@@ -159,7 +157,7 @@ def _tick(cycle):
         return
     pending = [k for k in jobs if not (PUBLIC/k/'results.json').is_file()]
     if pending:
-        running = active_trials()
+        running = active_trials(include_studies=True)
         capacity = cycle.plan['policy']['max_parallel_draws'] - len(set(jobs) & running)
         if capacity > 0:
             ready = {k:jobs[k] for k in pending if k not in running}
@@ -198,25 +196,9 @@ def step(cycle):
     return cycle.state['status'] == 'running'
 
 
-def continuation(parent):
-    """Use the same exclusive workspace controller and honor each separate elapsed limit."""
-    for path in sorted(PLANS.glob('*/plan.json')):
-        plan = read(path)
-        policy = plan.get('policy',{})
-        if (policy.get('kind') != design.KIND or policy.get('predecessor') != parent.name
-                or not all((PUBLIC/slug(seed)/'results.json').is_file() for seed in plan['seeds'])):
-            continue
-        for seed in plan['seeds']:
-            d = read(PUBLIC/seed/'design.json')
-            if not (parent.public/policy['request']/slug(d['implementation'])/'report.json').is_file():
-                return None
-        return Cycle(plan['id'])
-    return None
-
-
-def finish(cycle, parent=None):
-    while step(cycle):
-        if parent and (parent.local/'pause').exists():
-            cycle.status('paused',reason='Workspace admission paused')
-            return
-        time.sleep(3)
+def ready(parent,plan):
+    for seed in plan['seeds']:
+        d = read(PUBLIC/slug(seed)/'design.json')
+        if not (parent/plan['policy']['request']/slug(d['implementation'])/'report.json').is_file():
+            return False
+    return True

@@ -225,8 +225,8 @@ def attach(areas,topics):
         refinement_records.attach(root,program,topics,by_area,append)
         fusion_records.attach(root,program,topics,by_area,append)
         spatial_records.attach(root,program,topics,by_area,append)
-        from . import replication_records
-        if replication_records.attach(root,program,topics,by_area,append):
+        from . import directional_records, replication_records
+        if any(m.attach(root,program,topics,by_area,append) for m in (replication_records,directional_records)):
             continue
         for name in list(plan['seeds'])+[k for k,_ in records]:
             topic = topics[name]

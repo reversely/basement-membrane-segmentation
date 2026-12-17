@@ -1,0 +1,59 @@
+{
+  "id": "profile-localization",
+  "purpose": "Test whether continuity along local image tangents improves localization on drawn profiles at equal marked recall across both training draws.",
+  "seeds": [
+    "fusion-encoder-depth",
+    "fusion-encoder-depth-repeat"
+  ],
+  "policy": {
+    "kind": "directional-continuity",
+    "scope": "development",
+    "predecessor": "model-investigations",
+    "request": "encoder-depth-repeat",
+    "trial": "directional-continuity",
+    "reference": "middle",
+    "secondary": "adjacent",
+    "primary": "aligned",
+    "controls": [
+      "perpendicular",
+      "shuffled",
+      "isotropic",
+      "contrast"
+    ],
+    "target": 0.5,
+    "radii_nm": [
+      50,
+      100
+    ],
+    "strengths": [
+      0.5,
+      1
+    ],
+    "guard_region": "T40",
+    "threshold": "frozen-middle",
+    "admit": "signed-proposal-after-failed-fusion-controls"
+  },
+  "limits": {
+    "active_investigators": 1,
+    "active_trials": 3,
+    "turns": 6,
+    "attempts_per_review": 2,
+    "max_output_tokens": 3000,
+    "max_input_tokens": 22000,
+    "max_response_chars": 12000,
+    "turn_seconds": 210,
+    "output_tokens": 18000,
+    "input_tokens": 132000,
+    "max_seconds": 57600,
+    "searches": 2,
+    "hits_per_search": 6,
+    "dispatch_attempts": 2
+  },
+  "comparison": {
+    "max_fits": 0,
+    "max_cpu_hours": 8,
+    "max_seconds": 14400,
+    "max_gb": 4,
+    "max_attempts": 2
+  }
+}

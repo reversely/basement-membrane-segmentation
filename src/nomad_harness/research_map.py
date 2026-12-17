@@ -168,6 +168,7 @@ def score_rounds(area):
     followups.extend((DOCS/'cycles').glob('*/objective-matrix/*/review.json'))
     followups.extend((DOCS/'cycles').glob('*/fusion-controls/*/review.json'))
     followups.extend((DOCS/'cycles').glob('*/review/review.json'))
+    followups.extend((DOCS/'cycles').glob('*/followup/review.json'))
     for review in sorted(followups):
         record = read(review)
         folder = review.parent
@@ -178,7 +179,12 @@ def score_rounds(area):
         transfer = folder.name=='followup'
         if transfer:
             root = folder.parents[2]
-            if folder.parent.parent.name=='refinements':
+            if folder.parent.parent == DOCS/'cycles':
+                policy = read(folder.parent/'plan.json')['policy']
+                q = read(folder.parent/'screening.json')['question']
+                s = dict(area=q['area'],source=policy['trial'],candidate=policy['primary'])
+                protocol = (folder.parent/'protocol.md').read_text(encoding='utf-8')
+            elif folder.parent.parent.name=='refinements':
                 q = read(folder.parent/'screening.json')['question']
                 s = dict(area=q['area'],source=read(folder.parent/'jobs.json')['order'][0],
                          candidate=q['recipe']['primary'])

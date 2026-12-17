@@ -6,7 +6,7 @@ import sys
 from . import (continuation_cycle, desk, five_policy, fusion_cycle, implementation_cycle, loss_cycle, matrix_cycle,
                objective_cycle, prompt_cycle, reference_cycle, refinement_cycle, repeat_trial, score_review, spatial_cycle,
                specificity_cycle, transfer_cycle)
-from .cycle import SCOPES, pin
+from .cycle import Cycle, PLANS, SCOPES, pin
 from .data import ROOT
 from .trial_control import PUBLIC, digest, read, slug
 
@@ -93,15 +93,19 @@ def enqueue_successor(cycle,parent):
     cycle.log('transition',parent=parent,action=action,successor=name,additional_fits=fits)
 
 
-def active_trials():
-    return {r['trial_id'] for r in desk.command_history(progress=False)
-            if r.get('trial_id') and r['status'] in ('running','starting')}
+def active_trials(*, include_studies=False):
+    """Count each numeric run once. Trial IDs cannot contain a slash."""
+    rows = [r for r in desk.command_history(progress=False) if r['status'] in ('running','starting')]
+    trials = {r['trial_id'] for r in rows if r.get('trial_id')}
+    if include_studies:
+        trials.update('study/'+r['study_id'] for r in rows if r.get('study_id'))
+    return trials
 
 
 def publish(cycle):
     """Only the controller writes generated pages. A failed export does not invalidate a fit."""
     state = cycle.state
-    allowed = ('decisions','successors',*SCOPES,'proposals','errors','trials','paired')
+    allowed = ('decisions','successors',*SCOPES,'proposals','errors','trials','paired','localization')
     public = {k:state[k] for k in allowed if k in state}
     released = {f.parent.name:f.stat().st_mtime_ns for f in PUBLIC.glob('*/results.json')}
     version = digest(dict(study=public,results=released))
@@ -157,22 +161,52 @@ def dispatch(cycle,running,*,only=None):
 
 
 def advance(cycle,*,resume=False):
-    from . import replication_cycle
-    if cycle.plan['policy'].get('kind') == replication_cycle.design.KIND:
-        replication_cycle.finish(cycle)
+    """One workspace lock and investigator slot across independently funded questions."""
+    from . import directional_cycle, replication_cycle
+    owners = {m.design.KIND:m for m in (replication_cycle,directional_cycle)}
+    own = owners.get(cycle.plan['policy'].get('kind'))
+    if own:
+        while own.step(cycle):
+            time.sleep(3)
         return
-    child = replication_cycle.continuation(cycle)
-    if child and not (child.local/'pause').exists():
-        if resume and child.state['status'] not in ('complete','exhausted'):
-            child.recheck()
-        if child.state['status']=='paused' or resume and child.state['status']=='blocked':
-            child.status('running')
-    _advance(cycle,child)
-    if child and cycle.state['status'] in ('complete','exhausted') and not (cycle.local/'pause').exists():
-        replication_cycle.finish(child,cycle)
+    plans = []
+    for path in sorted(PLANS.glob('*/plan.json')):
+        plan = read(path)
+        policy = plan['policy']
+        if policy.get('predecessor') == cycle.name and policy.get('kind') in owners:
+            plans.append((plan,owners[policy['kind']]))
+    children = {}
+
+    def step_children():
+        pending = False
+        for plan,owner in plans:
+            name = plan['id']
+            if (cycle.local/'pause').exists():
+                if name in children and children[name].state['status']=='running':
+                    children[name].status('paused',reason='Workspace admission paused')
+                continue
+            if name not in children:
+                if not all((PUBLIC/slug(k)/'results.json').is_file() for k in plan['seeds']):
+                    continue
+                if not owner.ready(cycle.public,plan):
+                    continue
+                child = children[name] = Cycle(name)
+                if not (child.local/'pause').exists() and child.state['status'] not in ('complete','exhausted'):
+                    if resume:
+                        child.recheck()
+                    if child.state['status']=='paused' or resume and child.state['status']=='blocked':
+                        child.status('running')
+            if owner.step(children[name]):
+                pending = True
+        return pending
+
+    _advance(cycle,step_children)
+    if cycle.state['status'] in ('complete','exhausted'):
+        while step_children():
+            time.sleep(3)
 
 
-def _advance(cycle,child):
+def _advance(cycle,step_children):
     state = cycle.state
     state.setdefault('successors',{})
     state.pop('agent',None)
@@ -180,8 +214,7 @@ def _advance(cycle,child):
     idle = None
     while cycle.limits_ok():
         if (cycle.local/'pause').exists():
-            if child and child.state['status']=='running':
-                child.status('paused',reason='Workspace admission paused')
+            step_children()
             cycle.status('paused')
             return
         for name in list(state['decisions']):
@@ -198,7 +231,7 @@ def _advance(cycle,child):
         matrix_cycle.advance(cycle)
         transfer_cycle.advance(cycle)
         continuation_cycle.advance(cycle)
-        room = cycle.limits['active_trials']-len(active_trials())
+        room = cycle.limits['active_trials']-len(active_trials(include_studies=True))
         reference_cycle.advance(cycle,room)
         implementation_cycle.advance(cycle,room)
         loss_cycle.advance(cycle)
@@ -211,11 +244,9 @@ def _advance(cycle,child):
         publish(cycle)
         if (cycle.local/'pause').exists():
             continue
-        running = active_trials()
+        running = active_trials(include_studies=True)
         dispatch(cycle,running)
-        if child:
-            from . import replication_cycle
-            replication_cycle.step(child)
+        step_children()
         ready = cycle.ready()
         if ready:
             name = ready[0]
