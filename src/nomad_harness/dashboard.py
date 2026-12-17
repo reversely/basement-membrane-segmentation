@@ -36,6 +36,15 @@ def operations(root):
     return sorted(rows,key=lambda item:item['started'])
 
 
+def development_trials(root):
+    trials = []
+    for path in sorted((root/'trials').glob('*-brightness.json'), key=lambda p:p.stat().st_mtime_ns):
+        for plan in json.loads(path.read_text()):
+            if plan['trigger']:
+                trials.append({k:plan[k] for k in ('search','family','parent','backend','trigger','methods','check')})
+    return trials
+
+
 def read_agents():
     agents = []
     for path in sorted((PROJECT/'.nomad').glob('*/research.sqlite')):
@@ -96,7 +105,7 @@ def read_run(study_id):
         for path in sorted((root/'smoothing').glob('*/*/comparison.json'), key=lambda p: p.stat().st_mtime_ns):
             result = json.loads(path.read_text())
             comparisons.append({k: result[k] for k in ('search', 'parent', 'scales', 'wall_seconds')})
-        return {'comparisons': comparisons, 'operations':operations(root),
+        return {'comparisons': comparisons, 'operations':operations(root), 'trials':development_trials(root),
                 'id': study_id, 'state': study['state'], 'reason': study['reason'],
                 'profile': manifest['profile'], 'reproduction': manifest.get('reproduction'), 'methods': manifest.get('methods', []), 'started': study['started'],
                 'jobs': jobs, 'decisions': decisions, 'released': released, 'events': events}
@@ -170,9 +179,12 @@ def overview():
                 confirmations = [dict(r) for r in db.execute("""
                     SELECT search, count(*) AS total, sum(state='committed') AS done
                     FROM jobs WHERE phase='confirmation' GROUP BY search ORDER BY search""")]
+                adaptive = dict(db.execute("""
+                    SELECT count(*) AS total, coalesce(sum(state='committed'),0) AS done
+                    FROM jobs WHERE phase='adaptive'""").fetchone())
                 runs.append(dict(id=root.name, started=row['started'], state=row['state'],
                                  reason=row['reason'], scope=manifest.get('scope',manifest['profile']),
-                                 counts=counts, active=active, latest=latest, groups=groups,
+                                 counts=counts, active=active, latest=latest, groups=groups, adaptive=adaptive,
                                  operations=operations(root), reviews=reviews, tasks=counts_by_task,
                                  confirmations=confirmations))
             finally:

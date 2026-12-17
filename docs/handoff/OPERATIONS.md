@@ -29,6 +29,8 @@ one attempt each. A new ID running the whole sequence from scratch is untested.
 .\nomad.cmd controls --id inner01
 .\nomad.cmd sampling --id inner01
 .\nomad.cmd smoothing --id inner01
+.\nomad.cmd losses --id inner01
+.\nomad.cmd brightness --id inner01
 .\nomad.cmd review --id inner01
 .\nomad.cmd trace --id inner01
 .\nomad.cmd tangents --id inner01
@@ -45,6 +47,12 @@ Use T24 sealed, E, field T05 for a checked example. Original and expanded lists
 share the same prediction. The tracing experiment can change retrieval only.
 
 Use the same develop command to resume a paused run on the unchanged runtime.
+For an interrupted brightness comparison, use `.\nomad.cmd resume --id inner01`.
+The controller binds the recurring regions and hashes of the original score maps
+and site records in `.nomad/inner01/trials/W-brightness.json`. It reserves both
+arms for every qualifying search before fitting. The browser lists the triggering
+regions and shows changes only after all four validation regions have scores.
+Choose Adaptive comparisons in Image scores to see committed fields sooner.
 The smoothing analysis waits for four matched folds. Its comparison records
 are under `.nomad/inner01/smoothing/<sealed group>/<parent>/`. Each record
 retains the parent digests and all field, region and mean differences. These

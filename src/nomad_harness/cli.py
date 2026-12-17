@@ -157,6 +157,8 @@ def main():
     mechanisms.add_argument("--id", required=True)
     losses = sub.add_parser("losses", help="Trace changes in painted coverage and equal-area reach")
     losses.add_argument("--id", required=True)
+    brightness = sub.add_parser("brightness", help="Refit matched brightness arms on recurring rank losses")
+    brightness.add_argument("--id", required=True)
     smoothing = sub.add_parser("smoothing", help="Evaluate calibrated smoothing and conditional placement")
     smoothing.add_argument("--id", required=True)
     development = sub.add_parser("develop", help="Run the real inner comparisons with sealed outer groups")
@@ -181,6 +183,9 @@ def main():
     if args.command == "losses":
         from .losses import investigate
         return investigate(args.id)
+    if args.command == "brightness":
+        from .trials import run as run_trial
+        return run_trial(args.id)
     if args.command == "confirm":
         from .confirmation import confirm
         return confirm(args.id)
@@ -277,6 +282,10 @@ def main():
     elif args.command == "resume":
         config = json.loads((root / "config.json").read_text())
         ledger.close()
+        trial = root/'trials'/'active.json'
+        if trial.exists():
+            from .trials import run as run_trial
+            return run_trial(args.id,json.loads(trial.read_text())['parent'])
         if (root/'confirmation').is_dir():
             from .confirmation import confirm
             return confirm(args.id)

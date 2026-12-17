@@ -105,6 +105,29 @@ function renderComparisons(data){
   if($('comparisons').hidden)return;
   pairedTable(data,'inner','paired');
   pairedTable(data,'confirmation','second-draw');
+  $('experiments').hidden=!data.trials?.length;
+  if(data.trials?.length){
+    const table=el('table'),head=el('tr');
+    for(const title of ['Sealed','Parent','Rank loss in','Fits','Inspect'])head.append(el('th',title));
+    table.append(head);
+    for(const trial of data.trials){
+      const jobs=data.jobs.filter(j=>j.phase==='adaptive'&&j.search===trial.search&&trial.methods.includes(j.method));
+      const completed=jobs.filter(j=>j.state==='committed').length;
+      const row=el('tr'),cell=el('td'),button=el('button','Image scores');
+      button.onclick=()=>{
+        $('search').value=trial.search;
+        $('phase').value='adaptive';
+        $('phase').dispatchEvent(new Event('change'));
+        $('scores').scrollIntoView();
+      };
+      cell.append(button);
+      row.append(el('th',trial.search),el('td',trial.parent),el('td',trial.trigger.join(', ')),
+        el('td',completed+' / '+jobs.length),cell);
+      table.append(row);
+    }
+    $('trial-plan').replaceChildren(table);
+    pairedTable(data,'adaptive','adaptive-effects');
+  }
   renderSmoothing(data);
 }
 function pairedTable(data,phase,target){
@@ -115,8 +138,12 @@ function pairedTable(data,phase,target){
   for(const group of Object.keys(groups)){
     const folds=Object.keys(groups).filter(f=>f!==group);
     const jobs=data.jobs.filter(j=>j.search===group&&j.phase===phase&&j.state==='committed');
-    const lookup=(m,f)=>jobs.find(j=>j.method===m&&j.fold===f)?.receipt?.fields;
-    const pairs=phase==='inner'?[['W','L'],['W+E','W'],['W+E','E']]:
+    const reference=phase==='adaptive'?data.jobs.filter(j=>j.search===group&&j.phase==='inner'&&j.state==='committed'):[];
+    const lookup=(m,f)=>[...jobs,...reference].find(j=>j.method===m&&j.fold===f)?.receipt?.fields;
+    const pairs=phase==='adaptive'?data.trials.filter(t=>t.search===group).flatMap(t=>{
+      const [candidate,control]=t.methods;
+      return [[candidate,t.parent],[control,t.parent],[candidate,control],...(t.parent==='W'?[]:[[candidate,'W']])];
+    }):phase==='inner'?[['W','L'],['W+E','W'],['W+E','E']]:
       [...new Set(jobs.map(j=>j.method))].filter(m=>m!=='W').map(m=>[m,'W']);
     for(const [a,b] of pairs){
       if(!folds.every(f=>groups[f].every(k=>lookup(a,f)?.[k]&&lookup(b,f)?.[k])))continue;

@@ -110,7 +110,10 @@ function live(runs){
   const confirming=latest.confirmations?.length>0;
   const confirmed=latest.confirmations?.reduce((count,item)=>count+item.done,0)||0;
   const finished=latest.state==='complete';
-  const heading=confirming?(finished?'Second training draw verified':'Checking the second training draw'):
+  const adapting=latest.adaptive?.total>0&&(latest.active.some(k=>k.startsWith('adaptive/'))||
+    latest.adaptive.done<latest.adaptive.total||finished);
+  const heading=adapting?(finished?'Adaptive comparisons complete':'Testing segmentation changes'):
+    confirming?(finished?'Second training draw verified':'Checking the second training draw'):
     development?(finished?'First training draw complete':'Testing how well each method transfers'):
     (finished?'Native predictions complete':'Regenerating native predictions');
   text.append(create('div',latest.id+' · '+latest.state,'eyebrow'),
@@ -125,6 +128,7 @@ function live(runs){
   progress.setAttribute('aria-label','Committed jobs');
   row.append(create('strong',done+' / '+total),create('small',development?'Development fits':'Prediction jobs'));
   status.append(row,progress);
+  if(latest.adaptive?.total)status.append(create('p',latest.adaptive.done+' / '+latest.adaptive.total+' adaptive fits'));
   if(confirming)status.append(create('p',confirmed+' / '+latest.confirmations.reduce((n,c)=>n+c.total,0)+' confirmation fits · '+groups+' complete first-draw searches'));
   const t=latest.tasks;
   status.append(create('p',development?t.smoothing+' smoothing comparisons · '+t.sampling+' sampling reports · '+latest.reviews+' review lists':
