@@ -115,6 +115,9 @@ def main():
     literature.add_argument("--area", required=True)
     literature.add_argument("--publish-metadata", action="store_true",
                             help="Add bibliographic fields from verified receipts on disk without making a query")
+    observe = sub.add_parser("diagnose",help="Register or measure a reviewed question on saved maps")
+    observe.add_argument("--id",required=True)
+    observe.add_argument("action", choices=("register","execute","replay"))
     for name in ("start", "preflight", "plan"):
         p = sub.add_parser(name)
         p.add_argument("--profile", choices=("study",), required=True)
@@ -221,6 +224,9 @@ def main():
     if args.command == "literature":
         from .valency import collect, publish_metadata
         return publish_metadata(args.area) if args.publish_metadata else collect(args.area)
+    if args.command == "diagnose":
+        from .diagnose import execute
+        return execute(args.id,args.action)
     if args.id and not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", args.id):
         parser.error("ID must contain only letters, digits, _ or -")
     if args.command == "investigate":

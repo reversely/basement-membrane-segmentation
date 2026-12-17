@@ -1,0 +1,37 @@
+"""Check what was registered independently of any local images or model installation."""
+from nomad_harness import diagnose, discontinuity
+from nomad_harness.data import GROUPS, MANIFEST, MARKED, ROOT
+from nomad_harness.diagnose import EXPERIMENTS, identity, read
+from nomad_harness.encoder import RECIPE
+from nomad_harness.valency import AREAS, digest
+
+
+def test_discontinuity_registration_uses_existing_complete_folds():
+    path = EXPERIMENTS/'moving-seam'
+    plan = read(path/'registration.json')
+    design = read(path/'design.json')
+    proposal, = [p for p in read(AREAS/design['area']/'findings.json')['proposals']
+                 if p['id']==design['proposal']]
+    assert plan['design']==design and plan['proposal']==digest(proposal)
+    assert plan['protocol']==identity(path/'protocol.md')
+    assert plan['operator']==identity(discontinuity.__file__)
+    assert plan['controller']==identity(diagnose.__file__)
+    reports = ROOT/'artifacts'/'reports'/design['study']
+    record = read(reports/'grid-interventions.json')[design['comparison']]
+    assert digest(record)==plan['comparison']
+    inputs = plan['inputs']
+    group = inputs['search']
+    assert set(record['fields'])==set(GROUPS)-{group}
+    assert set(inputs['fields'])=={f for f,row in MARKED.items() if row['group']!=group}
+    for f,spec in inputs['fields'].items():
+        fold = MARKED[f]['group']
+        assert spec['group']==fold
+        assert spec['clean']==MARKED[f]['image']['sha256_uint8_c_order']
+        assert spec['head']==record['plan']['parent_heads'][fold]
+        assert spec['parent']==record['fields'][fold][f]['parents'][inputs['parent']]['artifact']
+        assert spec['overlap']==record['calibration'][fold]['fields'][f]['artifact']
+    grid = inputs['grid']
+    assert grid==discontinuity.geometry(RECIPE,record['plan']['stride'],MANIFEST['shape_yx'])
+    for axis,n in enumerate(grid['shape']):
+        assert grid['periods'][axis]*grid['core']+max(grid['phases'])<n
+        assert (grid['periods'][axis]+1)*grid['core']<=n<(grid['periods'][axis]+2)*grid['core']

@@ -1,0 +1,11 @@
+{
+  "area": "context",
+  "proposal": "moving-seam",
+  "operator": "grid-discontinuity",
+  "study": "inner01",
+  "comparison": "T28/overlap/results.json",
+  "seed_offset": 0,
+  "arms": ["parent", "overlap"],
+  "control": "clean",
+  "resources": {"fits": 0, "new_predictions": 0, "drawing_reads": 0, "encoder_passes": 0}
+}

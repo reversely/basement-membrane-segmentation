@@ -39,6 +39,29 @@ Reopening the desk does not dispatch any jobs. Use
 Unix has a separate `./nomad desk` entry point. Windows psmux is the
 tested environment for this workflow.
 
+## Observe existing measurements
+
+The [moving seam protocol](../progress/experiments/moving-seam/protocol.md)
+uses the archived first-draw development maps. Run each command from
+the repository root with the original local study objects available.
+
+```powershell
+.\nomad.cmd diagnose --id moving-seam register
+.\nomad.cmd submit diagnose --id moving-seam execute
+.\nomad.cmd desk --jobs
+```
+
+Registration binds the screened proposal and design to the exact paired
+input archives and measurement code. It performs no measurements. Execution
+reads the existing predictions and clean arrays without refitting or accessing
+drawings. Checkpoints live in `.nomad/observations/<id>/<registration>/`.
+The same execution command can continue a partial measurement. A complete
+run writes `results.json` beside its registration only after each field
+and both axes are present. Use `.\nomad.cmd diagnose --id moving-seam replay`
+to compare a fresh read of the same inputs to the complete measurements.
+Field timings cover the individual reads and calculations. Jobs shows
+total command time. This workflow cannot dispatch training.
+
 ## Update research by area
 
 1. Follow the [map](../progress/research-map.md) to the affected thread.
