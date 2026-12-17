@@ -93,10 +93,12 @@ added. **Those final grant additions have not been exercised in another live
 Codex turn.** Do not assume they solve the integration. Copied authentication files
 were removed; zero retained copies were found at wind-down.
 
-The research API is not yet wired into native development fitting. The scientific
-scheduler, complete intervention operators, isolated fit/inference path, actual
-resource charging and full study replay still need integration. The study CLI
-continues to reject a full adaptive launch.
+The research API now consumes accepted feature revisions through separate
+AppContainer fit and single-image prediction processes. The verification run
+on inner01 with T01 sealed is recorded in the journal. This is a check against
+existing development data. The complete scientific scheduler, remaining
+operators, resource charging and prospective study replay still need integration.
+The study CLI continues to reject a full adaptive launch.
 
 ## Verification and history
 

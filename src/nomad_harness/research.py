@@ -26,6 +26,12 @@ CREATE TABLE IF NOT EXISTS fit_jobs(id TEXT PRIMARY KEY, brief TEXT NOT NULL, re
   arm TEXT NOT NULL, split TEXT NOT NULL, state TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS fit_sources(
   job TEXT PRIMARY KEY REFERENCES fit_jobs(id), role TEXT NOT NULL, source_hash TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS fit_attempts(
+  job TEXT NOT NULL, attempt INTEGER NOT NULL, fence TEXT NOT NULL UNIQUE, started REAL NOT NULL,
+  ended REAL, outcome TEXT, reason TEXT, PRIMARY KEY(job,attempt));
+CREATE TABLE IF NOT EXISTS fit_parts(
+  job TEXT NOT NULL, part TEXT NOT NULL, fence TEXT NOT NULL, receipt TEXT NOT NULL, digest TEXT NOT NULL,
+  PRIMARY KEY(job,part));
 CREATE TABLE IF NOT EXISTS history(seq INTEGER PRIMARY KEY AUTOINCREMENT, search TEXT NOT NULL,
   at REAL NOT NULL, kind TEXT NOT NULL, payload TEXT NOT NULL);
 '''
@@ -37,7 +43,8 @@ def digest(value):
 
 def checked_path(name):
     path = PurePosixPath(name)
-    if ':' in name or path.is_absolute() or '..' in path.parts or str(path) != name or '\\' in name or not name.endswith('.py'):
+    if (':' in name or path.is_absolute() or '..' in path.parts or str(path) != name
+            or '\\' in name or not name.endswith('.py') or '\0' in name):
         raise ValueError('Invalid source path')
     return name
 
@@ -51,17 +58,39 @@ def checked_cost(cost):
     return cost
 
 
+def revision_digest(identifier,brief,patch,tests):
+    """The revision includes all authorization terms, including immutable matched controls."""
+    return digest(dict(brief=identifier,authorization=digest(brief),patch=patch,tests=tests))
+
+
+def _control(brief):
+    spec = brief['contract'].get('control')
+    if spec is None:
+        return None
+    if (not isinstance(spec,dict) or set(spec)!={'files','operator','source_hash'}
+            or not isinstance(spec['files'],dict) or digest(spec['files'])!=spec['source_hash']
+            or set(spec['files'])!=set(brief['parent_files']) or spec['files']==brief['parent_files']
+            or any(spec['files'][k]!=v for k,v in brief['parent_files'].items() if k not in brief['write_scope'])):
+        raise ValueError('Control must be a distinct, bound variant of the authorized parent')
+    return spec['files']
+
+
 def _sources(identifier, brief, submission):
     parent = brief['parent_files']
     patch = json.loads(submission['patch'])
-    revision = digest({'brief': identifier, 'parent': digest(parent),
-                       'patch': patch, 'tests': json.loads(submission['tests'])})
+    revision = revision_digest(identifier,brief,patch,json.loads(submission['tests']))
     if digest(parent) != brief['parent_hash'] or revision != submission['revision']:
         raise ValueError('Source revision mismatch')
     candidate = {**parent, **patch}
     if parent == candidate:
         raise ValueError('Unchanged source')
-    return {'parent': parent, 'candidate': candidate}
+    sources = {'parent': parent, 'candidate': candidate}
+    control = _control(brief)
+    if control:
+        if control==candidate:
+            raise ValueError('Candidate equals its matched control')
+        sources['control'] = control
+    return sources
 
 
 class ResearchStore:
@@ -97,8 +126,10 @@ class ResearchStore:
             raise ValueError('Incomplete scientific brief')
         arms, splits = brief['arms'], brief['splits']
         roles = brief['implementations']
+        control = _control(brief)
+        expected = {'candidate','control'} if control else {'candidate','parent'}
         if (len(arms) != len(set(arms)) or set(roles) != set(arms)
-                or set(roles.values()) != {'parent', 'candidate'}
+                or set(roles.values()) != expected or len(arms)!=len(expected)
                 or any(not name or '/' in name for name in [*arms, *splits])):
             raise ValueError('Each arm must explicitly bind an implementation')
         if not brief['comparisons'] or len(splits) != 4 or len(set(splits)) != 4:
@@ -265,7 +296,7 @@ class AgentSession:
                 ast.parse(content, filename=name)
             if all(value == brief['parent_files'][name] for name, value in patch.items()):
                 raise ValueError('No-op source patch')
-            revision = digest({'brief': row['id'], 'parent': brief['parent_hash'], 'patch': patch, 'tests': tests})
+            revision = revision_digest(row['id'],brief,patch,tests)
             db.execute('INSERT INTO submissions VALUES(?,?,?,?,?,NULL)',
                        (revision, row['id'], canonical(patch), canonical(tests), canonical(estimate)))
             db.execute('UPDATE briefs SET state=\'submitted\',revision=?,token=NULL WHERE id=?', (revision, row['id']))

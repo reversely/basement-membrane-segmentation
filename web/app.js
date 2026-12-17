@@ -108,7 +108,47 @@ $('stats').replaceChildren(stat(data.reproduction?'Predictions restored':'Fits c
 $('phases').replaceChildren(...Object.entries(phaseNames).filter(([p])=>data.profile==='native-benchmark'?p==='native':p!=='native').map(([p,name])=>{const jobs=data.jobs.filter(j=>j.phase===p),done=jobs.filter(j=>j.state==='committed').length;const cell=el('div'),label=el('div',undefined,'phase-label');label.append(el('span',name),el('span',jobs.length?`${done} / ${jobs.length}`:'Pending'));const progress=el('progress');progress.max=jobs.length||1;progress.value=done;progress.setAttribute('aria-label',name);cell.append(label,progress);return cell}));
 const events=$('events');events.replaceChildren();for(const d of data.decisions){const n=el('div',undefined,'event');n.append(el('strong',d.search),el('span',d.selected),el('p',d.reason));events.append(n)}for(const e of data.events.slice(-5)){const detail=JSON.parse(e.detail);const n=el('div',undefined,'event');n.append(el('strong',e.kind.replaceAll('_',' ')),el('p',detail.reason||detail.key));events.append(n)}if(!events.children.length)events.append(el('div','No locked decisions or exceptions yet.','empty'));
 const key=data.id+data.jobs.map(j=>j.state+j.key).join('|')+data.maps.map(j=>j.artifact_hash).join('|');if(key!==renderKey){renderKey=key;matrix()}}
-async function refreshAgents(){try{const agents=await get('/api/agents'),list=$('agent-list');list.replaceChildren();const labels={leased:'Implementing',submitted:'Awaiting validation',accepted:'Validated',blocked:'Blocked',expired:'Lease expired',ready:'Queued'};for(const agent of agents.slice(0,6)){const row=el('div',undefined,'event');row.append(el('strong',`${agent.run} / ${agent.experiment}`),el('span',labels[agent.state]||agent.state),el('p',agent.question));if(agent.reason)row.append(el('p',agent.reason));const details=[];if(agent.revision)details.push('Revision '+agent.revision.slice(0,10));if(agent.reported_tokens!=null)details.push(agent.reported_tokens.toLocaleString()+' tokens');if(agent.state==='leased'&&agent.started)details.push(Math.floor(Date.now()/1000-agent.started)+'s elapsed');if(details.length)row.append(el('p',details.join(', ')));list.append(row)}if(!agents.length)list.append(el('div','No implementation tasks have been issued.','empty'))}catch{ $('agent-list').textContent='Agent activity is unavailable.' }}
+async function refreshAgents(){
+  const list=$('agent-list');
+  try{
+    const agents=await get('/api/agents');
+    const labels={leased:'Implementing',submitted:'Awaiting validation',accepted:'Build verified',
+                  blocked:'Blocked',failed:'Build failed',expired:'Lease expired',ready:'Queued'};
+    const rows=agents.map(agent=>{
+      const card=el('article',undefined,'implementation');
+      const counts=agent.counts||{},done=counts.committed||0,total=Object.values(counts).reduce((a,b)=>a+b,0);
+      const state=agent.measured?'Measured':counts.blocked?'Blocked':counts.leased?'Running matched jobs':
+                  total&&done===total?'Predictions ready':labels[agent.state]||agent.state;
+      const backend=agent.backend==='builtin'?'Built-in operator':agent.backend||'Implementation';
+      const title=el('div',undefined,'implementation-title');
+      title.append(el('strong',agent.run+' · '+backend+' · '+agent.family),el('strong',state));
+      card.append(title,el('h3',agent.question));
+      const details=[agent.arms.join(' / ')];
+      if(agent.revision)details.push('Revision '+agent.revision.slice(0,10));
+      if(agent.reported_tokens!=null&&agent.backend!=='builtin')details.push(agent.reported_tokens.toLocaleString()+' tokens');
+      if(agent.started)details.push(new Date(agent.started*1000).toLocaleString());
+      card.append(el('p',details.join(' · ')));
+      if(total){
+        const meter=el('progress');
+        meter.value=done;meter.max=total;
+        meter.setAttribute('aria-label','Completed verification jobs');
+        card.append(meter,el('p',done+' / '+total+' matched jobs · '+agent.images+' predictions · '+
+             Math.round(agent.seconds)+' s elapsed · '+Math.round(agent.cpu_seconds)+' CPU s in completed steps'));
+      }
+      if(agent.measured){
+        const m=agent.measured;
+        card.append(el('p',m.identical_scores+' / '+m.images+' exactly matching maps · '+
+             m.identical_thresholds+' matching thresholds · '+m.changed_binary_pixels+' changed mask pixels'));
+      }
+      if(agent.reason)card.append(el('p','Last recorded problem · '+agent.reason));
+      return card;
+    });
+    list.replaceChildren(...rows);
+    if(!agents.length)list.append(el('div','No implementation tasks have been issued.','empty'));
+  }catch{
+    list.textContent='Agent activity is unavailable.';
+  }
+}
 async function refresh(){refreshAgents();try{const id=$('runs').value;if(!id)return;const data=await get('/api/runs/'+encodeURIComponent(id));if($('runs').value!==id)return;render(data);$('connection').textContent='Updated '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'});$('error').hidden=true}catch(e){$('error').hidden=false;$('error').textContent=e.message;$('connection').textContent='Connection interrupted'}}
 async function init(){try{const runs=await get('/api/runs');runs.sort((a,b)=>a.started-b.started);$('runs').replaceChildren(...runs.map(r=>option(r.id,r.id)));if(!runs.length){$('title').textContent='No active run';$('summary').textContent='The archived comparisons are shown above.';$('connection').textContent='Connected';setTimeout(init,5000);return}const requested=new URLSearchParams(location.search).get('run');$('runs').value=runs.some(r=>r.id===requested)?requested:runs.at(-1).id;$('runs').onchange=()=>{selected=null;renderKey='';reviewToken++;$('review').hidden=true;$('image-detail').hidden=true;$('image-empty').hidden=false;history.replaceState(null,'','?run='+encodeURIComponent($('runs').value));refresh()};for(const id of ['search','phase','metric'])$(id).onchange=()=>{
   if(id!=='metric'){

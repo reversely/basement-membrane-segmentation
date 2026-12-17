@@ -26,3 +26,8 @@
 #interventions article>:is(h4,p,button){margin-inline:1.25rem}
 #interventions button{margin-block:.75rem}
 #interventions tr.overall{font-weight:bold;background:#f0f8f3}
+.implementation{padding:18px 22px}
+.implementation+.implementation{border-top:1px solid var(--line)}
+.implementation-title{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;color:var(--green)}
+.implementation progress{width:100%;margin-top:12px}
+.implementation p{overflow-wrap:anywhere}

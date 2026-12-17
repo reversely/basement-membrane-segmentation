@@ -175,6 +175,20 @@ def main():
     grid_score.add_argument("--id",required=True)
     assessment = sub.add_parser("assess",help="Compare new segmentations with parent, control and W")
     assessment.add_argument("--id",required=True)
+    operator = sub.add_parser("operator-build",help="Verify isolated execution of an eligible development revision")
+    operator.add_argument("--id",required=True)
+    operator.add_argument("--search",required=True)
+    operator_fit = sub.add_parser("operator-fit",help="Execute independently validated feature revisions")
+    operator_fit.add_argument("--id",required=True)
+    operator_fit.add_argument("--search",required=True)
+    operator_score = sub.add_parser("operator-score",help="Measure and replay the accepted operator comparison")
+    operator_score.add_argument("--id",required=True)
+    operator_score.add_argument("--search",required=True)
+    operator_score.add_argument("--replay",action="store_true")
+    operator_probe = sub.add_parser("operator-probe",help="Check frozen contrast retention and new evidence")
+    operator_probe.add_argument("--id",required=True)
+    operator_probe.add_argument("--search",required=True)
+    operator_probe.add_argument("--replay",action="store_true")
     smoothing = sub.add_parser("smoothing", help="Evaluate calibrated smoothing and conditional placement")
     smoothing.add_argument("--id", required=True)
     development = sub.add_parser("develop", help="Run the real inner comparisons with sealed outer groups")
@@ -223,6 +237,20 @@ def main():
     if args.command == "assess":
         from .adaptive_assessment import investigate
         return investigate(args.id)
+    if args.command == "operator-build":
+        from .operator_build import build
+        return build(args.id,args.search)
+    if args.command == "operator-fit":
+        from .role_dispatch import run as execute_accepted
+        return execute_accepted(args.id,args.search)
+    if args.command == "operator-score":
+        from .operator_evidence import run as measure_accepted
+        measure_accepted(args.id,args.search,args.replay)
+        return 0
+    if args.command == "operator-probe":
+        from .operator_probe import run as probe_accepted
+        probe_accepted(args.id,args.search,args.replay)
+        return 0
     if args.command == "confirm":
         from .confirmation import confirm
         return confirm(args.id)

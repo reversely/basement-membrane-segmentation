@@ -26,6 +26,20 @@ is in workflow.jsonl in the run directory. This entry point does not launch any
 untrusted candidate or release outer scores. The original inner01 run invoked
 these components separately. For individual steps use the order below.
 
+The accepted-revision verification uses an existing qualifying development
+comparison. Run these commands in a visible console. The build uses the
+four-call agent interface with the built-in backend. Code and numeric outputs
+are stored under `.nomad/inner01/verification/T01/`. The source bindings,
+leases, costs and outcome digests are in `.nomad/inner01/research.sqlite`.
+
+```powershell
+.\nomad.cmd operator-build --id inner01 --search T01
+.\nomad.cmd operator-fit --id inner01 --search T01
+.\nomad.cmd operator-score --id inner01 --search T01
+.\nomad.cmd operator-probe --id inner01 --search T01
+.\nomad.cmd operator-probe --id inner01 --search T01 --replay
+```
+
 On the completed inner01 ledger the visible investigation ran through replay
 successfully before the tracing experiment was added. It skipped the completed confirmation, reconstructed the five
 decisions and regenerated identical interval traces. All 120 fits remained at

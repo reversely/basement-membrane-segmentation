@@ -12,12 +12,14 @@ import numpy as np
 from scipy import ndimage as ndi
 
 from .isolation import run_numeric
-from .research import canonical, digest
+from .research import _sources, canonical, digest
 
 # This runner produces arrays only. A candidate can alter its own process, so
 # neither a worker's assertions nor its claimed success are evaluator evidence.
 CONTRACT = '''import importlib.util,sys
+from pathlib import Path
 import numpy as np
+sys.path.insert(0,str(Path(__file__).parent))
 def load(name, path):
     spec=importlib.util.spec_from_file_location(name,path)
     module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
@@ -100,9 +102,8 @@ def validate_submission(store, revision, root, *, image, pitch):
         raise ValueError('Unknown revision')
     brief_row = store.db.execute('SELECT * FROM briefs WHERE id=?', (row['brief'],)).fetchone()
     brief = json.loads(brief_row['payload'])
-    patch, tests = json.loads(row['patch']), json.loads(row['tests'])
-    if digest({'brief': row['brief'], 'parent': brief['parent_hash'], 'patch': patch, 'tests': tests}) != revision:
-        raise ValueError('Submitted source digest mismatch')
+    tests = json.loads(row['tests'])
+    sources = _sources(row['brief'],brief,row)
     if brief['write_scope'] != ['candidate.py']:
         raise ValueError('Feature build currently requires the candidate.py scope')
     root = Path(root).resolve()
@@ -115,22 +116,30 @@ def validate_submission(store, revision, root, *, image, pitch):
         source.mkdir()
         inputs = directory/'patches.npz'
         np.savez(inputs,pitch=pitch,**frames)
-        (source/'parent.py').write_text(brief['parent_files']['candidate.py'])
-        (source/'candidate.py').write_text(patch['candidate.py'])
+        for name,content in sources['parent'].items():
+            if name=='candidate.py':
+                continue
+            if name!='support.py':
+                raise ValueError('Unrecognized frozen support module')
+            (source/name).write_text(content,encoding='utf-8',newline='\n')
+        for role,files in sources.items():
+            (source/(role+'.py')).write_text(files['candidate.py'],encoding='utf-8',newline='\n')
         (source/'contract.py').write_text(CONTRACT)
         (source/'contract.json').write_text(canonical(brief['contract']))
         for name, content in tests.items():
             destination = source/name
             destination.parent.mkdir(parents=True, exist_ok=True)
-            destination.write_text(content)
+            destination.write_text(content,encoding='utf-8',newline='\n')
         arrays = {}
         contract_logs = {}
-        for module in ('parent', 'candidate'):
+        costs = {}
+        for module in sources:
             destination = directory/module
             result = run_numeric([sys.executable, source/'contract.py', source/(module+'.py'),inputs],
                                  [source,inputs], destination, timeout=60)
             if result['returncode']:
                 return {'passed': False, 'revision': revision, 'stage': module+'_execution', 'log': result['log']}
+            costs[module] = {k:v for k,v in result.items() if k.endswith('_seconds')}
             contract_logs[module] = result['log']
             try:
                 arrays[module] = checked_arrays(destination/'features.npz',shapes,
@@ -143,25 +152,43 @@ def validate_submission(store, revision, root, *, image, pitch):
         if not changed:
             return {'passed': False, 'revision': revision, 'stage': 'trusted_contract',
                     'log': 'Semantically unchanged feature implementation'}
-        if brief['contract'].get('operator') in ('W-no500','B-local','B-global'):
+        operators = {'candidate':brief['contract'].get('operator'),
+                     'parent':brief['contract'].get('parent_operator')}
+        if 'control' in sources:
+            operators['control'] = brief['contract']['control']['operator']
+        for role,operator in operators.items():
+            if operator is None:
+                continue
+            if operator not in ('L','W','W-no500','B-local','B-global'):
+                raise ValueError('Missing trusted contract for '+operator)
             from .methods import _native
             for name, frame in frames.items():
-                expected = _native(frame, pitch, brief['contract']['operator'])
-                if not np.allclose(arrays['candidate'][name], expected, atol=2e-6, rtol=2e-6):
+                expected = _native(frame, pitch, operator)
+                actual = arrays[role][name]
+                if (actual.shape!=expected.shape or actual.dtype!=expected.dtype
+                        or not np.allclose(actual, expected, atol=2e-6, rtol=2e-6)):
                     return {'passed': False, 'revision': revision, 'stage': 'operator_contract',
-                            'log': 'Candidate differs from the authorized feature recipe: '+name}
+                            'log': role+' differs from the authorized feature recipe on '+name}
         checks = run_numeric([sys.executable, '-c',
-                              'import sys;sys.path.insert(0,sys.argv[1]);import pytest;raise SystemExit(pytest.main(sys.argv[2:]))',
-                              str(source), '-q', '-p', 'no:cacheprovider',
+                              'import os,sys;sys.path.insert(0,sys.argv[1]);'
+                              'os.environ["NOMAD_TEST_PATCHES"]=sys.argv[2];'
+                              'import pytest;raise SystemExit(pytest.main(sys.argv[3:]))',
+                              str(source), str(inputs), '-q', '-p', 'no:cacheprovider',
                               '-c', os.devnull, '--rootdir', str(source), '--confcutdir', str(source), str(source/'tests')],
-                             [source], output, timeout=60)
+                             [source,inputs], output, timeout=60)
         if checks['returncode']:
             return {'passed': False, 'revision': revision, 'stage': 'candidate_tests', 'log': checks['log']}
+        costs['tests'] = {k:v for k,v in checks.items() if k.endswith('_seconds')}
         # Persist only verified source and logs, never untrusted pickles.
         artifact = root/revision
-        artifact.mkdir(exist_ok=False)
-        shutil.copytree(source, artifact/'source')
-        (artifact/'validation.json').write_text(canonical({'contract': contract_logs, 'tests': checks['log']}))
+        staged = directory/'validated'
+        staged.mkdir()
+        shutil.copytree(source, staged/'source')
+        (staged/'validation.json').write_text(canonical({'contract': contract_logs, 'tests': checks['log'],
+                                                        'usage':costs}),encoding='utf-8')
+        staged.rename(artifact)
         result = {'passed': True, 'revision': revision, 'stage': 'verified',
-                  'contract_digest': digest(CONTRACT), 'artifact': str(artifact)}
+                  'usage':costs,
+                  'contract_digest': digest(dict(runner=CONTRACT,terms=brief['contract'])),
+                  'sources':{k:digest(v) for k,v in sources.items()}, 'artifact': str(artifact)}
         return result

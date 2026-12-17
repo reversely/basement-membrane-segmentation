@@ -13,6 +13,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import uuid
 
 kernel = c.WinDLL('kernel32',use_last_error=True)
@@ -71,6 +72,7 @@ create = api(kernel,'CreateProcessW',w.BOOL,w.LPCWSTR,w.LPWSTR,P,P,w.BOOL,w.DWOR
              c.POINTER(Startup),c.POINTER(Process))
 wait = api(kernel,'WaitForSingleObject',w.DWORD,w.HANDLE,w.DWORD)
 exit_code = api(kernel,'GetExitCodeProcess',w.BOOL,w.HANDLE,c.POINTER(w.DWORD))
+process_times = api(kernel,'GetProcessTimes',w.BOOL,w.HANDLE,P,P,P,P)
 kill_job = api(kernel,'TerminateJobObject',w.BOOL,w.HANDLE,w.UINT)
 open_token = api(security,'OpenProcessToken',w.BOOL,w.HANDLE,w.DWORD,c.POINTER(w.HANDLE))
 token_info = api(security,'GetTokenInformation',w.BOOL,w.HANDLE,c.c_int,P,w.DWORD,c.POINTER(w.DWORD))
@@ -170,7 +172,6 @@ def execute(command,work,sid,env,timeout,log,limit):
                 os.set_handle_inheritable(handle,False)
             clear(attrs)
         try:
-            import time
             verify_token(process.process,sid)
             check(resume(process.thread)!=0xffffffff)
             until = time.monotonic()+timeout
@@ -186,7 +187,10 @@ def execute(command,work,sid,env,timeout,log,limit):
                     raise TimeoutError('Numeric worker exceeded time or log allowance')
             code = w.DWORD()
             check(exit_code(process.process,c.byref(code)))
-            return code.value
+            times = [c.c_uint64() for _ in range(4)]
+            check(process_times(process.process,*(c.byref(v) for v in times)))
+            return dict(returncode=code.value,cpu_seconds=(times[2].value+times[3].value)/10**7,
+                        worker_seconds=(times[1].value-times[0].value)/10**7)
         finally:
             close(process.thread)
             close(process.process)
@@ -213,6 +217,7 @@ def runtime(directory):
 
 
 def run(command,readonly,output,timeout,max_log_bytes):
+    started = time.monotonic()
     if Path(command[0]).resolve()!=Path(sys.executable).resolve():
         raise ValueError('Only the locked Python runtime is supported')
     output = Path(output).resolve()
@@ -251,7 +256,7 @@ def run(command,readonly,output,timeout,max_log_bytes):
                    USERPROFILE=str(work),LOCALAPPDATA=str(work),APPDATA=str(work),
                    OMP_NUM_THREADS='2',OPENBLAS_NUM_THREADS='2',PYTEST_DISABLE_PLUGIN_AUTOLOAD='1')
         log = output/'worker.log'
-        code = execute(args,work,sid,env,timeout,log,max_log_bytes)
+        usage = execute(args,work,sid,env,timeout,log,max_log_bytes)
         if log.stat().st_size>max_log_bytes:
             raise ValueError('Excessive child output')
         for path in work.iterdir():
@@ -261,4 +266,5 @@ def run(command,readonly,output,timeout,max_log_bytes):
                 if path.stat().st_size>64*1024**2 or (output/path.name).exists():
                     raise ValueError('Invalid output file')
                 shutil.copyfile(path,output/path.name)
-        return dict(returncode=code,log=log.read_text(encoding='utf-8',errors='replace'))
+        usage['log'] = log.read_text(encoding='utf-8',errors='replace')
+    return dict(**usage,wall_seconds=time.monotonic()-started)

@@ -1,4 +1,4 @@
-"""Deny-by-default macOS worker boundary with explicit read/write grants.
+"""Deny-by-default numeric workers with explicit read/write grants.
 
 This boundary is for numeric candidate/build processes. Coding backends require
 a separate authority boundary; this module never grants network access.
@@ -11,6 +11,7 @@ import socket
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 
@@ -37,6 +38,9 @@ def run_numeric(command, readonly, output, timeout=60, max_log_bytes=1024*1024):
     if os.name=='nt':
         from .windows_numeric import run
         return run(command,readonly,output,timeout,max_log_bytes)
+    import resource
+    started = time.monotonic()
+    initial = resource.getrusage(resource.RUSAGE_CHILDREN)
     output = Path(output).resolve()
     output.mkdir(parents=True, exist_ok=True)
     environment = {'PATH': '/usr/bin:/bin', 'LANG': 'en_US.UTF-8', 'PYTHONNOUSERSITE': '1',
@@ -57,7 +61,11 @@ def run_numeric(command, readonly, output, timeout=60, max_log_bytes=1024*1024):
             raise
     if log.stat().st_size > max_log_bytes:
         raise ValueError('Candidate exceeded output log limit')
-    return {'returncode': code, 'log': log.read_text(errors='replace')}
+    final = resource.getrusage(resource.RUSAGE_CHILDREN)
+    cpu = (final.ru_utime-initial.ru_utime)+(final.ru_stime-initial.ru_stime)
+    elapsed = time.monotonic()-started
+    return dict(returncode=code,log=log.read_text(errors='replace'),cpu_seconds=cpu,
+                worker_seconds=elapsed,wall_seconds=elapsed)
 
 
 def verify_boundary():

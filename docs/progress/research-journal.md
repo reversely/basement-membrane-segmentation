@@ -423,3 +423,27 @@ The ten-slot score fell from 35.63% to 32.50%. In T40, T44 gained one target out
 ### Cost and decision
 
 Extracting eight overlapping feature sets took 792 seconds. Training-only recalibration, prediction and worklist generation took 57 seconds. Evaluation took 34 seconds. No head was refitted. Replay reconstructed the effects, and the monitor opened T38’s mask and review list directly from the grid comparison. The original second-draw check concerned the fixed methods only. A prospective adaptive study must compare all eligible candidates before its single confirmation.
+
+## 2026-12-16 · 22:04 ET | An accepted revision now has a matched control
+
+The first eligible native brightness search, T01 sealed in inner01, supplied a real execution check. The controller issued a brief on the strength of low-contrast rank losses in T32 and T40. The built-in implementation received anonymous split identifiers, the parent, the change allowed, the control and the endpoint. No external model was called.
+
+### Build boundary
+
+The revision binds the whole authorization, submitted source and tests. The controller checked the wide native parent, the new local feature and its global counterpart on centre, edge, rotated and naturally uniform patches from T26. Independent checks compared repeated numerical outputs with the locked feature recipes before running the submitted tests. The build and boundary check took 58 seconds. The accepted revision begins 7747bde62f.
+
+### Why repeat an existing comparison?
+
+The first brightness experiment used trusted implementations. To verify the new execution boundary, reproduce the same eight fits and twelve image predictions using the accepted revision and control. These are additional verification costs. They give no extra weight to that search. A difference in training coordinates, an invalid numeric payload or a missing prediction stops evaluation.
+
+## 2026-12-16 · 22:14 ET | Six of eight isolated jobs have committed
+
+The controller has completed both methods in T28, T24 and T40. T32 remains. Each job first trains on three development groups. A new process then receives one unnamed clean image, pitch, fitted state and threshold for each validation prediction. The process that sees training masks has no access to validation images.
+
+### Independent checks
+
+The controller reconstructs the training coordinates and checks the training scaler, score maps, threshold sweep and validation mask. A prediction cannot replace an existing committed result. The execution history saves each accepted part, including the model before starting inference. Tests covered a late worker, an incomplete commit, a changed control contract and extra bytes in a numeric file.
+
+### Evidence barrier
+
+The evaluator must see both methods in all four splits and sealed proposal lists before it opens validation drawings. It scores the received maps separately from the pixel-by-pixel comparison with archived predictions. The subsequent frozen half-contrast check uses the same accepted code in a fresh process for each field. The full suite passed 98 tests during execution. A further targeted check reproduced the registered contrast decision from the earlier measurements.

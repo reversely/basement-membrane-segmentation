@@ -127,16 +127,33 @@ def read_agents():
                 usage = None
                 reason = None
                 started = None
+                backend,measured = None,None
+                fit_cpu,fit_seconds,images = 0.,0.,0
+                counts = dict(db.execute('SELECT state,count(*) FROM fit_jobs WHERE brief=? GROUP BY state',
+                                         (row['id'],)))
                 for event in db.execute('SELECT * FROM history WHERE search=? ORDER BY seq', (row['search'],)):
                     payload = json.loads(event['payload'])
+                    if payload.get('job','').startswith(row['id']+'/'):
+                        if event['kind']=='fit_part':
+                            fit_cpu += payload['cpu_seconds']
+                            fit_seconds += payload['seconds']
+                            images += int(payload['part']!='fit')
+                        if event['kind']=='fit_failed':
+                            reason = payload['reason']
                     if payload.get('brief') != row['id']:
                         continue
+                    if event['kind'] == 'implementation_backend': backend = payload['backend']
                     if event['kind'] == 'implementation_leased': started = event['at']
                     if event['kind'] == 'agent_usage': usage = payload
                     if event['kind'] == 'implementation_blocked': reason = payload['cause']
+                    if event['kind'] == 'build_failed': reason = payload['result']['stage']
+                    if event['kind'] == 'operator_measured':
+                        measured = {k:v for k,v in payload['summary'].items() if k!='effects'}
                 agents.append({'run': path.parent.name, 'experiment': row['id'], 'search': row['search'],
                                'question': brief['question'], 'family': brief['family'], 'state': row['state'],
                                'revision': row['revision'], 'started': started, 'reason': reason,
+                               'backend':backend,'counts':counts,'measured':measured,'arms':brief['arms'],
+                               'cpu_seconds':fit_cpu,'seconds':fit_seconds,'images':images,
                                'reported_tokens': usage['reported_tokens'] if usage else None,
                                'wall_seconds': usage['wall_seconds'] if usage else None})
         except (sqlite3.Error, ValueError, KeyError):

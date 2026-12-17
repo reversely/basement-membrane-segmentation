@@ -29,10 +29,10 @@ are checked when resolving fit jobs. Prove the following integrated path:
    negative finding and an implementation failure take different paths.
 7. Replay reconstructs the same history without invoking an agent or refitting.
 
-The API currently queues accepted fit jobs but has no consumer. A matched pair
-must bind distinct parent/candidate or variant implementations; queuing different
-arm names against the same callable is not a controlled experiment. The generic
-build check is not a substitute for family-specific semantic contracts.
+The Windows consumer in `role_dispatch.py` binds the accepted implementation
+and separate global control. Verify the full comparison through independent
+measurement and frozen probe replay before promoting the same path into
+prospective scheduling. Keep family-specific semantic checks.
 
 ## 2. Complete the scientific policy and operators
 
