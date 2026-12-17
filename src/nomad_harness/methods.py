@@ -69,6 +69,12 @@ def sample_rows(image: np.ndarray, mask: np.ndarray, pitch: float,
                 method: str, profile: str, seed: int):
     if mask is None or mask.shape != image.shape:
         raise ValueError("Training requires its matching drawing")
+    indices = sample_indices(mask, profile, seed)
+    values = features(image, pitch, method, profile).reshape(-1, features_dim(method, profile))[indices]
+    return values, mask.ravel()[indices].astype(int), indices
+
+
+def sample_indices(mask: np.ndarray, profile: str, seed: int):
     rng = np.random.default_rng(seed)
     flat = mask.ravel()
     positive = np.flatnonzero(flat)
@@ -78,20 +84,21 @@ def sample_rows(image: np.ndarray, mask: np.ndarray, pitch: float,
     sample_count = 64 if profile == "fixture" else 4096
     indices = np.concatenate((rng.choice(positive, min(sample_count, len(positive)), replace=False),
                               rng.choice(negative, min(sample_count, len(negative)), replace=False)))
-    values = features(image, pitch, method, profile).reshape(-1, features_dim(method, profile))[indices]
-    return values, flat[indices].astype(int), indices
+    return indices
 
 
 def features_dim(method: str, profile: str):
     if method == "L":
         return 5
     if method == "E":
-        return 4
+        return 4 if profile == 'fixture' else 384
     if method == "W-no500":
         return 7
     if method in ("B-local", "B-global"):
         return 10
-    if method in ("W+E", "N-random"):
+    if method == 'W+E':
+        return 13 if profile == 'fixture' else 393
+    if method == "N-random":
         return 13
     return 9
 

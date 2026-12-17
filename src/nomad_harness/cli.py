@@ -41,7 +41,7 @@ def readiness(config):
     if config.get("agent_backend") != "builtin":
         issues.append("Requested agent backend is unavailable; only builtin is implemented.")
     if config["profile"] == "study":
-        issues.append("Study isolation and DINOv2 extraction are not implemented; use fixture profile only until those are installed and verified.")
+        issues.append("Full adaptive study isolation and policy are incomplete. The fixed real-data benchmark supports L, W, E and W+E; see ./nomad benchmark --help.")
     if config["max_successful_fits"] < 100:
         issues.append("Set max_successful_fits to at least 100 for 80 inner and 20 fixed outer benchmark fits.")
     if config["max_concurrency"] != 1:
@@ -126,6 +126,9 @@ def main():
     native.add_argument("--id", required=True)
     native.add_argument("--data-root")
     native.add_argument("--foreground", action="store_true")
+    native.add_argument('--methods', nargs='+', choices=('L','W','E','W+E'), default=['L','W'])
+    native.add_argument('--encoder-cache')
+    native.add_argument('--encoder-checkpoint')
     args = parser.parse_args()
     if args.id and not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", args.id):
         parser.error("ID must contain only letters, digits, _ or -")
@@ -133,6 +136,9 @@ def main():
         command = [sys.executable, "-m", "nomad_harness.native_benchmark", "--id", args.id]
         if args.data_root: command += ["--data-root", args.data_root]
         if args.foreground: command += ["--foreground"]
+        command += ['--methods', *args.methods]
+        if args.encoder_cache: command += ['--encoder-cache', args.encoder_cache]
+        if args.encoder_checkpoint: command += ['--encoder-checkpoint', args.encoder_checkpoint]
         return subprocess.call(command)
     if args.command == "_supervise":
         return run(args.id, json.loads((root_for(args.id) / "config.json").read_text()))
@@ -174,6 +180,8 @@ def main():
     elif args.command == "resume":
         config = json.loads((root / "config.json").read_text())
         ledger.close()
+        if config['profile'] == 'native-benchmark':
+            return subprocess.call([sys.executable, '-m', 'nomad_harness.native_benchmark', '--id', args.id])
         return launch(args.id, config, False)
     elif args.command == "replay":
         rebuilt = replay_decisions(ledger)

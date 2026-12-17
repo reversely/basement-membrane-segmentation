@@ -1,6 +1,6 @@
 # Harness implementation status
 
-Phase 6 is an implementation brief. This repository contains a fixture harness and a fixed L/W benchmark on the audited real TEM export. The full adaptive study is not runnable yet. Runs named `monitored*` use synthetic fixtures; `native01` uses real images and the specified native baselines.
+Phase 6 is an implementation brief. This repository contains a fixture harness and a fixed L/W/E/W+E benchmark on the audited real TEM export. The full adaptive study is not runnable yet. Runs named `monitored*` use synthetic fixtures; `native01` uses real images and the specified native baselines. The real frozen encoder implementation and its verification are recorded in [frozen-encoder.md](progress/frozen-encoder.md).
 
 ## Implemented
 
@@ -15,7 +15,7 @@ Phase 6 is an implementation brief. This repository contains a fixture harness a
 
 ## Remaining Phase 6 work
 
-- The real DINOv2 ViT-S/14 extractor, checkpoint preparation, tiled encoder inference and strict study worker isolation are absent. Study launch is blocked even if the data and weights are supplied.
+- Real DINOv2 ViT-S/14 extraction, pinned checkpoint preparation, compact tiled token caching and E/W+E fitting are implemented. Strict study worker isolation remains absent. Full adaptive study launch stays blocked.
 - The fixture's adaptive sign rule is a control-loop demonstration. It does not implement Phase 5's eight D/B/S/G/N/M/T/V trigger families, matched controls, mechanism tests, or agent patch adapter.
 - Reference geometry is ported and its real-data inventories verified. Equal-area recovery, route preference, profile measurements, repeats, review retrieval and the complete Phase 5 §10 study deliverables are not yet wired into the evaluator.
 - CPU, accelerator, storage and token budgets are declared in config but not charged from observed use. The fixture enforces its fit ceiling and wall/worker time only.

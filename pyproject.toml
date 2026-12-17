@@ -9,6 +9,11 @@ dependencies = [
   "h5py==3.14.0",
 ]
 
+[project.optional-dependencies]
+encoder = [
+    "torch==2.9.1",
+]
+
 [dependency-groups]
 dev = ["pytest==8.4.2"]
 
