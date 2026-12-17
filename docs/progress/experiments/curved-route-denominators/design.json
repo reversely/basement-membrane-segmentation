@@ -1,0 +1,48 @@
+{
+  "operator": "route-denominators",
+  "cycle": "route-denominators",
+  "branch": "denominators",
+  "assignment": "8f5c6c15865adcbd10b030b1e641cc3e1cf43ad09d03367196110c702fe7ec30",
+  "screening": "ccc22ef0f282138373e03924e604af7f6559e502ef12bf73b49d5cabbd0653fa",
+  "area": "representation",
+  "proposal": "curved-route-denominators",
+  "primary": "unequal",
+  "controls": [
+    "zero_zero",
+    "tied_positive",
+    "invalid"
+  ],
+  "arms": [
+    "zero_zero",
+    "tied_positive",
+    "unequal",
+    "invalid"
+  ],
+  "grids": [
+    "original",
+    "overlap"
+  ],
+  "limits": {
+    "max_attempts": 2,
+    "max_fits": 0,
+    "max_cpu_hours": 0.5,
+    "max_seconds": 1800,
+    "max_gb": 2
+  },
+  "fits": 0,
+  "settings": {
+    "unit": "accepted-pair",
+    "coverage": "distinct-internal-sites"
+  },
+  "source_trial": "curved-route-opportunity",
+  "panel": "0a9485465667c8721035e1b586e88fae4e4f6f532cd68896bb816ff2e9aeeda8",
+  "outcome": "128626e3c5bf7aa9f37e0d7764db91f1b2371cf95c714759575ef367d496d13f",
+  "barrier": "c2f4e12e5725b418b46a045c6f050ae8fb13ef53d4a9c90d55707a008a12426f",
+  "review": "b0af11fd14d2ccec70a9852ebb9cf0806fe1c0d822c4d26af56b5929240e28f7",
+  "original": "1e58d6390628acea52ef2b4e96aa5e8553a54187257b6e17879c22868afee2ed",
+  "authority": "4680f23d32bba2d4678550a8789f32e4f00da01b2ba9f8d7e5d109aea900c2fd",
+  "replay": "f97b9b53c7d606b0d2ade77893591d4476eb1fe0eab809de9dc6137737b218f7",
+  "study": "overlap01",
+  "search": "all",
+  "seed_offset": 0
+}

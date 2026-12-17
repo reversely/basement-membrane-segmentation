@@ -3510,3 +3510,45 @@ Source reassessment · [route-provenance](../threads/route-provenance.md) · [cu
 All three inputs trace to the same frozen geometry library. The supplied replay reproduced all 18 sealed packets from native acquisition-derived scores, thresholds, predicted skeleton tips and matched geometric transforms. Every arm uses identical candidate coordinates. The parabolic arcs and reflections specify where to query existing pixels. They introduce no synthetic observations, anatomical structures or labels. Their coordinates are derived model hypotheses and provide no independent evidence of anatomical continuity. Blinded adjudication remains necessary for later continuity or false-bridge claims, but is unnecessary for establishing the exploratory measurement’s input provenance. The prerequisites classification covers the frozen library only. All other classifications remain unchanged. This reassessment authorizes no scoring, training or mask changes.
 
 Check feasibility under a separate protocol. No scoring has been approved.
+
+<a id="curved-route-denominators-screening"></a>
+
+## 2026-12-17 · 21:56 UTC | How many curved paths can be compared without seeing which side wins?
+
+Evidence review · [curved-route-denominators](../threads/curved-route-denominators.md) · [curved-route-opportunity](../threads/curved-route-opportunity.md) · [route-provenance](../threads/route-provenance.md) · [Source](../cycles/route-denominators/denominators/screening.json)
+
+Original · 955 sites distinguish paths in 62 of 293 spans. There are 1,658 accepted bends.
+
+Overlap · 1,214 sites distinguish paths in 77 of 283 spans. There are 1,603 accepted bends.
+
+Different sites can still give a tie in coverage. Keep the identity of the better path sealed.
+
+No direction, weight, preference score or mask change enters this check.
+
+<a id="curved-route-denominators-assignment"></a>
+
+## 2026-12-17 · 21:56 UTC | Assess How many curved paths can be compared without seeing which side wins?
+
+Investigator · [curved-route-denominators](../threads/curved-route-denominators.md) · [curved-route-opportunity](../threads/curved-route-opportunity.md) · [route-provenance](../threads/route-provenance.md) · [Source](../cycles/route-denominators/denominators/assignment.json)
+
+Admit the controlled counts-only comparison. It asks whether frozen alternatives cover unequal numbers of missed sites, a distinct question from the earlier union census. All 18 provenance packets reproduced. The released totals reconcile to 1,658 original and 1,603 overlap contests, with distinguishing sites in only 62/293 and 77/283 bounded spans. Straight directional correction improved longest omission by 0 nm against intensity everywhere. Both methods recovered the same two additional overlap sites over late averaging, with directional recall 0.00067 percentage points lower. Both original T28 residuals exceeded tolerance and T28 abstained twice. These failures justify checking whether informative curved contests exist. Matched bends provide adequate controls for counting. Retain the 18-packet, zero-fit budget and all authentication requirements.
+
+Every region on each grid contains at least one valid accepted contest with unequal counts of distinct drawn missed sites. Reconcile zero/zero, equal positive, unequal and invalid counts against every accepted inventory.
+
+T32 has 58 distinguishing original-grid sites entirely from T39. Every distinguishing contest could nevertheless reach equal numbers of different marked sites on its two bends. Repeated bends could also concentrate apparent support in one endpoint pair.
+
+One authenticated region-grid cell with zero unequal contests defeats the prediction. Report every missing cell without substitution. Missing, duplicate or unverifiable records stop measurement and leave feasibility unresolved.
+
+The released unions cannot establish the result. Report field coverage and distinct endpoint counts because repeated bends and single-field regions limit independent support. Passing permits consideration of separately approved scoring against contrast and stratified shuffled orientations only after common support is verified. It establishes neither ranking nor omission benefit. Reused fields support exploratory comparison only, without generalization or true anatomical boundary claims.
+
+<a id="curved-route-denominators-registration"></a>
+
+## 2026-12-17 · 21:56 UTC | Check the denominator before training a path scorer
+
+Registration · [curved-route-denominators](../threads/curved-route-denominators.md) · [curved-route-opportunity](../threads/curved-route-opportunity.md) · [route-provenance](../threads/route-provenance.md) · [Source](../cycles/route-denominators/denominators/registration.json)
+
+Every region on each grid contains at least one valid accepted contest with unequal counts of distinct drawn missed sites. Reconcile zero/zero, equal positive, unequal and invalid counts against every accepted inventory.
+
+Keep the original paths. Separate zero contact, equal positive counts and invalid contests.
+
+One authenticated region-grid cell with zero unequal contests defeats the prediction. Report every missing cell without substitution. Missing, duplicate or unverifiable records stop measurement and leave feasibility unresolved.

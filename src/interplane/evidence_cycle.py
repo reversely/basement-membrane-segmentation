@@ -3,20 +3,25 @@ from nomad_harness import fusion_cycle, matrix_research, reference_cycle, refine
 from nomad_harness.cycle import pin
 from nomad_harness.cycle_records import checked_result
 from nomad_harness.investigator import choice, many, record, string
-from nomad_harness.trial_control import PUBLIC, digest, read, source, stamp
+from nomad_harness.trial_control import PUBLIC, digest, read, slug, source, stamp
 
 from . import evidence_design as design, evidence_trial
 
 
 def ready(parent,plan):
     # The parent lock has already required every seed's results.json.
-    return parent.name==plan['policy']['predecessor']
+    prerequisites = plan['policy'].get('prerequisite_cycles',[])
+    return (parent.name==plan['policy']['predecessor'] and
+            all((parent.parent/slug(k)/'assessment.json').is_file() for k in prerequisites))
 
 
 def definition(plan):
     """Every experiment has one owner for both its screening and registered design."""
-    from . import alignment_design, field_design, interruption_design, orientation_design, route_design, selector_design
+    from . import (alignment_design, denominator_study, field_design, interruption_design, orientation_design,
+                   route_design, selector_design)
     branch, = plan['policy']['experiments']
+    if branch==denominator_study.BRANCH:
+        return denominator_study
     if branch==field_design.BRANCH:
         return field_design
     if branch==alignment_design.BRANCH:
@@ -60,7 +65,8 @@ def admit(cycle,folder,spec,screen):
 
 def register(cycle,folder,entry,item):
     from nomad_harness.cycle_runner import freeze_text
-    from . import alignment_design, field_design, interruption_design, orientation_design, route_design, selector_design
+    from . import (alignment_design, denominator_study, field_design, interruption_design, orientation_design,
+                   route_design, selector_design)
     controller = definition(cycle.plan)
     d = controller.authorized(cycle.public)
     fits = d['limits']['max_fits']
@@ -85,6 +91,8 @@ def register(cycle,folder,entry,item):
     elif controller is field_design:
         from . import field_trial
         field_trial.run(trial,'register')
+    elif controller is denominator_study:
+        denominator_study.run(trial,'register')
     elif controller is orientation_design:
         from . import orientation_trial
         orientation_trial.run(trial,'register')
@@ -104,6 +112,9 @@ def register(cycle,folder,entry,item):
 
 
 def measurement(branch,r):
+    if branch=='denominators':
+        from .denominator_study import evidence
+        return evidence(r)
     if branch=='centering':
         from .field_assessment import evidence
         return evidence(r)
@@ -232,6 +243,7 @@ def advance(cycle):
                                orientation='axis sensitivity and complementary recognition under frozen test-time views',
                                alignment='agreement across upper and lower profiles in censored TEM review windows',
                                centering='transfer of field-wide output cutoffs under varying membrane prevalence',
+                               denominators='effective independent units in paired route ranking and directional controls',
                                selection='ranking hidden membrane windows by visible flanks under a fixed review budget',
                                interruptions='directional recovery of marked omissions against intensity alone')[branch]
     report = refinement_cycle.review(cycle,folder,dict(parent=name),item,subject=subject)

@@ -47,6 +47,11 @@ The [released census](curved-routes-result.md) found choices touching
 pending an explicit link between those paths and the original acquisitions.
 The [provenance review](route-provenance.md) recovered all 18 frozen
 field and grid records. Scoring still needs independent admission.
+The [path preference design](route-preference.md) specifies the
+denominator and a leakage risk in using one fold's predictions to
+train another. A separate [counting protocol](../cycles/route-denominators/protocol.md)
+keeps the identities of the better paths hidden while checking
+whether all ten region and grid cells permit a comparison.
 
 The [spatial training map](spatial-head.md) follows the gain in Dice
 and longer omissions after combining depths. The [two-stage protocol](../cycles/spatial-readout/protocol.md)

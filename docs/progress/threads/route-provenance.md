@@ -65,6 +65,25 @@ Check feasibility under a separate protocol. No scoring has been approved.
 
 All three inputs trace to the same frozen geometry library. The supplied replay reproduced all 18 sealed packets from native acquisition-derived scores, thresholds, predicted skeleton tips and matched geometric transforms. Every arm uses identical candidate coordinates. The parabolic arcs and reflections specify where to query existing pixels. They introduce no synthetic observations, anatomical structures or labels. Their coordinates are derived model hypotheses and provide no independent evidence of anatomical continuity. Blinded adjudication remains necessary for later continuity or false-bridge claims, but is unnecessary for establishing the exploratory measurement’s input provenance. The prerequisites classification covers the frozen library only. All other classifications remain unchanged. This reassessment authorizes no scoring, training or mask changes.
 
+### How many curved paths can be compared without seeing which side wins?
+
+2026-12-17 · 21:56 UTC · Evidence review · [Full entry](../cycles/journal.md#curved-route-denominators-screening)
+
+Original · 955 sites distinguish paths in 62 of 293 spans. There are 1,658 accepted bends.
+
+### Assess How many curved paths can be compared without seeing which side wins?
+
+2026-12-17 · 21:56 UTC · Investigator · [Full entry](../cycles/journal.md#curved-route-denominators-assignment)
+
+Admit the controlled counts-only comparison. It asks whether frozen alternatives cover unequal numbers of missed sites, a distinct question from the earlier union census. All 18 provenance packets reproduced. The released totals reconcile to 1,658 original and 1,603 overlap contests, with distinguishing sites in only 62/293 and 77/283 bounded spans. Straight directional correction improved longest omission by 0 nm against intensity everywhere. Both methods recovered the same two additional overlap sites over late averaging, with directional recall 0.00067 percentage points lower. Both original T28 residuals exceeded tolerance and T28 abstained twice. These failures justify checking whether informative curved contests exist. Matched bends provide adequate controls for counting. Retain the 18-packet, zero-fit budget and all authentication requirements.
+
+### Check the denominator before training a path scorer
+
+2026-12-17 · 21:56 UTC · Registration · [Full entry](../cycles/journal.md#curved-route-denominators-registration)
+
+Every region on each grid contains at least one valid accepted contest with unequal counts of distinct drawn missed sites. Reconcile zero/zero, equal positive, unequal and invalid counts against every accepted inventory.
+
 ## Related questions
 
 - [Can equally sized bends reach different marked misses?](curved-route-opportunity.md)
+- [How many curved paths can be compared without seeing which side wins?](curved-route-denominators.md)

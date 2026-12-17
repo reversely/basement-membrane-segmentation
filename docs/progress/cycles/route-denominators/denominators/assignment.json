@@ -1,0 +1,23 @@
+{
+  "response_digest": "1ee46e92fa89409cd8880e3b4e51246a282de96965050a7c9861289ec16a404f",
+  "turn": "3539378317641d69afd161fd58c1aa087f64e8ec4456dfbf7f296634246dda44",
+  "usage": {
+    "input_tokens": 14710,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 500,
+    "reasoning_output_tokens": 111
+  },
+  "completed": "2026-12-17T21:56:56.324908+00:00",
+  "screening": "ccc22ef0f282138373e03924e604af7f6559e502ef12bf73b49d5cabbd0653fa",
+  "review": {
+    "action": "compare",
+    "fit": "exact",
+    "data": "available",
+    "reason": "Admit the controlled counts-only comparison. It asks whether frozen alternatives cover unequal numbers of missed sites, a distinct question from the earlier union census. All 18 provenance packets reproduced. The released totals reconcile to 1,658 original and 1,603 overlap contests, with distinguishing sites in only 62/293 and 77/283 bounded spans. Straight directional correction improved longest omission by 0 nm against intensity everywhere. Both methods recovered the same two additional overlap sites over late averaging, with directional recall 0.00067 percentage points lower. Both original T28 residuals exceeded tolerance and T28 abstained twice. These failures justify checking whether informative curved contests exist. Matched bends provide adequate controls for counting. Retain the 18-packet, zero-fit budget and all authentication requirements.",
+    "prediction": "Every region on each grid contains at least one valid accepted contest with unequal counts of distinct drawn missed sites. Reconcile zero/zero, equal positive, unequal and invalid counts against every accepted inventory.",
+    "counterexample": "T32 has 58 distinguishing original-grid sites entirely from T39. Every distinguishing contest could nevertheless reach equal numbers of different marked sites on its two bends. Repeated bends could also concentrate apparent support in one endpoint pair.",
+    "falsifier": "One authenticated region-grid cell with zero unequal contests defeats the prediction. Report every missing cell without substitution. Missing, duplicate or unverifiable records stop measurement and leave feasibility unresolved.",
+    "limitation": "The released unions cannot establish the result. Report field coverage and distinct endpoint counts because repeated bends and single-field regions limit independent support. Passing permits consideration of separately approved scoring against contrast and stratified shuffled orientations only after common support is verified. It establishes neither ranking nor omission benefit. Reused fields support exploratory comparison only, without generalization or true anatomical boundary claims."
+  }
+}

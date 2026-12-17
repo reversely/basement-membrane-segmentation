@@ -27,6 +27,11 @@ comparison needs its own allowance.
   reproduced. A scoring design must still isolate training by held
   region, freeze the common library and contrast controls, predefine
   orientation strata and show the denominator for each region.
+  The [counts-only gate](../progress/cycles/route-denominators/protocol.md)
+  requires an unequal contest in every region on both grids. If
+  this holds, assess the [native training design](../progress/maps/route-preference.md).
+  Pooling other regions' frozen curves to train the scorer would leak
+  the held group through the heads that generated those curves.
 - The [orientation comparison](../progress/cycles/axis-exchange/protocol.md) tests
   whether an exact transpose gives complementary recognition on the same
   acquired tissue. The trigger reproduced and the investigator admitted

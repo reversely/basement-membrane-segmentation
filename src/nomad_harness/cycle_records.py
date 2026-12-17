@@ -118,6 +118,7 @@ def ordered_programs():
         if plan['id']!=name:
             raise ValueError('Mismatched research cycle')
         parents = {plan['policy'].get('predecessor')}
+        parents.update(plan['policy'].get('prerequisite_cycles',[]))
         for seed in plan['seeds']:
             path = PUBLIC/slug(seed)/'design.json'
             if path.is_file():

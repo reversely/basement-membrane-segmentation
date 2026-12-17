@@ -1,0 +1,59 @@
+{
+  "id": "route-denominators",
+  "purpose": "How many curved paths can be compared without seeing which side wins?",
+  "seeds": [
+    "curved-route-opportunity"
+  ],
+  "policy": {
+    "kind": "paired-evidence",
+    "predecessor": "model-investigations",
+    "experiments": {
+      "denominators": {
+        "trial": "curved-route-denominators",
+        "operator": "route-denominators",
+        "area": "representation",
+        "title": "How many curved paths can be compared without seeing which side wins?",
+        "evidence": "route-preference.md",
+        "primary": "unequal",
+        "controls": [
+          "zero_zero",
+          "tied_positive",
+          "invalid"
+        ],
+        "source_review": "b0af11fd14d2ccec70a9852ebb9cf0806fe1c0d822c4d26af56b5929240e28f7",
+        "settings": {
+          "unit": "accepted-pair",
+          "coverage": "distinct-internal-sites"
+        },
+        "limits": {
+          "max_attempts": 2,
+          "max_fits": 0,
+          "max_cpu_hours": 0.5,
+          "max_seconds": 1800,
+          "max_gb": 2
+        },
+        "source_decision": "4680f23d32bba2d4678550a8789f32e4f00da01b2ba9f8d7e5d109aea900c2fd"
+      }
+    },
+    "prerequisite_cycles": [
+      "route-provenance"
+    ]
+  },
+  "limits": {
+    "active_investigators": 1,
+    "active_trials": 3,
+    "turns": 6,
+    "attempts_per_review": 2,
+    "max_output_tokens": 3500,
+    "max_input_tokens": 24000,
+    "max_response_chars": 14500,
+    "turn_seconds": 240,
+    "output_tokens": 21000,
+    "input_tokens": 144000,
+    "max_seconds": 86400,
+    "searches": 2,
+    "hits_per_search": 6,
+    "dispatch_attempts": 2,
+    "additional_fits": 0
+  }
+}

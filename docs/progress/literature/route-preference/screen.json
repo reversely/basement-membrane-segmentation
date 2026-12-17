@@ -1,0 +1,159 @@
+{
+  "date_utc": "2026-12-17",
+  "tool": "mcp__valency__semantic_search_papers",
+  "scope": "Title and abstract screening for incremental alignment information, reliability, permutation validity and leakage. No source or category filters.",
+  "queries": [
+    {
+      "question": "Directional cue",
+      "request": {
+        "query": "How can local structure tensor orientation and its confidence discriminate true curvilinear membrane or vessel continuations from equally strong transverse ridge contrast at competing image paths?",
+        "limit": 6,
+        "include_abstract": true
+      },
+      "metadata": {
+        "request_id": "6f2a2b3813bd4c8cb4ddb13510594204",
+        "tool": "semantic_search_papers",
+        "duration_ms": 1206,
+        "server_version": "0.12.6",
+        "db_duration_ms": 1205
+      },
+      "confidence": "good_match",
+      "count": 6,
+      "warnings": [],
+      "partial": false,
+      "hits": [
+        {
+          "key": "A1",
+          "rank": 1,
+          "id": "26099143",
+          "title": "Detecting Curvilinear Features Using Structure Tensors.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26099143/",
+          "decision": "include",
+          "reason": "A structure-tensor comparison includes scanning electron microscopy and estimates magnitude and orientation. It does not test competing lung continuations."
+        },
+        {
+          "key": "A2",
+          "rank": 2,
+          "id": "28237921",
+          "title": "Curvilinear Structure Analysis by Ranking the Orientation Responses of Path Operators.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28237921/",
+          "decision": "include",
+          "reason": "RORPO separates path intensity and directional features in 3D. Motivation for two cues only. Its operator and performance do not transfer."
+        },
+        {
+          "key": "A3",
+          "rank": 3,
+          "id": "1809.08678v2",
+          "title": "Curvilinear Structure Enhancement by Multiscale Top-Hat Tensor in 2D/3D Images",
+          "url": "https://arxiv.org/abs/1809.08678",
+          "decision": "related",
+          "reason": "Likely preprint of A6 based on method and title. Count once as background."
+        },
+        {
+          "key": "A4",
+          "rank": 4,
+          "id": "22287240",
+          "title": "Contrast-independent curvilinear structure detection in biomedical images.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22287240/",
+          "decision": "include",
+          "reason": "Oriented phase congruency challenges dependence on intensity alone. Different filter and imaging conditions."
+        },
+        {
+          "key": "A5",
+          "rank": 5,
+          "id": "1902.00550v1",
+          "title": "2D and 3D Vascular Structures Enhancement via Multiscale Fractional Anisotropy Tensor",
+          "url": "https://arxiv.org/abs/1902.00550",
+          "decision": "exclude",
+          "reason": "Hessian vessel enhancement introduces a new detector rather than isolating alignment on fixed pairs."
+        },
+        {
+          "key": "A6",
+          "rank": 6,
+          "id": "31176770",
+          "title": "The multiscale top-hat tensor enables specific enhancement of curvilinear structures in 2D and 3D images.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31176770/",
+          "decision": "background",
+          "reason": "Multiscale top-hat tensor enhancement targets noisy and low-contrast structures. No controlled orientation shuffle on identical paths."
+        }
+      ]
+    },
+    {
+      "question": "Conditional control and leakage",
+      "request": {
+        "query": "How should conditional permutation controls preserve correlated predictors and spatial dependence when measuring orientation information, and how can data leakage bias feature validation across grouped images?",
+        "limit": 6,
+        "include_abstract": true
+      },
+      "metadata": {
+        "request_id": "966e206b05b743d999ca179a9d186e72",
+        "tool": "semantic_search_papers",
+        "duration_ms": 984,
+        "server_version": "0.12.6",
+        "db_duration_ms": 983
+      },
+      "confidence": "ambiguous_match",
+      "count": 6,
+      "warnings": [
+        "Multiple similar results - top match may not be definitive"
+      ],
+      "partial": false,
+      "hits": [
+        {
+          "key": "B1",
+          "rank": 1,
+          "id": "10.1101/2025.04.01.646146v2",
+          "title": "Stimulus-Driven Leakage in Naturalistic Neuroimaging",
+          "url": "https://doi.org/10.1101/2025.04.01.646146",
+          "decision": "related",
+          "reason": "Preprint title matches B2. Count this leakage concern once."
+        },
+        {
+          "key": "B2",
+          "rank": 2,
+          "id": "43075068",
+          "title": "Stimulus-driven leakage in naturalistic neuroimaging.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43075068/",
+          "decision": "include",
+          "reason": "Repeating signals can leak across nominally different participants. Analogy for dependence between related images or derived examples."
+        },
+        {
+          "key": "B3",
+          "rank": 3,
+          "id": "38418819",
+          "title": "Data leakage inflates prediction performance in connectome-based machine learning models.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38418819/",
+          "decision": "include",
+          "reason": "Feature selection and subject recurrence inflated prediction accuracy in small connectome datasets. Supports tracking upstream fitting and split identities."
+        },
+        {
+          "key": "B4",
+          "rank": 4,
+          "id": "10.1101/2023.06.09.544383v2",
+          "title": "The effects of data leakage on connectome-based machine learning models",
+          "url": "https://doi.org/10.1101/2023.06.09.544383",
+          "decision": "related",
+          "reason": "Related preprint of the connectome leakage study. No independent replication assumed."
+        },
+        {
+          "key": "B5",
+          "rank": 5,
+          "id": "38234740",
+          "title": "The effects of data leakage on connectome-based machine learning models.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38234740/",
+          "decision": "related",
+          "reason": "Matching connectome title and abstract. No independent replication assumed."
+        },
+        {
+          "key": "B6",
+          "rank": 6,
+          "id": "10.64898/2026.09.14.750774v1",
+          "title": "A Test for Confounding in Coupling of Multimodal Neuroimaging Data",
+          "url": "https://doi.org/10.64898/2026.09.14.750774",
+          "decision": "include",
+          "reason": "A preprint on covariate-dependent exchangeability in brain-map permutations. Motivates checking strata and avoiding a significance claim. It does not validate pixel shuffling."
+        }
+      ]
+    }
+  ]
+}

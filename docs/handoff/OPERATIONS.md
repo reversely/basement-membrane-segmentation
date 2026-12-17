@@ -124,6 +124,16 @@ The [replay test](../../tests/test_route_provenance.py) verifies the
 public commitments and compares the native packets on a workstation
 with the original artifacts.
 
+Follow the [counts-only review](http://127.0.0.1:8765/research?area=representation&thread=curved-route-denominators).
+The released counts contain no per-pair winners. One atomic job
+checks the geometry, inventory and sparse measurements across both
+grids before publishing the aggregate. After release, replay the
+three committed sources in the attached workspace.
+
+```powershell
+.\interplane.cmd submit trial --id curved-route-denominators replay
+```
+
 ## Inspect the orientation and curved-route decisions
 
 The supervisor reads the [orientation](../progress/cycles/axis-exchange/plan.json)

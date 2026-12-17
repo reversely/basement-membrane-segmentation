@@ -7,6 +7,15 @@ from . import boundary, evidence_design as design, evidence_cycle
 
 
 def statement(q):
+    if q['branch']=='denominators':
+        lines = [f"{grid.capitalize()} · {v['differential_sites']:,} sites distinguish paths in "
+                 f"{v['differential_spans']} of {v['spans']} spans. There are {v['competing']:,} accepted bends."
+                 for grid,v in q['grids'].items()]
+        return ('Check the denominator before training a path scorer',
+                'Each region on both grids should contain at least one pair reaching unequal counts of missed marks.',
+                'Keep the original paths. Separate zero contact, equal positive counts and invalid contests.',lines+[
+                'Different sites can still give a tie in coverage. Keep the identity of the better path sealed.',
+                'No direction, weight, preference score or mask change enters this check.'])
     if q['branch']=='centering':
         lines = []
         for category,label in (('high','excess'),('low','shortfall')):
@@ -237,6 +246,30 @@ def measured_selection(t,reg,result):
     return lines
 
 
+def measured_denominators(t,reg,r):
+    from . import denominator_study
+    c = denominator_study.validate(r)
+    if c['assessment']!=reg['design']['authority'] or c['barrier']!=reg['design']['barrier']:
+        raise ValueError('Denominators belong to a different path library')
+    rows,lines = [],[]
+    for grid in reg['design']['grids']:
+        total = sum(g[grid]['competing'] for g in c['groups'].values())
+        unequal = sum(g[grid]['unequal'] for g in c['groups'].values())
+        lines.append(f"{grid.capitalize()} · {unequal:,} of {total:,} pairs ({unequal/total:.2%}) reached unequal counts.")
+        for group,v in sorted(c['groups'].items()):
+            x = v[grid]
+            rows.append([grid,group,f"{x['represented_fields']}/{x['fields']}",
+                         *[str(x[k]) for k in ('endpoint_pairs','competing','zero_zero','tied_positive','invalid','unequal')]])
+    missing = ', '.join(v['fold']+' on '+v['grid'] for v in c['missing'])
+    lines.append(('Unresolved · '+missing+'.') if missing else
+                 'All ten region and grid combinations have a nonempty denominator. No ranking was tested.')
+    t.update(status='Supported' if c['eligible'] else 'Unresolved',decision=' '.join(lines),
+             observations=dict(run=t['id'],source='experiments/'+t['id']+'/results.json',
+                columns=['Grid','Region','Fields','Tip pairs','Bends','No hits','Tied','Invalid','Unequal'],rows=rows,
+                note='Fields with unequal contact counts over marked fields. Several bends can share the same two tips.'))
+    return lines
+
+
 def measured_centering(t,reg,r):
     from nomad_harness.five_trial import key
     from . import field_design, field_trial, field_assessment
@@ -389,6 +422,7 @@ def attach(root,program,topics,by_area,append):
     plan,branch,spec = controller.specification(root)
     measure = dict(boundaries=measured_boundary,references=measured_reference,orientation=measured_orientation,
                    opportunity=measured_opportunity,alignment=measured_alignment,centering=measured_centering,
+                   denominators=measured_denominators,
                    interruptions=measured_interruptions,selection=measured_selection)[branch]
     return _attach(root,program,topics,by_area,append,branch,spec,controller.question(root),
                    lambda:controller.authorized(root),measure)
@@ -407,6 +441,9 @@ def _attach(root,program,topics,by_area,append,branch,spec,q,authorize,measure):
     related = list(plan['seeds'])
     if branch=='neighborhood':
         related.append(q['pilot']['trial'])
+    if branch=='denominators':
+        from .route_review import KIND
+        related.append(KIND)
     tags = [name,*related]
     t = topics[name] = dict(id=name,area=spec['area'],title=spec['title'],method=method,
                 prior=q['source_trial'],related=related,effects=[],proposals=[],

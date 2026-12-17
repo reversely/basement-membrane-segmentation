@@ -1,0 +1,101 @@
+{
+  "question": {
+    "name": "curved-route-denominators",
+    "branch": "denominators",
+    "eligible": true,
+    "area": "representation",
+    "source_trial": "curved-route-opportunity",
+    "panel": "0a9485465667c8721035e1b586e88fae4e4f6f532cd68896bb816ff2e9aeeda8",
+    "outcome": "128626e3c5bf7aa9f37e0d7764db91f1b2371cf95c714759575ef367d496d13f",
+    "barrier": "c2f4e12e5725b418b46a045c6f050ae8fb13ef53d4a9c90d55707a008a12426f",
+    "review": "b0af11fd14d2ccec70a9852ebb9cf0806fe1c0d822c4d26af56b5929240e28f7",
+    "original": "1e58d6390628acea52ef2b4e96aa5e8553a54187257b6e17879c22868afee2ed",
+    "authority": "4680f23d32bba2d4678550a8789f32e4f00da01b2ba9f8d7e5d109aea900c2fd",
+    "replay": "f97b9b53c7d606b0d2ade77893591d4476eb1fe0eab809de9dc6137737b218f7",
+    "proposal": {
+      "change": "Freeze identical-endpoint, equal-length, equal-added-area curved pairs. Score each route using transverse contrast, then add mean axial agreement between its tangent and independently extracted local image orientation along its exclusive interior. Keep shared pixels and endpoint evidence identical. Fit weights exclusively outside each held-out region. This tests route ranking without regenerating candidates or repeating directional correction.",
+      "control": "Compare contrast alone and contrast plus shuffled orientations. Permute axial orientations within field, contrast and orientation-confidence strata while preserving positions, confidence and candidate geometry. Freeze permutation seeds and aggregate across permutations. Match training, tuning budgets, abstention rules and regional splits. Separately compare common image error and longest omission at matched recall.",
+      "prediction": "Native alignment increases region-balanced held-out preference P over both controls on each grid. Define P as the fraction favoring the route covering more drawn missed sites, counting score ties as half. Restrict to common contests with unequal drawn coverage. Report abstentions, exclusions and regional denominators separately.",
+      "reject_if": "Reject the predicted incremental preference if either native-minus-contrast or native-minus-mean-shuffled region-balanced P is zero or negative on either grid with complete common comparisons. Missing regional comparisons remain unresolved. Claim omission benefit only if longest omission decreases against intensity at matched recall on both grids without increased common image error.",
+      "prerequisites": "Obtain separate scoring approval. Freeze the library, scoring definitions, orientation estimator, strata, splits and missing-data rules before evaluation. Verify access to registered clean images and drawing-independent native edge assessment. Require blinded anatomical adjudication of proposed connections before making continuity or false-bridge claims. Incomplete drawings alone cannot supply those labels."
+    },
+    "grids": {
+      "original": {
+        "competing": 1658,
+        "differential_sites": 955,
+        "regions": [
+          "T01",
+          "T24",
+          "T28",
+          "T32",
+          "T40"
+        ],
+        "differential_spans": 62,
+        "spans": 293
+      },
+      "overlap": {
+        "competing": 1603,
+        "differential_sites": 1214,
+        "regions": [
+          "T01",
+          "T24",
+          "T28",
+          "T32",
+          "T40"
+        ],
+        "differential_spans": 77,
+        "spans": 283
+      }
+    },
+    "support": {
+      "T05": {
+        "original": 26,
+        "overlap": 83
+      },
+      "T11": {
+        "original": 101,
+        "overlap": 240
+      },
+      "T17": {
+        "original": 187,
+        "overlap": 143
+      },
+      "T26": {
+        "original": 194,
+        "overlap": 143
+      },
+      "T28": {
+        "original": 86,
+        "overlap": 111
+      },
+      "T38": {
+        "original": 0,
+        "overlap": 4
+      },
+      "T39": {
+        "original": 58,
+        "overlap": 155
+      },
+      "T44": {
+        "original": 84,
+        "overlap": 144
+      },
+      "T46": {
+        "original": 219,
+        "overlap": 191
+      }
+    },
+    "plan": "a0fe2ac8c549bac60c7fbaa24c875e708d12283153b6cb21adaba764181fa8bd",
+    "protocol": "131898dfc32288d55cb118011c683e8a8ee3172c9f06e15f9356a189d1a4f0ca",
+    "method": "360a1c252375bb050066bbbc769f886c8c3c566e0a1a49b9f5d7e71545fc51bb",
+    "evidence": "1fd85085a3c9716b3c7d7140c75dd848b175f43f28c0d78e4e973baeb646926e",
+    "literature": {
+      "screen.json": "ced3ef15393acec05f87da906228997204e31400ec6121ff6584b0a87820c66a",
+      "README.md": "b50a98703a9e6f6e299fc2dcd25b4f0abe6f7cff719dbac60ce4082037d65c57"
+    },
+    "study": "overlap01",
+    "search": "all",
+    "seed_offset": 0
+  },
+  "completed": "2026-12-17T21:56:42.324122+00:00"
+}

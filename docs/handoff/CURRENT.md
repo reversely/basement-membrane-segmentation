@@ -167,6 +167,12 @@ At 21:39:45 the supervisor recovered a journal publication failure
 without repeating the review. The retained history shows the original
 deferral and the new evidence separately.
 
+At 21:56:57 UTC a [separate admission](../progress/threads/curved-route-denominators.md)
+authorized counting the pairs that can settle a preference. The
+1,658 original and 1,603 overlap pairs are upper bounds. Different
+sites can contribute equal hit counts. The new measurement cannot
+expose the winning side, fit a scorer or change the late mask.
+
 The [field-calibration plan](../progress/cycles/field-calibration/protocol.md)
 addresses a different failure. On both grids T05 and T38 selected at
 least 1.5 times the marked area. T28, T44 and T46 selected at most

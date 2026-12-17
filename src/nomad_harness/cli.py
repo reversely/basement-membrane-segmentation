@@ -287,6 +287,8 @@ def main():
             from interplane.alignment_trial import run as controlled
         elif operator=='field-centering':
             from interplane.field_trial import run as controlled
+        elif operator=='route-denominators':
+            from interplane.denominator_study import run as controlled
         elif operator=='route-census':
             from interplane.route_trial import run as controlled
         elif operator in ('native-boundary','reference-recognition'):
