@@ -2,6 +2,14 @@
 
 17 December 2026, Toronto
 
+The [microscopy workspace](OPERATIONS.md#microscopy-workspace) runs separately
+on port 8766. The lung subset includes 13 TEM fields and seven SBF-SEM planes.
+The Windows Edge check exercised T11, T17 and 0028 profiles, a server restart
+with a 0029 draft, two saved revisions, native export and a new SEM import.
+The example lines sample greyscale intensity. Their lengths describe the
+sampling window. The T17 footprint is an exploratory estimate and the
+serial cut step remains unverified.
+
 The [paired replication](../progress/threads/paired-draws.md) opened
 from the investigator's signed request. Two Valency searches and a
 [recorded review](../progress/cycles/paired-draws/review/review.json)

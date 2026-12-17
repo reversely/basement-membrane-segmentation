@@ -1,5 +1,55 @@
 # Operations and storage
 
+## Microscopy workspace
+
+From the repository root, use uv, Python 3.13 and curl. The first command
+reads available NeXus inputs and fetches missing lung files from NOMAD.
+Repeat it to check the pinned sources and repair damaged array copies.
+The desktop app also accepts imports on an empty workspace.
+
+```powershell
+.\nomad.cmd microscopy import-lung
+.\nomad.cmd microscopy verify
+.\nomad.cmd microscopy desk --open
+```
+
+Use [the microscopy desk](http://127.0.0.1:8766/) in the browser. Ctrl+C stops
+the foreground server. On Unix the equivalent prefix is `./nomad microscopy`.
+The runtime is pinned in `microscopy/uv.lock`. Keep the entire
+`.nomad/microscopy` directory on persistent local storage or set
+`MICROSCOPY_ROOT` for every command. Back up the directory while stopped.
+Restore it under the same root and run `verify` before reopening the desk.
+
+For a web installation run `uv run --project microscopy --locked --no-dev python -m microscopy desk --host 127.0.0.1 --port 8766`
+under a process manager. Route a dedicated HTTPS origin through an
+authenticated reverse proxy to this Waitress service, including the site
+root, /assets and /api. Allow uploads up to 256 MiB. Users with access share
+one collection store and revision history. Authentication belongs to the proxy.
+The local browser uses a generated ID to recover drafts.
+
+Choose **Import** for unsigned 8/16-bit greyscale PNG or TIFF, including
+multipage TIFF. Check file order and enter both pixel sizes in nm. Add a
+different calibration or another modality by copying the first collection
+in the next import. Each collection supports one serial stack. Keep original
+uploads separately. The store retains pixel arrays, filenames and hashes.
+
+Select **Profile** and drag across an image. Drag an endpoint to adjust it.
+Use **Raw** to inspect the underlying image, **Validation** to verify native
+arrays and inspect provenance, and the correspondence control below the images
+to inspect overlap. Arrow keys step serial planes. **Save revision** records
+the views and notes. **History** reopens or exports an exact revision as JSON.
+The graph exports the currently plotted samples as CSV.
+
+Run the numerical checks and the real browser test after importing the lung
+collection. The browser test uses an isolated temporary database and hard
+links on the same volume. Windows uses installed Edge. Unix requires
+Playwright Chromium and remains untested.
+
+```powershell
+uv run --project microscopy --locked python -m pytest microscopy/checks.py -q
+uv run --project microscopy --locked python -m microscopy.check_browser
+```
+
 ## Verify an isolated study split
 
 Use `.\nomad.cmd submit test -q -s -rs --tb=short tests/test_study_roles.py`.

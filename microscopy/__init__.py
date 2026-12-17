@@ -1,0 +1,1 @@
+"""Independently served microscopy workspace."""

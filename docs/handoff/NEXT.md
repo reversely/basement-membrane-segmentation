@@ -1,5 +1,15 @@
 # Next work
 
+## Microscopy workspace
+
+Validate the T11–T17 transform with independent local landmarks before enabling
+linked navigation. Establish serial drift, spacing and trace support before
+quantifying depth. The browser currently supports independent raw planes and
+manual profile placement. Automated morphometry, simulation, agent operation,
+deployment testing and the 30-minute performance study remain open.
+
+## Segmentation study
+
 Begin with the [research map](../progress/research-map.md) and the relevant
 [area review](../progress/literature/README.md). The user authorized testing
 without a separate prompt per experiment. Preserve existing source identities and keep released fixed
