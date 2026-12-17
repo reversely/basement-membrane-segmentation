@@ -3862,3 +3862,407 @@ The sole learned spatial primary will exceed every control in equal-region overl
 Compare the frozen average, pointwise head, fixed stencil and both Gaussian scales.
 
 Any failed primary criterion prevents advancement. A pointwise tie leaves recalibration or depth mixing sufficient. A fixed-filter tie leaves simple smoothing sufficient. Report T01 and T28 separately and retain every failed contrast without substituting another arm.
+
+<a id="five-spatial-head-result"></a>
+
+## 2026-12-17 · 22:55 UTC | Do adjacent responses at two depths recover drawn membrane beyond pointwise mixing?
+
+Measured result · [five-spatial-head](../threads/five-spatial-head.md) · [five-split-depth](../threads/five-split-depth.md) · [five-directional-gaps](../threads/five-directional-gaps.md) · [depth-pair-cost](../threads/depth-pair-cost.md) · [spatial-head-cost](../threads/spatial-head-cost.md) · [Source](../experiments/five-spatial-head/results.json)
+
+Original vs archive · Dice 50.7187% · +9.678 pp (+23.582% relative) · Longest miss -272.87 nm.
+
+Original vs pointwise · Dice 50.7187% · +0.062 pp (+0.122% relative) · Longest miss -10.34 nm.
+
+Original vs gaussian100 · Dice 50.7187% · +10.396 pp (+25.781% relative) · Longest miss -458.92 nm.
+
+Original vs gaussian50 · Dice 50.7187% · +3.954 pp (+8.456% relative) · Longest miss -275.94 nm.
+
+Original vs uniform · Dice 50.7187% · +1.957 pp (+4.014% relative) · Longest miss -123.96 nm.
+
+Original vs late · Dice 50.7187% · +0.025 pp (+0.048% relative) · Longest miss -10.33 nm.
+
+Overlap vs archive · Dice 52.1574% · +8.572 pp (+19.667% relative) · Longest miss -294.82 nm.
+
+Overlap vs pointwise · Dice 52.1574% · -0.109 pp (-0.209% relative) · Longest miss +36.40 nm.
+
+Overlap vs gaussian100 · Dice 52.1574% · +11.372 pp (+27.882% relative) · Longest miss -418.89 nm.
+
+Overlap vs gaussian50 · Dice 52.1574% · +5.195 pp (+11.061% relative) · Longest miss -259.97 nm.
+
+Overlap vs uniform · Dice 52.1574% · +2.635 pp (+5.320% relative) · Longest miss -118.14 nm.
+
+Overlap vs late · Dice 52.1574% · -0.146 pp (-0.280% relative) · Longest miss +64.63 nm.
+
+Failed · better_late, better_pointwise, majority, every_exclusion, matched, omission, precision.
+
+The first two fits came from the timed fold. No encoder update was made.
+
+25.8 minutes across 111 attempts. 8 new residual fits.
+
+<a id="five-field-centering-screening"></a>
+
+## 2026-12-17 · 22:55 UTC | Can a cutoff travel between acquisitions after centering each score field?
+
+Evidence review · [five-field-centering](../threads/five-field-centering.md) · [five-split-depth](../threads/five-split-depth.md) · [spatial-head-cost](../threads/spatial-head-cost.md) · [five-spatial-head](../threads/five-spatial-head.md) · [Source](../cycles/field-calibration/centering/screening.json)
+
+Repeated excess on both grids. Area ratios on overlap · T05 1.93×, T38 3.29×.
+
+Repeated shortfall on both grids. Area ratios on overlap · T28 0.59×, T44 0.64×, T46 0.25×.
+
+T38 and T28 differ in direction at 5.510 nm per pixel.
+
+Compare every transformation on the same stored native score. Keep each group out of calibration.
+
+<a id="five-field-centering-assignment"></a>
+
+## 2026-12-17 · 22:56 UTC | Assess Can a cutoff travel between acquisitions after centering each score field?
+
+Investigator · [five-field-centering](../threads/five-field-centering.md) · [five-split-depth](../threads/five-split-depth.md) · [spatial-head-cost](../threads/spatial-head-cost.md) · [five-spatial-head](../threads/five-spatial-head.md) · [Source](../cycles/field-calibration/centering/assignment.json)
+
+The failure supports a distinct test of field-wide cutoff transfer. Both grids meet the count inequalities for excess selection in T05 and T38 and deficient selection in T28, T44 and T46 across four regions. T38 and T28 share pitch. Overlap improves Dice in all nine fields, yet T38 precision falls from 25.48% to 25.45%, T39 from 41.37% to 40.95% and T46 from 87.24% to 87.21%. The frozen late, opposite-shift and midrank controls address the relevant alternatives. Eligibility stands, but the controlled protocol requires 36 verified fold-specific training projection pairs. Their completed publication and ledger/hash verification are not established by the supplied release. Defer pending that evidence, without commissioning replacement projections.
+
+Median subtraction will improve region-balanced overlap Dice over all three controls, with improved precision on T38 and recall on T46 expected as diagnostic signs of corrected displacement.
+
+T44 and T46 share pitch, fitted model and cutoff, yet overlap recall is 47.87% versus 21.96%. Genuine differences in tissue prevalence or drawing coverage could shift the median itself. Poor within-field ranking could also leave missed courses unrecoverable by centering.
+
+Close the forecast if centered overlap Dice fails to strictly beat any control, if its gain over late is nonpositive on the original grid or after any single overlap region omission, or if overlap mean precision or recall falls or mean longest omission increases against late. Retain all losses without retuning.
+
+The trigger was selected after inspecting nine reused fields. Both grids measure the same tissue. Area ratio restates recall divided by precision and cannot establish score drift. A scalar shift preserves ranking apart from storage ties. Success could warrant replication but cannot establish generalization or true anatomical boundaries.
+
+<a id="five-spatial-head-interpretation"></a>
+
+## 2026-12-17 · 22:56 UTC | Do adjacent responses at two depths recover drawn membrane beyond pointwise mixing?
+
+Interpretation · [five-spatial-head](../threads/five-spatial-head.md) · [five-split-depth](../threads/five-split-depth.md) · [five-directional-gaps](../threads/five-directional-gaps.md) · [depth-pair-cost](../threads/depth-pair-cost.md) · [spatial-head-cost](../threads/spatial-head-cost.md) · [Source](../cycles/spatial-readout/neighborhood/interpretation.json)
+
+Do not advance the spatial readout. The signed forecast failed seven criteria. Equal-region Dice was 0.507187 original and 0.521574 overlap. Candidate-minus-control Dice deltas (original, overlap) were frozen mean (+0.000246, −0.001464), equal-capacity pointwise (+0.000617, −0.001095), uniform (+0.019572, +0.026348), Gaussian 50 nm (+0.039544, +0.051945), Gaussian 100 nm (+0.103956, +0.113720) and archive (+0.096782, +0.085718). Corresponding overlap longest-omission deltas were +64.63, +36.40, −118.14, −259.97, −418.89 and −294.82 nm. Against the frozen mean, overlap precision fell 0.001712 and recall rose 0.001253. Only one of five regions gained Dice. Every single-region deletion retained a deficit. Original Dice and overlap recall passed their criteria.
+
+The first previously recall-vulnerable region lost 0.003771 overlap Dice despite gaining 0.004517 recall and shortening omission by 1.57 nm. The other lost 0.000706 Dice and 0.000933 recall while omission increased 2.89 nm. Its original Dice gain of 0.007449 reversed on overlap. The pilot region showed the largest omission increase, 206.83 nm, and lost 0.003910 overlap Dice.
+
+Neighboring responses could reinforce interrupted membrane recognition. The strongest alternative is pointwise recalibration of already contextual depth responses. At training-matched recall, overlap Dice remained lower than the mean by 0.001491 and pointwise by 0.000397, with omission 68.23 nm longer than the mean. Overlap recovered 9,164 marked selections and lost 7,904, while adding 25,497 unmarked selections and removing 10,473. This pattern supports expansion without reliable continuity gains. Image error improved 0.088847 originally but worsened 0.002505 on overlap. Route preference decreased 0.000694 and 0.022837 respectively.
+
+Held-minus-training overlap Dice was −0.175220 versus −0.173184 for the mean and −0.174254 for pointwise. Nine reused fields establish exploratory recognition against drawings only. Unmarked selections are not necessarily errors. Native image-edge support and anatomical continuity remain unestablished. The archive lacks a common matched-recall comparison.
+
+Does independent native intensity-gradient evidence distinguish genuine membrane interruptions from contextual response expansion? On independent fields, compare a gradient-conditioned readout with an equal-capacity pointwise control and spatially shuffled gradients at training-matched recall. Prespecify held-region Dice, longest omission and blinded anatomical adjudication of changed segments.
+
+<a id="five-spatial-head-followup"></a>
+
+## 2026-12-17 · 22:57 UTC | Spatial readout on frozen native logits · defer
+
+Literature review · [five-spatial-head](../threads/five-spatial-head.md) · [five-split-depth](../threads/five-split-depth.md) · [five-directional-gaps](../threads/five-directional-gaps.md) · [depth-pair-cost](../threads/depth-pair-cost.md) · [spatial-head-cost](../threads/spatial-head-cost.md) · [Source](../cycles/spatial-readout/neighborhood/followup/review.json)
+
+The defensible hypothesis is that native ridge orientation selectively validates proposed membrane continuations beyond information already encoded in contextual responses. Orientation correlation and differential ridge models motivate this distinction. The strongest external counterevidence is reported improvement from probability maps alone (1506.05849v1). Locally, the previous spatial model lost overlap Dice against matched pointwise mixing even at training-matched recall, with longer omissions against the mean. Its advantage over fixed smoothing therefore fails to establish useful learned spatial integration.
+
+Tomographic geometry, neuronal tissue, preparation, contrast and supervision differ from lung TEM. No included abstract establishes the required matched comparison or resolves incomplete annotations. Directional coherence can connect unrelated edges. The nine reused clean fields permit an exploratory test of drawing agreement and image dependence, but cannot establish anatomical completion or provide independent confirmation. No external effect size transfers.
+
+Freeze the contextual predictions. Test a learned gate that accepts proposed gap continuations according to alignment between the proposed tangent and native membrane ridge orientation. Restrict changes to a predetermined common set of candidate gaps. This isolates directional verification from unrestricted spatial expansion.
+
+Use identical candidate gaps, splits, training budgets and threshold-selection rules. Compare equal-capacity pointwise contextual mixing, fixed uniform and Gaussian smoothing, a magnitude-only gate and the identical directional gate with orientations randomly permuted within field and magnitude strata. Preserve native responses and gradient magnitudes. Freeze all choices before independent evaluation.
+
+At training-matched recall, correctly aligned native evidence improves equal-region overlap Dice and shortens longest marked omission relative to every control, while increasing the blinded proportion of anatomically supported accepted continuations.
+
+Reject if any control equals or exceeds the candidate's equal-region overlap Dice, equals or improves its mean regional longest omission, or equals or exceeds its blinded anatomical support proportion. Also reject if either drawing-based advantage against matched pointwise mixing or shuffled orientation disappears after deleting any single held region. Treat unavailable adjudication as unresolved.
+
+Acquire independent lung TEM fields with calibrated native pixels and specimen-level separation. Prespecify gap eligibility, orientation scale, recall target, overlap support and handling of indeterminate segments. Obtain blinded anatomical review of the union of changed segments, including unmarked additions, with a common adjudication protocol. Existing images can establish feasibility only. Defer advancement until these prerequisites are met.
+
+<a id="five-axis-budget-screening"></a>
+
+## 2026-12-17 · 22:58 UTC | At identical areas, does averaging orientations recover more marked course than either view?
+
+Evidence review · [five-axis-budget](../threads/five-axis-budget.md) · [five-axis-exchange](../threads/five-axis-exchange.md) · [Source](../cycles/axis-budget/allocation/screening.json)
+
+Original · Separate cutoffs give +1.510 pp Dice. Sharing the cutoff gives -0.367 pp.
+
+Overlap · Separate cutoffs give +0.274 pp Dice. Sharing the cutoff gives -0.910 pp.
+
+Select 80%, 100% and 120% of each acquired mask area. Keep every tie in coordinate order and repeat all regional exclusions.
+
+<a id="five-axis-budget-assignment"></a>
+
+## 2026-12-17 · 22:58 UTC | Assess At identical areas, does averaging orientations recover more marked course than either view?
+
+Investigator · [five-axis-budget](../threads/five-axis-budget.md) · [five-axis-exchange](../threads/five-axis-exchange.md) · [Source](../cycles/axis-budget/allocation/assignment.json)
+
+The controlled protocol tests a distinct question. Does averaging improve within-field ranking when predicted area is identical? Separate cutoffs yielded Dice gains of 1.510 and 0.274 percentage points on original and overlap grids, alongside precision losses of 1.284 and 0.969 points. Shared-cutoff Dice fell by 0.367 and 0.910 points. Overlap gained 45,590 marks and lost 31,837 while selecting 38,135 additional pixels. These results motivate controlling area. Regional wins were only three and two respectively, and excluding T01 reversed the overlap advantage. The released measurements provide distinct, nonexhaustive budgets for all nine fields on both grids. The controlled protocol provides frozen acquired and inverse-transpose competitors, archived maps, drawing recovery and authentication checks. Admission remains subject to those checks.
+
+At 80%, 100% and 120% of acquired area on each grid, the mean will improve marked recall and reduce the field mean of per-chain longest missed lengths against both individual orientations jointly in at least four of five regions. Both improvements will survive every single-region exclusion under equal regional weighting.
+
+Overlap T40 is the strongest challenge. Transpose alone beat the mean, while averaging lost 0.540 Dice percentage points against acquired and increased omission by 86.28 nm. Averaging may dilute useful orientation-specific rankings even when overall recall rises.
+
+Reject if any of the six grid-budget combinations has fewer than four joint regional wins, or if any leave-one-region-out recall difference is nonpositive or omission difference is nonnegative against either competitor. Ties fail.
+
+The nine reused fields support exploratory comparison only. Failure weakens distributed ranking improvement without establishing calibration as the sole explanation. Incomplete drawings cannot establish true anatomical boundaries or anatomical precision. Independent tissue is needed for confirmation. The deployed primary, eligibility, evidence and reserved costs remain unchanged.
+
+<a id="five-axis-budget-registration"></a>
+
+## 2026-12-17 · 22:58 UTC | Compare equal areas on the same two views
+
+Registration · [five-axis-budget](../threads/five-axis-budget.md) · [five-axis-exchange](../threads/five-axis-exchange.md) · [Source](../cycles/axis-budget/allocation/registration.json)
+
+At 80%, 100% and 120% of acquired area on each grid, the mean will improve marked recall and reduce the field mean of per-chain longest missed lengths against both individual orientations jointly in at least four of five regions. Both improvements will survive every single-region exclusion under equal regional weighting.
+
+Use the acquired view and inverse-mapped transpose separately on both grids.
+
+Reject if any of the six grid-budget combinations has fewer than four joint regional wins, or if any leave-one-region-out recall difference is nonpositive or omission difference is nonnegative against either competitor. Ties fail.
+
+<a id="curved-route-dependence-screening"></a>
+
+## 2026-12-17 · 22:59 UTC | Do informative path pairs survive removal of the largest shared group in each field?
+
+Evidence review · [curved-route-dependence](../threads/curved-route-dependence.md) · [curved-route-denominators](../threads/curved-route-denominators.md) · [Source](../cycles/route-dependence/dependence/screening.json)
+
+T01 · 87 original and 125 overlap contests.
+
+T24 · 74 original and 42 overlap contests.
+
+T28 · 21 original and 21 overlap contests.
+
+T32 · 11 original and 43 overlap contests.
+
+T40 · 62 original and 89 overlap contests.
+
+Report connected sets and concentration. Keep each winner sealed.
+
+<a id="curved-route-dependence-assignment"></a>
+
+## 2026-12-17 · 23:01 UTC | Assess Do informative path pairs survive removal of the largest shared group in each field?
+
+Investigator · [curved-route-dependence](../threads/curved-route-dependence.md) · [curved-route-denominators](../threads/curved-route-denominators.md) · [Source](../cycles/route-dependence/dependence/assignment.json)
+
+The controlled protocol asks a distinct, zero-fit question about spatial concentration and residual support. The authenticated census, paired alternatives, omission inventories and original chains supply the inputs for the frozen grouping operation. The released totals reconcile on both grids, including 1,383/1,240 zero-contact ties, 20/43 positive ties, 255/320 unequal contests and zero invalid contests. The paired equal-area alternatives provide the relevant competing controls. Dependence among repeated heights and shared spatial features directly motivates this audit. Directional scoring remains deferred.
+
+After removing one largest connected component from every nonempty field, each of the five regions retains at least one unequal contest on each grid.
+
+T32 has only 11 original-grid unequal contests, all in T39, while T38 contributes zero. Shared tips, footprints or missed intervals could transitively connect all 11, leaving the region empty despite its positive census.
+
+Zero residual unequal contests in any region on either grid falsifies the prediction. Apply the frozen linkage and tie-breaking rules without relaxing the regional criterion.
+
+Aggregate counts cannot establish the component structure in advance. A pass permits further design review only. Residual components need not be independent, grids repeat acquisitions, and T24 and T28 each have one field. The audit establishes neither directional superiority nor generalization or true anatomical boundaries.
+
+<a id="curved-route-dependence-registration"></a>
+
+## 2026-12-17 · 23:01 UTC | Check dependence among unequal route comparisons
+
+Registration · [curved-route-dependence](../threads/curved-route-dependence.md) · [curved-route-denominators](../threads/curved-route-denominators.md) · [Source](../cycles/route-dependence/dependence/registration.json)
+
+After removing one largest connected component from every nonempty field, each of the five regions retains at least one unequal contest on each grid.
+
+Connect contests by shared tips, added pixels or bounded missed spans.
+
+Zero residual unequal contests in any region on either grid falsifies the prediction. Apply the frozen linkage and tie-breaking rules without relaxing the regional criterion.
+
+<a id="five-axis-budget-result"></a>
+
+## 2026-12-17 · 23:02 UTC | At identical areas, does averaging orientations recover more marked course than either view?
+
+Measured result · [five-axis-budget](../threads/five-axis-budget.md) · [five-axis-exchange](../threads/five-axis-exchange.md) · [Source](../experiments/five-axis-budget/results.json)
+
+0 of 6 grid and area combinations passed all criteria.
+
+Original · 0.8× area · Both contrasts improved recall and shortened omissions in T01.
+
+Against acquired · recall +0.823 pp, omission -80.53 nm, 43,114 marks gained and 36,734 lost at equal area.
+
+Against transpose · recall +2.456 pp, omission +9.35 nm, 51,933 marks gained and 33,521 lost at equal area.
+
+Original · 1.0× area · Both contrasts improved recall and shortened omissions in T01 and T32.
+
+Against acquired · recall +1.044 pp, omission -28.12 nm, 43,509 marks gained and 35,515 lost at equal area.
+
+Against transpose · recall +2.494 pp, omission +30.46 nm, 51,620 marks gained and 32,399 lost at equal area.
+
+Original · 1.2× area · Both contrasts improved recall and shortened omissions in T01 and T24.
+
+Against acquired · recall +1.216 pp, omission -1.44 nm, 43,019 marks gained and 33,201 lost at equal area.
+
+Against transpose · recall +2.473 pp, omission -11.69 nm, 50,239 marks gained and 30,777 lost at equal area.
+
+Overlap · 0.8× area · Both contrasts improved recall and shortened omissions in T01 and T32.
+
+Against acquired · recall +0.265 pp, omission -131.65 nm, 38,837 marks gained and 37,438 lost at equal area.
+
+Against transpose · recall +2.487 pp, omission +3.45 nm, 49,981 marks gained and 30,428 lost at equal area.
+
+Overlap · 1.0× area · Both contrasts improved recall and shortened omissions in T01 and T32.
+
+Against acquired · recall +0.385 pp, omission -21.98 nm, 37,876 marks gained and 35,657 lost at equal area.
+
+Against transpose · recall +2.498 pp, omission -15.18 nm, 49,852 marks gained and 29,514 lost at equal area.
+
+Overlap · 1.2× area · Both contrasts improved recall and shortened omissions in T01 and T32.
+
+Against acquired · recall +0.619 pp, omission -25.93 nm, 37,314 marks gained and 33,020 lost at equal area.
+
+Against transpose · recall +2.630 pp, omission -4.11 nm, 49,805 marks gained and 28,115 lost at equal area.
+
+2.2 minutes across 36 attempts. No new fits.
+
+<a id="five-axis-budget-interpretation"></a>
+
+## 2026-12-17 · 23:02 UTC | At identical areas, does averaging orientations recover more marked course than either view?
+
+Interpretation · [five-axis-budget](../threads/five-axis-budget.md) · [five-axis-exchange](../threads/five-axis-exchange.md) · [Source](../cycles/axis-budget/allocation/interpretation.json)
+
+Rejected. At equal selected area, averaging consistently improved recognition of drawn marks, but failed the forecast of distributed improvement in continuity. At 80%, 100% and 120% of acquired area, respectively, candidate-minus-control effects were as follows. Recall differences are percentage points and omission differences are nanometres.
+
+Original grid versus acquired: recall +0.823, +1.044, +1.216 and omission −80.53, −28.12, −1.44. Versus transpose: recall +2.456, +2.494, +2.473 and omission +9.35, +30.46, −11.69.
+
+Overlap grid versus acquired: recall +0.265, +0.385, +0.619 and omission −131.65, −21.98, −25.93. Versus transpose: recall +2.487, +2.498, +2.630 and omission +3.45, −15.18, −4.11.
+
+All six comparisons failed. Joint regional wins numbered 1, 2, 2 on the original grid and 2, 2, 2 on the overlap grid, below four required. Every recall advantage survived single-region exclusion. Omission improvement survived only three of six comparisons against acquired and none against transpose. At the original 100% budget, averaging gained 2.494 recall points against transpose while increasing mean omission by 30.46 nm and maximum missed length by 201.96 nm.
+
+Averaging may suppress orientation-dependent prediction noise and improve the ranking of isolated drawn marks. The strongest alternative is dilution of orientation-specific responses along coherent contours. Redistributing a fixed pixel budget toward scattered marks can increase recall while opening longer contiguous gaps. Equal area excludes increased selection volume as a sufficient explanation for the recall gains. Calibration alone remains unproven.
+
+Nine reused fields with incomplete drawings establish exploratory recognition differences only. Native-resolution predictions provide no independent image-edge evidence. Anatomical boundary accuracy, precision and generalization remain unresolved. The deployed choice remains unchanged.
+
+Does local contour orientation predict where averaging disrupts continuity? On independent tissue, compare a prespecified orientation-selective fusion rule with averaging, both single orientations and a spatially shuffled orientation gate at identical areas. Stratify missed lengths by independently measured native image-edge direction and strength. Require blinded anatomical tracing to assess boundary accuracy separately.
+
+<a id="curved-route-dependence-result"></a>
+
+## 2026-12-17 · 23:03 UTC | Do informative path pairs survive removal of the largest shared group in each field?
+
+Measured result · [curved-route-dependence](../threads/curved-route-dependence.md) · [curved-route-denominators](../threads/curved-route-denominators.md) · [Source](../experiments/curved-route-dependence/results.json)
+
+Every region retained at least one contest on each grid. A scoring decision is still required.
+
+T01 · original · 11 components cover 87 contests. 49 remain after removing the largest component in each field.
+
+T01 · overlap · 25 components cover 125 contests. 80 remain after removing the largest component in each field.
+
+T24 · original · 5 components cover 74 contests. 43 remain after removing the largest component in each field.
+
+T24 · overlap · 5 components cover 42 contests. 14 remain after removing the largest component in each field.
+
+T28 · original · 6 components cover 21 contests. 13 remain after removing the largest component in each field.
+
+T28 · overlap · 10 components cover 21 contests. 17 remain after removing the largest component in each field.
+
+T32 · original · 4 components cover 11 contests. 7 remain after removing the largest component in each field.
+
+T32 · overlap · 8 components cover 43 contests. 22 remain after removing the largest component in each field.
+
+T40 · original · 12 components cover 62 contests. 40 remain after removing the largest component in each field.
+
+T40 · overlap · 13 components cover 89 contests. 43 remain after removing the largest component in each field.
+
+0.1 minutes across 1 attempts. No new fits.
+
+<a id="curved-route-dependence-interpretation"></a>
+
+## 2026-12-17 · 23:04 UTC | Do informative path pairs survive removal of the largest shared group in each field?
+
+Interpretation · [curved-route-dependence](../threads/curved-route-dependence.md) · [curved-route-denominators](../threads/curved-route-denominators.md) · [Source](../cycles/route-dependence/dependence/interpretation.json)
+
+The forecast held in all five regions on both grids. Removing the largest connected component per nonempty field retained 152/255 (0.5961) original-grid contests and 176/320 (0.5500) overlap-grid contests. Relative to the unpruned denominators, retention changed by −0.4039 and −0.4500, respectively. Overlap retention was 0.0461 lower. Regional residual counts were 49, 43, 13, 7 and 40 on the original grid and 80, 14, 17, 22 and 43 in corresponding regions on the overlap grid. The signed decision permits further design review only.
+
+No registered forecast failed. The anticipated collapse in the sparsest original-grid region did not occur. Seven of eleven contests survived across three components, although only one field contributed. Its companion field had zero original contests and lost both overlap contests. Elsewhere, one overlap component contained 0.6667 of its field’s contests.
+
+Spatially dispersed omissions could provide multiple opportunities for native image gradients to discriminate between equal-area routes. Grouping shared endpoints, intersecting footprints and common missed intervals reduced redundancy while preserving regional coverage. Recognition of marked drawing sites establishes an opportunity for discrimination. Native edge evidence requires an independent image measurement, and anatomical validity requires separate reference evidence.
+
+The strongest alternative is residual dependence from common acquisition conditions, drawing conventions or geometry across disconnected components. Two regions each contain a single field, and both grids reuse acquisitions. The equal-area alternatives control added area but direction was discarded. P, image-error deltas and omission-length deltas against either alternative or an unchanged baseline remain unresolved. No efficacy or anatomical gain follows.
+
+Does independent native edge evidence predict which geometry-matched, equal-area route recovers more marked sites? Seek separate admission for a blinded paired experiment with frozen edge measurements, exchangeable orientation blocks and region-level inference. Compare intact images with spatially shifted edge maps preserving local texture, using identical route pairs and common denominators. Require a reproducible preference advantage over the shifted control before considering segmentation changes.
+
+<a id="curved-route-dependence-followup"></a>
+
+## 2026-12-17 · 23:05 UTC | Check dependence among unequal route comparisons · propose
+
+Literature review · [curved-route-dependence](../threads/curved-route-dependence.md) · [curved-route-denominators](../threads/curved-route-denominators.md) · [Source](../cycles/route-dependence/dependence/followup/review.json)
+
+The existing clean images and incomplete drawings support a distinct retrospective discrimination experiment in principle. Previous component removal established regional availability of contests. It left the direction of image preference unresolved. The next hypothesis is that native gradient alignment predicts which equal-area route recovers more marked drawing sites after controlling for geometry and shared drawing fragments.
+
+The strongest counterevidence is that integrated region and gradient methods reportedly outperform conventional gradient-only boundary finding. Higher-order curvature dependencies could also produce apparent preference despite endpoint matching. A single contributing field sustained the sparsest original-grid region, and both grids reuse acquisitions. Drawing conventions may favor conspicuous edges. Medical segmentation, ophthalmic skeletons, natural photographs and brain-map nulls provide methodological motivation only. No external effect size transfers. Marked-site recovery cannot establish anatomical correctness or performance on genuinely unmarked boundaries.
+
+Freeze existing candidate pairs before inspecting native scores. Match endpoint configuration, route length, curvature, endpoint tangents and added area within preregistered tolerances. Score each route by mean absolute native intensity-gradient projection onto its local normal, excluding shared pixels and endpoint neighborhoods. Blind scoring to drawing outcomes. Restore paired preference direction and group contests transitively by shared endpoints, drawing fragments, missed intervals or intersecting footprints.
+
+Use identical eligible pairs and denominators for intact and shifted maps. Apply preregistered common within-field displacements to gradient vector maps, preserving local texture and checking orientation distributions, autocorrelation and valid support. Exclude drawing-outcome ties before scoring and count score ties as half agreement. Average contests within dependency components, components within fields and fields within regions. Treat grids as paired sensitivity analyses. Evaluate regional contrasts using only justified exchangeable orientation blocks.
+
+On each grid, intact image alignment will yield greater component-balanced agreement with the route recovering more marked sites than spatially shifted alignment in every represented region.
+
+Reject the registered prediction if any of the five regions on either grid has intact agreement minus mean shifted agreement less than or equal to zero. Withhold a positive inference if the prespecified regional randomization test fails its one-sided 0.05 threshold or its exchangeability assumptions fail.
+
+Obtain separate experiment admission, registered image-to-drawing alignment, recoverable directed route pairs, fragment identities, acquisition provenance, frozen gradient scale and matching tolerances, and sufficient eligible components and valid shifts in every region. Verify exchangeability and attainable test resolution before unblinding. If these checks fail, defer inference. Independent anatomical references are required for any subsequent efficacy claim.
+
+<a id="curved-route-dependence-inputs"></a>
+
+## 2026-12-17 · 23:05 UTC | Eligible for a feasibility check · Do informative path pairs survive removal of the largest shared group in each field?
+
+Source decision · [curved-route-dependence](../threads/curved-route-dependence.md) · [Source](../cycles/route-dependence/dependence/followup/inputs.json)
+
+The decisive requirement is recoverable directed route pairs linked to registered native images and drawings. Their geometry, gradient scores and displaced controls are derived from observed data. Shifting existing gradient maps is an allowed control transformation. Independent anatomical references concern a subsequent efficacy claim and are unnecessary for this exploratory measurement.
+
+Use only supplied acquisitions, their annotations and verifiable products derived from those observations. Never create artificial training or test material, introduce competing anatomy, simulate an acquisition, supply missing labels or substitute another dataset. Ranking a score map, assigning weights, withholding observed data and shuffling an existing control are allowed. A virtual section must trace to acquired contours. Additional evidence needed only for a later biological claim is not a dependency of an exploratory measurement.
+
+<a id="five-axis-budget-followup"></a>
+
+## 2026-12-17 · 23:07 UTC | Compare equal areas on the same two views · propose
+
+Literature review · [five-axis-budget](../threads/five-axis-budget.md) · [five-axis-exchange](../threads/five-axis-exchange.md) · [Source](../cycles/axis-budget/allocation/followup/review.json)
+
+Geometric merging can improve microscopy segmentation (32193485). Two boundary studies support treating gaps and topology as separate outcomes (2002.01036v1, 2404.18539v2). None establishes that local image direction identifies the better orientation response. The next hypothesis is that orientation-specific responses supported by neighboring evidence along the native image tangent can recover drawn contour gaps at fixed area.
+
+The strongest counterevidence is the previous original-grid 100% result against transpose. Averaging gained 2.494 recall points while mean omission increased 30.46 nm and maximum missed length increased 201.96 nm. No comparison achieved distributed joint improvement. Directional disagreement may reflect noise or unrelated texture. Neuronal membrane topology and nuclei segmentation do not establish lung anatomy or transferable effect sizes. Abstract claims remain unverified.
+
+Freeze both aligned response maps. Estimate tangent and coherence independently from clean native grayscale images using a Gaussian structure tensor with derivative scale one pixel and integration scale three pixels. Where coherence is at least 0.5, choose the orientation whose response averages higher at offsets ±2 and ±4 pixels along the tangent, excluding the center. Use its center score. Elsewhere and on ties use the arithmetic mean. Rank globally within each field with fixed tie breaking.
+
+Compare averaging, acquired, inverse-aligned transpose and 999 seeded within-field circular shifts of the orientation-choice map, retaining the original coherence mask. Match exact pixel counts at the previous three budgets on both grids. Freeze drawing correspondence and omission scoring. Report coherent and weak-edge strata separately.
+
+At equal area, neighboring tangent evidence will shorten contiguous omissions on coherent drawn contours without sacrificing overall drawn-mark recall. The advantage should weaken when gate location is randomized.
+
+Require all six grid-budget combinations to show lower mean coherent-contour omission and nondecreasing overall recall versus each deterministic control, jointly in at least four regions per comparison. Require pooled omission improvement over averaging to exceed the 95th percentile of shifted-gate improvements in every combination and remain positive after each single-region exclusion. Reject if any requirement fails.
+
+Existing clean images and incomplete drawings support this distinct exploratory test if aligned continuous orientation scores, spatial calibration, ordered drawn contours and sufficient coherent segments in at least four regions are available. Verify these before scoring and defer if absent. Freeze all choices before inspecting results. Independent tissue and blinded anatomical tracing remain necessary for confirmation, precision and deployment changes.
+
+<a id="five-axis-budget-inputs"></a>
+
+## 2026-12-17 · 23:08 UTC | Eligible for a feasibility check · At identical areas, does averaging orientations recover more marked course than either view?
+
+Source decision · [five-axis-budget](../threads/five-axis-budget.md) · [Source](../cycles/axis-budget/allocation/followup/inputs.json)
+
+The exploratory test requires existing aligned orientation scores and sufficient coherent segments derived from the supplied observations. Circular shifts rearrange an existing choice map and introduce no fabricated anatomy. Independent tissue and blinded tracing are reserved for subsequent confirmation and are not inputs to this test.
+
+Use only supplied acquisitions, their annotations and verifiable products derived from those observations. Never create artificial training or test material, introduce competing anatomy, simulate an acquisition, supply missing labels or substitute another dataset. Ranking a score map, assigning weights, withholding observed data and shuffling an existing control are allowed. A virtual section must trace to acquired contours. Additional evidence needed only for a later biological claim is not a dependency of an exploratory measurement.
+
+<a id="five-verified-centering-screening"></a>
+
+## 2026-12-17 · 23:16 UTC | Does median centering transfer with verified training projections?
+
+Evidence review · [five-verified-centering](../threads/five-verified-centering.md) · [five-split-depth](../threads/five-split-depth.md) · [spatial-head-cost](../threads/spatial-head-cost.md) · [five-spatial-head](../threads/five-spatial-head.md) · [five-field-centering](../threads/five-field-centering.md) · [Source](../cycles/verified-field-calibration/centering/screening.json)
+
+Reopened after the missing evidence was checked. Verified 36 training field and fold pairs and 144 map hashes before review.
+
+Repeated excess on both grids. Area ratios on overlap · T05 1.93×, T38 3.29×.
+
+Repeated shortfall on both grids. Area ratios on overlap · T28 0.59×, T44 0.64×, T46 0.25×.
+
+T38 and T28 differ in direction at 5.510 nm per pixel.
+
+Compare every transformation on the same stored native score. Keep each group out of calibration.
+
+<a id="five-verified-centering-assignment"></a>
+
+## 2026-12-17 · 23:16 UTC | Assess Does median centering transfer with verified training projections?
+
+Investigator · [five-verified-centering](../threads/five-verified-centering.md) · [five-split-depth](../threads/five-split-depth.md) · [spatial-head-cost](../threads/spatial-head-cost.md) · [five-spatial-head](../threads/five-spatial-head.md) · [five-field-centering](../threads/five-field-centering.md) · [Source](../cycles/verified-field-calibration/centering/assignment.json)
+
+The controlled protocol tests a distinct question about field-wide cutoff transfer using frozen scores. Both grids satisfy the integer area inequalities for excess selection in T05 and T38 and deficient selection in T28, T44 and T46 across four distinct regions. T38 and T28 share pitch. Overlap improves Dice in all nine fields, but precision falls in T38, T39 and T46. The verified bank resolves the earlier deferral with 36 fold-specific training pairs and 144 hash-verified native maps, matched to ledger receipts and excluded-group parents. Frozen late, opposite shift and midrank adequately control baseline performance, shift direction and area equalization. Retain zero new fits or projections, 40 training cutoffs and all ten raw replay checks.
+
+Median subtraction, the sole primary, will strictly outperform all three controls on region-balanced overlap Dice. Its gain over late will remain positive on the original grid and after each overlap region omission, without reducing overlap mean precision or recall or increasing mean longest omission.
+
+T44 and T46 share pitch, fitted parents and cutoff, yet overlap recall is 47.87% versus 21.96%. Genuine tissue prevalence, annotation coverage or poor ranking could produce these differences. Centering could remove meaningful variation or worsen omissions. Midrank matching or beating centering would challenge the displacement explanation.
+
+Any control tying or beating centered overlap Dice, any nonpositive required gain over late, or any safeguard violation closes the forecast without tuning. Retain every loss and explicitly report T38 precision and T46 recall. A raw replay mismatch requires stopping for source diagnosis.
+
+The trigger was chosen after inspecting nine reused fields. Both grids measure the same acquisitions. Area ratios cannot establish score drift, and scalar centering preserves ranking apart from storage ties. Even success would warrant independent replication and establish neither generalization nor true anatomical boundaries.
+
+<a id="five-verified-centering-registration"></a>
+
+## 2026-12-17 · 23:16 UTC | Transfer a training cutoff between acquisitions
+
+Registration · [five-verified-centering](../threads/five-verified-centering.md) · [five-split-depth](../threads/five-split-depth.md) · [spatial-head-cost](../threads/spatial-head-cost.md) · [five-spatial-head](../threads/five-spatial-head.md) · [five-field-centering](../threads/five-field-centering.md) · [Source](../cycles/verified-field-calibration/centering/registration.json)
+
+Median subtraction, the sole primary, will strictly outperform all three controls on region-balanced overlap Dice. Its gain over late will remain positive on the original grid and after each overlap region omission, without reducing overlap mean precision or recall or increasing mean longest omission.
+
+Compare the original response, adding the median and a tied midrank on the whole field.
+
+Any control tying or beating centered overlap Dice, any nonpositive required gain over late, or any safeguard violation closes the forecast without tuning. Retain every loss and explicitly report T38 precision and T46 recall. A raw replay mismatch requires stopping for source diagnosis.

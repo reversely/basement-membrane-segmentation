@@ -118,6 +118,24 @@ The controlled experiment asks a distinct question about the incremental informa
 
 The sole learned spatial primary will exceed every control in equal-region overlap Dice, beat the frozen mean in at least three regions and after every single-region deletion, improve original and matched-recall overlap Dice, and shorten overlap mean longest omission without reducing aggregate overlap precision or recall.
 
+### Do adjacent responses at two depths recover drawn membrane beyond pointwise mixing?
+
+2026-12-17 · 22:55 UTC · Measured result · [Full entry](../cycles/journal.md#five-spatial-head-result)
+
+Original vs archive · Dice 50.7187% · +9.678 pp (+23.582% relative) · Longest miss -272.87 nm.
+
+### Do adjacent responses at two depths recover drawn membrane beyond pointwise mixing?
+
+2026-12-17 · 22:56 UTC · Interpretation · [Full entry](../cycles/journal.md#five-spatial-head-interpretation)
+
+Do not advance the spatial readout. The signed forecast failed seven criteria. Equal-region Dice was 0.507187 original and 0.521574 overlap. Candidate-minus-control Dice deltas (original, overlap) were frozen mean (+0.000246, −0.001464), equal-capacity pointwise (+0.000617, −0.001095), uniform (+0.019572, +0.026348), Gaussian 50 nm (+0.039544, +0.051945), Gaussian 100 nm (+0.103956, +0.113720) and archive (+0.096782, +0.085718). Corresponding overlap longest-omission deltas were +64.63, +36.40, −118.14, −259.97, −418.89 and −294.82 nm. Against the frozen mean, overlap precision fell 0.001712 and recall rose 0.001253. Only one of five regions gained Dice. Every single-region deletion retained a deficit. Original Dice and overlap recall passed their criteria.
+
+### Spatial readout on frozen native logits · defer
+
+2026-12-17 · 22:57 UTC · Literature review · [Full entry](../cycles/journal.md#five-spatial-head-followup)
+
+The defensible hypothesis is that native ridge orientation selectively validates proposed membrane continuations beyond information already encoded in contextual responses. Orientation correlation and differential ridge models motivate this distinction. The strongest external counterevidence is reported improvement from probability maps alone (1506.05849v1). Locally, the previous spatial model lost overlap Dice against matched pointwise mixing even at training-matched recall, with longer omissions against the mean. Its advantage over fixed smoothing therefore fails to establish useful learned spatial integration.
+
 ## Related questions
 
 - [Can one head use two depths without losing T40?](five-split-depth.md)

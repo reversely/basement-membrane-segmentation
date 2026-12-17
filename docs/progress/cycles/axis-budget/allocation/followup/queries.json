@@ -1,0 +1,28 @@
+[
+  {
+    "id": "search-1",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "How does geometric test-time augmentation with inverse transformation and logit averaging reduce orientation-dependent prediction variance in microscopy boundary segmentation?",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  {
+    "id": "search-2",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Does averaging anisotropic boundary predictions disrupt contour continuity through orientation-specific signal attenuation in electron microscopy segmentation, and can directional fusion preserve connected edges?",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  }
+]

@@ -1,0 +1,174 @@
+{
+  "question": {
+    "name": "curved-route-dependence",
+    "eligible": true,
+    "branch": "dependence",
+    "area": "representation",
+    "source_trial": "curved-route-denominators",
+    "panel": "b2f403314562eabd37a4f33023f111cef5a0b26a6c2a31d2c12317af0385db34",
+    "outcome": "18c4d51e3f793beaafa90caf9d898345798d7ab3370f1b35e5962c428839d69b",
+    "counts": "fc7b44ebceb0a7586d8d890a2b17e0efada532c3c19b9228f8324cdc76a5d4ea",
+    "barrier": "c2f4e12e5725b418b46a045c6f050ae8fb13ef53d4a9c90d55707a008a12426f",
+    "review": "e1be981fb9a3af64a7f97a7005f518a44c2b2a586fcc0457fbb725c101361018",
+    "groups": {
+      "T01": {
+        "original": {
+          "fields": 3,
+          "zero_zero": 221,
+          "tied_positive": 7,
+          "unequal": 87,
+          "invalid": 0,
+          "endpoint_pairs": 138,
+          "competing": 315,
+          "represented_fields": 3
+        },
+        "overlap": {
+          "fields": 3,
+          "zero_zero": 249,
+          "tied_positive": 12,
+          "unequal": 125,
+          "invalid": 0,
+          "endpoint_pairs": 147,
+          "competing": 386,
+          "represented_fields": 3
+        }
+      },
+      "T24": {
+        "original": {
+          "fields": 1,
+          "zero_zero": 318,
+          "tied_positive": 2,
+          "unequal": 74,
+          "invalid": 0,
+          "endpoint_pairs": 132,
+          "competing": 394,
+          "represented_fields": 1
+        },
+        "overlap": {
+          "fields": 1,
+          "zero_zero": 245,
+          "tied_positive": 4,
+          "unequal": 42,
+          "invalid": 0,
+          "endpoint_pairs": 132,
+          "competing": 291,
+          "represented_fields": 1
+        }
+      },
+      "T28": {
+        "original": {
+          "fields": 1,
+          "zero_zero": 65,
+          "tied_positive": 1,
+          "unequal": 21,
+          "invalid": 0,
+          "endpoint_pairs": 39,
+          "competing": 87,
+          "represented_fields": 1
+        },
+        "overlap": {
+          "fields": 1,
+          "zero_zero": 48,
+          "tied_positive": 6,
+          "unequal": 21,
+          "invalid": 0,
+          "endpoint_pairs": 40,
+          "competing": 75,
+          "represented_fields": 1
+        }
+      },
+      "T32": {
+        "original": {
+          "fields": 2,
+          "zero_zero": 380,
+          "tied_positive": 4,
+          "unequal": 11,
+          "invalid": 0,
+          "endpoint_pairs": 161,
+          "competing": 395,
+          "represented_fields": 1
+        },
+        "overlap": {
+          "fields": 2,
+          "zero_zero": 297,
+          "tied_positive": 4,
+          "unequal": 43,
+          "invalid": 0,
+          "endpoint_pairs": 121,
+          "competing": 344,
+          "represented_fields": 2
+        }
+      },
+      "T40": {
+        "original": {
+          "fields": 2,
+          "zero_zero": 399,
+          "tied_positive": 6,
+          "unequal": 62,
+          "invalid": 0,
+          "endpoint_pairs": 163,
+          "competing": 467,
+          "represented_fields": 2
+        },
+        "overlap": {
+          "fields": 2,
+          "zero_zero": 401,
+          "tied_positive": 17,
+          "unequal": 89,
+          "invalid": 0,
+          "endpoint_pairs": 148,
+          "competing": 507,
+          "represented_fields": 2
+        }
+      }
+    },
+    "fields": {
+      "T05": {
+        "original": 7,
+        "overlap": 24
+      },
+      "T11": {
+        "original": 19,
+        "overlap": 50
+      },
+      "T17": {
+        "original": 61,
+        "overlap": 51
+      },
+      "T26": {
+        "original": 74,
+        "overlap": 42
+      },
+      "T28": {
+        "original": 21,
+        "overlap": 21
+      },
+      "T38": {
+        "original": 0,
+        "overlap": 2
+      },
+      "T39": {
+        "original": 11,
+        "overlap": 41
+      },
+      "T44": {
+        "original": 19,
+        "overlap": 37
+      },
+      "T46": {
+        "original": 43,
+        "overlap": 52
+      }
+    },
+    "reason": "The 255 original and 320 overlap unequal contests are dependent observations. Distinct endpoint totals cannot establish independent pair counts. Shared endpoints, nearby drawing fragments, overlapping pixels and repeated grids can link otherwise different contests. Two single-field regions cannot demonstrate within-region replication. Human perception, natural images and light microscopy provide design rationale only. No outside effect size transfers. Incomplete drawings support conditional agreement testing only. Unmarked routes are not verified negatives.",
+    "audit": "Before scoring, construct a blinded dependency audit on each grid. Link contests sharing endpoints, overlapping route footprints or the same local drawing fragment using a frozen spatial rule. Report connected-component sizes, largest weight share and effective component count (sum of weights squared in the numerator divided by the sum of squared weights). Treat this as a concentration diagnostic. A distinct test would evaluate whether directional gains survive equal weighting of components and removal of the dominant component, beyond the earlier counts-only assessment.",
+    "prerequisites": "Obtain separate evaluation approval, verify common support and held-out provenance, establish endpoint and drawing-fragment identities, freeze component and shuffle rules, and verify exchangeable blocks and residual informative components after deletion. Establish specimen-level independence before population inference. Existing clean images and drawings permit the proposed audit, but the released counts cannot establish test feasibility. Independent anatomical validation remains necessary.",
+    "plan": "e8d17e7d10cdba0e723b9f03e8844d0ef2a7e24c3432e2f7a53336ba8925f957",
+    "protocol": "077cf7d5880b0131eb97d93635ae30efef3ae43971397ba1ef3ea27c76565b4a",
+    "evidence": "e06b155a69884f31a7afc3f51c4266ff48ec9ca71574b0aadd905658821a767a",
+    "study": "overlap01",
+    "search": "all",
+    "seed_offset": 0
+  },
+  "completed": "2026-12-17T22:59:01.047577+00:00"
+}

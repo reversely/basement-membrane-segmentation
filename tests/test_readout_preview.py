@@ -6,15 +6,16 @@ import pytest
 
 from interplane import field_design, spatial_design
 from nomad_harness import image_progress as images
-from nomad_harness.cycle_records import PROGRAMS
+from nomad_harness.cycle_records import PROGRAMS, ordered_programs
 from nomad_harness.data import MARKED, ROOT, study_field
 from nomad_harness.trial_control import PRIVATE, PUBLIC, digest, read, sha256
 
 
 def designs():
     _,items = spatial_design.specification(PROGRAMS/'spatial-readout')
-    _,_,center = field_design.specification(PROGRAMS/'field-calibration')
-    return [items[spatial_design.MAIN],center]
+    centers = [field_design.specification(p)[2] for p,plan in ordered_programs()
+               if field_design.BRANCH in plan['policy'].get('experiments',{})]
+    return [items[spatial_design.MAIN],*centers]
 
 
 def test_registered_readers_and_publication_barrier():

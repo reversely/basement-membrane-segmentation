@@ -1,0 +1,23 @@
+{
+  "response_digest": "32ecc28e463d99d1919084954727facfe03f8b8cc9a78587f3448b1985cabb24",
+  "turn": "db2fbd8188d20028c53e50db7aefa05e1cfc5be5f640dd35ad639bf8551fe71b",
+  "usage": {
+    "input_tokens": 16066,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 408,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T23:16:49.525663+00:00",
+  "screening": "4f67b7765e7bd681b8d8cddc825c1d45a32901366d21b04275c1150691239b22",
+  "review": {
+    "action": "compare",
+    "fit": "exact",
+    "data": "available",
+    "reason": "The controlled protocol tests a distinct question about field-wide cutoff transfer using frozen scores. Both grids satisfy the integer area inequalities for excess selection in T05 and T38 and deficient selection in T28, T44 and T46 across four distinct regions. T38 and T28 share pitch. Overlap improves Dice in all nine fields, but precision falls in T38, T39 and T46. The verified bank resolves the earlier deferral with 36 fold-specific training pairs and 144 hash-verified native maps, matched to ledger receipts and excluded-group parents. Frozen late, opposite shift and midrank adequately control baseline performance, shift direction and area equalization. Retain zero new fits or projections, 40 training cutoffs and all ten raw replay checks.",
+    "prediction": "Median subtraction, the sole primary, will strictly outperform all three controls on region-balanced overlap Dice. Its gain over late will remain positive on the original grid and after each overlap region omission, without reducing overlap mean precision or recall or increasing mean longest omission.",
+    "counterexample": "T44 and T46 share pitch, fitted parents and cutoff, yet overlap recall is 47.87% versus 21.96%. Genuine tissue prevalence, annotation coverage or poor ranking could produce these differences. Centering could remove meaningful variation or worsen omissions. Midrank matching or beating centering would challenge the displacement explanation.",
+    "falsifier": "Any control tying or beating centered overlap Dice, any nonpositive required gain over late, or any safeguard violation closes the forecast without tuning. Retain every loss and explicitly report T38 precision and T46 recall. A raw replay mismatch requires stopping for source diagnosis.",
+    "limitation": "The trigger was chosen after inspecting nine reused fields. Both grids measure the same acquisitions. Area ratios cannot establish score drift, and scalar centering preserves ranking apart from storage ties. Even success would warrant independent replication and establish neither generalization nor true anatomical boundaries."
+  }
+}

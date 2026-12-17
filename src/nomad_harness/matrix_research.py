@@ -5,7 +5,7 @@ import re
 from .cycle import pin
 from .investigator import choice, many, record, string
 from .trial_control import digest, read, stamp, write
-from .valency import Valency, bibliography, papers
+from .valency import bibliography, papers, search_once
 
 
 def summary(group):
@@ -67,13 +67,9 @@ def search(cycle,group,policy,folder,proposal):
         if not raw.exists():
             if public.exists():
                 raise ValueError('Local abstract receipt missing for '+q['id'])
-            if cycle.used['searches']>=cycle.limits['searches']:
-                raise ValueError('Literature search allowance exhausted')
-            cycle.used['searches'] += 1
-            cycle.log('Valency search',trial=group['name'],query=q['arguments']['query'])
-            with Valency() as client:
-                result = client.call(q)
-            write(raw,dict(started=stamp(),result=result))
+            started = stamp()
+            result = search_once(cycle,group['name'],q)
+            write(raw,dict(started=started,result=result))
         response = read(raw)
         result = response['result']
         if len(papers(result))>budget:

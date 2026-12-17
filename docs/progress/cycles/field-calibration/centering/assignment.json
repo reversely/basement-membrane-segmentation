@@ -1,0 +1,23 @@
+{
+  "response_digest": "4966e26bbb8e8e9452055d8481398e29a196f300683e7419a3926893336eb174",
+  "turn": "daee82d6d96fbed3a989602739b5bba4e63cb69f582dc6d7ca774bc18403ae94",
+  "usage": {
+    "input_tokens": 15241,
+    "cached_input_tokens": 15193,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 407,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T22:56:05.142904+00:00",
+  "screening": "1f92bb40a3b423d3ad2d0b66badcc6fc825eacea68bb158b0b3c35ff5400b792",
+  "review": {
+    "action": "defer",
+    "fit": "exact",
+    "data": "missing",
+    "reason": "The failure supports a distinct test of field-wide cutoff transfer. Both grids meet the count inequalities for excess selection in T05 and T38 and deficient selection in T28, T44 and T46 across four regions. T38 and T28 share pitch. Overlap improves Dice in all nine fields, yet T38 precision falls from 25.48% to 25.45%, T39 from 41.37% to 40.95% and T46 from 87.24% to 87.21%. The frozen late, opposite-shift and midrank controls address the relevant alternatives. Eligibility stands, but the controlled protocol requires 36 verified fold-specific training projection pairs. Their completed publication and ledger/hash verification are not established by the supplied release. Defer pending that evidence, without commissioning replacement projections.",
+    "prediction": "Median subtraction will improve region-balanced overlap Dice over all three controls, with improved precision on T38 and recall on T46 expected as diagnostic signs of corrected displacement.",
+    "counterexample": "T44 and T46 share pitch, fitted model and cutoff, yet overlap recall is 47.87% versus 21.96%. Genuine differences in tissue prevalence or drawing coverage could shift the median itself. Poor within-field ranking could also leave missed courses unrecoverable by centering.",
+    "falsifier": "Close the forecast if centered overlap Dice fails to strictly beat any control, if its gain over late is nonpositive on the original grid or after any single overlap region omission, or if overlap mean precision or recall falls or mean longest omission increases against late. Retain all losses without retuning.",
+    "limitation": "The trigger was selected after inspecting nine reused fields. Both grids measure the same tissue. Area ratio restates recall divided by precision and cannot establish score drift. A scalar shift preserves ranking apart from storage ties. Success could warrant replication but cannot establish generalization or true anatomical boundaries."
+  }
+}

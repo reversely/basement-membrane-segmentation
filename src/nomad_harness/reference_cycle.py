@@ -126,8 +126,8 @@ def brief(spec,plan,audit):
                     'original SAM ViT-H rather than README SAM 2. No supplied trained model or support list.')
 
 
-def turn(lane,task,prompt,schema,validate):
-    answer,_ = lane.turn(task,prompt,schema,validate)
+def turn(lane,task,prompt,schema,validate,*,clarification=''):
+    answer,_ = lane.turn(task,prompt,schema,validate,clarification=clarification)
     return dict(response_digest=answer['response_digest'],turn=answer['request'],usage=answer['usage'],
                 completed=answer['ended']),answer['response']
 

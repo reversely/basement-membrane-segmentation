@@ -17,9 +17,13 @@ def ready(parent,plan):
 
 def definition(plan):
     """Every experiment has one owner for both its screening and registered design."""
-    from . import (alignment_design, denominator_study, field_design, interruption_design, orientation_design,
-                   route_design, selector_design)
+    from . import (alignment_design, budget_study, denominator_study, dependence_study, field_design,
+                   interruption_design, orientation_design, route_design, selector_design)
     branch, = plan['policy']['experiments']
+    if branch==budget_study.BRANCH:
+        return budget_study
+    if branch==dependence_study.BRANCH:
+        return dependence_study
     if branch==denominator_study.BRANCH:
         return denominator_study
     if branch==field_design.BRANCH:
@@ -33,6 +37,31 @@ def definition(plan):
     if branch==selector_design.BRANCH:
         return selector_design
     return interruption_design if branch==interruption_design.BRANCH else design
+
+
+ADMISSION_RULE = (
+    'The fit field asks whether the proposed operation tests exactly the registered protocol. '
+    'A new question can be an exact fit. Different means it would require a different protocol. '
+    'Compare is admissible only with exact fit and available data. If either is untrue, defer. '
+    'State a reason, prediction, counterexample, falsifier and limitation even if deferring.')
+
+
+def admission_turn(cycle,task,prompt,schema):
+    # Preserve the hash of an already issued packet. New first attempts get the full rule.
+    attempts = cycle.state['attempts'].get(task,[])
+    if not attempts or attempts[0]['request']!=digest(dict(schema=schema,instructions=prompt)):
+        prompt = ADMISSION_RULE+'\n'+prompt
+    clarification = 'The preceding answer did not meet the admission contract. Review independently. '+ADMISSION_RULE
+    try:
+        return reference_cycle.turn(cycle,task,prompt,schema,design.validate,clarification=clarification)
+    except ValueError:
+        attempts = cycle.state['attempts'].get(task,[])
+        if (not attempts or len(attempts)>=cycle.limits['attempts_per_review'] or
+                attempts[-1]['status']!='failed' or 'usage' not in attempts[-1] or
+                (cycle.local/'pause').exists() or
+                (cycle.local.parent/cycle.plan['policy']['predecessor']/'pause').exists()):
+            raise
+        return reference_cycle.turn(cycle,task,prompt,schema,design.validate,clarification=clarification)
 
 
 def admit(cycle,folder,spec,screen):
@@ -53,7 +82,7 @@ def admit(cycle,folder,spec,screen):
         schema = record(action=choice(['compare','defer']),fit=choice(['exact','different']),
                         data=choice(['available','missing']),reason=string,prediction=string,
                         counterexample=string,falsifier=string,limitation=string)
-        receipt,v = reference_cycle.turn(cycle,task,prompt,schema,design.validate)
+        receipt,v = admission_turn(cycle,task,prompt,schema)
         pin(path,dict(receipt,screening=digest(screen),review=v))
     item = read(path)
     design.validate(item['review'])
@@ -65,8 +94,8 @@ def admit(cycle,folder,spec,screen):
 
 def register(cycle,folder,entry,item):
     from nomad_harness.cycle_runner import freeze_text
-    from . import (alignment_design, denominator_study, field_design, interruption_design, orientation_design,
-                   route_design, selector_design)
+    from . import (alignment_design, budget_study, denominator_study, dependence_study, field_design,
+                   interruption_design, orientation_design, route_design, selector_design)
     controller = definition(cycle.plan)
     d = controller.authorized(cycle.public)
     fits = d['limits']['max_fits']
@@ -91,8 +120,8 @@ def register(cycle,folder,entry,item):
     elif controller is field_design:
         from . import field_trial
         field_trial.run(trial,'register')
-    elif controller is denominator_study:
-        denominator_study.run(trial,'register')
+    elif controller in (denominator_study,budget_study,dependence_study):
+        controller.run(trial,'register')
     elif controller is orientation_design:
         from . import orientation_trial
         orientation_trial.run(trial,'register')
@@ -114,6 +143,12 @@ def register(cycle,folder,entry,item):
 
 
 def measurement(branch,r):
+    if branch=='allocation':
+        from .axis_budget import evidence
+        return evidence(r)
+    if branch=='dependence':
+        from .route_dependence import evidence
+        return evidence(r['dependence'])
     if branch=='denominators':
         from .denominator_study import evidence
         return evidence(r)
@@ -215,6 +250,11 @@ def advance(cycle):
         return
     if 'registration' not in entry:
         path = folder/'screening.json'
+        if 'review_of' in cycle.plan['policy']:
+            from . import field_design, field_trial
+            if controller is not field_design:
+                raise ValueError('No projection evidence procedure for this operation')
+            field_trial.certify(cycle.public)
         q = controller.question(cycle.public)
         screen = dict(question=q,completed=read(path)['completed'] if path.exists() else stamp())
         pin(path,screen)
@@ -249,6 +289,8 @@ def advance(cycle):
                                alignment='agreement across upper and lower profiles in censored TEM review windows',
                                centering='transfer of field-wide output cutoffs under varying membrane prevalence',
                                denominators='effective independent units in paired route ranking and directional controls',
+                               dependence='shared endpoint and drawing-fragment dependencies in contour completion',
+                               allocation='ranking complementary orientation responses at equal selected area',
                                selection='ranking hidden membrane windows by visible flanks under a fixed review budget',
                                interruptions='directional recovery of marked omissions against intensity alone')[branch]
     report = refinement_cycle.review(cycle,folder,dict(parent=name),item,subject=subject)

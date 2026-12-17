@@ -1,0 +1,100 @@
+{
+  "server": "valency",
+  "started": "2026-12-17T23:07:15.953601+00:00",
+  "query": {
+    "id": "search-2",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Does averaging anisotropic boundary predictions disrupt contour continuity through orientation-specific signal attenuation in electron microscopy segmentation, and can directional fusion preserve connected edges?",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  "plan": "59986e4e4f0d00e6bbb8bcaf6910c76719d704f0362e996db1cef9c64b38a1f0",
+  "response_digest": "6cabd76b3cb30f72cd31c1918d9f492324d64bbd3261d73b68896f7c7662ea2c",
+  "papers": [
+    {
+      "id": "40030457",
+      "title": "Re-Isotropic Segmentation for Subcellular Ultrastructure in Anisotropic EM Images.",
+      "doi": "10.1109/TMI.2024.3511599",
+      "source": "pubmed",
+      "base_id": "40030457",
+      "first_author": "Guo, Jinyue",
+      "author_count": 6
+    },
+    {
+      "id": "1707.08935v2",
+      "title": "Anisotropic EM Segmentation by 3D Affinity Learning and Agglomeration",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "1707.08935",
+      "first_author": "Toufiq Parag",
+      "author_count": 9,
+      "first_available": {
+        "value": "2017-07-27",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2002.01036v1",
+      "title": "Efficient 2D neuron boundary segmentation with local topological constraints",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2002.01036",
+      "first_author": "Thanuja D. Ambegoda",
+      "author_count": 2,
+      "first_available": {
+        "value": "2020-02-03",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "23285567",
+      "title": "Anisotropic ssTEM image segmentation using dense correspondence across sections.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "23285567",
+      "first_author": "Laptev, Dmitry",
+      "author_count": 4,
+      "first_available": {
+        "value": "2012",
+        "precision": "year",
+        "basis": "journal_issue"
+      }
+    },
+    {
+      "id": "2505.14105v3",
+      "title": "Mitigating Pretraining-Induced Attention Asymmetry in 2D+ Electron Microscopy Image Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2505.14105",
+      "first_author": "Zs'ofia Moln'ar",
+      "author_count": 3,
+      "first_available": {
+        "value": "2025-05-20",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2404.18539v2",
+      "title": "Enhancing Boundary Segmentation for Topological Accuracy with Skeleton-based Methods",
+      "doi": "10.24963/ijcai.2024/121",
+      "source": "arxiv",
+      "base_id": "2404.18539",
+      "first_author": "Chuni Liu",
+      "author_count": 8,
+      "first_available": {
+        "value": "2024-04-29",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    }
+  ]
+}

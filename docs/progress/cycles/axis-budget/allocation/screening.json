@@ -1,0 +1,171 @@
+{
+  "question": {
+    "name": "five-axis-budget",
+    "eligible": true,
+    "area": "representation",
+    "branch": "allocation",
+    "source_trial": "five-axis-exchange",
+    "panel": "f84fb18513e92674caa1d447551a6a6b4e5f0ad6f39519bb9c6b338c13042677",
+    "outcome": "4899f963362e58731416b4dac2c9ec21f17346286090a241ce3d9c8895ed7463",
+    "review": "89d3c7c724548d2cc7f9a0ee074adf07b9718aa2c7c6cb6807aa7d31a3a76545",
+    "authority": "1ea38c465c62454fb7c3c305d81816cb983dae16ab01765fff5046daadc7ffad",
+    "proposal": {
+      "change": "Replace threshold comparisons with within-field top-k selection from acquired scores, inverse-mapped transpose scores and their previously defined mean. Set k to the rounded acquired prediction count at the locked archival cutoff multiplied by 0.8, 1.0 and 1.2, capped at valid field size. Use identical counts for all three maps at each budget. Record gained and lost marked pixels and longest contiguous missed drawn-chain length in nm.",
+      "control": "Freeze both heads, preprocessing, score aggregation and native filters. Use common valid support, identical coordinate-based tie breaking and fixed physical chain geometry. Evaluate overlap and original grids separately. Verify that strictly increasing score transformations preserve selections. Aggregate fields within regions before comparisons.",
+      "prediction": "At every budget, the mean increases marked-pixel recall and shortens the longest missed chain against each single view in at least four of five regions, with favorable equal-region mean differences surviving deletion of any one region.",
+      "reject_if": "Reject if either grid at any budget has fewer than four regions jointly showing strictly higher recall and strictly shorter omissions against both controls, or if any leave-one-region-out mean recall difference is nonpositive or omission difference is nonnegative against either control. Ties fail. Failure weakens the distributed ranking hypothesis without proving calibration alone.",
+      "prerequisites": "Require aligned continuous scores or reproducible frozen inference, the locked acquired cutoff, field and region identities, valid masks, physical spacing and ordered drawing chains. Verify nondegenerate budgets and evaluable marked chains before scoring. Defer if these are unavailable. Independent tissue with a locked protocol is required for confirmation. Complete or independently adjudicated annotations are required for anatomical precision claims."
+    },
+    "facts": {
+      "original": {
+        "delta": {
+          "dice": 0.015098448917835516,
+          "precision": -0.01284008720796559,
+          "recall": 0.041770592587797584
+        },
+        "wins": 3,
+        "shared": {
+          "dice": -0.003672502436310565,
+          "precision": 0.025480490205510242,
+          "recall": -0.020563317927094205
+        },
+        "without": {
+          "T01": 0.013147246063513154,
+          "T24": 0.019667562708185454,
+          "T28": 0.01134360570141485,
+          "T32": 0.019441261081960162,
+          "T40": 0.011892569034103628
+        },
+        "omission_nm": -64.51139028727114,
+        "budgets": {
+          "T05": {
+            "0.8": 102931,
+            "1.0": 128664,
+            "1.2": 154397
+          },
+          "T11": {
+            "0.8": 62825,
+            "1.0": 78531,
+            "1.2": 94237
+          },
+          "T17": {
+            "0.8": 37951,
+            "1.0": 47439,
+            "1.2": 56927
+          },
+          "T26": {
+            "0.8": 106969,
+            "1.0": 133711,
+            "1.2": 160453
+          },
+          "T28": {
+            "0.8": 75255,
+            "1.0": 94069,
+            "1.2": 112883
+          },
+          "T38": {
+            "0.8": 91466,
+            "1.0": 114333,
+            "1.2": 137200
+          },
+          "T39": {
+            "0.8": 61722,
+            "1.0": 77152,
+            "1.2": 92582
+          },
+          "T44": {
+            "0.8": 85341,
+            "1.0": 106676,
+            "1.2": 128011
+          },
+          "T46": {
+            "0.8": 18414,
+            "1.0": 23017,
+            "1.2": 27620
+          }
+        }
+      },
+      "overlap": {
+        "delta": {
+          "dice": 0.002744679176884701,
+          "precision": -0.009689484084294375,
+          "recall": 0.017906947469535694
+        },
+        "wins": 2,
+        "shared": {
+          "dice": -0.009096092678459344,
+          "precision": 0.017344188697101304,
+          "recall": -0.02560925239492251
+        },
+        "without": {
+          "T01": -0.0005397390937959406,
+          "T24": 0.00412894391218839,
+          "T28": 0.00047457658165307726,
+          "T32": 0.004879206138853426,
+          "T40": 0.004780408345524387
+        },
+        "omission_nm": -30.12608148588967,
+        "budgets": {
+          "T05": {
+            "0.8": 95247,
+            "1.0": 119059,
+            "1.2": 142871
+          },
+          "T11": {
+            "0.8": 66824,
+            "1.0": 83530,
+            "1.2": 100236
+          },
+          "T17": {
+            "0.8": 36636,
+            "1.0": 45795,
+            "1.2": 54954
+          },
+          "T26": {
+            "0.8": 104465,
+            "1.0": 130581,
+            "1.2": 156697
+          },
+          "T28": {
+            "0.8": 79848,
+            "1.0": 99810,
+            "1.2": 119772
+          },
+          "T38": {
+            "0.8": 96510,
+            "1.0": 120638,
+            "1.2": 144766
+          },
+          "T39": {
+            "0.8": 63376,
+            "1.0": 79220,
+            "1.2": 95064
+          },
+          "T44": {
+            "0.8": 89002,
+            "1.0": 111253,
+            "1.2": 133504
+          },
+          "T46": {
+            "0.8": 20858,
+            "1.0": 26073,
+            "1.2": 31288
+          }
+        }
+      }
+    },
+    "failed": [
+      "majority",
+      "every_exclusion",
+      "common_cutoff"
+    ],
+    "barrier": "4ba56e95151fab3be630fc454df5d073b1049f845143ca3292d14375134a3df9",
+    "plan": "d75b7f31413fcea13c955b7f5fcf851a7b7e03717673691e68ad25ea466beafc",
+    "protocol": "48112b4b585856e4955bcfa4e3be20963cc15b73990da0cf01acd2d0e7996255",
+    "evidence": "4a5581f1f42abec76ca28dc45700ecab35cec8b585cd4f83f7e4e3443f65effb",
+    "study": "overlap01",
+    "search": "all",
+    "seed_offset": 0
+  },
+  "completed": "2026-12-17T22:58:19.548229+00:00"
+}

@@ -1,0 +1,750 @@
+{
+  "registration": "31e5a8375599a08d9c427d7e5f7da5a35cbcc91a1d2fe172681b84dbddbffa23",
+  "completed": "2026-12-17T23:03:35.299977+00:00",
+  "cost": {
+    "cpu_seconds": 6.125,
+    "elapsed_seconds": 6.378678500004753,
+    "storage": 203508,
+    "attempts": 1,
+    "jobs": {
+      "committed": 1
+    }
+  },
+  "result_digest": "5c48d823bd1b3b40a13afc50aa9ad0f51b69581c4e37ab2bdf3487b9c82b73c5",
+  "results": {
+    "dependence": {
+      "barrier": "c2f4e12e5725b418b46a045c6f050ae8fb13ef53d4a9c90d55707a008a12426f",
+      "counts": "fc7b44ebceb0a7586d8d890a2b17e0efada532c3c19b9228f8324cdc76a5d4ea",
+      "eligible": true,
+      "fields": {
+        "T05": {
+          "original": {
+            "components": 4,
+            "concentration": 0.2653061224489796,
+            "effective": 3.769230769230769,
+            "endpoint_pairs": 4,
+            "endpoints": 8,
+            "fields": 1,
+            "fold": "T01",
+            "largest": 2,
+            "largest_share": 0.2857142857142857,
+            "represented_fields": 1,
+            "residual": 5,
+            "residual_components": 3,
+            "residual_fields": 1,
+            "sizes": [
+              2,
+              2,
+              2,
+              1
+            ],
+            "unequal": 7
+          },
+          "overlap": {
+            "components": 10,
+            "concentration": 0.16319444444444445,
+            "effective": 6.127659574468085,
+            "endpoint_pairs": 14,
+            "endpoints": 23,
+            "fields": 1,
+            "fold": "T01",
+            "largest": 7,
+            "largest_share": 0.2916666666666667,
+            "represented_fields": 1,
+            "residual": 17,
+            "residual_components": 9,
+            "residual_fields": 1,
+            "sizes": [
+              7,
+              5,
+              2,
+              2,
+              2,
+              2,
+              1,
+              1,
+              1,
+              1
+            ],
+            "unequal": 24
+          }
+        },
+        "T11": {
+          "original": {
+            "components": 4,
+            "concentration": 0.3407202216066482,
+            "effective": 2.934959349593496,
+            "endpoint_pairs": 11,
+            "endpoints": 15,
+            "fields": 1,
+            "fold": "T01",
+            "largest": 8,
+            "largest_share": 0.42105263157894735,
+            "represented_fields": 1,
+            "residual": 11,
+            "residual_components": 3,
+            "residual_fields": 1,
+            "sizes": [
+              8,
+              7,
+              3,
+              1
+            ],
+            "unequal": 19
+          },
+          "overlap": {
+            "components": 11,
+            "concentration": 0.1784,
+            "effective": 5.605381165919282,
+            "endpoint_pairs": 20,
+            "endpoints": 30,
+            "fields": 1,
+            "fold": "T01",
+            "largest": 14,
+            "largest_share": 0.28,
+            "represented_fields": 1,
+            "residual": 36,
+            "residual_components": 10,
+            "residual_fields": 1,
+            "sizes": [
+              14,
+              12,
+              7,
+              6,
+              3,
+              2,
+              2,
+              1,
+              1,
+              1,
+              1
+            ],
+            "unequal": 50
+          }
+        },
+        "T17": {
+          "original": {
+            "components": 3,
+            "concentration": 0.3872614888470841,
+            "effective": 2.582234559333796,
+            "endpoint_pairs": 27,
+            "endpoints": 27,
+            "fields": 1,
+            "fold": "T01",
+            "largest": 28,
+            "largest_share": 0.45901639344262296,
+            "represented_fields": 1,
+            "residual": 33,
+            "residual_components": 2,
+            "residual_fields": 1,
+            "sizes": [
+              28,
+              24,
+              9
+            ],
+            "unequal": 61
+          },
+          "overlap": {
+            "components": 4,
+            "concentration": 0.36409073433294886,
+            "effective": 2.746568109820486,
+            "endpoint_pairs": 29,
+            "endpoints": 28,
+            "fields": 1,
+            "fold": "T01",
+            "largest": 24,
+            "largest_share": 0.47058823529411764,
+            "represented_fields": 1,
+            "residual": 27,
+            "residual_components": 3,
+            "residual_fields": 1,
+            "sizes": [
+              24,
+              17,
+              9,
+              1
+            ],
+            "unequal": 51
+          }
+        },
+        "T26": {
+          "original": {
+            "components": 5,
+            "concentration": 0.30094959824689554,
+            "effective": 3.3228155339805827,
+            "endpoint_pairs": 26,
+            "endpoints": 30,
+            "fields": 1,
+            "fold": "T24",
+            "largest": 31,
+            "largest_share": 0.4189189189189189,
+            "represented_fields": 1,
+            "residual": 43,
+            "residual_components": 4,
+            "residual_fields": 1,
+            "sizes": [
+              31,
+              22,
+              11,
+              9,
+              1
+            ],
+            "unequal": 74
+          },
+          "overlap": {
+            "components": 5,
+            "concentration": 0.48639455782312924,
+            "effective": 2.055944055944056,
+            "endpoint_pairs": 23,
+            "endpoints": 26,
+            "fields": 1,
+            "fold": "T24",
+            "largest": 28,
+            "largest_share": 0.6666666666666666,
+            "represented_fields": 1,
+            "residual": 14,
+            "residual_components": 4,
+            "residual_fields": 1,
+            "sizes": [
+              28,
+              6,
+              6,
+              1,
+              1
+            ],
+            "unequal": 42
+          }
+        },
+        "T28": {
+          "original": {
+            "components": 6,
+            "concentration": 0.25170068027210885,
+            "effective": 3.972972972972973,
+            "endpoint_pairs": 10,
+            "endpoints": 17,
+            "fields": 1,
+            "fold": "T28",
+            "largest": 8,
+            "largest_share": 0.38095238095238093,
+            "represented_fields": 1,
+            "residual": 13,
+            "residual_components": 5,
+            "residual_fields": 1,
+            "sizes": [
+              8,
+              5,
+              4,
+              2,
+              1,
+              1
+            ],
+            "unequal": 21
+          },
+          "overlap": {
+            "components": 10,
+            "concentration": 0.12471655328798185,
+            "effective": 8.018181818181818,
+            "endpoint_pairs": 15,
+            "endpoints": 24,
+            "fields": 1,
+            "fold": "T28",
+            "largest": 4,
+            "largest_share": 0.19047619047619047,
+            "represented_fields": 1,
+            "residual": 17,
+            "residual_components": 9,
+            "residual_fields": 1,
+            "sizes": [
+              4,
+              3,
+              3,
+              3,
+              2,
+              2,
+              1,
+              1,
+              1,
+              1
+            ],
+            "unequal": 21
+          }
+        },
+        "T38": {
+          "original": {
+            "components": 0,
+            "concentration": null,
+            "effective": null,
+            "endpoint_pairs": 0,
+            "endpoints": 0,
+            "fields": 1,
+            "fold": "T32",
+            "largest": 0,
+            "largest_share": null,
+            "represented_fields": 0,
+            "residual": 0,
+            "residual_components": 0,
+            "residual_fields": 0,
+            "sizes": [],
+            "unequal": 0
+          },
+          "overlap": {
+            "components": 1,
+            "concentration": 1.0,
+            "effective": 1.0,
+            "endpoint_pairs": 1,
+            "endpoints": 2,
+            "fields": 1,
+            "fold": "T32",
+            "largest": 2,
+            "largest_share": 1.0,
+            "represented_fields": 1,
+            "residual": 0,
+            "residual_components": 0,
+            "residual_fields": 0,
+            "sizes": [
+              2
+            ],
+            "unequal": 2
+          }
+        },
+        "T39": {
+          "original": {
+            "components": 4,
+            "concentration": 0.2727272727272727,
+            "effective": 3.6666666666666665,
+            "endpoint_pairs": 5,
+            "endpoints": 9,
+            "fields": 1,
+            "fold": "T32",
+            "largest": 4,
+            "largest_share": 0.36363636363636365,
+            "represented_fields": 1,
+            "residual": 7,
+            "residual_components": 3,
+            "residual_fields": 1,
+            "sizes": [
+              4,
+              3,
+              2,
+              2
+            ],
+            "unequal": 11
+          },
+          "overlap": {
+            "components": 7,
+            "concentration": 0.28375966686496135,
+            "effective": 3.5241090146750524,
+            "endpoint_pairs": 17,
+            "endpoints": 23,
+            "fields": 1,
+            "fold": "T32",
+            "largest": 19,
+            "largest_share": 0.4634146341463415,
+            "represented_fields": 1,
+            "residual": 22,
+            "residual_components": 6,
+            "residual_fields": 1,
+            "sizes": [
+              19,
+              7,
+              6,
+              5,
+              2,
+              1,
+              1
+            ],
+            "unequal": 41
+          }
+        },
+        "T44": {
+          "original": {
+            "components": 7,
+            "concentration": 0.22437673130193905,
+            "effective": 4.45679012345679,
+            "endpoint_pairs": 14,
+            "endpoints": 21,
+            "fields": 1,
+            "fold": "T40",
+            "largest": 6,
+            "largest_share": 0.3157894736842105,
+            "represented_fields": 1,
+            "residual": 13,
+            "residual_components": 6,
+            "residual_fields": 1,
+            "sizes": [
+              6,
+              5,
+              4,
+              1,
+              1,
+              1,
+              1
+            ],
+            "unequal": 19
+          },
+          "overlap": {
+            "components": 9,
+            "concentration": 0.28268809349890434,
+            "effective": 3.537467700258398,
+            "endpoint_pairs": 19,
+            "endpoints": 27,
+            "fields": 1,
+            "fold": "T40",
+            "largest": 18,
+            "largest_share": 0.4864864864864865,
+            "represented_fields": 1,
+            "residual": 19,
+            "residual_components": 8,
+            "residual_fields": 1,
+            "sizes": [
+              18,
+              6,
+              3,
+              2,
+              2,
+              2,
+              2,
+              1,
+              1
+            ],
+            "unequal": 37
+          }
+        },
+        "T46": {
+          "original": {
+            "components": 5,
+            "concentration": 0.253650621957815,
+            "effective": 3.9424307036247335,
+            "endpoint_pairs": 13,
+            "endpoints": 19,
+            "fields": 1,
+            "fold": "T40",
+            "largest": 16,
+            "largest_share": 0.37209302325581395,
+            "represented_fields": 1,
+            "residual": 27,
+            "residual_components": 4,
+            "residual_fields": 1,
+            "sizes": [
+              16,
+              10,
+              9,
+              4,
+              4
+            ],
+            "unequal": 43
+          },
+          "overlap": {
+            "components": 4,
+            "concentration": 0.3838757396449704,
+            "effective": 2.605009633911368,
+            "endpoint_pairs": 14,
+            "endpoints": 18,
+            "fields": 1,
+            "fold": "T40",
+            "largest": 28,
+            "largest_share": 0.5384615384615384,
+            "represented_fields": 1,
+            "residual": 24,
+            "residual_components": 3,
+            "residual_fields": 1,
+            "sizes": [
+              28,
+              13,
+              9,
+              2
+            ],
+            "unequal": 52
+          }
+        }
+      },
+      "groups": {
+        "T01": {
+          "original": {
+            "components": 11,
+            "concentration": 0.20834984806447351,
+            "effective": 4.7996195307545975,
+            "endpoint_pairs": 42,
+            "endpoints": 50,
+            "fields": 3,
+            "largest": 28,
+            "largest_share": 0.3218390804597701,
+            "represented_fields": 3,
+            "residual": 49,
+            "residual_components": 8,
+            "residual_fields": 3,
+            "sizes": [
+              28,
+              24,
+              9,
+              8,
+              7,
+              3,
+              2,
+              2,
+              2,
+              1,
+              1
+            ],
+            "unequal": 87
+          },
+          "overlap": {
+            "components": 25,
+            "concentration": 0.095168,
+            "effective": 10.50773369199731,
+            "endpoint_pairs": 63,
+            "endpoints": 81,
+            "fields": 3,
+            "largest": 24,
+            "largest_share": 0.192,
+            "represented_fields": 3,
+            "residual": 80,
+            "residual_components": 22,
+            "residual_fields": 3,
+            "sizes": [
+              24,
+              17,
+              14,
+              12,
+              9,
+              7,
+              7,
+              6,
+              5,
+              3,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "unequal": 125
+          }
+        },
+        "T24": {
+          "original": {
+            "components": 5,
+            "concentration": 0.30094959824689554,
+            "effective": 3.3228155339805827,
+            "endpoint_pairs": 26,
+            "endpoints": 30,
+            "fields": 1,
+            "largest": 31,
+            "largest_share": 0.4189189189189189,
+            "represented_fields": 1,
+            "residual": 43,
+            "residual_components": 4,
+            "residual_fields": 1,
+            "sizes": [
+              31,
+              22,
+              11,
+              9,
+              1
+            ],
+            "unequal": 74
+          },
+          "overlap": {
+            "components": 5,
+            "concentration": 0.48639455782312924,
+            "effective": 2.055944055944056,
+            "endpoint_pairs": 23,
+            "endpoints": 26,
+            "fields": 1,
+            "largest": 28,
+            "largest_share": 0.6666666666666666,
+            "represented_fields": 1,
+            "residual": 14,
+            "residual_components": 4,
+            "residual_fields": 1,
+            "sizes": [
+              28,
+              6,
+              6,
+              1,
+              1
+            ],
+            "unequal": 42
+          }
+        },
+        "T28": {
+          "original": {
+            "components": 6,
+            "concentration": 0.25170068027210885,
+            "effective": 3.972972972972973,
+            "endpoint_pairs": 10,
+            "endpoints": 17,
+            "fields": 1,
+            "largest": 8,
+            "largest_share": 0.38095238095238093,
+            "represented_fields": 1,
+            "residual": 13,
+            "residual_components": 5,
+            "residual_fields": 1,
+            "sizes": [
+              8,
+              5,
+              4,
+              2,
+              1,
+              1
+            ],
+            "unequal": 21
+          },
+          "overlap": {
+            "components": 10,
+            "concentration": 0.12471655328798185,
+            "effective": 8.018181818181818,
+            "endpoint_pairs": 15,
+            "endpoints": 24,
+            "fields": 1,
+            "largest": 4,
+            "largest_share": 0.19047619047619047,
+            "represented_fields": 1,
+            "residual": 17,
+            "residual_components": 9,
+            "residual_fields": 1,
+            "sizes": [
+              4,
+              3,
+              3,
+              3,
+              2,
+              2,
+              1,
+              1,
+              1,
+              1
+            ],
+            "unequal": 21
+          }
+        },
+        "T32": {
+          "original": {
+            "components": 4,
+            "concentration": 0.2727272727272727,
+            "effective": 3.6666666666666665,
+            "endpoint_pairs": 5,
+            "endpoints": 9,
+            "fields": 2,
+            "largest": 4,
+            "largest_share": 0.36363636363636365,
+            "represented_fields": 1,
+            "residual": 7,
+            "residual_components": 3,
+            "residual_fields": 1,
+            "sizes": [
+              4,
+              3,
+              2,
+              2
+            ],
+            "unequal": 11
+          },
+          "overlap": {
+            "components": 8,
+            "concentration": 0.2601406165494862,
+            "effective": 3.8440748440748442,
+            "endpoint_pairs": 18,
+            "endpoints": 25,
+            "fields": 2,
+            "largest": 19,
+            "largest_share": 0.4418604651162791,
+            "represented_fields": 2,
+            "residual": 22,
+            "residual_components": 6,
+            "residual_fields": 1,
+            "sizes": [
+              19,
+              7,
+              6,
+              5,
+              2,
+              2,
+              1,
+              1
+            ],
+            "unequal": 43
+          }
+        },
+        "T40": {
+          "original": {
+            "components": 12,
+            "concentration": 0.14308012486992716,
+            "effective": 6.989090909090909,
+            "endpoint_pairs": 27,
+            "endpoints": 40,
+            "fields": 2,
+            "largest": 16,
+            "largest_share": 0.25806451612903225,
+            "represented_fields": 2,
+            "residual": 40,
+            "residual_components": 10,
+            "residual_fields": 2,
+            "sizes": [
+              16,
+              10,
+              9,
+              6,
+              5,
+              4,
+              4,
+              4,
+              1,
+              1,
+              1,
+              1
+            ],
+            "unequal": 62
+          },
+          "overlap": {
+            "components": 13,
+            "concentration": 0.17990152758490088,
+            "effective": 5.55859649122807,
+            "endpoint_pairs": 33,
+            "endpoints": 45,
+            "fields": 2,
+            "largest": 28,
+            "largest_share": 0.3146067415730337,
+            "represented_fields": 2,
+            "residual": 43,
+            "residual_components": 11,
+            "residual_fields": 2,
+            "sizes": [
+              28,
+              18,
+              13,
+              9,
+              6,
+              3,
+              2,
+              2,
+              2,
+              2,
+              2,
+              1,
+              1
+            ],
+            "unequal": 89
+          }
+        }
+      },
+      "missing": [],
+      "receipt": "74a1af0fd7fc83e8107d880c696520bcb6b7f4e80032f4584f874455e63e5437",
+      "registration": "b2f403314562eabd37a4f33023f111cef5a0b26a6c2a31d2c12317af0385db34",
+      "result": "18c4d51e3f793beaafa90caf9d898345798d7ab3370f1b35e5962c428839d69b",
+      "trial": "curved-route-denominators"
+    },
+    "prediction_met": true
+  }
+}

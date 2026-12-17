@@ -1,0 +1,107 @@
+{
+  "operator": "field-centering",
+  "cycle": "verified-field-calibration",
+  "branch": "centering",
+  "assignment": "c7494af0d0333c087296be873f98230e454e1b2fb583f6f71340742eef678b3c",
+  "screening": "4f67b7765e7bd681b8d8cddc825c1d45a32901366d21b04275c1150691239b22",
+  "area": "robustness",
+  "proposal": "five-verified-centering",
+  "primary": "centered",
+  "controls": [
+    "late",
+    "opposite",
+    "midrank"
+  ],
+  "arms": [
+    "late",
+    "centered",
+    "opposite",
+    "midrank"
+  ],
+  "grids": [
+    "original",
+    "overlap"
+  ],
+  "limits": {
+    "max_attempts": 2,
+    "max_fits": 0,
+    "max_cpu_hours": 3,
+    "max_seconds": 7200,
+    "max_gb": 4
+  },
+  "fits": 0,
+  "settings": {
+    "statistic": "median",
+    "areas": [
+      0.01,
+      0.02,
+      0.04
+    ],
+    "policy": "training-dice"
+  },
+  "cache": {
+    "folds": {
+      "T01": {
+        "trial": "five-spatial-head",
+        "projection": "b114348f09a3bd0b1a2b34b5db06b7ed862fc9b70611a70ba63ec652195e3a3c",
+        "raw": {
+          "original": "70a539ce1dd2e7786119c0c4fbd54f332198d80daeb8782fb6ca9098037131a2",
+          "overlap": "583895865e1faa3203aa381ce4576682aa44015da0e4314b17cdcee09630ab58"
+        }
+      },
+      "T28": {
+        "trial": "five-spatial-head",
+        "projection": "041d7350b476b8ac13d5862494dc662f48502aa0c6501bdb22a611b4df11805b",
+        "raw": {
+          "original": "0b3dd7240c476fd923a0695f2b6f98eecd83faa1b29b0a4ad1293d859bdc70b5",
+          "overlap": "a64da7daad4bdcb1199313ea6c857eea5e054d235bf5eca98a8bb47dbaf974ea"
+        }
+      },
+      "T32": {
+        "trial": "five-spatial-head",
+        "projection": "8e508aa3b75544014954634c49b20eb8acd551712711a46b38ce9d171e3bfb46",
+        "raw": {
+          "original": "99fe93fbf2378c792bf21797ccfa5b807ea321185b7f56c27bea0c82e33c2996",
+          "overlap": "030ee5185e02a93f847d3aa61c7facfdc89e6beb938ce0e841b42cef2c2c96e4"
+        }
+      },
+      "T40": {
+        "trial": "five-spatial-head",
+        "projection": "9575e3e7d74f44510ef52ff1f16a5a0178605604a702a69322f7e41b1c82d699",
+        "raw": {
+          "original": "6d76100d07703d10c3c89a63b059f873ca67cc49fb7493ff1b2294b6c2d0ef08",
+          "overlap": "a4d397b0fd3d303c30a9f7c7afb598aa48487b6b3b095482dea0dbb2c8866db2"
+        }
+      },
+      "T24": {
+        "trial": "spatial-head-cost",
+        "projection": "8ab2a2854c6f913c619b7e2a28b482c7204cc9bf9e66a75026aaf93c8f256e60",
+        "raw": {
+          "original": "eae10e00fa674575aa27f5fce15c1d1a653e14d21291ca14ecf2befea1c9e942",
+          "overlap": "8c787af831363a203440e801e5bc52cdae3ac1c07752167654ca7b8448b12b44"
+        }
+      }
+    },
+    "sources": {
+      "spatial-head-cost": {
+        "registration": "a914adb63ac7ebcf1361f6d3e8d8d61d8aff46870d1770077e1cb5ee0c4433d0",
+        "result": "08a94b4a2a891fe36ea4252dfd6239ddc3d903cd3ab840994c6add3c05c22d96"
+      },
+      "five-spatial-head": {
+        "registration": "efbf7a89d027c2fa1b6e726497170b3550416ce44c601e326f2df0a6546723df",
+        "result": "ff7258ff42a85813d237e5b416d38ec0b198e414620ab42d099a699e3c7ba27d"
+      }
+    }
+  },
+  "source_trial": "five-split-depth",
+  "panel": "c48f6ad2f58b724a6262a6da0f94bdf18c2e38599f6c86e3cf0352cf9ee06dd2",
+  "outcome": "7673fe15641eb3a4642fa50713bb462ce75c0367db303a73a1bc4976cc5900cb",
+  "sources": [
+    "spatial-head-cost",
+    "five-spatial-head"
+  ],
+  "study": "overlap01",
+  "parent": "W+E",
+  "search": "all",
+  "seed_offset": 0
+}

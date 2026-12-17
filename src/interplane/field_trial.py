@@ -58,6 +58,28 @@ def open_bank(data,previous,d,bank):
     return records
 
 
+def certify(folder):
+    """Give the reviewer a durable verification of the missing inputs before any new sweep."""
+    from nomad_harness.cycle import pin
+    from nomad_harness.trial_control import stamp
+    plan,branch,_ = design.specification(folder)
+    prior = PROGRAMS/slug(plan['policy']['review_of'])
+    q = design.question(prior)
+    referral = design.prior_review(plan,q)
+    panel,previous,context = verified_panel.load(q['source_trial'])
+    cache,bank = design.bank(q)
+    if digest(panel)!=q['panel'] or digest(previous)!=q['outcome']:
+        raise ValueError('Changed late control')
+    training = verified_panel.training(panel,context)
+    opened = open_bank(training,previous,dict(sources=q['sources'],cache=cache),bank)
+    report = design.projection_summary(q)
+    if len(opened)!=report['pairs']:
+        raise ValueError('Projection ledger coverage mismatch')
+    path = folder/branch/'projection-check.json'
+    pin(path,dict(audit=report,review=referral['assignment'],
+                  completed=read(path)['completed'] if path.is_file() else stamp()))
+
+
 def calibrate(data,previous,bank,projected,g,grid,arm):
     expected = bank[g]['policies'][grid]['late']
     scores,truth,groups = {},{},{}

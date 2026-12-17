@@ -1,0 +1,98 @@
+{
+  "response_digest": "3ec4032bc88b3a2b3ff9a849c2f66d14c08aabd7fac780eb21d172bdb727ef9b",
+  "turn": "8c974fa537e4ae65574b3b91a3daa794c6f2f7bcda306a0182409e358688b72a",
+  "usage": {
+    "input_tokens": 13138,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 889,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T22:57:29.637655+00:00",
+  "review": {
+    "action": "defer",
+    "screening": [
+      {
+        "id": "24625523",
+        "status": "included",
+        "reason": "Directional structural propagation and gap bridging provide a mechanistic precedent and a potential false-bridging mechanism."
+      },
+      {
+        "id": "17116405",
+        "status": "included",
+        "reason": "Two-dimensional orientation correlations directly motivate a directional image-evidence test."
+      },
+      {
+        "id": "21616152",
+        "status": "included",
+        "reason": "Separates local differential membrane evidence from subsequent structural integration."
+      },
+      {
+        "id": "36852576",
+        "status": "included",
+        "reason": "The available fragment identifies ridge and step-edge detection in thin-section TEM. Its truncated comparison cannot establish efficacy."
+      },
+      {
+        "id": "19169423",
+        "status": "background",
+        "reason": "Proposes TEM continuity enhancement without reporting comparative results or a discriminating mechanism."
+      },
+      {
+        "id": "23085430",
+        "status": "included",
+        "reason": "Ridge descriptors motivate testing membrane profiles beyond gradient magnitude alone."
+      },
+      {
+        "id": "23771317",
+        "status": "excluded",
+        "reason": "Synapse classification relies on surrounding organelles and does not isolate membrane continuity."
+      },
+      {
+        "id": "23285599",
+        "status": "excluded",
+        "reason": "Closely overlapping synapse-context report provides no independent membrane-specific test."
+      },
+      {
+        "id": "22003676",
+        "status": "included",
+        "reason": "Combines native image features with contextual predictions, providing a relevant competing explanation for improvement."
+      },
+      {
+        "id": "25333102",
+        "status": "background",
+        "reason": "Mitochondrial double-membrane geometry and extended context are confounded and target a different structure."
+      },
+      {
+        "id": "1506.05849v1",
+        "status": "included",
+        "reason": "Probability-map-only refinement supplies direct counterevidence to the necessity of additional native image evidence."
+      },
+      {
+        "id": "30092759",
+        "status": "excluded",
+        "reason": "Truncated multiclass study combines auxiliary supervision and scale selection without isolating directional membrane evidence."
+      }
+    ],
+    "sources": [
+      "24625523",
+      "17116405",
+      "21616152",
+      "36852576",
+      "23085430",
+      "22003676",
+      "1506.05849v1"
+    ],
+    "finding": "The defensible hypothesis is that native ridge orientation selectively validates proposed membrane continuations beyond information already encoded in contextual responses. Orientation correlation and differential ridge models motivate this distinction. The strongest external counterevidence is reported improvement from probability maps alone (1506.05849v1). Locally, the previous spatial model lost overlap Dice against matched pointwise mixing even at training-matched recall, with longer omissions against the mean. Its advantage over fixed smoothing therefore fails to establish useful learned spatial integration.",
+    "limitation": "Tomographic geometry, neuronal tissue, preparation, contrast and supervision differ from lung TEM. No included abstract establishes the required matched comparison or resolves incomplete annotations. Directional coherence can connect unrelated edges. The nine reused clean fields permit an exploratory test of drawing agreement and image dependence, but cannot establish anatomical completion or provide independent confirmation. No external effect size transfers.",
+    "change": "Freeze the contextual predictions. Test a learned gate that accepts proposed gap continuations according to alignment between the proposed tangent and native membrane ridge orientation. Restrict changes to a predetermined common set of candidate gaps. This isolates directional verification from unrestricted spatial expansion.",
+    "prediction": "At training-matched recall, correctly aligned native evidence improves equal-region overlap Dice and shortens longest marked omission relative to every control, while increasing the blinded proportion of anatomically supported accepted continuations.",
+    "control": "Use identical candidate gaps, splits, training budgets and threshold-selection rules. Compare equal-capacity pointwise contextual mixing, fixed uniform and Gaussian smoothing, a magnitude-only gate and the identical directional gate with orientations randomly permuted within field and magnitude strata. Preserve native responses and gradient magnitudes. Freeze all choices before independent evaluation.",
+    "reject_if": "Reject if any control equals or exceeds the candidate's equal-region overlap Dice, equals or improves its mean regional longest omission, or equals or exceeds its blinded anatomical support proportion. Also reject if either drawing-based advantage against matched pointwise mixing or shuffled orientation disappears after deleting any single held region. Treat unavailable adjudication as unresolved.",
+    "prerequisites": "Acquire independent lung TEM fields with calibrated native pixels and specimen-level separation. Prespecify gap eligibility, orientation scale, recall target, overlap support and handling of indeterminate segments. Obtain blinded anatomical review of the union of changed segments, including unmarked additions, with a common adjudication protocol. Existing images can establish feasibility only. Defer advancement until these prerequisites are met."
+  },
+  "interpretation": "7e1a3a54870e46f6ef2a6bc7e919bcb5c4bcc16b3fee5de298cd16d9f1cda410",
+  "searches": [
+    "8f0a3150ffb8a8f8a0370d15188c8a4f6e95fcad4a4b60b3602bea7fb789a55d",
+    "330ddd003c70f6b758f19151ebc462889d8a70cce3525a4dbd3953f721fab8fa"
+  ]
+}

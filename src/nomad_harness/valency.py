@@ -18,6 +18,7 @@ CACHE = ROOT / '.nomad' / 'literature'
 SEARCH = {'semantic_search_papers', 'search_by_abstract', 'search_by_abstract_batch',
           'search_by_title', 'get_paper_by_id', 'get_citing_papers', 'find_similar_papers'}
 PUBLIC = {'pubmed', 'arxiv', 'biorxiv', 'medrxiv', 'psyarxiv', 'chemrxiv', 'socarxiv', 'eartharxiv'}
+UNAVAILABLE = 'Valency unavailable. Check codex mcp list and the Valency login.'
 
 
 def slug(name):
@@ -68,12 +69,19 @@ class Valency:
             self.send(dict(method='initialized', params={}))
             result = self.rpc('thread/start', dict(ephemeral=True, sandbox='read-only', approvalPolicy='never'))
             self.thread = result['thread']['id']
-            response = self.rpc('mcpServerStatus/list', dict(threadId=self.thread, serverName='valency'))
-            servers = [r for r in response['data'] if r['name'] == 'valency']
-            if len(servers) != 1 or not servers[0]['tools']:
-                raise RuntimeError('Valency unavailable. Check codex mcp list and the Valency login.')
-            self.tools = servers[0]['tools']
-            return self
+            # An app-server thread can be open before the MCP connection advertises tools.
+            deadline = time.monotonic()+20
+            delay = .25
+            while True:
+                response = self.rpc('mcpServerStatus/list', dict(threadId=self.thread, serverName='valency'))
+                servers = [r for r in response['data'] if r['name']=='valency']
+                if len(servers)==1 and servers[0]['tools']:
+                    self.tools = servers[0]['tools']
+                    return self
+                if len(servers)>1 or time.monotonic()>=deadline:
+                    raise RuntimeError(UNAVAILABLE)
+                time.sleep(min(delay,max(0,deadline-time.monotonic())))
+                delay = min(2,delay*2)
         except BaseException:
             self.close()
             raise
@@ -110,7 +118,7 @@ class Valency:
                 raise RuntimeError(f"{method} failed with code {row['error']['code']}")
             return row['result']
 
-    def call(self, query):
+    def call(self, query, *, before_send=None):
         tool, args = query['tool'], query['arguments']
         if tool not in SEARCH or tool not in self.tools:
             raise ValueError('Unsupported read-only Valency operation')
@@ -121,6 +129,8 @@ class Valency:
             raise ValueError('Explicit public paper sources are required')
         if tool != 'get_paper_by_id' and (type(args.get('limit')) is not int or not 1 <= args['limit'] <= 100):
             raise ValueError('Declare the maximum number of results for this search')
+        if before_send is not None:
+            before_send()
         answer = self.rpc('mcpServer/tool/call', dict(
             threadId=self.thread, server='valency', tool=tool, arguments=args))
         result = answer.get('structuredContent')
@@ -146,6 +156,43 @@ class Valency:
 
     def __exit__(self, *_):
         self.close()
+
+
+def unsent_reservation(events,trial,query,allocation=None):
+    """Only a failed tool discovery proves an old reservation never reached the server."""
+    claimed = {e['reservation'] for e in events if e['event']=='Valency dispatch'}
+    for event,following in zip(events,events[1:]):
+        if (event['event']=='Valency search' and 'request' not in event
+                and event.get('trial')==trial and event.get('allocation')==allocation
+                and event.get('query')==query['arguments']['query']
+                and following['event']=='blocked' and following.get('reason')==UNAVAILABLE
+                and digest(event) not in claimed):
+            return digest(event)
+
+
+def search_once(cycle,trial,query):
+    """Charge the exact query immediately before sending. Never repeat an ambiguous dispatch."""
+    events = getattr(cycle,'parent',cycle).state['events']
+    if any(e.get('request')==digest(query) and e.get('trial')==trial and
+           e.get('allocation')==getattr(cycle,'scope',None) and e['event'] in ('Valency search','Valency dispatch')
+           for e in events):
+        raise ValueError('A Valency dispatch is missing its response. Investigate before another request.')
+    pending = unsent_reservation(events,trial,query,getattr(cycle,'scope',None))
+    if pending and not cycle.used['searches']:
+        raise ValueError('Unaccounted Valency search reservation')
+    if not pending and cycle.used['searches']>=cycle.limits['searches']:
+        raise ValueError('Literature search allowance exhausted')
+
+    def reserve():
+        detail = dict(trial=trial,query=query['arguments']['query'],request=digest(query))
+        if pending:
+            cycle.log('Valency dispatch',reservation=pending,**detail)
+        else:
+            cycle.used['searches'] += 1
+            cycle.log('Valency search',**detail)
+
+    with Valency() as client:
+        return client.call(query,before_send=reserve)
 
 
 def papers(result):

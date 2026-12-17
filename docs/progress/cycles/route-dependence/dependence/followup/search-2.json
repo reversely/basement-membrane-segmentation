@@ -1,0 +1,100 @@
+{
+  "server": "valency",
+  "started": "2026-12-17T23:04:37.603301+00:00",
+  "query": {
+    "id": "search-2",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "How do spatial autocorrelation, shared acquisition effects and annotation bias inflate apparent contour completion accuracy under spatially constrained permutation controls?",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  "plan": "4cd2f985945b42f471ad5a3310de7fb98252e06a829f15486ccf5b809c10c42f",
+  "response_digest": "b5b46085c60525bf190d73eb2d84a737b84772569beae6bbc2ed3c160ae70ded",
+  "papers": [
+    {
+      "id": "2611.41589v1",
+      "title": "Seeing what is not there: modal completion in artificial systems",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2611.41589",
+      "first_author": "Pol Salvatella F.",
+      "author_count": 3,
+      "first_available": {
+        "value": "2026-11-30",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "1306.3285v1",
+      "title": "Third-Order Edge Statistics: Contour Continuation, Curvature, and Cortical Connections",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "1306.3285",
+      "first_author": "Matthew Lawlor",
+      "author_count": 2,
+      "first_available": {
+        "value": "2013-06-14",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "10.1101/2020.08.13.249797v2",
+      "title": "Comparing spatial null models for brain maps",
+      "doi": "10.1101/2020.08.13.249797",
+      "source": "biorxiv",
+      "base_id": "10.1101/2020.08.13.249797",
+      "first_author": "Markello, R.",
+      "author_count": 2,
+      "first_available": {
+        "value": "2020-08-14",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "41850128",
+      "title": "Depth-dependent noise interference reveals scene-structure constraints on contour completion.",
+      "doi": "10.1016/j.visres.2026.108813",
+      "source": "pubmed",
+      "base_id": "41850128",
+      "first_author": "Liu, Rong",
+      "author_count": 3,
+      "first_available": {
+        "value": "2026-03-17",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "15135995",
+      "title": "Contour interpolation revealed by a dot localization paradigm.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "15135995",
+      "first_author": "Guttman, Sharon E",
+      "author_count": 2,
+      "first_available": {
+        "value": "2004",
+        "precision": "year",
+        "basis": "journal_issue"
+      }
+    },
+    {
+      "id": "19216819",
+      "title": "Contour statistics in natural images: grouping across occlusions.",
+      "doi": "10.1017/S0952523808080875",
+      "source": "pubmed",
+      "base_id": "19216819",
+      "first_author": "Geisler, Wilson S",
+      "author_count": 2
+    }
+  ]
+}

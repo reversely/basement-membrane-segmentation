@@ -409,6 +409,54 @@ The controlled experiment asks a distinct question about the incremental informa
 
 The sole learned spatial primary will exceed every control in equal-region overlap Dice, beat the frozen mean in at least three regions and after every single-region deletion, improve original and matched-recall overlap Dice, and shorten overlap mean longest omission without reducing aggregate overlap precision or recall.
 
+### Do adjacent responses at two depths recover drawn membrane beyond pointwise mixing?
+
+2026-12-17 · 22:55 UTC · Measured result · [Full entry](../cycles/journal.md#five-spatial-head-result)
+
+Original vs archive · Dice 50.7187% · +9.678 pp (+23.582% relative) · Longest miss -272.87 nm.
+
+### Can a cutoff travel between acquisitions after centering each score field?
+
+2026-12-17 · 22:55 UTC · Evidence review · [Full entry](../cycles/journal.md#five-field-centering-screening)
+
+Repeated excess on both grids. Area ratios on overlap · T05 1.93×, T38 3.29×.
+
+### Assess Can a cutoff travel between acquisitions after centering each score field?
+
+2026-12-17 · 22:56 UTC · Investigator · [Full entry](../cycles/journal.md#five-field-centering-assignment)
+
+The failure supports a distinct test of field-wide cutoff transfer. Both grids meet the count inequalities for excess selection in T05 and T38 and deficient selection in T28, T44 and T46 across four regions. T38 and T28 share pitch. Overlap improves Dice in all nine fields, yet T38 precision falls from 25.48% to 25.45%, T39 from 41.37% to 40.95% and T46 from 87.24% to 87.21%. The frozen late, opposite-shift and midrank controls address the relevant alternatives. Eligibility stands, but the controlled protocol requires 36 verified fold-specific training projection pairs. Their completed publication and ledger/hash verification are not established by the supplied release. Defer pending that evidence, without commissioning replacement projections.
+
+### Do adjacent responses at two depths recover drawn membrane beyond pointwise mixing?
+
+2026-12-17 · 22:56 UTC · Interpretation · [Full entry](../cycles/journal.md#five-spatial-head-interpretation)
+
+Do not advance the spatial readout. The signed forecast failed seven criteria. Equal-region Dice was 0.507187 original and 0.521574 overlap. Candidate-minus-control Dice deltas (original, overlap) were frozen mean (+0.000246, −0.001464), equal-capacity pointwise (+0.000617, −0.001095), uniform (+0.019572, +0.026348), Gaussian 50 nm (+0.039544, +0.051945), Gaussian 100 nm (+0.103956, +0.113720) and archive (+0.096782, +0.085718). Corresponding overlap longest-omission deltas were +64.63, +36.40, −118.14, −259.97, −418.89 and −294.82 nm. Against the frozen mean, overlap precision fell 0.001712 and recall rose 0.001253. Only one of five regions gained Dice. Every single-region deletion retained a deficit. Original Dice and overlap recall passed their criteria.
+
+### Spatial readout on frozen native logits · defer
+
+2026-12-17 · 22:57 UTC · Literature review · [Full entry](../cycles/journal.md#five-spatial-head-followup)
+
+The defensible hypothesis is that native ridge orientation selectively validates proposed membrane continuations beyond information already encoded in contextual responses. Orientation correlation and differential ridge models motivate this distinction. The strongest external counterevidence is reported improvement from probability maps alone (1506.05849v1). Locally, the previous spatial model lost overlap Dice against matched pointwise mixing even at training-matched recall, with longer omissions against the mean. Its advantage over fixed smoothing therefore fails to establish useful learned spatial integration.
+
+### Does median centering transfer with verified training projections?
+
+2026-12-17 · 23:16 UTC · Evidence review · [Full entry](../cycles/journal.md#five-verified-centering-screening)
+
+Reopened after the missing evidence was checked. Verified 36 training field and fold pairs and 144 map hashes before review.
+
+### Assess Does median centering transfer with verified training projections?
+
+2026-12-17 · 23:16 UTC · Investigator · [Full entry](../cycles/journal.md#five-verified-centering-assignment)
+
+The controlled protocol tests a distinct question about field-wide cutoff transfer using frozen scores. Both grids satisfy the integer area inequalities for excess selection in T05 and T38 and deficient selection in T28, T44 and T46 across four distinct regions. T38 and T28 share pitch. Overlap improves Dice in all nine fields, but precision falls in T38, T39 and T46. The verified bank resolves the earlier deferral with 36 fold-specific training pairs and 144 hash-verified native maps, matched to ledger receipts and excluded-group parents. Frozen late, opposite shift and midrank adequately control baseline performance, shift direction and area equalization. Retain zero new fits or projections, 40 training cutoffs and all ten raw replay checks.
+
+### Transfer a training cutoff between acquisitions
+
+2026-12-17 · 23:16 UTC · Registration · [Full entry](../cycles/journal.md#five-verified-centering-registration)
+
+Median subtraction, the sole primary, will strictly outperform all three controls on region-balanced overlap Dice. Its gain over late will remain positive on the original grid and after each overlap region omission, without reducing overlap mean precision or recall or increasing mean longest omission.
+
 ## Related questions
 
 - [Can centerline supervision improve the joint classifier?](centerline-joint-t28-0.md)
@@ -422,3 +470,5 @@ The sole learned spatial primary will exceed every control in equal-region overl
 - [Do opposing tips recover more marked membrane than intensity alone?](five-directional-gaps.md)
 - [Does the complete two-head training comparison fit its allowance?](spatial-head-cost.md)
 - [Do adjacent responses at two depths recover drawn membrane beyond pointwise mixing?](five-spatial-head.md)
+- [Can a cutoff travel between acquisitions after centering each score field?](five-field-centering.md)
+- [Does median centering transfer with verified training projections?](five-verified-centering.md)

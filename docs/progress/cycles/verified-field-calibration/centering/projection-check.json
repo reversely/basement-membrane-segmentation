@@ -1,0 +1,37 @@
+{
+  "audit": {
+    "sources": {
+      "spatial-head-cost": {
+        "registration": "a914adb63ac7ebcf1361f6d3e8d8d61d8aff46870d1770077e1cb5ee0c4433d0",
+        "result": "08a94b4a2a891fe36ea4252dfd6239ddc3d903cd3ab840994c6add3c05c22d96"
+      },
+      "five-spatial-head": {
+        "registration": "efbf7a89d027c2fa1b6e726497170b3550416ce44c601e326f2df0a6546723df",
+        "result": "ff7258ff42a85813d237e5b416d38ec0b198e414620ab42d099a699e3c7ba27d"
+      }
+    },
+    "pairs": 36,
+    "by_excluded_region": {
+      "T01": 6,
+      "T28": 8,
+      "T32": 7,
+      "T40": 7,
+      "T24": 8
+    },
+    "native_maps": 144,
+    "projection_digests": {
+      "T01": "b114348f09a3bd0b1a2b34b5db06b7ed862fc9b70611a70ba63ec652195e3a3c",
+      "T28": "041d7350b476b8ac13d5862494dc662f48502aa0c6501bdb22a611b4df11805b",
+      "T32": "8e508aa3b75544014954634c49b20eb8acd551712711a46b38ce9d171e3bfb46",
+      "T40": "9575e3e7d74f44510ef52ff1f16a5a0178605604a702a69322f7e41b1c82d699",
+      "T24": "8ab2a2854c6f913c619b7e2a28b482c7204cc9bf9e66a75026aaf93c8f256e60"
+    },
+    "checks": [
+      "Every project job matches a committed ledger receipt and the signed release.",
+      "Training excludes the held group. Both fitted parents match each fold.",
+      "Every native map passed SHA-256 verification on disk before review."
+    ]
+  },
+  "review": "96fed0050d533b5b70296dd5bce51715d684c5161e0187b33e158fda3eac95ec",
+  "completed": "2026-12-17T23:16:37.340159+00:00"
+}

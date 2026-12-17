@@ -1,0 +1,50 @@
+{
+  "operator": "route-dependence",
+  "cycle": "route-dependence",
+  "branch": "dependence",
+  "proposal": "curved-route-dependence",
+  "area": "representation",
+  "assignment": "14616ce83621f6f73a7a245901c09e74c605f98705726e28f2b2c46b9db41bb6",
+  "screening": "35259f7cc2e38a7d5b8731fed69e73367d5d85dae4bb5c70fff628f985b6c251",
+  "primary": "residual",
+  "controls": [
+    "unequal",
+    "components"
+  ],
+  "arms": [
+    "residual",
+    "unequal",
+    "components"
+  ],
+  "grids": [
+    "original",
+    "overlap"
+  ],
+  "limits": {
+    "max_attempts": 2,
+    "max_fits": 0,
+    "max_cpu_hours": 0.5,
+    "max_seconds": 1800,
+    "max_gb": 2
+  },
+  "fits": 0,
+  "settings": {
+    "unit": "unequal",
+    "edges": [
+      "endpoint",
+      "added-pixel",
+      "bounded-span"
+    ],
+    "removal": "largest-per-field",
+    "weight": "contest"
+  },
+  "source_trial": "curved-route-denominators",
+  "panel": "b2f403314562eabd37a4f33023f111cef5a0b26a6c2a31d2c12317af0385db34",
+  "outcome": "18c4d51e3f793beaafa90caf9d898345798d7ab3370f1b35e5962c428839d69b",
+  "counts": "fc7b44ebceb0a7586d8d890a2b17e0efada532c3c19b9228f8324cdc76a5d4ea",
+  "barrier": "c2f4e12e5725b418b46a045c6f050ae8fb13ef53d4a9c90d55707a008a12426f",
+  "review": "e1be981fb9a3af64a7f97a7005f518a44c2b2a586fcc0457fbb725c101361018",
+  "study": "overlap01",
+  "search": "all",
+  "seed_offset": 0
+}

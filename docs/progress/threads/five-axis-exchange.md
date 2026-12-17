@@ -127,6 +127,47 @@ Test whether averaging promotes drawn structures in the spatial ranking at equal
 
 The exploratory measurement requires aligned scores derived from supplied observations and acquired drawing chains with physical calibration. Ranking, budget scaling and monotonic score transformations introduce no fabricated examples. Independent tissue and additional adjudication are reserved for later confirmation and anatomical precision claims, so neither is an external dependency of this experiment.
 
+### At identical areas, does averaging orientations recover more marked course than either view?
+
+2026-12-17 · 22:58 UTC · Evidence review · [Full entry](../cycles/journal.md#five-axis-budget-screening)
+
+Original · Separate cutoffs give +1.510 pp Dice. Sharing the cutoff gives -0.367 pp.
+
+### Assess At identical areas, does averaging orientations recover more marked course than either view?
+
+2026-12-17 · 22:58 UTC · Investigator · [Full entry](../cycles/journal.md#five-axis-budget-assignment)
+
+The controlled protocol tests a distinct question. Does averaging improve within-field ranking when predicted area is identical? Separate cutoffs yielded Dice gains of 1.510 and 0.274 percentage points on original and overlap grids, alongside precision losses of 1.284 and 0.969 points. Shared-cutoff Dice fell by 0.367 and 0.910 points. Overlap gained 45,590 marks and lost 31,837 while selecting 38,135 additional pixels. These results motivate controlling area. Regional wins were only three and two respectively, and excluding T01 reversed the overlap advantage. The released measurements provide distinct, nonexhaustive budgets for all nine fields on both grids. The controlled protocol provides frozen acquired and inverse-transpose competitors, archived maps, drawing recovery and authentication checks. Admission remains subject to those checks.
+
+### Compare equal areas on the same two views
+
+2026-12-17 · 22:58 UTC · Registration · [Full entry](../cycles/journal.md#five-axis-budget-registration)
+
+At 80%, 100% and 120% of acquired area on each grid, the mean will improve marked recall and reduce the field mean of per-chain longest missed lengths against both individual orientations jointly in at least four of five regions. Both improvements will survive every single-region exclusion under equal regional weighting.
+
+### At identical areas, does averaging orientations recover more marked course than either view?
+
+2026-12-17 · 23:02 UTC · Measured result · [Full entry](../cycles/journal.md#five-axis-budget-result)
+
+0 of 6 grid and area combinations passed all criteria.
+
+### At identical areas, does averaging orientations recover more marked course than either view?
+
+2026-12-17 · 23:02 UTC · Interpretation · [Full entry](../cycles/journal.md#five-axis-budget-interpretation)
+
+Rejected. At equal selected area, averaging consistently improved recognition of drawn marks, but failed the forecast of distributed improvement in continuity. At 80%, 100% and 120% of acquired area, respectively, candidate-minus-control effects were as follows. Recall differences are percentage points and omission differences are nanometres.
+
+Original grid versus acquired: recall +0.823, +1.044, +1.216 and omission −80.53, −28.12, −1.44. Versus transpose: recall +2.456, +2.494, +2.473 and omission +9.35, +30.46, −11.69.
+
+Overlap grid versus acquired: recall +0.265, +0.385, +0.619 and omission −131.65, −21.98, −25.93. Versus transpose: recall +2.487, +2.498, +2.630 and omission +3.45, −15.18, −4.11.
+
+### Compare equal areas on the same two views · propose
+
+2026-12-17 · 23:07 UTC · Literature review · [Full entry](../cycles/journal.md#five-axis-budget-followup)
+
+Geometric merging can improve microscopy segmentation (32193485). Two boundary studies support treating gaps and topology as separate outcomes (2002.01036v1, 2404.18539v2). None establishes that local image direction identifies the better orientation response. The next hypothesis is that orientation-specific responses supported by neighboring evidence along the native image tangent can recover drawn contour gaps at fixed area.
+
 ## Related questions
 
 - [Can one head use two depths without losing T40?](five-split-depth.md)
+- [At identical areas, does averaging orientations recover more marked course than either view?](five-axis-budget.md)

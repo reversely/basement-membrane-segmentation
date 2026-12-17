@@ -10,7 +10,11 @@ The [orientation result](orientation-result.md) separates cutoff effects
 from recognition. The [visible-profile comparison](alignment-result.md)
 locates the only field sensitive to shifting a flank. The [route counts](route-counts-result.md)
 distinguish accepted bends from those able to settle a preference.
-All three maps link the controls, limitations and next decisions.
+The [neighborhood result](spatial-result.md) tests learned spatial
+context against matched pointwise learning. The [equal-area comparison](axis-budget-result.md)
+tests whether the better ranking generalizes across regions. The
+[route audit](route-dependence-result.md) counts alternative paths
+remaining after deletion of dominant groups.
 
 [Measured comparisons](../research-map.md) · [Area investigations](../cycles/journal.md) · [Original chronology](../research-journal.md) · [Screened literature](../literature/papers.md) · [Live workspace](http://127.0.0.1:8765/research)
 

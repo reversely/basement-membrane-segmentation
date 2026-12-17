@@ -13,6 +13,7 @@ The leading candidate must improve on archived overlap and every registered matc
 | Candidate | Dice | vs archive | Relative | Precision | Recall | Regions improved | All controls beaten |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | [overlap-mean](threads/five-axis-exchange.md) | 52.58% | +8.99 pp | +20.63% | 59.59% | 55.97% | 5/5 | No |
+| [overlap-spatial](threads/five-spatial-head.md) | 52.16% | +8.57 pp | +19.67% | 60.39% | 54.30% | 5/5 | No |
 | [overlap-split](threads/five-split-depth.md) | 51.77% | +8.19 pp | +18.78% | 57.33% | 54.83% | 5/5 | No |
 | [overlap-centerline-course-depth-examples-head](threads/centerline-joint-t28-0.md) | 48.81% | +5.22 pp | +11.98% | 54.61% | 53.23% | 4/5 | Yes |
 | [overlap-centerline-depth-examples-head](threads/centerline-joint-t28-0.md) | 48.64% | +5.06 pp | +11.61% | 54.47% | 53.05% | 4/5 | Yes |
@@ -58,6 +59,7 @@ Changes below use archived overlap on the same fields. Recovery measures coverag
 | Arm | Recovery | Faint reach | Route preference | Ten-slot retrieval | Placement error (nm) |
 | --- | --- | --- | --- | --- | --- |
 | overlap-mean | +15.91 pp | +10.01 pp | +6.61 pp | +18.60 pp | -4.98 |
+| overlap-spatial | +15.22 pp | +10.51 pp | +2.89 pp | +13.97 pp | -5.82 |
 | overlap-split | +13.07 pp | +7.76 pp | +5.59 pp | +4.67 pp | -4.81 |
 | overlap-centerline-course-depth-examples-head | +10.77 pp | +8.26 pp | +0.34 pp | +13.71 pp | -3.71 |
 | overlap-centerline-depth-examples-head | +10.78 pp | +7.78 pp | +0.48 pp | +2.24 pp | -4.08 |
@@ -1068,3 +1070,42 @@ The completed-logit mean will strictly outperform both individual orientations i
 Positive omission changes mean longer missed stretches along the drawing. The microscope scale converts lengths to nanometres. These values do not measure membrane thickness.
 
 **Next question** · Eligible for a feasibility check · Replace threshold comparisons with within-field top-k selection from acquired scores, inverse-mapped transpose scores and their previously defined mean. Set k to the rounded acquired prediction count at the locked archival cutoff multiplied by 0.8, 1.0 and 1.2, capped at valid field size. Use identical counts for all three maps at each budget. Record gained and lost marked pixels and longest contiguous missed drawn-chain length in nm.
+
+## overlap-spatial
+
+2026-12-17 22:55:03 UTC · Primary candidate · [Protocol](experiments/five-spatial-head/protocol.md) · [All scores](experiments/five-spatial-head/results.json)
+
+The sole learned spatial primary will exceed every control in equal-region overlap Dice, beat the frozen mean in at least three regions and after every single-region deletion, improve original and matched-recall overlap Dice, and shorten overlap mean longest omission without reducing aggregate overlap precision or recall.
+
+| Control | Control Dice | Dice gain | Relative | Precision change | Recall change | Wins |
+| --- | --- | --- | --- | --- | --- | --- |
+| overlap-late | 52.30% | -0.15 pp | -0.28% | -0.17 pp | +0.13 pp | 1 |
+| overlap-uniform | 49.52% | +2.63 pp | +5.32% | +2.43 pp | +0.76 pp | 4 |
+| overlap-gaussian50 | 46.96% | +5.19 pp | +11.06% | +6.02 pp | +0.99 pp | 4 |
+| overlap-gaussian100 | 40.79% | +11.37 pp | +27.88% | +19.59 pp | -0.092 pp | 5 |
+| overlap-pointwise | 52.27% | -0.11 pp | -0.21% | -0.082 pp | +0.096 pp | 2 |
+| overlap-archive | 43.59% | +8.57 pp | +19.67% | +15.75 pp | +3.56 pp | 5 |
+
+| Region | Archive | Candidate | Dice change | Precision change | Recall change |
+| --- | --- | --- | --- | --- | --- |
+| T01 | 31.31% | 43.91% | +12.60 pp | +13.62 pp | +8.71 pp |
+| T24 | 57.92% | 67.72% | +9.80 pp | +9.71 pp | +9.85 pp |
+| T28 | 49.66% | 58.78% | +9.13 pp | +11.44 pp | +7.55 pp |
+| T32 | 33.29% | 43.45% | +10.16 pp | +10.01 pp | +1.65 pp |
+| T40 | 45.75% | 46.93% | +1.18 pp | +33.96 pp | -9.96 pp |
+
+| Field | Region | Archive | Candidate | Dice change | Precision | Recall | Longest omission change (nm) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| T05 | T01 | 19.10% | 28.80% | +9.70 pp | 21.09% | 45.43% | -47.9 |
+| T11 | T01 | 48.27% | 54.20% | +5.93 pp | 47.03% | 63.94% | -77.0 |
+| T17 | T01 | 26.55% | 48.72% | +22.17 pp | 50.46% | 47.10% | -826.0 |
+| T26 | T24 | 57.92% | 67.72% | +9.80 pp | 69.83% | 65.74% | +49.5 |
+| T28 | T28 | 49.66% | 58.78% | +9.13 pp | 79.07% | 46.78% | -920.0 |
+| T38 | T32 | 30.65% | 38.80% | +8.15 pp | 25.18% | 84.50% | +0.7 |
+| T39 | T32 | 35.93% | 48.10% | +12.16 pp | 40.59% | 59.01% | -439.3 |
+| T44 | T40 | 47.49% | 58.52% | +11.03 pp | 75.15% | 47.92% | -46.1 |
+| T46 | T40 | 44.01% | 35.33% | -8.68 pp | 86.13% | 22.22% | -88.6 |
+
+Positive omission changes mean longer missed stretches along the drawing. The microscope scale converts lengths to nanometres. These values do not measure membrane thickness.
+
+**Next question** · Defer · Freeze the contextual predictions. Test a learned gate that accepts proposed gap continuations according to alignment between the proposed tangent and native membrane ridge orientation. Restrict changes to a predetermined common set of candidate gaps. This isolates directional verification from unrestricted spatial expansion.

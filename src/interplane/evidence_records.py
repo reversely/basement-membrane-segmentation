@@ -7,6 +7,20 @@ from . import boundary, evidence_design as design, evidence_cycle
 
 
 def statement(q):
+    if q['branch']=='allocation':
+        return ('Compare equal areas on the same two views',
+                'At all three areas the mean should improve recall and shorten omissions in four regions or more.',
+                'Use the acquired view and inverse-mapped transpose separately on both grids.',
+                [f"{b.capitalize()} · Separate cutoffs give {points(v['delta']['dice'])} Dice. "
+                 f"Sharing the cutoff gives {points(v['shared']['dice'])}."
+                 for b,v in q['facts'].items()]+['Select 80%, 100% and 120% of each acquired mask area. '
+                 'Keep every tie in coordinate order and repeat all regional exclusions.'])
+    if q['branch']=='dependence':
+        return ('Check dependence among unequal route comparisons',
+                'Every region should retain unequal contests on both grids after removing each field’s largest group.',
+                'Connect contests by shared tips, added pixels or bounded missed spans.',
+                [f"{g} · {v['original']['unequal']} original and {v['overlap']['unequal']} overlap contests."
+                 for g,v in q['groups'].items()]+['Report connected sets and concentration. Keep each winner sealed.'])
     if q['branch']=='denominators':
         lines = [f"{grid.capitalize()} · {v['differential_sites']:,} sites distinguish paths in "
                  f"{v['differential_spans']} of {v['spans']} spans. There are {v['competing']:,} accepted bends."
@@ -18,6 +32,9 @@ def statement(q):
                 'No direction, weight, preference score or mask change enters this check.'])
     if q['branch']=='centering':
         lines = []
+        if proof:=q.get('verified_bank'):
+            lines.append(f"Reopened after the missing evidence was checked. Verified {proof['pairs']} training "
+                         f"field and fold pairs and {proof['native_maps']} map hashes before review.")
         for category,label in (('high','excess'),('low','shortfall')):
             group = [f"{f} {v['overlap']['ratio']:.2f}×" for f,v in q['fields'].items() if v[category]]
             lines.append(f"Repeated {label} on both grids. Area ratios on overlap · "+', '.join(group)+'.')
@@ -169,6 +186,61 @@ def measured_reference(t,reg,r):
                     columns=['Region','Dice Δ','Precision Δ','Recall Δ','Route Δ','Omission Δ (nm)'],
                     note='Changes are against the frozen classifier on the same fields. Shorter omissions are better.'))
     return [recovery+failed,*lines]
+
+
+def measured_allocation(t,reg,r):
+    from .budget_study import validate
+    _,parent = design.parent(reg['design']['source_trial'])
+    summary = validate(r,parent)
+    lines,rows = [],[]
+    for grid,observed in summary['grids'].items():
+        for budget,block in observed.items():
+            names = block['joint_regions']
+            label = ' and '.join(names) if names else 'no regions'
+            lines.append(f"{grid.capitalize()} · {budget}× area · Both contrasts improved recall and shortened "
+                         f"omissions in {label}.")
+            for arm,comparison in block['controls'].items():
+                delta = comparison['delta']
+                omitted = comparison['without'].values()
+                rows.append([grid.capitalize(),budget+'×',arm,points(delta['recall']),
+                             f"{delta['omission_nm']:+.2f}",points(min(x['recall'] for x in omitted)),
+                             f"{max(x['omission_nm'] for x in omitted):+.2f}",', '.join(names) or 'None'])
+                change = comparison['changes']
+                lines.append(f"Against {arm} · recall {points(delta['recall'])}, omission "
+                             f"{delta['omission_nm']:+.2f} nm, {change['gained']:,} marks gained and "
+                             f"{change['lost']:,} lost at equal area.")
+    passed = sum(summary['checks'].values())
+    verdict = f"{passed} of {len(summary['checks'])} grid and area combinations passed all criteria."
+    t.update(status='Supported' if r['prediction_met'] else 'Discard',decision=verdict,
+             observations=dict(run=t['id'],source='experiments/'+t['id']+'/results.json',rows=rows,
+                columns=['Grid','Area','Against','Recall Δ','Omission Δ (nm)','Min recall Δ','Max omission Δ (nm)',
+                         'Joint winners'],
+                note='The last two changes are the worst results when excluding each region in turn. '
+                     'A joint winner gains recall and shortens omissions against both single views.'))
+    return [verdict,*lines]
+
+
+def measured_dependence(t,reg,r):
+    from .dependence_study import validate
+    value = validate(r)
+    if reg['design']['counts']!=value['counts']:
+        raise ValueError('Different signed denominator')
+    lines,rows = [],[]
+    for g,grids in value['groups'].items():
+        for grid,v in grids.items():
+            rows.append([g,grid.capitalize(),str(v['unequal']),str(v['components']),f"{v['largest_share']:.2%}",
+                         f"{v['effective']:.2f}",str(v['residual']),str(v['residual_fields'])])
+            lines.append(f"{g} · {grid} · {v['components']} components cover {v['unequal']} contests. "
+                         f"{v['residual']} remain after removing the largest component in each field.")
+    missing = ', '.join(v['fold']+' '+v['grid'] for v in value['missing'])
+    verdict = ('No remaining contest in '+missing+'.' if missing else
+               'Every region retained at least one contest on each grid. A scoring decision is still required.')
+    t.update(status='Supported' if r['prediction_met'] else 'Unresolved',decision=verdict,
+             observations=dict(run=t['id'],source='experiments/'+t['id']+'/results.json',rows=rows,
+                columns=['Region','Grid','Unequal','Components','Largest share','Effective count','Remaining',
+                         'Fields left'],note='The effective count measures concentration. '
+                         'No preferences or path scores were revealed.'))
+    return [verdict,*lines]
 
 
 def measured_interruptions(t,reg,r):
@@ -422,7 +494,7 @@ def attach(root,program,topics,by_area,append):
     plan,branch,spec = controller.specification(root)
     measure = dict(boundaries=measured_boundary,references=measured_reference,orientation=measured_orientation,
                    opportunity=measured_opportunity,alignment=measured_alignment,centering=measured_centering,
-                   denominators=measured_denominators,
+                   denominators=measured_denominators,dependence=measured_dependence,allocation=measured_allocation,
                    interruptions=measured_interruptions,selection=measured_selection)[branch]
     return _attach(root,program,topics,by_area,append,branch,spec,controller.question(root),
                    lambda:controller.authorized(root),measure)
@@ -439,6 +511,8 @@ def _attach(root,program,topics,by_area,append,branch,spec,q,authorize,measure):
     program.setdefault('evidence',{})[branch] = records
     method,prediction,controls,lines = statement(q)
     related = list(plan['seeds'])
+    if 'prior_review' in q:
+        related.append(q['prior_review']['trial'])
     if branch=='neighborhood':
         related.append(q['pilot']['trial'])
     if branch=='denominators':

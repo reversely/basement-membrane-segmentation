@@ -1,0 +1,98 @@
+{
+  "response_digest": "726b58e515b785ba51330dbc7d74044e181d5bd8083650297700773abce64b05",
+  "turn": "2db5e4b146d83133b08d077281c5c32ec750c7b76ca4eecf9a039108a995fc57",
+  "usage": {
+    "input_tokens": 13404,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 942,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T23:05:03.968594+00:00",
+  "review": {
+    "action": "propose",
+    "screening": [
+      {
+        "id": "18215965",
+        "status": "included",
+        "reason": "Combined region and gradient evidence challenges the sufficiency of local gradients alone."
+      },
+      {
+        "id": "21062676",
+        "status": "included",
+        "reason": "Medical boundary following supports evaluating image-derived gradient evidence, although texture contributes jointly."
+      },
+      {
+        "id": "29683430",
+        "status": "included",
+        "reason": "Orientation-aware reconnection motivates directional scoring. The truncated abstract lacks usable quantitative results."
+      },
+      {
+        "id": "15794160",
+        "status": "included",
+        "reason": "Gap length and curvature identify geometric confounders requiring explicit matching."
+      },
+      {
+        "id": "1512.00747v1",
+        "status": "excluded",
+        "reason": "Annotation efficiency does not establish image evidence for competing completions."
+      },
+      {
+        "id": "1612.08036v2",
+        "status": "background",
+        "reason": "Topology-sensitive proofreading explains downstream risks without testing native edge discrimination."
+      },
+      {
+        "id": "2611.41589v1",
+        "status": "excluded",
+        "reason": "Artificial illusory-shape detection lacks a comparable route-level image measurement."
+      },
+      {
+        "id": "1306.3285v1",
+        "status": "included",
+        "reason": "Higher-order curvature structure challenges independence assumptions and pairwise geometric matching."
+      },
+      {
+        "id": "10.1101/2020.08.13.249797v2",
+        "status": "included",
+        "reason": "Spatial-null comparisons motivate autocorrelation diagnostics. Truncation prevents conclusions about preferred implementations."
+      },
+      {
+        "id": "41850128",
+        "status": "background",
+        "reason": "Depth-sensitive perceptual interference limits purely local accounts, with uncertain relevance to projected TEM imagery."
+      },
+      {
+        "id": "15135995",
+        "status": "excluded",
+        "reason": "Human interpolation timing and dot localization do not address native image discrimination."
+      },
+      {
+        "id": "19216819",
+        "status": "included",
+        "reason": "Geometry and contrast polarity jointly inform grouping, motivating orientation and polarity controls."
+      }
+    ],
+    "sources": [
+      "18215965",
+      "21062676",
+      "29683430",
+      "15794160",
+      "1306.3285v1",
+      "10.1101/2020.08.13.249797v2",
+      "19216819"
+    ],
+    "finding": "The existing clean images and incomplete drawings support a distinct retrospective discrimination experiment in principle. Previous component removal established regional availability of contests. It left the direction of image preference unresolved. The next hypothesis is that native gradient alignment predicts which equal-area route recovers more marked drawing sites after controlling for geometry and shared drawing fragments.",
+    "limitation": "The strongest counterevidence is that integrated region and gradient methods reportedly outperform conventional gradient-only boundary finding. Higher-order curvature dependencies could also produce apparent preference despite endpoint matching. A single contributing field sustained the sparsest original-grid region, and both grids reuse acquisitions. Drawing conventions may favor conspicuous edges. Medical segmentation, ophthalmic skeletons, natural photographs and brain-map nulls provide methodological motivation only. No external effect size transfers. Marked-site recovery cannot establish anatomical correctness or performance on genuinely unmarked boundaries.",
+    "change": "Freeze existing candidate pairs before inspecting native scores. Match endpoint configuration, route length, curvature, endpoint tangents and added area within preregistered tolerances. Score each route by mean absolute native intensity-gradient projection onto its local normal, excluding shared pixels and endpoint neighborhoods. Blind scoring to drawing outcomes. Restore paired preference direction and group contests transitively by shared endpoints, drawing fragments, missed intervals or intersecting footprints.",
+    "prediction": "On each grid, intact image alignment will yield greater component-balanced agreement with the route recovering more marked sites than spatially shifted alignment in every represented region.",
+    "control": "Use identical eligible pairs and denominators for intact and shifted maps. Apply preregistered common within-field displacements to gradient vector maps, preserving local texture and checking orientation distributions, autocorrelation and valid support. Exclude drawing-outcome ties before scoring and count score ties as half agreement. Average contests within dependency components, components within fields and fields within regions. Treat grids as paired sensitivity analyses. Evaluate regional contrasts using only justified exchangeable orientation blocks.",
+    "reject_if": "Reject the registered prediction if any of the five regions on either grid has intact agreement minus mean shifted agreement less than or equal to zero. Withhold a positive inference if the prespecified regional randomization test fails its one-sided 0.05 threshold or its exchangeability assumptions fail.",
+    "prerequisites": "Obtain separate experiment admission, registered image-to-drawing alignment, recoverable directed route pairs, fragment identities, acquisition provenance, frozen gradient scale and matching tolerances, and sufficient eligible components and valid shifts in every region. Verify exchangeability and attainable test resolution before unblinding. If these checks fail, defer inference. Independent anatomical references are required for any subsequent efficacy claim."
+  },
+  "interpretation": "4cd2f985945b42f471ad5a3310de7fb98252e06a829f15486ccf5b809c10c42f",
+  "searches": [
+    "c2d58126961b55e890d5f74441eccbb77a65a7617b34a66f1ad13ae3ffa17679",
+    "ee120cd648dcf1e04816683b8c824740a3a89224a8dafa9e93d97517d7b465d4"
+  ]
+}

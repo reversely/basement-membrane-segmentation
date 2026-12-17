@@ -289,6 +289,10 @@ def main():
             from interplane.field_trial import run as controlled
         elif operator=='route-denominators':
             from interplane.denominator_study import run as controlled
+        elif operator=='axis-budget':
+            from interplane.budget_study import run as controlled
+        elif operator=='route-dependence':
+            from interplane.dependence_study import run as controlled
         elif operator=='route-census':
             from interplane.route_trial import run as controlled
         elif operator in ('native-boundary','reference-recognition'):

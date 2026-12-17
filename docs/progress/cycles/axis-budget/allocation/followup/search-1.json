@@ -1,0 +1,100 @@
+{
+  "server": "valency",
+  "started": "2026-12-17T23:07:11.657568+00:00",
+  "query": {
+    "id": "search-1",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "How does geometric test-time augmentation with inverse transformation and logit averaging reduce orientation-dependent prediction variance in microscopy boundary segmentation?",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  "plan": "59986e4e4f0d00e6bbb8bcaf6910c76719d704f0362e996db1cef9c64b38a1f0",
+  "response_digest": "4af53a46db2e4476e19502ffd0dc4bf461d186756142b20e923fcccdfa045ffa",
+  "papers": [
+    {
+      "id": "2611.21565v1",
+      "title": "When Do Histology Foundation Models Need Geometric Test-Time Augmentation?",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2611.21565",
+      "first_author": "Lars Chen",
+      "author_count": 4,
+      "first_available": {
+        "value": "2026-11-16",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "10.1101/814962v1",
+      "title": "Test-time augmentation for deep learning-based cell segmentation on microscopy images",
+      "doi": "10.1101/814962",
+      "source": "biorxiv",
+      "base_id": "10.1101/814962",
+      "first_author": "Moshkov, N.",
+      "author_count": 5,
+      "first_available": {
+        "value": "2019-10-23",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "32193485",
+      "title": "Test-time augmentation for deep learning-based cell segmentation on microscopy images.",
+      "doi": "10.1038/s41598-020-61808-3",
+      "source": "pubmed",
+      "base_id": "32193485",
+      "first_author": "Moshkov, Nikita",
+      "author_count": 5,
+      "first_available": {
+        "value": "2020-03-19",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "2307.08163v1",
+      "title": "Boundary-weighted logit consistency improves calibration of segmentation networks",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2307.08163",
+      "first_author": "Neerav Karani",
+      "author_count": 3,
+      "first_available": {
+        "value": "2023-07-16",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "42959760",
+      "title": "Boundary-weighted logit consistency improves calibration of segmentation networks.",
+      "doi": "10.1007/978-3-031-43898-1_36",
+      "source": "pubmed",
+      "base_id": "42959760",
+      "first_author": "Karani, Neerav",
+      "author_count": 3
+    },
+    {
+      "id": "2406.17608v2",
+      "title": "Test-time generative augmentation for medical image segmentation",
+      "doi": "10.1016/j.media.2025.103902",
+      "source": "arxiv",
+      "base_id": "2406.17608",
+      "first_author": "Xiao Ma",
+      "author_count": 10,
+      "first_available": {
+        "value": "2024-06-25",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    }
+  ]
+}

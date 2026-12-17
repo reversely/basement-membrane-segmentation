@@ -37,11 +37,54 @@ def question(folder):
             or set(r['fields'])!=set(MARKED) or set(r['calibration'])!=set(GROUPS)):
         raise ValueError('Wrong frozen panel')
     literature = PUBLIC.parent/'literature'/'field-calibration'
-    return dict(name=slug(spec['trial']),branch=branch,source_trial=name,panel=digest(panel),outcome=digest(r),
+    q = dict(name=slug(spec['trial']),branch=branch,source_trial=name,panel=digest(panel),outcome=digest(r),
                 sources=[pilot,study],plan=digest(plan),protocol=source(folder/'protocol.md'),
                 method=source(PUBLIC.parent.parent/'INTERPLANE.md'),evidence=source(evidence_design.MAPS/spec['evidence']),
                 literature={k:source(literature/k) for k in ('screen.json','README.md')},
                 **transform.trigger(panel,r),**{k:d[k] for k in ('study','parent','search','seed_offset')})
+    if 'review_of' in plan['policy']:
+        q['prior_review'] = prior_review(plan,q)
+        certificate = read(folder/branch/'projection-check.json')
+        expected = projection_summary(q)
+        if certificate['audit']!=expected or certificate['review']!=q['prior_review']['assignment']:
+            raise ValueError('Incomplete or unrelated training projection verification')
+        q['verified_bank'] = dict(expected,receipt=digest(certificate),verified=certificate['completed'])
+    return q
+
+
+def prior_review(plan,q):
+    """One evidence update is allowed only for a deferred, unmeasured experiment."""
+    prior = PROGRAMS/slug(plan['policy']['review_of'])
+    original,branch,before = specification(prior)
+    spec = plan['policy']['experiments'][branch]
+    if ('review_of' in original['policy'] or (prior/branch/'registration.json').exists()
+            or (PUBLIC/before['trial']/'design.json').exists() or spec['trial']==before['trial']
+            or dict(spec,title=before['title'],trial=before['trial'])!=before or plan['seeds']!=original['seeds']
+            or plan['limits']!=original['limits']):
+        raise ValueError('A projection check cannot reopen a measured study or change the comparison')
+    screen = read(prior/branch/'screening.json')
+    approval = read(prior/branch/'assignment.json')
+    v = approval['review']
+    evidence_design.validate(v)
+    if (v['action']!='defer' or v['data']!='missing' or v['fit']!='exact'
+            or digest(approval)!=plan['policy']['prior_assignment']
+            or approval['screening']!=digest(screen) or digest(v)!=approval['response_digest']
+            or screen['question']!=question(prior) or
+            any(q[k]!=value for k,value in screen['question'].items() if k not in ('name','plan'))):
+        raise ValueError('The earlier review must identify missing evidence on the same question')
+    return dict(trial=before['trial'],assignment=digest(approval),reason=v['reason'],protocol=screen['question']['protocol'])
+
+
+def projection_summary(q):
+    """Public recomputation of the commitments verified against local jobs before admission."""
+    cache,rows = bank(q)
+    counts = {g:len(v['projections']) for g,v in rows.items()}
+    return dict(sources=cache['sources'],pairs=sum(counts.values()),by_excluded_region=counts,
+                native_maps=sum(len(p['files']) for v in rows.values() for p in v['projections'].values()),
+                projection_digests={g:v['projection'] for g,v in cache['folds'].items()},
+                checks=['Every project job matches a committed ledger receipt and the signed release.',
+                        'Training excludes the held group. Both fitted parents match each fold.',
+                        'Every native map passed SHA-256 verification on disk before review.'])
 
 
 def bank(q):

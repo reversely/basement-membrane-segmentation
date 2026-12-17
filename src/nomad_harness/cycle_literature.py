@@ -4,7 +4,7 @@ import json
 from .cycle import pin
 from .investigator import choice, many, record, string
 from .trial_control import digest, read, stamp, write
-from .valency import Valency, bibliography, papers
+from .valency import bibliography, papers, search_once
 
 
 def search(cycle,parent,decision):
@@ -21,13 +21,8 @@ def search(cycle,parent,decision):
         return read(local)
     started = stamp()
     if not local.exists():
-        if cycle.used['searches']>=cycle.limits['searches']:
-            raise RuntimeError('No literature searches left')
         pin(cycle.public/'queries'/(parent+'.json'),dict(query=query,decision=digest(decision)))
-        cycle.used['searches'] += 1
-        cycle.log('Valency search',trial=parent,query=query['arguments']['query'])
-        with Valency() as client:
-            result = client.call(query)
+        result = search_once(cycle,parent,query)
         write(local,result)
     result = read(local)
     if len(papers(result))>cycle.limits['hits_per_search']:

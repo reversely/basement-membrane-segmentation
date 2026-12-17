@@ -100,7 +100,9 @@ class Cycle:
         elapsed = (datetime.fromisoformat(stamp())-datetime.fromisoformat(self.state['started'])).total_seconds()
         return elapsed<self.limits['max_seconds']
 
-    def turn(self,task,prompt,schema,validate):
+    def turn(self,task,prompt,schema,validate,*,clarification=''):
+        """Keep every leased packet immutable, including a correction after a rejected answer."""
+        original = prompt
         if len(prompt)>self.limits['max_input_tokens']*3:
             raise ValueError('Packet exceeds the input allowance')
         attempts = self.state['attempts'].setdefault(task,[])
@@ -109,6 +111,8 @@ class Cycle:
             directory = self.local/'turns'/task/str(lease['attempt'])
             if lease['request']!=digest(dict(schema=schema,instructions=prompt)):
                 raise ValueError('A leased request cannot change')
+            if lease['status']=='rejected' and clarification:
+                prompt = original+'\n'+clarification
             if lease['status'] in ('rejected','interrupted'):
                 continue
             if not (directory/'response.json').is_file():
@@ -120,11 +124,18 @@ class Cycle:
                 try:
                     return self.accept(task,lease,answer,validate)
                 except ValueError as error:
+                    if clarification and (lease['status']=='accepted' or 'usage' not in lease or
+                            digest(answer['response'])!=answer['response_digest'] or answer['usage']!=lease['usage']):
+                        raise
                     lease.update(status='rejected',reason=str(error))
                     self.log('rejected',task=task,error=str(error))
+                    if clarification:
+                        prompt = original+'\n'+clarification
             else:
                 lease.update(status='failed')
                 self.log('failed lease',task=task)
+        if len(prompt)>self.limits['max_input_tokens']*3:
+            raise ValueError('Clarified packet exceeds the input allowance')
         if (len(attempts)>=self.limits['attempts_per_review'] or self.used['turns']>=self.limits['turns']
                 or not self.limits_ok() or any(self.used[k]+self.limits['max_'+k]>self.limits[k]
                                              for k in ('input_tokens','output_tokens'))):

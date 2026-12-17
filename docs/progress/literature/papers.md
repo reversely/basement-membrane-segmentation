@@ -1,6 +1,6 @@
 # Reviewed papers by area
 
-91 Valency searches returned 717 records and 504 distinct source IDs. The workers retained 157 distinct IDs for 179 readings across areas. These counts use source IDs, so two versions of a study need separate screening.
+97 Valency searches returned 753 records and 518 distinct source IDs. The workers retained 165 distinct IDs for 188 readings across areas. These counts use source IDs, so two versions of a study need separate screening.
 
 Dates refer to the first availability reported by Valency. Month and year precision are preserved. These readings cover the abstracts. Follow the linked titles for the primary sources.
 
@@ -10,9 +10,21 @@ Dates refer to the first availability reported by Valency. Month and year precis
 
 Does reading a middle transformer block help the same classifier follow membrane bends better than reading late or final tokens?
 
-The 255 original and 320 overlap unequal contests are dependent observations. Distinct endpoint totals cannot establish independent pair counts. Shared endpoints, nearby drawing fragments, overlapping pixels and repeated grids can link otherwise different contests. Two single-field regions cannot demonstrate within-region replication. Human perception, natural images and light microscopy provide design rationale only. No outside effect size transfers. Incomplete drawings support conditional agreement testing only. Unmarked routes are not verified negatives.
+The strongest counterevidence is that integrated region and gradient methods reportedly outperform conventional gradient-only boundary finding. Higher-order curvature dependencies could also produce apparent preference despite endpoint matching. A single contributing field sustained the sparsest original-grid region, and both grids reuse acquisitions. Drawing conventions may favor conspicuous edges. Medical segmentation, ophthalmic skeletons, natural photographs and brain-map nulls provide methodological motivation only. No external effect size transfers. Marked-site recovery cannot establish anatomical correctness or performance on genuinely unmarked boundaries.
 
 [Review](representation/README.md) · [Queries](representation/queries.json) · [All screening decisions](representation/screening.json)
+
+<a id="representation-18215965"></a>
+
+### Chakraborty, A et al. · 1996 · journal issue
+
+[Deformable boundary finding in medical images by integrating gradient and region information.](https://pubmed.ncbi.nlm.nih.gov/18215965/)
+
+Screened for the residual follow-up. Combined region and gradient evidence challenges the sufficiency of local gradients alone.
+
+**Transfer limit** · The strongest counterevidence is that integrated region and gradient methods reportedly outperform conventional gradient-only boundary finding. Higher-order curvature dependencies could also produce apparent preference despite endpoint matching. A single contributing field sustained the sparsest original-grid region, and both grids reuse acquisitions. Drawing conventions may favor conspicuous edges. Medical segmentation, ophthalmic skeletons, natural photographs and brain-map nulls provide methodological motivation only. No external effect size transfers. Marked-site recovery cannot establish anatomical correctness or performance on genuinely unmarked boundaries.
+
+[pubmed 18215965](../cycles/route-dependence/dependence/followup/search-1.json) · [Does independent native edge evidence predict which geometry-matched, equal-area route recovers more marked sites? Seek separate admission for a blinded paired experiment with frozen edge measurements, exchangeable orientation blocks and region-level inference. Compare intact images with spatially shifted edge maps preserving local texture, using identical route pairs and common denominators. Require a reproducible preference advantage over the shifted control before considering segmentation changes.](agenda.md#after-curved-route-dependence)
 
 <a id="representation-9624429"></a>
 
@@ -38,6 +50,18 @@ Screened for the gate follow-up. Directly motivates membrane continuity enhancem
 
 [pubmed 19169423](../cycles/model-investigations/refinements/encoder-depth-repeat/followup/search-1.json) · [After two draws · Would membrane orientation and continuity cues improve profile fidelity at comparable recall? The next experiment should compare geometry-guided weighting with contrast, uniform and shuffled controls, retain adjacent-depth fusion, and measure profile error and field-level reversals alongside Dice. Independent adjudication of additional predictions would distinguish misplaced boundaries from incomplete annotation and determine whether to prioritize spatial selection or annotation coverage.](agenda.md#method-fusion-encoder-depth) · [Also reviewed in classifier](#classifier-19169423)
 
+<a id="representation-15794160"></a>
+
+### Wang, S et al. · 2005-04 · journal issue
+
+[Salient closed boundary extraction with ratio contour.](https://pubmed.ncbi.nlm.nih.gov/15794160/)
+
+Screened for the residual follow-up. Gap length and curvature identify geometric confounders requiring explicit matching.
+
+**Transfer limit** · The strongest counterevidence is that integrated region and gradient methods reportedly outperform conventional gradient-only boundary finding. Higher-order curvature dependencies could also produce apparent preference despite endpoint matching. A single contributing field sustained the sparsest original-grid region, and both grids reuse acquisitions. Drawing conventions may favor conspicuous edges. Medical segmentation, ophthalmic skeletons, natural photographs and brain-map nulls provide methodological motivation only. No external effect size transfers. Marked-site recovery cannot establish anatomical correctness or performance on genuinely unmarked boundaries.
+
+[pubmed 15794160](../cycles/route-dependence/dependence/followup/search-1.json) · [Does independent native edge evidence predict which geometry-matched, equal-area route recovers more marked sites? Seek separate admission for a blinded paired experiment with frozen edge measurements, exchangeable orientation blocks and region-level inference. Compare intact images with spatially shifted edge maps preserving local texture, using identical route pairs and common denominators. Require a reproducible preference advantage over the shifted control before considering segmentation changes.](agenda.md#after-curved-route-dependence)
+
 <a id="representation-17116405"></a>
 
 ### Sandberg, Kristian et al. · 2006-10-11 · electronic publication
@@ -48,7 +72,7 @@ Screened for the directional follow-up. Local orientation correlations provide a
 
 **Transfer limit** · The abstracts establish no isolated directional advantage in lung TEM. Closed organelles, neuronal tissue and 3D tomograms differ in geometry, imaging and evaluation. No external effect size transfers. Nine reused incomplete drawings across five regions support an exploratory marked-pixel comparison only. Unmarked pixels cannot establish false bridges or anatomical absence.
 
-[pubmed 17116405](../cycles/late-correction/interruptions/followup/search-1.json) · [Does alignment retain an advantage on independent acquisitions after controlling for spatially correlated background? Preregister four reviews per field and compare aligned, nonwrapping displaced and original final rankings on identical valid support. Match background texture and stain intensity, include artifact-rich negative controls, and obtain blinded native-edge annotations separately from recognition drawings. Require replication across regions and report paired gains and losses. Reserve anatomical continuity claims for independent serial-section verification.](agenda.md#after-visible-flank-profiles) · [Can curvature-adaptive paths recover marked internal gaps beyond contrast alone without increasing false bridges? Compare curvature-constrained paths with equal-budget contrast-only paths, straight directional chords and frozen late averaging on independent acquisitions. Freeze calibration and proposal budgets before evaluation. Measure proposal coverage, longest omission, matched held recall and independently adjudicated false bridges on both grids. Assess native transverse intensity profiles separately from blinded anatomical tracing, retaining abstentions and terminal and whole-chain misses.](agenda.md#after-five-directional-gaps) · [Also reviewed in classifier](#classifier-17116405)
+[pubmed 17116405](../cycles/late-correction/interruptions/followup/search-1.json) · [Does alignment retain an advantage on independent acquisitions after controlling for spatially correlated background? Preregister four reviews per field and compare aligned, nonwrapping displaced and original final rankings on identical valid support. Match background texture and stain intensity, include artifact-rich negative controls, and obtain blinded native-edge annotations separately from recognition drawings. Require replication across regions and report paired gains and losses. Reserve anatomical continuity claims for independent serial-section verification.](agenda.md#after-visible-flank-profiles) · [Can curvature-adaptive paths recover marked internal gaps beyond contrast alone without increasing false bridges? Compare curvature-constrained paths with equal-budget contrast-only paths, straight directional chords and frozen late averaging on independent acquisitions. Freeze calibration and proposal budgets before evaluation. Measure proposal coverage, longest omission, matched held recall and independently adjudicated false bridges on both grids. Assess native transverse intensity profiles separately from blinded anatomical tracing, retaining abstentions and terminal and whole-chain misses.](agenda.md#after-five-directional-gaps) · [Does independent native intensity-gradient evidence distinguish genuine membrane interruptions from contextual response expansion? On independent fields, compare a gradient-conditioned readout with an equal-capacity pointwise control and spatially shuffled gradients at training-matched recall. Prespecify held-region Dice, longest omission and blinded anatomical adjudication of changed segments.](agenda.md#after-five-spatial-head) · [Also reviewed in classifier](#classifier-17116405)
 
 <a id="representation-18262216"></a>
 
@@ -86,6 +110,18 @@ Screened for the unequal follow-up. Interpolation consistency covaries with geom
 
 [pubmed 19757914](../cycles/route-denominators/denominators/followup/search-2.json) · [Does native orientation improve blinded route preference over both intensity contrast and stratified shuffled orientations on identical supported contests? In a separately approved evaluation, exclude each held region from all training and geometry-producing heads, match pixel budgets, weight endpoint pairs equally and report field-level effects on both grids. Require independent anatomical validation before biological interpretation.](agenda.md#after-curved-route-denominators)
 
+<a id="representation-21062676"></a>
+
+### Somkantha, Krit et al. · 2010-11-09 · electronic publication
+
+[Boundary detection in medical images using edge following algorithm based on intensity gradient and texture gradient features.](https://pubmed.ncbi.nlm.nih.gov/21062676/)
+
+Screened for the residual follow-up. Medical boundary following supports evaluating image-derived gradient evidence, although texture contributes jointly.
+
+**Transfer limit** · The strongest counterevidence is that integrated region and gradient methods reportedly outperform conventional gradient-only boundary finding. Higher-order curvature dependencies could also produce apparent preference despite endpoint matching. A single contributing field sustained the sparsest original-grid region, and both grids reuse acquisitions. Drawing conventions may favor conspicuous edges. Medical segmentation, ophthalmic skeletons, natural photographs and brain-map nulls provide methodological motivation only. No external effect size transfers. Marked-site recovery cannot establish anatomical correctness or performance on genuinely unmarked boundaries.
+
+[pubmed 21062676](../cycles/route-dependence/dependence/followup/search-1.json) · [Does independent native edge evidence predict which geometry-matched, equal-area route recovers more marked sites? Seek separate admission for a blinded paired experiment with frozen edge measurements, exchangeable orientation blocks and region-level inference. Compare intact images with spatially shifted edge maps preserving local texture, using identical route pairs and common denominators. Require a reproducible preference advantage over the shifted control before considering segmentation changes.](agenda.md#after-curved-route-dependence)
+
 <a id="representation-22003676"></a>
 
 ### Seyedhosseini, Mojtaba et al. · 2011 · journal issue
@@ -96,7 +132,7 @@ Screened for the gate follow-up. Radon-like features and multiscale context prov
 
 **Transfer limit** · The strongest counterevidence is that shuffled gating consistently beat contrast gating, uniform fusion nearly tied it, and adjacent-depth fusion won Dice while losing profile fidelity. T44 consistently favored adjacent depth on Dice and T46 reversed. Increased recall also accompanied worse profile error against the middle block. Geometry could reinforce coherent unrelated texture or bridge genuine gaps. Neural EM results cannot establish lung-specific scales, acceptable displacement or effect sizes. Incomplete drawings cannot distinguish unmarked anatomy from false positives.
 
-[pubmed 22003676](../cycles/model-investigations/refinements/encoder-depth-repeat/followup/search-1.json) · [After two draws · Would membrane orientation and continuity cues improve profile fidelity at comparable recall? The next experiment should compare geometry-guided weighting with contrast, uniform and shuffled controls, retain adjacent-depth fusion, and measure profile error and field-level reversals alongside Dice. Independent adjudication of additional predictions would distinguish misplaced boundaries from incomplete annotation and determine whether to prioritize spatial selection or annotation coverage.](agenda.md#method-fusion-encoder-depth) · [Also reviewed in context](#context-22003676)
+[pubmed 22003676](../cycles/model-investigations/refinements/encoder-depth-repeat/followup/search-1.json) · [After two draws · Would membrane orientation and continuity cues improve profile fidelity at comparable recall? The next experiment should compare geometry-guided weighting with contrast, uniform and shuffled controls, retain adjacent-depth fusion, and measure profile error and field-level reversals alongside Dice. Independent adjudication of additional predictions would distinguish misplaced boundaries from incomplete annotation and determine whether to prioritize spatial selection or annotation coverage.](agenda.md#method-fusion-encoder-depth) · [Does independent native intensity-gradient evidence distinguish genuine membrane interruptions from contextual response expansion? On independent fields, compare a gradient-conditioned readout with an equal-capacity pointwise control and spatially shuffled gradients at training-matched recall. Prespecify held-region Dice, longest omission and blinded anatomical adjudication of changed segments.](agenda.md#after-five-spatial-head) · [Also reviewed in context](#context-22003676)
 
 <a id="representation-21421432"></a>
 
@@ -120,7 +156,7 @@ Screened for the aligned follow-up. Local differential structure and membrane pr
 
 **Transfer limit** · The included abstracts concern predominantly three-dimensional EM or tomography. Their acquisition geometry, profile assumptions and validation targets differ from two-dimensional lung TEM. No reported effect size transfers. Existing clean images support controlled perturbations with known reference intensities and displacements. Incomplete drawings support sampling annotated stretches only. They cannot establish whole-field specificity, independent anatomical accuracy or performance at unmarked boundaries.
 
-[pubmed 21616152](../cycles/profile-localization/followup/search-1.json)
+[pubmed 21616152](../cycles/profile-localization/followup/search-1.json) · [Does independent native intensity-gradient evidence distinguish genuine membrane interruptions from contextual response expansion? On independent fields, compare a gradient-conditioned readout with an equal-capacity pointwise control and spatially shuffled gradients at training-matched recall. Prespecify held-region Dice, longest omission and blinded anatomical adjudication of changed segments.](agenda.md#after-five-spatial-head)
 
 <a id="representation-23085430"></a>
 
@@ -132,7 +168,7 @@ Screened for the aligned follow-up. Asymmetric ridge modeling provides a concret
 
 **Transfer limit** · The included abstracts concern predominantly three-dimensional EM or tomography. Their acquisition geometry, profile assumptions and validation targets differ from two-dimensional lung TEM. No reported effect size transfers. Existing clean images support controlled perturbations with known reference intensities and displacements. Incomplete drawings support sampling annotated stretches only. They cannot establish whole-field specificity, independent anatomical accuracy or performance at unmarked boundaries.
 
-[pubmed 23085430](../cycles/profile-localization/followup/search-2.json) · [Can curvature-adaptive paths recover marked internal gaps beyond contrast alone without increasing false bridges? Compare curvature-constrained paths with equal-budget contrast-only paths, straight directional chords and frozen late averaging on independent acquisitions. Freeze calibration and proposal budgets before evaluation. Measure proposal coverage, longest omission, matched held recall and independently adjudicated false bridges on both grids. Assess native transverse intensity profiles separately from blinded anatomical tracing, retaining abstentions and terminal and whole-chain misses.](agenda.md#after-five-directional-gaps)
+[pubmed 23085430](../cycles/profile-localization/followup/search-2.json) · [Can curvature-adaptive paths recover marked internal gaps beyond contrast alone without increasing false bridges? Compare curvature-constrained paths with equal-budget contrast-only paths, straight directional chords and frozen late averaging on independent acquisitions. Freeze calibration and proposal budgets before evaluation. Measure proposal coverage, longest omission, matched held recall and independently adjudicated false bridges on both grids. Assess native transverse intensity profiles separately from blinded anatomical tracing, retaining abstentions and terminal and whole-chain misses.](agenda.md#after-five-directional-gaps) · [Does independent native intensity-gradient evidence distinguish genuine membrane interruptions from contextual response expansion? On independent fields, compare a gradient-conditioned readout with an equal-capacity pointwise control and spatially shuffled gradients at training-matched recall. Prespecify held-region Dice, longest omission and blinded anatomical adjudication of changed segments.](agenda.md#after-five-spatial-head)
 
 <a id="representation-25143802"></a>
 
@@ -146,6 +182,18 @@ Screened for the directional follow-up. Reported neuronal membrane gap closure p
 
 [pubmed 25143802](../cycles/late-correction/interruptions/followup/search-1.json) · [Can curvature-adaptive paths recover marked internal gaps beyond contrast alone without increasing false bridges? Compare curvature-constrained paths with equal-budget contrast-only paths, straight directional chords and frozen late averaging on independent acquisitions. Freeze calibration and proposal budgets before evaluation. Measure proposal coverage, longest omission, matched held recall and independently adjudicated false bridges on both grids. Assess native transverse intensity profiles separately from blinded anatomical tracing, retaining abstentions and terminal and whole-chain misses.](agenda.md#after-five-directional-gaps)
 
+<a id="representation-1306-3285v1"></a>
+
+### Matthew Lawlor et al. · 2013-06-14 · preprint posted
+
+[Third-Order Edge Statistics: Contour Continuation, Curvature, and Cortical Connections](https://arxiv.org/abs/1306.3285v1)
+
+Screened for the residual follow-up. Higher-order curvature structure challenges independence assumptions and pairwise geometric matching.
+
+**Transfer limit** · The strongest counterevidence is that integrated region and gradient methods reportedly outperform conventional gradient-only boundary finding. Higher-order curvature dependencies could also produce apparent preference despite endpoint matching. A single contributing field sustained the sparsest original-grid region, and both grids reuse acquisitions. Drawing conventions may favor conspicuous edges. Medical segmentation, ophthalmic skeletons, natural photographs and brain-map nulls provide methodological motivation only. No external effect size transfers. Marked-site recovery cannot establish anatomical correctness or performance on genuinely unmarked boundaries.
+
+[arxiv 1306.3285v1](../cycles/route-dependence/dependence/followup/search-2.json) · [Does independent native edge evidence predict which geometry-matched, equal-area route recovers more marked sites? Seek separate admission for a blinded paired experiment with frozen edge measurements, exchangeable orientation blocks and region-level inference. Compare intact images with spatially shifted edge maps preserving local texture, using identical route pairs and common denominators. Require a reproducible preference advantage over the shifted control before considering segmentation changes.](agenda.md#after-curved-route-dependence)
+
 <a id="representation-24625523"></a>
 
 ### Martinez-Sanchez, Antonio et al. · 2014-03-10 · electronic publication
@@ -156,7 +204,7 @@ Screened for the directional follow-up. Anisotropic structural voting explicitly
 
 **Transfer limit** · The abstracts establish no isolated directional advantage in lung TEM. Closed organelles, neuronal tissue and 3D tomograms differ in geometry, imaging and evaluation. No external effect size transfers. Nine reused incomplete drawings across five regions support an exploratory marked-pixel comparison only. Unmarked pixels cannot establish false bridges or anatomical absence.
 
-[pubmed 24625523](../cycles/late-correction/interruptions/followup/search-2.json) · [Does alignment retain an advantage on independent acquisitions after controlling for spatially correlated background? Preregister four reviews per field and compare aligned, nonwrapping displaced and original final rankings on identical valid support. Match background texture and stain intensity, include artifact-rich negative controls, and obtain blinded native-edge annotations separately from recognition drawings. Require replication across regions and report paired gains and losses. Reserve anatomical continuity claims for independent serial-section verification.](agenda.md#after-visible-flank-profiles) · [Can curvature-adaptive paths recover marked internal gaps beyond contrast alone without increasing false bridges? Compare curvature-constrained paths with equal-budget contrast-only paths, straight directional chords and frozen late averaging on independent acquisitions. Freeze calibration and proposal budgets before evaluation. Measure proposal coverage, longest omission, matched held recall and independently adjudicated false bridges on both grids. Assess native transverse intensity profiles separately from blinded anatomical tracing, retaining abstentions and terminal and whole-chain misses.](agenda.md#after-five-directional-gaps)
+[pubmed 24625523](../cycles/late-correction/interruptions/followup/search-2.json) · [Does alignment retain an advantage on independent acquisitions after controlling for spatially correlated background? Preregister four reviews per field and compare aligned, nonwrapping displaced and original final rankings on identical valid support. Match background texture and stain intensity, include artifact-rich negative controls, and obtain blinded native-edge annotations separately from recognition drawings. Require replication across regions and report paired gains and losses. Reserve anatomical continuity claims for independent serial-section verification.](agenda.md#after-visible-flank-profiles) · [Can curvature-adaptive paths recover marked internal gaps beyond contrast alone without increasing false bridges? Compare curvature-constrained paths with equal-budget contrast-only paths, straight directional chords and frozen late averaging on independent acquisitions. Freeze calibration and proposal budgets before evaluation. Measure proposal coverage, longest omission, matched held recall and independently adjudicated false bridges on both grids. Assess native transverse intensity profiles separately from blinded anatomical tracing, retaining abstentions and terminal and whole-chain misses.](agenda.md#after-five-directional-gaps) · [Does independent native intensity-gradient evidence distinguish genuine membrane interruptions from contextual response expansion? On independent fields, compare a gradient-conditioned readout with an equal-capacity pointwise control and spatially shuffled gradients at training-matched recall. Prespecify held-region Dice, longest omission and blinded anatomical adjudication of changed segments.](agenda.md#after-five-spatial-head)
 
 <a id="representation-25863868"></a>
 
@@ -180,7 +228,7 @@ Screened for the late follow-up. Removed-center membrane prediction supports tes
 
 **Transfer limit** · The abstracts report different tasks, tissues, masking conditions and endpoints. None supplies a transferable effect size. Nine reused drawn fields permit exploratory paired testing only, with a 25-hit ceiling. Incomplete drawings cannot establish anatomical absence, precise edge correspondence or continuity. The 64 undrawn opportunities have no recognition outcomes.
 
-[arxiv 1506.05849v1](../cycles/context-ranking/selection/followup/search-1.json) · [Does spatial alignment between flanks improve hidden-mark recognition beyond visible mark density? On independently drawn acquisition groups, compare aligned bilateral ranking with a within-field permutation of opposite flanks matched for visible coverage and strength. Freeze candidates, censoring and review budget. Measure paired recognition gains and separately assess native edge localization against blinded edge annotations.](agenda.md#after-censored-tem-ranking)
+[arxiv 1506.05849v1](../cycles/context-ranking/selection/followup/search-1.json) · [Does spatial alignment between flanks improve hidden-mark recognition beyond visible mark density? On independently drawn acquisition groups, compare aligned bilateral ranking with a within-field permutation of opposite flanks matched for visible coverage and strength. Freeze candidates, censoring and review budget. Measure paired recognition gains and separately assess native edge localization against blinded edge annotations.](agenda.md#after-censored-tem-ranking) · [Does independent native intensity-gradient evidence distinguish genuine membrane interruptions from contextual response expansion? On independent fields, compare a gradient-conditioned readout with an equal-capacity pointwise control and spatially shuffled gradients at training-matched recall. Prespecify held-region Dice, longest omission and blinded anatomical adjudication of changed segments.](agenda.md#after-five-spatial-head)
 
 <a id="representation-26956730"></a>
 
@@ -265,6 +313,18 @@ Screened for the curved follow-up. Independent orientation and position perturba
 **Transfer limit** · The strongest local counterevidence is zero longest-omission improvement over intensity in every region on both grids, alongside recall failures and abstentions. Most bounded spans lacked differential coverage. Contrast alone may explain apparent alignment. Human detection survives contrast variability (9624429), yet relative contrast can generate compelling illusory contours (30876910). Neither perceptual result identifies native membrane evidence. Fluorescence junctions and natural-image completion supply mechanisms only. No external effect size transfers. Nine reused fields cannot establish generalization or anatomical correctness.
 
 [pubmed 29026194](../cycles/route-opportunity/opportunity/followup/search-2.json) · [Does orientation improve held-out route preference beyond transverse contrast? After separate approval, freeze the matched library and compare contrast alone, contrast plus native orientation and contrast plus shuffled orientation under identical training, regional holdouts, budgets and abstention rules. Measure paired differences in P on common informative contests, retain ties and exclusions, and evaluate image error and longest omission at matched recall. Require independent native-image edge assessment and blinded anatomical adjudication of proposed connections. Leave unavailable common comparisons unresolved.](agenda.md#after-curved-route-opportunity)
+
+<a id="representation-29683430"></a>
+
+### Zhang, Jiong et al. · 2018-05 · journal issue
+
+[Reconnection of Interrupted Curvilinear Structures via Cortically Inspired Completion for Ophthalmologic Images.](https://pubmed.ncbi.nlm.nih.gov/29683430/)
+
+Screened for the residual follow-up. Orientation-aware reconnection motivates directional scoring. The truncated abstract lacks usable quantitative results.
+
+**Transfer limit** · The strongest counterevidence is that integrated region and gradient methods reportedly outperform conventional gradient-only boundary finding. Higher-order curvature dependencies could also produce apparent preference despite endpoint matching. A single contributing field sustained the sparsest original-grid region, and both grids reuse acquisitions. Drawing conventions may favor conspicuous edges. Medical segmentation, ophthalmic skeletons, natural photographs and brain-map nulls provide methodological motivation only. No external effect size transfers. Marked-site recovery cannot establish anatomical correctness or performance on genuinely unmarked boundaries.
+
+[pubmed 29683430](../cycles/route-dependence/dependence/followup/search-1.json) · [Does independent native edge evidence predict which geometry-matched, equal-area route recovers more marked sites? Seek separate admission for a blinded paired experiment with frozen edge measurements, exchangeable orientation blocks and region-level inference. Compare intact images with spatially shifted edge maps preserving local texture, using identical route pairs and common denominators. Require a reproducible preference advantage over the shifted control before considering segmentation changes.](agenda.md#after-curved-route-dependence)
 
 <a id="representation-1810-09734v2"></a>
 
@@ -360,7 +420,7 @@ Screened for the late follow-up. Two-dimensional EM gap completion provides a sp
 
 **Transfer limit** · The abstracts report different tasks, tissues, masking conditions and endpoints. None supplies a transferable effect size. Nine reused drawn fields permit exploratory paired testing only, with a 25-hit ceiling. Incomplete drawings cannot establish anatomical absence, precise edge correspondence or continuity. The 64 undrawn opportunities have no recognition outcomes.
 
-[arxiv 2002.01036v1](../cycles/context-ranking/selection/followup/search-1.json) · [Does spatial alignment between flanks improve hidden-mark recognition beyond visible mark density? On independently drawn acquisition groups, compare aligned bilateral ranking with a within-field permutation of opposite flanks matched for visible coverage and strength. Freeze candidates, censoring and review budget. Measure paired recognition gains and separately assess native edge localization against blinded edge annotations.](agenda.md#after-censored-tem-ranking) · [Also reviewed in morphology](#morphology-2002-01036v1)
+[arxiv 2002.01036v1](../cycles/context-ranking/selection/followup/search-1.json) · [Does spatial alignment between flanks improve hidden-mark recognition beyond visible mark density? On independently drawn acquisition groups, compare aligned bilateral ranking with a within-field permutation of opposite flanks matched for visible coverage and strength. Freeze candidates, censoring and review budget. Measure paired recognition gains and separately assess native edge localization against blinded edge annotations.](agenda.md#after-censored-tem-ranking) · [Does local contour orientation predict where averaging disrupts continuity? On independent tissue, compare a prespecified orientation-selective fusion rule with averaging, both single orientations and a spatially shuffled orientation gate at identical areas. Stratify missed lengths by independently measured native image-edge direction and strength. Require blinded anatomical tracing to assess boundary accuracy separately.](agenda.md#after-five-axis-budget) · [Also reviewed in morphology](#morphology-2002-01036v1)
 
 <a id="representation-10-1101-2020-02-03-933127v1"></a>
 
@@ -374,6 +434,18 @@ Screened for the overlap-middle follow-up. Low-contrast EM segmentation with lim
 
 [biorxiv 10.1101/2020.02.03.933127v1](../cycles/model-investigations/continuations/five-encoder-depth/search-1.json)
 
+<a id="representation-32193485"></a>
+
+### Moshkov, Nikita et al. · 2020-03-19 · electronic publication
+
+[Test-time augmentation for deep learning-based cell segmentation on microscopy images.](https://pubmed.ncbi.nlm.nih.gov/32193485/)
+
+Screened for the mean follow-up. Microscopy segmentation supports geometric prediction merging as a credible control.
+
+**Transfer limit** · The strongest counterevidence is the previous original-grid 100% result against transpose. Averaging gained 2.494 recall points while mean omission increased 30.46 nm and maximum missed length increased 201.96 nm. No comparison achieved distributed joint improvement. Directional disagreement may reflect noise or unrelated texture. Neuronal membrane topology and nuclei segmentation do not establish lung anatomy or transferable effect sizes. Abstract claims remain unverified.
+
+[pubmed 32193485](../cycles/axis-budget/allocation/followup/search-1.json) · [Does local contour orientation predict where averaging disrupts continuity? On independent tissue, compare a prespecified orientation-selective fusion rule with averaging, both single orientations and a spatially shuffled orientation gate at identical areas. Stratify missed lengths by independently measured native image-edge direction and strength. Require blinded anatomical tracing to assess boundary accuracy separately.](agenda.md#after-five-axis-budget)
+
 <a id="representation-10-1101-2020-07-15-203836v1"></a>
 
 ### Khadangi, A. et al. · 2020-07-15 · preprint posted
@@ -385,6 +457,18 @@ Screened for the overlap-middle follow-up. Image-dependent performance and incon
 **Transfer limit** · Matching training recall tests whether the advantage survives a common training operating point. It cannot fully separate calibration from ranking because validation recall may drift and one operating point cannot establish ranking dominance. Equal-area R, F and P remain invariant under threshold changes alone. These five regions provide no independent validation.
 
 [biorxiv 10.1101/2020.07.15.203836v1](../cycles/model-investigations/continuations/five-encoder-depth/search-1.json)
+
+<a id="representation-10-1101-2020-08-13-249797v2"></a>
+
+### Markello, R. et al. · 2020-08-14 · preprint posted
+
+[Comparing spatial null models for brain maps](https://doi.org/10.1101/2020.08.13.249797)
+
+Screened for the residual follow-up. Spatial-null comparisons motivate autocorrelation diagnostics. Truncation prevents conclusions about preferred implementations.
+
+**Transfer limit** · The strongest counterevidence is that integrated region and gradient methods reportedly outperform conventional gradient-only boundary finding. Higher-order curvature dependencies could also produce apparent preference despite endpoint matching. A single contributing field sustained the sparsest original-grid region, and both grids reuse acquisitions. Drawing conventions may favor conspicuous edges. Medical segmentation, ophthalmic skeletons, natural photographs and brain-map nulls provide methodological motivation only. No external effect size transfers. Marked-site recovery cannot establish anatomical correctness or performance on genuinely unmarked boundaries.
+
+[biorxiv 10.1101/2020.08.13.249797v2](../cycles/route-dependence/dependence/followup/search-2.json) · [Does independent native edge evidence predict which geometry-matched, equal-area route recovers more marked sites? Seek separate admission for a blinded paired experiment with frozen edge measurements, exchangeable orientation blocks and region-level inference. Compare intact images with spatially shifted edge maps preserving local texture, using identical route pairs and common denominators. Require a reproducible preference advantage over the shifted control before considering segmentation changes.](agenda.md#after-curved-route-dependence)
 
 <a id="representation-38978709"></a>
 
@@ -518,6 +602,18 @@ Screened for the gate follow-up. Observer experiments distinguish membrane struc
 
 [pubmed 37505461](../cycles/model-investigations/refinements/encoder-depth-repeat/followup/search-1.json) · [After two draws · Would membrane orientation and continuity cues improve profile fidelity at comparable recall? The next experiment should compare geometry-guided weighting with contrast, uniform and shuffled controls, retain adjacent-depth fusion, and measure profile error and field-level reversals alongside Dice. Independent adjudication of additional predictions would distinguish misplaced boundaries from incomplete annotation and determine whether to prioritize spatial selection or annotation coverage.](agenda.md#method-fusion-encoder-depth) · [Also reviewed in classifier](#classifier-37505461) · [Also reviewed in context](#context-37505461)
 
+<a id="representation-36852576"></a>
+
+### Maeda, Gen et al. · 2023-10-09 · journal issue
+
+[Semiautomatic contour tracking method for biological object segmentation in thin-section electron microscope images with modified zero DC component-type Gabor wavelets.](https://pubmed.ncbi.nlm.nih.gov/36852576/)
+
+Screened for the spatial follow-up. The available fragment identifies ridge and step-edge detection in thin-section TEM. Its truncated comparison cannot establish efficacy.
+
+**Transfer limit** · Tomographic geometry, neuronal tissue, preparation, contrast and supervision differ from lung TEM. No included abstract establishes the required matched comparison or resolves incomplete annotations. Directional coherence can connect unrelated edges. The nine reused clean fields permit an exploratory test of drawing agreement and image dependence, but cannot establish anatomical completion or provide independent confirmation. No external effect size transfers.
+
+[pubmed 36852576](../cycles/spatial-readout/neighborhood/followup/search-1.json) · [Does independent native intensity-gradient evidence distinguish genuine membrane interruptions from contextual response expansion? On independent fields, compare a gradient-conditioned readout with an equal-capacity pointwise control and spatially shuffled gradients at training-matched recall. Prespecify held-region Dice, longest omission and blinded anatomical adjudication of changed segments.](agenda.md#after-five-spatial-head) · [Also reviewed in classifier](#classifier-36852576)
+
 <a id="representation-38162122"></a>
 
 ### Pagano, Lucas et al. · 2023-12-15 · electronic publication
@@ -552,7 +648,7 @@ Screened for the overlap-middle follow-up. Foreground and background skeleton er
 
 **Transfer limit** · Matching training recall tests whether the advantage survives a common training operating point. It cannot fully separate calibration from ranking because validation recall may drift and one operating point cannot establish ranking dominance. Equal-area R, F and P remain invariant under threshold changes alone. These five regions provide no independent validation.
 
-[arxiv 2404.18539v2](../cycles/model-investigations/continuations/five-encoder-depth/search-2.json) · [Training proposal · overlap-middle](agenda.md#method-five-encoder-depth) · [Also reviewed in classifier](#classifier-2404-18539v2) · [Also reviewed in morphology](#morphology-2404-18539v2)
+[arxiv 2404.18539v2](../cycles/model-investigations/continuations/five-encoder-depth/search-2.json) · [Training proposal · overlap-middle](agenda.md#method-five-encoder-depth) · [Does local contour orientation predict where averaging disrupts continuity? On independent tissue, compare a prespecified orientation-selective fusion rule with averaging, both single orientations and a spatially shuffled orientation gate at identical areas. Stratify missed lengths by independently measured native image-edge direction and strength. Require blinded anatomical tracing to assess boundary accuracy separately.](agenda.md#after-five-axis-budget) · [Also reviewed in classifier](#classifier-2404-18539v2) · [Also reviewed in morphology](#morphology-2404-18539v2)
 
 <a id="representation-38796882"></a>
 
@@ -746,6 +842,18 @@ Screened for the aligned follow-up. Gradient-based spatial uncertainty and synth
 
 [pubmed 15458626](../cycles/profile-localization/followup/search-2.json)
 
+<a id="representation-19216819"></a>
+
+### Geisler, Wilson S et al. · Undated · date basis unavailable
+
+[Contour statistics in natural images: grouping across occlusions.](https://pubmed.ncbi.nlm.nih.gov/19216819/)
+
+Screened for the residual follow-up. Geometry and contrast polarity jointly inform grouping, motivating orientation and polarity controls.
+
+**Transfer limit** · The strongest counterevidence is that integrated region and gradient methods reportedly outperform conventional gradient-only boundary finding. Higher-order curvature dependencies could also produce apparent preference despite endpoint matching. A single contributing field sustained the sparsest original-grid region, and both grids reuse acquisitions. Drawing conventions may favor conspicuous edges. Medical segmentation, ophthalmic skeletons, natural photographs and brain-map nulls provide methodological motivation only. No external effect size transfers. Marked-site recovery cannot establish anatomical correctness or performance on genuinely unmarked boundaries.
+
+[pubmed 19216819](../cycles/route-dependence/dependence/followup/search-2.json) · [Does independent native edge evidence predict which geometry-matched, equal-area route recovers more marked sites? Seek separate admission for a blinded paired experiment with frozen edge measurements, exchangeable orientation blocks and region-level inference. Compare intact images with spatially shifted edge maps preserving local texture, using identical route pairs and common denominators. Require a reproducible preference advantage over the shifted control before considering segmentation changes.](agenda.md#after-curved-route-dependence)
+
 <a id="representation-39365717"></a>
 
 ### Zhou, Yanfeng et al. · Undated · date basis unavailable
@@ -908,7 +1016,7 @@ Screened for the contour-tanh follow-up. Thin-section TEM contour tracking disti
 
 **Transfer limit** · The abstracts establish plausible methods and evaluation concerns without demonstrating benefit in lung TEM. Neural membranes, fixation differences, tomographic context and correction costs limit transfer. No external effect size is adopted. Incomplete drawings cannot distinguish genuine missed continuations from correct gaps or unmarked structures. Repeated training on the same fields supplies no independent replication.
 
-[pubmed 36852576](../cycles/model-investigations/refinements/nonlinear-head-repeat/followup/search-1.json) · [After two draws · Would explicitly preserving weak structural continuity improve profile fidelity and review yield at matched recall? The next experiment should compare continuity-aware recovery with global calibration and shuffled spatial controls, using independently adjudicated faint structures and prespecified structural outcomes. Recovery under matched conditions would support a continuity mechanism. Disappearance of the deficit under fuller annotation would favor coverage bias.](agenda.md#method-contour-nonlinear-head)
+[pubmed 36852576](../cycles/model-investigations/refinements/nonlinear-head-repeat/followup/search-1.json) · [After two draws · Would explicitly preserving weak structural continuity improve profile fidelity and review yield at matched recall? The next experiment should compare continuity-aware recovery with global calibration and shuffled spatial controls, using independently adjudicated faint structures and prespecified structural outcomes. Recovery under matched conditions would support a continuity mechanism. Disappearance of the deficit under fuller annotation would favor coverage bias.](agenda.md#method-contour-nonlinear-head) · [Also reviewed in representation](#representation-36852576)
 
 <a id="classifier-2404-03010v2"></a>
 

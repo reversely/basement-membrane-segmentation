@@ -33,20 +33,20 @@ comparison needs its own allowance.
   region, freeze the common library and contrast controls, predefine
   orientation strata and show the denominator for each region.
   The [counts-only gate](../progress/maps/route-counts-result.md)
-  passed. The [reviewer](../progress/cycles/route-denominators/denominators/followup/review.json)
-  requires a blinded dependence audit before the [native training design](../progress/maps/route-preference.md)
-  can advance. Check support after dominant-component removal.
+  passed. The [blinded audit](../progress/maps/route-dependence-result.md)
+  retained support after removing the largest component in each field.
+  The [new proposal](../progress/cycles/route-dependence/dependence/followup/review.json)
+  asks for geometrically matched, training-free gradient preference.
+  Check support after matching and preserve common randomization units.
   Pooling other regions' frozen curves to train the scorer would leak
   the held group through the heads that generated those curves.
 - The [orientation comparison](../progress/maps/orientation-result.md)
-  failed the shared-cutoff and regional tests. Evaluate the [signed proposal](../progress/cycles/axis-exchange/orientation/followup/review.json)
-  comparing identical numbers of selected pixels and retaining all
-  three allocation levels, both controls and both grids.
-- The [learned filter](../progress/maps/spatial-head.md) cleared the
-  cost limits and the investigator admitted eight additional fits.
-  Compare both learned arms with the frozen average and three fixed
-  filters. Require improvement over each alternative on overlap and
-  shorter omissions against the average. Inspect T01 and T28 separately.
+  failed the shared-cutoff and regional tests. [Equal areas](../progress/maps/axis-budget-result.md)
+  did not resolve the regional losses. Check native coherence coverage,
+  exact ranking cost and the 999 shifts in the [local tangent proposal](../progress/cycles/axis-budget/allocation/followup/review.json).
+  Keep the coherence mask fixed and report weak-edge results separately.
+- The [learned filter](../progress/maps/spatial-result.md) failed seven
+  conditions. Retain the pointwise fit and frozen mean as controls.
 - [Field calibration](../progress/maps/field-calibration.md) uses the
   unmodified projections made for that study. Reproduce all ten
   original training cutoffs before judging the centered response, the

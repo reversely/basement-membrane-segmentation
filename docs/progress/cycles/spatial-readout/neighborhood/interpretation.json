@@ -1,0 +1,25 @@
+{
+  "response_digest": "06a36206e595b743c3504da29d6ca23638b90e687d3888a8df5a96e0a364b80d",
+  "turn": "35c86a35bd8e26567452ff775dddd4e1bb35e7e3fb42fbb7faeaf2515b374dac",
+  "usage": {
+    "input_tokens": 15281,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 659,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T22:56:52.479758+00:00",
+  "packet": "2a7c01a65b063da4cffc6ccaa6dd799bc786d04a0b686a3b980ac656c55dbd05",
+  "outcome": "ff7258ff42a85813d237e5b416d38ec0b198e414620ab42d099a699e3c7ba27d",
+  "hypotheses": {
+    "finding": "Do not advance the spatial readout. The signed forecast failed seven criteria. Equal-region Dice was 0.507187 original and 0.521574 overlap. Candidate-minus-control Dice deltas (original, overlap) were frozen mean (+0.000246, −0.001464), equal-capacity pointwise (+0.000617, −0.001095), uniform (+0.019572, +0.026348), Gaussian 50 nm (+0.039544, +0.051945), Gaussian 100 nm (+0.103956, +0.113720) and archive (+0.096782, +0.085718). Corresponding overlap longest-omission deltas were +64.63, +36.40, −118.14, −259.97, −418.89 and −294.82 nm. Against the frozen mean, overlap precision fell 0.001712 and recall rose 0.001253. Only one of five regions gained Dice. Every single-region deletion retained a deficit. Original Dice and overlap recall passed their criteria.",
+    "counterexample": "The first previously recall-vulnerable region lost 0.003771 overlap Dice despite gaining 0.004517 recall and shortening omission by 1.57 nm. The other lost 0.000706 Dice and 0.000933 recall while omission increased 2.89 nm. Its original Dice gain of 0.007449 reversed on overlap. The pilot region showed the largest omission increase, 206.83 nm, and lost 0.003910 overlap Dice.",
+    "mechanism": "Neighboring responses could reinforce interrupted membrane recognition. The strongest alternative is pointwise recalibration of already contextual depth responses. At training-matched recall, overlap Dice remained lower than the mean by 0.001491 and pointwise by 0.000397, with omission 68.23 nm longer than the mean. Overlap recovered 9,164 marked selections and lost 7,904, while adding 25,497 unmarked selections and removing 10,473. This pattern supports expansion without reliable continuity gains. Image error improved 0.088847 originally but worsened 0.002505 on overlap. Route preference decreased 0.000694 and 0.022837 respectively.",
+    "limitation": "Held-minus-training overlap Dice was −0.175220 versus −0.173184 for the mean and −0.174254 for pointwise. Nine reused fields establish exploratory recognition against drawings only. Unmarked selections are not necessarily errors. Native image-edge support and anatomical continuity remain unestablished. The archive lacks a common matched-recall comparison.",
+    "question": "Does independent native intensity-gradient evidence distinguish genuine membrane interruptions from contextual response expansion? On independent fields, compare a gradient-conditioned readout with an equal-capacity pointwise control and spatially shuffled gradients at training-matched recall. Prespecify held-region Dice, longest omission and blinded anatomical adjudication of changed segments.",
+    "queries": [
+      "Transmission electron microscopy membrane segmentation native intensity gradients oriented edge evidence contour continuity interrupted membrane detection",
+      "Electron microscopy membrane segmentation contextual neural features pointwise probability calibration threshold sensitivity annotation incompleteness apparent contour completion"
+    ]
+  }
+}

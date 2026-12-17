@@ -1,0 +1,23 @@
+{
+  "response_digest": "8989c4f6572d7d7247bfdf6eee4554a529e28e750553570e9618d4cb89a55bac",
+  "turn": "a9bb775e4adeb4565cffa8cde3b37d856707216a729f2d7ec607d04901ad8425",
+  "usage": {
+    "input_tokens": 12328,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 312,
+    "reasoning_output_tokens": 7
+  },
+  "completed": "2026-12-17T23:01:40.511913+00:00",
+  "screening": "35259f7cc2e38a7d5b8731fed69e73367d5d85dae4bb5c70fff628f985b6c251",
+  "review": {
+    "action": "compare",
+    "fit": "exact",
+    "data": "available",
+    "reason": "The controlled protocol asks a distinct, zero-fit question about spatial concentration and residual support. The authenticated census, paired alternatives, omission inventories and original chains supply the inputs for the frozen grouping operation. The released totals reconcile on both grids, including 1,383/1,240 zero-contact ties, 20/43 positive ties, 255/320 unequal contests and zero invalid contests. The paired equal-area alternatives provide the relevant competing controls. Dependence among repeated heights and shared spatial features directly motivates this audit. Directional scoring remains deferred.",
+    "prediction": "After removing one largest connected component from every nonempty field, each of the five regions retains at least one unequal contest on each grid.",
+    "counterexample": "T32 has only 11 original-grid unequal contests, all in T39, while T38 contributes zero. Shared tips, footprints or missed intervals could transitively connect all 11, leaving the region empty despite its positive census.",
+    "falsifier": "Zero residual unequal contests in any region on either grid falsifies the prediction. Apply the frozen linkage and tie-breaking rules without relaxing the regional criterion.",
+    "limitation": "Aggregate counts cannot establish the component structure in advance. A pass permits further design review only. Residual components need not be independent, grids repeat acquisitions, and T24 and T28 each have one field. The audit establishes neither directional superiority nor generalization or true anatomical boundaries."
+  }
+}

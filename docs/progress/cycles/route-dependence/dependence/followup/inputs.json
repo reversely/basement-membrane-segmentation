@@ -1,0 +1,75 @@
+{
+  "response_digest": "c67025cb1326eb248e1f4d739f7295d827ca4490058d3e6db50baaae9fef4795",
+  "turn": "7fd7eab63cecdae5511dcbc2bf98df9d43717fd7b1196ac037a32951a6dbd69b",
+  "usage": {
+    "input_tokens": 10363,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 369,
+    "reasoning_output_tokens": 11
+  },
+  "completed": "2026-12-17T23:05:48.394713+00:00",
+  "trial": "curved-route-dependence",
+  "review": "6af49bc3dfbc66054eeff3a4b8aa05e35dd82986b8a5d7ba583821641899a703",
+  "classification": {
+    "inputs": [
+      {
+        "section": "change",
+        "origin": "acquired",
+        "evidence": "native intensity-gradient projection"
+      },
+      {
+        "section": "change",
+        "origin": "acquired",
+        "evidence": "drawing outcomes"
+      },
+      {
+        "section": "change",
+        "origin": "derived",
+        "evidence": "Freeze existing candidate pairs before inspecting native scores."
+      },
+      {
+        "section": "change",
+        "origin": "derived",
+        "evidence": "Match endpoint configuration, route length, curvature, endpoint tangents and added area within preregistered tolerances."
+      },
+      {
+        "section": "control",
+        "origin": "derived",
+        "evidence": "Use identical eligible pairs and denominators for intact and shifted maps."
+      },
+      {
+        "section": "control",
+        "origin": "derived",
+        "evidence": "Apply preregistered common within-field displacements to gradient vector maps, preserving local texture and checking orientation distributions, autocorrelation and valid support."
+      },
+      {
+        "section": "control",
+        "origin": "acquired",
+        "evidence": "Exclude drawing-outcome ties before scoring"
+      },
+      {
+        "section": "prerequisites",
+        "origin": "acquired",
+        "evidence": "fragment identities, acquisition provenance"
+      },
+      {
+        "section": "prerequisites",
+        "origin": "derived",
+        "evidence": "registered image-to-drawing alignment, recoverable directed route pairs"
+      },
+      {
+        "section": "prerequisites",
+        "origin": "derived",
+        "evidence": "frozen gradient scale and matching tolerances, and sufficient eligible components and valid shifts in every region."
+      },
+      {
+        "section": "prerequisites",
+        "origin": "derived",
+        "evidence": "Verify exchangeability and attainable test resolution before unblinding."
+      }
+    ],
+    "reason": "The decisive requirement is recoverable directed route pairs linked to registered native images and drawings. Their geometry, gradient scores and displaced controls are derived from observed data. Shifting existing gradient maps is an allowed control transformation. Independent anatomical references concern a subsequent efficacy claim and are unnecessary for this exploratory measurement."
+  },
+  "decision": "eligible"
+}

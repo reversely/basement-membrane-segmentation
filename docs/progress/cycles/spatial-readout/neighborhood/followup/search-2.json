@@ -1,0 +1,105 @@
+{
+  "server": "valency",
+  "started": "2026-12-17T22:57:02.707032+00:00",
+  "query": {
+    "id": "search-2",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Electron microscopy membrane segmentation contextual neural features pointwise probability calibration threshold sensitivity annotation incompleteness apparent contour completion",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  "plan": "7e1a3a54870e46f6ef2a6bc7e919bcb5c4bcc16b3fee5de298cd16d9f1cda410",
+  "response_digest": "5c1a061efa98466c916254510f7179e821cd33fe9aac8be9f891729759dd8a56",
+  "papers": [
+    {
+      "id": "23771317",
+      "title": "Learning context cues for synapse segmentation.",
+      "doi": "10.1109/TMI.2013.2267747",
+      "source": "pubmed",
+      "base_id": "23771317",
+      "first_author": "Becker, Carlos",
+      "author_count": 4,
+      "first_available": {
+        "value": "2013-06-11",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "23285599",
+      "title": "Learning context cues for synapse segmentation in EM volumes.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "23285599",
+      "first_author": "Becker, Carlos",
+      "author_count": 4,
+      "first_available": {
+        "value": "2012",
+        "precision": "year",
+        "basis": "journal_issue"
+      }
+    },
+    {
+      "id": "22003676",
+      "title": "Detection of neuron membranes in electron microscopy images using multi-scale context and radon-like features.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "22003676",
+      "first_author": "Seyedhosseini, Mojtaba",
+      "author_count": 7,
+      "first_available": {
+        "value": "2011",
+        "precision": "year",
+        "basis": "journal_issue"
+      }
+    },
+    {
+      "id": "25333102",
+      "title": "Exploiting enclosing membranes and contextual cues for mitochondria segmentation.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "25333102",
+      "first_author": "Lucchi, Aurélien",
+      "author_count": 4,
+      "first_available": {
+        "value": "2014",
+        "precision": "year",
+        "basis": "journal_issue"
+      }
+    },
+    {
+      "id": "1506.05849v1",
+      "title": "An Iterative Convolutional Neural Network Algorithm Improves Electron Microscopy Image Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "1506.05849",
+      "first_author": "Xundong Wu",
+      "author_count": 1,
+      "first_available": {
+        "value": "2015-06-18",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "30092759",
+      "title": "Multi-class segmentation of neuronal structures in electron microscopy images.",
+      "doi": "10.1186/s12859-018-2305-0",
+      "source": "pubmed",
+      "base_id": "30092759",
+      "first_author": "Cetina, Kendrick",
+      "author_count": 3,
+      "first_available": {
+        "value": "2018-08-09",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    }
+  ]
+}

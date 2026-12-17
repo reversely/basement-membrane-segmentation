@@ -1,0 +1,64 @@
+{
+  "id": "verified-field-calibration",
+  "purpose": "Reassess field-wide cutoff transfer after checking the entire training projection bank.",
+  "seeds": [
+    "five-split-depth",
+    "spatial-head-cost",
+    "five-spatial-head"
+  ],
+  "policy": {
+    "kind": "paired-evidence",
+    "predecessor": "model-investigations",
+    "experiments": {
+      "centering": {
+        "trial": "five-verified-centering",
+        "operator": "field-centering",
+        "title": "Does median centering transfer with verified training projections?",
+        "area": "robustness",
+        "evidence": "field-calibration.md",
+        "projections": "spatial-readout",
+        "primary": "centered",
+        "controls": [
+          "late",
+          "opposite",
+          "midrank"
+        ],
+        "settings": {
+          "statistic": "median",
+          "areas": [
+            0.01,
+            0.02,
+            0.04
+          ],
+          "policy": "training-dice"
+        },
+        "limits": {
+          "max_attempts": 2,
+          "max_fits": 0,
+          "max_cpu_hours": 3,
+          "max_seconds": 7200,
+          "max_gb": 4
+        }
+      }
+    },
+    "review_of": "field-calibration",
+    "prior_assignment": "96fed0050d533b5b70296dd5bce51715d684c5161e0187b33e158fda3eac95ec"
+  },
+  "limits": {
+    "active_investigators": 1,
+    "active_trials": 3,
+    "turns": 6,
+    "attempts_per_review": 2,
+    "max_output_tokens": 3500,
+    "max_input_tokens": 24000,
+    "max_response_chars": 14500,
+    "turn_seconds": 240,
+    "output_tokens": 21000,
+    "input_tokens": 144000,
+    "max_seconds": 86400,
+    "searches": 2,
+    "hits_per_search": 6,
+    "dispatch_attempts": 2,
+    "additional_fits": 0
+  }
+}

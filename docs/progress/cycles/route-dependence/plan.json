@@ -1,0 +1,60 @@
+{
+  "id": "route-dependence",
+  "purpose": "Do informative path pairs survive removal of the largest shared group in each field?",
+  "seeds": [
+    "curved-route-denominators"
+  ],
+  "policy": {
+    "kind": "paired-evidence",
+    "predecessor": "model-investigations",
+    "experiments": {
+      "dependence": {
+        "trial": "curved-route-dependence",
+        "operator": "route-dependence",
+        "title": "Do informative path pairs survive removal of the largest shared group in each field?",
+        "area": "representation",
+        "evidence": "route-counts-result.md",
+        "primary": "residual",
+        "controls": [
+          "unequal",
+          "components"
+        ],
+        "settings": {
+          "unit": "unequal",
+          "edges": [
+            "endpoint",
+            "added-pixel",
+            "bounded-span"
+          ],
+          "removal": "largest-per-field",
+          "weight": "contest"
+        },
+        "source_review": "e1be981fb9a3af64a7f97a7005f518a44c2b2a586fcc0457fbb725c101361018",
+        "limits": {
+          "max_attempts": 2,
+          "max_fits": 0,
+          "max_cpu_hours": 0.5,
+          "max_seconds": 1800,
+          "max_gb": 2
+        }
+      }
+    }
+  },
+  "limits": {
+    "active_investigators": 1,
+    "active_trials": 3,
+    "turns": 6,
+    "attempts_per_review": 2,
+    "max_output_tokens": 3500,
+    "max_input_tokens": 24000,
+    "max_response_chars": 14500,
+    "turn_seconds": 240,
+    "output_tokens": 21000,
+    "input_tokens": 144000,
+    "max_seconds": 86400,
+    "searches": 2,
+    "hits_per_search": 6,
+    "dispatch_attempts": 2,
+    "additional_fits": 0
+  }
+}

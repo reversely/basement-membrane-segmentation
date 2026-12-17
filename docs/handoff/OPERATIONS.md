@@ -57,6 +57,28 @@ The two logs and receipt live under `.nomad/verification/<commit>/`.
 Only a successful pair with unchanged local main can reach the ordinary
 non-forced push. Verify the subsequent GitHub run as well.
 
+## Recover a review with missing evidence
+
+The investigator must assess the registered design. A proposal can be
+distinct from earlier work and still match the protocol exactly. A
+contradictory admission stays charged and does not authorize execution.
+The harness permits a clarified packet only within the original review
+allowance. Each attempt keeps its original prompt digest and usage.
+
+Valency tool discovery precedes search charging. An earlier startup
+failure can reuse a reservation once when the ledger directly records
+failed tool discovery for that exact query and no dispatch. A call
+whose outcome is unknown stays charged. The controller cannot repeat
+that call as a connection retry.
+
+The [field-transfer review](../progress/cycles/verified-field-calibration/plan.json)
+preserves the first deferral. To reconsider a missing projection bank,
+bind the signed decision, unchanged protocol and all the original
+controls to a separate review. The controller checks both supplier
+ledgers and every product before asking the reviewer. It rechecks
+them on execution. Neither review can overwrite a registration or
+reopen a measured intervention.
+
 The paired training check verifies repeatable seeds, iteration counts and
 all epoch permutations on both systems. The Windows wheel that produced
 the signed initialization must reproduce it exactly. A foreign wheel

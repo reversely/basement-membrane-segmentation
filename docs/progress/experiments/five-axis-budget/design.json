@@ -1,0 +1,49 @@
+{
+  "operator": "axis-budget",
+  "cycle": "axis-budget",
+  "branch": "allocation",
+  "proposal": "five-axis-budget",
+  "assignment": "749161307ff5af2b3f8353b2ead04a97ca575913de9c8970c68ea0496bde8951",
+  "screening": "51a9a788760b5b4e211784946d70a3186558012cce2270664589c4549111e2d5",
+  "area": "representation",
+  "primary": "mean",
+  "controls": [
+    "acquired",
+    "transpose"
+  ],
+  "grids": [
+    "original",
+    "overlap"
+  ],
+  "arms": [
+    "acquired",
+    "transpose",
+    "mean"
+  ],
+  "limits": {
+    "max_attempts": 2,
+    "max_fits": 0,
+    "max_cpu_hours": 2,
+    "max_seconds": 5400,
+    "max_gb": 2
+  },
+  "fits": 0,
+  "settings": {
+    "budgets": [
+      "0.8",
+      "1.0",
+      "1.2"
+    ],
+    "ties": "row-column",
+    "transform": "cube"
+  },
+  "source_trial": "five-axis-exchange",
+  "panel": "f84fb18513e92674caa1d447551a6a6b4e5f0ad6f39519bb9c6b338c13042677",
+  "outcome": "4899f963362e58731416b4dac2c9ec21f17346286090a241ce3d9c8895ed7463",
+  "barrier": "4ba56e95151fab3be630fc454df5d073b1049f845143ca3292d14375134a3df9",
+  "review": "89d3c7c724548d2cc7f9a0ee074adf07b9718aa2c7c6cb6807aa7d31a3a76545",
+  "authority": "1ea38c465c62454fb7c3c305d81816cb983dae16ab01765fff5046daadc7ffad",
+  "study": "overlap01",
+  "search": "all",
+  "seed_offset": 0
+}

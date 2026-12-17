@@ -1,0 +1,60 @@
+{
+  "id": "axis-budget",
+  "purpose": "At identical areas, does averaging orientations recover more marked course than either view?",
+  "seeds": [
+    "five-axis-exchange"
+  ],
+  "policy": {
+    "kind": "paired-evidence",
+    "predecessor": "model-investigations",
+    "experiments": {
+      "allocation": {
+        "trial": "five-axis-budget",
+        "operator": "axis-budget",
+        "area": "representation",
+        "title": "At identical areas, does averaging orientations recover more marked course than either view?",
+        "evidence": "orientation-result.md",
+        "primary": "mean",
+        "controls": [
+          "acquired",
+          "transpose"
+        ],
+        "settings": {
+          "budgets": [
+            "0.8",
+            "1.0",
+            "1.2"
+          ],
+          "ties": "row-column",
+          "transform": "cube"
+        },
+        "source_review": "89d3c7c724548d2cc7f9a0ee074adf07b9718aa2c7c6cb6807aa7d31a3a76545",
+        "source_decision": "1ea38c465c62454fb7c3c305d81816cb983dae16ab01765fff5046daadc7ffad",
+        "limits": {
+          "max_attempts": 2,
+          "max_fits": 0,
+          "max_cpu_hours": 2,
+          "max_seconds": 5400,
+          "max_gb": 2
+        }
+      }
+    }
+  },
+  "limits": {
+    "active_investigators": 1,
+    "active_trials": 3,
+    "turns": 6,
+    "attempts_per_review": 2,
+    "max_output_tokens": 3500,
+    "max_input_tokens": 24000,
+    "max_response_chars": 14500,
+    "turn_seconds": 240,
+    "output_tokens": 21000,
+    "input_tokens": 144000,
+    "max_seconds": 86400,
+    "searches": 2,
+    "hits_per_search": 6,
+    "dispatch_attempts": 2,
+    "additional_fits": 0
+  }
+}

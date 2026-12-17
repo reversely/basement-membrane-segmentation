@@ -1,0 +1,23 @@
+{
+  "response_digest": "0f235d82f13a5ac063d8c60b3b823a3c3db8eb3379d7d8770cd16f0f39b284a4",
+  "turn": "0f5ab33c8697b98cd3a93761a386162378fc2e21d717c0e31acc4e428a2aa4a8",
+  "usage": {
+    "input_tokens": 13082,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 418,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T22:58:31.313046+00:00",
+  "screening": "51a9a788760b5b4e211784946d70a3186558012cce2270664589c4549111e2d5",
+  "review": {
+    "action": "compare",
+    "fit": "exact",
+    "data": "available",
+    "reason": "The controlled protocol tests a distinct question. Does averaging improve within-field ranking when predicted area is identical? Separate cutoffs yielded Dice gains of 1.510 and 0.274 percentage points on original and overlap grids, alongside precision losses of 1.284 and 0.969 points. Shared-cutoff Dice fell by 0.367 and 0.910 points. Overlap gained 45,590 marks and lost 31,837 while selecting 38,135 additional pixels. These results motivate controlling area. Regional wins were only three and two respectively, and excluding T01 reversed the overlap advantage. The released measurements provide distinct, nonexhaustive budgets for all nine fields on both grids. The controlled protocol provides frozen acquired and inverse-transpose competitors, archived maps, drawing recovery and authentication checks. Admission remains subject to those checks.",
+    "prediction": "At 80%, 100% and 120% of acquired area on each grid, the mean will improve marked recall and reduce the field mean of per-chain longest missed lengths against both individual orientations jointly in at least four of five regions. Both improvements will survive every single-region exclusion under equal regional weighting.",
+    "counterexample": "Overlap T40 is the strongest challenge. Transpose alone beat the mean, while averaging lost 0.540 Dice percentage points against acquired and increased omission by 86.28 nm. Averaging may dilute useful orientation-specific rankings even when overall recall rises.",
+    "falsifier": "Reject if any of the six grid-budget combinations has fewer than four joint regional wins, or if any leave-one-region-out recall difference is nonpositive or omission difference is nonnegative against either competitor. Ties fail.",
+    "limitation": "The nine reused fields support exploratory comparison only. Failure weakens distributed ranking improvement without establishing calibration as the sole explanation. Incomplete drawings cannot establish true anatomical boundaries or anatomical precision. Independent tissue is needed for confirmation. The deployed primary, eligibility, evidence and reserved costs remain unchanged."
+  }
+}

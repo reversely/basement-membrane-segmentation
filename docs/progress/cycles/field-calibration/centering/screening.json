@@ -1,0 +1,286 @@
+{
+  "question": {
+    "name": "five-field-centering",
+    "branch": "centering",
+    "source_trial": "five-split-depth",
+    "panel": "c48f6ad2f58b724a6262a6da0f94bdf18c2e38599f6c86e3cf0352cf9ee06dd2",
+    "outcome": "7673fe15641eb3a4642fa50713bb462ce75c0367db303a73a1bc4976cc5900cb",
+    "sources": [
+      "spatial-head-cost",
+      "five-spatial-head"
+    ],
+    "plan": "a72ecacad67789a64e6becda5e33a181232df667c06eb1e64bf6e216ec6bfd5b",
+    "protocol": "894f1370c6bdb7c9961b4aecdbac92bf4ec2a1a9cc2333fc44d81388d467304e",
+    "method": "360a1c252375bb050066bbbc769f886c8c3c566e0a1a49b9f5d7e71545fc51bb",
+    "evidence": "26e2ecfccce400896a28259e6b90661c82a1d47e2f317907108377d880e06ed8",
+    "literature": {
+      "screen.json": "74839bdf0c3d213619f705240ee41f2ee7b836da73bc833791f63b7820f9a48c",
+      "README.md": "e0dab4f89e4bd2bb077b9ed436e6a6c9a416bddc421a002b820a912fb68a822c"
+    },
+    "eligible": true,
+    "fields": {
+      "T05": {
+        "group": "T01",
+        "pitch_nm": 15.6100340973353,
+        "original": {
+          "dice": 0.26903878689799393,
+          "precision": 0.19898339861966052,
+          "recall": 0.41522592364332284,
+          "painted": 61658,
+          "predicted": 128664,
+          "intersection": 25602,
+          "threshold": 2.6911966800689697,
+          "ratio": 2.0867365143209318
+        },
+        "overlap": {
+          "dice": 0.28907075704001284,
+          "precision": 0.21938702660025702,
+          "recall": 0.4236271043498005,
+          "painted": 61658,
+          "predicted": 119059,
+          "intersection": 26120,
+          "threshold": 2.5783891677856445,
+          "ratio": 1.930957864348503
+        },
+        "high": true,
+        "low": false
+      },
+      "T11": {
+        "group": "T01",
+        "pitch_nm": 5.51034327145317,
+        "original": {
+          "dice": 0.526860987178224,
+          "precision": 0.47667799977079117,
+          "recall": 0.5888534080005033,
+          "painted": 63571,
+          "predicted": 78531,
+          "intersection": 37434,
+          "threshold": 2.6911966800689697,
+          "ratio": 1.2353274291736798
+        },
+        "overlap": {
+          "dice": 0.5442383124519887,
+          "precision": 0.47921704776726926,
+          "recall": 0.6296739079139859,
+          "painted": 63571,
+          "predicted": 83530,
+          "intersection": 40029,
+          "threshold": 2.5783891677856445,
+          "ratio": 1.3139639143634676
+        },
+        "high": false,
+        "low": false
+      },
+      "T17": {
+        "group": "T01",
+        "pitch_nm": 3.37704955200024,
+        "original": {
+          "dice": 0.4770745065062475,
+          "precision": 0.4664094942979405,
+          "recall": 0.48823866896156054,
+          "painted": 45318,
+          "predicted": 47439,
+          "intersection": 22126,
+          "threshold": 2.6911966800689697,
+          "ratio": 1.046802594995366
+        },
+        "overlap": {
+          "dice": 0.4952750979552863,
+          "precision": 0.49269570913855226,
+          "recall": 0.4978816364358533,
+          "painted": 45318,
+          "predicted": 45795,
+          "intersection": 22563,
+          "threshold": 2.5783891677856445,
+          "ratio": 1.0105256189593539
+        },
+        "high": false,
+        "low": false
+      },
+      "T26": {
+        "group": "T24",
+        "pitch_nm": 3.37704955200024,
+        "original": {
+          "dice": 0.6717889586151333,
+          "precision": 0.6797271727830919,
+          "recall": 0.6640340174324729,
+          "painted": 136871,
+          "predicted": 133711,
+          "intersection": 90887,
+          "threshold": 2.718871593475342,
+          "ratio": 0.9769125673079031
+        },
+        "overlap": {
+          "dice": 0.6811091336015435,
+          "precision": 0.6975134207886293,
+          "recall": 0.6654587166017637,
+          "painted": 136871,
+          "predicted": 130581,
+          "intersection": 91082,
+          "threshold": 2.6829240322113037,
+          "ratio": 0.9540443191033893
+        },
+        "high": false,
+        "low": false
+      },
+      "T28": {
+        "group": "T28",
+        "pitch_nm": 5.51034327145317,
+        "original": {
+          "dice": 0.563773070078161,
+          "precision": 0.7863270577979994,
+          "recall": 0.4394076203828013,
+          "painted": 168338,
+          "predicted": 94069,
+          "intersection": 73969,
+          "threshold": 2.8880414962768555,
+          "ratio": 0.5588102508049282
+        },
+        "overlap": {
+          "dice": 0.5885182809493265,
+          "precision": 0.7905520488928965,
+          "recall": 0.4687295797740261,
+          "painted": 168338,
+          "predicted": 99810,
+          "intersection": 78905,
+          "threshold": 2.7120494842529297,
+          "ratio": 0.5929142558424123
+        },
+        "high": false,
+        "low": true
+      },
+      "T38": {
+        "group": "T32",
+        "pitch_nm": 5.51034327145317,
+        "original": {
+          "dice": 0.38578949111015465,
+          "precision": 0.25478208391278107,
+          "recall": 0.7941224578812497,
+          "painted": 36682,
+          "predicted": 114333,
+          "intersection": 29130,
+          "threshold": 2.6221985816955566,
+          "ratio": 3.1168693091979716
+        },
+        "overlap": {
+          "dice": 0.39024917365878464,
+          "precision": 0.2544554783733152,
+          "recall": 0.8368409574178071,
+          "painted": 36682,
+          "predicted": 120638,
+          "intersection": 30697,
+          "threshold": 2.539827346801758,
+          "ratio": 3.288751976446213
+        },
+        "high": true,
+        "low": false
+      },
+      "T39": {
+        "group": "T32",
+        "pitch_nm": 5.51034327145317,
+        "original": {
+          "dice": 0.47958225327773396,
+          "precision": 0.41366393612608876,
+          "recall": 0.5704913930250434,
+          "painted": 55943,
+          "predicted": 77152,
+          "intersection": 31915,
+          "threshold": 2.6221985816955566,
+          "ratio": 1.3791180308528324
+        },
+        "overlap": {
+          "dice": 0.4799982243661357,
+          "precision": 0.4094799293107801,
+          "recall": 0.5798580698210679,
+          "painted": 55943,
+          "predicted": 79220,
+          "intersection": 32439,
+          "threshold": 2.539827346801758,
+          "ratio": 1.4160842285898145
+        },
+        "high": false,
+        "low": false
+      },
+      "T44": {
+        "group": "T40",
+        "pitch_nm": 3.37704955200024,
+        "original": {
+          "dice": 0.5669562121751514,
+          "precision": 0.7464565600509956,
+          "recall": 0.4570495454128019,
+          "painted": 174224,
+          "predicted": 106676,
+          "intersection": 79629,
+          "threshold": 2.982198715209961,
+          "ratio": 0.6122922215079438
+        },
+        "overlap": {
+          "dice": 0.5843342896275356,
+          "precision": 0.7497056259157057,
+          "recall": 0.47873427311966205,
+          "painted": 174224,
+          "predicted": 111253,
+          "intersection": 83407,
+          "threshold": 2.8096108436584473,
+          "ratio": 0.6385629993571494
+        },
+        "high": false,
+        "low": true
+      },
+      "T46": {
+        "group": "T40",
+        "pitch_nm": 3.37704955200024,
+        "original": {
+          "dice": 0.3173098195379413,
+          "precision": 0.8723986618586262,
+          "recall": 0.19392160081895177,
+          "painted": 103547,
+          "predicted": 23017,
+          "intersection": 20080,
+          "threshold": 2.982198715209961,
+          "ratio": 0.22228553217379549
+        },
+        "overlap": {
+          "dice": 0.35082548989353496,
+          "precision": 0.8720515475779542,
+          "recall": 0.21958144610659894,
+          "painted": 103547,
+          "predicted": 26073,
+          "intersection": 22737,
+          "threshold": 2.8096108436584473,
+          "ratio": 0.2517987001071977
+        },
+        "high": false,
+        "low": true
+      }
+    },
+    "groups": {
+      "high": [
+        "T01",
+        "T32"
+      ],
+      "low": [
+        "T28",
+        "T40"
+      ]
+    },
+    "opposing_pitch": [
+      {
+        "high": "T38",
+        "low": "T28",
+        "pitch_nm": 5.51034327145317
+      }
+    ],
+    "checks": {
+      "high": true,
+      "low": true,
+      "distinct": true,
+      "opposing_pitch": true
+    },
+    "study": "overlap01",
+    "parent": "W+E",
+    "search": "all",
+    "seed_offset": 0
+  },
+  "completed": "2026-12-17T22:55:32.571808+00:00"
+}

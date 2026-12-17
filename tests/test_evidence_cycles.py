@@ -3,7 +3,8 @@ from statistics import mean
 
 import pytest
 
-from interplane import (alignment_design, boundary, denominator_study, evidence_cycle, evidence_design as design, evidence_records,
+from interplane import (alignment_design, boundary, budget_study, denominator_study, dependence_study,
+                        evidence_cycle, evidence_design as design, evidence_records,
                         field_design, interruption_design, orientation_design, route_design, selector_design)
 from nomad_harness.cycle_records import PROGRAMS, checked_result, ordered_programs
 from nomad_harness.data import GROUPS, MARKED
@@ -13,6 +14,8 @@ from nomad_harness.trial_control import PUBLIC, digest, read, source
 PLANS = [p for p,plan in ordered_programs() if plan['policy'].get('kind')==design.KIND]
 OPERATORS = {**design.OPERATORS,interruption_design.BRANCH:interruption_design.OPERATOR,
              alignment_design.BRANCH:alignment_design.OPERATOR,
+             budget_study.BRANCH:budget_study.OPERATOR,
+             dependence_study.BRANCH:dependence_study.OPERATOR,
              field_design.BRANCH:field_design.OPERATOR,
              denominator_study.BRANCH:denominator_study.OPERATOR,
              orientation_design.BRANCH:orientation_design.OPERATOR,
@@ -58,6 +61,18 @@ def test_reconstruct_condition_from_published_counts(folder):
     assert all(evidence_records.statement(q))
     seed = plan['seeds'][0]
     r = read(PUBLIC/seed/'results.json')['results']
+    if branch==budget_study.BRANCH:
+        assert q['barrier']==digest(r['predictions']) and q['authority']==spec['source_decision']
+        assert not r['prediction_met']
+        assert all(v['delta']['dice']>0>=v['shared']['dice'] for v in q['facts'].values())
+        assert all(set(v['budgets'])==set(MARKED) for v in q['facts'].values())
+        return
+    if branch==dependence_study.BRANCH:
+        assert q['counts']==r['counts']['receipt'] and r['prediction_met']
+        assert q['review']==spec['source_review']
+        assert all(q['fields'][f][b]==row['unequal'] for f,items in r['counts']['fields'].items()
+                   for b,row in items.items())
+        return
     if branch==denominator_study.BRANCH:
         assert q['barrier']==digest(r['predictions']) and q['authority']==spec['source_decision']
         assert set(q['support'])==set(MARKED)
@@ -202,6 +217,15 @@ def test_registered_decision_and_independent_release(folder):
         lines = evidence_records.measured_denominators(t,reg,r)
         assert len(t['observations']['rows'])==len(GROUPS)*len(d['grids'])
         assert packet['eligible']==r['prediction_met'] and not t['effects']
+    elif branch==budget_study.BRANCH:
+        lines = evidence_records.measured_allocation(t,reg,r)
+        assert packet['prediction_met']==all(packet['checks'].values())==r['prediction_met']
+        assert len(t['observations']['rows'])==len(d['controls'])*len(d['grids'])*len(d['settings']['budgets'])
+        assert not t['effects']
+    elif branch==dependence_study.BRANCH:
+        lines = evidence_records.measured_dependence(t,reg,r)
+        assert packet['eligible']==r['prediction_met'] and not t['effects']
+        assert len(t['observations']['rows'])==len(GROUPS)*len(d['grids'])
     elif branch==route_design.BRANCH:
         lines = evidence_records.measured_opportunity(t,reg,r)
         assert not t['effects'] and packet['eligible']==r['prediction_met']
@@ -214,3 +238,58 @@ def test_registered_decision_and_independent_release(folder):
     report = folder/branch/'interpretation.json'
     if report.is_file():
         assert read(report)['packet']==digest(packet)
+
+
+def test_failed_fit_review_stays_charged_and_does_not_grant_admission():
+    from nomad_harness.cycle import WORK
+    from nomad_harness.fusion_cycle import confirm_turn
+    folder = PROGRAMS/'route-dependence'
+    trial = read(folder/'plan.json')['policy']['experiments'][dependence_study.BRANCH]['trial']
+    local = WORK/folder.name
+    task = 'admit-'+trial
+    if not (local/'turns'/task/'2'/'response.json').exists():
+        pytest.skip('Requires the two signed local review packets')
+    state = read(local/'state.json')
+    leases = state['attempts'][task]
+    assert [x['status'] for x in leases]==['rejected','accepted']
+    review = read(folder/dependence_study.BRANCH/'assignment.json')
+    confirm_turn(state,task,review)
+    requests = []
+    for lease in leases:
+        root = local/'turns'/task/str(lease['attempt'])
+        q,answer = read(root/'request.json'),read(root/'response.json')
+        requests.append(q)
+        assert digest(q)==answer['request']==lease['request']
+        assert digest(answer['response'])==answer['response_digest']
+        assert answer['usage']==lease['usage']
+        if lease['status']=='rejected':
+            with pytest.raises(ValueError):
+                design.validate(answer['response'])
+        else:
+            assert review['review']==answer['response']
+    first,second = requests
+    assert first['schema']==second['schema']
+    assert second['instructions'].startswith(first['instructions']+'\n')
+    assert second['instructions'].endswith(evidence_cycle.ADMISSION_RULE)
+    assert state['used']['turns']==sum(map(len,state['attempts'].values()))
+
+
+def test_only_unsent_valency_reservation_can_be_resumed():
+    from nomad_harness.cycle import WORK
+    from nomad_harness import valency
+    folder = PROGRAMS/'axis-budget'
+    name = read(folder/'plan.json')['policy']['experiments'][budget_study.BRANCH]['trial']
+    follow = folder/budget_study.BRANCH/'followup'
+    if not (WORK/folder.name/'state.json').exists() or not (follow/'review.json').exists():
+        pytest.skip('Requires the attached Valency reservation ledger')
+    state = read(WORK/folder.name/'state.json')
+    events = state['events']
+    idx, = [i for i,e in enumerate(events) if e['event']=='Valency dispatch']
+    first,second = read(follow/'queries.json')
+    assert valency.unsent_reservation(events[:idx],name,first)==events[idx]['reservation']
+    assert valency.unsent_reservation(events[:idx],name,second) is None
+    assert state['used']['searches']==2
+    for q in (first,second):
+        assert valency.unsent_reservation(events,name,q) is None
+        assert [e['request'] for e in events if e.get('request')==valency.digest(q)]==[valency.digest(q)]
+        assert read(follow/(q['id']+'.json'))['query']==q

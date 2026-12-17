@@ -23,6 +23,23 @@ controls. The [eight source studies](../progress/maps/interplane-literature.md)
 support individual steps. Predicting unseen TEM morphology from unpaired
 serial data remains an open question.
 
+At 23:17 UTC the [verified calibration comparison](../progress/threads/five-verified-centering.md)
+started with no new fits. The [first decision](../progress/cycles/field-calibration/centering/assignment.json)
+asked for proof of the training projections. The harness authenticated
+[36 training pairs and 144 maps](../progress/cycles/verified-field-calibration/centering/projection-check.json)
+before requesting another decision on the unchanged protocol.
+
+Three comparisons released between 22:55 and 23:04 UTC. The
+[learned spatial filter](../progress/maps/spatial-result.md) lost to
+the frozen mean by **0.146 pp** on overlap. At identical selected area,
+[averaging orientations](../progress/maps/axis-budget-result.md) gained
+**0.385 pp recall** and reduced mean longest misses by **22.0 nm**
+on overlap. Two of five regions improved against both single views.
+The [route audit](../progress/maps/route-dependence-result.md) found
+unequal comparisons remaining in all ten region and grid cells after
+dominant groups were removed. It disclosed no winning direction.
+All three digests replayed. The deployed choice is unchanged.
+
 The [hidden-window comparison](../progress/maps/context-ranking-result.md)
 raised review yield from **5 to 20 hits in 36 slots** with the same W
 candidates, a gain of **47.50 percentage points** after balancing regions.
@@ -65,6 +82,9 @@ regional holdouts. The supervisor started [the comparison](../progress/threads/f
 at 19:15 UTC. It tests whether depth diversity improves on an equal
 number of independently trained heads at a single depth. The schedules
 measure sensitivity to optimization on the existing nine fields.
+All 100 fits and 25 calibrations finished. The 45 held predictions
+cover five schedules for each of nine fields. Both grids and all
+cutoffs stay sealed until the complete evaluation is published.
 
 The [omission inventory](../progress/threads/late-gap-inventory.md)
 replayed all 14 jobs. Every region has bounded marked misses in training

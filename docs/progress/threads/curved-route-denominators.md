@@ -92,7 +92,44 @@ In released regional order, original versus overlap unequal counts were 87/315 v
 
 The next hypothesis is that local orientation alignment improves agreement with observed drawing preferences across independent spatial groups after accounting for shared endpoints and annotation concentration. Orientation context provides a mechanism (27870613), while search complexity and interpolation geometry provide competing explanations (30629496, 18262216, 19757914). The strongest external counterevidence is the shape-dependent reversal of orientation benefits (28144224). Locally, straight directional correction produced no longest-omission gain over intensity, slightly lower recall and two abstentions in one region. One field supplied zero unequal original contests and only two on overlap. Regional opportunity therefore does not establish independent replication.
 
+### Do informative path pairs survive removal of the largest shared group in each field?
+
+2026-12-17 · 22:59 UTC · Evidence review · [Full entry](../cycles/journal.md#curved-route-dependence-screening)
+
+T01 · 87 original and 125 overlap contests.
+
+### Assess Do informative path pairs survive removal of the largest shared group in each field?
+
+2026-12-17 · 23:01 UTC · Investigator · [Full entry](../cycles/journal.md#curved-route-dependence-assignment)
+
+The controlled protocol asks a distinct, zero-fit question about spatial concentration and residual support. The authenticated census, paired alternatives, omission inventories and original chains supply the inputs for the frozen grouping operation. The released totals reconcile on both grids, including 1,383/1,240 zero-contact ties, 20/43 positive ties, 255/320 unequal contests and zero invalid contests. The paired equal-area alternatives provide the relevant competing controls. Dependence among repeated heights and shared spatial features directly motivates this audit. Directional scoring remains deferred.
+
+### Check dependence among unequal route comparisons
+
+2026-12-17 · 23:01 UTC · Registration · [Full entry](../cycles/journal.md#curved-route-dependence-registration)
+
+After removing one largest connected component from every nonempty field, each of the five regions retains at least one unequal contest on each grid.
+
+### Do informative path pairs survive removal of the largest shared group in each field?
+
+2026-12-17 · 23:03 UTC · Measured result · [Full entry](../cycles/journal.md#curved-route-dependence-result)
+
+Every region retained at least one contest on each grid. A scoring decision is still required.
+
+### Do informative path pairs survive removal of the largest shared group in each field?
+
+2026-12-17 · 23:04 UTC · Interpretation · [Full entry](../cycles/journal.md#curved-route-dependence-interpretation)
+
+The forecast held in all five regions on both grids. Removing the largest connected component per nonempty field retained 152/255 (0.5961) original-grid contests and 176/320 (0.5500) overlap-grid contests. Relative to the unpruned denominators, retention changed by −0.4039 and −0.4500, respectively. Overlap retention was 0.0461 lower. Regional residual counts were 49, 43, 13, 7 and 40 on the original grid and 80, 14, 17, 22 and 43 in corresponding regions on the overlap grid. The signed decision permits further design review only.
+
+### Check dependence among unequal route comparisons · propose
+
+2026-12-17 · 23:05 UTC · Literature review · [Full entry](../cycles/journal.md#curved-route-dependence-followup)
+
+The existing clean images and incomplete drawings support a distinct retrospective discrimination experiment in principle. Previous component removal established regional availability of contests. It left the direction of image preference unresolved. The next hypothesis is that native gradient alignment predicts which equal-area route recovers more marked drawing sites after controlling for geometry and shared drawing fragments.
+
 ## Related questions
 
 - [Can equally sized bends reach different marked misses?](curved-route-opportunity.md)
 - [Where did the paired curved paths come from?](route-provenance.md)
+- [Do informative path pairs survive removal of the largest shared group in each field?](curved-route-dependence.md)

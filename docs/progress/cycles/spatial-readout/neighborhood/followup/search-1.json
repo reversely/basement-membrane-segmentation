@@ -1,0 +1,105 @@
+{
+  "server": "valency",
+  "started": "2026-12-17T22:56:57.909649+00:00",
+  "query": {
+    "id": "search-1",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Transmission electron microscopy membrane segmentation native intensity gradients oriented edge evidence contour continuity interrupted membrane detection",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  "plan": "7e1a3a54870e46f6ef2a6bc7e919bcb5c4bcc16b3fee5de298cd16d9f1cda410",
+  "response_digest": "a9bc61c9b400da2e78aa9533cac6790238220d94455b2b12e8c9b12dacbde072",
+  "papers": [
+    {
+      "id": "24625523",
+      "title": "Robust membrane detection based on tensor voting for electron tomography.",
+      "doi": "10.1016/j.jsb.2014.02.015",
+      "source": "pubmed",
+      "base_id": "24625523",
+      "first_author": "Martinez-Sanchez, Antonio",
+      "author_count": 5,
+      "first_available": {
+        "value": "2014-03-10",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "17116405",
+      "title": "Segmentation of thin structures in electron micrographs using orientation fields.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "17116405",
+      "first_author": "Sandberg, Kristian",
+      "author_count": 2,
+      "first_available": {
+        "value": "2006-10-11",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "21616152",
+      "title": "A differential structure approach to membrane segmentation in electron tomography.",
+      "doi": "10.1016/j.jsb.2011.05.010",
+      "source": "pubmed",
+      "base_id": "21616152",
+      "first_author": "Martinez-Sanchez, Antonio",
+      "author_count": 3,
+      "first_available": {
+        "value": "2011-05-17",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "36852576",
+      "title": "Semiautomatic contour tracking method for biological object segmentation in thin-section electron microscope images with modified zero DC component-type Gabor wavelets.",
+      "doi": "10.1093/jmicro/dfad018",
+      "source": "pubmed",
+      "base_id": "36852576",
+      "first_author": "Maeda, Gen",
+      "author_count": 3,
+      "first_available": {
+        "value": "2023-10-09",
+        "precision": "day",
+        "basis": "journal_issue"
+      }
+    },
+    {
+      "id": "19169423",
+      "title": "ENHANCEMENT OF CELL BOUNDARIES IN TRANSMISSION ELECTRON MICROSCOPY IMAGES.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "19169423",
+      "first_author": "Tasdizen, Tolga",
+      "author_count": 4,
+      "first_available": {
+        "value": "2005",
+        "precision": "year",
+        "basis": "journal_issue"
+      }
+    },
+    {
+      "id": "23085430",
+      "title": "A ridge-based framework for segmentation of 3D electron microscopy datasets.",
+      "doi": "10.1016/j.jsb.2012.10.002",
+      "source": "pubmed",
+      "base_id": "23085430",
+      "first_author": "Martinez-Sanchez, Antonio",
+      "author_count": 3,
+      "first_available": {
+        "value": "2012-10-17",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    }
+  ]
+}

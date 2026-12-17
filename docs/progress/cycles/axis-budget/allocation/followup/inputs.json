@@ -1,0 +1,70 @@
+{
+  "response_digest": "62e4fcf9837a4b96d957724b04bad909177ec25d43b24008752467312ba27216",
+  "turn": "765060270cfa2d9180983d3ac5f94cd75f8ecb34671c3e41dfa8a288553c2217",
+  "usage": {
+    "input_tokens": 10327,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 311,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T23:08:25.201068+00:00",
+  "trial": "five-axis-budget",
+  "review": "d9e2b0a7030cf6c10711f7d46bdae130d0f4a8d12ca8ee938f57fa9845b29ab7",
+  "classification": {
+    "inputs": [
+      {
+        "section": "change",
+        "origin": "acquired",
+        "evidence": "clean native grayscale images"
+      },
+      {
+        "section": "change",
+        "origin": "derived",
+        "evidence": "Freeze both aligned response maps."
+      },
+      {
+        "section": "change",
+        "origin": "derived",
+        "evidence": "Estimate tangent and coherence independently from clean native grayscale images using a Gaussian structure tensor with derivative scale one pixel and integration scale three pixels."
+      },
+      {
+        "section": "control",
+        "origin": "derived",
+        "evidence": "Compare averaging, acquired, inverse-aligned transpose and 999 seeded within-field circular shifts of the orientation-choice map, retaining the original coherence mask."
+      },
+      {
+        "section": "control",
+        "origin": "derived",
+        "evidence": "Match exact pixel counts at the previous three budgets on both grids."
+      },
+      {
+        "section": "control",
+        "origin": "acquired",
+        "evidence": "Freeze drawing correspondence and omission scoring."
+      },
+      {
+        "section": "prerequisites",
+        "origin": "acquired",
+        "evidence": "Existing clean images and incomplete drawings"
+      },
+      {
+        "section": "prerequisites",
+        "origin": "acquired",
+        "evidence": "spatial calibration, ordered drawn contours"
+      },
+      {
+        "section": "prerequisites",
+        "origin": "derived",
+        "evidence": "aligned continuous orientation scores"
+      },
+      {
+        "section": "prerequisites",
+        "origin": "derived",
+        "evidence": "sufficient coherent segments in at least four regions"
+      }
+    ],
+    "reason": "The exploratory test requires existing aligned orientation scores and sufficient coherent segments derived from the supplied observations. Circular shifts rearrange an existing choice map and introduce no fabricated anatomy. Independent tissue and blinded tracing are reserved for subsequent confirmation and are not inputs to this test."
+  },
+  "decision": "eligible"
+}

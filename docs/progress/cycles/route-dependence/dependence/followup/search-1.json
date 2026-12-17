@@ -1,0 +1,105 @@
+{
+  "server": "valency",
+  "started": "2026-12-17T23:04:33.463937+00:00",
+  "query": {
+    "id": "search-1",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Can native image gradient orientation and contour continuity discriminate between geometrically matched alternative paths across gaps in biomedical image boundary annotations?",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  "plan": "4cd2f985945b42f471ad5a3310de7fb98252e06a829f15486ccf5b809c10c42f",
+  "response_digest": "7ec268775ff3972b941ccb9d2c97f272c9e42fcd87644195156361c5db5294ce",
+  "papers": [
+    {
+      "id": "18215965",
+      "title": "Deformable boundary finding in medical images by integrating gradient and region information.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "18215965",
+      "first_author": "Chakraborty, A",
+      "author_count": 3,
+      "first_available": {
+        "value": "1996",
+        "precision": "year",
+        "basis": "journal_issue"
+      }
+    },
+    {
+      "id": "21062676",
+      "title": "Boundary detection in medical images using edge following algorithm based on intensity gradient and texture gradient features.",
+      "doi": "10.1109/TBME.2010.2091129",
+      "source": "pubmed",
+      "base_id": "21062676",
+      "first_author": "Somkantha, Krit",
+      "author_count": 3,
+      "first_available": {
+        "value": "2010-11-09",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "29683430",
+      "title": "Reconnection of Interrupted Curvilinear Structures via Cortically Inspired Completion for Ophthalmologic Images.",
+      "doi": "10.1109/TBME.2017.2787025",
+      "source": "pubmed",
+      "base_id": "29683430",
+      "first_author": "Zhang, Jiong",
+      "author_count": 9,
+      "first_available": {
+        "value": "2018-05",
+        "precision": "month",
+        "basis": "journal_issue"
+      }
+    },
+    {
+      "id": "15794160",
+      "title": "Salient closed boundary extraction with ratio contour.",
+      "doi": "10.1109/TPAMI.2005.84",
+      "source": "pubmed",
+      "base_id": "15794160",
+      "first_author": "Wang, S",
+      "author_count": 4,
+      "first_available": {
+        "value": "2005-04",
+        "precision": "month",
+        "basis": "journal_issue"
+      }
+    },
+    {
+      "id": "1512.00747v1",
+      "title": "Active Learning for Delineation of Curvilinear Structures",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "1512.00747",
+      "first_author": "Agata Mosinska",
+      "author_count": 4,
+      "first_available": {
+        "value": "2015-12-02",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "1612.08036v2",
+      "title": "Active Learning and Proofreading for Delineation of Curvilinear Structures",
+      "doi": "10.1007/978-3-319-66185-8_19",
+      "source": "arxiv",
+      "base_id": "1612.08036",
+      "first_author": "Agata Mosinska",
+      "author_count": 3,
+      "first_available": {
+        "value": "2016-12-23",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    }
+  ]
+}

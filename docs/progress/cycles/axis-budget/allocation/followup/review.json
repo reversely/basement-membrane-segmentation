@@ -1,0 +1,94 @@
+{
+  "response_digest": "fd748b0ab56fd9775023468f11b0ab0b3a9960e09517826796bf1ad35851b904",
+  "turn": "52100a70f987d37818d45af7930b9cc63fb2abf395c2ab4713f88a34b8698e4a",
+  "usage": {
+    "input_tokens": 13542,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 902,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T23:07:44.024137+00:00",
+  "review": {
+    "action": "propose",
+    "screening": [
+      {
+        "id": "2611.21565v1",
+        "status": "background",
+        "reason": "Augmentation benefits depend on model and evaluation scale. Classification offers no contour evidence."
+      },
+      {
+        "id": "10.1101/814962v1",
+        "status": "excluded",
+        "reason": "Preprint duplicate of the published microscopy study."
+      },
+      {
+        "id": "32193485",
+        "status": "included",
+        "reason": "Microscopy segmentation supports geometric prediction merging as a credible control."
+      },
+      {
+        "id": "2307.08163v1",
+        "status": "excluded",
+        "reason": "Duplicate of the published calibration study."
+      },
+      {
+        "id": "42959760",
+        "status": "background",
+        "reason": "MRI training regularization distinguishes calibration from segmentation accuracy but does not test inference ranking."
+      },
+      {
+        "id": "2406.17608v2",
+        "status": "excluded",
+        "reason": "Truncated abstract concerns generative augmentation without directional continuity evidence."
+      },
+      {
+        "id": "40030457",
+        "status": "excluded",
+        "reason": "Truncated study addresses through-section anisotropy using a trained architecture."
+      },
+      {
+        "id": "1707.08935v2",
+        "status": "excluded",
+        "reason": "Volumetric affinity learning and agglomeration require a different reconstruction task."
+      },
+      {
+        "id": "2002.01036v1",
+        "status": "included",
+        "reason": "Direct 2D EM evidence that local continuity constraints can repair consequential membrane gaps."
+      },
+      {
+        "id": "23285567",
+        "status": "excluded",
+        "reason": "Requires neighboring sections and correspondence unavailable in the proposed single-image test."
+      },
+      {
+        "id": "2505.14105v3",
+        "status": "background",
+        "reason": "Reported channel asymmetry can coexist with unchanged performance. Truncated results and slice ordering limit relevance."
+      },
+      {
+        "id": "2404.18539v2",
+        "status": "included",
+        "reason": "Skeleton-based boundary evaluation motivates separating continuity from pixel recognition. Its supervised loss requires richer labels."
+      }
+    ],
+    "sources": [
+      "32193485",
+      "2002.01036v1",
+      "2404.18539v2"
+    ],
+    "finding": "Geometric merging can improve microscopy segmentation (32193485). Two boundary studies support treating gaps and topology as separate outcomes (2002.01036v1, 2404.18539v2). None establishes that local image direction identifies the better orientation response. The next hypothesis is that orientation-specific responses supported by neighboring evidence along the native image tangent can recover drawn contour gaps at fixed area.",
+    "limitation": "The strongest counterevidence is the previous original-grid 100% result against transpose. Averaging gained 2.494 recall points while mean omission increased 30.46 nm and maximum missed length increased 201.96 nm. No comparison achieved distributed joint improvement. Directional disagreement may reflect noise or unrelated texture. Neuronal membrane topology and nuclei segmentation do not establish lung anatomy or transferable effect sizes. Abstract claims remain unverified.",
+    "change": "Freeze both aligned response maps. Estimate tangent and coherence independently from clean native grayscale images using a Gaussian structure tensor with derivative scale one pixel and integration scale three pixels. Where coherence is at least 0.5, choose the orientation whose response averages higher at offsets ±2 and ±4 pixels along the tangent, excluding the center. Use its center score. Elsewhere and on ties use the arithmetic mean. Rank globally within each field with fixed tie breaking.",
+    "prediction": "At equal area, neighboring tangent evidence will shorten contiguous omissions on coherent drawn contours without sacrificing overall drawn-mark recall. The advantage should weaken when gate location is randomized.",
+    "control": "Compare averaging, acquired, inverse-aligned transpose and 999 seeded within-field circular shifts of the orientation-choice map, retaining the original coherence mask. Match exact pixel counts at the previous three budgets on both grids. Freeze drawing correspondence and omission scoring. Report coherent and weak-edge strata separately.",
+    "reject_if": "Require all six grid-budget combinations to show lower mean coherent-contour omission and nondecreasing overall recall versus each deterministic control, jointly in at least four regions per comparison. Require pooled omission improvement over averaging to exceed the 95th percentile of shifted-gate improvements in every combination and remain positive after each single-region exclusion. Reject if any requirement fails.",
+    "prerequisites": "Existing clean images and incomplete drawings support this distinct exploratory test if aligned continuous orientation scores, spatial calibration, ordered drawn contours and sufficient coherent segments in at least four regions are available. Verify these before scoring and defer if absent. Freeze all choices before inspecting results. Independent tissue and blinded anatomical tracing remain necessary for confirmation, precision and deployment changes."
+  },
+  "interpretation": "59986e4e4f0d00e6bbb8bcaf6910c76719d704f0362e996db1cef9c64b38a1f0",
+  "searches": [
+    "972780739ba8fb9fc59855983275a609caab88a907e154ab7ebc586964a8e733",
+    "2be7c3c272e512f62944b2d940e7d484d40b4867d83d04af659fd631711ef63f"
+  ]
+}

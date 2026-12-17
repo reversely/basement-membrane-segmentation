@@ -1,0 +1,273 @@
+{
+  "design": {
+    "operator": "field-centering",
+    "cycle": "verified-field-calibration",
+    "branch": "centering",
+    "assignment": "c7494af0d0333c087296be873f98230e454e1b2fb583f6f71340742eef678b3c",
+    "screening": "4f67b7765e7bd681b8d8cddc825c1d45a32901366d21b04275c1150691239b22",
+    "area": "robustness",
+    "proposal": "five-verified-centering",
+    "primary": "centered",
+    "controls": [
+      "late",
+      "opposite",
+      "midrank"
+    ],
+    "arms": [
+      "late",
+      "centered",
+      "opposite",
+      "midrank"
+    ],
+    "grids": [
+      "original",
+      "overlap"
+    ],
+    "limits": {
+      "max_attempts": 2,
+      "max_fits": 0,
+      "max_cpu_hours": 3,
+      "max_seconds": 7200,
+      "max_gb": 4
+    },
+    "fits": 0,
+    "settings": {
+      "statistic": "median",
+      "areas": [
+        0.01,
+        0.02,
+        0.04
+      ],
+      "policy": "training-dice"
+    },
+    "cache": {
+      "folds": {
+        "T01": {
+          "trial": "five-spatial-head",
+          "projection": "b114348f09a3bd0b1a2b34b5db06b7ed862fc9b70611a70ba63ec652195e3a3c",
+          "raw": {
+            "original": "70a539ce1dd2e7786119c0c4fbd54f332198d80daeb8782fb6ca9098037131a2",
+            "overlap": "583895865e1faa3203aa381ce4576682aa44015da0e4314b17cdcee09630ab58"
+          }
+        },
+        "T28": {
+          "trial": "five-spatial-head",
+          "projection": "041d7350b476b8ac13d5862494dc662f48502aa0c6501bdb22a611b4df11805b",
+          "raw": {
+            "original": "0b3dd7240c476fd923a0695f2b6f98eecd83faa1b29b0a4ad1293d859bdc70b5",
+            "overlap": "a64da7daad4bdcb1199313ea6c857eea5e054d235bf5eca98a8bb47dbaf974ea"
+          }
+        },
+        "T32": {
+          "trial": "five-spatial-head",
+          "projection": "8e508aa3b75544014954634c49b20eb8acd551712711a46b38ce9d171e3bfb46",
+          "raw": {
+            "original": "99fe93fbf2378c792bf21797ccfa5b807ea321185b7f56c27bea0c82e33c2996",
+            "overlap": "030ee5185e02a93f847d3aa61c7facfdc89e6beb938ce0e841b42cef2c2c96e4"
+          }
+        },
+        "T40": {
+          "trial": "five-spatial-head",
+          "projection": "9575e3e7d74f44510ef52ff1f16a5a0178605604a702a69322f7e41b1c82d699",
+          "raw": {
+            "original": "6d76100d07703d10c3c89a63b059f873ca67cc49fb7493ff1b2294b6c2d0ef08",
+            "overlap": "a4d397b0fd3d303c30a9f7c7afb598aa48487b6b3b095482dea0dbb2c8866db2"
+          }
+        },
+        "T24": {
+          "trial": "spatial-head-cost",
+          "projection": "8ab2a2854c6f913c619b7e2a28b482c7204cc9bf9e66a75026aaf93c8f256e60",
+          "raw": {
+            "original": "eae10e00fa674575aa27f5fce15c1d1a653e14d21291ca14ecf2befea1c9e942",
+            "overlap": "8c787af831363a203440e801e5bc52cdae3ac1c07752167654ca7b8448b12b44"
+          }
+        }
+      },
+      "sources": {
+        "spatial-head-cost": {
+          "registration": "a914adb63ac7ebcf1361f6d3e8d8d61d8aff46870d1770077e1cb5ee0c4433d0",
+          "result": "08a94b4a2a891fe36ea4252dfd6239ddc3d903cd3ab840994c6add3c05c22d96"
+        },
+        "five-spatial-head": {
+          "registration": "efbf7a89d027c2fa1b6e726497170b3550416ce44c601e326f2df0a6546723df",
+          "result": "ff7258ff42a85813d237e5b416d38ec0b198e414620ab42d099a699e3c7ba27d"
+        }
+      }
+    },
+    "source_trial": "five-split-depth",
+    "panel": "c48f6ad2f58b724a6262a6da0f94bdf18c2e38599f6c86e3cf0352cf9ee06dd2",
+    "outcome": "7673fe15641eb3a4642fa50713bb462ce75c0367db303a73a1bc4976cc5900cb",
+    "sources": [
+      "spatial-head-cost",
+      "five-spatial-head"
+    ],
+    "study": "overlap01",
+    "parent": "W+E",
+    "search": "all",
+    "seed_offset": 0
+  },
+  "inputs": {
+    "T01": {
+      "head": "4ef33c1242c955737460c217022684b4a6e09a5442abfab464fac5ba3cc58ba7",
+      "parent": "515aec73958e14251529249e15983df515ec8b96d3a47f2cc29ab8b02f1ee122",
+      "parent_threshold": 2.8186511993408203,
+      "test": [
+        "T05",
+        "T11",
+        "T17"
+      ],
+      "train": [
+        "T26",
+        "T28",
+        "T38",
+        "T39",
+        "T44",
+        "T46"
+      ],
+      "coordinate_digest": "a230c1a17f29be19b56f23f22c421ea6cb8e2f15f8c704f5abf4293e5fc7f430"
+    },
+    "T24": {
+      "head": "de292ca053282e60fa51951da4267020abba4164b27e150b75e1dc5ca0ebf45f",
+      "parent": "23f5351ae5aa55d9be1a97d963ea97ac508d134a938d21c41e87688cdc44b862",
+      "parent_threshold": 2.7727537155151367,
+      "test": [
+        "T26"
+      ],
+      "train": [
+        "T05",
+        "T11",
+        "T17",
+        "T28",
+        "T38",
+        "T39",
+        "T44",
+        "T46"
+      ],
+      "coordinate_digest": "7f64721b74544f5724c1552944d97fead8de6344d20f0a673c9b3222d892b67c"
+    },
+    "T28": {
+      "head": "655c1e2e43df6f30a1d22ab61be09d4ad6412055a2fb28057ae8d0cff383b96e",
+      "parent": "986187879a766058a2c08d36441278c8d7a9e3b5842774f4706271687854a396",
+      "parent_threshold": 3.0041637420654297,
+      "test": [
+        "T28"
+      ],
+      "train": [
+        "T05",
+        "T11",
+        "T17",
+        "T26",
+        "T38",
+        "T39",
+        "T44",
+        "T46"
+      ],
+      "coordinate_digest": "4354cd52970fa788069e8e84f7596c55c5acea8600523b56221a3e769bbdd69f"
+    },
+    "T32": {
+      "head": "7223b3034dbbd174da8ab81c314f8d16bbbb9f8fa6c301e2d0ab4a4102fa8eed",
+      "parent": "9963de771fcb4bc152d3afd07a99f1422d59555f10f9b3e315502ef6f7fb3c8b",
+      "parent_threshold": 2.8100757598876953,
+      "test": [
+        "T38",
+        "T39"
+      ],
+      "train": [
+        "T05",
+        "T11",
+        "T17",
+        "T26",
+        "T28",
+        "T44",
+        "T46"
+      ],
+      "coordinate_digest": "420ded1833f7128f67698ed886923c9fd6bfc03c3b17c0970616558beb5473c7"
+    },
+    "T40": {
+      "head": "17aa24abff0aa87e28e171416f37b0bf91a4a7b503b3eaa25ff262b7900b0f48",
+      "parent": "4083cf064822285dcedb42e8557f9d18e8267d443945125b58a693617bd567cd",
+      "parent_threshold": 2.887362480163574,
+      "test": [
+        "T44",
+        "T46"
+      ],
+      "train": [
+        "T05",
+        "T11",
+        "T17",
+        "T26",
+        "T28",
+        "T38",
+        "T39"
+      ],
+      "coordinate_digest": "6bf23d8649cbf8cd3a0044d5401ba4cccaab92f4d631cadf907472f564521286"
+    }
+  },
+  "encoder": "af2348d52df19383212be389fcd00605a898d947914f6f134fc67948102d35e2",
+  "manifest": "9f85d76db6f390284c5dc1bc4b4974f51e3a367536f10cb6c97cf147f7be2de2",
+  "protocol": "e86ca3924c999bf903738d082ccfcc0fd0ca3dc2faa9faf206e2da50f0d8a018",
+  "controller": "e1f7905487c7a60373ddd962699d7fd8b2f3544084339c8ebca26a1650f24148",
+  "sources": {
+    "transfer_trial.py": "076017fb1172f247116b9b5e7592e62bf709581079222fb0ebad987046cd8e27",
+    "course_trial.py": "7d58a779494346f23715b862950f7bd0ba9ff3bf2959a4a39ca15f96ec0571bd",
+    "course_weights.py": "e272d8e01b3310e0403b4b83f80153fe153ebcba8789df14497bb25a61e12257",
+    "example_trial.py": "c6c79777daf0f693a5e1648d452ad78be13f70b8ecefc40da7213c9c903c8bbf",
+    "factor_trial.py": "d7c5c55b89faff506f1de7aa280dd09877718041a552ae5ecfce11e6e2227c20",
+    "five_depth.py": "8d661d3f1a74aee6cd4fe2b69ddbaf528d1654d0cbc35e3796f7bb0e6d55b892",
+    "five_models.py": "282c8e0f43508bbb3821f703413888bd0385d668b61beef8de80d76e6886efe7",
+    "five_trial.py": "010d1cbdd03a3499d3f0aed47a5203ff5345e501f43fe084ece28e93dcdb90d0",
+    "fixed_board.py": "400e1351f1868dd5b20aeac30bc5dbb622be30173abee331aff3ad4a959b98bd",
+    "grid_features.py": "eb99b5a4e1a0d6af85d69e1f1c0997f9bddc70a631269406319d1239d3fd6d3f",
+    "head_models.py": "1268cdfccb8a92c7df47158bf2f7eb33363acb848bb706093a906be9a74c307d",
+    "head_trial.py": "9954876a9a0aa848527c15ccd34ba58ce566b20683e277345ee724667f0e5a5f",
+    "map_evidence.py": "1c82f00d8ac09955e850fa279094e4bca6c16e9cd6a5fea23bd77cc42b77120f",
+    "matrix_design.py": "3b4529199d309c232aa965d9b67de1d5a00c3388dc7cf5013da1baab0ed5d914",
+    "matrix_operator.py": "d9e4604d998573091ecd91f87aba651a6bcd798332f4ce576a761b0d9fe4e84c",
+    "matrix_trial.py": "9883fbe2c2aaa793fde3f4c6806273dedbe17c40064bd654bc1dc529202e3b7f",
+    "proposals.py": "bee6f6e7bf8f3db4338486eab3ff79d4457cc48c1e4a657e83600192c3328ff1",
+    "transfer_design.py": "7dc6a8f53532ee9712edeed14ef1c5f78f600fe1ab584f8fcd8a05cafbeff528",
+    "transfer_measure.py": "08ccb1386b0ae2bd4685baa34032df21fff85b7f2ccfe14fead9cafce1592efa",
+    "trial_measure.py": "92423e3f4f2960c336740b8f015ee3e9b11e55f1a2bb6a4a4034cff45f641436",
+    "loss_trial.py": "c283c51f10ae022472cdeaf8b3921a3f3d0083db10ab1192675f561b6aeb3ee1",
+    "loss_fit_worker.py": "a4714a125da65b47b212d4a931a3d4819da3392a50cb2b16b0236ab5dbc5e788",
+    "loss_inputs.py": "d263076692237967c338c6f5c1ae0ea7592b57bda0c77cf0e3a95db19c769912",
+    "loss_fitting.py": "59ca59d9c524d3645ce995523878ab320dd0aca2606c56a3bc6e9ee7093df842",
+    "geometry.py": "829b6af9c1620123015fd9f3c6f139aee267666e36782d2d85b19cad9d75259c",
+    "role_dispatch.py": "54887489310a47d9bf1665e2e444880e53b9a105270092b57b6aaa09ffddf23d",
+    "tensor_boundary.py": "c506d301b83e4d3d8e2e2bd8edf2e359ea75a8dc639f498cbd39dd96221a4b6e",
+    "loss_transport.py": "80ef00e9b4e4cd4a725e18daf39029c2aa6bc1ea157609c9b45e313551f7c9a5",
+    "role_numeric.py": "f38fe73f0b81cf1a214612c16ab402b96d7f9ce2f07d715823c4d1f63ec1379d",
+    "objective_trial.py": "bbbeb8036767565e6498194fa80f041114cd7ce72315149f1d2d7c26c3535b86",
+    "objective_design.py": "447a5c2ace1a53c67b6149276a8e395b501410af6f0803718aea371658990bed",
+    "objective_measure.py": "5e366cd15d937dfda5ea447b17b34cf38a488d1d46e99300c1f87dac30bdcbe6",
+    "objective_fitting.py": "9d682a080cc485d640fd231819f838e3c7e3761f59a6a9a58335de42ee3793cc",
+    "objective_worker.py": "f2c8c12af598108dca8d21cd249c431996231377889bec7a74633be9a6abf7f7",
+    "fixed_coding.py": "01afd9a5ca1018c836d73cadbde10c1f266c67fe9bf3afb934e0fbd929c26dc0",
+    "paired_grids.py": "77a9e9867011b23a54bc1928d6c5a1afbb7336dc54dd2d9a88807b98952017ad",
+    "loss_validation.py": "62145bf1e7b296a09b6082fada40a17842b33c23270cc9a6b7e0c096b96b9495",
+    "encoder.py": "b42f1c7c539562121bfa006b21eeafc46c5e0df6af2be2b406814e97640fc703",
+    "frontier_trial.py": "0710742e02bba5c444fbc08a64fcc13aa12a7025a221b15c56d9553a90416837",
+    "frontier_worker.py": "38aac03552a1bb88ab1c4ce9e63af69fded5e926077aee77f20a1a6a91fee08a",
+    "frontier_design.py": "2a9a836521bf9565bd54b88baef436aad17db1a7f0ad3d0fe03ac3577aa1a912",
+    "frontier_fitting.py": "c1c0e92f0c5c4b73e184a6516baf5b84b010d8c628de5039f7659ebc833e4fc0",
+    "frontier_measure.py": "ba8b4d35f159024460c9e123b4c02b7e4a4a001bd8e129baeb7623751bc23add",
+    "frontier_models.py": "3f6f3c6c990affb14d970b764ed50cfe579a0f40c92dcf1fc9084c164132ddc0",
+    "frontier_prediction.py": "62a2b336213e86e4a3adb29514cec8fe2138596f2c829092ebfe29de02279b12",
+    "frontier_weights.py": "ee4d22a7fc72ad843e990bf41bed45ec7acafb32f9948f7b9b95f3915a8dfd4c",
+    "matched_rate.py": "11cc7a12b3866b9cebdc27788aef5cfc9e728017108a78cfb730d16594952aac",
+    "metrics.py": "a75e10f447c83a379b88b7ecf8fe2d887efd5e3e1e77b012221d376aaf486553",
+    "field_trial.py": "87def61d556e45f23de862ad206df62758fa3f1945bc7581019ea394e18a6e39",
+    "field_assessment.py": "a209294c7eb1182a2b6e79c9554aab2724d34c53752b1c37f5e337efa61ac6b7",
+    "field_centering.py": "75b3188002cf8ba5f539027c2a59b21d1a331126d283912cf2c9c6fe78eb885f",
+    "field_design.py": "6f8cecd94d0d057daeb4eb6b41b11305be5af140e5b8b3da74bf689426fac1e0",
+    "spatial_assessment.py": "2939878cb0ce776f303760c86284bbef3213e3436a3c67f99573b94bfedeb089",
+    "spatial_design.py": "df36888bc113f660490832c82c39116108a4f717273e6465c62f417d700bd75e",
+    "spatial_projection.py": "01ce1331f7f31c9372aa55242f594c8ac5628dc8a681a03dbfdfad606fb3d45e",
+    "evidence_design.py": "74abe9916612778e25d3b9f5df49cfe442de824603b6efb2b729f76497bb35b5",
+    "verified_panel.py": "5b94f92cb12e2ea8bc5eada67d11ed62646bc0970933a4fc33550bd5a5135676",
+    "comparisons.py": "a44582429f9400b3429b0a021da63bcfb668107d681a87586d3ee9e1e4eefc77",
+    "data.py": "37a198085fe80e8f9161c5898b0a9cd4795f94f3ea2acaea212dfe32c2eb29e8",
+    "evidence.py": "376a3753f9fa34021419d244397d966c6b7465dc8e532417dc91045f10be83de",
+    "ledger.py": "85cb1f59430bad50c2639de31a9af1a47825c3d89f3f211d0d5bbeee4f86faca"
+  }
+}
