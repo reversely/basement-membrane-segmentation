@@ -18,6 +18,10 @@ encoder = [
 [dependency-groups]
 dev = ["pytest==8.4.2"]
 
+[tool.uv]
+# The original tensor runtime includes the installed distribution manifests.
+required-version = "==0.13.12"
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]

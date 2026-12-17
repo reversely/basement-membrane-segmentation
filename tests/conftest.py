@@ -37,12 +37,14 @@ def registered_tensor_runtime():
         installed = tensor_boundary.identity()
         assert {k: v['version'] for k, v in installed.items()} == {
             k: v['version'] for k, v in expected.items()}
+        if os.name == 'nt':
+            # Report the affected distributions directly on a native replay failure.
+            assert installed == expected, 'The registered Windows tensor manifest changed'
         if installed == expected:
             yield
         else:
             # These published submissions ran on Windows. A Linux wheel of the
             # same version has different native files and must be refused.
-            assert os.name != 'nt', 'The original Windows runtime must replay exactly'
             assert installed['torch']['manifest'] != expected['torch']['manifest']
             with pytest.raises(ValueError, match='unchanged tensor runtime'):
                 yield

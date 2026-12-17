@@ -11,6 +11,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import time
+import tomllib
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -35,6 +36,16 @@ def environment():
     return env
 
 
+def installer_version():
+    project = tomllib.loads((ROOT/'pyproject.toml').read_text(encoding='utf-8'))
+    constraint = project['tool']['uv']['required-version']
+    lines = (ROOT/'scripts/verify-installer.txt').read_text(encoding='utf-8').splitlines()
+    requirements = [l.split()[0] for l in lines if l.strip() and not l.startswith(('#',' '))]
+    if not constraint.startswith('==') or requirements!=['uv'+constraint]:
+        raise ValueError('The runtime and hosted installer must pin the same uv build')
+    return constraint[2:]
+
+
 def locked_tests():
     """This command is shared by GitHub runners and both local checkouts."""
     env = environment()
@@ -43,7 +54,10 @@ def locked_tests():
         uv = str(Path.home()/'.local/bin/uv')
     if not uv:
         raise RuntimeError('Install uv on this platform before verification')
-    subprocess.run([uv,'--version'],check=True,env=env,cwd=ROOT)
+    installed = subprocess.check_output([uv,'--version'],env=env,cwd=ROOT,encoding='utf-8').strip()
+    print(installed,flush=True)
+    if installed.split()[:2]!=['uv',installer_version()]:
+        raise RuntimeError('Install the version in scripts/verify-installer.txt before verification')
     subprocess.run([uv,'run','--locked','--python','3.13','--extra','encoder',
                     'python','scripts/check_names.py'],check=True,env=env,cwd=ROOT)
     subprocess.run([uv,'run','--locked','--python','3.13','--extra','encoder',

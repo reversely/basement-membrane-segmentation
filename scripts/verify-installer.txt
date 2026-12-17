@@ -1,0 +1,5 @@
+# The native tensor receipts include installer-generated metadata.
+# PyPI wheels for x86-64 Linux and Windows, respectively.
+uv==0.13.12 \
+    --hash=sha256:b474962e22ab0a1ee00921698763df427e944c166e27b0699c7f87db4dc80f7a \
+    --hash=sha256:6122dd1196dc2fcd236c4d13a327eeae995ec62bf3b85428c8aef7c72ccf0808

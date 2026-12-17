@@ -20,7 +20,23 @@ the same Jobs window. The command needs Git, Python 3.13 on Windows,
 Ubuntu under WSL with Python 3.12 or later, and uv on each platform.
 For a non-default Ubuntu distribution set `INTERPLANE_WSL_DISTRO` or
 pass `--distribution` with its name. Linux uv can live on the search
-path or in `~/.local/bin`.
+path or in `~/.local/bin`. Use the same uv version on both systems.
+[The project](../../pyproject.toml) requires the installer used for the
+registered tensor runtime. [The installer lock](../../scripts/verify-installer.txt)
+pins its two x86-64 wheels. In a Python environment on the executable
+search path run `python -m pip install --require-hashes --only-binary=:all: --no-deps -r scripts/verify-installer.txt`.
+The release check verifies the active version against both pins.
+
+[Verify 188](https://github.com/reversely/basement-membrane-segmentation/actions/runs/50178564660)
+exposed installer drift. Windows went from uv 0.13.17 to 0.14.0
+between hosted runs on the same runner image. An isolated Windows
+reproduction with the same project lock found the eight transitive
+tensor dependencies each lost one empty `REQUESTED` metadata entry.
+The torch manifest itself matched. Five hosted tests refused the
+changed installation. Keep the native manifest checks intact. Before
+an installer upgrade, compare the full registered distribution files
+in a clean environment and run both verification targets. A changed
+runtime requires a separate scientific registration for new work.
 
 Each system checks out the exact commit separately with its own Git
 index, line endings and dependencies. It verifies the original documents,
