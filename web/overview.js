@@ -185,6 +185,10 @@ function showImagePreviews(){
   const field=$('imageField').value;
   const fixed=imageData.fixed[field], development=imageData.development[field], trial=imageData.trials[field];
   const overlap='/research?'+new URLSearchParams({area:'context',thread:'overlap',field})+'#fields';
+  const best=imageData.best_fixed, bestField=imageData.best_fixed_images[field];
+  const canCompareBest=best&&Object.keys(imageData.best_fixed_images).length>0;
+  const bestLink='/research?'+new URLSearchParams({area:'context',thread:'overlap',field,compare:'best'})+'#fields';
+  const bestImage=bestField?'/api/trial-image?'+new URLSearchParams({trial:best.trial,field,preview:'1'}):null;
   const fixedImage=layer=>imageData.fixed_available?'/api/overlap?'+new URLSearchParams({field,layer,preview:'1'}):null;
   const developmentImage=development?'/api/image?'+new URLSearchParams({
     run:development.run,job:development.job,field,layer:'errors'
@@ -196,11 +200,31 @@ function showImagePreviews(){
     ['W+E · fixed','Dice '+percent(fixed.parent),fixedImage('original'),overlap],
     ['Overlap · fixed','Dice '+percent(fixed.changed)+' · '+changes(fixed.delta),fixedImage('overlap'),overlap],
     ['Overlap · development',development?'Dice '+percent(development.dice)+' · '+development.search+' sealed':'No image for this field',developmentImage,developmentLink],
-    ['Latest trial image',trial?[trial.trial.replaceAll('-',' '),trial.candidate,trial.grid,'Dice '+percent(trial.dice)]
-      .filter(Boolean).join(' · '):'No published image for this field',
-      trialImage?trialImage+'&preview=1':null,trialImage]
+    best?['Best fixed candidate',bestField?'Dice '+percent(bestField.dice)+' · '+changes(bestField.dice-fixed.changed):
+      'Image unavailable',bestImage,bestLink]:
+      ['Latest trial image',trial?[trial.trial.replaceAll('-',' '),trial.candidate,trial.grid,'Dice '+percent(trial.dice)]
+        .filter(Boolean).join(' · '):'No published image for this field',
+        trialImage?trialImage+'&preview=1':null,trialImage]
   ];
-  $('openOverlap').href=overlap;
+  $('openOverlap').href=canCompareBest?bestLink:overlap;
+  $('openOverlap').textContent=canCompareBest?'Compare best with archive':'Compare overlap fields';
+  const {archive}=imageData;
+  const archived=link('Archived grids '+percent(archive.parent.dice)+' → '+percent(archive.candidate.dice),overlap);
+  const summary=$('fixedSummary');
+  summary.replaceChildren();
+  if(best){
+    const label=create('div');
+    label.append(create('strong',best.title),create('small','9 previously studied images · 5 equal-weight regions'));
+    const dice=create('div',undefined,'fixed-dice');
+    dice.append(create('strong',percent(best.reference.dice)+' → '+percent(best.candidate.dice)),
+      create('small','Mean Dice · '+changes(best.delta.dice)+' vs archived overlap'));
+    const secondary=create('div');
+    secondary.append(create('small','Precision '+changes(best.delta.precision)+' · Recall '+changes(best.delta.recall)),archived);
+    summary.append(label,dice,secondary);
+  }else{
+    summary.append(archived,create('small','Mean Dice · 9 previously studied images'));
+  }
+  summary.hidden=false;
   $('imagePreviews').replaceChildren(...panels.map(([title,summary,src,href])=>{
     const panel=create('figure'), caption=create('figcaption'), image=create('img');
     const placeholder=create('span','Image unavailable','preview-empty');

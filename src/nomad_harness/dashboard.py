@@ -298,10 +298,11 @@ def overlap_image(field, layer, preview=False):
 
 
 def image_overview():
-    from .image_progress import trial_previews
+    from .image_progress import fixed_preview_fields, trial_previews
 
-    record = research()
+    record = live_trials(research())
     comparison = record['comparison']
+    best = record.get('best_fixed')
     fixed = {field: {key: value[key]['dice'] for key in ('parent','changed','delta')}
              for field,value in comparison['fields'].items()}
     available = (PROJECT/'.nomad'/comparison['run']/'objects').is_dir()
@@ -313,7 +314,8 @@ def image_overview():
             continue
         for field,metrics in job['receipt']['fields'].items():
             development[field] = dict(run=run,job=job['key'],search=job['search'],dice=metrics['dice'])
-    return dict(fixed=fixed,fixed_available=available,development=development,trials=trial_previews(PROJECT))
+    return dict(fixed=fixed,fixed_available=available,development=development,trials=trial_previews(PROJECT),
+                archive=comparison['estimate'],best_fixed=best,best_fixed_images=fixed_preview_fields(PROJECT,best))
 
 
 def overview():
@@ -375,7 +377,7 @@ def overview():
     from .desk import command_history
     return dict(runs=sorted(runs,key=lambda r:r['started']), journal=text, entries=record['entries'],
                 commands=command_history(PROJECT/'.nomad'/'desk'),trials=record['trials'],trial_topics=trial_topics,
-                areas=areas, comparison=record['comparison']['estimate'], **journey())
+                areas=areas, comparison=record['comparison']['estimate'],best_fixed=record.get('best_fixed'), **journey())
 
 
 def review_detail(study_id, key, field):
@@ -466,9 +468,12 @@ class Handler(BaseHTTPRequestHandler):
             elif request.path == '/api/overview':
                 self.respond(json.dumps(overview()).encode(), 'application/json')
             elif request.path == '/api/research':
+                from .image_progress import fixed_preview_fields
                 payload = live_trials(research())
                 available = (PROJECT/'.nomad'/payload['comparison']['run']/'objects').is_dir()
-                self.respond(json.dumps(dict(payload, images=available),allow_nan=False).encode(), 'application/json')
+                fields = fixed_preview_fields(PROJECT,payload.get('best_fixed'))
+                self.respond(json.dumps(dict(payload,images=available,best_fixed_images=fields),allow_nan=False).encode(),
+                             'application/json')
             elif request.path == '/api/overlap':
                 q = parse_qs(request.query)
                 self.respond(overlap_image(q['field'][0], q['layer'][0], preview=q.get('preview')==['1']), 'image/png')

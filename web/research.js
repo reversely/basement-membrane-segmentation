@@ -74,11 +74,20 @@ function matrix(effects){
 
 function comparison(){
   const result=data.comparison;
+  const best=data.best_fixed, bestFields=data.best_fixed_images||{};
+  const availableBest=best&&Object.keys(bestFields).length>0;
+  const compareBest=availableBest&&params.get('compare')==='best';
+  const rows=compareBest?Object.fromEntries(Object.entries(bestFields).map(([field,changed])=>{
+    const parent=result.fields[field].changed;
+    const delta=Object.fromEntries(['dice','precision','recall'].map(key=>[key,
+      Number.isFinite(parent[key])&&Number.isFinite(changed[key])?changed[key]-parent[key]:null]));
+    return [field,{parent,changed,delta}];
+  })):result.fields;
   const node=el('section',null,'resultCard');
   node.id='fields';
-  node.append(title('Compare fields'));
-  const fields=Object.keys(result.fields);
-  const ordered=[...fields].sort((a,b)=>result.fields[a].delta.dice-result.fields[b].delta.dice);
+  node.append(title(compareBest?best.title:'Compare archived grids'));
+  const fields=Object.keys(rows);
+  const ordered=[...fields].sort((a,b)=>rows[a].delta.dice-rows[b].delta.dice);
   const primary=el('select'),secondary=el('select');
   const choice=(value,label)=>{
     const option=el('option',label);
@@ -86,7 +95,7 @@ function comparison(){
     return option;
   };
   for(const field of fields){
-    const label=field+' ('+delta(result.fields[field].delta.dice)+' Dice)';
+    const label=field+' ('+delta(rows[field].delta.dice)+' Dice)';
     primary.append(choice(field,label));
   }
   primary.value=fields.includes(params.get('field'))?params.get('field'):ordered[0];
@@ -94,7 +103,7 @@ function comparison(){
   function compareOptions(selected){
     secondary.replaceChildren(choice('','No second field'));
     for(const field of fields.filter(field=>field!==primary.value)){
-      secondary.append(choice(field,field+' ('+delta(result.fields[field].delta.dice)+' Dice)'));
+      secondary.append(choice(field,field+' ('+delta(rows[field].delta.dice)+' Dice)'));
     }
     secondary.value=fields.includes(selected)&&selected!==primary.value?selected:'';
   }
@@ -107,10 +116,13 @@ function comparison(){
     wrapper.append(control);
     controls.append(wrapper);
   }
+  const other=link(compareBest?'Compare archived grids':'Compare best with archive','');
+  if(availableBest)controls.append(other);
   node.append(controls);
 
-  const layers=[['image','Original image'],['reference','Reference drawing'],['original','W+E'],
-                ['overlap','Overlapping tiles'],['changes','Pixel changes']];
+  const layers=[['image','Original image'],['reference','Reference drawing'],...(compareBest?
+    [['overlap','Archived overlap'],['best','Best fixed candidate']]:
+    [['original','W+E'],['overlap','Overlapping tiles'],['changes','Pixel changes']])];
   const table=el('table',null,'field-matrix'),head=el('thead'),body=el('tbody');
   const header=el('tr');
   for(const label of ['Field',...layers.map(([,label])=>label)]){
@@ -128,7 +140,7 @@ function comparison(){
   node.append(viewport);
 
   function renderRow(field){
-    const record=result.fields[field],d=record.delta;
+    const record=rows[field],d=record.delta;
     const group=Object.keys(result.groups).find(g=>result.groups[g].test.includes(field));
     const base='/api/overlap?field='+encodeURIComponent(field)+'&layer=';
     const row=el('tr'),summary=el('th',null,'field-score');
@@ -139,7 +151,7 @@ function comparison(){
       el('small',pct(record.parent.dice)+' → '+pct(record.changed.dice)),
       el('small','Precision '+delta(d.precision),tone(d.precision)),
       el('small','Recall '+delta(d.recall),tone(d.recall)));
-    if(data.images){
+    if(data.images&&!compareBest){
       const download=link('Download mask',base+'mask');
       download.download=result.run+'-'+field+'-overlap.png';
       summary.append(download);
@@ -147,13 +159,15 @@ function comparison(){
     row.append(summary);
     for(const [layer,label] of layers){
       const cell=el('td');
-      if(!data.images){
+      const source=layer==='best'?'/api/trial-image?'+new URLSearchParams({trial:best.trial,field}):
+        data.images?base+layer:null;
+      if(!source){
         cell.append(el('span','Image unavailable','image-missing'));
       }else{
-        const img=el('img'),a=ref('',base+layer);
+        const img=el('img'),a=ref('',source);
         a.setAttribute('aria-label','Open '+field+' '+label.toLowerCase()+' at native resolution');
         img.alt=field+' '+label.toLowerCase();
-        img.src=base+layer+'&preview=1';
+        img.src=source+'&preview=1';
         img.onerror=()=>a.replaceWith(el('span','Image unavailable','image-missing'));
         a.append(img);
         cell.append(a);
@@ -167,6 +181,15 @@ function comparison(){
     const existing=new Map([...body.rows].map(row=>[row.dataset.field,row]));
     body.replaceChildren(...[primary.value,secondary.value].filter(Boolean)
       .map(field=>existing.get(field)||renderRow(field)));
+    if(availableBest){
+      const target=new URL(location.href);
+      target.searchParams.set('field',primary.value);
+      target.searchParams.set('compareField',secondary.value);
+      if(compareBest)target.searchParams.delete('compare');
+      else target.searchParams.set('compare','best');
+      target.hash='fields';
+      other.href=target;
+    }
   }
   function select(){
     const url=new URL(location.href);
@@ -189,7 +212,7 @@ function comparison(){
   const legends=el('div',null,'comparison-legends');
   for(const [label,colors] of [
     ['Predictions',[['#25e6a9','Agreement'],['#ffa22c','Missed drawing'],['#ea558a','Outside drawing']]],
-    ['Pixel changes',[['#25e6a9','Recovered'],['#ffa22c','Lost'],['#ea558a','Added outside drawing'],['#5896ff','Removed outside drawing']]]
+    ...(!compareBest?[['Pixel changes',[['#25e6a9','Recovered'],['#ffa22c','Lost'],['#ea558a','Added outside drawing'],['#5896ff','Removed outside drawing']]]]:[])
   ]){
     const row=el('div',null,'legend');
     row.append(el('strong',label));
@@ -201,6 +224,7 @@ function comparison(){
     legends.append(row);
   }
   node.append(legends);
+  if(compareBest)return node;
   const detailsNode=details('Pixel counts by field');
   const counts=el('table'),countHeader=el('tr'),countBody=el('tbody');
   for(const name of ['Field','Recovered','Lost','Added outside drawing','Removed outside drawing']){

@@ -47,6 +47,7 @@ tr:last-child td{border:0}
 .comparison-controls{display:flex;flex-wrap:wrap;gap:10px 16px;margin:14px 0}
 .comparison-controls label{display:grid;gap:4px;font-size:13px;font-weight:600}
 .comparison-controls select{margin:0;font-weight:400;max-width:100%}
+.comparison-controls>a{align-self:end;padding:8px 0;font-size:14px}
 .field-viewport{overflow-x:auto}
 .field-matrix{min-width:705px;table-layout:fixed}
 .field-matrix th:first-child{width:130px}

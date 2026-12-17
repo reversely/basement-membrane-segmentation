@@ -64,6 +64,34 @@ def candidate_fields(design, record):
             and candidate in summary.get('metrics',{})}
 
 
+def local_candidate_fields(root, identity, fields, arm):
+    keys = {(fold,method) for _,fold,method,_,_,_ in score_rows(root,identity)}
+    return {field: metrics for field,metrics in fields.items() if (MARKED[field]['group'],arm+'-'+field) in keys}
+
+
+def fixed_preview_fields(project, best):
+    """Return field scores for the exact published arm behind the fixed headline."""
+    if not best:
+        return {}
+    try:
+        root, design, record, identity = release(project,best['trial'])
+        result = record['results']
+        if result['candidate']!=best['arm'] or result.get('reference')!='overlap-archive':
+            return {}
+        estimate = result['comparisons']['overlap-archive']['estimate']
+        if (estimate['parent']!=best['reference'] or estimate['candidate']!=best['candidate']
+                or estimate['delta']!=best['delta']):
+            return {}
+        arm, filename = candidate_format(design,record)
+        if filename!='overlap.npy':
+            return {}
+        fields = local_candidate_fields(root,identity,candidate_fields(design,record),arm)
+        return {field: {metric: row[metric] for metric in ('dice','precision','recall')}
+                for field,row in fields.items()}
+    except (OSError, ValueError, KeyError, sqlite3.Error):
+        return {}
+
+
 def trial_previews(project):
     """Select the newest published local candidate for every inspectable field."""
     previews = {}
@@ -77,11 +105,8 @@ def trial_previews(project):
             if not fields:
                 continue
             candidate, filename = candidate_format(design,record)
-            keys = {(fold,method) for _,fold,method,_,_,_ in score_rows(root,identity)}
             completed = record['completed']
-            for field,metrics in fields.items():
-                if (MARKED[field]['group'],candidate+'-'+field) not in keys:
-                    continue
+            for field,metrics in local_candidate_fields(root,identity,fields,candidate).items():
                 if field not in previews or completed > previews[field]['completed']:
                     previews[field] = dict(trial=name,candidate=candidate,completed=completed,dice=metrics['dice'],
                                            grid='overlap' if filename=='overlap.npy' else None)
