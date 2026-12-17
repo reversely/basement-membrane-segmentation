@@ -41,8 +41,7 @@ disk-reserve stop/resume. No fitted result was lost.
 - All 22 public input files downloaded and verified: clean arrays, drawings,
   dimensions, pixel calibration, counts and repeat offsets.
 - Official frozen DINOv2 ViT-S/14 source, checkpoint and runtime pins. Compact
-  float32 token caching, E/W+E fitting and restored numeric head state. No fixture
-  substitute is used for real E. [Implementation details](../progress/frozen-encoder.md).
+  float32 token caching, E/W+E fitting and restored numeric head state. [Implementation details](../progress/frozen-encoder.md).
 - Exact tied-score threshold calibration using equally weighted regions.
 - Explanatory equal-area recovery, route preference, profile reach, placement
   error, bias identity, continuity and distance records. Real route inventories

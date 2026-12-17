@@ -54,7 +54,7 @@ of the architecture, not a claim that the source log specified a Windows backend
 | Requirement | Consequence for implementation | Current gap |
 |---|---|---|
 | One segmentation objective; complementary robustness and morphological usefulness | Lead every segmentation comparison with Dice, precision and recall; preserve explanatory measurements | Real baseline and several explanatory measurements work; repeat scoring and review retrieval remain incomplete |
-| Investigate causes of errors, rather than stop after predetermined fits | Accepted evidence must generate an authorized next experiment with an actual changed candidate and matched control | Current fixture sign rule is not the scientific policy |
+| Investigate causes of errors, rather than stop after predetermined fits | Accepted evidence must generate an authorized next experiment with an actual changed candidate and matched control | Development probes run on measured regions. Automatic implementation and closure remain open |
 | A real agent implementation environment | Scoped source workspace, parent revision, allowed edits, independent build/contract checks and a configurable coding backend | Scoped API and independent build checks exist; four real backend attempts blocked, with no accepted candidate |
 | Resolve scientific judgment in the protocol, retain implementation freedom | Bind the question, controls, endpoints and interpretation before an agent writes code | Eight-family policy and agent interface remain incomplete |
 | Independent evaluation and protected data roles | Candidate processes cannot read validation drawings, other searches or evaluator state | Trusted fixed benchmark is not a secure adaptive study |

@@ -1,7 +1,7 @@
 # Frozen DINOv2 integration
 
 The real-image benchmark now supports L, W, E and W+E. E is the official
-DINOv2 ViT-S/14, not the fixture transform. The upstream inference source is
+DINOv2 ViT-S/14. The upstream inference source is
 vendored without modifications, with its Apache 2.0 license and per-file hashes
 in `third_party/dinov2/SOURCE.json`. The checkpoint URL and SHA256 are pinned in
 `config/encoder.json`. PyTorch 2.9.1 is an optional, locked dependency.

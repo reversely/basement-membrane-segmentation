@@ -45,9 +45,9 @@ follow-ups from the already released `native02` outer scores.
 |---|---|---|
 | D: directional support | Native W-no500; specific no-500 build contract | Tensor orientation, along/transverse ellipse controls, staged trigger tests |
 | B: brightness | Local/global extra native channels | Frozen half-contrast probe, paired interpretation and scheduler |
-| S: sampling | Physical input calibration | Area resampling, identity/round-trip controls, fixed-pitch refits |
+| S: sampling | Area averaging, identity and round-trip probes | Complete controlled fixed-pitch refits |
 | G: encoder grid | Fixed-origin DINO cache | 7/14-pixel origin shifts, seam/interior evidence, overlap inference |
-| N: feature count | Small fixture random expansion | Real 384-channel matched expansion and its prerequisite tests |
+| N: feature count | Alignment discriminator | Real 384-channel matched expansion and its prerequisite tests |
 | M: placement | Training-calibrated smoothing and conditional placement checks | Full Q10, controls and integrated scheduling |
 | T: tracing | Reference thinning/chains | Label-free proposal worker and tensor fallback at rejected positions |
 | V: ranking | None beyond geometry utilities | Fixed proposal pool, chain-diverse ordering, suppression, Q5/Q10/Q20 |
@@ -58,7 +58,7 @@ do not turn faintness or a review ranking into the sole research objective.
 
 ## 3. Connect supervision, budgets, replay and GUI
 
-- Keep five private search contexts and workspaces, with no foreign evidence,
+- Maintain five private search contexts and workspaces, with no foreign evidence,
   fitted state, labels, patches or released outer results entering a search.
 - Finish separate fit and inference roles. The current trusted real benchmark
   process is not the isolated adaptive worker architecture.
@@ -79,7 +79,7 @@ do not turn faintness or a review ranking into the sole research objective.
 ## Definition of done
 
 Use Phase 6 and Phase 5 §9 as the acceptance list. Required evidence includes
-two fixture histories yielding different supported follow-ups, actual changed
+two evidence histories yielding different supported follow-ups, actual changed
 candidates and matched controls, a useful negative result, order-independent
 decisions, access denial, corruption/leakage detection, interruption/recovery,
 bounded budgets, correct global release, replay and no surviving workers.
