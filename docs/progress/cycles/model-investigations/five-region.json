@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "objective": "Mean whole-field Dice across the five observed acquisition regions",
+  "benchmark": "overlap01",
+  "original": "native02",
+  "feature_source": "inner01",
+  "admit": "positive-against-both",
+  "order": "largest-minimum-gain",
+  "reference": "W+E",
+  "max_fits": 75,
+  "max_turns": 10,
+  "limits": {
+    "max_fits": 15,
+    "max_cpu_hours": 24,
+    "max_seconds": 28800,
+    "max_gb": 40,
+    "max_attempts": 2
+  }
+}

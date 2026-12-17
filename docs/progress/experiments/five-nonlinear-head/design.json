@@ -1,0 +1,29 @@
+{
+  "proposal": "five-nonlinear-head",
+  "operator": "five-region",
+  "area": "classifier",
+  "study": "overlap01",
+  "training": "native02",
+  "grid_study": "inner01",
+  "search": "all",
+  "seed_offset": 0,
+  "parent": "W+E",
+  "source_trial": "nonlinear-head",
+  "cycle": "model-investigations",
+  "assignment": "6721fa7f036f4fc44223f5c53856209b812aba31d58221ab3a424d8f5887c6fd",
+  "factor": "head",
+  "arms": [
+    "linear",
+    "identity",
+    "tanh"
+  ],
+  "primary": "tanh",
+  "control": "identity",
+  "limits": {
+    "max_fits": 15,
+    "max_cpu_hours": 24,
+    "max_seconds": 28800,
+    "max_gb": 40,
+    "max_attempts": 2
+  }
+}

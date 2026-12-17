@@ -1,0 +1,95 @@
+{
+  "area": "classifier",
+  "cycle": "model-investigations",
+  "policy": "bccb9ba607fd6641e893e7fa12bf2a4dea132a4830ecc84773e5c7df274d6353",
+  "screening": {
+    "parent": "nonlinear-head",
+    "area": "classifier",
+    "outcome": "d00983ef7346997c15604cb2a4925d38d2337b356d06ef4e806b9498e10a87c8",
+    "registration": "2396dc1647af790ae95a7374a9f696af8a7e3100f6948190b28817bbb6bf4086",
+    "candidate": "tanh",
+    "control": "identity",
+    "gains": {
+      "parent": 0.03200504278061711,
+      "identity": 0.0048790434300775565
+    },
+    "minimum_gain": 0.0048790434300775565,
+    "qualifies": true,
+    "mechanism": null
+  },
+  "previous": "836be2667aa7b2bc4643895192c7e2d047ab2f440105cf32380d3bcd06af2b92",
+  "decision": {
+    "action": "evaluate",
+    "rationale": "Tanh raised equal-region Dice from 37.28% to 40.48% against W+E (+3.201 percentage points, 8.59% relative), but only from 39.99% against identity (+0.488 points, 1.22% relative). It beat both comparators in three of four regions and six of eight fields. Against identity, precision gained 3.398 points while recall lost 1.032 points. Both region 4 fields reversed the Dice benefit. Image 8 fell from 42.53% to 38.48% against identity, with recall falling from 34.42% to 27.35%. This supports evaluating a precision-led trade-off. Unmarked tissue remains of unknown status.",
+    "alternative": "The matched linear head accounts for most of the apparent improvement over W+E. Shared fitting choices could explain that improvement without a nonlinear advantage. Against identity, route preference gained 2.126 points, recovery gained 3.700 points and profile error fell 0.0544, but faint reach lost 0.329 points and displacement increased 0.296 nm. Q10 gained only 0.00625 hits and Q5 lost 0.03125. These auxiliary outcomes do not establish broader membrane recovery.",
+    "evidence": [
+      "vs.parent.delta.dice",
+      "vs.identity.delta.dice",
+      "vs.identity.delta.precision",
+      "vs.identity.delta.recall",
+      "vs.identity.region4.dice",
+      "region4.image7.tanh.dice",
+      "region4.image8.identity.dice",
+      "region4.image8.tanh.dice"
+    ],
+    "sources": [
+      "2605.07221v1",
+      "2404.12172v2",
+      "2611.27796v1",
+      "2603.02293v3"
+    ],
+    "next_experiment": "Run the fixed exploratory five-region comparison. In each rotation fit tanh, identity and fresh W+E on four groups and validate on the remaining group, holding out each group once. Evaluate original and overlapping grids for every fitted method, calibrating each method and grid separately using training groups only. Freeze the comparison before measurement. Average fields within regions and weight all five regions equally. Report paired Dice differences in percentage points and relative terms, every field reversal, precision, recall, faint reach, route preference, recovery, missed length, displacement, profile error and retrieval. Keep the development pixel-draw repeat separate.",
+    "prediction": "Overlapping tanh will exceed archived W+E overlap in equal-region Dice and also exceed fresh W+E and identity on overlap. Original-grid results will indicate whether the advantage depends on grid choice. A persistent recall deficit would qualify any Dice gain as a trade-off.",
+    "matched_control": "Match tanh and identity on all 393 features, width 16, initialization, training pixels, batch order, AdamW updates and calibration procedure. Change only the hidden activation. Fit fresh W+E on the same training groups and matched pixels to assess whether refitting explains the archived comparison.",
+    "reject_if": "Reject the primary improvement if overlapping tanh ties or loses to archived W+E overlap. Withhold the specific nonlinear advantage if it ties or loses to either fresh W+E or identity on overlap, even if the primary comparison passes. Original-grid or auxiliary gains cannot rescue a failed overlap comparison. A repeated image 8 Dice loss against both controls accompanied by lower recall would rule out interpreting a positive mean as broadly improved recovery. Retain image 7 and any new reversals in the assessment.",
+    "query": ""
+  },
+  "evidence": {
+    "vs.parent.delta.dice": {
+      "path": "/results/comparisons/parent/metrics/dice",
+      "value": 0.03200504278061712
+    },
+    "vs.identity.delta.dice": {
+      "path": "/results/comparisons/identity/metrics/dice",
+      "value": 0.0048790434300775565
+    },
+    "vs.identity.delta.precision": {
+      "path": "/results/comparisons/identity/metrics/precision",
+      "value": 0.03398430247603339
+    },
+    "vs.identity.delta.recall": {
+      "path": "/results/comparisons/identity/metrics/recall",
+      "value": -0.010314983153063305
+    },
+    "vs.identity.region4.dice": {
+      "path": "/results/comparisons/identity/regions/T40/dice",
+      "value": -0.038653351528508684
+    },
+    "region4.image7.tanh.dice": {
+      "path": "/results/fields/T44/metrics/tanh/whole/dice",
+      "value": 0.42268515854290156
+    },
+    "region4.image8.identity.dice": {
+      "path": "/results/fields/T46/metrics/identity/whole/dice",
+      "value": 0.4252909907706259
+    },
+    "region4.image8.tanh.dice": {
+      "path": "/results/fields/T46/metrics/tanh/whole/dice",
+      "value": 0.38477686365890607
+    }
+  },
+  "turn": {
+    "started": "2026-12-17T05:20:34.850398+00:00",
+    "ended": "2026-12-17T05:20:52.324062+00:00",
+    "elapsed_seconds": 17.473689000005834,
+    "usage": {
+      "input_tokens": 13082,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 726,
+      "reasoning_output_tokens": 0
+    },
+    "request": "90b9c622e115f695bf9d772f8ed7765a9311dc8ff7d0bf589bdb431f426c78cd",
+    "response_digest": "42337130fb429c5996c794bdfe8db8c8cb16f791a23b041948d45711828a1e48"
+  }
+}

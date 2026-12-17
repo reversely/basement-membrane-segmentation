@@ -1,0 +1,95 @@
+{
+  "area": "morphology",
+  "cycle": "model-investigations",
+  "policy": "bccb9ba607fd6641e893e7fa12bf2a4dea132a4830ecc84773e5c7df274d6353",
+  "screening": {
+    "parent": "course-weighting",
+    "area": "morphology",
+    "outcome": "18f459d1aa59d53db958ebeeede648160f5b8535457cf49bdcdc93d4848d126c",
+    "registration": "976add587a9805468cfaa8857a86c2e9d2badaacc26972170a673958ea2c9f16",
+    "candidate": "course",
+    "control": "permuted",
+    "gains": {
+      "parent": 0.0042546442179646204,
+      "permuted": 0.006354744024692438
+    },
+    "minimum_gain": 0.0042546442179646204,
+    "qualifies": true,
+    "mechanism": true
+  },
+  "previous": "6702b25420f2af6942e98bb9f77c1f149618913b6c55e08f21cb65f6dd59ca10",
+  "decision": {
+    "action": "evaluate",
+    "rationale": "Equal centreline weighting raised equal-region Dice by 0.425 percentage points over W+E and 0.635 over permuted weights. Mean longest missed runs shortened by 15.38 and 23.06 nm respectively. The joint improvement supports testing geometry-specific weighting. Gains concentrate in regions 2 and 3, with small Dice losses in regions 1 and 4 against both comparators. Against W+E, recall rose 0.879 percentage points while precision fell 0.038. Region 4 image 8 is the critical counterexample. Dice fell 0.949 percentage points, precision fell 2.554 points and missed length increased 151.74 nm despite higher recall.",
+    "alternative": "Redistributing positive weights could change the operating point independently of centreline geometry. The shuffled control weakens that explanation on this draw, but fresh fitting and calibration could explain an advantage over archived W+E. Region 3 image 6 gained Dice without shortening its missed run against W+E, while image 5 shortened its run despite losing Dice. Profile error improved against W+E but worsened against permutation. These reversals limit the mechanism claim.",
+    "evidence": [
+      "vs.parent.delta.dice",
+      "vs.permuted.delta.dice",
+      "vs.parent.missed_nm",
+      "vs.permuted.missed_nm",
+      "region4.image8.parent.dice",
+      "region4.image8.course.dice",
+      "region4.image8.parent.missed_nm",
+      "region4.image8.course.missed_nm"
+    ],
+    "sources": [
+      "2404.18539v2",
+      "2404.03010v2",
+      "7103257",
+      "43083645"
+    ],
+    "next_experiment": "Run the authorized fixed exploratory five-region comparison. Fit course, permuted and fresh W+E on four groups and validate on the fifth, rotating through all five. Evaluate original and overlapping grids, calibrating each method and grid exclusively on training groups. Freeze the archived W+E overlap benchmark. Average fields within regions and weight regions equally. Preserve every paired field result, including reversals. Report original-grid results and grid interactions separately. Treat precision, recall, recovery, faint reach, route preference, review hits, displacement and shared-site profile error as auxiliary. Inspect bends and predictions outside drawings without assuming unmarked tissue is negative or forcing continuity. Keep the development repeat separate.",
+    "prediction": "Overlapping course will exceed archived W+E overlap in mean Dice and beat both fresh W+E and permuted overlap in Dice while shortening mean longest missed runs against both fresh comparators.",
+    "matched_control": "Use identical training pixels, classifier, scaling, features, tile geometry and class-weight totals across matched fits. Compare inverse occupancy per represented skeleton location with uniform W+E and seeded within-field permutation of the same positive weights.",
+    "reject_if": "A nonpositive overlap Dice delta against archived W+E fails the primary comparison. A tie or loss against either fresh overlap comparator defeats the specific weighting claim. Without shorter missed runs against both fresh comparators, withhold the proposed mechanism even if Dice improves. Recurrence of the image 8 pattern of lower Dice and precision with longer omissions would restrict interpretation to a heterogeneous average benefit. If removing region 2 image 4 eliminates the missed-length advantage, regard continuity evidence as field-dependent. Auxiliary gains cannot rescue failed Dice comparisons.",
+    "query": ""
+  },
+  "evidence": {
+    "vs.parent.delta.dice": {
+      "path": "/results/comparisons/parent/metrics/dice",
+      "value": 0.004254644217964604
+    },
+    "vs.permuted.delta.dice": {
+      "path": "/results/comparisons/permuted/metrics/dice",
+      "value": 0.0063547440246924354
+    },
+    "vs.parent.missed_nm": {
+      "path": "/results/omission_mean_nm/parent",
+      "value": -15.380774991567785
+    },
+    "vs.permuted.missed_nm": {
+      "path": "/results/omission_mean_nm/permuted",
+      "value": -23.059866376962987
+    },
+    "region4.image8.parent.dice": {
+      "path": "/results/fields/T46/metrics/parent/whole/dice",
+      "value": 0.46634392393320967
+    },
+    "region4.image8.course.dice": {
+      "path": "/results/fields/T46/metrics/course/whole/dice",
+      "value": 0.45685099567462367
+    },
+    "region4.image8.parent.missed_nm": {
+      "path": "/results/fields/T46/extra/parent",
+      "value": 485.8734913075431
+    },
+    "region4.image8.course.missed_nm": {
+      "path": "/results/fields/T46/extra/course",
+      "value": 637.6096635995787
+    }
+  },
+  "turn": {
+    "started": "2026-12-17T05:20:53.876051+00:00",
+    "ended": "2026-12-17T05:21:10.408560+00:00",
+    "elapsed_seconds": 16.53254119993653,
+    "usage": {
+      "input_tokens": 13680,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 686,
+      "reasoning_output_tokens": 0
+    },
+    "request": "9b0e41ed4fa0487c30618d9b931e7c4615c8d2efd5b30b3446588d7a784962bb",
+    "response_digest": "6e4d2a2ff674cc822a5f4f9c50400e5f8d36ed5b11f842f70133cfc309507130"
+  }
+}

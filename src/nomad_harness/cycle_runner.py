@@ -1,7 +1,7 @@
 """Controller transitions from completed decisions to matched, finite jobs."""
 import time
 
-from . import desk, repeat_trial, score_review
+from . import desk, five_policy, repeat_trial, score_review
 from .cycle import pin
 from .trial_control import PUBLIC, digest, read, slug
 
@@ -98,11 +98,12 @@ def dispatch(cycle,running):
     if room<=0:
         return
     state = cycle.state
-    for name in list(state['trials']):
+    targets = {**five_policy.pending(cycle),**state['trials']}
+    for name,expected in targets.items():
         if (name in state['errors'] or name in running or (PUBLIC/name/'results.json').exists()
                 or name in state['decisions']):
             continue
-        if state['trials'][name]!=digest(read(PUBLIC/name/'registration.json')):
+        if expected!=digest(read(PUBLIC/name/'registration.json')):
             raise ValueError('Changed pending registration for '+name)
         attempts = state['dispatches'].get(name,0)
         if attempts>=cycle.limits['dispatch_attempts']:
@@ -136,6 +137,9 @@ def advance(cycle):
             except Exception as error:
                 state['errors'][name] = str(error)[:600]
                 cycle.log('blocked transition',trial=name,reason=state['errors'][name])
+        five_policy.admit(cycle)
+        if cycle.state.get('five'):
+            five_policy.assess(cycle)
         running = active_trials()
         dispatch(cycle,running)
         ready = cycle.ready()
@@ -152,8 +156,10 @@ def advance(cycle):
                     cycle.log('review needs another attempt',trial=name,reason=str(error)[:500])
             continue
         pending = sorted(set(state['trials'])-state['errors'].keys()-state['successors'].keys())
+        pending += sorted(set(five_policy.pending(cycle))-state['errors'].keys())
         if not pending:
-            cycle.status('blocked' if state['errors'] else 'complete',errors=state['errors'],used=cycle.used)
+            blocked = {**state['errors'],**state.get('five',{}).get('errors',{})}
+            cycle.status('blocked' if blocked else 'complete',errors=blocked,used=cycle.used)
             return
         if pending!=idle:
             idle = pending

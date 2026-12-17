@@ -186,6 +186,13 @@ class Cycle:
 
 def run(name,action):
     WORK.mkdir(parents=True,exist_ok=True)
+    if action=='pause':
+        directory = WORK/slug(name)
+        if not (directory/'state.json').is_file():
+            raise ValueError('Unknown cycle')
+        (directory/'pause').touch()
+        print('Admission paused at the next controller boundary. Active comparisons can finish.')
+        return
     if action=='status':
         state = read(WORK/slug(name)/'state.json')
         print(json.dumps({k:v for k,v in state.items() if k!='events'},indent=2))
@@ -194,6 +201,17 @@ def run(name,action):
         lock_controller(lock)
         cycle = Cycle(name)
         try:
+            if action=='resume':
+                (cycle.local/'pause').unlink(missing_ok=True)
+                # Retry blocked transitions from the same signed packets. A completed
+                # answer is replayed, and outstanding token and job limits still apply.
+                for scope in (cycle.state,cycle.state.get('five',{})):
+                    for task in list(scope.get('errors',{})):
+                        if cycle.state['dispatches'].get(task,0)>=cycle.limits['dispatch_attempts']:
+                            continue
+                        reason = scope['errors'].pop(task)
+                        cycle.log('recheck blocked transition',trial=task,previous=reason)
+                action = 'run'
             cycle.status('running')
             if action=='review':
                 ready = cycle.ready()
