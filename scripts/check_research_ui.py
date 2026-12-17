@@ -314,6 +314,75 @@ def inspect(url, output):
                         assert 'Unscored' in panel.inner_text()
                         panel.scroll_into_view_if_needed()
                         snapshot('ranking-unscored')
+                if page.evaluate("thread.registration?.design?.operator==='route-census' && data.images"):
+                    panel=page.locator('#routeEvidence')
+                    panel.wait_for()
+                    if not page.evaluate('!!thread.outcome'):
+                        assert not panel.locator('canvas').count() and 'sealed' in panel.inner_text()
+                        response=page.request.get(url+'/api/route-choices',params={
+                            'trial':name,'field':'T28','grid':'overlap'})
+                        assert response.status==403
+                    else:
+                        for grid in page.evaluate('thread.registration.design.grids'):
+                            page.select_option('#routeGrid',grid)
+                            page.select_option('#routeField','T28')
+                            page.wait_for_function("""g=>{
+                              const p=document.querySelector('#routeEvidence');
+                              return p.dataset.field==='T28'&&p.dataset.grid===g;
+                            }""",arg=grid,timeout=30000)
+                            options=page.evaluate("g=>thread.outcome.results.evaluations.T28[g].competing",grid)
+                            if options:
+                                assert panel.locator('#routeChoice option').count()==options
+                                panel.locator('#routeChoice').select_option(str(options-1))
+                                page.wait_for_function("""id=>document.querySelector(
+                                  '#routeEvidence').dataset.choice===id""",arg=str(options-1),timeout=30000)
+                                assert panel.locator('#routeNext').is_disabled()
+                                assert panel.evaluate("""p=>['A','B'].every(k=>{
+                                    const canvas=p.querySelector('#route'+k);
+                                    return canvas.width>0&&canvas.height>0;
+                                })""")
+                                panel.locator('#routeDrawing').check()
+                                panel.locator('#routeInternal').uncheck()
+                            else:
+                                assert not panel.locator('canvas').count()
+                            panel.scroll_into_view_if_needed()
+                            snapshot('route-contest-'+grid)
+                if page.evaluate("thread.registration?.design?.operator==='axis-exchange' && data.images"):
+                    panel=page.locator('#orientationEvidence')
+                    if not page.evaluate('!!thread.outcome'):
+                        assert not panel.count()
+                        response=page.request.get(url+'/api/trial-image',params={
+                            'trial':name,'field':'T28','arm':'overlap-mean','policy':'shared'})
+                        assert response.status==403
+                    else:
+                        panel.scroll_into_view_if_needed()
+                        panel.get_by_label('Field',exact=True).select_option('T28')
+                        design=page.evaluate('thread.registration.design')
+                        for grid in design['grids']:
+                            panel.get_by_label('Grid',exact=True).select_option(grid)
+                            for control in design['controls']:
+                                panel.get_by_label('Compare with',exact=True).select_option(control)
+                                for policy in ('deployed','shared'):
+                                    panel.get_by_label('Cutoff',exact=True).select_option(policy)
+                                    page.wait_for_function("""([g,c,p])=>{
+                                      const panel=document.getElementById('orientationEvidence');
+                                      const r=thread.outcome.results.fields.T28;
+                                      const rows=Array.from(panel.querySelectorAll('tr')).slice(1);
+                                      const count=rows.reduce((v,tr)=>v+Number(tr.querySelector('td')
+                                        .innerText.replaceAll(',','')),0);
+                                      const expected=Object.values(r.membership[g][p].patterns)
+                                        .reduce((v,x)=>v+x.pixels,0);
+                                      return count===expected&&[c,thread.registration.design.primary].every((a,i)=>{
+                                        const img=panel.querySelectorAll('img')[i],label=g+'-'+a;
+                                        if(!img?.complete||img.naturalWidth!==512)return false;
+                                        const params=new URL(img.src).searchParams;
+                                        const value=p==='shared'?r.shared[g][a]:r.metrics[label];
+                                        return params.get('field')==='T28' && params.get('arm')===label &&
+                                          params.get('policy')===p && img.closest('figure').innerText.includes(
+                                          pct(value.whole.dice));
+                                      });
+                                    }""",arg=[grid,control,policy])
+                            snapshot('orientation-'+grid)
                 if page.evaluate("thread.registration?.design?.operator==='directional-gaps' && !!thread.outcome"):
                     panel=page.locator('#gapEvidence')
                     panel.scroll_into_view_if_needed()

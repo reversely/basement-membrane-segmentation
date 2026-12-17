@@ -548,6 +548,12 @@ function evidenceQuestion(summary){
     row.append(metric('W · marks reached',pct(scores.w.region_mean)),metric('Late · marks reached',pct(scores.late.region_mean)),
       metric('Region change',delta(effects.late.actual.region_mean),tone(effects.late.actual.region_mean)),
       metric('Hits / ceiling',scores.late.hits+' / '+ceiling));
+  }else if(result&&design?.operator==='route-census'){
+    const v=result.summary.grids.overlap;
+    row.append(metric('Overlap · matched bends',v.competing.toLocaleString()),
+      metric('Spans reached',v.reached_spans+' / '+v.spans),
+      metric('Spans distinguishing routes',v.differential_spans),
+      metric('Distinct sites',v.differential_sites));
   }else if(result&&design?.operator==='native-boundary'){
     const v=result.metrics[result.candidate];
     row.append(metric('Common sites',result.common+' / '+result.total),
@@ -609,11 +615,14 @@ function findings(){
   main.append(summary);
   if(thread.registration?.design?.operator==='censored-ranking'&&data.images)
     main.append(window.selectionEvidence(thread));
+  if(thread.registration?.design?.operator==='route-census'&&data.images)
+    main.append(window.routeEvidence(thread));
   if(thread.outcome){
     const op=thread.registration?.design?.operator;
     if(op==='native-boundary')main.append(evidenceViews.profiles(thread));
     if(op==='serial-transfer'&&data.images)main.append(evidenceViews.serial(thread));
     if(op==='directional-gaps')main.append(evidenceViews.gaps(thread));
+    if(op==='axis-exchange'&&data.images)main.append(evidenceViews.orientation(thread));
     if(op==='reference-recognition'&&data.images)main.append(evidenceViews.references(thread));
   }
   const profiles=thread.registration?.design?.operator==='directional-continuity'&&

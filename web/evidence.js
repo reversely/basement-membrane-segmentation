@@ -541,5 +541,68 @@ const evidenceViews=(()=>{
     };
     render();return root;
   }
-  return {profiles,references,serial,gaps};
+  function orientation(t){
+    const {root,tools,notice}=panel('orientationEvidence','What did the second view change?',
+      'Compare the mean with one view of exactly the same tissue. Switch to the acquired cutoff to isolate the effect of recalibration. Open an image to inspect its native pixels.');
+    const d=t.registration.design,r=t.outcome.results;
+    const labels={acquired:'Acquired',transpose:'Transposed',mean:'Two-view mean'};
+    const fields=Object.keys(r.fields).sort();
+    const field=menu(tools,'Field',fields.map(f=>[f,f]),params.get('field')||fields[0]);
+    const grid=menu(tools,'Grid',d.grids.map(g=>[g,g==='overlap'?'Overlap':'Original']),params.get('grid')||'overlap');
+    const compare=menu(tools,'Compare with',d.controls.map(a=>[a,labels[a]]),params.get('control')||d.controls[0]);
+    const policy=menu(tools,'Cutoff',[['deployed','Each view’s own'],['shared','Acquired for all']],params.get('policy')||'deployed');
+    const totals=el('div',null,'metricRow'),images=el('div',null,'profile-images'),wrap=el('div',null,'scroll');
+    const legend=key([['Agreement','#25e6a9'],['Missed drawing','#ffa22c'],['Outside drawing','#ea558a']]);
+    const note=el('p');
+    root.append(totals,images,legend,wrap,note,el('small',
+      'The rows count every native pixel once. Differences between the views measure sensitivity to exchanging axes. The reference is a drawing with variable brush width.'));
+    function render(){
+      const f=field.value,g=grid.value,c=compare.value,p=policy.value,a=d.primary;
+      const row=r.fields[f],membership=row.membership[g][p],change=membership.changes[c];
+      function reading(arm){
+        if(p==='shared')return row.shared[g][arm];
+        const label=g+'-'+arm;
+        return {whole:row.metrics[label].whole,omission_nm:row.extra[label],threshold:row.thresholds[label]};
+      }
+      const primary=reading(a),before=reading(c),dice=primary.whole.dice-before.whole.dice;
+      const missed=primary.omission_nm-before.omission_nm;
+      totals.replaceChildren(metric('Field Dice change',delta(dice),tone(dice)),
+        metric('Omission change',(missed>0?'+':'')+nm(missed),tone(-missed)),
+        metric('Marks recovered',change.recovered.toLocaleString()),metric('Marks lost',change.lost.toLocaleString()));
+      notice.textContent='';
+      images.replaceChildren();
+      for(const arm of [c,a]){
+        const v=reading(arm),summary=v.whole,fig=el('figure'),caption=el('figcaption');
+        const url='/api/trial-image?'+new URLSearchParams({trial:t.trial,field:f,arm:g+'-'+arm,policy:p});
+        const link=ref('',url),img=el('img');
+        img.alt=f+' · '+labels[arm]+' · '+grid.selectedOptions[0].text+' · '+policy.selectedOptions[0].text;
+        img.src=url+'&preview=1';
+        img.onerror=()=>link.replaceWith(el('small','This local score map could not be verified.'));
+        link.append(img);
+        caption.append(el('strong',labels[arm]+' · '+pct(summary.dice)+' Dice'),
+          el('small','Precision '+pct(summary.precision)+' · Recall '+pct(summary.recall)),
+          el('small','Longest miss '+nm(v.omission_nm)+' · Cutoff '+v.threshold.toFixed(5)));
+        fig.append(link,caption);images.append(fig);
+      }
+      const table=el('table'),head=el('tr');
+      head.append(...['Views selecting pixel','Pixels','Marked','Selected by mean','Marked and selected'].map(k=>el('th',k)));
+      table.append(head);
+      for(const [name,text] of [['both','Both'],['acquired_only','Acquired only'],['transpose_only','Transposed only'],['neither','Neither']]){
+        const x=membership.patterns[name],tr=el('tr');
+        tr.append(el('th',text),...[x.pixels,x.marked,x.mean_selected,x.mean_hits].map(v=>el('td',v.toLocaleString())));
+        table.append(tr);
+      }
+      wrap.replaceChildren(table);
+      const disagreement=membership.disagreement[a];
+      const units=v=>v.absolute===null?'unavailable':v.absolute.toFixed(4);
+      note.textContent='Mean absolute logit difference at marks missed by the mean · '+units(disagreement.missed)+
+        '. At marks it covered · '+units(disagreement.covered)+'. The mean selected '+change.added.toLocaleString()+
+        ' additional pixels and removed '+change.removed.toLocaleString()+' relative to '+labels[c].toLowerCase()+'.';
+    }
+    field.onchange=grid.onchange=compare.onchange=policy.onchange=()=>{
+      persist({field:field.value,grid:grid.value,control:compare.value,policy:policy.value},root.id);render();
+    };
+    render();return root;
+  }
+  return {profiles,references,serial,gaps,orientation};
 })();

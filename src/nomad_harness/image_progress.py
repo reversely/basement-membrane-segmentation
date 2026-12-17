@@ -15,12 +15,13 @@ from .valency import digest
 
 
 REFERENCE = 'reference-recognition'
+ORIENTATION = 'axis-exchange'
 OVERLAP_OPERATORS = ('five-region','five-combinations','fixed-loss','refinement-transfer','site-control',
-                     'objective-matrix','paired-draw','joint-readouts',REFERENCE)
+                     'objective-matrix','paired-draw','joint-readouts',REFERENCE,ORIENTATION)
 DIRECTIONAL = 'directional-continuity'
 DIRECTIONAL_GAPS = 'directional-gaps'
 FIELD_PREDICTION_OPERATORS = ('prompt-transfer','refinement','refinement-transfer','secondary-fusion',
-                              DIRECTIONAL,DIRECTIONAL_GAPS,REFERENCE)
+                              DIRECTIONAL,DIRECTIONAL_GAPS,REFERENCE,ORIENTATION)
 
 
 def read(path):
@@ -115,6 +116,17 @@ def released_case(design, record, arm=None):
     candidate = result.get('candidate','') if arm is None else arm
     if not isinstance(candidate,str) or not re.fullmatch(r'[a-z0-9-]+',candidate):
         raise ValueError('Invalid published prediction arm')
+    if design.get('operator')==ORIENTATION:
+        from interplane.orientation_design import ARMS, BRANCH, GRIDS, PRIMARY
+        if (design['branch']!=BRANCH or design['search']!='all' or design['arms']!=list(ARMS)
+                or design['grids']!=list(GRIDS) or design['primary']!=PRIMARY
+                or candidate not in {g+'-'+a for g in GRIDS for a in ARMS}
+                or result['candidate']!='overlap-'+PRIMARY or result['reference']!='overlap-archive'
+                or result['barrier']!=digest(result['predictions'])
+                or any(set(v)!=set(MARKED) for v in
+                       (result['fields'],result['evaluations'],result['predictions'],result['features']))):
+            raise PermissionError('Arm is outside the sealed orientation comparison')
+        return candidate,result
     if design.get('operator')==REFERENCE:
         if (design['branch']!='references' or design['search']!='all'
                 or candidate not in {'overlap-'+a for a in design['arms']}
@@ -141,6 +153,8 @@ def released_case(design, record, arm=None):
 def candidate_format(design, record, arm=None):
     candidate,_ = released_case(design,record,arm)
     operator, search = design.get('operator'), design.get('search')
+    if operator==ORIENTATION:
+        return candidate.split('-')[1],candidate+'.npy'
     if operator==DIRECTIONAL_GAPS:
         _,method = _gap_arms(design)[candidate]
         return method,candidate+'.npy'
@@ -169,6 +183,18 @@ def candidate_format(design, record, arm=None):
 def candidate_fields(design, record, arm=None):
     result = record['results']
     candidate,case = released_case(design,record,arm)
+    if design.get('operator')==ORIENTATION:
+        grid,method = candidate.split('-')
+        for field,summary in result['fields'].items():
+            fold = MARKED[field]['group']
+            row = result['evaluations'][field][grid]
+            cutoff = result['training'][fold]['policies'][grid][method]
+            if (row['policies'][method]!=cutoff or row['thresholds'][candidate]!=cutoff['threshold']
+                    or summary['thresholds'][candidate]!=row['thresholds'][candidate]
+                    or summary['metrics'][candidate]['whole']!=row['scores'][candidate]['whole']
+                    or summary['shared'][grid]!=row['shared']
+                    or row['shared'][method]['threshold']!=cutoff['common']):
+                raise ValueError('Changed deployed or common orientation cutoff')
     if design.get('operator')==DIRECTIONAL_GAPS:
         grid,method = _gap_arms(design)[candidate]
         metrics = {}
@@ -221,7 +247,7 @@ def fixed_preview_fields(project, best):
     try:
         root, design, record, identity = release(project,best['trial'])
         candidate,case = released_case(design,record,best['arm'])
-        if design.get('operator')==REFERENCE and candidate!=case['candidate']:
+        if design.get('operator') in (REFERENCE,ORIENTATION) and candidate!=case['candidate']:
             return {}
         if case.get('reference')!='overlap-archive':
             return {}
@@ -266,6 +292,8 @@ def trial_previews(project):
                 if field not in previews or completed > previews[field]['completed']:
                     previews[field] = dict(trial=name,candidate=candidate,completed=completed,dice=metrics['dice'],
                                            grid=grid)
+                    if design.get('operator')==ORIENTATION:
+                        previews[field]['arm']=record['results']['candidate']
                     if design.get('operator')==REFERENCE:
                         row = record['results']['fields'][field]
                         arms = {k:dict(method=k.removeprefix('overlap-'),threshold=t,
@@ -551,6 +579,26 @@ def _directional_prediction(project, root, registration, record, identity, field
 def _prediction_path(project, name, root, design, record, identity, field, label):
     candidate, filename = candidate_format(design,record,label)
     receipt,_,directory = prediction_receipt(root,design,identity,field,candidate)
+    if design['operator']==ORIENTATION:
+        grid,method = label.split('-')
+        results,fold = record['results'],MARKED[field]['group']
+        predicted = results['predictions'][field]
+        row = results['evaluations'][field][grid]
+        bank,_,_ = _receipt(root,design,identity,field,field,'extract',score_rows(root,identity,'extract'))
+        trained,_,_ = _receipt(root,design,identity,field,'orientations','calibrate',
+                               score_rows(root,identity,'calibrate'))
+        evaluated,_,_ = _receipt(root,design,identity,field,field+'-'+grid,'evaluate',
+                                 score_rows(root,identity,'evaluate'))
+        if (design['proposal']!=name or record['results']['training'][fold]!=trained['result']
+                or field in trained['result']['fields'] or bank['result']!=results['features'][field]
+                or bank['products']!=bank['result']['products'] or digest(bank['result'])!=predicted['transpose']
+                or digest(trained['result'])!=predicted['training'] or receipt['result']!=predicted
+                or evaluated['result']!=dict(barrier=results['barrier'],measurement=row)
+                or evaluated['products']['details.json.gz']!=row['assessment']['details']
+                or row['products']!=predicted['products'][grid]
+                or row['products']['arms'][method]['map']!=receipt['products'][filename]
+                or (directory/filename).is_symlink()):
+            raise ValueError('Different release, transformed features or orientation prediction')
     if design['operator']==REFERENCE:
         from .trial_measure import field_report
 
@@ -597,10 +645,12 @@ def _prediction_path(project, name, root, design, record, identity, field, label
     return score_path
 
 
-def trial_overlay(project, name, field, preview, arm=None):
+def trial_overlay(project, name, field, preview, arm=None, policy='deployed'):
     root, registration, record, identity = _release(project,name)
     design = registration['design']
     label,_ = released_case(design,record,arm)
+    if policy!='deployed' and (design['operator']!=ORIENTATION or policy!='shared'):
+        raise PermissionError('Cutoff policy outside this published comparison')
     metrics = candidate_fields(design,record,label)
     if field not in metrics:
         raise PermissionError('Field is outside the published comparison')
@@ -615,8 +665,13 @@ def trial_overlay(project, name, field, preview, arm=None):
         path = _prediction_path(project,name,root,design,record,identity,field,label)
         score = np.load(path,allow_pickle=False)
         threshold = record['results']['fields'][field]['thresholds'][label]
-        if design['operator']==REFERENCE and (score.dtype!=np.float32 or not np.isfinite(score).all()):
-            raise ValueError('Expected a finite native reference prediction')
+        if design['operator'] in (REFERENCE,ORIENTATION) and (score.dtype!=np.float32 or not np.isfinite(score).all()):
+            raise ValueError('Expected a finite native prediction')
+        if policy=='shared':
+            grid,method = label.split('-')
+            entry = record['results']['fields'][field]['shared'][grid][method]
+            threshold = entry['threshold']
+            metrics = {field:entry['whole']}
     if not re.fullmatch(r'[A-Za-z0-9_-]{1,64}',design['study']):
         raise ValueError('Invalid comparison source run')
     config = read(project/'.nomad'/design['study']/'config.json')

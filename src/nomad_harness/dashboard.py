@@ -645,6 +645,15 @@ class Handler(BaseHTTPRequestHandler):
                     raise ValueError('Choose one ranking comparison and one acquisition')
                 result = windows(PROJECT,q['trial'][0],q['field'][0])
                 self.respond(json.dumps(result,allow_nan=False).encode(),'application/json')
+            elif request.path=='/api/route-choices':
+                from interplane.route_inspector import inspect_routes
+                q = parse_qs(request.query,keep_blank_values=True,strict_parsing=True)
+                required = {'trial','field','grid'}
+                if set(q) not in (required,required|{'choice'}) or any(len(v)!=1 or not v[0] for v in q.values()):
+                    raise ValueError('Choose one census, field, grid and optional route pair')
+                choice = int(q['choice'][0]) if 'choice' in q else None
+                result = inspect_routes(PROJECT,q['trial'][0],q['field'][0],q['grid'][0],choice)
+                self.respond(json.dumps(result,allow_nan=False).encode(),'application/json')
             elif request.path=='/api/serial-face':
                 from interplane.serial_inspector import inspect_face
                 q = parse_qs(request.query,keep_blank_values=True,strict_parsing=True)
@@ -669,9 +678,12 @@ class Handler(BaseHTTPRequestHandler):
                 self.respond(json.dumps(result,allow_nan=False).encode(),'application/json')
             elif request.path == '/api/trial-image':
                 from .image_progress import trial_overlay
-                q = parse_qs(request.query)
+                q = parse_qs(request.query,keep_blank_values=True,strict_parsing=True)
+                if (not {'trial','field'}<=set(q) or set(q)-{'trial','field','arm','preview','policy'}
+                        or any(len(v)!=1 or not v[0] for v in q.values())):
+                    raise ValueError('Choose a single comparison, field, arm and cutoff policy')
                 image = trial_overlay(PROJECT,q['trial'][0],q['field'][0],q.get('preview')==['1'],
-                                      arm=q.get('arm',[None])[0])
+                                      arm=q.get('arm',[None])[0],policy=q.get('policy',['deployed'])[0])
                 self.respond(png(image), 'image/png')
             elif request.path == '/api/journey':
                 self.respond(json.dumps(journey()).encode(), 'application/json')
@@ -713,6 +725,7 @@ class Handler(BaseHTTPRequestHandler):
                          '/interplane.svg':'interplane.svg',
                          '/research': 'research.html', '/research.js': 'research.js','/evidence.js':'evidence.js',
                          '/research.css': 'research.css','/selection.js':'selection.js','/selection.css':'selection.css',
+                         '/routes.js':'routes.js','/routes.css':'routes.css',
                          '/overview.js': 'overview.js', '/overview.css': 'overview.css',
                          '/app.js': 'app.js', '/style.css': 'style.css',
                          '/instrument-sans.woff2': 'instrument-sans.woff2'}

@@ -70,11 +70,27 @@ seals 18 geometry records before the 18 corresponding coverage checks.
 It retains endpoint pairs, rejected choices and contacts in the local
 compressed records. The public results count distinct marks.
 
+After release, open [two-view recognition](http://127.0.0.1:8765/research?area=representation&thread=five-axis-exchange&field=T28&grid=overlap&control=transpose&policy=shared#orientationEvidence)
+to compare the mean against one constituent view. Switch between the
+acquired cutoff for all arms and each arm's own training cutoff. The
+four membership rows partition the native field. The images use
+`/api/trial-image` with the exact grid, arm and policy. Click a preview
+for the full-resolution overlay.
+
+In [competing routes](http://127.0.0.1:8765/research?area=representation&thread=curved-route-opportunity&field=T28&grid=overlap#routeEvidence),
+toggle the drawing, original mask, internal misses and proposed paths.
+The link retains the selected field, grid and zero-based pair number.
+`/api/route-choices` verifies the two local records, the original late
+map and the drawing before it returns a crop. Both paths use the same
+endpoints and area. Contact means a missed centerline pixel could be
+reached. It does not establish which bend should be selected.
+Both APIs deny unreleased evidence.
+
 Run the first command against the source releases. The replay commands
 require the respective study to have finished.
 
 ```powershell
-.\interplane.cmd submit test -q -rs tests/test_orientation.py tests/test_route_census.py tests/test_curved_routes.py tests/test_evidence_cycles.py
+.\interplane.cmd submit test -q -rs tests/test_orientation.py tests/test_route_census.py tests/test_curved_routes.py tests/test_evidence_cycles.py tests/test_orientation_preview.py tests/test_route_inspector.py
 .\interplane.cmd submit trial --id five-axis-exchange replay
 .\interplane.cmd submit trial --id curved-route-opportunity replay
 ```
