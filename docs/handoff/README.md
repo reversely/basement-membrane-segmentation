@@ -1,5 +1,11 @@
 # Start here
 
+[Research map](../progress/research-map.md) · [Reviewed literature](../progress/literature/README.md) · [Field results](../../artifacts/reports/overlap01/report.md)
+
+The fixed overlap comparison reached 43.59% mean Dice, up from 41.04% on
+the same groups. New training is paused for review. The Windows entry point
+is `.\nomad.cmd desk --open`. It attaches a single psmux workspace.
+
 **Start with the [research API walkthrough](../RESEARCH_API.md)** to see
 what the controller, worker and evaluator each do on a real field. A built-in
 revision produced eight isolated fits and 12 verified predictions. The

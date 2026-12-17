@@ -46,4 +46,22 @@ details{margin:16px 0;scroll-margin-top:18px}summary{font-size:20px;font-weight:
 details p{overflow-wrap:anywhere;line-height:1.75}details h3{font-size:16px;margin-top:26px}
 footer{padding:28px 0;margin:42px 0;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
 #alert{padding:16px;color:#912e18}
+#areaCards,#worklogIndex,#effectOverview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#effectOverview{align-items:center;background:#133e39;color:white;gap:24px;padding:28px}
+#effectOverview p{color:#d4e5df;margin:8px 0}#effectOverview a,#effectOverview .eyebrow,#effectOverview strong{color:var(--mint)}
+#effectOverview .big{font-size:clamp(32px,3.6vw,51px);margin:10px 0}
+.area-card{display:flex;flex-direction:column;color:var(--ink)}
+.area-card:hover{text-decoration:none;background:#f7fffb;border-color:var(--green)}
+.area-card p{font-weight:400;font-size:15px}.area-card small{margin-top:auto}
+#worklogIndex article{padding:18px}
+#worklogIndex a{display:block;margin-bottom:10px}
+#worklogIndex button{display:flex;width:100%;text-align:left;gap:8px;justify-content:space-between;align-items:center;border:none;border-radius:0;padding:10px 0;font-size:15px;border-top:1px solid var(--line)}
+#worklogIndex button:hover{color:var(--green);text-decoration:underline}
+#worklogIndex small{white-space:nowrap}
+#entryTools{scroll-margin-top:28px}#entryTools .tools{margin:14px 0}#entryTools select{margin:0;max-width:100%}
+#entryTools{padding-top:12px}.entry-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;align-items:center}
+.entry-tags a,.stage,#updates .entry-tags a{margin:0;font-size:12px;font-weight:600;background:#eaf4ee;color:var(--green);padding:3px 8px;border-radius:5px}
+.stage{background:#e8edf6;color:#305584}nav{flex-wrap:wrap}
+@media(max-width:840px){#areaCards,#effectOverview,#worklogIndex{grid-template-columns:1fr}#effectOverview{padding:20px}.top nav{gap:14px;justify-content:space-between}.top nav a{font-size:13px}}
+@media(max-width:440px){.top nav{gap:9px}.top nav a{font-size:12px}.top{min-height:66px}}
 @media(max-width:840px){.shell{padding:0 20px}.intro,.bench,.liveGrid,#updates{grid-template-columns:1fr;gap:18px}.top{flex-wrap:wrap;gap:6px;padding-top:12px}nav{order:3;width:100%;margin:0;gap:24px}nav a{padding:10px 0}.intro{padding-top:30px}.card,.liveGrid,details{padding:18px}.top small{font-size:12px}.sectionTitle{margin-top:25px}select{margin:8px 0 0 6px}h2{font-size:22px}}

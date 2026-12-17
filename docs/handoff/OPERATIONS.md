@@ -1,5 +1,47 @@
 # Operations and storage
 
+## One visible research workspace
+
+From the repository root run `.\nomad.cmd desk --open` on Windows.
+This needs Windows Terminal, psmux, and the pinned uv runtime. The launcher
+looks up psmux on both the process PATH and the current Windows user PATH.
+It derives a stable session name from the repository path and prints it.
+Reopen with `.\nomad.cmd desk` or the printed `psmux attach -t` command.
+Use Ctrl+B then W to choose a window and Ctrl+B then D to detach.
+
+| Window | What to read |
+|---|---|
+| Overview | Current activity, five-region metrics and review counts |
+| Research | Records screened and proposals by area |
+| Journal | Latest decisions in Toronto time |
+| Monitor | The dashboard process and requests for pages |
+
+The [overview](http://127.0.0.1:8765/), [research map](http://127.0.0.1:8765/research),
+[journal](http://127.0.0.1:8765/journal) and [monitor](http://127.0.0.1:8765/monitor)
+share the same loopback server. A quantitative or literature command started
+with `.\nomad.cmd` runs in a named job window. The calling shell receives its
+output and exit status. The pane closes when the command ends. Its request,
+output and exit status are under `.nomad/desk/commands/<id>/`.
+Reopening the desk does not dispatch any jobs. Use
+`.\nomad.cmd desk --refresh Monitor` after server code changes.
+`.\nomad.cmd check-ui` opens a visible Edge check and closes its own browser.
+Unix has a separate `./nomad desk` entry point. Windows psmux is the
+tested environment for this workflow.
+
+## Update research by area
+
+1. Follow the [map](../progress/research-map.md) to the affected thread.
+   Record what has already been tried and the specific missing evidence.
+2. For a literature extension, use the [Valency protocol](../progress/literature/README.md).
+   Keep the search, screening and proposal records together under the area.
+3. Edit [research-areas.json](../progress/research-areas.json) for decisions.
+   Append a dated entry in [the journal](../progress/research-journal.md).
+   The metadata line gives a bold stage, links to thread pages, and any run IDs
+   in backticks. Entries can belong to more than one thread.
+4. Run `python scripts/publish_research.py` and review the Markdown diffs.
+   Use `python scripts/publish_research.py --check` to verify synchronization.
+   These commands read the saved results. They never train a model.
+
 ## Windows runtime
 
 The numeric build uses Windows AppContainer. It creates a unique disposable
@@ -10,9 +52,7 @@ host with `.venv\Scripts\python -m pytest tests/test_isolation.py tests/test_res
 The real acquisition is required for build-contract tests. No administrator
 change to the installed Python or repository permissions is required.
 
-See [reproduction commands](../progress/windows-reproduction.md). Run
-` .\nomad.cmd monitor --open` in its own visible console. Visit the overview at
-http://127.0.0.1:8765/, the journal at /journal and the lab monitor at /monitor.
+See [reproduction commands](../progress/windows-reproduction.md).
 The [journal source](../progress/research-journal.md) is ordered oldest first.
 Append dated entries with a concrete observation, interpretation, next action
 and evidence path. The page refreshes from disk without rebuilding.
@@ -20,14 +60,14 @@ and evidence path. The page refreshes from disk without rebuilding.
 After preparing the frozen cache, ` .\nomad.cmd investigate --id lung_dev01`
 sequences trusted built-in development, mechanism analysis, alignment controls,
 resampling, smoothing, worklists, retrieval diagnostics, conditional tracing,
-confirmation and decision replay in a visible
-console. It requires the default input, weight and cache paths. Workflow status
+confirmation and decision replay in the attached workspace.
+It requires the default input, weight and cache paths. Workflow status
 is in workflow.jsonl in the run directory. This entry point does not launch any
 untrusted candidate or release outer scores. The original inner01 run invoked
 these components separately. For individual steps use the order below.
 
 The accepted-revision verification uses an existing qualifying development
-comparison. Run these commands in a visible console. The build uses the
+comparison. Run these commands from the workspace. The build uses the
 four-call agent interface with the built-in backend. Code and numeric outputs
 are stored under `.nomad/inner01/verification/T01/`. The source bindings,
 leases, costs and outcome digests are in `.nomad/inner01/research.sqlite`.

@@ -1,0 +1,80 @@
+"""Inspect real research records in one visible browser tab on desktop and phone widths."""
+import argparse
+from pathlib import Path
+import re
+import sys
+
+from playwright.sync_api import sync_playwright
+
+
+def inspect(url, output):
+    output.mkdir(parents=True, exist_ok=True)
+    with sync_playwright() as api:
+        browser = api.chromium.launch(channel='msedge' if sys.platform=='win32' else None, headless=False)
+        page = browser.new_page(viewport=dict(width=1440, height=1000))
+        errors = []
+        page.on('pageerror', lambda e: errors.append(str(e)))
+        page.set_default_timeout(12000)
+
+        def snapshot(name):
+            text = page.locator('body').inner_text()
+            if re.search(r' \? |\ufffd|\u00c3|\u00c2|\u00e2\u20ac', text):
+                raise AssertionError('Broken text in ' + name)
+            page.screenshot(path=output/(name+'.png'))
+            page.set_viewport_size(dict(width=390,height=850))
+            width = page.evaluate('document.documentElement.scrollWidth')
+            if width > 390:
+                page.screenshot(path=output/(name+'-overflow.png'))
+                errors.append(f'{name} mobile width {width}')
+            page.set_viewport_size(dict(width=1440,height=1000))
+            print(name, page.title(), flush=True)
+
+        try:
+            page.goto(url+'/')
+            page.wait_for_selector('#effectOverview .big')
+            snapshot('overview')
+            page.locator('#areaCards a').first.click()
+            page.wait_for_selector('.reading .resultCard')
+            snapshot('context')
+            if page.locator('.fieldGrid button').count():
+                page.locator('.fieldGrid button').last.click()
+                page.locator('.gallery').scroll_into_view_if_needed()
+                page.wait_for_function("Array.from(document.querySelectorAll('.gallery img')).filter(i=>i.naturalWidth>0).length===3")
+                assert page.locator('a[download]').get_attribute('href').endswith('layer=mask')
+                snapshot('masks')
+            for area in ('context', 'robustness', 'morphology'):
+                page.goto(url+'/research?area='+area+'&view=papers')
+                page.wait_for_selector('.paper')
+                page.get_by_label('Screening decision').select_option('excluded')
+                assert page.locator('.paper').count()
+                page.get_by_label('Screening decision').select_option('included')
+                snapshot(area+'-papers')
+                page.locator('#tabs').get_by_text('Proposals').click()
+                page.wait_for_selector('.paper-links a')
+                snapshot(area+'-ideas')
+                page.locator('.paper-links a').first.click()
+                page.wait_for_function('document.getElementById(location.hash.slice(1))!==null')
+            page.locator('#loopLink').click()
+            page.wait_for_selector('.flow .resultCard')
+            snapshot('loop')
+            page.goto(url+'/journal')
+            page.wait_for_selector('#worklogIndex button')
+            snapshot('journal')
+            page.locator('#worklogIndex button').first.click()
+            page.locator('#expand').click()
+            assert page.locator('details[open]:visible').count()
+            page.locator('#clear').click()
+            page.locator('#filter').fill('T17')
+            assert page.locator('details:visible').count()
+            snapshot('thread')
+            assert not errors,errors
+        finally:
+            browser.close()
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--url',default='http://127.0.0.1:8765')
+    parser.add_argument('--output',type=Path,default=Path('.nomad/desk/ui'))
+    args = parser.parse_args()
+    inspect(args.url, args.output)

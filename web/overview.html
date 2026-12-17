@@ -11,7 +11,7 @@
 <body>
 <header><div class="shell top">
   <a class="brand" href="/">N<span>◒</span>MAD</a>
-  <nav><a href="/">Overview</a><a href="/monitor">Run monitor</a><a href="/journal">Worklog</a></nav>
+  <nav><a href="/">Overview</a><a href="/research">Research map</a><a href="/monitor">Run monitor</a><a href="/journal">Worklog</a></nav>
   <small id="connection" role="status">Connecting</small>
 </div></header>
 <main class="shell">
@@ -24,7 +24,11 @@
       <a class="go" href="/monitor#challenge">Read the challenge ↗</a></div>
       <figure id="micrograph" hidden><img alt="Human lung alveolar septum with enlarged basal lamina from the challenge"><figcaption>Figure 1 &nbsp;·&nbsp; Human lung TEM &nbsp; / &nbsp; Challenge reference</figcaption></figure>
     </div>
-    <div class="sectionTitle"><h2>Current work</h2><a href="/monitor" id="currentLink">Inspect run →</a></div>
+    <div class="sectionTitle"><h2>Current finding</h2><a href="/research?area=context&amp;thread=overlap#fields">Inspect the nine images →</a></div>
+    <div id="effectOverview" class="card"></div>
+    <div class="sectionTitle"><h2>Research areas</h2><a href="/research">Explore the evidence →</a></div>
+    <div id="areaCards"></div>
+    <div class="sectionTitle"><h2>Run activity</h2><a href="/monitor" id="currentLink">Inspect run →</a></div>
     <div id="live" aria-live="polite"></div>
     <div class="sectionTitle"><h2>Research updates</h2><a href="/journal">Read all entries →</a></div>
     <div id="updates"></div>
@@ -44,9 +48,18 @@
   <section id="journal" hidden>
     <div class="eyebrow">NOMAD 1.12 &nbsp; / &nbsp; Toronto time</div>
     <h1>Research worklog</h1>
-    <p>Questions, methods, observations and decisions, from the original benchmark onward. Entries link to the live runs where available.</p>
-    <div class="tools"><input type="search" id="filter" placeholder="Find a method, field or decision" aria-label="Search the worklog">
-      <button id="expand">Expand all</button><small id="total"></small></div>
+    <p>Follow a hypothesis from its first prediction to the latest decision. Within each selection, entries run from oldest to newest.</p>
+    <div id="worklogIndex"></div>
+    <div id="entryTools">
+      <div class="tools">
+        <select id="topic" aria-label="Filter by hypothesis"><option value="">All hypotheses</option></select>
+        <select id="stage" aria-label="Filter by stage"><option value="">All stages</option></select>
+        <button id="clear">Clear filters</button>
+      </div>
+      <div class="tools"><input type="search" id="filter" placeholder="Find a method, field or decision" aria-label="Search the worklog">
+        <button id="expand">Expand all</button><small id="total"></small></div>
+      <div id="selectedTopic"></div>
+    </div>
     <div id="entries"></div>
   </section>
   <footer>Human lung TEM &nbsp;·&nbsp; ML in Microscopy Hackathon 2026 &nbsp;·&nbsp; <a href="/monitor#inspection">Image inspection</a></footer>

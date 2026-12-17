@@ -5,6 +5,18 @@ micrographs follows the marked basal lamina, including faint stretches and
 bends. Dice, precision and recall measure agreement with the drawings. Other
 checks ask which stretches were missed and whether review positions are useful.
 
+**Current result** · Overlapping encoder tiles raised equal-region Dice from
+**41.04% to 43.59%** on the nine original images. The gain was 2.55 percentage
+points or 6.20% relative. Four of five regions improved. T24 lost 1.01 points.
+This is an exploratory comparison on previously studied tissue. An external
+ranking and the adaptive procedure's final score are both unknown.
+
+Start with the [research map](docs/progress/research-map.md) to follow a
+question, inspect the [field results](artifacts/reports/overlap01/report.md)
+or review the [Valency evidence](docs/progress/literature/README.md).
+The proposed combination study is paused. No new fits were started during
+the literature review.
+
 ## What can the research API do today?
 
 **A built-in implementation can take an authorized experiment from a code
@@ -36,12 +48,14 @@ from scientific findings. [Next work](docs/handoff/NEXT.md) lists open requireme
 
 | Comparison | Measured result | Interpretation |
 |---|---|---|
-| Fixed benchmark across five held-out regions | W+E achieved 41.04% mean Dice | Strongest fixed method measured here |
-| Overlapping tiles with T28 excluded | W+E rose from 37.28% to 39.35% mean Dice across four validation regions | A development gain of 2.07 points. Preference for marked routes near seams declined |
-| Locked adaptive procedure | No released score | Exceeding the fixed benchmark remains unproven |
+| Original benchmark on five held-out groups | W+E achieved 41.04% mean Dice | Strongest of the original four methods |
+| Overlap with T28 excluded | 37.28% to 39.35% on draw one, 37.05% to 39.39% on draw two | Same four validation regions. Preference for marked routes near seams declined |
+| Fixed overlap comparison on all five groups | 41.04% to 43.59% | Same frozen heads. Precision rose 4.58 points and recall rose 0.57 points |
+| Locked adaptive procedure | No released score | Five search decisions remain outstanding |
 
 W uses local image statistics. E uses the frozen DINOv2 encoder. W+E combines
-them. The two percentages in the first two rows have different evaluation sets.
+them. The original benchmark and fixed overlap use the same folds. Development
+comparisons with T28 excluded use fewer images and different training sets.
 
 ## Run and inspect the project
 
@@ -53,16 +67,18 @@ records the questions, results and counterexamples in order.
 40 fixed second-draw fits, 48 brightness fits and 230 review lists with
 target-level traces. The eight verification fits repeat an existing comparison.
 
-After input and feature preparation, run the monitor and the built-in
-investigation in separate visible consoles. Use a new ID for new computation.
+On Windows, open the headed psmux workspace with one command. The same
+command reconnects to the repository session. The dashboard also works
+with just the committed evidence. Full image layers require local inputs.
 
 ```powershell
-.\nomad.cmd monitor --open
-.\nomad.cmd investigate --id lung_dev01
+.\nomad.cmd desk --open
 ```
 
 The [overview](http://127.0.0.1:8765/) shows progress and recent findings.
-The [worklog](http://127.0.0.1:8765/journal) supports search and deep links.
+The [research map](http://127.0.0.1:8765/research) connects measured outcomes,
+screened papers, counterexamples and proposed tests. The
+[worklog](http://127.0.0.1:8765/journal) filters by thread and stage.
 The [monitor](http://127.0.0.1:8765/monitor) opens the challenge, paired outcomes,
 image overlays and ranked review locations. A fresh clone has the written
 evidence. Regenerate the score maps for interactive image inspection.

@@ -2,6 +2,9 @@
 set -eu
 cd "$(dirname "$0")"
 export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
+if [ "${1:-}" = "desk" ] || [ "${1:-}" = "monitor" ]; then
+    exec uv run --locked --no-dev --python 3.13 python -m nomad_harness.launch "$@"
+fi
 if [ "${1:-}" = "prepare-encoder" ]; then
     shift
     exec uv run --locked --no-dev --extra encoder --python 3.13 python scripts/prepare_encoder.py "$@"

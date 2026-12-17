@@ -15,59 +15,131 @@ const inspect = id => '/monitor?run='+encodeURIComponent(id);
 const mean = values => values.reduce((a,b)=>a+b,0)/values.length;
 const percent = x => x == null ? 'Unavailable' : (100*x).toFixed(2)+'%';
 const clock = timestamp => new Date(timestamp*1000).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'});
-let previousJournal='', entries=[], archive;
+let previousJournal='', entries=[], archive, topics={};
 $('overview').hidden=journal;
 $('journal').hidden=!journal;
 document.querySelector('nav a[href="'+location.pathname+'"]').setAttribute('aria-current','page');
 if(journal) document.title='Research worklog · NOMAD 1.12';
 
-function readJournal(text,ids){
-  const signature=JSON.stringify([text,ids]);
+function changes(value,suffix=' pp'){
+  return value==null?'Unavailable':(value>0?'+':'')+(100*value).toFixed(2)+suffix;
+}
+function topicURL(t){
+  return '/research?'+new URLSearchParams({area:t.area,thread:t.id});
+}
+function tags(item){
+  const box=create('div',undefined,'entry-tags');
+  box.append(create('span',item.stage,'stage'));
+  for(const id of item.threads){
+    const t=topics[id];
+    box.append(link(t.title,topicURL(t)));
+  }
+  return box;
+}
+function option(id,label){
+  const o=create('option',label);
+  o.value=id;
+  return o;
+}
+function readJournal(data){
+  const {areas,comparison}=data;
+  const ids=data.runs.map(r=>r.id);
+  const signature=JSON.stringify([data.entries,ids,areas,comparison]);
   if(signature===previousJournal)return;
   previousJournal=signature;
-  entries=text.replaceAll('\r','').split(/^## /m).slice(1).map(entry=>{
-    const [heading,...blocks]=entry.trim().split(/\n\n+/);
-    const [date,title]=heading.split(' | ');
-    return {date,title,blocks,slug:title.toLowerCase().replace(/[^a-z0-9]+/g,'-')};
-  });
+  entries=data.entries;
+  topics=Object.fromEntries(areas.flatMap(a=>a.threads.map(t=>[t.id,{...t,area:a.id}])));
   if(!journal){
+    const headline=create('div');
+    headline.append(create('div','Overlapping tiles · Fixed comparison','eyebrow'),
+      create('div',percent(comparison.parent.dice)+' → '+percent(comparison.candidate.dice),'big'),
+      create('strong',changes(comparison.delta.dice)+' Dice   ·   '+changes(comparison.relative,'%')+' relative'));
+    const description=create('div');
+    description.append(create('h3',comparison.wins+' of '+Object.keys(comparison.regions).length+' regions improved'),
+      create('p','Precision '+changes(comparison.delta.precision)+'   ·   Recall '+changes(comparison.delta.recall)),
+      create('p','Same W+E models, training-only calibration and previously studied fields. The adaptive comparison remains sealed.'),
+      link('See the controls and counterexamples →',topicURL(topics.overlap)));
+    $('effectOverview').replaceChildren(headline,description);
+    $('areaCards').replaceChildren(...areas.map(a=>{
+      const card=link('',topicURL(topics[a.lead]));
+      card.className='card area-card';
+      card.append(create('h3',a.title+' ↗'),create('p',a.question),
+        create('small',a.threads.length+' threads'+(a.included===null?'':' · '+a.included+' abstracts · '+a.proposals+' proposals')));
+      return card;
+    }));
     $('updates').replaceChildren(...entries.slice(-3).map(item=>{
       const card=create('article',undefined,'card');
       card.append(create('small',item.date),create('h3',item.title),create('p',item.blocks[0]),
-                  link('Read the evidence →','/journal#'+item.slug));
+                  link('Read the evidence →','/journal#'+item.slug),tags(item));
       return card;
     }));
   }else{
     const opened=new Set([...document.querySelectorAll('details[open]')].map(d=>d.id));
+    const chosen=$('topic').value||new URLSearchParams(location.search).get('thread');
+    const stage=$('stage').value;
+    $('topic').replaceChildren(option('','All hypotheses'));
+    $('worklogIndex').replaceChildren(...areas.map(a=>{
+      const section=create('article',undefined,'card');
+      const group=create('optgroup');
+      group.label=a.title;
+      section.append(link(a.title+' ↗','/research?area='+a.id));
+      for(const thread of a.threads){
+        const b=create('button');
+        b.append(create('span',thread.title),create('small',thread.entries.length+' · '+thread.status));
+        b.onclick=()=>{ $('topic').value=thread.id; $('stage').value=''; $('filter').value=''; choose(); };
+        group.append(option(thread.id,thread.title));
+        section.append(b);
+      }
+      $('topic').append(group);
+      return section;
+    }));
+    $('stage').replaceChildren(option('','All stages'),...[...new Set(entries.map(e=>e.stage))].sort().map(s=>option(s,s)));
+    if(chosen in topics)$('topic').value=chosen;
+    $('stage').value=stage;
     $('entries').replaceChildren(...entries.map(item=>{
       const panel=create('details'),summary=create('summary');
       panel.id=item.slug;
-      summary.append(create('small',item.date),item.title);
-      panel.append(summary);
+      summary.append(create('small',item.date+' · '+item.stage+' · '+item.threads.map(t=>topics[t].title).join(' / ')),item.title);
+      panel.append(summary,tags(item));
       for(const block of item.blocks){
         const title=block.startsWith('### ');
         panel.append(create(title?'h3':'p',title?block.slice(4):block));
       }
-      for(const id of ids){
-        if(item.blocks.join(' ').split(/[^a-zA-Z0-9_-]+/).includes(id))panel.append(link('Inspect '+id+' →',inspect(id)));
-      }
+      for(const id of item.runs)if(ids.includes(id))panel.append(link('Inspect '+id+' →',inspect(id)));
       panel.open=opened.has(panel.id)||location.hash==='#'+panel.id;
       return panel;
     }));
     filter();
-    document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    else if(chosen)$('entryTools').scrollIntoView();
   }
+}
+function choose(){
+  const url=new URL(location.href);
+  url.hash='';
+  if($('topic').value)url.searchParams.set('thread',$('topic').value);
+  else url.searchParams.delete('thread');
+  history.replaceState({},'',url);
+  filter();
+  $('entryTools').scrollIntoView({behavior:'smooth'});
 }
 function filter(){
   const query=$('filter').value.toLowerCase().trim();
+  const topic=topics[$('topic').value], stage=$('stage').value;
+  $('selectedTopic').replaceChildren(topic?link(topic.title+' · Controls and findings →',topicURL(topic)):
+    create('strong','All threads · Chronological order'));
   let count=0;
-  for(const entry of $('entries').children){
-    entry.hidden=!entry.textContent.toLowerCase().includes(query);
+  for(const [i,entry] of [...$('entries').children].entries()){
+    entry.hidden=(topic&&!entries[i].threads.includes(topic.id))||(stage&&entries[i].stage!==stage)||
+      !entry.textContent.toLowerCase().includes(query);
     if(!entry.hidden)count++;
   }
   $('total').textContent=count+' of '+entries.length+' entries';
 }
 $('filter').oninput=filter;
+$('topic').onchange=choose;
+$('stage').onchange=filter;
+$('clear').onclick=()=>{$('topic').value='';$('stage').value='';$('filter').value='';choose();};
 $('expand').onclick=()=>{
   const opening=$('expand').textContent==='Expand all';
   for(const entry of $('entries').children) if(!entry.hidden) entry.open=opening;
@@ -163,7 +235,7 @@ async function refresh(){
     const response=await fetch('/api/overview',{cache:'no-store'});
     if(!response.ok)throw Error('The monitor could not load the research record.');
     const data=await response.json();
-    readJournal(data.journal,[...new Set([...data.runs,...data.archives].map(run=>run.id).filter(Boolean))]);
+    if(data.entries)readJournal(data);
     if(!journal){
       live(data.runs);
       if(data.figure&&$('micrograph').hidden){

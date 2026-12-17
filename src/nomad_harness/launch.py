@@ -1,11 +1,33 @@
 """Dispatch the encoder preparation script or the study CLI."""
+import os
 import runpy
+import subprocess
 import sys
 from pathlib import Path
 
 
+def headed(arguments):
+    if os.name != 'nt' or os.getenv('NOMAD_DESK_MEMBER') or {'-h','--help'}.intersection(arguments):
+        return False
+    return bool(arguments and arguments[0] not in {
+        'desk','monitor','plan','preflight','status','logs','pause','resume','stop','_supervise'})
+
+
 if __name__ == '__main__':
-    if sys.argv[1:2] == ['monitor']:
+    if sys.argv[1:2] == ['desk'] or (os.name == 'nt' and (len(sys.argv) == 1 or sys.argv[1] == 'monitor')):
+        from .desk import main
+        del sys.argv[1:2]
+        main()
+    elif headed(sys.argv[1:]):
+        from .desk import dispatch
+        raise SystemExit(dispatch(sys.argv[1:]))
+    elif sys.argv[1:2] == ['check-ui']:
+        script = Path(__file__).resolve().parents[2]/'scripts'/'check_research_ui.py'
+        raise SystemExit(subprocess.call(['uv','run','--no-project','--python','3.13','--with','playwright',
+                                          'python','-X','utf8',str(script),*sys.argv[2:]]))
+    elif sys.argv[1:2] == ['test']:
+        raise SystemExit(subprocess.call([sys.executable,'-X','utf8','-m','pytest',*sys.argv[2:]]))
+    elif sys.argv[1:2] == ['monitor']:
         from .dashboard import main
         del sys.argv[1]
         main()

@@ -17,6 +17,7 @@ import psutil
 
 from .data import GROUPS, MARKED, study_field
 from .progress import latest_event
+from .research_map import research
 
 PROJECT = Path(__file__).resolve().parents[2]
 REGIONS = {g:sorted(f for f,v in MARKED.items() if v['group']==g) for g in GROUPS}
@@ -250,6 +251,45 @@ def image_bytes(study_id, key, field, layer):
     return png(rgb[::stride, ::stride])
 
 
+def overlap_image(field, layer):
+    """Render only the public fixed comparison bound to its archived score digests."""
+    from .grid_inference import verified_score
+    study = research()['comparison']
+    if field not in study['fields'] or layer not in ('original','overlap','changes','mask','image'):
+        raise ValueError('Unknown field or layer')
+    root = PROJECT/'.nomad'/study['run']
+    archive = PROJECT/'artifacts'/'reports'/study['run']/'comparison.json'
+    record = json.loads(archive.read_text())
+    fold = MARKED[field]['group']
+    source = record['outputs'][fold]
+    if source['fold'] != record['plan']['folds'][fold] or field not in source['fold']['test']:
+        raise ValueError('Unbound comparison')
+    config = json.loads((root/'config.json').read_text())
+    image, truth, _ = study_field(field, Path(config['data_root']))
+    rgb = np.repeat(image[..., None], 3, axis=-1)
+    if layer == 'image':
+        return png(rgb)
+    changed = verified_score(root, field, source['fields'][field]) >= source['threshold']
+    if layer == 'mask':
+        return png(np.repeat(changed[..., None], 3, axis=-1).astype(np.uint8)*255)
+    original = root/'objects'/(source['fold']['parent']+'.npz')
+    if hashlib.sha256(original.read_bytes()).hexdigest() != original.stem:
+        raise ValueError('Changed archived grid scores')
+    with np.load(original, allow_pickle=False) as scores:
+        before = scores[field] >= source['fold']['parent_threshold']
+    if layer == 'changes':
+        rgb[changed & ~before & truth] = [37,230,169]
+        rgb[before & ~changed & truth] = [255,162,44]
+        rgb[changed & ~before & ~truth] = [234,85,138]
+        rgb[before & ~changed & ~truth] = [88,150,255]
+    else:
+        predicted = before if layer == 'original' else changed
+        rgb[predicted & truth] = [37,230,169]
+        rgb[~predicted & truth] = [255,162,44]
+        rgb[predicted & ~truth] = [234,85,138]
+    return png(rgb)
+
+
 def overview():
     """Read counts without moving source coordinates or sealed scores into the browser."""
     runs = []
@@ -291,7 +331,13 @@ def overview():
         except (sqlite3.Error, ValueError, KeyError):
             continue
     text = (PROJECT/'docs/progress/research-journal.md').read_text(encoding='utf-8')
-    return dict(runs=sorted(runs,key=lambda r:r['started']), journal=text, **journey())
+    record = research()
+    areas = [dict(id=a['id'], title=a['title'], question=a['question'], lead=a['lead'],
+                  threads=[{k:t[k] for k in ('id','title','status','entries')} for t in a['threads']],
+                  included=a['literature']['counts'].get('included',0) if a['literature'] else None,
+                  proposals=len(a['literature']['proposals']) if a['literature'] else 0) for a in record['areas']]
+    return dict(runs=sorted(runs,key=lambda r:r['started']), journal=text, entries=record['entries'],
+                areas=areas, comparison=record['comparison']['estimate'], **journey())
 
 
 def review_detail(study_id, key, field):
@@ -359,6 +405,12 @@ def journey():
 
 
 class Handler(BaseHTTPRequestHandler):
+    def log_request(self, code='-', size='-'):
+        route = urlparse(self.path).path
+        if str(code) == '200' and (route.startswith('/api/') or route.endswith(('.css','.js','.jpg'))):
+            return
+        print(f'{self.log_date_time_string()}  {code}  {self.command} {route}', flush=True)
+
     def handle(self):
         try:
             super().handle()
@@ -368,8 +420,20 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         request = urlparse(self.path)
         try:
-            if request.path == '/api/overview':
+            if request.path == '/api/health':
+                from .desk import SESSION
+                import os
+                self.respond(json.dumps(dict(service='nomad',session=SESSION if os.getenv('NOMAD_DESK_MEMBER')
+                                             else None)).encode(), 'application/json')
+            elif request.path == '/api/overview':
                 self.respond(json.dumps(overview()).encode(), 'application/json')
+            elif request.path == '/api/research':
+                payload = research()
+                available = (PROJECT/'.nomad'/payload['comparison']['run']/'objects').is_dir()
+                self.respond(json.dumps(dict(payload, images=available),allow_nan=False).encode(), 'application/json')
+            elif request.path == '/api/overlap':
+                q = parse_qs(request.query)
+                self.respond(overlap_image(q['field'][0], q['layer'][0]), 'image/png')
             elif request.path == '/api/journey':
                 self.respond(json.dumps(journey()).encode(), 'application/json')
             elif request.path == '/figure.jpg':
@@ -397,6 +461,8 @@ class Handler(BaseHTTPRequestHandler):
             else:
                 files = {'/': 'index.html' if 'run' in parse_qs(request.query) else 'overview.html',
                          '/monitor': 'index.html', '/journal': 'overview.html',
+                         '/research': 'research.html', '/research.js': 'research.js',
+                         '/research.css': 'research.css',
                          '/overview.js': 'overview.js', '/overview.css': 'overview.css',
                          '/app.js': 'app.js', '/style.css': 'style.css'}
                 if request.path not in files:

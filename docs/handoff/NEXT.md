@@ -1,10 +1,20 @@
 # Next work
 
-Read the [development journal](../progress/research-journal.md) and replay
-inner01 before promoting any further intervention. Preserve its source identities.
-Keep held-out results out of all development decisions.
+Begin with the [research map](../progress/research-map.md) and the relevant
+[area review](../progress/literature/README.md). Numeric work is paused
+for regrouping. Preserve existing source identities and keep released fixed
+results out of adaptive development decisions.
 
 ## 1. Turn findings into controlled experiments
+
+The three area workers have screened the first Valency searches. Check the
+primary methods and their transfer limitations before adopting a proposal.
+The [context](../progress/literature/context/README.md) map distinguishes a
+moving score discontinuity from a wrong turn. The [robustness](../progress/literature/robustness/README.md)
+map distinguishes input alignment from a downstream feature. The
+[morphology](../progress/literature/morphology/README.md) map separates
+training coverage from the stability of apparent edge spacing. The
+physical sampling prerequisite is still unmet. These are proposals.
 
 Keep separate hypothesis threads. Register the prediction, matched controls,
 eligibility, sample draws, scoring and decision rule before running. The
@@ -56,8 +66,8 @@ do not turn faintness or a review ranking into the sole research objective.
   incomplete; token usage is checked after a turn, not hard-capped in flight.
 - Persist atomic results and successor work. Reconcile controller loss, stale
   leases, pause/resume/stop and duplicate starts for every execution path.
-- Implement tmux selection plus the tested subprocess fallback. tmux and a
-  working Docker daemon were unavailable on this machine.
+- Windows psmux now owns the attached workspace. Verify native Unix tmux
+  on its own platform. Keep the worker isolation requirements separate.
 - Add agent-to-experiment-to-image/result links to the dashboard after fit jobs
   exist. The new panel currently shows implementation task status only.
 - Handle disconnected dashboard clients without repeated BrokenPipe tracebacks;

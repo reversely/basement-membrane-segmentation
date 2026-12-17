@@ -1,0 +1,177 @@
+"""Publish the same evidence map in Git and the live dashboard, without running an experiment."""
+import argparse
+from pathlib import Path
+import re
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'src'))
+from nomad_harness.research_map import DOCS, REPORTS, research
+
+
+def percent(value):
+    return 'Unavailable' if value is None else f'{value:.2%}'
+
+
+def change(value, suffix=' pp'):
+    if value is None:
+        return 'Unavailable'
+    places = 3 if 0 < abs(value) < .001 else 2
+    return f'{100*value:+.{places}f}{suffix}'
+
+
+def table(columns, rows):
+    def line(items):
+        return '| ' + ' | '.join(str(x).replace('|',r'\|') for x in items) + ' |'
+    return [line(columns), line(['---']*len(columns)), *[line(row) for row in rows], '']
+
+
+def anchor(item):
+    raw = item['date'] + ' | ' + item['title']
+    return re.sub('[^a-z0-9 -]', '', raw.lower()).replace(' ', '-')
+
+
+def thread_page(data, area, topic, topics):
+    tid = topic['id']
+    lines = ['# '+topic['title'], '', '[Research map](../research-map.md) · '+area['title']+
+             ' · [Open in the dashboard](http://127.0.0.1:8765/research?area='+area['id']+'&thread='+tid+')',
+             '', '**'+topic['status']+'** · '+topic['decision'], '',
+             '## What would distinguish the explanations?', '', topic['prediction'], '', topic['control'], '']
+    if topic['effects']:
+        rows = topic['effects']
+        lines += ['## Paired results', '',
+                  'Fields are averaged within regions. Each region then has equal weight. Relative change divides the Dice difference by the parent mean. Wins count positive regional Dice differences. The repeated training draws use the same fields.', '']
+        lines += table(['Comparison','Scope','Parent Dice','New Dice','Change','Relative','Precision Δ','Recall Δ','Wins'],
+                       [[r['name'],r['scope'],percent(r['parent']['dice']),percent(r['candidate']['dice']),
+                         change(r['delta']['dice']),change(r['relative'],'%'),change(r['delta']['precision']),
+                         change(r['delta']['recall']),str(r['wins'])+'/'+str(len(r['regions']))] for r in rows])
+        if any('diagnostic' in row for row in rows):
+            lines += ['### Did the same change help review?', '']
+            lines += table(['Comparison','Scope','Recovery Δ','Faint reach Δ','Route preference Δ','Ten-slot retrieval Δ'],
+                           [[r['name'],r['scope'],*[change(r['diagnostic'].get(k)) for k in ('R','F','P','Q10')]]
+                            for r in rows if 'diagnostic' in r])
+        sources = list(dict.fromkeys((r['run'], r['evidence']) for r in rows))
+        lines += [' · '.join(f'[{run} / {file}](../../../artifacts/reports/{run}/{file})' for run,file in sources),'']
+    if 'observations' in topic:
+        obs = topic['observations']
+        lines += ['## Observed outcomes','',obs['note'],'',*table(obs['columns'],obs['rows']),
+                  f"[Source records](../../../artifacts/reports/{obs['run']}/{obs['evidence']})",'']
+    lines += ['## Next decision','',topic['next'],'']
+    if area['literature']:
+        lines += [f"[Screened literature and proposals](../literature/{area['id']}/README.md) · "+
+                  f"[Screening decisions](../literature/{area['id']}/screening.json)",'']
+    lines += ['## Worklog','']
+    for entry in data['entries']:
+        if tid in entry['threads']:
+            lines += [f"### {entry['title']}",'',entry['date']+' · '+entry['stage']+
+                      ' · [Full entry](../research-journal.md#'+anchor(entry)+')','',entry['blocks'][0],'']
+    lines += ['## Related questions','',
+              *[f"- [{topics[t]['title']}]({t}.md)" for t in topic['related']]]
+    return lines
+
+
+def overview(data):
+    result = data['comparison']
+    v = result['estimate']
+    lines = ['# Basement membrane research map','',
+             'The common question is how well a predicted lung basal lamina mask follows the supplied drawing. Every segmentation is evaluated by whole-field Dice, precision and recall. Measurements on the same stretches help explain the errors.','',
+             f"**{percent(v['parent']['dice'])} → {percent(v['candidate']['dice'])} Dice** "+
+             f"({change(v['delta']['dice'])}, {change(v['relative'],'%')} relative) in the "+
+             f"[five-region overlap comparison](../../artifacts/reports/{result['run']}/report.md). "+
+             'These fields already informed the design. The adaptive procedure has no released score.','',
+             '[Open the map](http://127.0.0.1:8765/research) · [Chronological journal](research-journal.md) · '+
+             '[Valency research](literature/README.md) · [Research API](../RESEARCH_API.md)','',
+             '## How the investigation moves','',
+             '```mermaid','flowchart TD',
+             '    observation["Paired observation and error stage"] --> review["Check existing threads and prior evidence"]',
+             '    review --> area["Area worker screens Valency records"]',
+             '    area --> idea["Prediction, alternative and matched control"]',
+             '    idea --> decision{"New information and eligible under the protocol?"}',
+             '    decision -->|No| hold["Close or defer with the reason"]',
+             '    decision -->|New scientific family| proposal["Investigator proposal for a future protocol"]',
+             '    decision -->|Yes| plan["Reserve every arm and fold, then freeze the design"]',
+             '    plan --> work["Fit, calibrate and seal clean-field predictions"]',
+             '    work --> gate{"All matched results complete?"}',
+             '    gate -->|No| fix["Recover a failed job or document a block"]',
+             '    fix -->|Within allowance| work',
+             '    gate -->|Yes| result["Evaluate, report gains and losses, update thread"]',
+             '    result -->|New failure| observation',
+             '    result -->|Two supported changes| cross["Require parent, A, B and A+B on matched splits"]',
+             '    cross --> decision',
+             '    result -->|Search closes| close["Confirm once, lock all five decisions, release together"]',
+             '```','',
+             'This is the intended loop. The current implementation and the outstanding transitions are separated below.','']
+    for area in data['areas']:
+        lines += ['## '+area['title'],'',area['question'],'']
+        rows = []
+        for topic in area['threads']:
+            rows.append([f"[{topic['title']}](threads/{topic['id']}.md)",topic['status'],topic['decision']])
+        lines += table(['Thread','Decision','Evidence'],rows)
+        lit = area['literature']
+        if lit:
+            lines += [f"[Area review](literature/{area['id']}/README.md) · {len(lit['searches'])} searches · "+
+                      f"{lit['records']} distinct IDs · {lit['counts']['included']} retained abstracts · "+
+                      f"{len(lit['proposals'])} proposals awaiting a decision",'']
+    lines += ['## What runs today','',*table(['Step','Owner','Output','Status'],
+              [[s['title'],s['owner'],s['output'],s['state']] for s in data['loop']])]
+    lines += ['## Decision rules','']
+    for branch in data['branches']:
+        lines += ['### '+branch['case'],'',branch['action'],'']
+    lines += ['## Maintenance','',
+              'Edit [thread definitions](research-areas.json), the [journal](research-journal.md) and the corresponding evidence files. Run `python scripts/publish_research.py` to refresh this map and the thread pages. The dashboard reads the same sources.']
+    return lines
+
+
+def experiment(report):
+    def row(name, record):
+        a, b, d = record['parent'],record['changed'],record['delta']
+        return [name,percent(a['dice']),percent(b['dice']),change(d['dice']),
+                change(d['dice']/a['dice'],'%') if a['dice'] else 'Unavailable',
+                change(d['precision']),change(d['recall'])]
+    e = report['estimate']
+    columns = ['Region','Original Dice','Overlap Dice','Change','Relative','Precision Δ','Recall Δ']
+    lines = ['# Overlapping tiles on the fixed W+E comparison','',
+             f"**{percent(e['candidate']['dice'])} equal-region Dice** across the same nine marked images. "+
+             f"The change was {change(e['delta']['dice'])} or {change(e['relative'],'%')} relative. "+
+             'The comparison is exploratory. This collection has been studied already.','',
+             '## What changed','',
+             'Each original W+E head retained its coefficients. Frozen 224-pixel cores were evaluated every 112 pixels. Coincident predictions were averaged and the cutoff was recalibrated on the four training regions in each fold. All five folds were registered before inference. All changed predictions were saved before evaluation.','',
+             '## Regions','']
+    rows = [row(g, dict(v,changed=v['candidate'])) for g,v in e['regions'].items()]
+    rows.append(row('Equal-region mean',dict(e,changed=e['candidate'])))
+    lines += table(columns,rows)
+    lines += ['## Images','',*table(['Image',*columns[1:]], [row(f,v) for f,v in report['fields'].items()]),
+              '## Where predictions changed','',
+              'These are pixel counts. An unmarked pixel may contain genuine tissue. These totals do not have the same weighting as the primary endpoint.','']
+    keys = ('recovered','lost','new_unmarked','removed_unmarked')
+    counts = [[f,*[f'{v[k]:,}' for k in keys]] for f,v in report['fields'].items()]
+    counts.append(['Total',*[f"{sum(v[k] for v in report['fields'].values()):,}" for k in keys]])
+    lines += table(['Image','Recovered marked','Lost marked','Added unmarked','Removed unmarked'],counts)
+    lines += ['[Source data and fold identities](comparison.json) · '+
+              '[Image layers and masks](http://127.0.0.1:8765/research?area=context&thread=overlap#fields) · '+
+              '[Hypothesis and earlier draws](../../../docs/progress/threads/overlap.md)']
+    return lines
+
+
+def publish(check=False):
+    data = research()
+    report = data['comparison']
+    pages = {DOCS/'research-map.md':overview(data), REPORTS/report['run']/'report.md':experiment(report)}
+    topics = {t['id']:t for a in data['areas'] for t in a['threads']}
+    for area in data['areas']:
+        for topic in area['threads']:
+            pages[DOCS/'threads'/(topic['id']+'.md')] = thread_page(data,area,topic,topics)
+    for path, lines in pages.items():
+        content = '\n'.join(lines).rstrip()+'\n'
+        if check:
+            if not path.is_file() or path.read_text(encoding='utf-8') != content:
+                raise ValueError('Republish changed evidence at '+str(path))
+        else:
+            path.parent.mkdir(exist_ok=True, parents=True)
+            path.write_text(content,encoding='utf-8',newline='\n')
+    print('Checked' if check else 'Published',len(topics),'threads from',len(data['entries']),'journal entries.')
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--check',action='store_true')
+    publish(parser.parse_args().check)

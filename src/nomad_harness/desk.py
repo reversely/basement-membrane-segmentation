@@ -1,0 +1,218 @@
+"""A repository-scoped, attached tmux or psmux workspace for interactive operation."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import time
+from urllib.request import urlopen
+import uuid
+import webbrowser
+
+from .data import ROOT
+from .supervision import lock_controller
+
+
+STATE = ROOT / '.nomad' / 'desk'
+SESSION = 'nomad-lung-' + hashlib.sha256(os.path.normcase(str(ROOT)).encode()).hexdigest()[:6]
+PANE = ROOT / 'scripts' / 'nomad_pane.py'
+VIEWS = ('Overview', 'Research', 'Journal', 'Monitor')
+
+
+def executable():
+    key = 'psmux' if os.name == 'nt' else 'tmux'
+    found = shutil.which(key)
+    if not found and os.name == 'nt':
+        # A Winget installation can postdate the shell that launched this process.
+        import winreg
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, 'Environment') as environment:
+            user_path = winreg.QueryValueEx(environment, 'Path')[0]
+        found = shutil.which(key, path=os.path.expandvars(user_path))
+    if not found:
+        raise RuntimeError(f'{key} is required to open the research workspace')
+    return found
+
+
+def pane(view, arg):
+    return [sys.executable, '-X', 'utf8', str(PANE), view, str(arg)]
+
+
+class Workspace:
+    def __init__(self, port):
+        self.port = port
+        self.program = executable()
+        self.url = f'http://127.0.0.1:{port}'
+
+    def mux(self, *args, check=True):
+        result = subprocess.run([self.program, *args], cwd=ROOT, capture_output=True,
+                                encoding='utf-8', errors='replace', timeout=12)
+        if check and result.returncode:
+            raise RuntimeError(f'{args[0]} failed. ' + (result.stderr or result.stdout).strip())
+        return result
+
+    def exists(self):
+        return self.mux('has-session', '-t', SESSION, check=False).returncode == 0
+
+    def windows(self):
+        result = self.mux('list-windows', '-t', SESSION, '-F', '#{window_name}')
+        return set(result.stdout.strip().splitlines())
+
+    def attached(self):
+        result = self.mux('list-clients', '-t', SESSION, '-F', '#{session_name}', check=False)
+        return SESSION in result.stdout.splitlines()
+
+    def attach(self, create):
+        command = [self.program]
+        if create:
+            command += ['new-session', '-s', SESSION, '-n', VIEWS[0], '--', *pane(VIEWS[0], self.port)]
+        else:
+            command += ['attach-session', '-t', SESSION]
+        if os.name == 'nt':
+            wt = shutil.which('wt.exe')
+            if not wt:
+                raise RuntimeError('Windows Terminal is required to attach the headed research workspace')
+            subprocess.run([wt, '-w', SESSION, 'new-tab', '--title', 'NOMAD 1.12  |  Lung TEM',
+                            '--tabColor', '#247C69', '--suppressApplicationTitle', '-d', str(ROOT),
+                            *command], cwd=ROOT, check=True, timeout=12)
+        elif create:
+            self.mux('new-session', '-d', '-s', SESSION, '-n', VIEWS[0], *pane(VIEWS[0], self.port))
+        deadline = time.monotonic() + 15
+        while time.monotonic() < deadline:
+            if self.exists() and (os.name != 'nt' or self.attached()):
+                return
+            time.sleep(.25)
+        raise RuntimeError(f'No attached terminal for {SESSION}. Inspect {Path(self.program).stem} list-sessions.')
+
+    def window(self, name, args):
+        self.mux('new-window', '-d', '-t', SESSION+':', '-n', name, '-c', str(ROOT),
+                 *(['--'] if os.name=='nt' else []), *args)
+
+    def refresh(self, view):
+        if view not in VIEWS or view not in self.windows():
+            raise ValueError('Unknown workspace view')
+        target = SESSION+':'+view
+        current = self.mux('list-panes', '-t', target, '-F', '#{pane_start_command}').stdout.strip()
+        if '\n' in current or not current.replace('"','').endswith(f'{PANE} {view} {self.port}'):
+            raise ValueError('The requested window does not contain just the managed view')
+        self.mux('respawn-pane', '-k', '-t', target, *(['--'] if os.name=='nt' else []),
+                 *pane(view, self.port))
+
+    def theme(self):
+        for option, value in (
+                ('status-style', 'bg=#163D39,fg=#B1CDC5'),
+                ('status-left-length', '20'), ('status-left', '  NOMAD  1.12    '),
+                ('status-right-length', '28'), ('status-right', '  #S   %H:%M  '),
+                ('window-status-format', ' #I  #W '),
+                ('window-status-current-format', ' #I  #W '),
+                ('window-status-current-style', 'bg=#6CE0BC,fg=#101F23,bold'),
+                ('mouse', 'on')):
+            self.mux('set-option', '-t', SESSION, option, value)
+
+    def healthy(self):
+        try:
+            with urlopen(self.url+'/api/health', timeout=1) as response:
+                state = json.load(response)
+            return state.get('service') == 'nomad' and state.get('session') == SESSION
+        except (OSError, ValueError):
+            return False
+
+    def ensure(self, refresh=None):
+        STATE.mkdir(parents=True, exist_ok=True)
+        with (STATE / 'launch.lock').open('a+b') as lock:
+            lock_controller(lock)
+            create = not self.exists()
+            if create or (os.name == 'nt' and not self.attached()):
+                self.attach(create)
+            windows = self.windows()
+            active = next((line.split()[0] for line in self.mux('list-windows', '-t', SESSION,
+                           '-F', '#{window_index} #{window_active}').stdout.splitlines()
+                           if line.endswith(' 1')), None)
+            if not windows.intersection(VIEWS):
+                raise RuntimeError(f'The session {SESSION} has no recognized harness windows')
+            self.theme()
+            for name in VIEWS:
+                if name not in windows:
+                    self.window(name, pane(name, self.port))
+                elif refresh in (name, 'all'):
+                    self.refresh(name)
+            if active and refresh:
+                self.mux('select-window', '-t', SESSION+':'+active)
+            deadline = time.monotonic()+12
+            while time.monotonic() < deadline:
+                if set(VIEWS) <= self.windows() and self.healthy():
+                    print(f'{SESSION}    {self.url}    {Path(self.program).stem} attach -t {SESSION}', flush=True)
+                    return
+                time.sleep(.3)
+            raise RuntimeError(f'Workspace or dashboard is incomplete. Inspect {SESSION} windows and port {self.port}.')
+
+
+def execute(identifier):
+    if not re.fullmatch('[a-f0-9]{32}', identifier):
+        raise ValueError('Unknown command ID')
+    work = STATE/'commands'/identifier
+    request = json.loads((work/'request.json').read_text(encoding='utf-8'))
+    args = request['arguments']
+    if not args or args[0] in ('desk', 'monitor'):
+        raise ValueError('Invalid workspace command')
+    result = work/'result.json'
+    if result.exists():
+        raise ValueError('This command has already finished')
+    if args[0] in ('start', 'benchmark') and '--foreground' not in args:
+        args.append('--foreground')
+    with (work/'command.lock').open('a+b') as lock, (work/'output.log').open('x', encoding='utf-8') as log:
+        lock_controller(lock)
+        process = subprocess.Popen([sys.executable, '-X', 'utf8', '-u', '-m', 'nomad_harness.launch', *args],
+                                   cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, encoding='utf-8')
+        for line in process.stdout:
+            print(line, end='', flush=True)
+            log.write(line)
+            log.flush()
+        code = process.wait()
+        path = work/'result.pending'
+        path.write_text(json.dumps(dict(exit_code=code, ended=time.time())))
+        path.replace(result)
+        return code
+
+
+def dispatch(arguments, port=8765):
+    desk = Workspace(port)
+    desk.ensure()
+    identifier = uuid.uuid4().hex
+    work = STATE/'commands'/identifier
+    work.mkdir(parents=True)
+    (work/'request.json').write_text(json.dumps(dict(arguments=arguments, started=time.time())), encoding='utf-8')
+    name = arguments[0]+'-'+identifier[:5]
+    desk.window(name, pane('Command', identifier))
+    print('Command log', work/'output.log', flush=True)
+    position = 0
+    while True:
+        done = (work/'result.json').exists()
+        if (work/'output.log').exists():
+            with (work/'output.log').open(encoding='utf-8') as stream:
+                stream.seek(position)
+                print(stream.read(), end='', flush=True)
+                position = stream.tell()
+        if done:
+            break
+        if name not in desk.windows() and not (work/'result.json').exists():
+            raise RuntimeError('Command pane closed without a result. Inspect ' + str(work))
+        time.sleep(.6)
+    return json.loads((work/'result.json').read_text())['exit_code']
+
+
+def main():
+    parser = argparse.ArgumentParser(prog='nomad desk')
+    parser.add_argument('--port', type=int, default=8765)
+    parser.add_argument('--open', action='store_true')
+    parser.add_argument('--refresh', choices=(*VIEWS,'all'), help='Reload a harness view without touching job panes')
+    args = parser.parse_args()
+    desk = Workspace(args.port)
+    desk.ensure(refresh=args.refresh)
+    if args.open:
+        webbrowser.open(desk.url)
+    if os.name != 'nt' and not desk.attached():
+        os.execv(desk.program, [desk.program, 'attach-session', '-t', SESSION])

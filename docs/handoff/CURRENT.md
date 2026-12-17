@@ -2,12 +2,26 @@
 
 16 December 2026, Toronto
 
+**The fixed W+E overlap comparison reached 43.59% Dice.** On the same
+five previously studied regions this is a gain of 2.55 percentage points
+or 6.20% relative over the original grid. Four regions improved. T24
+lost 1.01 points of Dice and 6.34 points of recall. See the
+[per-field comparison](../../artifacts/reports/overlap01/report.md).
+
+**New training is paused.** Three research workers used Valency to
+screen the literature by area. The [map](../progress/research-map.md)
+links the 14 threads to their matched evidence, the
+[screened abstracts](../progress/literature/README.md) and the dated journal.
+The six proposed tests have no results. Each records the anticipated effect,
+control, rejection rule, costs and limitations. No paper was treated as
+authorization to change an active search.
+
 | Question | Current answer |
 |---|---|
 | Can a worker submit a change and get a measured result? | Yes. The built-in brightness worker completed independent acceptance, eight isolated fits, 12 predictions, scoring and a contrast probe. Read the [API walkthrough](../RESEARCH_API.md). |
 | Can a coding agent run the entire investigation alone? | The external adapter has no successful submission. The complete study scheduler and final release remain open. |
 | What is the reference result? | 41.04% equal-region mean Dice for W+E on nine annotated fields in five groups. [Windows reproduction](../progress/windows-reproduction.md) regenerated all 36 field-method outputs. |
-| What is worth pursuing? | Overlapping tiles improved W+E by 2.07 and 2.35 Dice points on two training draws in the same four development regions. Both draws lost accuracy in T01. |
+| What remains unresolved? | Overlap improved Dice on two training draws and on the fixed comparison. Preference for the marked route near seams fell. The earlier explanation failed. |
 | Has the adaptive procedure won? | No adaptive outer decisions or scores have been released. There is no external leaderboard comparison. |
 
 ## Development evidence
@@ -78,9 +92,10 @@ disk-reserve stop/resume. No fitted result was lost.
   array validation in `candidate_build.py`; tested macOS numeric isolation in
   `isolation.py`. Tests reject foreign/sealed evidence, forbidden edits, stale
   leases, semantic no-ops, forged success, tampered NumPy and forbidden file reads.
-- Dashboard: image overlays and per-image scores, four-method region comparison,
-  and a new implementation-agent activity panel. It accurately shows blocked
-  integration attempts rather than invented agent progress.
+- The Windows desk uses psmux 3.4.0 in one attached Windows Terminal session.
+  Overview, Research and Journal read live records. Monitor serves the local UI.
+  The visible Edge check covered masks, thread filtering, proposals, inclusion
+  and exclusion reasons, and layouts down to 390 pixels wide.
 
 ## Exact unfinished point
 

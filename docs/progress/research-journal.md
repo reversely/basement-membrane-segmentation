@@ -1,6 +1,12 @@
 # Basement membrane research journal
 
+Start with the [research map](research-map.md) to follow one question through
+its controls, measurements, counterexamples and next decision. This page keeps
+the original chronology. Each entry links back to the relevant threads.
+
 ## 2026-12-16 · Original benchmark | Establishing the reference
+
+**Result** · [Wider native support](threads/native.md) · [Benchmark and training draws](threads/reproduction.md) · `native01`
 
 Can a model trace the basal lamina across magnifications without losing the course a reader needs to measure? We evaluate both questions against the same human lung TEM fields. Whole-field Dice, precision and recall quantify overlap with the drawing. Route, placement and review measurements help explain why overlap changed.
 
@@ -17,6 +23,8 @@ The short-range method L uses pixel intensity and local means and standard devia
 artifacts/reports/native01/results.json contains the field-level counts. Phase 4 defines the exact tied-score training sweep. All test fields use the threshold chosen from the training regions.
 
 ## 2026-12-16 · Original benchmark | Adding frozen image features
+
+**Result** · [Frozen features and local context](threads/encoder.md) · `native02`
 
 The next question was whether image features learned before this study could distinguish the membrane from adjacent dark structures. The encoder-only method E reached 40.41% mean Dice. Concatenating W with E reached 41.04%. The 0.63 percentage point mean difference hides two regional reversals.
 
@@ -38,6 +46,8 @@ artifacts/reports/native02/ contains receipts, fitted numeric states, result tab
 
 ## 2026-12-16 · 19:59 ET | Moving the experiment to Windows
 
+**Setup** · [Benchmark and training draws](threads/reproduction.md) · `transfer01`
+
 The checkout lacked the original machine’s local data, frozen tokens and full score maps. The first task was to make the same input and model identities verifiable before scoring anything on the new host.
 
 ### Problems encountered
@@ -53,6 +63,8 @@ The controller now uses OS-owned locks and scopes stale-worker recovery to the s
 All 22 NeXus files passed verification. The export includes nine drawn fields and four repeat acquisitions. The official checkpoint and nine newly extracted feature caches passed their checks. The local inventory is .nomad/inputs/nomad/verified-inventory.json. Changes 10e9f0e and f165866 preserve checkout bytes and add Windows support.
 
 ## 2026-12-16 · 20:03 ET | Reproducing the saved models
+
+**Result** · [Benchmark and training draws](threads/reproduction.md) · `transfer01`
 
 Run transfer01 regenerated 36 field-method predictions from the 20 saved heads. All four mean Dice values matched the original report to two decimal places. The comparison used the saved thresholds and did not spend another fit.
 
@@ -70,6 +82,8 @@ Select transfer01 in the monitor, then choose the T01 group and compare E with W
 
 ## 2026-12-16 · 20:06 ET | Starting independent regional searches
 
+**Design** · [Benchmark and training draws](threads/reproduction.md) · [Frozen features and local context](threads/encoder.md) · `inner01`
+
 Run inner01 reserves a different outer group in each of five searches. Within each search four folds alternate the validation group. L, W, E and W+E use the other three regions for fitting and threshold calibration. The opening comparison therefore requires 80 real fits.
 
 ### A concrete split
@@ -85,6 +99,8 @@ The evaluator rejects missing or foreign fields, incorrect shapes, nonfinite pre
 Revision 4d10300 introduced the native development controller. The local ledger is .nomad/inner01/ledger.sqlite. Each job key records its phase, sealed group, validation fold, method and seed offset. The development panels omit paired mean changes until all four validation folds are present.
 
 ## 2026-12-16 · 20:12 ET | Testing whether smoothing helps
+
+**Design** · [Smoothing and profile placement](threads/smoothing.md) · `inner01`
 
 With T01 sealed, 50 nm smoothing reduced W+E Dice by 2.62 points and faint-site reach by 14.04 points. At 100 nm the Dice loss grew to 7.79 points. Both scales lost recovery. This search gave no support for using either smoothed W+E map to recover more of the marked course.
 
@@ -102,6 +118,8 @@ Results are saved by sealed group and parent in .nomad/inner01/smoothing/. Raw p
 
 ## 2026-12-16 · 20:14 ET | Testing magnification without changing the tissue
 
+**Design** · [Pixel pitch versus information loss](threads/sampling.md) · `inner01`
+
 W+E beat E in three development regions of the T01 search and lost in T32. That sign change opened the digital sampling probe. The question was whether changing pixel pitch on the same image could reproduce the relative loss.
 
 ### Intervention and controls
@@ -117,6 +135,8 @@ In the T01 search the W+E advantage over E increased after coarsening in both el
 Revision cd18051 adds the probe. Per-field scores, identity checks, realized pitch and fold effects are in .nomad/inner01/sampling/. Digital resampling does not recreate a different microscope acquisition.
 
 ## 2026-12-16 · 20:16 ET | Checking the source of recognition gains
+
+**Diagnosis** · [Wider native support](threads/native.md) · [Local brightness on native features](threads/brightness.md) · `inner01`
 
 The evaluator compares low-contrast losses against the same reference normals. A missed location may have a strong response outside the allowed corridor, or the response may have fallen below the area cutoff. Those explanations call for different next experiments.
 
@@ -134,6 +154,8 @@ In T01, W lost route preference against L in T32 even after the geometry checks.
 
 ## 2026-12-16 · 20:20 ET | Correcting the placement comparison
 
+**Correction** · [Smoothing and profile placement](threads/smoothing.md) · `inner01`
+
 The first calculation compared median error on the sites reached by each method separately. That mixed changes in site selection with changes in placement. Phase 5 requires both medians to use exactly the same sites.
 
 ### Correction
@@ -145,6 +167,8 @@ The analysis was stopped, and the affected results were set aside. The revised e
 For T01 with W+E at 50 nm, the estimated error change fell from 0.648 to 0.054 contrast units. At 100 nm it fell from 3.249 to 2.398. No placement test was triggered in the first two searches after correction. The corrected reports retain the previous result digest and shared-site counts. Revision 7ad9af8 includes a regression test.
 
 ## 2026-12-16 · 20:21 ET | Comparing repeated acquisitions
+
+**Result** · [Repeat-view stability](threads/repeats.md) · `transfer01`
 
 All four translated pairs matched the expected counts of eligible original and reflected routes. W+E reached the same reference sites at substantially different rates across pairs. Separate reporting matters because the image content and registration differ.
 
@@ -162,6 +186,8 @@ The repeat evaluator reuses each frozen head and threshold. It computes reach on
 
 ## 2026-12-16 · 20:25 ET | Evaluating ten review positions per field
 
+**Design** · [Finding faint stretches for review](threads/retrieval.md) · `inner01`
+
 Across nine fields the evaluator defined 55 low-contrast target intervals. W+E retrieved 11 of them using contrast order and 11 using score order. A chain-diverse first pass retrieved 10. These are pooled target counts, separate from the field-level Q10 values and the segmentation score.
 
 ### How the list is formed
@@ -177,6 +203,8 @@ The evaluator matches each proposal to the nearest unused eligible interval with
 The pooled counts give no evidence that contrast sorting alone improved W+E retrieval over score sorting. Determine where targets first disappear before changing tracing or ranking. The development and fixed comparisons are stored separately. Revision d51045f adds the review worklists and deterministic matching.
 
 ## 2026-12-16 · 20:28 ET | Completing the 80 development fits
+
+**Result** · [Frozen features and local context](threads/encoder.md) · [Wider native support](threads/native.md) · `inner01`
 
 All five searches completed their four validation folds. W+E led four searches. E alone led the T01 search by just 0.069 percentage points. These are development results, so they cannot establish improvement over the 41.04% held-out benchmark.
 
@@ -194,6 +222,8 @@ The complete numerical record is in artifacts/reports/inner01/inner-receipts.jso
 
 ## 2026-12-16 · 20:31 ET | Starting a fresh training draw
 
+**Design** · [Benchmark and training draws](threads/reproduction.md) · [Frozen features and local context](threads/encoder.md) · `inner01`
+
 The five searches produced five comparison plans. Each leading challenger is being retrained against W using a second sample of the training pixels. This checks whether the direction of the improvement survives a different draw.
 
 ### What advanced
@@ -209,6 +239,8 @@ Each pair must cover all four folds. The second seed adds 10,000 to the field nu
 The comparisons cover the implemented built-in candidates. This stage does not certify the untrusted coding-agent boundary or every Phase 5 mechanism. A second-draw gain over W is different from beating W+E on an independent test. The monitor keeps outer selection sealed.
 
 ## 2026-12-16 · 20:40 ET | Where faint stretches disappear
+
+**Diagnosis** · [Finding faint stretches for review](threads/retrieval.md) · [Orientation on short chains](threads/tracing.md) · `inner01`
 
 With W+E, 80 faint targets were close to a valid proposal but lost to suppression or the ten-position budget. Another 77 had no selected pixel nearby. Changing the ranking alone leaves that second group out of reach.
 
@@ -229,6 +261,8 @@ The chain-diverse first pass retrieved 44 with W+E. It gained no targets on bala
 The per-interval record in artifacts/reports/inner01/retrieval-evidence.json preserves the first surviving rank and assigned rank separately. The paired losses support examining the review budget. They give no evidence for changing the tangent estimator to explain losses from adding W to E. Keep the failed ranking test visible alongside the successful segmentation comparisons.
 
 ## 2026-12-16 · 20:44 ET | All five challengers beat W on a fresh sample
+
+**Result** · [Frozen features and local context](threads/encoder.md) · [Benchmark and training draws](threads/reproduction.md) · `inner01`
 
 The 40 confirmation fits finished. Each challenger beat W in each of its four development regions. Mean Dice gains ranged from 19.45 to 24.19 percentage points. The strongest reproduced five-region benchmark remains W+E at 41.04% Dice.
 
@@ -254,6 +288,8 @@ The saved first-draw model reproduced its prediction exactly on T26 for the T01 
 
 ## 2026-12-16 · 20:48 ET | More review positions crowded out faint targets
 
+**Decision** · [Orientation on short chains](threads/tracing.md) · [Finding faint stretches for review](threads/retrieval.md) · `inner01`
+
 Using the image to estimate direction on short chains added 1,592 eligible proposals across 44 field comparisons. Ten-slot retrieval fell from 55 hits to 49. At twenty slots the total rose from 80 to 83. Keep the original ten-slot method.
 
 ### Why this test opened
@@ -276,6 +312,8 @@ In the monitor select inner01, T24 sealed, the inner benchmark and E on T05. Tog
 
 ## 2026-12-16 · 21:02 ET | Reopening the recall losses
 
+**Diagnosis** · [Wider native support](threads/native.md) · [Local brightness on native features](threads/brightness.md) · `inner01`
+
 The first investigation flagged higher Dice with lower recall and stopped before tracing those losses. Completing that check opened a brightness comparison in all five searches for W. With T40 sealed the same pattern also recurred for W+E against W.
 
 ### How the diagnosis works
@@ -291,6 +329,8 @@ W versus L qualified in two regions per search except with T32 sealed, where thr
 The original confirmation was limited to the candidates already evaluated. These additional development comparisons do not change that historical record. The paired field summaries are in artifacts/reports/inner01/losses-evidence.json.
 
 ## 2026-12-16 · 21:15 ET | A small Dice gain with fewer painted pixels recovered
+
+**Result** · [Local brightness on native features](threads/brightness.md) · `inner01`
 
 All 40 native brightness fits finished. Local scaling improved mean development Dice over W in five of five searches. Recall fell in all five. The gain was largest with T01 sealed and smallest with T24 sealed.
 
@@ -310,6 +350,8 @@ The native branch still trails W+E. The next trial uses W+E itself as the parent
 
 ## 2026-12-16 · 21:18 ET | The local channel lost its advantage alongside the encoder
 
+**Result** · [Brightness with the encoder](threads/joint-brightness.md) · `inner01`
+
 In the search with T40 sealed, mean Dice reached 37.175% with local scaling, 37.278% with global scaling and 37.211% with W+E. Local scaling did not improve the strongest parent. The small gain for the matched global control came with 1.35 percentage points less recall.
 
 ### Development results
@@ -326,6 +368,8 @@ The observed differences could reflect calibration or the training draw. The sam
 
 ## 2026-12-16 · 21:25 ET | The brightness effect depends on the parent
 
+**Decision** · [Local brightness on native features](threads/brightness.md) · [Brightness with the encoder](threads/joint-brightness.md) · `inner01`
+
 All 43 field comparisons completed. On the native model, local scaling reached more faint sites than global scaling on untouched images in every search. The advantage under reduced contrast varied. With encoder features, the local channel gave no mean gain in faint reach or retention.
 
 ### What the contrast check measured
@@ -340,6 +384,8 @@ For W+E with T40 sealed, local versus global gave −0.016 points of native fain
 
 ## 2026-12-16 · 21:28 ET | Did improved reach help a reader?
 
+**Result** · [Finding faint stretches for review](threads/retrieval.md) · [Local brightness on native features](threads/brightness.md) · `inner01`
+
 The review evaluator scored 86 additional field and method combinations. Across the five overlapping searches W retrieved one faint interval appearance in ten slots per field, local scaling two and global scaling four. With the encoder and T40 sealed the corresponding counts were nine, eight and ten. An improvement in reach with a supplied normal does not guarantee a useful review position.
 
 ### Failure and recovery
@@ -347,6 +393,8 @@ The review evaluator scored 86 additional field and method combinations. Across 
 Scoring finished, then Windows denied replacement of the progress file during concurrent reading. The status history had retained the failure. The monitor now reads only complete lines in the append-only event log. The retry checked the existing sealed proposal pools and completed all 230 development traces. No fitting or regeneration of the accepted worklists was necessary.
 
 ## 2026-12-16 · 21:29 ET | Separating token alignment from tile context
+
+**Design** · [Patch origin and seam errors](threads/grid.md) · `inner01`
 
 With T01 sealed, W+E gained recovery and faint reach in T40 while retrieval in ten slots fell 12.5 points against W. With T28 sealed, W+E gained both coverage measures in T40 while route preference fell 2.37 points. These are two separate one-region signals. Each permits a frozen within-image probe.
 
@@ -361,6 +409,8 @@ Move the core grid forward by seven and fourteen native pixels in both axes. The
 Compare joint route preference with W within each region. Opposite nonzero signs for the original and seven-pixel interior effects, together with the original sign at fourteen pixels, open averaging of the original and seven-pixel predictions. Lower seam preference than the original at both shifts opens overlapping inference with a 112-pixel stride. Preserve missing subsets. The shifts also change image context, so even a positive result cannot establish token alignment as the sole cause.
 
 ## 2026-12-16 · 21:40 ET | Both tile shifts lost seam routes in T32
+
+**Result** · [Patch origin and seam errors](threads/grid.md) · [Overlapping encoder tiles](threads/overlap.md) · `inner01`
 
 With T28 sealed, the seven-pixel shift reduced route preference along seams by 5.56 percentage points in T32. The fourteen-pixel shift reduced it by 1.39 points. This was the only region in either search with losses at both shifts. Neither search produced the interior sign reversal needed to authorize averaging shifted maps.
 
@@ -378,6 +428,8 @@ For the T28 search only, keep each original W+E head and use a 112-pixel stride 
 
 ## 2026-12-16 · 21:52 ET | Distinguishing narrower masks from lost courses
 
+**Diagnosis** · [Wider native support](threads/native.md) · [Local brightness on native features](threads/brightness.md) · `inner01`
+
 The local brightness channel increased native Dice and reduced recall in all five searches. The next check follows lost painted pixels and sampled sites back to the same locations on the original image. It uses all 43 local-scaling comparisons in inner01, including the separate joint experiment. These are repeated uses of nine fields.
 
 ### What the evaluator can distinguish
@@ -394,6 +446,8 @@ For T05, all encoder cores shared with the original 224-pixel grid had identical
 
 ## 2026-12-16 · 21:55 ET | What happened to the faint sites that left the mask?
 
+**Diagnosis** · [Local brightness on native features](threads/brightness.md) · [Brightness with the encoder](threads/joint-brightness.md) · `inner01`
+
 All 43 field comparisons finished in 156 seconds. Across seven native region comparisons with increased Dice and decreased recall, 91 low-contrast site appearances left the calibrated mask. At both 1% and 2% area, neither W nor the new method had reached any of those sites. At 4%, local scaling reached two. The other 89 stayed outside both methods’ reach.
 
 ### How to interpret this
@@ -405,6 +459,8 @@ The calibrated masks and the highest-ranked 2% of pixels cover different amounts
 With T01 sealed, local scaling improved Dice by 0.72 points, recovered 1.92 more points of faint sites and lost 3.40 points of route preference against W. T32 was the only region with a directional trigger. With T24 sealed only T01 triggered. A single localized observation in each of two separate searches cannot be pooled into a recurring trigger. The joint brightness experiment still showed the original rank problem against W in T24 and T28. The authorized local and global test already addressed it.
 
 ## 2026-12-16 · 21:57 ET | Overlapping tiles lifted Dice while losing routes at seams
+
+**Result** · [Overlapping encoder tiles](threads/overlap.md) · [Patch origin and seam errors](threads/grid.md) · [Finding faint stretches for review](threads/retrieval.md) · `inner01`
 
 With T28 sealed, overlapping W+E cores increased four-region mean Dice from 37.28% to 39.35%, precision from 33.76% to 36.48% and recall from 46.68% to 47.97%. The gain in Dice was 2.07 percentage points. This is a development finding on eight images in inner01. No adaptive outer score has been released.
 
@@ -426,6 +482,8 @@ Extracting eight overlapping feature sets took 792 seconds. Training-only recali
 
 ## 2026-12-16 · 22:04 ET | An accepted revision now has a matched control
 
+**Setup** · [Submitted code to measured results](threads/workers.md) · `inner01`
+
 The first eligible native brightness search, T01 sealed in inner01, supplied a real execution check. The controller issued a brief on the strength of low-contrast rank losses in T32 and T40. The built-in implementation received anonymous split identifiers, the parent, the change allowed, the control and the endpoint. No external model was called.
 
 ### Build boundary
@@ -437,6 +495,8 @@ The revision binds the whole authorization, submitted source and tests. The cont
 The first brightness experiment used trusted implementations. To verify the new execution boundary, reproduce the same eight fits and twelve image predictions using the accepted revision and control. These are additional verification costs. They give no extra weight to that search. A difference in training coordinates, an invalid numeric payload or a missing prediction stops evaluation.
 
 ## 2026-12-16 · 22:14 ET | Six of eight isolated jobs have committed
+
+**Progress** · [Submitted code to measured results](threads/workers.md) · `inner01`
 
 The controller has completed both methods in T28, T24 and T40. T32 remains. Each job first trains on three development groups. A new process then receives one unnamed clean image, pitch, fitted state and threshold for each validation prediction. The process that sees training masks has no access to validation images.
 
@@ -450,6 +510,8 @@ The evaluator must see both methods in all four splits and sealed proposal lists
 
 ## 2026-12-16 · 22:17 ET | Completing the review test for smoothed maps
 
+**Design** · [Smoothing and profile placement](threads/smoothing.md) · `inner01`
+
 Three of 80 smoothing and region comparisons gained recovery or faint-site reach. All three involved W evaluated on T01. That region had no faint targets retrieved by W in the first ten slots and no complete shared-site error estimate. The error criterion is unavailable, and retrieval cannot fall below zero.
 
 ### Why measure the full worklists?
@@ -461,6 +523,8 @@ The existing comparison answered the segmentation and placement-error questions,
 An increase in recovery or faint reach with higher paired profile error opens a comparison that keeps the smoothed search map and places on the original map. A loss after proposal generation points to ranking. A nearby selected response without a proposal points to tracing. Record an unavailable measurement as such. No placement change is justified from a missing error estimate alone.
 
 ## 2026-12-16 · 22:22 ET | The brightness comparison survived independent execution
+
+**Result** · [Submitted code to measured results](threads/workers.md) · [Local brightness on native features](threads/brightness.md) · `inner01`
 
 The accepted implementation in inner01 produced exactly the same 12 score arrays, thresholds and masks as the trusted run. The eight verification fits establish that submitted code can reach the evaluator. They add no independent image evidence to the original 48 brightness fits.
 
@@ -474,6 +538,8 @@ Keep the native effect and its recall cost. Directional losses qualified in only
 
 ## 2026-12-16 · 22:25 ET | Overlap improved seven images on the second training draw
 
+**Result** · [Overlapping encoder tiles](threads/overlap.md) · `inner01`
+
 With T28 excluded from inner01, mean Dice rose from 37.05% to 39.39% on the second draw. The gain was 2.35 percentage points, or 6.33% relative to the original grid. Precision rose 3.63 points and recall rose 0.25. The first draw gained 2.07 points.
 
 ### What stayed fixed
@@ -486,6 +552,8 @@ T24 gained 2.42 points, T32 gained 4.74 and T40 gained 3.84. T01 lost 1.62. With
 
 ## 2026-12-16 · 22:28 ET | Comparing one grid change across all five regions
 
+**Design** · [Overlapping encoder tiles](threads/overlap.md) · [Benchmark and training draws](threads/reproduction.md) · `overlap01`
+
 The fixed overlap01 comparison applies the same half-stride recipe to all five archived W+E heads. The decision is whether equal-region mean Dice rises over the original grid. Report precision, recall, recovered and lost painted pixels, and predictions added or removed outside the drawing.
 
 ### Scope and controls
@@ -495,3 +563,111 @@ This exploratory comparison uses previously studied images. It cannot estimate t
 ### Execution
 
 Read matching image-only encoder features for eight originals and extract every required overlapping tile for T28. Recalibrate each threshold on the four training regions. Save every held-out prediction before opening the evaluation step. Report all nine fields, including losses.
+
+## 2026-12-16 · 22:32 ET | Overlap raised five-region Dice to 43.59%
+
+**Result** · [Overlapping encoder tiles](threads/overlap.md) · `overlap01`
+
+In overlap01 the same five W+E heads went from 41.04% to 43.59% Dice. The increase was 2.55 percentage points, or 6.20% relative. Precision went from 40.07% to 44.64% and recall from 50.17% to 50.74%. Each region receives equal weight.
+
+### Where the masks changed
+
+Seven of nine images and four of five regions improved. The largest regional gain was T40 at 5.10 points. T46 rose 8.04 points. T17 lost 0.33 points. The only image in T24, T26, lost 1.01 Dice points. Its precision rose 4.15 points while recall fell 6.34 points. It gained 6,056 previously missed marked pixels and lost 14,732 previously covered ones.
+
+### Why the result is useful
+
+Across all images the new masks recovered 55,549 marked pixels and lost 44,866. They removed 235,812 predictions outside the drawings and added 135,584 elsewhere outside them. These pixel totals describe the masks. They have a different weighting from the primary mean across five regions. An unmarked location can contain plausible anatomy.
+
+### Decision and scope
+
+Retain overlapping inference as a fixed reference for future comparisons. The earlier seam explanation failed in development. This experiment cannot establish why overlap helped. The same collection already informed the design. Adaptive results remain sealed, and there is no external ranking or independent replication.
+
+## 2026-12-16 · 22:37 ET | Pausing a combination study before training
+
+**Paused** · [Controlled combinations](threads/interactions.md)
+
+The next proposed comparison crosses encoder features and local brightness, with global normalization as a control. Overlapping cores apply only to heads containing the encoder. The planned common parents let us measure what a combined procedure adds over each single change.
+
+### Why pause here?
+
+The existing direct evidence already shows that a brightness gain on W can vanish with W+E. Simply crossing all available methods risks spending time repeating a known result. Before any fitting, identify the unresolved mechanism and find a comparison that would distinguish competing explanations. No job from the draft combination study has run.
+
+### Decision
+
+Keep the two original draws and the idea of a complete factorial contrast. Require a new, literature-supported reason for the next comparison. Freeze its controls and stopping rules before the first fit. Once released, execution should proceed without an investigator supplying the next command at each step.
+
+## 2026-12-16 · 22:41 ET | Researching three distinct failure modes with Valency
+
+**Research** · [Overlapping encoder tiles](threads/overlap.md) · [Local brightness on native features](threads/brightness.md) · [Finding faint stretches for review](threads/retrieval.md) · [Controlled combinations](threads/interactions.md)
+
+Three research workers are screening published evidence separately for encoder context, contrast and physical scale, and the use of masks for continuity and measurement. Each area has its own question, bounded public queries and record of exclusions.
+
+### What each worker must return
+
+Start from the local observation and check what has already been tried. Record the methods, what the authors actually measured, contrary results and differences from human lung TEM. A proposal needs a prediction, comparator, rejection rule and incremental cost. It stays separate from authorization to train. Applying a result from a different organ, imaging modality or supervision scheme requires an explicit transfer argument.
+
+### Traceability
+
+The repository holds the public query arguments, source identifiers, titles, screening reasons and response digests. Raw responses stay in the local research directory. The CLI uses the installed Valency MCP connection. No image arrays, local file names, private results or credentials are included in the queries.
+
+## 2026-12-16 · 22:44 ET | Separating a border artifact from a wrong turn
+
+**Research** · [Patch origin and seam errors](threads/grid.md) · [Overlapping encoder tiles](threads/overlap.md) · `inner01`
+
+The context worker screened 28 Valency IDs from four searches. Six abstracts informed the research map. The first development draw gained 2.04 Dice points in seam bands and 2.05 in the interior. Route preference lost 1.57 points at seams and gained 0.18 inside. Those endpoint differences make it important to ask whether an actual discontinuity follows the grid.
+
+### A cheaper discriminator
+
+Measure changes across old and relocated core boundaries in saved maps. Use parallel lines away from each boundary as controls. A discontinuity that stays with the image would undermine a tile-edge explanation. This question needs no new fitted head. It has yet to be measured.
+
+### Candidate if supported
+
+A windowing study in microscopy compared uniform and nonuniform blends. Its objects and endpoints differ from a thin membrane. A prospective comparison could assign higher weights near core centers and reverse those weights over the same contributors. Keeping contributor count and weights matched would separate position from smoothing. This proposal extends the original uniform overlap action and remains outside the live search.
+
+## 2026-12-16 · 22:48 ET | The brightness trial left the encoder input untouched
+
+**Research** · [Local brightness on native features](threads/brightness.md) · [Brightness with the encoder](threads/joint-brightness.md) · [Pixel pitch versus information loss](threads/sampling.md)
+
+Nine Valency searches returned 97 hits. The robustness worker screened 82 distinct IDs and retained ten abstracts. The original brightness trial added one channel after extraction. It could test redundancy with learned features, but it could not show whether normalizing the input would change those features.
+
+### What would distinguish the explanations?
+
+Compare the original encoder input with training-only histogram alignment and a matched affine transformation. Keep native features and sampling fixed. Papers in adjacent settings report conflicting normalization effects. Changing the tissue mixture can change the histogram without any acquisition shift. The proposed comparison must preserve that alternative explanation.
+
+### Which branch stops?
+
+Only one of twelve eligible region appearances lost relative performance exclusively on the coarser grid. Two lost the advantage even after restoring the original pitch. No search had a recurring grid-specific effect. Keep the controlled pitch refit deferred.
+
+## 2026-12-16 · 22:48 ET | Distinguishing lost course from genuine tissue gaps
+
+**Research** · [Finding faint stretches for review](threads/retrieval.md) · [Repeat-view stability](threads/repeats.md) · [Smoothing and profile placement](threads/smoothing.md)
+
+The morphology worker screened 83 distinct IDs across eight searches and retained sixteen abstracts. Human lung observations describe genuine gaps beneath a continuous epithelial layer. That observation undermines a rule that connects every gap. The current drawings cannot establish whether an individual interruption is biological.
+
+### Two different endpoints
+
+For segmentation, test whether balancing training weights along represented centerline sites improves omissions over both the original fit and within-field permuted positive weights. For measurement, compare apparent edge spacing along alternative normals on registered repeat views with the same mask. The repeat test measures sensitivity to orientation. It cannot establish true thickness.
+
+### Limits of transfer
+
+Several reports measure renal tissue. Two small pilot studies may share cases. Treating every paper as an independent replication would overstate the evidence. All three area reviews rely on the retrieved metadata and abstracts. None of the six proposals has an experimental score.
+
+## 2026-12-16 · 22:50 ET | One attached workspace for research and monitoring
+
+**Setup** · [Submitted code to measured results](threads/workers.md) · [Controlled combinations](threads/interactions.md)
+
+The Windows launcher now uses the installed psmux client. Overview shows the current research decision, the fixed comparison and activity by area. Research shows the number of records screened, Journal shows recent decisions and Monitor serves the dashboard. Reopening the workspace reused the attached client.
+
+### What ran
+
+The harness opened a bounded literature command inside this session and read existing receipts. No new paper query or training task was dispatched. Command output and exit status remain local after that pane closes. Numeric execution remains paused.
+
+## 2026-12-16 · 22:59 ET | Linking the worklog to the masks and evidence
+
+**Result** · [Overlapping encoder tiles](threads/overlap.md) · [Controlled combinations](threads/interactions.md) · `overlap01`
+
+The browser now groups journal entries by question while preserving their time order. Each thread connects a prediction, control and decision to the measured results. The research view exposes exact Valency searches, included records and exclusion reasons. A proposal links to its supporting papers and remains separate from completed results.
+
+### Checking the images
+
+The visible browser displayed the fixed comparison, switched to T46 and loaded all three native-resolution layers. Original and changed masks show agreement and misses. The difference layer separates recovered and lost marked locations from added and removed unmarked predictions. The view starts with the largest Dice loss so a gain cannot hide a counterexample.

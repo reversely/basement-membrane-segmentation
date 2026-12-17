@@ -1,0 +1,246 @@
+{
+  "studies": {
+    "benchmark": "native02",
+    "reproduction": "transfer01",
+    "development": "inner01",
+    "overlap": "overlap01"
+  },
+  "loop": [
+    {
+      "owner": "Evaluator",
+      "title": "Locate the failure",
+      "action": "Identify the failing fields, affected region, denominator and stage. Compare the model against its immediate parent and the common reference.",
+      "output": "A specific open question",
+      "state": "Measured examples include seam errors, lost faint sites and suppression of review targets."
+    },
+    {
+      "owner": "Area research worker",
+      "title": "Search the literature",
+      "action": "Check prior experiments. Register public Valency queries, screen every ID, inspect contrary evidence and record how each method transfers to lung TEM.",
+      "output": "A screened evidence map",
+      "state": "Three workers completed the first review. The CLI can collect additional registered queries. Screening requires scientific review."
+    },
+    {
+      "owner": "Investigator",
+      "title": "Propose a discriminator",
+      "action": "Explain what remains unknown and what each competing explanation predicts. Identify the matched control, affected labels, expected cost and rejection rule.",
+      "output": "A testable proposal",
+      "state": "Proposals are documented. A paper or an agent recommendation cannot release a training job."
+    },
+    {
+      "owner": "Controller",
+      "title": "Register the experiment",
+      "action": "Check eligibility, duplication and protected budgets. Freeze the source, comparison, splits, draws, calibration and stopping rule. Keep outer outcomes out of development.",
+      "output": "A complete funded experiment brief",
+      "state": "Partial support exists for specific interventions. The proposed factorial study is paused."
+    },
+    {
+      "owner": "Numeric workers",
+      "title": "Run the whole comparison",
+      "action": "Lease jobs, fit on matched coordinates and predict clean fields. Recover interrupted work. Seal all required arms and splits before trusted evaluation.",
+      "output": "Maps, fitted heads and cost records",
+      "state": "The accepted brightness implementation completed all eight matched fits and twelve predictions. General scheduling remains incomplete."
+    },
+    {
+      "owner": "Evaluator and controller",
+      "title": "Decide and update the thread",
+      "action": "Report absolute and relative Dice changes, precision, recall, field reversals and measurement costs. Either close the question or identify the next observed failure.",
+      "output": "Evidence for a decision or a new question",
+      "state": "The map reads completed comparisons and screening records. End-to-end automatic selection and adaptive release remain open."
+    }
+  ],
+  "branches": [
+    {"case": "A method improves the mask but its explanation fails", "action": "Keep the useful result and close the contradicted prediction separately. For overlap, investigate context and weighting before changing the procedure."},
+    {"case": "A result is negative or incomplete", "action": "Preserve negative results. Repair an invalid implementation separately. Do not advance an incomplete comparison or count missing evidence as zero."},
+    {"case": "Two changes are supported for the same parent", "action": "Check that the second failure persists after the first change. Register the parent, each single change and their combination on matched splits. Compare against each single and report the interaction."},
+    {"case": "A search closes", "action": "Rank complete eligible methods by mean development Dice. Confirm once under the fixed rule. Release adaptive outcomes only after all searches lock or record a block."}
+  ],
+  "areas": [
+    {
+      "id": "context",
+      "title": "Image context and tiling",
+      "question": "Why does more context improve overlap while some traces leave the marked course?",
+      "lead": "overlap",
+      "threads": [
+        {
+          "id": "overlap",
+          "title": "Overlapping encoder tiles",
+          "status": "Retain",
+          "method": "G · Overlap",
+          "prediction": "Averaging predictions from overlapping cores should reduce errors where cores meet.",
+          "control": "Use each original W+E head on both grids. Halve the 224-pixel step and recalibrate the changed map on training regions only.",
+          "decision": "Keep the mask improvement. Reject the explanation that it came from better seam routing. Interior Dice improved about as much as seam Dice, and seam route preference fell.",
+          "next": "Distinguish the benefit of additional views from the effect of weighting those views. Preserve the field losses and review targets as counterexamples.",
+          "related": ["grid", "encoder", "retrieval"]
+        },
+        {
+          "id": "grid",
+          "title": "Patch origin and seam errors",
+          "status": "Mixed",
+          "method": "G · Shift",
+          "prediction": "If the encoder grid influences which route is preferred, shifting the origin should change the result even with frozen weights.",
+          "control": "Compare the original origin with translations of seven and fourteen native pixels. Map back to the same coordinates. Separate the interior from a one-token seam band.",
+          "decision": "Only T32 with T28 excluded lost seam preference under both translations. This opened the overlap test. The evidence did not support averaging the half-token shift.",
+          "next": "Keep patch origin, visible context and spatial blending distinct when interpreting the next test.",
+          "related": ["overlap", "sampling"]
+        },
+        {
+          "id": "encoder",
+          "title": "Frozen features and local context",
+          "status": "Retain",
+          "method": "E · W+E",
+          "prediction": "Features learned from images can separate a membrane from similar nearby structures more effectively than local intensity statistics alone.",
+          "control": "Fit W, E and W+E on identical coordinates with the same linear classifier and training-only threshold sweep. Check displaced encoder features separately.",
+          "decision": "The encoder supplied most of the improvement. Adding W to E helped three fixed regions and hurt two. The original development leaders beat W on a second draw.",
+          "next": "Check what the native branch contributes once the grid changes. Keep E alone as a control.",
+          "related": ["overlap", "native", "joint-brightness"]
+        },
+        {
+          "id": "native",
+          "title": "Wider native support",
+          "status": "Mixed",
+          "method": "W · L",
+          "prediction": "Surrounding tissue helps distinguish plausible dark lines from the drawn membrane.",
+          "control": "Compare intensity and 50 and 100 nm moments with the same channels plus 250 and 500 nm moments.",
+          "decision": "W improved Dice and precision while losing marked pixels. It remains the common comparator. The directional refit criterion was not met.",
+          "next": "Separate changes caused by a narrower calibrated mask from lost rank or displacement on the same reference sites.",
+          "related": ["brightness", "encoder"]
+        }
+      ]
+    },
+    {
+      "id": "robustness",
+      "title": "Contrast and physical scale",
+      "question": "Which changes recover faint stretches across different brightness and sampling conditions?",
+      "lead": "brightness",
+      "threads": [
+        {
+          "id": "brightness",
+          "title": "Local brightness on native features",
+          "status": "Mixed",
+          "method": "B · W",
+          "prediction": "Standardizing intensity within a 500 nm neighborhood should improve faint-site reach and reduce the penalty from halved contrast.",
+          "control": "Keep W and add either a locally or globally standardized intensity channel. Fit both on the same points and apply the frozen heads to unchanged and half-contrast images.",
+          "decision": "Local scaling improved mean Dice over W in all five searches, with lower recall in every search. Faint-site retention varied by region. Keep the native result separate from its encoder extension.",
+          "next": "Require evidence for a change that improves omission errors. A higher Dice from fewer predictions alone cannot explain faint-site robustness.",
+          "related": ["joint-brightness", "sampling", "retrieval"]
+        },
+        {
+          "id": "joint-brightness",
+          "title": "Brightness with the encoder",
+          "status": "Discard",
+          "method": "B · W+E",
+          "prediction": "A native brightness correction adds useful information to W+E.",
+          "control": "With T40 excluded, compare W+E against local and global single-channel additions using matched coordinates across all four splits.",
+          "decision": "Local scaling lost to both W+E and the matched global addition. The native result did not transfer to this parent in the one eligible search.",
+          "next": "Require an explanation and a new discriminator before another brightness refit on this parent.",
+          "related": ["brightness", "encoder", "interactions"]
+        },
+        {
+          "id": "sampling",
+          "title": "Pixel pitch versus information loss",
+          "status": "Inconclusive",
+          "method": "S · Resampling",
+          "prediction": "A relative loss confined to the coarser inference grid would support a working-pitch intervention.",
+          "control": "Compare each fine field with itself under an identity operation, area-averaged coarsening and a return to the original grid. Keep physical reference locations fixed.",
+          "decision": "A grid-specific loss did not recur across two regions within a search. The probe did not authorize fixed-pitch training.",
+          "next": "Distinguish digital resampling from differences between microscope acquisitions.",
+          "related": ["repeats", "grid"]
+        }
+      ]
+    },
+    {
+      "id": "morphology",
+      "title": "Continuity and measurement",
+      "question": "When does a better mask preserve the same course and the image evidence a reader would measure?",
+      "lead": "retrieval",
+      "threads": [
+        {
+          "id": "retrieval",
+          "title": "Finding faint stretches for review",
+          "status": "Mixed",
+          "method": "V · Ranking",
+          "prediction": "Changing the order of the same proposals should recover additional faint intervals within ten review positions.",
+          "control": "Keep the mask and proposal pool fixed. Compare score, contrast and chain-diverse ordering at five, ten and twenty positions.",
+          "decision": "Changing order could not recover sites absent from the selected pixels. Chain diversity produced no net ten-slot improvement in any search. Overlap also lost a suppressed target on T46.",
+          "next": "Attribute losses to selection, tracing, suppression or ranking before proposing an intervention. A ranking change cannot improve mask Dice.",
+          "related": ["tracing", "overlap", "smoothing"]
+        },
+        {
+          "id": "tracing",
+          "title": "Orientation on short chains",
+          "status": "Discard",
+          "method": "T · Tracing",
+          "prediction": "Estimating local orientation from the image should admit useful proposals on short predicted chains.",
+          "control": "Keep selected pixels and long chains fixed. Replace only missing short-chain directions with image-based estimates.",
+          "decision": "The larger proposal pool reduced ten-slot hits from 55 to 49. Twenty-slot hits rose from 80 to 83. Keep the original rule at the ten-slot budget.",
+          "next": "Explain which new proposals displaced useful targets before changing orientation again.",
+          "related": ["retrieval"]
+        },
+        {
+          "id": "smoothing",
+          "title": "Smoothing and profile placement",
+          "status": "Discard",
+          "method": "M · Placement",
+          "prediction": "A smoother search map may reconnect a faint stretch while moving a profile away from the marked course.",
+          "control": "Smooth W and W+E separately at 50 and 100 nm, recalibrate on training fields, then compare reach, profile error and retrieval on matched sites.",
+          "decision": "No region met the joint placement criteria. Three comparisons improved recovery or faint reach. Their shared-site error was unavailable and raw ten-slot retrieval was already zero.",
+          "next": "Keep the missing measurement explicit. The separate search and placement test has not been run.",
+          "related": ["retrieval", "repeats"]
+        },
+        {
+          "id": "repeats",
+          "title": "Repeat-view stability",
+          "status": "Inconclusive",
+          "method": "Acquisition pairs",
+          "prediction": "The same fitted procedure should reach corresponding sites after registration of a repeat acquisition.",
+          "control": "Use the four known translated pairs and compare only shared, in-bounds reference sites with unchanged weights.",
+          "decision": "Reach varied by pair. The original drawings do not independently mark the repeat images or supply true anatomical thickness.",
+          "next": "Keep repeat stability separate from independent edge agreement and disease claims.",
+          "related": ["sampling", "smoothing"]
+        }
+      ]
+    },
+    {
+      "id": "harness",
+      "title": "Experiment design and execution",
+      "question": "Can a result lead to a distinct, controlled investigation without manual dispatch between jobs?",
+      "lead": "interactions",
+      "threads": [
+        {
+          "id": "interactions",
+          "title": "Controlled combinations",
+          "status": "Paused",
+          "method": "Factorial design",
+          "prediction": "Two useful changes may add different information. Their combination should improve on each single change.",
+          "control": "Register a common parent, A, B and A+B on the same training draws and fields. Compare the combination with both singles and subtract their additive expectation.",
+          "decision": "The proposed matrix is paused for literature review. Earlier single-change gains do not by themselves authorize a new experiment. There are no new training results.",
+          "next": "A proposal needs a documented unresolved mechanism, a distinct prediction, a matched control, a rejection rule and a costed protocol.",
+          "related": ["overlap", "joint-brightness", "workers"]
+        },
+        {
+          "id": "workers",
+          "title": "Submitted code to measured results",
+          "status": "Verified",
+          "method": "Research API",
+          "prediction": "An accepted implementation can reproduce the trusted brightness comparison through independent numeric workers.",
+          "control": "Keep T01 excluded. Compare submitted local and global operators with the original scores and calibrated masks on the same inputs.",
+          "decision": "Eight isolated fits and twelve fresh predictions reproduced every score and threshold. This verifies built-in execution. The external coding adapter remains unproven.",
+          "next": "Separate evidence review and authorization from the mechanical queue. A valid negative result and a failed implementation need different outcomes.",
+          "related": ["brightness", "reproduction"]
+        },
+        {
+          "id": "reproduction",
+          "title": "Benchmark and training draws",
+          "status": "Verified",
+          "method": "Protocol",
+          "prediction": "Saved heads, identical training samples and explicit group exclusions allow a fair paired comparison.",
+          "control": "Preserve native grids, field hashes, overlap groups and training-only thresholds. Keep the independent second draw distinct from changing the images.",
+          "decision": "The four-method benchmark and its Windows reconstruction are recorded. The adaptive evaluation is still sealed.",
+          "next": "Keep cross-platform reproduction costs separate from new scientific fits. Do not select a method using released exploratory results.",
+          "related": ["workers", "encoder"]
+        }
+      ]
+    }
+  ]
+}

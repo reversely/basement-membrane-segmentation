@@ -1,5 +1,9 @@
 # Document index
 
+Start with the [research map](progress/research-map.md), [area literature
+reviews](progress/literature/README.md) and [research API](RESEARCH_API.md).
+The [handover](handoff/README.md) describes live operation and outstanding work.
+
 The root commit, `03c3452` (`initial commit`), placed the complete unzipped handoff here. [`SHA256SUMS`](SHA256SUMS) records the original files.
 
 | File | Role |

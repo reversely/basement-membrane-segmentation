@@ -1,0 +1,263 @@
+"""Connect the journal, measured comparisons and screened literature by scientific question."""
+from collections import Counter
+from functools import lru_cache
+import json
+import re
+from urllib.parse import quote, urlparse
+
+from .comparisons import compare, paired, read_training
+from .data import GROUPS, ROOT
+from .valency import digest
+
+
+DOCS = ROOT / 'docs' / 'progress'
+REPORTS = ROOT / 'artifacts' / 'reports'
+
+
+def read(path):
+    return json.loads(path.read_text(encoding='utf-8'))
+
+
+def journal(text, topics):
+    rows, seen = [], set()
+    for entry in re.split(r'(?m)^## ', text)[1:]:
+        header, meta, *blocks = re.split(r'\n\n+', entry.strip())
+        date, title = header.split(' | ', 1)
+        slug = re.sub('[^a-z0-9]+', '-', title.lower()).strip('-')
+        stage = re.match(r'^\*\*([^*]+)\*\*', meta)
+        tags = re.findall(r'\[([^\]]+)\]\(threads/([a-z0-9-]+)\.md\)', meta)
+        runs = re.findall(r'`([a-zA-Z0-9_-]+)`', meta)
+        if (not stage or not blocks or slug in seen or not tags
+                or any(topics.get(key, {}).get('title') != label for label, key in tags)):
+            raise ValueError('Invalid journal entry or thread reference in ' + title)
+        seen.add(slug)
+        rows.append(dict(date=date, title=title, slug=slug, stage=stage[1], blocks=blocks,
+                         threads=[key for label, key in tags], runs=runs))
+    return rows
+
+
+def source_link(paper):
+    identifier = quote(paper['id'], safe='./')
+    if paper['source'] == 'pubmed':
+        return 'https://pubmed.ncbi.nlm.nih.gov/' + identifier + '/'
+    if paper['source'] == 'arxiv':
+        return 'https://arxiv.org/abs/' + identifier
+    if paper.get('doi'):
+        return 'https://doi.org/' + quote(paper['doi'], safe='./')
+    if paper['source'] == 'biorxiv':
+        return 'https://www.biorxiv.org/content/' + identifier
+
+
+def literature(directory):
+    if not (directory/'queries.json').exists():
+        return None
+    requests = read(directory/'queries.json')
+    protocol = (directory/'protocol.md').read_text(encoding='utf-8')
+    papers, queries = {}, []
+    for q in requests:
+        path = directory/'searches'/(q['id']+'.json')
+        if not path.exists():
+            queries.append(dict(q, status='pending', ids=[]))
+            continue
+        report = read(path)
+        if report['query'] != q or report['server'] != 'valency':
+            raise ValueError('Search receipt does not match the protocol')
+        ids = []
+        for p in report['papers']:
+            entry = papers.setdefault(p['id'], dict(p, url=source_link(p), queries=[], status='unscreened'))
+            entry['queries'].append(q['id'])
+            ids.append(p['id'])
+        queries.append(dict(q, status='recorded', started=report['started'], ids=ids,
+                            original_protocol=report['protocol_digest']==digest(protocol),
+                            warnings=report['warnings'], digest=report['response_digest']))
+    if (directory/'screening.json').exists():
+        seen = set()
+        for item in read(directory/'screening.json'):
+            key = item['id']
+            if (key in seen or key not in papers or not item['reason'].strip() or
+                    item['status'] not in ('included','background','excluded','duplicate')):
+                raise ValueError('Unmatched or duplicate screening decision for ' + key)
+            seen.add(key)
+            papers[key].update(status=item['status'], reason=item['reason'])
+    findings = read(directory/'findings.json') if (directory/'findings.json').exists() else {}
+    reviewed = {}
+    for item in findings.get('papers', []):
+        key = item['id']
+        url = urlparse(item['url'])
+        if (url.scheme != 'https' or not url.hostname or key in reviewed or key not in papers or
+                item['query'] not in papers[key]['queries'] or papers[key]['status'] != 'included'):
+            raise ValueError('A finding needs a screened paper and its recorded query')
+        reviewed[key] = item
+        papers[key].update(item)
+    for idea in findings.get('proposals', []):
+        if not idea['sources'] or set(idea['sources']) - reviewed.keys():
+            raise ValueError('Proposal requires screened evidence')
+    counts = Counter(p['status'] for p in papers.values())
+    return dict(searches=queries, hits=sum(len(q['ids']) for q in queries), records=len(papers), counts=dict(counts),
+                papers=list(papers.values()), question=findings.get('question'), conclusion=findings.get('conclusion'),
+                limitations=findings.get('limitations'), proposals=findings.get('proposals', []),
+                protocol=protocol, screened=len(papers)-counts['unscreened'])
+
+
+def measured(studies, topics):
+    """All absolute changes use paired region means. Relative changes use the ratio of those means."""
+    benchmark, inner, fixed = (studies[k] for k in ('benchmark','development','overlap'))
+    root = REPORTS / inner
+    base = read(REPORTS/benchmark/'results.json')['per_field']
+    training = read_training(root)
+    def add(topic, name, run, evidence, result, scope, **extra):
+        topics[topic]['effects'].append(dict(name=name, run=run, evidence=evidence, scope=scope, **result, **extra))
+    def fields(method):
+        return {f: v for k, rows in base.items() if k.split('/')[3] == method for f,v in rows.items()}
+    for topic, parent, method in [('native','L','W'), ('encoder','W','E'), ('encoder','W','W+E'), ('encoder','E','W+E')]:
+        add(topic, method+' vs '+parent, benchmark, 'results.json',
+            compare(fields(parent), fields(method), GROUPS), 'Fixed benchmark')
+    draws = read(root/'confirmation-evidence.json')
+    for search in GROUPS:
+        p = draws[search+'.plan.json']
+        for offset in (0, p['seed_offset']):
+            scope = search+' excluded · Draw '+('2' if offset else '1')
+            add('encoder', p['method']+' vs W', inner, 'confirmation-receipts.json' if offset else 'inner-receipts.json',
+                paired(training, search, 'W', p['method'], offset), scope)
+    assessed = read(root/'assessment-evidence.json')
+    for key, report in assessed.items():
+        search, method, _ = key.split('/')
+        joint = method.endswith('+E')
+        for parent in (('W+E','B-global+E') if joint else ('W','B-global')):
+            diagnostic = report['summary'][parent]['mean']
+            add('joint-brightness' if joint else 'brightness', method+' vs '+parent, inner, 'assessment-evidence.json',
+                paired(training, search, parent, method), search+' excluded · Draw 1', diagnostic=diagnostic)
+    for trial in read(root/'smoothing-evidence.json').values():
+        s, parent = trial['search'], trial['parent']
+        def smoothed(key):
+            return {f: names[key] for entries in trial['fields'].values() for f,names in entries.items()}
+        for scale in sorted(trial['scales'], key=int):
+            add('smoothing', parent+' '+scale+' nm vs raw', inner, 'smoothing-evidence.json',
+                compare(smoothed('raw'),smoothed(scale),set(GROUPS)-{s}), s+' excluded')
+    evidence = read(root/'grid-evidence.json')
+    for path, trial in evidence.items():
+        if not path.endswith('/results.json'):
+            continue
+        s = trial['search']
+        scores = {f: v['scores'] for entries in trial['fields'].values() for f,v in entries.items()}
+        def grid(name):
+            return {f:v[name]['whole'] for f,v in scores.items()}
+        for method in sorted(next(iter(scores.values()))):
+            if '@' in method:
+                parent, step = method.split('@')
+                add('grid', parent+' shifted '+step+' px vs original', inner, 'grid-evidence.json',
+                    compare(grid(parent),grid(method),set(GROUPS)-{s}), s+' excluded · Frozen cutoff')
+    repeats = read(root/'grid-repeat.json')
+    for record in read(root/'grid-interventions.json').values():
+        p, action = record['plan'], record['action']
+        s = p['search']
+        def arm(name):
+            return {f:r['assessment']['methods'][name or r['method']]
+                    for items in record['fields'].values() for f,r in items.items()}
+        add('overlap', action.title()+' vs '+p['parent'], inner, 'grid-interventions.json',
+            compare(arm(p['parent']),arm(None),set(GROUPS)-{s}), s+' excluded · Draw 1',
+            diagnostic=record['summary']['comparisons'][p['parent']]['mean'])
+        if s+'/'+action in repeats:
+            rows = repeats[s+'/'+action]['results']['fields']
+            def again(k):
+                return {f:r[k] for items in rows.values() for f,r in items.items()}
+            add('overlap', action.title()+' vs '+p['parent'], inner, 'grid-repeat.json',
+                compare(again('parent'),again('changed'),set(GROUPS)-{s}), s+' excluded · Draw 2')
+    study = read(REPORTS/fixed/'comparison.json')
+    results = study['results']
+    def original(k):
+        return {f:r[k] for f,r in results['fields'].items()}
+    estimate = compare(original('parent'),original('changed'), GROUPS)
+    add('overlap', 'Overlap vs '+study['plan']['method'], fixed, 'comparison.json', estimate, 'Fixed exploratory')
+    return dict(run=fixed, estimate=estimate, fields=results['fields'], groups=study['plan']['folds'])
+
+
+def diagnostics(studies, topics):
+    """Review-only and acquisition checks have different denominators from whole-field Dice."""
+    dev, restored = studies['development'], studies['reproduction']
+    root = REPORTS/dev
+    def table(topic, run, file, columns, rows, note):
+        topics[topic]['observations'] = dict(run=run, evidence=file, columns=columns, rows=rows, note=note)
+
+    file = 'tangents-evidence.json'
+    appearances = [sample for trial in read(root/file).values() for fields in trial['fields'].values()
+                   for sample in fields.values()]
+    rows = []
+    for k in ('Q5','Q10','Q20'):
+        before = sum(v['baseline'][k]['hits'] for v in appearances)
+        after = sum(v['changed']['summary'][k]['hits'] for v in appearances)
+        targets = sum(v['baseline'][k]['targets'] for v in appearances)
+        if targets != sum(v['changed']['summary'][k]['targets'] for v in appearances):
+            raise ValueError('Mismatched tracing target sets')
+        rows.append([k, targets, before, after, f'{(after-before)/before:+.2%}' if before else 'Unavailable'])
+    table('tracing',dev,file,['Budget','Targets','Original hits','Changed hits','Relative'],rows,
+          'Counts over repeated field appearances. The search mask stayed fixed, so the tracing change has no Dice gain.')
+
+    file = 'retrieval-evidence.json'
+    targets = [t for key, record in read(root/file).items() if key.split('/')[2]=='W+E'
+               for t in record['targets'].values()]
+    columns = ('retrieved','search','tracing','suppression','budget')
+    rows = []
+    for name in ('contrast','score','diverse'):
+        losses = Counter(t['orders'][name]['Q10'] for t in targets)
+        if set(losses)-set(columns):
+            raise ValueError('Unaccounted review stage')
+        rows.append([name.capitalize(), *[losses[c] for c in columns]])
+    table('retrieval',dev,file,['Order','Found','Search loss','Trace loss','Suppressed','Beyond ten'],rows,
+          f'W+E on {len(targets)} faint interval appearances at ten positions per image. The three orderings use identical predictions.')
+
+    file = 'sampling-evidence.json'
+    rows = []
+    for s, trial in read(root/file).items():
+        for label, record in trial['effects'].items():
+            causes = Counter(v['finding'] for v in record['regions'].values())
+            rows.append([trial['search'],label,causes['no relative coarsening loss'],causes['information loss'],
+                         causes['grid sensitivity']])
+    table('sampling',dev,file,['Excluded','Pair','No loss','Detail loss','Grid only'],rows,
+          'Counts over eligible fine regions in each search. The same tissue can appear in more than one search.')
+
+    file = 'repeats-evidence.json'
+    rows = []
+    for key, study in read(REPORTS/restored/file).items():
+        p = study['methods']['W+E']['profiles']
+        rows.append([key.removesuffix('.json').replace('-',' → '), p['jointly_reached'],p['eligible'],
+                     f"{p['reach']:.2%}" if p['reach'] is not None else 'Unavailable'])
+    table('repeats',restored,file,['Original → repeat','Reached in both','Eligible sites','Joint reach'],rows,
+          'W+E on registered views of the same locations. Repeat reach cannot validate anatomical thickness.')
+
+    file = 'operator-evidence.json'
+    rows = []
+    for key, study in read(root/file).items():
+        s = study['evaluation']['summary']
+        rows.append([key,s['images'],s['identical_scores'],s['identical_thresholds'],s['changed_binary_pixels']])
+    table('workers',dev,file,['Excluded','Predictions','Identical scores','Identical cutoffs','Pixels changed'],rows,
+          'Verification against existing predictions. The same fields do not add independent scientific evidence.')
+
+
+def research():
+    paths = [DOCS/'research-areas.json', DOCS/'research-journal.md']
+    paths.extend(sorted((DOCS/'literature').glob('**/*.json')))
+    paths.extend(sorted((DOCS/'literature').glob('*/protocol.md')))
+    paths.extend(sorted(REPORTS.glob('*/*.json')))
+    return _research(tuple((str(p), p.stat().st_mtime_ns) for p in paths))
+
+
+@lru_cache(maxsize=1)
+def _research(version):
+    config = read(DOCS/'research-areas.json')
+    topics = {}
+    for area in config['areas']:
+        area['literature'] = literature(DOCS/'literature'/area['id'])
+        for thread in area['threads']:
+            if thread['id'] in topics:
+                raise ValueError('Duplicate hypothesis')
+            topics[thread['id']] = thread
+            thread.update(area=area['id'], effects=[])
+    entries = journal((DOCS/'research-journal.md').read_text(encoding='utf-8'),topics)
+    for key, topic in topics.items():
+        topic['entries'] = [e['slug'] for e in entries if key in e['threads']]
+        if not topic['entries'] or set(topic['related'])-topics.keys():
+            raise ValueError('Missing journal entry or related question for '+key)
+    comparison = measured(config['studies'],topics)
+    diagnostics(config['studies'],topics)
+    return dict(config, entries=entries, comparison=comparison)
