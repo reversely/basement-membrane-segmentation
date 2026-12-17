@@ -2,7 +2,7 @@
 
 [Research map](../research-map.md) · Classifier and optimization · [Open in the dashboard](http://127.0.0.1:8765/research?area=classifier&thread=five-nonlinear-head)
 
-**Registered** · Compare both grids in all five folds against the archived overlap score, a fresh logistic fit and the matched active control.
+**Supported** · 45.79% Dice across all five studied regions. +2.205 pp against archived overlap (+5.06% relative). Precision +5.543 pp, recall -0.505 pp. Dice increased in 4 of five regions.
 
 ## What would distinguish the explanations?
 
@@ -10,11 +10,37 @@ Overlapping tanh will exceed archived W+E overlap in equal-region Dice and also 
 
 Match tanh and identity on all 393 features, width 16, initialization, training pixels, batch order, AdamW updates and calibration procedure. Change only the hidden activation. Fit fresh W+E on the same training groups and matched pixels to assess whether refitting explains the archived comparison.
 
-[Trial protocol](../experiments/five-nonlinear-head/protocol.md) · [Matched inputs](../experiments/five-nonlinear-head/registration.json)
+## Paired results
+
+Fields are averaged within regions. Each region then has equal weight. Relative change divides the Dice difference by the parent mean. Wins count positive regional Dice differences. The repeated training draws use the same fields.
+
+| Comparison | Scope | Parent Dice | New Dice | Change | Relative | Precision Δ | Recall Δ | Wins |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| overlap-tanh vs original-archive | Fixed · Five regions | 41.04% | 45.79% | +4.75 pp | +11.58% | +10.12 pp | +0.062 pp | 5/5 |
+| overlap-tanh vs original-identity | Fixed · Five regions | 43.03% | 45.79% | +2.76 pp | +6.42% | +7.14 pp | -0.68 pp | 5/5 |
+| overlap-tanh vs original-linear | Fixed · Five regions | 41.07% | 45.79% | +4.72 pp | +11.48% | +10.07 pp | +0.033 pp | 5/5 |
+| overlap-tanh vs original-tanh | Fixed · Five regions | 44.10% | 45.79% | +1.69 pp | +3.84% | +3.15 pp | +1.13 pp | 5/5 |
+| overlap-tanh vs overlap-identity | Fixed · Five regions | 45.21% | 45.79% | +0.58 pp | +1.28% | +3.54 pp | -1.27 pp | 3/5 |
+| overlap-tanh vs overlap-linear | Fixed · Five regions | 43.60% | 45.79% | +2.19 pp | +5.01% | +5.48 pp | -0.47 pp | 4/5 |
+| overlap-tanh vs overlap-archive | Fixed · Five regions | 43.59% | 45.79% | +2.21 pp | +5.06% | +5.54 pp | -0.51 pp | 4/5 |
+
+### Did the same change help review?
+
+| Comparison | Scope | Recovery Δ | Faint reach Δ | Route preference Δ | Ten-slot retrieval Δ |
+| --- | --- | --- | --- | --- | --- |
+| overlap-tanh vs original-archive | Fixed · Five regions | +7.00 pp | +7.62 pp | +0.92 pp | +16.19 pp |
+| overlap-tanh vs original-identity | Fixed · Five regions | +4.69 pp | +4.56 pp | +3.78 pp | +21.75 pp |
+| overlap-tanh vs original-linear | Fixed · Five regions | +6.97 pp | +7.64 pp | +0.85 pp | +13.33 pp |
+| overlap-tanh vs original-tanh | Fixed · Five regions | +2.23 pp | +4.70 pp | +0.088 pp | +3.31 pp |
+| overlap-tanh vs overlap-identity | Fixed · Five regions | +2.05 pp | +0.20 pp | +1.63 pp | +15.56 pp |
+| overlap-tanh vs overlap-linear | Fixed · Five regions | +3.42 pp | +1.51 pp | +1.44 pp | +14.40 pp |
+| overlap-tanh vs overlap-archive | Fixed · Five regions | +3.55 pp | +1.46 pp | +1.44 pp | +16.90 pp |
+
+[Trial protocol](../experiments/five-nonlinear-head/protocol.md) · [Matched inputs](../experiments/five-nonlinear-head/registration.json) · [Measurements](../experiments/five-nonlinear-head/results.json)
 
 ## Next decision
 
-Reject the primary improvement if overlapping tanh ties or loses to archived W+E overlap. Withhold the specific nonlinear advantage if it ties or loses to either fresh W+E or identity on overlap, even if the primary comparison passes. Original-grid or auxiliary gains cannot rescue a failed overlap comparison. A repeated image 8 Dice loss against both controls accompanied by lower recall would rule out interpreting a positive mean as broadly improved recovery. Retain image 7 and any new reversals in the assessment.
+Does tanh retain its Dice and route-preference advantage over identity at matched recall without increasing omission length? Compare paired threshold sweeps with a prespecified recall target and region-level reporting.
 
 [Screened literature and proposals](../literature/classifier/README.md) · [Screening decisions](../literature/classifier/screening.json)
 
@@ -25,6 +51,18 @@ Reject the primary improvement if overlapping tanh ties or loses to archived W+E
 2026-12-17 · 05:20 UTC · Five-region assignment · [Full entry](../cycles/journal.md#model-investigations-assignment-nonlinear-head)
 
 Tanh raised equal-region Dice from 37.28% to 40.48% against W+E (+3.201 percentage points, 8.59% relative), but only from 39.99% against identity (+0.488 points, 1.22% relative). It beat both comparators in three of four regions and six of eight fields. Against identity, precision gained 3.398 points while recall lost 1.032 points. Both region 4 fields reversed the Dice benefit. Image 8 fell from 42.53% to 38.48% against identity, with recall falling from 34.42% to 27.35%. This supports evaluating a precision-led trade-off. Unmarked tissue remains of unknown status.
+
+### Result · Five regions · Does nonlinear feature mixing help?
+
+2026-12-17 · 05:48 UTC · Measured result · [Full entry](../cycles/journal.md#model-investigations-result-five-nonlinear-head)
+
+45.79% Dice across all five studied regions. +2.205 pp against archived overlap (+5.06% relative). Precision +5.543 pp, recall -0.505 pp. Dice increased in 4 of five regions.
+
+### Interpret · Five regions · Does nonlinear feature mixing help?
+
+2026-12-17 · 05:48 UTC · Five-region interpretation · [Full entry](../cycles/journal.md#model-investigations-report-five-nonlinear-head)
+
+Across five equally weighted regions, overlap-tanh improved Dice from 0.43586 to 0.45791 (+0.02205), winning four regions. Precision rose 0.05543 and recall fell 0.00505. Route preference P rose 0.01441 and faint reach F rose 0.01462. Against the linear refit, Dice improved 0.02187. Against matched identity, the gain narrowed to 0.00578, with precision +0.03544, recall −0.01267, P +0.01625 and F +0.00205. Omission length increased in six of nine fields, averaging approximately +17.1 nm with equal region weights.
 
 ## Related questions
 

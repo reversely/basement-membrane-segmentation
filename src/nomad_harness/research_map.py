@@ -9,6 +9,7 @@ from urllib.parse import quote, urlparse
 from .comparisons import compare, paired, read_training
 from .data import GROUPS, ROOT
 from .factor_design import existing_interactions
+from .fixed_board import board
 from .trial_records import attach as attach_trial
 from .valency import digest, slug
 
@@ -426,4 +427,5 @@ def _research(version):
             raise ValueError('Missing journal entry or related question for '+key)
     comparison = measured(config['studies'],topics)
     diagnostics(config['studies'],topics)
-    return dict(config, entries=entries, comparison=comparison, review=review,cycles=cycles)
+    return dict(config,entries=entries,comparison=comparison,review=review,cycles=cycles,
+                **board(topics,comparison))

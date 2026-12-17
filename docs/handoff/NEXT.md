@@ -13,13 +13,15 @@ fixed-score assignments are separate. Keep leases, signed responses and
 all failure records when repairing an interrupted run. The [overview](../progress/maps/README.md)
 tracks model, label, acquisition, context and measurement coverage.
 
-Check the
-primary methods and their transfer limitations before adopting a proposal.
+Check the primary methods and their transfer limitations before adopting a proposal.
 The [experiment agenda](../progress/literature/agenda.md) lists which
 observations are missing. The check on existing maps showed redistribution.
 The matched contributors exposed a trade-off in every region. Do not retry
-the center-weighting branch under the same hypothesis. Follow the registered
-intensity trial and the matched five-region queue. Retain the independent
+the center-weighting branch under the same hypothesis. The intensity
+alignment test closed after a loss. Track the [five-region queue](../progress/five-region.md)
+and [interaction matrix](../progress/experiments/joint-t28-0/README.md).
+Implement and observe the [transfer contract](../progress/cycles/model-investigations/transfer.md)
+for joint changes. Retain the independent
 mechanism tests and the interaction with grid spacing.
 The [context](../progress/literature/context/README.md) map distinguishes a
 moving score discontinuity from a wrong turn. The [robustness](../progress/literature/robustness/README.md)

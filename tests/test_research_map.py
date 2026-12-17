@@ -6,6 +6,7 @@ import pytest
 from nomad_harness.comparisons import compare, paired, read_training
 from nomad_harness.data import GROUPS
 from nomad_harness.factor_design import existing_interactions
+from nomad_harness.fixed_board import paired as field_counts
 from nomad_harness.research_map import DOCS, REPORTS, read, research
 
 
@@ -25,6 +26,24 @@ def test_fixed_claim_uses_same_five_groups_and_pixel_counts():
     after.pop(next(iter(after)))
     with pytest.raises(ValueError,match='Incomplete'):
         compare(before,after,GROUPS)
+
+
+def test_common_ranking_retains_every_control_and_ignores_secondary_grids():
+    data = research()
+    rows = data['fixed_results']
+    assert rows and data['best_fixed']==next(r for r in rows if r['supported'])
+    assert rows==sorted(rows,key=lambda r:(-r['candidate']['dice'],r['trial'],r['arm']))
+    for r in rows:
+        result = read(DOCS/'experiments'/r['trial']/'results.json')['results']
+        assert r['arm'].startswith('overlap-')
+        assert r['reference']==data['comparison']['estimate']['candidate']
+        assert {'overlap-archive','overlap-linear'} < set(r['controls'])
+        assert all(k.startswith('overlap-') for k in r['controls'])
+        for k,gain in r['controls'].items():
+            pair = field_counts(result['fields'],r['arm'],k)
+            assert pair['candidate']==r['candidate']
+            assert pair['delta']['dice']==gain
+        assert r['supported']==(min(r['controls'].values())>0)
 
 
 def test_every_screened_id_and_journal_thread_is_reachable():

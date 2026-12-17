@@ -20,13 +20,18 @@ validates its citations and records the decision. A repeat uses the second
 archived training draw. The five-region worker separately repeats promising
 interventions on the common benchmark. Both register before fitting. The
 queue stops when every transition finishes, time runs out or no authorized
-work remains. Review `errors` and `five.errors` for a blocked branch.
+work remains. Review `errors`, `five.errors`, `matrix.errors` and
+`publication_error` for a blocked branch. The Overview pane follows
+`best_fixed` in the [research feed](http://127.0.0.1:8765/api/research).
+Compare with the [published table](../progress/five-region.md) after
+the next publication event.
 
 Inspect `.nomad/cycles/model-investigations/state.json` for agent activity,
 reservations and events. `turns/<task>/<attempt>/` holds the scoped packet,
 lifecycle and returned JSON. Numeric ledgers remain in `.nomad/trials/<id>/`.
 Public results and investigator decisions are in `docs/progress/experiments/`
-and `docs/progress/cycles/`. Republish the linked pages with
+and `docs/progress/cycles/`. The controller publishes pages after a release
+or decision. After editing the publication code, republish the linked pages with
 `python scripts/publish_research.py`, then verify with `--check`.
 
 ## One visible research workspace

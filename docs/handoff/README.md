@@ -3,7 +3,9 @@
 [Research map](../progress/research-map.md) · [Reviewed literature](../progress/literature/README.md) · [Field results](../../artifacts/reports/overlap01/report.md)
 
 The common five-region reference is **43.59% Dice**, up from 41.04% with
-the same fitted models. The [area diagrams](../progress/maps/README.md)
+the same fitted models. The [current score table](../progress/five-region.md)
+includes the nonlinear classifier at **45.79%** and every completed
+comparison, including losses. The [area diagrams](../progress/maps/README.md)
 and [controller journal](../progress/cycles/journal.md) show what is
 being tested against it. The Windows entry point is `.\nomad.cmd desk --open`.
 It attaches a single psmux workspace. Check its Trials view before starting work.

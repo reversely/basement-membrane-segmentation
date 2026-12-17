@@ -61,7 +61,7 @@ def collect():
             t['status']='interrupted'
     return dict(areas=areas, entries=entries, running=running, jobs=jobs,review=catalog['review'],trials=trials,
                 threads=sum(len(a['threads']) for a in catalog['areas']),
-                cycles=local_status(catalog['cycles']),
+                cycles=local_status(catalog['cycles']), best_fixed=catalog['best_fixed'],
                 scope=catalog['studies']['overlap'], comparison=load(results)['results'] if results.exists() else None)
 
 
@@ -116,10 +116,13 @@ def screen(view, data, width, height, port, online):
             if jobs:
                 row('Last command    '+jobs[-1]['label'], MUTED, right=jobs[-1]['status'])
         if data['comparison']:
-            result = data['comparison']
-            totals = result['means']
-            label('Fixed comparison    /    '+data['scope'], 'Same collection  ·  exploratory')
-            row('Metric                Original W+E      Overlap      Change       Relative', MUTED)
+            best = data.get('best_fixed')
+            result = best or data['comparison']
+            totals = dict(parent=best['reference'],changed=best['candidate']) if best else result['means']
+            study = best['trial'] if best else data['scope']
+            label('Five regions    /    '+study, 'Same collection  ·  exploratory')
+            previous,current = ('Overlap W+E','Candidate') if best else ('Original W+E','Overlap')
+            row(f"{'Metric':<21}{previous:>12}{current:>13}      Change       Relative", MUTED)
             for key in ('dice', 'precision', 'recall'):
                 a, b = (totals[k][key] for k in ('parent','changed'))
                 if None in (a, b):

@@ -5,9 +5,11 @@ micrographs follows the marked basal lamina, including faint stretches and
 bends. Dice, precision and recall measure agreement with the drawings. Other
 checks ask which stretches were missed and whether review positions are useful.
 
-**Current result** · Overlapping encoder tiles raised equal-region Dice from
-**41.04% to 43.59%** on the nine original images. The gain was 2.55 percentage
-points or 6.20% relative. Four of five regions improved. T24 lost 1.01 points.
+**[Five-region results](docs/progress/five-region.md)** · Overlapping encoder tiles
+raised equal-region Dice from **41.04% to 43.59%** on the nine original images.
+A nonlinear classifier on the overlapping grid reached **45.79%**. It gained
+2.21 points over archived overlap and 0.58 over its matched identity control.
+Precision rose 5.54 points and recall fell 0.51 points against the archive.
 This is an exploratory comparison on previously studied tissue. An external
 ranking and the adaptive procedure's final score are both unknown.
 
@@ -27,9 +29,12 @@ the [operating guide](docs/handoff/OPERATIONS.md) to resume a study.
 
 ## What can the research API do today?
 
-**A built-in implementation can take an authorized experiment from a code
-change to measured predictions.** The controller still has to be told which
-experiment to run. A fully autonomous study has yet to run.
+**The controller runs score-driven investigations.** After a full measurement,
+an area investigator cites the evidence, explains a counterexample and chooses
+among admissible next steps. The controller registers and runs the matched
+work. Separate rules commission the [common five-region comparison](docs/progress/cycles/model-investigations/five-region.md)
+and [combination studies](docs/progress/cycles/model-investigations/combinations.md).
+Novel code submissions and the sealed adaptive search have separate requirements.
 
 A concrete example used the T01 search in `inner01`. The controller kept T01
 out of development and asked whether standardizing brightness in a 500 nm
@@ -60,6 +65,8 @@ from scientific findings. [Next work](docs/handoff/NEXT.md) lists open requireme
 | Original benchmark on five held-out groups | W+E achieved 41.04% mean Dice | Strongest of the original four methods |
 | Overlap with T28 excluded | 37.28% to 39.35% on draw one, 37.05% to 39.39% on draw two | Same four validation regions. Preference for marked routes near seams declined |
 | Fixed overlap comparison on all five groups | 41.04% to 43.59% | Same frozen heads. Precision rose 4.58 points and recall rose 0.57 points |
+| Course weighting on overlap | 43.59% to 44.20% | Four regions improved. Route preference fell 1.68 points |
+| Nonlinear classifier on overlap | 43.59% to 45.79% | Four regions improved. T40 lost 0.57 points. The longest missed stretch grew in six images |
 | Locked adaptive procedure | No released score | Five search decisions remain outstanding |
 
 W uses local image statistics. E uses the frozen DINOv2 encoder. W+E combines

@@ -307,3 +307,33 @@ Does correctly aligned morphology information improve Dice at matched precision 
 Within this comparison only, pair course with repeated matched morphology permutations and the linear refit. Hold fields, fitting budget and evaluation rules fixed. Retain archived overlap as the primary reference and equal region weights. Report regional recall and field-level omissions alongside Dice, P and F.
 
 Reject a morphology-specific recovery explanation if the Dice advantage disappears against matched permutations or refit, or if recall gains fail to translate into preserved P and F and shorter omissions in the vulnerable fields.
+
+<a id="model-investigations-result-five-nonlinear-head"></a>
+
+## 2026-12-17 · 05:48 UTC | Result · Five regions · Does nonlinear feature mixing help?
+
+Measured result · [five-nonlinear-head](../threads/five-nonlinear-head.md) · [nonlinear-head](../threads/nonlinear-head.md) · [Source](../experiments/five-nonlinear-head/results.json)
+
+45.79% Dice across all five studied regions. +2.205 pp against archived overlap (+5.06% relative). Precision +5.543 pp, recall -0.505 pp. Dice increased in 4 of five regions.
+
+Regional Dice changes against the reference were T01 +3.277 pp, T24 +4.419 pp, T28 +2.583 pp, T32 +1.313 pp, T40 -0.566 pp.
+
+26.1 minutes of recorded work across 75 job attempts. All controls completed before publication.
+
+<a id="model-investigations-report-five-nonlinear-head"></a>
+
+## 2026-12-17 · 05:48 UTC | Interpret · Five regions · Does nonlinear feature mixing help?
+
+Five-region interpretation · [five-nonlinear-head](../threads/five-nonlinear-head.md) · [nonlinear-head](../threads/nonlinear-head.md) · [Source](../cycles/model-investigations/reports/nonlinear-head.json)
+
+Across five equally weighted regions, overlap-tanh improved Dice from 0.43586 to 0.45791 (+0.02205), winning four regions. Precision rose 0.05543 and recall fell 0.00505. Route preference P rose 0.01441 and faint reach F rose 0.01462. Against the linear refit, Dice improved 0.02187. Against matched identity, the gain narrowed to 0.00578, with precision +0.03544, recall −0.01267, P +0.01625 and F +0.00205. Omission length increased in six of nine fields, averaging approximately +17.1 nm with equal region weights.
+
+T40 lost 0.00566 Dice despite precision improving 0.13402. Recall fell 0.07019 and T46 omission length increased 206.0 nm. T28 reversed from a Dice gain of 0.02583 against archive to a loss of 0.00833 against identity. T40 also lost against identity. Conversely, T24 gained 0.04419 Dice and 0.07640 recall against archive, yet T26 omissions lengthened 110.1 nm.
+
+The apparent benefit is predominantly higher precision. The matched control suggests much of the archive improvement is shared with identity. The remaining tanh advantage may reflect a more selective operating point, with limited evidence of additional faint reach and potential continuity costs. These are exploratory observations on a previously studied collection.
+
+Does tanh retain its Dice and route-preference advantage over identity at matched recall without increasing omission length? Compare paired threshold sweeps with a prespecified recall target and region-level reporting.
+
+Hold overlap inputs, training data, fitting procedure, evaluation fields and region weights fixed. Use identity as the active control and retain linear refit and archive as references. Select thresholds using training data only.
+
+Reject the proposed tanh-specific benefit if matched-recall Dice or P gains disappear, faint reach deteriorates, or mean omission length increases. Inspect T28 and T40 separately for persistent reversals.

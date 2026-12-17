@@ -114,6 +114,7 @@ def overview(data):
              f"({change(v['delta']['dice'])}, {change(v['relative'],'%')} relative) in the "+
              f"[five-region overlap comparison](../../artifacts/reports/{result['run']}/report.md). "+
              'These fields already informed the design. The adaptive procedure has no released score.','',
+             lead(data)+' [Five-region comparison table](five-region.md)','',
              '[All area diagrams](maps/README.md) · [Controller journal](cycles/journal.md) · '+
              '[Open the map](http://127.0.0.1:8765/research) · [Chronological journal](research-journal.md) · '+
              '[Experiment proposals](literature/agenda.md) · [Papers by area](literature/papers.md) · [Research API](../RESEARCH_API.md)','',
@@ -256,6 +257,75 @@ def experiment(report):
     return lines
 
 
+def lead(data):
+    r = data['best_fixed']
+    if not r:
+        return 'No subsequent candidate has beaten every required control.'
+    a,d = r['candidate'],r['delta']
+    return (f"**{percent(a['dice'])} Dice** for [{r['arm']}](threads/{r['trial']}.md), "
+            f"{change(d['dice'])} ({change(r['relative'],'%')} relative) over archived overlap. "
+            f"Precision changed by {change(d['precision'])}, recall by {change(d['recall'])}. "
+            f"{r['wins']} of {len(r['regions'])} regions improved.")
+
+
+def five_region(data,topics):
+    from nomad_harness.data import MARKED
+    baseline = data['comparison']
+    rows = data['fixed_results']
+    lines = ['# Five regions, nine marked lung images','',lead(data),'',
+             '[Research map](research-map.md) · [Controller journal](cycles/journal.md) · '
+             f"[Original and overlap reference](../../artifacts/reports/{baseline['run']}/report.md)",'',
+             'Train on four acquisition regions and test on the fifth, rotating all five. Average fields within each '
+             'region, then weight the five regions equally. Thresholds come from training fields. The unit of '
+             'comparison is an acquisition region. These images already informed model design. There is no '
+             'external ranking or independent thickness assessment here.','',
+             '## Registered candidates','',
+             'The leading candidate must improve on the archived overlap mask and every matched overlap control. '
+             'Rank supported candidates by unrounded Dice, breaking ties by study and arm name. Keep all '
+             'measured losses. Percentage points (pp) are absolute differences. Relative gains divide the '
+             'difference by the reference score.','']
+    lines += table(['Overlap candidate','Dice','vs archive','Relative','Precision','Recall','Regions improved','All controls beaten'],
+                   [[f"[{r['arm']}](threads/{r['trial']}.md)",percent(r['candidate']['dice']),change(r['delta']['dice']),
+                     change(r['relative'],'%'),percent(r['candidate']['precision']),percent(r['candidate']['recall']),
+                     f"{r['wins']}/{len(r['regions'])}",'Yes' if r['supported'] else 'No'] for r in rows])
+    lines += ['## Where gains came from','',
+              'Changes below use archived overlap on the same fields. Recovery measures coverage along the '
+              'drawing. Faint reach concerns weak sites, route preference compares marked and competing routes, '
+              'and ten-slot retrieval counts targets reached within the review budget. None is a Dice score.','']
+    lines += table(['Arm','Recovery','Faint reach','Route preference','Ten-slot retrieval','Placement error (nm)'],
+                   [[r['arm'],*[change(r['diagnostics'][k]) for k in ('R','F','P','Q10')],
+                     f"{r['diagnostics']['displacement_nm']:+.2f}" if r['diagnostics']['displacement_nm'] is not None
+                     else 'Unavailable'] for r in rows])
+    for x in sorted(rows,key=lambda item:(item['completed'],item['arm'])):
+        name,arm = x['trial'],x['arm']
+        topic = topics[name]
+        result = topic['outcome']['results']
+        case = result['cases'][arm] if 'cases' in result else result
+        ref = case['reference']
+        lines += ['## '+arm,'',x['completed'][:19].replace('T',' ')+' UTC · '+
+                  ('Primary candidate' if x['primary'] else 'Additional registered candidate')+
+                  f" · [Protocol](experiments/{name}/protocol.md) · [All scores](experiments/{name}/results.json)",'',
+                  topic['prediction'],'']
+        lines += table(['Control','Control Dice','Dice gain','Relative','Precision change','Recall change','Wins'],
+                       [[k,percent(s['parent']['dice']),change(s['delta']['dice']),change(s['relative'],'%'),
+                         change(s['delta']['precision']),change(s['delta']['recall']),s['wins']]
+                        for k in x['controls'] for s in [case['comparisons'][k]['estimate']]])
+        lines += table(['Region','Archive','Candidate','Dice change','Precision change','Recall change'],
+                       [[g,percent(s['parent']['dice']),percent(s['candidate']['dice']),
+                         *[change(s['delta'][k]) for k in ('dice','precision','recall')]] for g,s in x['regions'].items()])
+        fields = []
+        for f,s in sorted(result['fields'].items()):
+            a,b = [s['metrics'][k]['whole'] for k in (ref,arm)]
+            fields.append([f,MARKED[f]['group'],percent(a['dice']),percent(b['dice']),
+                           change(b['dice']-a['dice']),percent(b['precision']),percent(b['recall']),
+                           f"{s['extra'][arm]-s['extra'][ref]:+.1f}"])
+        lines += table(['Field','Region','Archive','Candidate','Dice change','Precision','Recall','Longest omission change (nm)'],fields)
+        lines += ['Positive omission changes mean longer missed stretches along the drawing. '
+                  'The microscope scale converts lengths to nanometres. These values do not measure membrane thickness.','',
+                  '**Next question** · '+topic['next'],'']
+    return lines
+
+
 def cycle_journal(data):
     lines = ['# Controller journal','',
              '[Earlier entries](../research-journal.md) · [Threads](../research-map.md) · [Research areas](../maps/README.md)','',
@@ -327,6 +397,7 @@ def publish(check=False):
     pages[DOCS/'literature'/'agenda.md'] = agenda(data)
     pages[DOCS/'cycles'/'journal.md'] = cycle_journal(data)
     topics = {t['id']:t for a in data['areas'] for t in a['threads']}
+    pages[DOCS/'five-region.md'] = five_region(data,topics)
     for program in data['cycles']:
         for record in program['matrices']:
             path = DOCS/'experiments'/record['id']/'README.md'

@@ -71,6 +71,18 @@ Tanh raised equal-region Dice from 37.28% to 40.48% against W+E (+3.201 percenta
 
 Skeleton-location weighting and intermediate features are promising complements. Weighting primarily improves recall (+0.00719), while intermediate features primarily improve precision (+0.09691). In the region where intermediate features lose the most recall (−0.17222), weighting independently recovers recall (+0.01218). Their combination could preserve spatial coverage while improving discrimination.
 
+### Result · Five regions · Does nonlinear feature mixing help?
+
+2026-12-17 · 05:48 UTC · Measured result · [Full entry](../cycles/journal.md#model-investigations-result-five-nonlinear-head)
+
+45.79% Dice across all five studied regions. +2.205 pp against archived overlap (+5.06% relative). Precision +5.543 pp, recall -0.505 pp. Dice increased in 4 of five regions.
+
+### Interpret · Five regions · Does nonlinear feature mixing help?
+
+2026-12-17 · 05:48 UTC · Five-region interpretation · [Full entry](../cycles/journal.md#model-investigations-report-five-nonlinear-head)
+
+Across five equally weighted regions, overlap-tanh improved Dice from 0.43586 to 0.45791 (+0.02205), winning four regions. Precision rose 0.05543 and recall fell 0.00505. Route preference P rose 0.01441 and faint reach F rose 0.01462. Against the linear refit, Dice improved 0.02187. Against matched identity, the gain narrowed to 0.00578, with precision +0.03544, recall −0.01267, P +0.01625 and F +0.00205. Omission length increased in six of nine fields, averaging approximately +17.1 nm with equal region weights.
+
 ## Related questions
 
 - [Which transformer block follows the drawing?](encoder-depth.md)

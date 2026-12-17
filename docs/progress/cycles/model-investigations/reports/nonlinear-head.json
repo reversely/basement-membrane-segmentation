@@ -1,0 +1,131 @@
+{
+  "trial": "five-nonlinear-head",
+  "assignment": "6721fa7f036f4fc44223f5c53856209b812aba31d58221ab3a424d8f5887c6fd",
+  "outcome": "07ed66b712840cf4bc865b460c429ff0455ca3484cbcd9d1ffc0adc91c45b1ae",
+  "estimate": {
+    "parent": {
+      "dice": 0.4358563835809488,
+      "precision": 0.44641560358464144,
+      "recall": 0.5074072805216951
+    },
+    "candidate": {
+      "dice": 0.4579097231362318,
+      "precision": 0.5018441748622587,
+      "recall": 0.5023541932043295
+    },
+    "delta": {
+      "dice": 0.02205333955528299,
+      "precision": 0.0554285712776173,
+      "recall": -0.005053087317365645
+    },
+    "regions": {
+      "T01": {
+        "parent": {
+          "dice": 0.3131000011587805,
+          "precision": 0.25909490528115303,
+          "recall": 0.43451253756590197
+        },
+        "candidate": {
+          "dice": 0.34587264036610116,
+          "precision": 0.30656648718746454,
+          "recall": 0.42948907230637545
+        },
+        "delta": {
+          "dice": 0.03277263920732065,
+          "precision": 0.04747158190631151,
+          "recall": -0.005023465259526516
+        }
+      },
+      "T24": {
+        "parent": {
+          "dice": 0.5792139936392549,
+          "precision": 0.6011127788823488,
+          "recall": 0.5588546879908819
+        },
+        "candidate": {
+          "dice": 0.6234060477871982,
+          "precision": 0.6119909343018427,
+          "recall": 0.6352550942127989
+        },
+        "delta": {
+          "dice": 0.04419205414794336,
+          "precision": 0.010878155419493885,
+          "recall": 0.07640040622191702
+        }
+      },
+      "T28": {
+        "parent": {
+          "dice": 0.4965602279647828,
+          "precision": 0.6762091985092353,
+          "recall": 0.39232971759198754
+        },
+        "candidate": {
+          "dice": 0.5223937466083202,
+          "precision": 0.7417940954650286,
+          "recall": 0.403153179911844
+        },
+        "delta": {
+          "dice": 0.02583351864353739,
+          "precision": 0.06558489695579328,
+          "recall": 0.01082346231985648
+        }
+      },
+      "T32": {
+        "parent": {
+          "dice": 0.332898631331546,
+          "precision": 0.22881994613648138,
+          "recall": 0.70101685232446
+        },
+        "candidate": {
+          "dice": 0.3460238022443355,
+          "precision": 0.2480117679029174,
+          "recall": 0.6637361142893307
+        },
+        "delta": {
+          "dice": 0.013125170912789474,
+          "precision": 0.019191821766436024,
+          "recall": -0.037280738035129324
+        }
+      },
+      "T40": {
+        "parent": {
+          "dice": 0.4575090638103798,
+          "precision": 0.4668411891139886,
+          "recall": 0.4503226071352444
+        },
+        "candidate": {
+          "dice": 0.4518523786752039,
+          "precision": 0.6008575894540407,
+          "recall": 0.38013750530129853
+        },
+        "delta": {
+          "dice": -0.005656685135175921,
+          "precision": 0.13401640034005208,
+          "recall": -0.07018510183394588
+        }
+      }
+    },
+    "fields": 9,
+    "relative": 0.050597720685183374,
+    "wins": 4
+  },
+  "meets_target": true,
+  "method_supported": true,
+  "review": {
+    "finding": "Across five equally weighted regions, overlap-tanh improved Dice from 0.43586 to 0.45791 (+0.02205), winning four regions. Precision rose 0.05543 and recall fell 0.00505. Route preference P rose 0.01441 and faint reach F rose 0.01462. Against the linear refit, Dice improved 0.02187. Against matched identity, the gain narrowed to 0.00578, with precision +0.03544, recall −0.01267, P +0.01625 and F +0.00205. Omission length increased in six of nine fields, averaging approximately +17.1 nm with equal region weights.",
+    "counterexample": "T40 lost 0.00566 Dice despite precision improving 0.13402. Recall fell 0.07019 and T46 omission length increased 206.0 nm. T28 reversed from a Dice gain of 0.02583 against archive to a loss of 0.00833 against identity. T40 also lost against identity. Conversely, T24 gained 0.04419 Dice and 0.07640 recall against archive, yet T26 omissions lengthened 110.1 nm.",
+    "interpretation": "The apparent benefit is predominantly higher precision. The matched control suggests much of the archive improvement is shared with identity. The remaining tanh advantage may reflect a more selective operating point, with limited evidence of additional faint reach and potential continuity costs. These are exploratory observations on a previously studied collection.",
+    "next_experiment": "Does tanh retain its Dice and route-preference advantage over identity at matched recall without increasing omission length? Compare paired threshold sweeps with a prespecified recall target and region-level reporting.",
+    "control": "Hold overlap inputs, training data, fitting procedure, evaluation fields and region weights fixed. Use identity as the active control and retain linear refit and archive as references. Select thresholds using training data only.",
+    "reject_if": "Reject the proposed tanh-specific benefit if matched-recall Dice or P gains disappear, faint reach deteriorates, or mean omission length increases. Inspect T28 and T40 separately for persistent reversals."
+  },
+  "request": "1aa42d0cbbb57c199b02415acf32e2395f04d5e930cefa28f8453a84f566f5fd",
+  "usage": {
+    "input_tokens": 12796,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 491,
+    "reasoning_output_tokens": 34
+  },
+  "completed": "2026-12-17T05:48:46.799474+00:00"
+}

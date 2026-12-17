@@ -2,6 +2,15 @@
 
 17 December 2026, Toronto
 
+**[Five-region score table](../progress/five-region.md)** · The nonlinear
+classifier reached **45.79% Dice** with 50.18% precision and 50.24% recall.
+It beat archived overlap by 2.205 points (5.06% relative), a local
+refit by 2.187 and the same architecture without the tanh activation
+by 0.578. T40 lost 0.566 points against archive. The longest missed
+stretch grew in six images, by 206 nm on T46. The [review](../progress/cycles/model-investigations/reports/nonlinear-head.json)
+asks whether the gain survives a training-only recall match. The score
+table recomputes both wins and losses across the nine studied images.
+
 **Scored investigations now run in the harness.** The [controller journal](../progress/cycles/journal.md)
 tracks each numeric release and bounded Codex decision. Four interventions
 with T28 excluded beat both controls on draw one. Their Dice gains over

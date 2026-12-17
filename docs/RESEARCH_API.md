@@ -34,6 +34,31 @@ investigator and budgets, and `trials` with numeric stage counts. Follow
 `areas[].threads[].prior` from a repeat or fixed comparison back to its
 source. The same records generate the [controller journal](progress/cycles/journal.md).
 
+## How does the common score change?
+
+The controller screens each first draw against both controls. A positive
+Dice change over each control commissions an independent five-region
+assignment. The job refits on four complete regions per fold, calibrates
+on their images only and seals every held-out map on both grids before
+evaluation. The area investigator then receives the complete matched
+report, including regional losses and longer omissions.
+
+The [comparison table](progress/five-region.md) and live API share one
+calculation. `fixed_results` contains each completed registered overlap
+candidate. `controls` gives its unrounded Dice change against each required
+arm. `best_fixed` is the highest-scoring row above every control, or null
+until a candidate qualifies. Each row identifies its `trial` and exact
+`arm`, as well as reference, candidate, differences, diagnostic changes,
+region scores, wins and completion time. All rates are fractions. Only
+display values are rounded. The original grid remains a separate comparison.
+For example, the [nonlinear classifier](progress/threads/five-nonlinear-head.md)
+reached 45.79% across five regions. A single field score can differ substantially.
+
+The [interaction study](progress/experiments/joint-t28-0/README.md) uses
+the original grid and one development split. The controller groups compatible
+factors by input identity, commissions an investigator to search Valency,
+then tests all subsets. Its development scores cannot enter the fixed ranking.
+
 ## How does a worker submit code?
 
 The API lets an implementation worker propose a code change for **one

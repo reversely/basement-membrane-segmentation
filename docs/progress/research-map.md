@@ -4,6 +4,8 @@ The common question is how well a predicted lung basal lamina mask follows the s
 
 **41.04% → 43.59% Dice** (+2.55 pp, +6.20% relative) in the [five-region overlap comparison](../../artifacts/reports/overlap01/report.md). These fields already informed the design. The adaptive procedure has no released score.
 
+**45.79% Dice** for [overlap-tanh](threads/five-nonlinear-head.md), +2.21 pp (+5.06% relative) over archived overlap. Precision changed by +5.54 pp, recall by -0.51 pp. 4 of 5 regions improved. [Five-region comparison table](five-region.md)
+
 [All area diagrams](maps/README.md) · [Controller journal](cycles/journal.md) · [Open the map](http://127.0.0.1:8765/research) · [Chronological journal](research-journal.md) · [Experiment proposals](literature/agenda.md) · [Papers by area](literature/papers.md) · [Research API](../RESEARCH_API.md)
 
 ## How the investigation moves
@@ -53,7 +55,7 @@ Is the linear readout limiting the usefulness of existing features?
 | Thread | Decision | Evidence |
 | --- | --- | --- |
 | [Does nonlinear feature mixing help?](threads/nonlinear-head.md) | Supported | Tanh changed Dice by +3.201 pp against the parent (+8.59% relative) and +0.488 pp against identity. Dice increased in 3 of 4 regions versus the original classifier. Recall changed by +0.505 pp. |
-| [Five regions · Does nonlinear feature mixing help?](threads/five-nonlinear-head.md) | Registered | Compare both grids in all five folds against the archived overlap score, a fresh logistic fit and the matched active control. |
+| [Five regions · Does nonlinear feature mixing help?](threads/five-nonlinear-head.md) | Supported | 45.79% Dice across all five studied regions. +2.205 pp against archived overlap (+5.06% relative). Precision +5.543 pp, recall -0.505 pp. Dice increased in 4 of five regions. |
 | [Second draw · Does nonlinear feature mixing help?](threads/nonlinear-head-repeat.md) | Registered | Repeat the same intervention and controls with new training pixels in every fold. |
 
 [Area review](literature/classifier/README.md) · 3 searches · 24 distinct IDs · 5 retained abstracts · [0 open proposals](literature/agenda.md#classifier)
