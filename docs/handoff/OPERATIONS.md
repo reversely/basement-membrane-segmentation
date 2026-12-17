@@ -24,7 +24,7 @@ interventions on the common benchmark. Both register before fitting. The
 queue stops when every transition finishes, time runs out or no authorized
 work remains. Review `errors`, `five.errors`, `matrix.errors`, `transfer.errors`,
 `continuations.errors`, `references.errors`, `implementation.errors`,
-`prompting.errors`, `refinements.errors` and
+`prompting.errors`, `refinements.errors`, `spatial.errors` and
 `publication_error` for a blocked branch. The Overview pane follows
 `best_fixed` in the [research feed](http://127.0.0.1:8765/api/research).
 Compare with the [published table](../progress/five-region.md) after
@@ -47,6 +47,9 @@ assignment and two registrations. Look in the matching
 the full record. A deferred item carries its reason. Check the two
 independent mask decisions together before reading the transfer decision.
 The controller records mechanistic failures separately.
+The [common score assignment](../progress/cycles/model-investigations/spatial-transfer.md)
+reconstructs every required comparison from field counts before
+allocating work. `spatial.entries` records the disposition of each pair.
 
 The [transfer policy](../progress/cycles/model-investigations/transfer.md)
 applies to completed factorial studies. Look under `transfer.entries` for

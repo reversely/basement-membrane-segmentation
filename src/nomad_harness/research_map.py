@@ -631,9 +631,11 @@ def _research(version):
     diagnostics(config['studies'],topics)
     from .implementation_records import ranked
     from .prompt_records import ranked as native_ranked
+    from .spatial_records import ranked as spatial_ranked
     scores = board(topics,comparison)['fixed_results']
     scores.extend(ranked(topics,comparison))
     scores.extend(native_ranked(topics,comparison))
+    scores.extend(spatial_ranked(topics,comparison))
     scores.sort(key=lambda r:(-r['candidate']['dice'],r['trial'],r['arm']))
     return dict(config,entries=entries,comparison=comparison,review=review,cycles=cycles,
                 fixed_results=scores,best_fixed=next((r for r in scores if r['supported']),None))

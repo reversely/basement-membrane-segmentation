@@ -219,7 +219,7 @@ held-out searches arithmetically.
 | Capability | Observed | Still required for the original study |
 |---|---|---|
 | Literature | Scoped Valency retrieval and independent area reviews | Continued interpretation of actual failures and relevance |
-| Research API | A built-in change passed acceptance, fit, inference and evaluation | A successful external coding-agent submission |
+| Research API | Built-in brightness operators and two external objective revisions passed independent checks and completed training | Apply the same contract to prospective private searches |
 | Trial execution | Paired stages, verified archives, conditional branch closure and terminal reports | General policy-driven dispatch across all eight families and all five independent searches |
 | Isolation | Specific operator jobs ran under separate fit and inference boundaries | Enforce the same boundary throughout the complete adaptive scheduler |
 | Accounting | Trials track attempts, job time, CPU use and artifact size | Full closure reservations and hard limits across scientific and coding work |

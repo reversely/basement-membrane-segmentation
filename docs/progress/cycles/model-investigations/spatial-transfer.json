@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "scope": "fixed-exploratory",
+  "admit": "all-required-dice-comparisons-on-both-draws",
+  "primary_grid": "overlap",
+  "grids": [
+    "original",
+    "overlap"
+  ],
+  "reference": "archive",
+  "refit": "linear",
+  "max_fits": 20,
+  "limits": {
+    "max_cpu_hours": 30,
+    "max_seconds": 28800,
+    "max_gb": 42,
+    "max_attempts": 2
+  },
+  "review": {
+    "turns": 4,
+    "attempts_per_review": 2,
+    "max_output_tokens": 2500,
+    "max_input_tokens": 20000,
+    "max_response_chars": 10000,
+    "turn_seconds": 180,
+    "output_tokens": 10000,
+    "input_tokens": 80000,
+    "max_seconds": 43200
+  }
+}

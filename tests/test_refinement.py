@@ -68,6 +68,47 @@ def test_eligibility_replays_the_two_real_draws():
         assert q['fits']==2*len(q['draws'][0]['changes']['parent']['regions'])*recipe['new_fits_per_fold']
 
 
+def test_common_transfer_receipts_only_use_complete_paired_scores():
+    from nomad_harness import refinement_cycle, spatial_design
+    for path in PLANS.glob('*/refinements/*/jobs.json'):
+        root = path.parents[2]
+        p,_ = spatial_design.rules(root)
+        jobs = read(path)
+        releases = refinement_cycle.released(jobs)
+        if not releases:
+            assert not (root/'spatial'/path.parent.name/'job.json').exists()
+            continue
+        if (path.parent/'decision.json').exists():
+            s = spatial_design.screen(root,path.parent.name)
+            assert s['eligible']==all(min(r['results']['gains'].values())>0 for r in releases.values())
+            if s['eligible']:
+                d = spatial_design.design(root,s)
+                assert d['limits']['max_fits']<=p['max_fits']
+                assert {'archive','linear'}<set(d['controls'])
+            else:
+                with pytest.raises(ValueError,match='Not eligible'):
+                    spatial_design.design(root,s)
+
+
+@pytest.mark.parametrize('factor',['depth','head'])
+def test_spatial_transfer_binds_both_grids_and_all_real_single_factor_fits(factor):
+    from nomad_harness import spatial_trial, five_trial
+    q = next(v for v in screens() if v['eligible'] and v['family']==factor)
+    parent = 'five-'+q['base']
+    if not (PRIVATE/parent/'ledger.sqlite').exists():
+        pytest.skip('Private common parent unavailable')
+    base,root,config,benchmark,_ = five_trial.setup(parent)
+    job = read(PLANS/base['cycle']/'refinements'/q['parent']/'jobs.json')
+    locked = read(PUBLIC/job['order'][0]/'design.json')
+    reader = spatial_trial.Fixed(locked,base,root,config,benchmark)
+    for g,f in reader.jobs:
+        for a in base['arms']:
+            path,r = reader.archive['predict',g,a+'-'+f]
+            for grid in five_trial.GRIDS:
+                values = np.load(path/(grid+'.npy'),mmap_mode='r',allow_pickle=False)
+                reader.verify_source(g,f,a,grid,values,r['thresholds'][grid])
+
+
 def context(kind):
     q = next(item for item in screens() if item['eligible'] and item['family']==kind)
     parent = q['base']
