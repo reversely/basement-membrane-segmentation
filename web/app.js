@@ -10,7 +10,49 @@ const phaseNames={native:'Native benchmark',inner:'Benchmark',adaptive:'Adaptive
 async function get(url){const response=await fetch(url);const value=await response.json();if(!response.ok)throw Error(value.error||'Unable to load run');return value}
 function stat(label,value){const n=el('div',undefined,'stat');n.append(el('strong',value),el('span',label));return n}
 function imageURL(job,field,layer){return '/api/image?'+new URLSearchParams({run:current.id,job:job.key,field,layer})}
-function inspect(job,field){selected={key:job.key,field};$('image-empty').hidden=true;$('image-detail').hidden=false;$('image-title').textContent=`${field} / ${job.method} / ${phaseNames[job.phase]} / search ${job.search}`;
+let reviewToken=0;
+async function loadReview(run,job,field){
+  const token=++reviewToken;
+  $('review').hidden=true;
+  if(!['inner','native'].includes(job.phase))return;
+  try{
+    const data=await get('/api/review?'+new URLSearchParams({run,job:job.key,field}));
+    if(token!==reviewToken||data.pending)return;
+    $('review').hidden=false;
+    $('review-base').src=imageURL(job,field,'image');
+    function draw(){
+      const order=$('order').value,budget=Number($('budget').value);
+      const summary=data.results[order].summary['Q'+budget];
+      $('review-stats').textContent=field+' / '+job.method+'\u00a0\u00b7 '+summary.hits+' of '+summary.targets+
+        ' low-contrast targets retrieved\u00a0\u00b7 '+summary.unmatched+' unmatched positions\u00a0\u00b7 '+summary.empty+' empty slots';
+      $('positions').replaceChildren();$('pins').replaceChildren();
+      $('position-info').textContent='No positions returned for this field.';
+      data.worklists[order].slice(0,budget).forEach((item,i)=>{
+        const [row,column]=item.point,match=data.results[order].matches[i];
+        const label=match.low?'Low contrast':match.interval?'Other interval':'Unmatched';
+        const button=el('button',(i+1)+'\u00a0\u00b7 '+label);
+        const pin=el('button',i+1,'pin');
+        pin.style.top=(100*row/2048)+'%';
+        pin.style.left=(100*column/2048)+'%';
+        pin.setAttribute('aria-label','Position '+(i+1)+' '+label);
+        button.onclick=pin.onclick=()=>{
+          for(const n of document.querySelectorAll('#review button'))n.classList.remove('chosen');
+          button.classList.add('chosen');pin.classList.add('chosen');
+          $('position-info').textContent='Rank '+(i+1)+'\u00a0\u00b7 Row '+row.toFixed(1)+'\u00a0\u00b7 Column '+column.toFixed(1)+
+              '\u00a0\u00b7 Contrast '+item.contrast.toFixed(2)+'\u00a0\u00b7 Search score '+item.score.toFixed(3)+
+              '\u00a0\u00b7 '+(match.interval?match.interval+' at '+match.distance_nm.toFixed(1)+' nm':'No assigned interval');
+        };
+        $('positions').append(button);$('pins').append(pin);
+        if(i===0)button.click();
+      });
+    }
+    $('order').onchange=$('budget').onchange=draw;
+    draw();
+  }catch(error){
+    if(token===reviewToken){$('error').hidden=false;$('error').textContent=error.message}
+  }
+}
+function inspect(job,field){loadReview(current.id,job,field);selected={key:job.key,field};$('image-empty').hidden=true;$('image-detail').hidden=false;$('image-title').textContent=`${field} / ${job.method} / ${phaseNames[job.phase]} / search ${job.search}`;
 for(const [id,layer]of [['clean','image'],['prediction','prediction'],['errors','errors']])$(id).src=imageURL(job,field,layer);
 const m=job.receipt.fields[field];$('image-metrics').replaceChildren(...['dice','precision','recall'].map(k=>el('span',`${k[0].toUpperCase()+k.slice(1)} ${pct(m[k])}`)),el('span',`Painted pixels ${m.painted.toLocaleString()}`),el('span',`Dice vs W ${changeText(delta(job,field))}`));document.querySelectorAll('td button').forEach(b=>b.classList.toggle('selected',b.dataset.job===job.key&&b.dataset.field===field));}
 function matrix(){if(!current)return;const search=$('search').value,phase=$('phase').value,metric=$('metric').value;const jobs=current.jobs.filter(j=>j.search===search&&j.phase===phase);const fields=(phase==='outer'||phase==='native')?groups[search]:Object.entries(groups).filter(([g])=>g!==search).flatMap(([,v])=>v);const methods=[...new Set(jobs.map(j=>j.method))].sort();const wrap=$('matrix');wrap.replaceChildren();$('sealing').textContent=phase==='outer'&&!current.released?'Outer evidence is sealed until all searches and outer scoring finish.':'Each cell is one held-out image. Different searches fit different training regions.';
@@ -30,7 +72,16 @@ const events=$('events');events.replaceChildren();for(const d of data.decisions)
 const key=data.id+data.jobs.map(j=>j.state+j.key).join('|');if(key!==renderKey){renderKey=key;matrix()}}
 async function refreshAgents(){try{const agents=await get('/api/agents'),list=$('agent-list');list.replaceChildren();const labels={leased:'Implementing',submitted:'Awaiting validation',accepted:'Validated',blocked:'Blocked',expired:'Lease expired',ready:'Queued'};for(const agent of agents.slice(0,6)){const row=el('div',undefined,'event');row.append(el('strong',`${agent.run} / ${agent.experiment}`),el('span',labels[agent.state]||agent.state),el('p',agent.question));if(agent.reason)row.append(el('p',agent.reason));const details=[];if(agent.revision)details.push('Revision '+agent.revision.slice(0,10));if(agent.reported_tokens!=null)details.push(agent.reported_tokens.toLocaleString()+' tokens');if(agent.state==='leased'&&agent.started)details.push(Math.floor(Date.now()/1000-agent.started)+'s elapsed');if(details.length)row.append(el('p',details.join(', ')));list.append(row)}if(!agents.length)list.append(el('div','No implementation tasks have been issued.','empty'))}catch{ $('agent-list').textContent='Agent activity is unavailable.' }}
 async function refresh(){refreshAgents();try{const id=$('runs').value;if(!id)return;const data=await get('/api/runs/'+encodeURIComponent(id));if($('runs').value!==id)return;render(data);$('connection').textContent='Updated '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'});$('error').hidden=true}catch(e){$('error').hidden=false;$('error').textContent=e.message;$('connection').textContent='Connection interrupted'}}
-async function init(){try{const runs=await get('/api/runs');runs.sort((a,b)=>a.started-b.started);$('runs').replaceChildren(...runs.map(r=>option(r.id,r.id)));$('search').replaceChildren(...Object.keys(groups).map(g=>option(g,g)));if(!runs.length){$('title').textContent='No active run';$('summary').textContent='The archived comparisons are shown above.';$('connection').textContent='Connected';setTimeout(init,5000);return}const requested=new URLSearchParams(location.search).get('run');$('runs').value=runs.some(r=>r.id===requested)?requested:runs.at(-1).id;$('runs').onchange=()=>{selected=null;renderKey='';$('image-detail').hidden=true;$('image-empty').hidden=false;history.replaceState(null,'','?run='+encodeURIComponent($('runs').value));refresh()};for(const id of ['search','phase','metric'])$(id).onchange=matrix;await refresh();setInterval(refresh,3000);setInterval(async()=>{try{const runs=await get('/api/runs');const chosen=$('runs').value;runs.sort((a,b)=>a.started-b.started);$('runs').replaceChildren(...runs.map(r=>option(r.id,r.id)));$('runs').value=chosen}catch{}},15000)}catch(e){$('error').hidden=false;$('error').textContent=e.message}}
+async function init(){try{const runs=await get('/api/runs');runs.sort((a,b)=>a.started-b.started);$('runs').replaceChildren(...runs.map(r=>option(r.id,r.id)));$('search').replaceChildren(...Object.keys(groups).map(g=>option(g,g)));if(!runs.length){$('title').textContent='No active run';$('summary').textContent='The archived comparisons are shown above.';$('connection').textContent='Connected';setTimeout(init,5000);return}const requested=new URLSearchParams(location.search).get('run');$('runs').value=runs.some(r=>r.id===requested)?requested:runs.at(-1).id;$('runs').onchange=()=>{selected=null;renderKey='';reviewToken++;$('review').hidden=true;$('image-detail').hidden=true;$('image-empty').hidden=false;history.replaceState(null,'','?run='+encodeURIComponent($('runs').value));refresh()};for(const id of ['search','phase','metric'])$(id).onchange=()=>{
+  if(id!=='metric'){
+    selected=null;
+    $('image-detail').hidden=true;
+    $('image-empty').hidden=false;
+    $('review').hidden=true;
+    reviewToken++;
+  }
+  matrix()
+};await refresh();setInterval(refresh,3000);setInterval(async()=>{try{const runs=await get('/api/runs');const chosen=$('runs').value;runs.sort((a,b)=>a.started-b.started);$('runs').replaceChildren(...runs.map(r=>option(r.id,r.id)));$('runs').value=chosen}catch{}},15000)}catch(e){$('error').hidden=false;$('error').textContent=e.message}}
 
 function renderComparisons(data){
   $('comparisons').hidden=data.profile!=='study';

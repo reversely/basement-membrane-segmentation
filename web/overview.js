@@ -107,8 +107,10 @@ function live(runs){
   const done=latest.counts.committed||0, total=Object.values(latest.counts).reduce((a,b)=>a+b,0);
   const groups=latest.groups.filter(g=>g.done===g.total).length;
   const development=latest.scope==='development';
+  const confirming=latest.confirmations?.length>0;
+  const confirmed=latest.confirmations?.reduce((count,item)=>count+item.done,0)||0;
   text.append(create('div',latest.id+' · '+latest.state,'eyebrow'),
-    create('h3',development?'Testing how well each method transfers':'Regenerating native predictions'),
+    create('h3',confirming?'Checking the second training draw':development?'Testing how well each method transfers':'Regenerating native predictions'),
     create('p',latest.reason||(development?groups+' of '+latest.groups.length+' searches have all four methods across all four validation regions.':'Restoring saved models and thresholds.')));
   if(latest.active.length){
     const [,search,fold,method]=latest.active[0].split('/');
@@ -119,6 +121,7 @@ function live(runs){
   progress.setAttribute('aria-label','Committed jobs');
   row.append(create('strong',done+' / '+total),create('small',development?'Development fits':'Prediction jobs'));
   status.append(row,progress);
+  if(confirming)status.append(create('p',confirmed+' / '+latest.confirmations.reduce((n,c)=>n+c.total,0)+' confirmation fits · '+groups+' complete first-draw searches'));
   const t=latest.tasks;
   status.append(create('p',development?t.smoothing+' smoothing comparisons · '+t.sampling+' sampling reports · '+latest.reviews+' review lists':
     t.repeats+' repeat pairs · '+latest.reviews+' review lists'));

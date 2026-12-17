@@ -148,16 +148,42 @@ def overview():
                 counts_by_task = {task:len(list((root/task).glob(pattern))) for task,pattern in (
                     ('smoothing','*/*/comparison.json'), ('controls','T*.json'),
                     ('mechanisms','T*.json'), ('sampling','T*.json'), ('repeats','T*.json'))}
+                confirmations = [dict(r) for r in db.execute("""
+                    SELECT search, count(*) AS total, sum(state='committed') AS done
+                    FROM jobs WHERE phase='confirmation' GROUP BY search ORDER BY search""")]
                 runs.append(dict(id=root.name, started=row['started'], state=row['state'],
                                  reason=row['reason'], scope=manifest.get('scope',manifest['profile']),
                                  counts=counts, active=active, latest=latest, groups=groups,
-                                 reviews=reviews, tasks=counts_by_task))
+                                 reviews=reviews, tasks=counts_by_task, confirmations=confirmations))
             finally:
                 db.close()
         except (sqlite3.Error, ValueError, KeyError):
             continue
     text = (PROJECT/'docs/progress/research-journal.md').read_text(encoding='utf-8')
     return dict(runs=sorted(runs,key=lambda r:r['started']), journal=text, **journey())
+
+
+def review_detail(study_id, key, field):
+    run = read_run(study_id)
+    job = next((j for j in run['jobs'] if j['key']==key), None)
+    if (not job or job['sealed'] or not job['receipt'] or field not in MARKED
+            or field not in job['receipt']['fields'] or job['phase'] not in ('inner','native')):
+        raise PermissionError('Review unavailable for this result')
+    parts = [job['search'], job['fold'], job['method']]
+    if not all(re.fullmatch(r'[A-Za-z0-9_+-]+',p) for p in parts):
+        raise ValueError('Invalid review key')
+    root = PROJECT/'.nomad'/study_id
+    directory = root.joinpath('review',*parts)
+    path = directory/(field+'.json')
+    if not path.exists():
+        return {'pending':True}
+    result = json.loads(path.read_text())
+    raw = (directory/(field+'.proposals.json')).read_bytes()
+    if (result['job']!=key or result['field']!=field or result['score_hash']!=job['artifact_hash']
+            or hashlib.sha256(raw).hexdigest()!=result['pool_hash']):
+        raise ValueError('Review record failed verification')
+    result['worklists'] = json.loads(raw)['worklists']
+    return result
 
 
 def journey():
@@ -202,6 +228,10 @@ class Handler(BaseHTTPRequestHandler):
                 self.respond(json.dumps(sorted(runs, key=lambda r: r['started'])).encode(), 'application/json')
             elif request.path.startswith('/api/runs/'):
                 self.respond(json.dumps(read_run(request.path.rsplit('/', 1)[-1])).encode(), 'application/json')
+            elif request.path == '/api/review':
+                q = parse_qs(request.query)
+                result = review_detail(*(q[k][0] for k in ('run','job','field')))
+                self.respond(json.dumps(result).encode(), 'application/json')
             elif request.path == '/api/image':
                 q = parse_qs(request.query)
                 self.respond(image_bytes(*(q[k][0] for k in ('run', 'job', 'field', 'layer'))), 'image/png')
