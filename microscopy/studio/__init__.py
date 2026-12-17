@@ -72,6 +72,12 @@ def create_app(studio):
     def font():
         return send_from_directory(ops.DATA.parents[1], "instrument-sans.woff2")
 
+    @app.get("/api/validation/<name>")
+    def validation(name):
+        if name not in ("bench", "sparse", "planes", "dense", "tilt", "aperture"):
+            abort(404)
+        return send_from_directory(ops.sparse.OUT, name+".json")
+
     @app.get("/api/contract")
     def contract():
         return jsonify(version=PROTOCOL, tools=ops.TOOLS, agent_tools=list(ops.AGENT), views=ops.FIELDS,
@@ -90,7 +96,8 @@ def create_app(studio):
                                  "guidance":{"reason":"1–1000 characters","evidence":"optional event number"},
                                  "operation":{"op":"tool name","args":"tool input_schema","reason":"1–1000 characters"}},
                        read=["/api/runs","/api/runs/{id}?after={cursor}","/api/runs/{id}/verify",
-                             "/api/runs/{id}?download=1","/api/image/{view}"])
+                             "/api/runs/{id}?download=1","/api/image/{view}",
+                             "/api/validation/{bench|sparse|planes|dense|tilt|aperture}"])
 
     @app.get("/api/runs")
     def runs():

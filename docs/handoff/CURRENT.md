@@ -3,11 +3,18 @@
 17 December 2026, Toronto
 
 The [investigation desk](../INVESTIGATION_DESK.md) serves a separate
-human and agent workspace on port 8767. On Windows 37 microscopy tests
+human and agent workspace on port 8767. On Windows 80 microscopy tests
 passed. Two Edge clients shared operations, notes and a contour revision
 through pause, resume, branching, replay and restart. The local policy
 completed eight steps. Native W region masks matched full-crop inference
 on four TEM examples and 0028. Claude calls used simulated replies only.
+
+[Reconstruction](http://127.0.0.1:8767/?workspace=reconstruction) opens
+the registered S25–S31 stack with linked reslices. The shared TEM operator
+projects assumed attenuation through a 70 nm slab. [Validation](../progress/validation/README.md)
+covers synthetic geometry, sparse sampling, withheld NOMAD faces, mouse
+lung eFIB-SEM and ten withheld IMOD tilt images. Neighboring measured
+views predicted the withheld images better than the current forward model.
 
 The [document of record](../INTERPLANE.md) separates basal lamina localization,
 native edge estimation and conditional morphological prediction. The

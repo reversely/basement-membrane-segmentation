@@ -14,6 +14,36 @@ change the port or `--root` to select a different storage directory. Keep
 the server running when closing the browser. Stop the foreground server
 with Ctrl+C. An OS lock prevents a second controller on the same store.
 
+## Reconstruction and TEM
+
+[Open Reconstruction](http://127.0.0.1:8767/?workspace=reconstruction) in
+the running desk. The dashboard and microscopy viewer link to this default
+port. Drag the registered S25–S31 stack, adjust opacity or switch the
+drawing-guided surface off. Click the XY, XZ or YZ slices. The depth
+slider distinguishes observed and interpolated planes. The 161 × 161
+pixel field uses S28 coordinates. Registration and reslicing include all
+seven planes. These are inspection views.
+
+**Simulate TEM at S28** uses the fixed centre of that field, independent
+of the inspection crosshairs or edited contours. Starting the local agent
+from a fresh reconstruction records this exposure and compares spacings
+and beam paths. The shared activity log records operations. Rotation,
+opacity and crosshair navigation stay local. Open **TEM simulation** to
+change the phantom, phase, spacing, tilt and beam. **Validation results**
+shows the aperture sweep and experimental tilt scores. See the
+[methods and measured limits](progress/validation/README.md).
+
+Both researchers and Claude can call the same operator. For example,
+
+```json
+{"action":"operation","id":"<id>","request_id":"example-tem-1","actor":"Reviewer","revision":0,"op":"simulate_tem","args":{"specimen":"perforated","spacing":"50","beam":"helical","tilt":0,"diameter_nm":40,"phase_pct":50},"reason":"Test a missed 40 nm opening"}
+```
+
+Results include simulated rasters, profiles and camera settings. Claude
+receives the numerical results and source preview. Rasters remain local.
+The changed operator fingerprint preserves older records for inspection.
+Create a new investigation to run the new operator on earlier work.
+
 ## Work together
 
 1. Choose **New investigation**, give the question and researcher name,
@@ -142,7 +172,7 @@ new fitted models and protected evaluation require separate adapters.
 ## Verification
 
 ```powershell
-uv run --project microscopy --locked python -m pytest -q microscopy/check_studio.py microscopy/checks.py microscopy/check_science.py microscopy/check_recovery.py microscopy/check_interplane.py
+uv run --project microscopy --locked python -m pytest -q microscopy/check_studio.py microscopy/checks.py microscopy/check_science.py microscopy/check_recovery.py microscopy/check_interplane.py microscopy/validation
 uv run --project microscopy --locked python -m microscopy.check_studio_browser
 ```
 

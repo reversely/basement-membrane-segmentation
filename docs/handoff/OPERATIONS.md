@@ -6,6 +6,11 @@ The [microscopy workspace](http://127.0.0.1:8765/microscopy) opens the
 acquisitions, profiles and virtual sections. A completed profile search
 does not qualify as a withheld prediction.
 
+Run `.\interplane.cmd microscopy studio --open` for the separate
+[reconstruction desk](http://127.0.0.1:8767/?workspace=reconstruction).
+See [TEM replay and data requirements](../progress/validation/README.md).
+Only the offline experiments need external volumes.
+
 ## Verify a release before a push
 
 After the document digest check and local commit, run

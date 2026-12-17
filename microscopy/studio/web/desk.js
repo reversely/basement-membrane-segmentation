@@ -1,4 +1,6 @@
 import * as views from './views.js'
+import * as simulation from './simulation.js'
+import * as volume from './volume.js'
 const $=id=>document.getElementById(id)
 const dialog=document.querySelector('dialog')
 const paths={
@@ -61,6 +63,10 @@ function renderFeed(){
   return true
  })
  if(!rows.length){
+  if(!run&&!$('volume').hidden){
+   $('feed').innerHTML='<div class="empty"><b>Inspect the reconstruction</b><ol><li>Rotate the stack and click a slice.</li><li>Compare the two spacings with Simulate TEM at S28.</li><li>Start the local agent to test beam curvature or connect Claude.</li></ol></div>'
+   return
+  }
   $('feed').innerHTML=run?'<div class="empty">No matching activity yet.</div>':'<div class="empty"><b>Ready for investigation</b><ol><li>Measure a profile or compare the masks.</li><li>Start the local policy or connect Claude.</li><li>Open any step to inspect its evidence or branch from it.</li></ol></div>'
   return
  }
@@ -90,6 +96,8 @@ function select(seq,agent=false){
  if(!e)return
  selected=seq;details(e)
  views.show(e,run.events)
+ if(e.op==='simulate_tem')simulation.render(e)
+ else if(e.result?.view||e.kind==='note'||e.kind==='guidance')simulation.toggle(false)
  if(e.kind==='note'||e.kind==='guidance'){
   const source=run.events[e.evidence-1]
   if(source?.result)views.show(source,run.events)
@@ -118,19 +126,21 @@ $('follow').onclick=()=>{
   const saved=follow;unfollow();manual()
   if(saved.selected)select(saved.selected)
   views.restore(saved.view)
+  simulation.restore(saved.simulation)
  }else{
-  follow={view:views.snapshot(),selected}
+  follow={view:views.snapshot(),selected,simulation:simulation.snapshot()}
   $('follow').textContent='Return to my view';$('follow').classList.add('on')
   const last=run.events.findLast(e=>agentEvent(e)&&e.result)
   if(last)select(last.seq,true)
  }
 }
 function display(){
+ volume.update(run?.plan.edits||{})
  const p=run?.plan,state=p?.status||'ready',active=['running','queued'].includes(state)
  const fresh=state==='ready',canResume=['paused','failed'].includes(state)&&p.used<p.limit
  const type=fresh?backend:p.backend
  $('identity').textContent=researcher
- $('objective').textContent=p?.objective||initial
+ $('objective').textContent=p?.objective||($('volume').hidden?initial:'Explore the seven serial planes')
  $('owner').textContent=p?'By '+p.owner:'Released crops'
  if(!selected)$('revision').textContent=p?' · Revision '+p.revision:''
  $('parent').innerHTML=p?.parent?' · <button id="up">Open parent</button>':''
@@ -163,6 +173,7 @@ async function openRun(id,focus=0){
  $('message').value=localStorage['studioNote'+(id||'')]||''
  history.replaceState({},'',id?'?run='+id:'/')
  views.reset(doc?.plan.edits||{})
+ simulation.reset(doc?.events.findLast(e=>e.op==='simulate_tem'&&e.result))
  if(doc){
   const view=doc.plan.view
   const el=$(isNaN(+view)?'tem':'face')
@@ -216,7 +227,8 @@ async function command(action,values={},focus=false){
  busy=true;sequence++
  try{
   if(!run&&action!=='create'){
-   const created=await post(payload('create',{objective:initial,view:views.currentView()}))
+    const sim=values.op==='simulate_tem'
+    const created=await post(payload('create',{objective:sim?'Test how sparse sampling changes simulated TEM contrast':initial,view:sim?'28':views.currentView()}))
    await openRun(created.id)
   }
   const receipt=await post(payload(action,values))
@@ -264,6 +276,7 @@ $('library').onclick=async()=>{
 }
 
 function configure(start=false){
+ const fromVolume=!$('volume').hidden&&(!run||run.plan.status==='ready')&&!run?.events.some(e=>e.op==='simulate_tem')
  const locked=start&&run&&run.plan.status!=='ready'
  const next=!start&&run&&run.plan.status!=='ready'
  const chosen=locked?run.plan.backend:backend
@@ -271,7 +284,7 @@ function configure(start=false){
  modal(start?'Start autonomous review':'Agent settings',
   '<label>Agent<select id="provider" '+readonly+'><option value="local">Local policy</option><option value="claude">Claude API</option></select></label>'+
   '<label>Turn limit<input id="limit" type="number" min="1" max="30" required value="'+(locked?run.plan.limit:limit)+'" '+readonly+'></label>'+
-  '<p id="offline" class="sub">The local policy checks appearance, gradients, trace motion and contour sensitivity. It follows fixed rules and does not read free-text directions.</p>'+
+  '<p id="offline" class="sub">'+(fromVolume?'Starting here records a simulated TEM exposure at S28. The local agent then tests both spacings and straight rays.':'Run a TEM simulation first to test both spacings and straight rays. Otherwise the local policy checks appearance, gradients, trace motion and contour sensitivity.')+' It follows fixed rules and ignores free text.</p>'+
   '<div id="cloud"><label>Model ID<input id="model" value="'+esc(locked?run.plan.model:model)+'" '+readonly+'></label><br>'+
   '<label>Anthropic API key<input type="password" autocomplete="off" placeholder="'+(connected?'Key configured · leave blank to keep':'Paste API key')+'" id="apiKey"></label>'+
   '<p class="sub">Held in this local server’s memory. Other users of this desk can run the connected agent. API usage may incur charges.</p>'+
@@ -290,6 +303,8 @@ function configure(start=false){
    }
    backend=provider;limit=+$('limit').value
    if(backend==='claude')model=$('model').value.trim()
+   if(start&&fromVolume&&backend==='local')await projectVolume($('volumeStep').value)
+   if(start&&fromVolume&&backend==='claude'&&!run)await command('create',{objective:'Compare S25–S31 TEM simulations at 50 and 70 nm spacing and test sensitivity to beam curvature.',view:'28'})
    if(start)await command(locked?'resume':'start',{backend,limit,model,consent:backend==='claude'})
    display()
    if(next)notice('Saved for the next investigation. Open New investigation or Branch run.')
@@ -323,7 +338,7 @@ $('send').onclick=async()=>{
 }
 $('export').onclick=()=>{
  const id=run.plan.id
- modal('Investigation record','<p>Download the source hashes, plan, decisions, measurements and complete revision history. API keys and image previews are excluded.</p>'+
+ modal('Investigation record','<p>Download source hashes, decisions, measurements, simulated images and revision history. Keys and raw crop previews are excluded.</p>'+
   '<a href="/api/runs/'+id+'?download=1">Download JSON</a><button type="button" id="verify">Replay operations</button><small id="check"></small>')
  $('verify').onclick=async()=>{
   try{
@@ -338,13 +353,25 @@ $('source').onclick=()=>modal('Sources & operation contract',
  '<p>Both clients use the same validated tools. Only researchers can move a contour. Measurements are exploratory.</p>'+
  '<a href="/api/contract" target="_blank" rel="noopener">Open machine-readable contract</a>'+
  Object.values(schema.tools).map(t=>'<div><b>'+esc(t.title)+'</b><p class="sub">'+esc(t.description)+'</p></div>').join(''))
+async function projectVolume(step){
+ await command('operation',{op:'simulate_tem',args:{specimen:'NOMAD',spacing:String(step),beam:'helical',tilt:0,diameter_nm:80,phase_pct:0},
+   reason:'Compare registered S25–S31 spacings through the fixed S28 centre.'},true)
+}
 async function boot(){
+ const url=new URL(location.href)
  schema=await api('contract');model=schema.model
  views.init(schema,act,manual,revise)
+ simulation.init(schema,command,api,notice,seq=>{if(seq)select(seq);views.tab('record')})
+ volume.init(schema,api,()=>{simulation.toggle(false,true);display()},async step=>{
+  $('volumeProject').disabled=true
+  try{await projectVolume(step)}catch(e){notice(e.message)}finally{$('volumeProject').disabled=false}
+ })
  const index=await api('runs')
  all=index.runs;connected=index.connected
- const id=new URL(location.href).searchParams.get('run')
- await openRun(id||all[0]?.id)
+ const id=url.searchParams.get('run'),workspace=url.searchParams.get('workspace')
+ await openRun(id||(workspace?null:all[0]?.id))
+ if(workspace==='reconstruction')$('openVolume').click()
+ if(workspace==='simulation')$('switchTem').click()
  sync(true)
  setInterval(poll,1000)
 }
@@ -362,7 +389,7 @@ $('palette').onclick=()=>{
   })
  $('operation').onchange=()=>{
   const op=$('operation').value,spec=schema.tools[op]
-  const defaults={...views.location(),size:+$('size').value,station:views.trackPoint(),...views.cutParams(),verdict:'Unresolved'}
+  const defaults={...views.location(),size:+$('size').value,station:views.trackPoint(),...views.cutParams(),verdict:'Unresolved',diameter_nm:40,tilt:0,phase_pct:0}
   $('params').innerHTML='<small>'+(schema.agent_tools.includes(op)?'Researcher + agent':'Researcher only')+'</small><p>'+esc(spec.description)+'</p>'+
    Object.entries(spec.input_schema.properties).map(([key,v])=>{
     const field=v.enum?'<select name="'+key+'">'+v.enum.map(n=>'<option '+(defaults[key]===n?'selected':'')+' value="'+n+'">'+esc(schema.views[n]?.field||n)+'</option>').join('')+'</select>':

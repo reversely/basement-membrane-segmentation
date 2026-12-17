@@ -12,6 +12,7 @@ from PIL import Image, ImageDraw
 from scipy.ndimage import gaussian_filter1d
 
 from . import preloaded
+from ..validation import bench, sparse, tem
 
 DATA = Path(__file__).resolve().parents[2] / "web/presentation/data"
 META = json.loads((DATA / "study.json").read_bytes())
@@ -23,7 +24,8 @@ SOURCE = {key: hashlib.sha256((DATA / (key+".png")).read_bytes()).hexdigest()
           for key in [*FIELDS, *(k+"-prediction" for k in TEM), *(k+"-mask" for k in TEM)]}
 SOURCE["metadata"] = hashlib.sha256((DATA / "study.json").read_bytes()).hexdigest()
 VERSION = hashlib.sha256(b"".join(Path(f).read_bytes().replace(b"\r\n", b"\n")
-                                 for f in (__file__, preloaded.__file__)) +
+                                 for f in (__file__, preloaded.__file__, bench.__file__,
+                                           sparse.__file__, tem.__file__)) +
                          (preloaded.acquire.MODEL+preloaded.acquire.OPERATOR).encode()).hexdigest()
 
 
@@ -43,6 +45,12 @@ def tool(title, description, **fields):
 
 # New operators implement execute() below. Both callers use these exact constraints.
 TOOLS = {
+    "simulate_tem": tool("Simulate TEM", "Project a 70 nm slab through stained material. Compare direct vs "
+                         "seven planes, or two spacing assumptions for NOMAD. Phase shifts the sampling grid "
+                         "by a percentage of one step (0 for NOMAD). Diameter applies to perforated only.",
+                         specimen=choice(["perforated", "NOMAD", *[s for s in sparse.SHAPES if s != "perforated"]]),
+                         spacing=choice(["50","70"]), beam=choice(bench.BEAMS), tilt=number(-30,30),
+                         diameter_nm=number(20,120), phase_pct=number(0,99)),
     "inspect": tool("Inspect image", "Open a stored raw crop. Return intensity range and calibration.",
                     view=choice(FIELDS)),
     "infer": tool("Run inference", "Run native W on a square centred at crop x,y. Use an interior point. "
@@ -83,6 +91,8 @@ def validate(op, args):
                 raise ValueError("Unknown "+name)
         elif type(v) is not int or not spec["minimum"] <= v <= spec["maximum"]:
             raise ValueError("Out of range "+name)
+    if op == "simulate_tem" and args["specimen"] == "NOMAD" and args["phase_pct"]:
+        raise ValueError("NOMAD uses the recorded planes. Set phase to 0.")
     if op == "profile":
         w, h = FIELDS[args["view"]]["crop"][2:]
         if args["x"]+50 >= w or args["y"] >= h:
@@ -142,6 +152,9 @@ def measure(line, pitch):
 
 def execute(op, args, edits):
     validate(op, args)
+    if op == "simulate_tem":
+        frames = tuple(image(f).tobytes() for f in FACES) if args["specimen"] == "NOMAD" else None
+        return bench.simulate(**args, frames=frames)
     view = args.get("view")
     result = {}
     if view:
@@ -220,6 +233,21 @@ def local(plan, events, edits):
     actions = [e for e in events if e["kind"] == "operation" and e["actor"] == "local"]
     done = Counter(e["op"] for e in actions)
     view = plan["view"]
+    first = next((e for e in events if e.get("op") == "simulate_tem" and e["kind"] == "operation"), None)
+    if first and (not actions or actions[0]["op"] == "simulate_tem"):
+        base = dict(first["args"], beam="helical")
+        if not actions:
+            return "simulate_tem", dict(base, spacing="50"), "Measure transmission with the 50 nm assumption."
+        if len(actions) == 1:
+            return "simulate_tem", dict(base, spacing="70"), "Change only the assumed spacing."
+        worst = max(actions[:2], key=lambda e: e["result"]["mae"])
+        if len(actions) == 2:
+            return "simulate_tem", dict(worst["args"], beam="straight"), "Remove beam curvature at the larger discrepancy."
+        delta = actions[2]["result"]["mae"]-worst["result"]["mae"]
+        return "finish", dict(verdict="Unresolved"), (
+            f"Mean absolute transmission differences at 50 and 70 nm were {actions[0]['result']['mae']:.3%} "
+            f"and {actions[1]['result']['mae']:.3%}. Straight rays changed the larger result by "
+            f"{delta*100:+.3f} percentage points. Stain calibration and paired TEM are unavailable.")
     if not actions:
         return "inspect", {"view": view}, "Check the source and its calibration."
     if not done["infer"]:

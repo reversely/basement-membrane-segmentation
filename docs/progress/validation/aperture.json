@@ -1,0 +1,90 @@
+{
+  "intact": 0.4965852977126221,
+  "phase_count": 1000,
+  "rows": [
+    {
+      "diameter_nm": 40,
+      "step_nm": 50,
+      "direct": 0.699073,
+      "reconstructed_quantiles": [
+        0.4965853,
+        0.6893241,
+        0.7271809,
+        0.7427012,
+        0.7480174
+      ],
+      "indistinguishable_from_intact": 200,
+      "below_half_direct_contrast": 200
+    },
+    {
+      "diameter_nm": 40,
+      "step_nm": 70,
+      "direct": 0.699073,
+      "reconstructed_quantiles": [
+        0.4965853,
+        0.4965853,
+        0.7657395,
+        0.7886945,
+        0.7966177
+      ],
+      "indistinguishable_from_intact": 428,
+      "below_half_direct_contrast": 428
+    },
+    {
+      "diameter_nm": 80,
+      "step_nm": 50,
+      "direct": 0.932394,
+      "reconstructed_quantiles": [
+        0.7347397,
+        0.7460844,
+        0.8908553,
+        0.9093302,
+        0.9157609
+      ],
+      "indistinguishable_from_intact": 0,
+      "below_half_direct_contrast": 0
+    },
+    {
+      "diameter_nm": 80,
+      "step_nm": 70,
+      "direct": 0.932394,
+      "reconstructed_quantiles": [
+        0.7096038,
+        0.75155,
+        0.7806273,
+        0.7951119,
+        0.9323938
+      ],
+      "indistinguishable_from_intact": 0,
+      "below_half_direct_contrast": 28
+    },
+    {
+      "diameter_nm": 120,
+      "step_nm": 50,
+      "direct": 0.932394,
+      "reconstructed_quantiles": [
+        0.881569,
+        0.9033511,
+        0.9147724,
+        0.9323938,
+        0.9323938
+      ],
+      "indistinguishable_from_intact": 0,
+      "below_half_direct_contrast": 0
+    },
+    {
+      "diameter_nm": 120,
+      "step_nm": 70,
+      "direct": 0.932394,
+      "reconstructed_quantiles": [
+        0.7864936,
+        0.7963704,
+        0.9142315,
+        0.9278328,
+        0.9323938
+      ],
+      "indistinguishable_from_intact": 0,
+      "below_half_direct_contrast": 0
+    }
+  ]
+}

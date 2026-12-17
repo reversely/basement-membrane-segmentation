@@ -1,0 +1,1371 @@
+{
+  "source": {
+    "doi": "https://doi.org/10.25378/janelia.32029575.v1",
+    "credit": "CellMap Project Team, Aubrey Weigel and Wei-Ping Li",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "metadata": "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-lung-2a/jrc_mus-lung-2a.zarr/recon-1/em/fibsem-uint16/zarr.json",
+    "shard": "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-lung-2a/jrc_mus-lung-2a.zarr/recon-1/em/fibsem-uint16/s0/c/3/3/7",
+    "etag": "\"c9581417a3c2b4552e334406b2fca9c7-3\"",
+    "origin_zyx": [
+      3840,
+      3456,
+      7424
+    ],
+    "shape_zyx": [
+      64,
+      384,
+      384
+    ],
+    "pitch_nm": 8,
+    "tiles_zyx": [
+      [
+        12,
+        6,
+        4
+      ],
+      [
+        12,
+        6,
+        6
+      ],
+      [
+        12,
+        6,
+        8
+      ],
+      [
+        12,
+        8,
+        4
+      ],
+      [
+        12,
+        8,
+        6
+      ],
+      [
+        12,
+        8,
+        8
+      ],
+      [
+        12,
+        10,
+        4
+      ],
+      [
+        12,
+        10,
+        6
+      ],
+      [
+        12,
+        10,
+        8
+      ]
+    ],
+    "tile_shape_zyx": [
+      64,
+      128,
+      128
+    ],
+    "tile_sha256_le_uint16": [
+      "9c053e22d3a750d7f20dcd506f5d2cf2d5c3f47122ecd1921fccadb218086246",
+      "1a3484644fc75c4e494f140796dfab5cd47b0d792167cfd527be446de7981d4f",
+      "6ac24e64c7b3e95d88c9789c496a16ff8778288d8f32705f59db42b809a09ed2",
+      "74a4902694bb53c9735ca2bf955d7e15fab9fbb018c422667750e792f20a1c79",
+      "6814387128a16f49a8e4c175145daf9c266673d5aab66cf60b336c3fadb61be2",
+      "b6b8629bb0a3c240242291ec72a35694b1fc82026bb8d5478ef3e37d90332321",
+      "96b9b1e383ec2ac0bd38782f7ba88699e5f1f4bb2047aca084d79b6e61b0a230",
+      "3bd6ce40363cd9a93a74765ea6c5dfadd95dbfb008554b77a37c93bf235da4aa",
+      "a563ea4187e12fd7c925046651432f5f4d9e27b08875fa446f5f91e3222d8c2a"
+    ]
+  },
+  "protocol": {
+    "middle_z": 32,
+    "observed_z": {
+      "50": [
+        13.25,
+        19.5,
+        25.75,
+        32.0,
+        38.25,
+        44.5,
+        50.75
+      ],
+      "70": [
+        5.75,
+        14.5,
+        23.25,
+        32.0,
+        40.75,
+        49.5,
+        58.25
+      ]
+    },
+    "angle_deg": [
+      -15,
+      0,
+      15
+    ],
+    "slab_nm": [
+      0,
+      70
+    ],
+    "section_offset_nm": 24,
+    "step_nm": 2,
+    "crop_xy_px": 16,
+    "common_heldout_z": [
+      16,
+      17,
+      18,
+      21,
+      22,
+      27,
+      28,
+      29,
+      30,
+      31,
+      33,
+      34,
+      35,
+      36,
+      37,
+      42,
+      43,
+      46,
+      47,
+      48
+    ],
+    "thresholds": {
+      "dark": -33414.0,
+      "edge": 4.698442459106445
+    }
+  },
+  "cases": [
+    {
+      "proxy": "dark",
+      "dz_nm": 50,
+      "xy_nm": 7,
+      "heldout": {
+        "linear_mask": {
+          "pixels": 2478080,
+          "coverage": 1.0,
+          "mae": 0.02914110924586777,
+          "dice": 0.8492104922469128,
+          "reference_positive": 245458,
+          "predicted_positive": 233448
+        },
+        "signed_distance": {
+          "pixels": 2478080,
+          "coverage": 1.0,
+          "mae": 0.022151020144628098,
+          "dice": 0.8857254679901405,
+          "reference_positive": 245458,
+          "predicted_positive": 234894
+        },
+        "nearest_z": {
+          "pixels": 2478080,
+          "coverage": 1.0,
+          "mae": 0.03148526278409091,
+          "dice": 0.8382061102735792,
+          "reference_positive": 245458,
+          "predicted_positive": 236779
+        }
+      },
+      "sections": [
+        {
+          "slab_nm": 0,
+          "angle_deg": -15,
+          "linear_mask": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.04039171006944445,
+            "dice": 0.9136260803990951,
+            "reference_positive": 8818,
+            "predicted_positive": 8421
+          },
+          "signed_distance": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.025960286458333332,
+            "dice": 0.9453985279853939,
+            "reference_positive": 8818,
+            "predicted_positive": 8709
+          }
+        },
+        {
+          "slab_nm": 0,
+          "angle_deg": 0,
+          "linear_mask": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.054931640625,
+            "dice": 0.8210023866348448,
+            "reference_positive": 5747,
+            "predicted_positive": 5566
+          },
+          "signed_distance": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.031901041666666664,
+            "dice": 0.896168108776267,
+            "reference_positive": 5747,
+            "predicted_positive": 5579
+          }
+        },
+        {
+          "slab_nm": 0,
+          "angle_deg": 15,
+          "linear_mask": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.027560763888888888,
+            "dice": 0.8838326091927738,
+            "reference_positive": 4490,
+            "predicted_positive": 4256
+          },
+          "signed_distance": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.023681640625,
+            "dice": 0.8989700266172896,
+            "reference_positive": 4490,
+            "predicted_positive": 4151
+          }
+        },
+        {
+          "slab_nm": 70,
+          "angle_deg": -15,
+          "linear_mask": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.0302734375,
+            "dice": 0.924572775486152,
+            "reference_positive": 8618,
+            "predicted_positive": 8352
+          },
+          "signed_distance": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.021847098214285716,
+            "dice": 0.9607843137254902,
+            "reference_positive": 8618,
+            "predicted_positive": 8620
+          }
+        },
+        {
+          "slab_nm": 70,
+          "angle_deg": 0,
+          "linear_mask": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.026631479414682538,
+            "dice": 0.8454480028787333,
+            "reference_positive": 5550,
+            "predicted_positive": 5566
+          },
+          "signed_distance": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.01964053199404762,
+            "dice": 0.9285778456562752,
+            "reference_positive": 5550,
+            "predicted_positive": 5581
+          }
+        },
+        {
+          "slab_nm": 70,
+          "angle_deg": 15,
+          "linear_mask": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.022991846478174607,
+            "dice": 0.9198598130841121,
+            "reference_positive": 4331,
+            "predicted_positive": 4229
+          },
+          "signed_distance": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.019332837301587302,
+            "dice": 0.9314906685565792,
+            "reference_positive": 4331,
+            "predicted_positive": 4135
+          }
+        }
+      ]
+    },
+    {
+      "proxy": "dark",
+      "dz_nm": 50,
+      "xy_nm": 8,
+      "heldout": {
+        "linear_mask": {
+          "pixels": 2478080,
+          "coverage": 1.0,
+          "mae": 0.032348027505165286,
+          "dice": 0.8344406970091887,
+          "reference_positive": 245458,
+          "predicted_positive": 238725
+        },
+        "signed_distance": {
+          "pixels": 2478080,
+          "coverage": 1.0,
+          "mae": 0.022956078899793387,
+          "dice": 0.8826619748232823,
+          "reference_positive": 245458,
+          "predicted_positive": 239355
+        },
+        "nearest_z": {
+          "pixels": 2478080,
+          "coverage": 1.0,
+          "mae": 0.032348027505165286,
+          "dice": 0.8344406970091887,
+          "reference_positive": 245458,
+          "predicted_positive": 238725
+        }
+      },
+      "sections": [
+        {
+          "slab_nm": 0,
+          "angle_deg": -15,
+          "linear_mask": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.041015625,
+            "dice": 0.9124898715129066,
+            "reference_positive": 8818,
+            "predicted_positive": 8460
+          },
+          "signed_distance": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.026123046875,
+            "dice": 0.9452124935995904,
+            "reference_positive": 8818,
+            "predicted_positive": 8759
+          }
+        },
+        {
+          "slab_nm": 0,
+          "angle_deg": 0,
+          "linear_mask": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.06580946180555555,
+            "dice": 0.7893365751997221,
+            "reference_positive": 5747,
+            "predicted_positive": 5769
+          },
+          "signed_distance": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.033284505208333336,
+            "dice": 0.8919037970222888,
+            "reference_positive": 5747,
+            "predicted_positive": 5604
+          }
+        },
+        {
+          "slab_nm": 0,
+          "angle_deg": 15,
+          "linear_mask": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.029432508680555556,
+            "dice": 0.8751007252215954,
+            "reference_positive": 4490,
+            "predicted_positive": 4197
+          },
+          "signed_distance": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.023328993055555556,
+            "dice": 0.9010584445467096,
+            "reference_positive": 4490,
+            "predicted_positive": 4202
+          }
+        },
+        {
+          "slab_nm": 70,
+          "angle_deg": -15,
+          "linear_mask": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.030425347222222218,
+            "dice": 0.923909845230389,
+            "reference_positive": 8618,
+            "predicted_positive": 8375
+          },
+          "signed_distance": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.021626209077380956,
+            "dice": 0.9599814675392367,
+            "reference_positive": 8618,
+            "predicted_positive": 8649
+          }
+        },
+        {
+          "slab_nm": 70,
+          "angle_deg": 0,
+          "linear_mask": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.02880626860119048,
+            "dice": 0.8097888506051771,
+            "reference_positive": 5550,
+            "predicted_positive": 5769
+          },
+          "signed_distance": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.019766090029761905,
+            "dice": 0.9252554221186593,
+            "reference_positive": 5550,
+            "predicted_positive": 5608
+          }
+        },
+        {
+          "slab_nm": 70,
+          "angle_deg": 15,
+          "linear_mask": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.022668650793650793,
+            "dice": 0.9202881710434581,
+            "reference_positive": 4331,
+            "predicted_positive": 4275
+          },
+          "signed_distance": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.01888330853174603,
+            "dice": 0.9313425817070303,
+            "reference_positive": 4331,
+            "predicted_positive": 4175
+          }
+        }
+      ]
+    },
+    {
+      "proxy": "dark",
+      "dz_nm": 70,
+      "xy_nm": 7,
+      "heldout": {
+        "linear_mask": {
+          "pixels": 2478080,
+          "coverage": 1.0,
+          "mae": 0.034068310950413225,
+          "dice": 0.8243830190877169,
+          "reference_positive": 245458,
+          "predicted_positive": 235270
+        },
+        "signed_distance": {
+          "pixels": 2478080,
+          "coverage": 1.0,
+          "mae": 0.026454351756198348,
+          "dice": 0.8637508625204718,
+          "reference_positive": 245458,
+          "predicted_positive": 235690
+        },
+        "nearest_z": {
+          "pixels": 2478080,
+          "coverage": 1.0,
+          "mae": 0.035874548037190084,
+          "dice": 0.8162577764917429,
+          "reference_positive": 245458,
+          "predicted_positive": 238372
+        }
+      },
+      "sections": [
+        {
+          "slab_nm": 0,
+          "angle_deg": -15,
+          "linear_mask": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.046468098958333336,
+            "dice": 0.8982839498842111,
+            "reference_positive": 8818,
+            "predicted_positive": 8023
+          },
+          "signed_distance": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.032633463541666664,
+            "dice": 0.930377915388622,
+            "reference_positive": 8818,
+            "predicted_positive": 8461
+          }
+        },
+        {
+          "slab_nm": 0,
+          "angle_deg": 0,
+          "linear_mask": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.060953776041666664,
+            "dice": 0.8030156921188744,
+            "reference_positive": 5747,
+            "predicted_positive": 5660
+          },
+          "signed_distance": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.03835720486111111,
+            "dice": 0.8771075960368503,
+            "reference_positive": 5747,
+            "predicted_positive": 5759
+          }
+        },
+        {
+          "slab_nm": 0,
+          "angle_deg": 15,
+          "linear_mask": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.030626085069444444,
+            "dice": 0.8697057126370455,
+            "reference_positive": 4490,
+            "predicted_positive": 4175
+          },
+          "signed_distance": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.026448567708333332,
+            "dice": 0.8886859230505766,
+            "reference_positive": 4490,
+            "predicted_positive": 4269
+          }
+        },
+        {
+          "slab_nm": 70,
+          "angle_deg": -15,
+          "linear_mask": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.04301215277777778,
+            "dice": 0.9097694576536447,
+            "reference_positive": 8618,
+            "predicted_positive": 7995
+          },
+          "signed_distance": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.027805679563492065,
+            "dice": 0.9443136331528138,
+            "reference_positive": 8618,
+            "predicted_positive": 8370
+          }
+        },
+        {
+          "slab_nm": 70,
+          "angle_deg": 0,
+          "linear_mask": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.04212239583333333,
+            "dice": 0.824620874219447,
+            "reference_positive": 5550,
+            "predicted_positive": 5660
+          },
+          "signed_distance": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.027835131448412702,
+            "dice": 0.9061007957559681,
+            "reference_positive": 5550,
+            "predicted_positive": 5760
+          }
+        },
+        {
+          "slab_nm": 70,
+          "angle_deg": 15,
+          "linear_mask": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.03206767733134921,
+            "dice": 0.893707282583078,
+            "reference_positive": 4331,
+            "predicted_positive": 4155
+          },
+          "signed_distance": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.02281125992063492,
+            "dice": 0.9099836333878887,
+            "reference_positive": 4331,
+            "predicted_positive": 4223
+          }
+        }
+      ]
+    },
+    {
+      "proxy": "dark",
+      "dz_nm": 70,
+      "xy_nm": 8,
+      "heldout": {
+        "linear_mask": {
+          "pixels": 2478080,
+          "coverage": 1.0,
+          "mae": 0.0368123708677686,
+          "dice": 0.8121308477424564,
+          "reference_positive": 245458,
+          "predicted_positive": 240114
+        },
+        "signed_distance": {
+          "pixels": 2478080,
+          "coverage": 1.0,
+          "mae": 0.027587083548553718,
+          "dice": 0.8595258692431456,
+          "reference_positive": 245458,
+          "predicted_positive": 241201
+        },
+        "nearest_z": {
+          "pixels": 2478080,
+          "coverage": 1.0,
+          "mae": 0.0368123708677686,
+          "dice": 0.8121308477424564,
+          "reference_positive": 245458,
+          "predicted_positive": 240114
+        }
+      },
+      "sections": [
+        {
+          "slab_nm": 0,
+          "angle_deg": -15,
+          "linear_mask": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.048095703125,
+            "dice": 0.8950701307924483,
+            "reference_positive": 8818,
+            "predicted_positive": 8079
+          },
+          "signed_distance": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.03466796875,
+            "dice": 0.9262720664589823,
+            "reference_positive": 8818,
+            "predicted_positive": 8516
+          }
+        },
+        {
+          "slab_nm": 0,
+          "angle_deg": 0,
+          "linear_mask": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.06580946180555555,
+            "dice": 0.7893365751997221,
+            "reference_positive": 5747,
+            "predicted_positive": 5769
+          },
+          "signed_distance": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.03965928819444445,
+            "dice": 0.8734418282548476,
+            "reference_positive": 5747,
+            "predicted_positive": 5805
+          }
+        },
+        {
+          "slab_nm": 0,
+          "angle_deg": 15,
+          "linear_mask": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.032307942708333336,
+            "dice": 0.864056614541719,
+            "reference_positive": 4490,
+            "predicted_positive": 4271
+          },
+          "signed_distance": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.026095920138888888,
+            "dice": 0.8900068602789847,
+            "reference_positive": 4490,
+            "predicted_positive": 4256
+          }
+        },
+        {
+          "slab_nm": 70,
+          "angle_deg": -15,
+          "linear_mask": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.0439422123015873,
+            "dice": 0.9053972833273229,
+            "reference_positive": 8618,
+            "predicted_positive": 8020
+          },
+          "signed_distance": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.02908993675595238,
+            "dice": 0.9384570255206806,
+            "reference_positive": 8618,
+            "predicted_positive": 8427
+          }
+        },
+        {
+          "slab_nm": 70,
+          "angle_deg": 0,
+          "linear_mask": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.04547138516865079,
+            "dice": 0.8097888506051771,
+            "reference_positive": 5550,
+            "predicted_positive": 5769
+          },
+          "signed_distance": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.028638857886904765,
+            "dice": 0.9014357438562495,
+            "reference_positive": 5550,
+            "predicted_positive": 5803
+          }
+        },
+        {
+          "slab_nm": 70,
+          "angle_deg": 15,
+          "linear_mask": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.03260788690476191,
+            "dice": 0.887214504356016,
+            "reference_positive": 4331,
+            "predicted_positive": 4163
+          },
+          "signed_distance": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.023108103918650796,
+            "dice": 0.9105995091737759,
+            "reference_positive": 4331,
+            "predicted_positive": 4226
+          }
+        }
+      ]
+    },
+    {
+      "proxy": "edge",
+      "dz_nm": 50,
+      "xy_nm": 7,
+      "heldout": {
+        "linear_mask": {
+          "pixels": 2478080,
+          "coverage": 1.0,
+          "mae": 0.068531685821281,
+          "dice": 0.6092454666565427,
+          "reference_positive": 238849,
+          "predicted_positive": 195764
+        },
+        "signed_distance": {
+          "pixels": 2478080,
+          "coverage": 1.0,
+          "mae": 0.06615605630165289,
+          "dice": 0.5979182199897971,
+          "reference_positive": 238849,
+          "predicted_positive": 168879
+        },
+        "nearest_z": {
+          "pixels": 2478080,
+          "coverage": 1.0,
+          "mae": 0.0714185982696281,
+          "dice": 0.606058447614617,
+          "reference_positive": 238849,
+          "predicted_positive": 210408
+        }
+      },
+      "sections": [
+        {
+          "slab_nm": 0,
+          "angle_deg": -15,
+          "linear_mask": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.07484266493055555,
+            "dice": 0.668349561245342,
+            "reference_positive": 4379,
+            "predicted_positive": 3940
+          },
+          "signed_distance": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.07657877604166667,
+            "dice": 0.6353184343108126,
+            "reference_positive": 4379,
+            "predicted_positive": 3362
+          }
+        },
+        {
+          "slab_nm": 0,
+          "angle_deg": 0,
+          "linear_mask": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.10077582465277778,
+            "dice": 0.5584214905503387,
+            "reference_positive": 4456,
+            "predicted_positive": 3957
+          },
+          "signed_distance": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.08943684895833333,
+            "dice": 0.5700873647150867,
+            "reference_positive": 4456,
+            "predicted_positive": 3213
+          }
+        },
+        {
+          "slab_nm": 0,
+          "angle_deg": 15,
+          "linear_mask": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.0671657986111111,
+            "dice": 0.6842642183116552,
+            "reference_positive": 4021,
+            "predicted_positive": 3821
+          },
+          "signed_distance": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.06437174479166667,
+            "dice": 0.6794542752937998,
+            "reference_positive": 4021,
+            "predicted_positive": 3382
+          }
+        },
+        {
+          "slab_nm": 70,
+          "angle_deg": -15,
+          "linear_mask": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.05577799479166666,
+            "dice": 0.7116362137656271,
+            "reference_positive": 3593,
+            "predicted_positive": 3686
+          },
+          "signed_distance": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.05641741071428571,
+            "dice": 0.7032703270327033,
+            "reference_positive": 3593,
+            "predicted_positive": 3073
+          }
+        },
+        {
+          "slab_nm": 70,
+          "angle_deg": 0,
+          "linear_mask": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.05229957217261905,
+            "dice": 0.6762097795794274,
+            "reference_positive": 3936,
+            "predicted_positive": 3958
+          },
+          "signed_distance": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.05063864087301587,
+            "dice": 0.7168327951705742,
+            "reference_positive": 3936,
+            "predicted_positive": 3187
+          }
+        },
+        {
+          "slab_nm": 70,
+          "angle_deg": 15,
+          "linear_mask": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.04756324404761905,
+            "dice": 0.7541313407098721,
+            "reference_positive": 3446,
+            "predicted_positive": 3513
+          },
+          "signed_distance": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.048774646577380946,
+            "dice": 0.7389360061680802,
+            "reference_positive": 3446,
+            "predicted_positive": 3039
+          }
+        }
+      ]
+    },
+    {
+      "proxy": "edge",
+      "dz_nm": 50,
+      "xy_nm": 8,
+      "heldout": {
+        "linear_mask": {
+          "pixels": 2478080,
+          "coverage": 1.0,
+          "mae": 0.07324138042355371,
+          "dice": 0.6052005342359078,
+          "reference_positive": 238849,
+          "predicted_positive": 220873
+        },
+        "signed_distance": {
+          "pixels": 2478080,
+          "coverage": 1.0,
+          "mae": 0.06824234891528926,
+          "dice": 0.605362643517222,
+          "reference_positive": 238849,
+          "predicted_positive": 189671
+        },
+        "nearest_z": {
+          "pixels": 2478080,
+          "coverage": 1.0,
+          "mae": 0.07324138042355371,
+          "dice": 0.6052005342359078,
+          "reference_positive": 238849,
+          "predicted_positive": 220873
+        }
+      },
+      "sections": [
+        {
+          "slab_nm": 0,
+          "angle_deg": -15,
+          "linear_mask": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.07647026909722222,
+            "dice": 0.6716365754222481,
+            "reference_positive": 4379,
+            "predicted_positive": 4206
+          },
+          "signed_distance": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.0763888888888889,
+            "dice": 0.6530310497782159,
+            "reference_positive": 4379,
+            "predicted_positive": 3737
+          }
+        },
+        {
+          "slab_nm": 0,
+          "angle_deg": 0,
+          "linear_mask": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.1152072482638889,
+            "dice": 0.5370107925433337,
+            "reference_positive": 4456,
+            "predicted_positive": 4717
+          },
+          "signed_distance": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.09239366319444445,
+            "dice": 0.5743564108972756,
+            "reference_positive": 4456,
+            "predicted_positive": 3546
+          }
+        },
+        {
+          "slab_nm": 0,
+          "angle_deg": 15,
+          "linear_mask": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.07047526041666667,
+            "dice": 0.681383370125092,
+            "reference_positive": 4021,
+            "predicted_positive": 4133
+          },
+          "signed_distance": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.0654296875,
+            "dice": 0.6860192658161937,
+            "reference_positive": 4021,
+            "predicted_positive": 3661
+          }
+        },
+        {
+          "slab_nm": 70,
+          "angle_deg": -15,
+          "linear_mask": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.056732080853174605,
+            "dice": 0.7073202786174267,
+            "reference_positive": 3593,
+            "predicted_positive": 4016
+          },
+          "signed_distance": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.05600430927579365,
+            "dice": 0.7100340136054422,
+            "reference_positive": 3593,
+            "predicted_positive": 3463
+          }
+        },
+        {
+          "slab_nm": 70,
+          "angle_deg": 0,
+          "linear_mask": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.05386439732142857,
+            "dice": 0.61805154281752,
+            "reference_positive": 3936,
+            "predicted_positive": 4717
+          },
+          "signed_distance": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.04926680307539683,
+            "dice": 0.7110991668906208,
+            "reference_positive": 3936,
+            "predicted_positive": 3506
+          }
+        },
+        {
+          "slab_nm": 70,
+          "angle_deg": 15,
+          "linear_mask": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.047164093501984125,
+            "dice": 0.7465640461792193,
+            "reference_positive": 3446,
+            "predicted_positive": 3830
+          },
+          "signed_distance": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.047284226190476196,
+            "dice": 0.7413615644758124,
+            "reference_positive": 3446,
+            "predicted_positive": 3355
+          }
+        }
+      ]
+    },
+    {
+      "proxy": "edge",
+      "dz_nm": 70,
+      "xy_nm": 7,
+      "heldout": {
+        "linear_mask": {
+          "pixels": 2478080,
+          "coverage": 1.0,
+          "mae": 0.0759527537448347,
+          "dice": 0.5711336588655892,
+          "reference_positive": 238849,
+          "predicted_positive": 200022
+        },
+        "signed_distance": {
+          "pixels": 2478080,
+          "coverage": 1.0,
+          "mae": 0.07423085614669421,
+          "dice": 0.5486554126999705,
+          "reference_positive": 238849,
+          "predicted_positive": 168711
+        },
+        "nearest_z": {
+          "pixels": 2478080,
+          "coverage": 1.0,
+          "mae": 0.07785341877582645,
+          "dice": 0.5745324150341716,
+          "reference_positive": 238849,
+          "predicted_positive": 214598
+        }
+      },
+      "sections": [
+        {
+          "slab_nm": 0,
+          "angle_deg": -15,
+          "linear_mask": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.0888400607638889,
+            "dice": 0.599388379204893,
+            "reference_positive": 4379,
+            "predicted_positive": 3796
+          },
+          "signed_distance": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.08650716145833333,
+            "dice": 0.5881441301821,
+            "reference_positive": 4379,
+            "predicted_positive": 3364
+          }
+        },
+        {
+          "slab_nm": 0,
+          "angle_deg": 0,
+          "linear_mask": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.1098361545138889,
+            "dice": 0.5270412335007593,
+            "reference_positive": 4456,
+            "predicted_positive": 4105
+          },
+          "signed_distance": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.10587565104166667,
+            "dice": 0.4955409073284219,
+            "reference_positive": 4456,
+            "predicted_positive": 3281
+          }
+        },
+        {
+          "slab_nm": 0,
+          "angle_deg": 15,
+          "linear_mask": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.0761447482638889,
+            "dice": 0.6384129846708747,
+            "reference_positive": 4021,
+            "predicted_positive": 3742
+          },
+          "signed_distance": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.07392035590277778,
+            "dice": 0.620843189091415,
+            "reference_positive": 4021,
+            "predicted_positive": 3166
+          }
+        },
+        {
+          "slab_nm": 70,
+          "angle_deg": -15,
+          "linear_mask": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.07390252976190476,
+            "dice": 0.6101276245368464,
+            "reference_positive": 3593,
+            "predicted_positive": 3694
+          },
+          "signed_distance": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.07308097718253968,
+            "dice": 0.5985874043555033,
+            "reference_positive": 3593,
+            "predicted_positive": 3203
+          }
+        },
+        {
+          "slab_nm": 70,
+          "angle_deg": 0,
+          "linear_mask": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.07422262524801587,
+            "dice": 0.618923287330598,
+            "reference_positive": 3936,
+            "predicted_positive": 4107
+          },
+          "signed_distance": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.0734041728670635,
+            "dice": 0.6082974885527959,
+            "reference_positive": 3936,
+            "predicted_positive": 3271
+          }
+        },
+        {
+          "slab_nm": 70,
+          "angle_deg": 15,
+          "linear_mask": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.06159706721230159,
+            "dice": 0.6873029521352824,
+            "reference_positive": 3446,
+            "predicted_positive": 3532
+          },
+          "signed_distance": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.06242869543650794,
+            "dice": 0.6623682969020286,
+            "reference_positive": 3446,
+            "predicted_positive": 2913
+          }
+        }
+      ]
+    },
+    {
+      "proxy": "edge",
+      "dz_nm": 70,
+      "xy_nm": 8,
+      "heldout": {
+        "linear_mask": {
+          "pixels": 2478080,
+          "coverage": 1.0,
+          "mae": 0.07998046875,
+          "dice": 0.5733934290732514,
+          "reference_positive": 238849,
+          "predicted_positive": 225743
+        },
+        "signed_distance": {
+          "pixels": 2478080,
+          "coverage": 1.0,
+          "mae": 0.07638776794938017,
+          "dice": 0.560266866754786,
+          "reference_positive": 238849,
+          "predicted_positive": 191628
+        },
+        "nearest_z": {
+          "pixels": 2478080,
+          "coverage": 1.0,
+          "mae": 0.07998046875,
+          "dice": 0.5733934290732514,
+          "reference_positive": 238849,
+          "predicted_positive": 225743
+        }
+      },
+      "sections": [
+        {
+          "slab_nm": 0,
+          "angle_deg": -15,
+          "linear_mask": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.09090169270833333,
+            "dice": 0.6102128649528905,
+            "reference_positive": 4379,
+            "predicted_positive": 4218
+          },
+          "signed_distance": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.08783637152777778,
+            "dice": 0.6022113022113023,
+            "reference_positive": 4379,
+            "predicted_positive": 3761
+          }
+        },
+        {
+          "slab_nm": 0,
+          "angle_deg": 0,
+          "linear_mask": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.1152072482638889,
+            "dice": 0.5370107925433337,
+            "reference_positive": 4456,
+            "predicted_positive": 4717
+          },
+          "signed_distance": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.1093478732638889,
+            "dice": 0.5037547704050228,
+            "reference_positive": 4456,
+            "predicted_positive": 3667
+          }
+        },
+        {
+          "slab_nm": 0,
+          "angle_deg": 15,
+          "linear_mask": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.07929144965277778,
+            "dice": 0.639269406392694,
+            "reference_positive": 4021,
+            "predicted_positive": 4082
+          },
+          "signed_distance": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.0740017361111111,
+            "dice": 0.6360725720384205,
+            "reference_positive": 4021,
+            "predicted_positive": 3475
+          }
+        },
+        {
+          "slab_nm": 70,
+          "angle_deg": -15,
+          "linear_mask": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.07480546254960317,
+            "dice": 0.603421052631579,
+            "reference_positive": 3593,
+            "predicted_positive": 4007
+          },
+          "signed_distance": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.07297247023809524,
+            "dice": 0.6003925967470555,
+            "reference_positive": 3593,
+            "predicted_positive": 3539
+          }
+        },
+        {
+          "slab_nm": 70,
+          "angle_deg": 0,
+          "linear_mask": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.07564561631944443,
+            "dice": 0.61805154281752,
+            "reference_positive": 3936,
+            "predicted_positive": 4717
+          },
+          "signed_distance": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.07189282614087301,
+            "dice": 0.6117616103144323,
+            "reference_positive": 3936,
+            "predicted_positive": 3665
+          }
+        },
+        {
+          "slab_nm": 70,
+          "angle_deg": 15,
+          "linear_mask": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.06324947296626984,
+            "dice": 0.6718814326883491,
+            "reference_positive": 3446,
+            "predicted_positive": 3841
+          },
+          "signed_distance": {
+            "pixels": 36864,
+            "coverage": 1.0,
+            "mae": 0.06183733258928571,
+            "dice": 0.6664676022693341,
+            "reference_positive": 3446,
+            "predicted_positive": 3252
+          }
+        }
+      ]
+    }
+  ]
+}

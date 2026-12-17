@@ -1,0 +1,802 @@
+{
+  "camera": {
+    "pixels": 101,
+    "pitch": 2.0,
+    "subpixels": 2,
+    "blur": 2.0,
+    "step": 2.0,
+    "twist": 5e-05,
+    "convergence": 4e-05,
+    "dose": 2000.0
+  },
+  "nomad_pitch_nm": 7,
+  "nomad_shifts_yx_px": [
+    [
+      2,
+      5
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      12,
+      18
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      -5,
+      5
+    ],
+    [
+      15,
+      8
+    ],
+    [
+      9,
+      6
+    ]
+  ],
+  "slab_nm": 70,
+  "rows": [
+    {
+      "specimen": "flat",
+      "spacing": "50",
+      "tilt": -15,
+      "diameter_nm": 80,
+      "phase_pct": 0,
+      "beam": "helical",
+      "mae": 0.0023918,
+      "p95": 0.0133475,
+      "centre": [
+        0.483636,
+        0.483636
+      ]
+    },
+    {
+      "specimen": "flat",
+      "spacing": "50",
+      "tilt": 0,
+      "diameter_nm": 80,
+      "phase_pct": 0,
+      "beam": "helical",
+      "mae": 0.0029396,
+      "p95": 0.0227871,
+      "centre": [
+        0.496585,
+        0.496585
+      ]
+    },
+    {
+      "specimen": "flat",
+      "spacing": "50",
+      "tilt": 15,
+      "diameter_nm": 80,
+      "phase_pct": 0,
+      "beam": "helical",
+      "mae": 0.0023918,
+      "p95": 0.0133475,
+      "centre": [
+        0.483636,
+        0.483636
+      ]
+    },
+    {
+      "specimen": "flat",
+      "spacing": "70",
+      "tilt": -15,
+      "diameter_nm": 80,
+      "phase_pct": 0,
+      "beam": "helical",
+      "mae": 0.0023918,
+      "p95": 0.0133475,
+      "centre": [
+        0.483636,
+        0.483636
+      ]
+    },
+    {
+      "specimen": "flat",
+      "spacing": "70",
+      "tilt": 0,
+      "diameter_nm": 80,
+      "phase_pct": 0,
+      "beam": "helical",
+      "mae": 0.0029396,
+      "p95": 0.0227871,
+      "centre": [
+        0.496585,
+        0.496585
+      ]
+    },
+    {
+      "specimen": "flat",
+      "spacing": "70",
+      "tilt": 15,
+      "diameter_nm": 80,
+      "phase_pct": 0,
+      "beam": "helical",
+      "mae": 0.0023918,
+      "p95": 0.0133475,
+      "centre": [
+        0.483636,
+        0.483636
+      ]
+    },
+    {
+      "specimen": "inclined",
+      "spacing": "50",
+      "tilt": -15,
+      "diameter_nm": 80,
+      "phase_pct": 0,
+      "beam": "helical",
+      "mae": 0.0315001,
+      "p95": 0.0997234,
+      "centre": [
+        0.483636,
+        0.510664
+      ]
+    },
+    {
+      "specimen": "inclined",
+      "spacing": "50",
+      "tilt": 0,
+      "diameter_nm": 80,
+      "phase_pct": 0,
+      "beam": "helical",
+      "mae": 0.0339078,
+      "p95": 0.0948258,
+      "centre": [
+        0.496585,
+        0.603103
+      ]
+    },
+    {
+      "specimen": "inclined",
+      "spacing": "50",
+      "tilt": 15,
+      "diameter_nm": 80,
+      "phase_pct": 0,
+      "beam": "helical",
+      "mae": 0.0331247,
+      "p95": 0.0913082,
+      "centre": [
+        0.499325,
+        0.607577
+      ]
+    },
+    {
+      "specimen": "inclined",
+      "spacing": "70",
+      "tilt": -15,
+      "diameter_nm": 80,
+      "phase_pct": 0,
+      "beam": "helical",
+      "mae": 0.0326096,
+      "p95": 0.0764645,
+      "centre": [
+        0.483636,
+        0.556855
+      ]
+    },
+    {
+      "specimen": "inclined",
+      "spacing": "70",
+      "tilt": 0,
+      "diameter_nm": 80,
+      "phase_pct": 0,
+      "beam": "helical",
+      "mae": 0.0385342,
+      "p95": 0.0934675,
+      "centre": [
+        0.496585,
+        0.581211
+      ]
+    },
+    {
+      "specimen": "inclined",
+      "spacing": "70",
+      "tilt": 15,
+      "diameter_nm": 80,
+      "phase_pct": 0,
+      "beam": "helical",
+      "mae": 0.0344844,
+      "p95": 0.0757202,
+      "centre": [
+        0.499325,
+        0.569628
+      ]
+    },
+    {
+      "specimen": "curved",
+      "spacing": "50",
+      "tilt": -15,
+      "diameter_nm": 80,
+      "phase_pct": 0,
+      "beam": "helical",
+      "mae": 0.0046779,
+      "p95": 0.0301304,
+      "centre": [
+        0.483636,
+        0.483636
+      ]
+    },
+    {
+      "specimen": "curved",
+      "spacing": "50",
+      "tilt": 0,
+      "diameter_nm": 80,
+      "phase_pct": 0,
+      "beam": "helical",
+      "mae": 0.006119,
+      "p95": 0.0313045,
+      "centre": [
+        0.496585,
+        0.496585
+      ]
+    },
+    {
+      "specimen": "curved",
+      "spacing": "50",
+      "tilt": 15,
+      "diameter_nm": 80,
+      "phase_pct": 0,
+      "beam": "helical",
+      "mae": 0.0047111,
+      "p95": 0.030243,
+      "centre": [
+        0.483636,
+        0.483636
+      ]
+    },
+    {
+      "specimen": "curved",
+      "spacing": "70",
+      "tilt": -15,
+      "diameter_nm": 80,
+      "phase_pct": 0,
+      "beam": "helical",
+      "mae": 0.0060067,
+      "p95": 0.0308972,
+      "centre": [
+        0.483636,
+        0.483645
+      ]
+    },
+    {
+      "specimen": "curved",
+      "spacing": "70",
+      "tilt": 0,
+      "diameter_nm": 80,
+      "phase_pct": 0,
+      "beam": "helical",
+      "mae": 0.0072587,
+      "p95": 0.0600929,
+      "centre": [
+        0.496585,
+        0.496585
+      ]
+    },
+    {
+      "specimen": "curved",
+      "spacing": "70",
+      "tilt": 15,
+      "diameter_nm": 80,
+      "phase_pct": 0,
+      "beam": "helical",
+      "mae": 0.0060228,
+      "p95": 0.0309428,
+      "centre": [
+        0.483636,
+        0.483645
+      ]
+    },
+    {
+      "specimen": "folded",
+      "spacing": "50",
+      "tilt": -15,
+      "diameter_nm": 80,
+      "phase_pct": 0,
+      "beam": "helical",
+      "mae": 0.0343172,
+      "p95": 0.1263275,
+      "centre": [
+        0.92993,
+        0.92993
+      ]
+    },
+    {
+      "specimen": "folded",
+      "spacing": "50",
+      "tilt": 0,
+      "diameter_nm": 80,
+      "phase_pct": 0,
+      "beam": "helical",
+      "mae": 0.0225815,
+      "p95": 0.0669413,
+      "centre": [
+        0.932394,
+        0.932394
+      ]
+    },
+    {
+      "specimen": "folded",
+      "spacing": "50",
+      "tilt": 15,
+      "diameter_nm": 80,
+      "phase_pct": 0,
+      "beam": "helical",
+      "mae": 0.0221272,
+      "p95": 0.0559336,
+      "centre": [
+        0.92993,
+        0.92993
+      ]
+    },
+    {
+      "specimen": "folded",
+      "spacing": "70",
+      "tilt": -15,
+      "diameter_nm": 80,
+      "phase_pct": 0,
+      "beam": "helical",
+      "mae": 0.0417005,
+      "p95": 0.128641,
+      "centre": [
+        0.92993,
+        0.92993
+      ]
+    },
+    {
+      "specimen": "folded",
+      "spacing": "70",
+      "tilt": 0,
+      "diameter_nm": 80,
+      "phase_pct": 0,
+      "beam": "helical",
+      "mae": 0.0301488,
+      "p95": 0.0795841,
+      "centre": [
+        0.932394,
+        0.932394
+      ]
+    },
+    {
+      "specimen": "folded",
+      "spacing": "70",
+      "tilt": 15,
+      "diameter_nm": 80,
+      "phase_pct": 0,
+      "beam": "helical",
+      "mae": 0.0316459,
+      "p95": 0.0781629,
+      "centre": [
+        0.92993,
+        0.929896
+      ]
+    },
+    {
+      "specimen": "perforated",
+      "spacing": "50",
+      "tilt": -15,
+      "diameter_nm": 80,
+      "phase_pct": 0,
+      "beam": "helical",
+      "mae": 0.0139465,
+      "p95": 0.1154851,
+      "centre": [
+        0.92993,
+        0.739503
+      ]
+    },
+    {
+      "specimen": "perforated",
+      "spacing": "50",
+      "tilt": 0,
+      "diameter_nm": 80,
+      "phase_pct": 0,
+      "beam": "helical",
+      "mae": 0.0141472,
+      "p95": 0.146212,
+      "centre": [
+        0.932394,
+        0.748024
+      ]
+    },
+    {
+      "specimen": "perforated",
+      "spacing": "50",
+      "tilt": 15,
+      "diameter_nm": 80,
+      "phase_pct": 0,
+      "beam": "helical",
+      "mae": 0.0139465,
+      "p95": 0.1154851,
+      "centre": [
+        0.92993,
+        0.739503
+      ]
+    },
+    {
+      "specimen": "perforated",
+      "spacing": "70",
+      "tilt": -15,
+      "diameter_nm": 80,
+      "phase_pct": 0,
+      "beam": "helical",
+      "mae": 0.0109937,
+      "p95": 0.0791158,
+      "centre": [
+        0.92993,
+        0.789532
+      ]
+    },
+    {
+      "specimen": "perforated",
+      "spacing": "70",
+      "tilt": 0,
+      "diameter_nm": 80,
+      "phase_pct": 0,
+      "beam": "helical",
+      "mae": 0.0112149,
+      "p95": 0.1021329,
+      "centre": [
+        0.932394,
+        0.796625
+      ]
+    },
+    {
+      "specimen": "perforated",
+      "spacing": "70",
+      "tilt": 15,
+      "diameter_nm": 80,
+      "phase_pct": 0,
+      "beam": "helical",
+      "mae": 0.0109937,
+      "p95": 0.0791158,
+      "centre": [
+        0.92993,
+        0.789532
+      ]
+    },
+    {
+      "specimen": "thickened",
+      "spacing": "50",
+      "tilt": -15,
+      "diameter_nm": 80,
+      "phase_pct": 0,
+      "beam": "helical",
+      "mae": 0.0074698,
+      "p95": 0.0443814,
+      "centre": [
+        0.483636,
+        0.483636
+      ]
+    },
+    {
+      "specimen": "thickened",
+      "spacing": "50",
+      "tilt": 0,
+      "diameter_nm": 80,
+      "phase_pct": 0,
+      "beam": "helical",
+      "mae": 0.0086928,
+      "p95": 0.0639878,
+      "centre": [
+        0.496585,
+        0.496585
+      ]
+    },
+    {
+      "specimen": "thickened",
+      "spacing": "50",
+      "tilt": 15,
+      "diameter_nm": 80,
+      "phase_pct": 0,
+      "beam": "helical",
+      "mae": 0.0074698,
+      "p95": 0.0443814,
+      "centre": [
+        0.483636,
+        0.483636
+      ]
+    },
+    {
+      "specimen": "thickened",
+      "spacing": "70",
+      "tilt": -15,
+      "diameter_nm": 80,
+      "phase_pct": 0,
+      "beam": "helical",
+      "mae": 0.0084255,
+      "p95": 0.0467647,
+      "centre": [
+        0.483636,
+        0.483636
+      ]
+    },
+    {
+      "specimen": "thickened",
+      "spacing": "70",
+      "tilt": 0,
+      "diameter_nm": 80,
+      "phase_pct": 0,
+      "beam": "helical",
+      "mae": 0.0099523,
+      "p95": 0.0736871,
+      "centre": [
+        0.496585,
+        0.496585
+      ]
+    },
+    {
+      "specimen": "thickened",
+      "spacing": "70",
+      "tilt": 15,
+      "diameter_nm": 80,
+      "phase_pct": 0,
+      "beam": "helical",
+      "mae": 0.0084255,
+      "p95": 0.0467647,
+      "centre": [
+        0.483636,
+        0.483636
+      ]
+    },
+    {
+      "specimen": "adjacent",
+      "spacing": "50",
+      "tilt": -15,
+      "diameter_nm": 80,
+      "phase_pct": 0,
+      "beam": "helical",
+      "mae": 0.0087258,
+      "p95": 0.0331785,
+      "centre": [
+        0.911042,
+        0.880324
+      ]
+    },
+    {
+      "specimen": "adjacent",
+      "spacing": "50",
+      "tilt": 0,
+      "diameter_nm": 80,
+      "phase_pct": 0,
+      "beam": "helical",
+      "mae": 0.0093855,
+      "p95": 0.0719642,
+      "centre": [
+        0.932394,
+        0.932299
+      ]
+    },
+    {
+      "specimen": "adjacent",
+      "spacing": "50",
+      "tilt": 15,
+      "diameter_nm": 80,
+      "phase_pct": 0,
+      "beam": "helical",
+      "mae": 0.0087258,
+      "p95": 0.0331785,
+      "centre": [
+        0.911042,
+        0.880324
+      ]
+    },
+    {
+      "specimen": "adjacent",
+      "spacing": "70",
+      "tilt": -15,
+      "diameter_nm": 80,
+      "phase_pct": 0,
+      "beam": "helical",
+      "mae": 0.0087258,
+      "p95": 0.0331785,
+      "centre": [
+        0.911042,
+        0.880324
+      ]
+    },
+    {
+      "specimen": "adjacent",
+      "spacing": "70",
+      "tilt": 0,
+      "diameter_nm": 80,
+      "phase_pct": 0,
+      "beam": "helical",
+      "mae": 0.0093855,
+      "p95": 0.0719642,
+      "centre": [
+        0.932394,
+        0.932299
+      ]
+    },
+    {
+      "specimen": "adjacent",
+      "spacing": "70",
+      "tilt": 15,
+      "diameter_nm": 80,
+      "phase_pct": 0,
+      "beam": "helical",
+      "mae": 0.0087258,
+      "p95": 0.0331785,
+      "centre": [
+        0.911042,
+        0.880324
+      ]
+    },
+    {
+      "specimen": "dense",
+      "spacing": "50",
+      "tilt": -15,
+      "diameter_nm": 80,
+      "phase_pct": 0,
+      "beam": "helical",
+      "mae": 0.0069993,
+      "p95": 0.0174545,
+      "centre": [
+        0.868899,
+        0.877156
+      ]
+    },
+    {
+      "specimen": "dense",
+      "spacing": "50",
+      "tilt": 0,
+      "diameter_nm": 80,
+      "phase_pct": 0,
+      "beam": "helical",
+      "mae": 0.0072516,
+      "p95": 0.0173679,
+      "centre": [
+        0.874607,
+        0.885526
+      ]
+    },
+    {
+      "specimen": "dense",
+      "spacing": "50",
+      "tilt": 15,
+      "diameter_nm": 80,
+      "phase_pct": 0,
+      "beam": "helical",
+      "mae": 0.0070321,
+      "p95": 0.0172773,
+      "centre": [
+        0.869968,
+        0.879789
+      ]
+    },
+    {
+      "specimen": "dense",
+      "spacing": "70",
+      "tilt": -15,
+      "diameter_nm": 80,
+      "phase_pct": 0,
+      "beam": "helical",
+      "mae": 0.0075989,
+      "p95": 0.0181834,
+      "centre": [
+        0.868899,
+        0.878857
+      ]
+    },
+    {
+      "specimen": "dense",
+      "spacing": "70",
+      "tilt": 0,
+      "diameter_nm": 80,
+      "phase_pct": 0,
+      "beam": "helical",
+      "mae": 0.0079749,
+      "p95": 0.0195957,
+      "centre": [
+        0.874607,
+        0.887759
+      ]
+    },
+    {
+      "specimen": "dense",
+      "spacing": "70",
+      "tilt": 15,
+      "diameter_nm": 80,
+      "phase_pct": 0,
+      "beam": "helical",
+      "mae": 0.0079366,
+      "p95": 0.0195457,
+      "centre": [
+        0.869968,
+        0.883444
+      ]
+    },
+    {
+      "specimen": "NOMAD",
+      "spacing": "50",
+      "tilt": -15,
+      "diameter_nm": 80,
+      "phase_pct": 0,
+      "beam": "helical",
+      "mae": 0.0064919,
+      "p95": 0.0162538,
+      "centre": [
+        0.731006,
+        0.733415
+      ]
+    },
+    {
+      "specimen": "NOMAD",
+      "spacing": "50",
+      "tilt": 0,
+      "diameter_nm": 80,
+      "phase_pct": 0,
+      "beam": "helical",
+      "mae": 0.0079691,
+      "p95": 0.0197117,
+      "centre": [
+        0.778661,
+        0.763641
+      ]
+    },
+    {
+      "specimen": "NOMAD",
+      "spacing": "50",
+      "tilt": 15,
+      "diameter_nm": 80,
+      "phase_pct": 0,
+      "beam": "helical",
+      "mae": 0.0064613,
+      "p95": 0.0164171,
+      "centre": [
+        0.71141,
+        0.706074
+      ]
+    },
+    {
+      "specimen": "NOMAD",
+      "spacing": "70",
+      "tilt": -15,
+      "diameter_nm": 80,
+      "phase_pct": 0,
+      "beam": "helical",
+      "mae": 0.0064919,
+      "p95": 0.0162538,
+      "centre": [
+        0.733415,
+        0.731006
+      ]
+    },
+    {
+      "specimen": "NOMAD",
+      "spacing": "70",
+      "tilt": 0,
+      "diameter_nm": 80,
+      "phase_pct": 0,
+      "beam": "helical",
+      "mae": 0.0079691,
+      "p95": 0.0197117,
+      "centre": [
+        0.763641,
+        0.778661
+      ]
+    },
+    {
+      "specimen": "NOMAD",
+      "spacing": "70",
+      "tilt": 15,
+      "diameter_nm": 80,
+      "phase_pct": 0,
+      "beam": "helical",
+      "mae": 0.0064613,
+      "p95": 0.0164171,
+      "centre": [
+        0.706074,
+        0.71141
+      ]
+    }
+  ]
+}

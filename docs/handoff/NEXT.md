@@ -1,5 +1,10 @@
 # INTERPLANE · Next work
 
+For [TEM validation](../progress/validation/README.md), obtain independent
+stain and detector calibration and blinded interior traces. Use fresh
+specimens or angles for any revised model. The exposed ten-view comparison
+and unpaired S25–S31 inspection cannot confirm an anatomical interruption.
+
 ## Resolve the conditional prediction question
 
 Read the [document of record](../INTERPLANE.md) and [evidence map](../progress/maps/interplane.md).

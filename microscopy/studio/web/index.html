@@ -9,7 +9,9 @@
 <body>
 <header>
  <div class="brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 20l14 7 14-7M2 14l14 7 14-7" stroke="#67dfce" fill="none" stroke-width="2.6"/><path d="M2 9l14-7 14 7-14 7z" fill="#c1b6ff"/></svg> INTERPLANE</div>
- <strong class="desk">Investigation desk</strong>
+ <button id="openSources">Source images</button>
+ <button id="openVolume">Reconstruction</button>
+ <button id="switchTem">TEM simulation</button>
  <div class="grow"></div>
  <button id="palette" data-icon="tools">Operations</button>
  <button id="library" data-icon="history">Investigations</button>
@@ -26,6 +28,69 @@
   </div>
   <button id="export" data-icon="download">Export</button>
  </div>
+ <div id="volume" hidden>
+  <section class="bar">
+   <b>3D reconstruction</b><span class="grow"></span>
+   <label>Spacing<select id="volumeStep"><option value="50">50 nm</option><option value="70" selected>70 nm</option></select></label>
+   <label><input type="checkbox" id="volumeTrace" checked> Trace surface</label>
+   <button id="volumeReset">Reset</button>
+   <button class="primary" id="volumeProject">Simulate TEM at S28</button>
+  </section>
+  <div id="volumeGrid">
+   <section>
+    <div class="bar"><b>Registered stack</b><span class="grow"></span><small>Drag to rotate</small></div>
+    <canvas id="stack3d" width="720" height="610" tabindex="0" aria-label="3D stack, drag or use arrow keys to rotate"></canvas>
+    <div class="bar"><label>Plane opacity <input type="range" id="planeAlpha" min="0" max="100" value="24"></label><span class="grow"></span><small id="stackSize"></small></div>
+   </section>
+   <section>
+    <div class="bar"><b>XY slice</b><span class="grow"></span><small id="sliceKind"></small></div>
+    <canvas id="volumeXY" width="322" height="322" aria-label="Select a location in the XY slice"></canvas>
+    <label class="bar">Z <input type="range" min="0" max="420" step="1" value="210" class="grow" id="volumeZ"><output id="sliceDepth"></output></label>
+   </section>
+   <section><div class="bar"><b>XZ</b><small id="atY"></small></div><canvas id="volumeXZ" width="322" height="120" aria-label="XZ reslice"></canvas></section>
+   <section><div class="bar"><b>YZ</b><small id="atX"></small></div><canvas id="volumeYZ" width="322" height="120" aria-label="YZ reslice"></canvas></section>
+  </div>
+  <p id="volumeNote" class="sub" role="status">Loading S25–S31…</p>
+ </div>
+ <div id="simulation" hidden>
+  <section>
+   <div class="bar"><b>TEM simulation</b><span class="grow"></span><button id="simEvidence">Validation results</button><button id="simRecord">Details</button></div>
+   <form id="exposure">
+    <label>Specimen<select name="specimen"></select></label>
+    <label>Spacing (nm)<select name="spacing"></select></label>
+    <label>Beam<select name="beam"></select></label>
+    <label>Tilt (°)<input name="tilt" required type="number" min="-30" max="30" value="0"></label>
+    <label id="aperture">Hole (nm)<input name="diameter_nm" required type="number" min="20" max="120" value="40"></label>
+    <label id="phase">Phase (%)<input name="phase_pct" required type="number" min="0" max="99" value="50"></label>
+    <button class="primary" id="simulate" data-icon="play">Simulate</button>
+   </form>
+   <p id="simHint"></p>
+  </section>
+  <div id="simOutput" hidden>
+   <div class="caption"><b id="simSummary"></b><span id="simCalibration"></span></div>
+   <section>
+    <div id="triptych">
+     <div><b id="reference"></b><canvas width="101" height="101" aria-label="Reference transmission"></canvas></div>
+     <div><b id="candidate"></b><canvas width="101" height="101" aria-label="Candidate transmission"></canvas></div>
+     <div><b>Absolute difference</b><canvas width="101" height="101" aria-label="Absolute transmission difference"></canvas></div>
+    </div>
+    <div class="caption"><span id="simWindow"></span><span id="simDelta"></span></div>
+    <div class="bar"><b>Central transmission profile</b><span class="grow"></span><span id="simCentre"></span></div>
+    <canvas id="simGraph" aria-label="Transmitted intensity across central row"></canvas>
+   </section>
+   <p class="sub" id="simLimit"></p>
+  </div>
+  <section id="simStudy">
+   <div class="bar"><b>Simulated aperture contrast</b><span class="grow"></span><a href="/api/validation/aperture" target="_blank" rel="noopener">View JSON</a></div>
+   <p>Centre pixel transmission at zero tilt. Each row spans 1,000 positions between planes. “Lost” counts positions where the signal matches an intact sheet.</p>
+   <table><thead><tr><th>Hole / step</th><th>Direct</th><th>Reconstructed</th><th>Lost</th></tr></thead><tbody id="simHoles"></tbody></table>
+   <div class="bar"><b>Withheld TEM views</b><span class="grow"></span><a href="/api/validation/tilt" target="_blank" rel="noopener">View JSON</a></div>
+   <p>Each IMOD axis used 59 measured views to predict 5 others. Values show mean Pearson correlation in the central field. Higher values indicate closer agreement.</p>
+   <table><thead><tr><th>Prediction</th><th>BBa</th><th>BBb</th></tr></thead><tbody id="simScores"></tbody></table>
+   <p id="simLinks">More results</p>
+  </section>
+ </div>
+ <div id="observations">
  <div class="views">
   <section id="temCard">
    <div class="bar"><b>TEM</b><select id="tem" aria-label="TEM crop"></select><span class="grow"></span><button id="temZoom" title="Enlarge TEM" data-icon="zoom"></button></div>
@@ -71,6 +136,7 @@
   </div>
   <div id="recordPanel" class="panel" hidden><div id="detail"></div></div>
  </section>
+ </div>
 </main>
 <aside>
  <div class="agent">

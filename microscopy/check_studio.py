@@ -191,3 +191,30 @@ def test_preloaded_roi_matches_native_model(view):
     assert ops.preview(view,{},r) != ops.preview(view,{})
     with pytest.raises(ValueError,match="outside"):
         ops.execute("infer",dict(args,x=0),{})
+
+def test_tem_workflow(desk,monkeypatch):
+    client = create_app(desk).test_client()
+    assert len(client.get("/api/validation/tilt").json["axes"]["BBa"]["views"]) == 5
+    assert client.get("/api/validation/secret").status_code == 404
+    args = dict(specimen="perforated",spacing="50",beam="helical",tilt=0,diameter_nm=40,phase_pct=50)
+    with pytest.raises(ValueError, match="phase"):
+        ops.validate("simulate_tem",dict(args,specimen="NOMAD"))
+    ident = new(desk)
+    submit(desk,"operation",ident,op="simulate_tem",args=args,reason="Test a 40 nm hole.")
+    submit(desk,"start",ident,limit=4,backend="local")
+    for _ in range(4):
+        desk.tick(ident)
+    doc = desk.snapshot(ident)
+    steps = [e for e in doc["events"] if e["kind"]=="operation"]
+    assert doc["plan"]["status"]=="completed"
+    assert [e["args"]["spacing"] for e in steps[1:3]]==["50","70"]
+    assert steps[3]["args"]["beam"]=="straight"
+    assert steps[0]["result"]["centre"][0] > steps[0]["result"]["centre"][1]+.18
+    assert verify(doc,True)==doc["events"][-1]["hash"]
+    ident = remote(desk)
+    monkeypatch.setattr(agent,"request",lambda *a:response("simulate_tem",**args))
+    desk.tick(ident)
+    doc = desk.snapshot(ident)
+    assert doc["events"][-1]["op"]=="simulate_tem"
+    packet = agent.packet(doc["plan"], doc["events"], {})
+    assert "rasters" not in packet["messages"][0]["content"][0]["text"]
