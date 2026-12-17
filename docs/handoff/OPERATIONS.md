@@ -13,8 +13,10 @@ Choose **Open presentation** on the dashboard or open
 The Three.js viewer uses WebGL 2. Select a section or use **Previous** and
 **Next** to move at your own pace. Press F for full screen. Drag to rotate.
 **Segmentation** shows all four TEM examples together. **Hide drawings** reveals
-the original pixels. Under **SBF-SEM**, use **Single face** to compare each
-contour with its image. **Virtual sectioning** updates the projected profile as you tilt
+the original pixels. In [SBF-SEM](http://127.0.0.1:8765/presentation#sbf-sem),
+the stack and single face share one **Block face** slider. **Hide contours**
+clears both views. **Show contours** traces the selection once. Reduced motion
+shows the completed trace immediately. **Virtual sectioning** updates the projected profile as you tilt
 the plane. The source panel explains the evidence limits.
 
 The page ships with local assets. To present away from the dashboard, run

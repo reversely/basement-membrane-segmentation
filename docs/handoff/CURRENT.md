@@ -554,8 +554,9 @@ The [presentation](http://127.0.0.1:8765/presentation) shows four TEM
 segmentation challenges in a single grid and a separate SBF-SEM surface. Its optical
 flow starts from the drawing on 0031. The six propagated contours and expanded
 depth are illustrative. They supply no independent validation of the serial
-detector or a TEM prediction. Manual navigation, rotation, single-face inspection,
-overlay toggles and live sectioning were checked on Windows. See the
+detector or a TEM prediction. Windows browser checks covered the side-by-side
+stack and face, all seven face selections, trace animation, reduced motion,
+overlay toggles, rotation and live sectioning. See the
 [presentation commands](OPERATIONS.md#visual-presentation).
 
 The [microscopy join](../progress/microscopy-join.md) compares unpaired

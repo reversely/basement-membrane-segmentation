@@ -27,13 +27,11 @@
       <p id="description"></p>
     </div>
     <button id="drawings" hidden>Hide drawings</button>
-    <div id="modes" hidden role="group" aria-label="Serial view">
-      <button aria-pressed="true">3D stack</button>
-      <button aria-pressed="false">Single face</button>
-    </div>
   </article>
   <section id="examples" hidden aria-label="Four TEM segmentation examples"></section>
   <section id="visual" aria-label="Microscopy viewer">
+    <h2 id="stackTitle" hidden>3D stack <span>Expanded depth</span></h2>
+    <h2 id="faceTitle" hidden>Single face <span></span></h2>
     <div id="scene">
       <canvas id="volume" tabindex="0" aria-label="Three-dimensional model from seven SBF-SEM faces. Drag or use arrow keys to rotate."></canvas>
       <svg id="leaders" aria-hidden="true"></svg>

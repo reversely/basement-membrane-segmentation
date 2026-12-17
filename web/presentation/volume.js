@@ -296,41 +296,46 @@ export function volume(traces, images, invalidate) {
     invalidate()
   }).observe(screen)
   let lastChapter
-  return function draw(chapter, value, t) {
+  return function draw(chapter, value, t, progress) {
     if (!width || !height) return
     if (chapter !== lastChapter) reset()
     const serial = chapter === 3,
       slicing = chapter === 4
     const active = 31 - value
-    // The serial sequence opens looking down on the marked face. Pull
-    // back to see the depth estimates, then dissolve the acquisition planes.
-    const overhead = serial && !manual ? 1 - smoothstep(t, 0, 1.4) : 0
+    // Keep the stack oblique beside the front-facing image.
     const transition = slicing ? smoothstep(t, 0, 1.2) : 0
     const angle = yaw + 0.43 * transition + Math.sin(t * 0.8) * 0.08
     model.rotation.set(
-      manual ? pitch : T.MathUtils.lerp(pitch + 0.025 * Math.sin(t * 0.8), Math.PI / 2, overhead),
-      manual ? yaw : angle * (1 - overhead),
+      manual ? pitch : pitch + 0.025 * Math.sin(t * 0.8),
+      manual ? yaw : angle,
       0,
       'XYZ'
     )
-    model.scale.setScalar(1 + 0.22 * overhead)
     phase.value = t * 0.45 - 0.25
     for (const [i, { face, ink, stroke, halo, sheet }] of layers.entries()) {
       const selected = serial && i === active
       const above = serial && i < active
+      const animate = selected || (chapter === 0 && i === 0)
+      const fraction = animate ? progress : Number(slicing || progress > 0)
+      for (const { geometry } of [stroke, halo]) {
+        const { tubularSegments, radialSegments } = geometry.parameters
+        geometry.setDrawRange(0, Math.floor(tubularSegments * fraction) * radialSegments * 6)
+      }
       face.visible = transition < 1
       ink.uniforms.brightness.value = selected ? 1.18 : i === 0 ? 1.18 : 0.87 - i * 0.045
       ink.uniforms.alpha.value = (above ? 0.035 : selected ? 0.99 : i === 0 ? 0.91 : 0.32) * (1 - transition)
       stroke.material.opacity = above ? 0.09 : selected ? 1 : i === 0 ? 1 : slicing ? 0.4 : 0.94
       halo.material.opacity = above ? 0.025 : selected ? 0.52 : i === 0 ? 0.4 : 0.22
-      if (sheet) sheet.material.uniforms.alpha.value = serial ? 0.14 : slicing ? 1 : 0.93
+      if (sheet) sheet.material.uniforms.alpha.value = serial ? 0.14 * progress : slicing ? 1 : 0.93
     }
     cut(slicing ? value : null)
     renderer.render(scene, camera)
     const project = (p) => p.clone().applyMatrix4(model.matrixWorld).project(camera)
     if (!slicing) {
-      place(0, project(lines[serial ? active : 0][85]), width, height)
-      place(1, project(new V(0.5, -halfDepth * 0.67, 0.24)), width, height)
+      const anchor = serial ? new V(-0.5, lines[active][0].y, 0.1) : lines[0][85]
+      place(0, project(anchor), width, height)
+      $('#leaders').children[1].style.display = serial ? 'none' : ''
+      if (!serial) place(1, project(new V(0.5, -halfDepth * 0.67, 0.24)), width, height)
     }
     lastChapter = chapter
   }

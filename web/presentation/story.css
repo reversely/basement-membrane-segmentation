@@ -12,20 +12,18 @@ button{display:inline-flex;align-items:center;justify-content:center;gap:8px;cur
 button:hover:enabled{background:#ffffff0c;border-color:var(--mint);color:var(--mint)}
 button:disabled{opacity:.42;cursor:default}
 :focus-visible{outline:2px solid var(--mint);outline-offset:3px}
-header,.brand,.tools,footer,.arrows,.viewerbar,#rotate,#slider,nav,#modes{display:flex;align-items:center}
+header,.brand,.tools,footer,.arrows,.viewerbar,#rotate,#slider,nav{display:flex;align-items:center}
 header,footer{justify-content:space-between;gap:12px}
 header{min-height:68px;border-bottom:1px solid var(--line)}
 .brand{gap:9px;font-size:16px;letter-spacing:.095em;font-weight:700;text-decoration:none;color:inherit}
 .brand img{width:30px;height:30px;filter:grayscale(1) brightness(3)}
-.tools,.arrows,#modes{gap:8px}
+.tools,.arrows{gap:8px}
 .tools button{border-color:transparent}
 main{display:grid;grid-template-columns:38% 62%;position:relative;align-items:center;min-height:440px}
 article{position:relative;z-index:1}
 h1,h2,h3,p,figure{margin:0}
 h1{font-size:clamp(34px,4vw,50px);line-height:1.1;font-weight:650;letter-spacing:-.04em;text-wrap:balance}
 #description{font-size:clamp(16px,1.28vw,21px);max-width:25em;color:var(--muted);margin-top:16px;text-wrap:pretty}
-#modes{margin-top:24px}
-#modes button[aria-pressed=true]{border-color:var(--mint);color:var(--mint);background:#85f5d210}
 #visual{position:relative;height:100%;min-width:0}
 #scene,#micrograph{position:absolute;inset:0 -2vw 10% -2vw;overflow:clip}
 #volume,#leaders{width:100%;height:100%;position:absolute;inset:0}
@@ -43,7 +41,6 @@ h1{font-size:clamp(34px,4vw,50px);line-height:1.1;font-weight:650;letter-spacing
 #slider output{font-variant-numeric:tabular-nums;color:var(--mint);min-width:4ch}
 #micrograph{inset:4% 0 13% 4%;display:grid;place-items:center;container-type:size}
 #plate{position:relative;width:min(100cqw,131.57cqh);aspect-ratio:100/76;background:#101d20;overflow:hidden}
-#plate.serial{aspect-ratio:1024/960;width:min(100cqw,106.66cqh)}
 #tem,.crop canvas{display:block;width:100%;height:100%}
 #scale,#field,.scale,.field{position:absolute;color:white;font-size:13px;line-height:1.4;font-weight:600;background:#041016cc}
 #field,.field{top:0;left:0;padding:5px 10px}
@@ -95,7 +92,6 @@ figcaption strong{color:white;font-weight:650;margin-right:12px}
   article{padding:20px 0 0}
   h1{font-size:clamp(28px,6vw,36px)}
   #description{font-size:15px;max-width:42em;line-height:1.45;margin-top:10px}
-  #modes{margin-top:12px}
   #visual{min-height:295px}
   #scene{inset:0 -3vw 48px}
   .tag{font-size:11px}
@@ -119,8 +115,7 @@ figcaption strong{color:white;font-weight:650;margin-right:12px}
   .scale{bottom:5px;right:5px}
 }
 @media(max-width:560px){
-  #visual:has(#slider:not([hidden])) #scene{bottom:75px}
-  #visual:has(#slider:not([hidden])) #micrograph{bottom:75px}
+  main:not(.serial) #visual:has(#slider:not([hidden])) #scene{bottom:75px}
   #slider{width:100%;justify-content:center}
   #slider input{width:38vw}
 }
@@ -133,4 +128,39 @@ figcaption strong{color:white;font-weight:650;margin-right:12px}
 @media(max-height:670px) and (min-width:741px){
   header,footer{min-height:50px}
   .comparison article{padding:6px 0}
+}
+
+/* Keep the selected face visible beside its position in the stack. */
+main.serial{grid-template-columns:100%;grid-template-rows:auto minmax(0,1fr);align-items:stretch}
+.serial article{padding:clamp(12px,2.4vh,32px) 0}
+.serial h1{font-size:clamp(24px,2.45vw,34px)}
+.serial #description{max-width:95ch;margin-top:8px;font-size:clamp(16px,1.15vw,20px)}
+.serial #visual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr) auto;gap:8px 3vw}
+.serial h2{font-size:19px;letter-spacing:-.02em;border-top:1px solid var(--line);padding-top:12px}
+.serial h2 span{margin-left:10px;letter-spacing:0;font-size:14px;font-weight:400;color:var(--muted)}
+.serial #scene,.serial #micrograph{position:relative;inset:auto;min-height:0}
+.serial #plate{aspect-ratio:1024/960;width:min(100cqw,106.66cqh)}
+.serial #field{display:none}
+.serial .viewerbar{grid-column:1/-1;position:static;display:grid;grid-template-columns:1fr auto 1fr;gap:12px;padding:6px 0 18px}
+.serial #annotation{justify-self:center;grid-column:3;grid-row:1}
+.serial #rotate{justify-self:center}
+.serial #slider{grid-column:2;grid-row:1}
+@media(max-width:850px){
+  .serial article{padding:16px 0}
+  .serial #description{font-size:15px}
+  .serial h2{font-size:16px}
+  .serial h2 span{display:block;margin:4px 0 0;font-size:13px}
+  .serial .viewerbar{grid-template-columns:1fr 1fr;gap:16px 3vw}
+  .serial #annotation{grid-column:2}
+  .serial #slider{grid-column:1/-1;grid-row:2;width:100%;justify-content:center}
+  .serial #slider input{width:min(48vw,310px)}
+}
+@media(max-width:560px){
+  main.serial{align-content:center;grid-template-rows:auto auto}
+  .serial #visual{min-height:0;grid-template-rows:auto min(46vw,32svh) auto}
+  .serial article{padding-top:0}
+  .serial #scene .tag{font-size:10px}
+  .serial .viewerbar{padding-bottom:0}
+  .serial #rotate{flex-direction:column}
+  .serial #annotation{align-self:end}
 }

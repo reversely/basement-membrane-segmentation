@@ -63,19 +63,24 @@ def check(page, url, output):
     assert not any(images.evaluate_all(has_drawing))
     page.locator("#drawings").click()
     page.locator("#forward").click()
-    expect(page.locator("#modes")).to_be_visible()
+    expect(page.locator("#stackTitle")).to_be_visible()
     page.locator("#prev").click()
     expect(page.locator("#examples")).to_be_visible()
 
     chapter(3)
-    page.locator("#modes button").last.click()
+    expect(page.locator("#modes")).to_have_count(0)
+    stack = page.locator("#scene").bounding_box()
+    face = page.locator("#micrograph").bounding_box()
+    assert stack["x"] + stack["width"] <= face["x"] and stack["y"] == face["y"]
     slider = page.locator("#slider input")
     for i in reversed(range(25, 32)):
+        expect(page.locator("#faceTitle")).to_contain_text(f"00{i}")
+        expect(page.locator("#lamina")).to_contain_text(f"00{i}")
         expect(page.locator("#field")).to_contain_text(f"00{i}")
         if i > 25:
             slider.press("ArrowLeft")
     page.locator("#annotation").click()
-    expect(page.locator("#annotation")).to_have_text("Show contour")
+    expect(page.locator("#annotation")).to_have_text("Show contours")
     chapter(4)
     expect(page.locator("#leaders")).to_be_hidden()
     path = page.locator("#profile path")
@@ -84,6 +89,25 @@ def check(page, url, output):
     slider.press("End")
     expect(path).not_to_have_attribute("d", first)
     assert page.evaluate("document.querySelector('#profile path').getTotalLength() > 0")
+    # Sample the actual marked pixels during and after one pass.
+    page.emulate_media(reduced_motion="no-preference")
+    for i in (1, 2, 3):
+        page.locator("nav button").nth(i).click()
+        canvas = page.locator("#examples canvas" if i == 2 else "#tem").first
+        count = """c => {
+            const pixels = c.getContext('2d').getImageData(0, 0, c.width, c.height).data
+            let n = 0
+            for (let i = 0; i < pixels.length; i += 4) n += pixels[i] !== pixels[i+1]
+            return n
+        }"""
+        page.wait_for_timeout(650)
+        partial = canvas.evaluate(count)
+        page.wait_for_timeout(1150)
+        complete = canvas.evaluate(count)
+        assert 0 < partial < complete, (i, partial, complete)
+        page.wait_for_timeout(250)
+        assert canvas.evaluate(count) == complete
+    page.emulate_media(reduced_motion="reduce")
     assert not errors, errors
 
 
