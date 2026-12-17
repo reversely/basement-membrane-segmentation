@@ -8,6 +8,11 @@ recovered the fitted state after a ledger reopen and refused duplicate
 results. A separate check reproduced the W 50 nm training cutoff and
 every smoothed score. Both used the original solver concurrency. The
 two-thread attempt had small raw differences despite an identical mask.
+The [independent assessment](../progress/maps/study-evidence.md)
+reconstructed 24 T01-excluded predictions with their controls,
+sensitivities and eligibility. The [review evaluator](../progress/maps/study-review.md)
+rebuilt all eight T24-excluded worklists per method for E, E with
+tracing, and W. These are replays of the original development study.
 
 Three original private-search operators now have real-image checks on
 Windows. [Directional support](../progress/maps/directional-support.md)
