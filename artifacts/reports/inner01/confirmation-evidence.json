@@ -1,0 +1,647 @@
+{
+  "T01.plan.json": {
+    "arms": {
+      "E": {
+        "T24": {
+          "coordinates": "44bf403fa58cdee75378534bfd7efb14d0e9c7df95878bbef42a2556810bd7b8",
+          "dice": 0.4505181025113071,
+          "head": "5ec4c1228b0d92074ba8b0ef849f6d887deb4fd53a20d58db98582e44b57977f",
+          "parent": "b96d0686d6f7f626e0f42c0636b18089fdce798db85c33e9fca58792e71ea562"
+        },
+        "T28": {
+          "coordinates": "62b5899af8e7c90d277f2a2287cfafae8bb67c3ea05c662daf828d97af59c0ec",
+          "dice": 0.4382512549179216,
+          "head": "34165f647651ab1529b7b47ea2b1b2ca0f7f2f18b6cc84bec5edb49ea71297de",
+          "parent": "965fbca66e8461415e486a3673378aff17d6c1093c5f0cad55ffbb222cc9922c"
+        },
+        "T32": {
+          "coordinates": "25e748f008363157e40fd2aaedd629403eb797019ef24320608fb2bdc0cd31b2",
+          "dice": 0.24515427775343665,
+          "head": "620ca549bc6d7cd5ece09946147b3f1250b0b9bf8b979fe04d5f71ffca87f262",
+          "parent": "7bfadf995681ece30378465e9b034f763b41a1f7ab5fdaa32ad3254eb9cd0da1"
+        },
+        "T40": {
+          "coordinates": "5a6feba1258f8e872907aa23f38aa70621e3d9aa3d806236f68dbcdd68c6c32f",
+          "dice": 0.33485374999514655,
+          "head": "fa19554deb050908c8b0a684534cbee469aef9b6dd4c85d550efaa9c0ad35d30",
+          "parent": "c3bbef9f971bef205c0b78cfa8646cf3da7008bf1f1a11b436dcb69e1cb1d58e"
+        }
+      },
+      "L": {
+        "T24": {
+          "coordinates": "44bf403fa58cdee75378534bfd7efb14d0e9c7df95878bbef42a2556810bd7b8",
+          "dice": 0.1243785855769765,
+          "head": "959d7a547b94ee0c3dce59bd126b35ba676f92609accb70138275d3d9cd7aa90",
+          "parent": "01ec0f3ad9f005f7f1b5d9142ba5dc340c297d28f19d15aae0236ae5dd640545"
+        },
+        "T28": {
+          "coordinates": "62b5899af8e7c90d277f2a2287cfafae8bb67c3ea05c662daf828d97af59c0ec",
+          "dice": 0.13176508020237415,
+          "head": "481c71ce9f9b0f3d11cba8f863726469d81048dde3fe0a1f715e43ce28353e6c",
+          "parent": "5809866769ffbcc4b49076a42a579aa1059b7fe1ad09eca5e0f911cc0b91d649"
+        },
+        "T32": {
+          "coordinates": "25e748f008363157e40fd2aaedd629403eb797019ef24320608fb2bdc0cd31b2",
+          "dice": 0.0400700600248759,
+          "head": "559a1800fec8986e19890a6346b7cc8bdd1c4b548207e01cb4029557770d188b",
+          "parent": "038aaf2bb0ee0a74e7517d3c8c47134728e291416b6155dfb6d2abcd54b8f8d1"
+        },
+        "T40": {
+          "coordinates": "5a6feba1258f8e872907aa23f38aa70621e3d9aa3d806236f68dbcdd68c6c32f",
+          "dice": 0.11144629728605293,
+          "head": "4b370dc5a9b824e36056744442bdd902df6a923e4740d51f98c66f127c988eaa",
+          "parent": "913f5ed1563b4dbdcd63eb46b825ef6d65509d32e087457b4c7fdd25cb7a4f5c"
+        }
+      },
+      "W": {
+        "T24": {
+          "coordinates": "44bf403fa58cdee75378534bfd7efb14d0e9c7df95878bbef42a2556810bd7b8",
+          "dice": 0.2446459665472143,
+          "head": "7711daaa737b3326ad69b5409dd03659a8ae4f8dd5adbfa319a3747ab0aa8738",
+          "parent": "a6c8b48ca02f9f2287ce52ee9e61f073b0263cd4e0af6591b7eecabb226410d6"
+        },
+        "T28": {
+          "coordinates": "62b5899af8e7c90d277f2a2287cfafae8bb67c3ea05c662daf828d97af59c0ec",
+          "dice": 0.1693035582589811,
+          "head": "da4b5de0f6dcbebe1aad18c9810e50f1f39cad858933beb6e86acb6341742dd0",
+          "parent": "58df10b02390e3bb1f383c56e09f55c35b0b1f6ec35d3641a3499ca63807465a"
+        },
+        "T32": {
+          "coordinates": "25e748f008363157e40fd2aaedd629403eb797019ef24320608fb2bdc0cd31b2",
+          "dice": 0.06953461915773412,
+          "head": "bde0455c014925e46bd6c2e6fdef2959f5fea6d70ead5e7d80584a28a7c79d07",
+          "parent": "37efe915721370efdde410df4ea296e888f17fd05418da1c85794286b98740be"
+        },
+        "T40": {
+          "coordinates": "5a6feba1258f8e872907aa23f38aa70621e3d9aa3d806236f68dbcdd68c6c32f",
+          "dice": 0.198549697522268,
+          "head": "a9bbaa577f4c1b414275e17580dc0f314642e63b0589e54c03ae9262c7f02b6f",
+          "parent": "6963f38f2ded79992d9edb27b09f08befd17c6a482de6f9b8ed1bedcfc41110e"
+        }
+      },
+      "W+E": {
+        "T24": {
+          "coordinates": "44bf403fa58cdee75378534bfd7efb14d0e9c7df95878bbef42a2556810bd7b8",
+          "dice": 0.4710629284804656,
+          "head": "379f04710e65101a966f396126f79f75e93f4bf591ca55ccdb39198bca6f4a14",
+          "parent": "544363fd267f90d2b47336cdb8f6d19aee19e5650381d67720a45446b6b18f1e"
+        },
+        "T28": {
+          "coordinates": "62b5899af8e7c90d277f2a2287cfafae8bb67c3ea05c662daf828d97af59c0ec",
+          "dice": 0.4483762222827111,
+          "head": "cf6ec9a62db5beb99ba7893c54d9d9004f2ab11d146fdc348196654162790c67",
+          "parent": "af1e6051c49317745d88c196d58a639d6e6a07c707dd37bb3e051aa1065ca9e3"
+        },
+        "T32": {
+          "coordinates": "25e748f008363157e40fd2aaedd629403eb797019ef24320608fb2bdc0cd31b2",
+          "dice": 0.21036238192935347,
+          "head": "66a574345c604ec4a71b4e1e04937f515133fd6e5328224005ea41c85b619fe8",
+          "parent": "ac7940ff00a8c8835b88c5c1594dd72d80c30c85fc24cb2aad51718f037a4592"
+        },
+        "T40": {
+          "coordinates": "5a6feba1258f8e872907aa23f38aa70621e3d9aa3d806236f68dbcdd68c6c32f",
+          "dice": 0.3362261945207944,
+          "head": "80f1fd7a060b84e43b3635f556cc9f2d5666c0c08211c3067396d62ba2d74a9a",
+          "parent": "a6e15e92696498877131784adaff235033133e4d657f1c0d1ea1342bda500e22"
+        }
+      }
+    },
+    "evidence": {
+      "W": "5d16bdae4de1ac9482d7a9d37c01f3d040d3047a01f8308cbab823b71bee97b8",
+      "W+E": "e50f2eb2dfc45a03a378c67a8ea6ce1812fbbc67bc0edbb55bc61d74f4d9f93a",
+      "controls": "9abbe3f359043a5d15320a2160e76a46bc93b2ff09653149bd5bf7fd9b4fc83d",
+      "mechanisms": "1779a3b381d3b3676d96e78866b10ad9158624632404cc6192481280ac8e7ded",
+      "sampling": "925d98b3c760e95cd5eb90933f2c82d3ca735a935c8b90fdf7e4d09d07d347f9"
+    },
+    "implementation": "6c471eddcc6e6830c8404f5054848cee89319f6f7d985fe903a8b3aea32ce998",
+    "means": {
+      "E": 0.36719434629445297,
+      "L": 0.10191500577256987,
+      "W": 0.17050846037154938,
+      "W+E": 0.36650693180333116,
+      "W+E-smooth100": 0.28862015311682815,
+      "W+E-smooth50": 0.34034640185830095,
+      "W-smooth100": 0.16598990776173084,
+      "W-smooth50": 0.17215469220910895
+    },
+    "method": "E",
+    "search": "T01",
+    "seed_offset": 10000
+  },
+  "T24.plan.json": {
+    "arms": {
+      "E": {
+        "T01": {
+          "coordinates": "44bf403fa58cdee75378534bfd7efb14d0e9c7df95878bbef42a2556810bd7b8",
+          "dice": 0.268576480154482,
+          "head": "5ec4c1228b0d92074ba8b0ef849f6d887deb4fd53a20d58db98582e44b57977f",
+          "parent": "70bf5c52ba35e4471ab5c8a82ca6ab04ac967605924d5c054824b63f476b80e4"
+        },
+        "T28": {
+          "coordinates": "a1aa5a90cacf3052ee2fc7535e7b0871f546852fadec6fe2c7b9dcb484266441",
+          "dice": 0.4469193899782135,
+          "head": "79f614f6348146b657c0cb95c71c1625ab833bb6d9c573e0b4760c8e9318c686",
+          "parent": "ba986aeade6eac1c2d367fd2f9f254f79604e54d5d3e0e016f209a3070355273"
+        },
+        "T32": {
+          "coordinates": "4cd9ebe3f33e4089c10afdff8bfa389072c376ed2f7f4c3823aeb0b85e11d453",
+          "dice": 0.31643484716944215,
+          "head": "22fd4bf11ea6672247acb480605c0a4f4ef019c28e5739cf15404424f6fe81b6",
+          "parent": "1b1db72739188510791ec6b9c2f6ce1e1adcb257ab99d3c8736849a00f4a9b2e"
+        },
+        "T40": {
+          "coordinates": "0486d1e4877f9cf019b45894df4633d5fb0185d3086d3ae090b9fcab79e322c7",
+          "dice": 0.3531923992317557,
+          "head": "21ec9d69624264b050ae82a6ecda247acca9cb8816da6600aa8950a5ebfd9c5f",
+          "parent": "b92a15b3b9abde812511dee64d59bb1e41df7c11990f1fb606ed2d9d6663735c"
+        }
+      },
+      "L": {
+        "T01": {
+          "coordinates": "44bf403fa58cdee75378534bfd7efb14d0e9c7df95878bbef42a2556810bd7b8",
+          "dice": 0.040515781199480835,
+          "head": "959d7a547b94ee0c3dce59bd126b35ba676f92609accb70138275d3d9cd7aa90",
+          "parent": "00dd73db47e52a2880616ea1b74d0fb8f250b6e0bfec471e32061b30b4509079"
+        },
+        "T28": {
+          "coordinates": "a1aa5a90cacf3052ee2fc7535e7b0871f546852fadec6fe2c7b9dcb484266441",
+          "dice": 0.12966756642877195,
+          "head": "503a6a60e832fce8a69344095089482fc4e4c8012fc814655d4741a5d8098385",
+          "parent": "686e3d155f08868660d65bb6be787e0302f1764d4493fe1ba0c6b3287cfdf076"
+        },
+        "T32": {
+          "coordinates": "4cd9ebe3f33e4089c10afdff8bfa389072c376ed2f7f4c3823aeb0b85e11d453",
+          "dice": 0.03823311670158912,
+          "head": "bb1555839e95b5c58783fd340a55821c427533a56428ba6521b4eeebffe22b7e",
+          "parent": "b49b5cceef6ee8c7fa7382b39c447f4f9d2b5a5b35892e0eea01835e64970911"
+        },
+        "T40": {
+          "coordinates": "0486d1e4877f9cf019b45894df4633d5fb0185d3086d3ae090b9fcab79e322c7",
+          "dice": 0.12152496704568547,
+          "head": "b8c8a4be9f871276364bb9b19de5a6575871e2d783638335d9f07cf1bc9ed59e",
+          "parent": "844b0994a58217c3ba16a2cf45916950d42ad93c867aa266f24494ec72a58ac6"
+        }
+      },
+      "W": {
+        "T01": {
+          "coordinates": "44bf403fa58cdee75378534bfd7efb14d0e9c7df95878bbef42a2556810bd7b8",
+          "dice": 0.045759993031003025,
+          "head": "7711daaa737b3326ad69b5409dd03659a8ae4f8dd5adbfa319a3747ab0aa8738",
+          "parent": "d3ef0f9d1c0174915ccd0aebb80a2d69a591f9d3de7c1777aefa6b1ac2db9acb"
+        },
+        "T28": {
+          "coordinates": "a1aa5a90cacf3052ee2fc7535e7b0871f546852fadec6fe2c7b9dcb484266441",
+          "dice": 0.17301156080826507,
+          "head": "5f98d13004e48c7c4ee0f060115e6ab9a74a9820e711c10dcdb1067ca3419102",
+          "parent": "70c61c727a3bac2b875e3998356278d918978f60a86d0cd0998a5193d61a37a6"
+        },
+        "T32": {
+          "coordinates": "4cd9ebe3f33e4089c10afdff8bfa389072c376ed2f7f4c3823aeb0b85e11d453",
+          "dice": 0.07759287431055253,
+          "head": "b9c28ec8eb8a8f35be9c3eddfea99dfda2722af78cd749b1c21bf2f5240943a9",
+          "parent": "a6404cbb6169373cd7855a8ddb4d97569eafdb414eb177cfa4a15122d7eac618"
+        },
+        "T40": {
+          "coordinates": "0486d1e4877f9cf019b45894df4633d5fb0185d3086d3ae090b9fcab79e322c7",
+          "dice": 0.21487688605258376,
+          "head": "65c84d9ec33a3daebde53dde10d360a0a764db3ff655f592e2c279abca2f176e",
+          "parent": "42d9302706a66cc58d76fc2289b029db7b8555e4f4a20d62da88b6ce3538ac1f"
+        }
+      },
+      "W+E": {
+        "T01": {
+          "coordinates": "44bf403fa58cdee75378534bfd7efb14d0e9c7df95878bbef42a2556810bd7b8",
+          "dice": 0.2679160895702495,
+          "head": "379f04710e65101a966f396126f79f75e93f4bf591ca55ccdb39198bca6f4a14",
+          "parent": "c02b82d5191b121eadeaa4f9579003a500e3885e57393f2b43c283e4d519fdb7"
+        },
+        "T28": {
+          "coordinates": "a1aa5a90cacf3052ee2fc7535e7b0871f546852fadec6fe2c7b9dcb484266441",
+          "dice": 0.4535888184648678,
+          "head": "cef2ede03b0f81bf5ca953a7f7e8e29174f577950beb1439505083c5a6c885eb",
+          "parent": "e8acab1db35ce7e94c9fbf1b9ec0d8452b7ec328b98f10bd2a489630f46fbf4b"
+        },
+        "T32": {
+          "coordinates": "4cd9ebe3f33e4089c10afdff8bfa389072c376ed2f7f4c3823aeb0b85e11d453",
+          "dice": 0.3087555473496266,
+          "head": "dd1992cc66b425b70ff43708c5333fd777f949fc7efd27f77bc27145927b7df4",
+          "parent": "ce665b5efecdf015510b5b19e42a4f469a17f1a3c90c478490c6c02d9a2ebdba"
+        },
+        "T40": {
+          "coordinates": "0486d1e4877f9cf019b45894df4633d5fb0185d3086d3ae090b9fcab79e322c7",
+          "dice": 0.3751099425791261,
+          "head": "d93d65cfb7f17aee1d1c2c074911ae7c15d65dcd0a0303d17e127ea4c7184ef8",
+          "parent": "05ee866495ebe672088c4bd395d283bf6dc0a3a2b8afd0af29c73931056791c3"
+        }
+      }
+    },
+    "evidence": {
+      "W": "afe7d6e9336387461f3274b7921cf1e1ebdbc2ab185194d49183fe3660990ede",
+      "W+E": "72557f918fd68e8c511dbcb7a02381dd39d7f83ea9cf9e0ecf9b1a9d8e280850",
+      "controls": "fb51a93a4fce0aa87315c55b65cf978a31070b6bc2b3ad9331f75c3872ab1078",
+      "mechanisms": "04b17f69880408e85c040eeb018129637f368ad58db282098ff7fa7a99ba1aa5",
+      "sampling": "42c978f5f5c405e6b98e3b3ea793117c320be1deab0081d6edd2f496340fe7e6"
+    },
+    "implementation": "6c471eddcc6e6830c8404f5054848cee89319f6f7d985fe903a8b3aea32ce998",
+    "means": {
+      "E": 0.3462807791334733,
+      "L": 0.08248535784388183,
+      "W": 0.1278103285506011,
+      "W+E": 0.3513425994909675,
+      "W+E-smooth100": 0.2964912895127289,
+      "W+E-smooth50": 0.342812463927722,
+      "W-smooth100": 0.11820547908395329,
+      "W-smooth50": 0.12517756747828754
+    },
+    "method": "W+E",
+    "search": "T24",
+    "seed_offset": 10000
+  },
+  "T28.plan.json": {
+    "arms": {
+      "E": {
+        "T01": {
+          "coordinates": "62b5899af8e7c90d277f2a2287cfafae8bb67c3ea05c662daf828d97af59c0ec",
+          "dice": 0.24873457575310084,
+          "head": "34165f647651ab1529b7b47ea2b1b2ca0f7f2f18b6cc84bec5edb49ea71297de",
+          "parent": "d3e806b945ef8e835c5e0327876dad9edce29a17215a62171a38f37c6d9a2e36"
+        },
+        "T24": {
+          "coordinates": "a1aa5a90cacf3052ee2fc7535e7b0871f546852fadec6fe2c7b9dcb484266441",
+          "dice": 0.528244836524793,
+          "head": "79f614f6348146b657c0cb95c71c1625ab833bb6d9c573e0b4760c8e9318c686",
+          "parent": "dae4eba239d5769807f4abee1aa2d8ce72f6573937329fb12b4c6b1cd7dbaa33"
+        },
+        "T32": {
+          "coordinates": "d59b49f48ebe9c84df9f95a9e3caa9618ace0c71fc82869606e893af4e3ed12f",
+          "dice": 0.29659159760734355,
+          "head": "fbf51b98c84e2477c6a5fced95830eb5970a471301762de6f02fe586801dc229",
+          "parent": "1f37c612408aaf738597b29511613a8c5f05d68dbcc11b2d94703422cdefa14e"
+        },
+        "T40": {
+          "coordinates": "2972f8cc4ac0fac4e4c153bda22bec180b9d0f9908c7e77a6d2a3a039efcd104",
+          "dice": 0.38801045889392816,
+          "head": "f9efc0122016a1c3bb1dc7e2eecc9b920bedc0c56d2dfa7e43546c82281f9b10",
+          "parent": "bb389dc117112c65427b0dac1746f9147809b3564ff0a9024f8cb3942849bbd7"
+        }
+      },
+      "L": {
+        "T01": {
+          "coordinates": "62b5899af8e7c90d277f2a2287cfafae8bb67c3ea05c662daf828d97af59c0ec",
+          "dice": 0.046417885641142,
+          "head": "481c71ce9f9b0f3d11cba8f863726469d81048dde3fe0a1f715e43ce28353e6c",
+          "parent": "95e25cd94a54eafb6617df348492eb4559350b253962b677da68851fc181ab63"
+        },
+        "T24": {
+          "coordinates": "a1aa5a90cacf3052ee2fc7535e7b0871f546852fadec6fe2c7b9dcb484266441",
+          "dice": 0.13002796009875248,
+          "head": "503a6a60e832fce8a69344095089482fc4e4c8012fc814655d4741a5d8098385",
+          "parent": "ccbf491ab62f4510a65099622f8327a2b80519271d63adeb2d8c3f2ea1f02f91"
+        },
+        "T32": {
+          "coordinates": "d59b49f48ebe9c84df9f95a9e3caa9618ace0c71fc82869606e893af4e3ed12f",
+          "dice": 0.04077515019866304,
+          "head": "e538cc8522ee13d697c39e6ee463108044133750ccc3ee023650987e808595c9",
+          "parent": "9964e8da53571dd338dd960a1e3ff490f3907403f5de41310dce2c5bc2b908ff"
+        },
+        "T40": {
+          "coordinates": "2972f8cc4ac0fac4e4c153bda22bec180b9d0f9908c7e77a6d2a3a039efcd104",
+          "dice": 0.12220165307947249,
+          "head": "d688e7615aad5cd972ad18176e1c35c3ffa645b5879e1b692e19370ca4239755",
+          "parent": "1cd33c8efff5a887613dbab072373b5ac2a30947430cc0dbdf15158196a17522"
+        }
+      },
+      "W": {
+        "T01": {
+          "coordinates": "62b5899af8e7c90d277f2a2287cfafae8bb67c3ea05c662daf828d97af59c0ec",
+          "dice": 0.05349357255070014,
+          "head": "da4b5de0f6dcbebe1aad18c9810e50f1f39cad858933beb6e86acb6341742dd0",
+          "parent": "768d07ddcee6e460c85bc095ff324d53d84be0d18933de12da0ef75a7c2c7ed4"
+        },
+        "T24": {
+          "coordinates": "a1aa5a90cacf3052ee2fc7535e7b0871f546852fadec6fe2c7b9dcb484266441",
+          "dice": 0.300596471047223,
+          "head": "5f98d13004e48c7c4ee0f060115e6ab9a74a9820e711c10dcdb1067ca3419102",
+          "parent": "a3550a2548517a20ae8e4f663e262afa5acfe0fba41a6903bc1bf190dc8740b9"
+        },
+        "T32": {
+          "coordinates": "d59b49f48ebe9c84df9f95a9e3caa9618ace0c71fc82869606e893af4e3ed12f",
+          "dice": 0.08427067968060262,
+          "head": "847e1df74d5e3a4e4a877e164bbe7e45f6db075296f16eefddd5d53a70945ee7",
+          "parent": "64eb42c2a95e4a45d9310017ce7894c43146982165f617ccba54cd7bf8145072"
+        },
+        "T40": {
+          "coordinates": "2972f8cc4ac0fac4e4c153bda22bec180b9d0f9908c7e77a6d2a3a039efcd104",
+          "dice": 0.23629942989047276,
+          "head": "077b58a8810a0efbea71cf9f840ac3384af42ec581d3d008d54e16ab5f120cb6",
+          "parent": "0fc34745a62003eef74be0c66fb158b403d3580f3c5d91c807ded12c85e760ac"
+        }
+      },
+      "W+E": {
+        "T01": {
+          "coordinates": "62b5899af8e7c90d277f2a2287cfafae8bb67c3ea05c662daf828d97af59c0ec",
+          "dice": 0.26263616922047384,
+          "head": "cf6ec9a62db5beb99ba7893c54d9d9004f2ab11d146fdc348196654162790c67",
+          "parent": "9ffd7c9e3dd483c0a19b969a98bbc2174b0ae4a759ac39ce5d69b766f8848363"
+        },
+        "T24": {
+          "coordinates": "a1aa5a90cacf3052ee2fc7535e7b0871f546852fadec6fe2c7b9dcb484266441",
+          "dice": 0.5397396963123644,
+          "head": "cef2ede03b0f81bf5ca953a7f7e8e29174f577950beb1439505083c5a6c885eb",
+          "parent": "9e3aa73c42d6597323b458a792a53c08cda3588b242c4f3fb925570819abf99d"
+        },
+        "T32": {
+          "coordinates": "d59b49f48ebe9c84df9f95a9e3caa9618ace0c71fc82869606e893af4e3ed12f",
+          "dice": 0.2786043558554736,
+          "head": "2571fe68f32b032c63b01bed62b5059d23bd3630cbd159e2c26ddb073d970a85",
+          "parent": "894357e253e052fefbda807d5bec7c400d61be932dc22cae0e09bf41e590f092"
+        },
+        "T40": {
+          "coordinates": "2972f8cc4ac0fac4e4c153bda22bec180b9d0f9908c7e77a6d2a3a039efcd104",
+          "dice": 0.4102257046905159,
+          "head": "7bbc2abc3738400fd8f4b6f45dd519baa6835d038994634a7691ddacbf36b103",
+          "parent": "ce422073fe887978c8d559cb4caa642beaad5daea63994776172ca7831ec19f6"
+        }
+      }
+    },
+    "evidence": {
+      "W": "cb7bdf82184b65b3fd3fbffd631e2d3b41da5c10fb3dade31db80af920b4c90c",
+      "W+E": "d6ebfc23f60f98219d52e5058614a6b569dac071d690695536a471a3d898ad92",
+      "controls": "8c9e1af5acc013e71352e7fa7f9b471cccdd2813dfbfe2f0a5e0a8642e55e5bb",
+      "mechanisms": "a196ab8f01d6626f3d5dcae2d2d50ede1b4054d35aeeeaec9e08473d10c8184c",
+      "sampling": "be35cde2b4d2eb4250b1cd5ab5a6226bdf495ca67e1cea81915f55de439b1a4d"
+    },
+    "implementation": "6c471eddcc6e6830c8404f5054848cee89319f6f7d985fe903a8b3aea32ce998",
+    "means": {
+      "E": 0.3653953671947914,
+      "L": 0.0848556622545075,
+      "W": 0.16866503829224963,
+      "W+E": 0.37280148151970693,
+      "W+E-smooth100": 0.27651701729618494,
+      "W+E-smooth50": 0.34484866487763155,
+      "W-smooth100": 0.14824474023330597,
+      "W-smooth50": 0.16446383263901843
+    },
+    "method": "W+E",
+    "search": "T28",
+    "seed_offset": 10000
+  },
+  "T32.plan.json": {
+    "arms": {
+      "E": {
+        "T01": {
+          "coordinates": "25e748f008363157e40fd2aaedd629403eb797019ef24320608fb2bdc0cd31b2",
+          "dice": 0.23781468185488702,
+          "head": "620ca549bc6d7cd5ece09946147b3f1250b0b9bf8b979fe04d5f71ffca87f262",
+          "parent": "2f96f545b5afd894d318249103a08faa0765e5496a135da74454605ad3604660"
+        },
+        "T24": {
+          "coordinates": "4cd9ebe3f33e4089c10afdff8bfa389072c376ed2f7f4c3823aeb0b85e11d453",
+          "dice": 0.5237790863717344,
+          "head": "22fd4bf11ea6672247acb480605c0a4f4ef019c28e5739cf15404424f6fe81b6",
+          "parent": "d3b1865e6a94be0471d4e72d7a2f485b9026f18da669f57268647c7b4006cd64"
+        },
+        "T28": {
+          "coordinates": "d59b49f48ebe9c84df9f95a9e3caa9618ace0c71fc82869606e893af4e3ed12f",
+          "dice": 0.4749672985110526,
+          "head": "fbf51b98c84e2477c6a5fced95830eb5970a471301762de6f02fe586801dc229",
+          "parent": "be21db6396083fd756c20ce3c996dd27de3e72d662cf7b242f5f03db47994698"
+        },
+        "T40": {
+          "coordinates": "377b4ab4ea95fad9ed2cb3fdc8fdd6d06b6d3ecd05ff7d9fbf4d7027550d06a6",
+          "dice": 0.36829739949586315,
+          "head": "5be49e796fca3d7c2700c8d706b5bf6876f13f5b628f031cc558dcbfaaab98f1",
+          "parent": "1a425d1b26250702388efc6d9975ac93f90d85696f7dec7a32efcbfc0e0cd563"
+        }
+      },
+      "L": {
+        "T01": {
+          "coordinates": "25e748f008363157e40fd2aaedd629403eb797019ef24320608fb2bdc0cd31b2",
+          "dice": 0.03796476925272644,
+          "head": "559a1800fec8986e19890a6346b7cc8bdd1c4b548207e01cb4029557770d188b",
+          "parent": "363a44cbe28e92fbf408920b13a4772a0f2037195c71871f462c870983c1cf66"
+        },
+        "T24": {
+          "coordinates": "4cd9ebe3f33e4089c10afdff8bfa389072c376ed2f7f4c3823aeb0b85e11d453",
+          "dice": 0.12015725734950253,
+          "head": "bb1555839e95b5c58783fd340a55821c427533a56428ba6521b4eeebffe22b7e",
+          "parent": "b1a3822b779d6e0f06039a299ac2196fac1721af061ef8a40502b0ac48ccbbc6"
+        },
+        "T28": {
+          "coordinates": "d59b49f48ebe9c84df9f95a9e3caa9618ace0c71fc82869606e893af4e3ed12f",
+          "dice": 0.12829504802476965,
+          "head": "e538cc8522ee13d697c39e6ee463108044133750ccc3ee023650987e808595c9",
+          "parent": "c2a7476ee61a38330d986e6946fd5d4ab95b30cf17566e08a980125f05842f5a"
+        },
+        "T40": {
+          "coordinates": "377b4ab4ea95fad9ed2cb3fdc8fdd6d06b6d3ecd05ff7d9fbf4d7027550d06a6",
+          "dice": 0.12271719050508938,
+          "head": "1490eaf4733ca96086f41fd44125a8d7edc75a462ae1c2a29f0c8a2ecb883344",
+          "parent": "73259688f71461fc6db77652381e695d0de1b1b73626abdf3b56b6265c794504"
+        }
+      },
+      "W": {
+        "T01": {
+          "coordinates": "25e748f008363157e40fd2aaedd629403eb797019ef24320608fb2bdc0cd31b2",
+          "dice": 0.044205249707131924,
+          "head": "bde0455c014925e46bd6c2e6fdef2959f5fea6d70ead5e7d80584a28a7c79d07",
+          "parent": "9f038d0671dac60e53fdf935a4ed3e6b93b1fa243dab344e491f65209268e9e9"
+        },
+        "T24": {
+          "coordinates": "4cd9ebe3f33e4089c10afdff8bfa389072c376ed2f7f4c3823aeb0b85e11d453",
+          "dice": 0.28535068437408995,
+          "head": "b9c28ec8eb8a8f35be9c3eddfea99dfda2722af78cd749b1c21bf2f5240943a9",
+          "parent": "b3bfcdf80f20f4387174e473f4b4075762a1576100f60ccd0e86c09273959500"
+        },
+        "T28": {
+          "coordinates": "d59b49f48ebe9c84df9f95a9e3caa9618ace0c71fc82869606e893af4e3ed12f",
+          "dice": 0.17036434951636042,
+          "head": "847e1df74d5e3a4e4a877e164bbe7e45f6db075296f16eefddd5d53a70945ee7",
+          "parent": "8d82802576c89bf1ea1c6ba4ebe7c8557951f4ba27f02299301c87bf214e4928"
+        },
+        "T40": {
+          "coordinates": "377b4ab4ea95fad9ed2cb3fdc8fdd6d06b6d3ecd05ff7d9fbf4d7027550d06a6",
+          "dice": 0.23034921930396118,
+          "head": "9f11ba5bbbe55feff45aada97c75c199b12076e9c1b5bd597182b135516a6ee0",
+          "parent": "68ed1eaf6ef304cb7742f6f8a26caa9b55b136730fc86f582eb06149cfa61c3f"
+        }
+      },
+      "W+E": {
+        "T01": {
+          "coordinates": "25e748f008363157e40fd2aaedd629403eb797019ef24320608fb2bdc0cd31b2",
+          "dice": 0.24004905849485636,
+          "head": "66a574345c604ec4a71b4e1e04937f515133fd6e5328224005ea41c85b619fe8",
+          "parent": "dee9c018b924aadc5d179773439863e50cdd72794028979f293d2f7001c915d8"
+        },
+        "T24": {
+          "coordinates": "4cd9ebe3f33e4089c10afdff8bfa389072c376ed2f7f4c3823aeb0b85e11d453",
+          "dice": 0.5542318135778315,
+          "head": "dd1992cc66b425b70ff43708c5333fd777f949fc7efd27f77bc27145927b7df4",
+          "parent": "5a4766db1cefa80e4ed72049fafc5ce99cabefba76049b4ffb87ed288463e523"
+        },
+        "T28": {
+          "coordinates": "d59b49f48ebe9c84df9f95a9e3caa9618ace0c71fc82869606e893af4e3ed12f",
+          "dice": 0.49524186190124303,
+          "head": "2571fe68f32b032c63b01bed62b5059d23bd3630cbd159e2c26ddb073d970a85",
+          "parent": "3e6bca433e96d1a928c48f3caebf33287d55163a003f1d8cac8cef43d7c74654"
+        },
+        "T40": {
+          "coordinates": "377b4ab4ea95fad9ed2cb3fdc8fdd6d06b6d3ecd05ff7d9fbf4d7027550d06a6",
+          "dice": 0.35090652302542963,
+          "head": "3a00a2a9c55734964ce5d4bc6bd96762a9df535df4f428cf897d85a4c438b1a0",
+          "parent": "ef67dd9fef03b3a541ee9ea740b9c7cfe797e809d0177f6d88b6e502974c09b0"
+        }
+      }
+    },
+    "evidence": {
+      "W": "dbed06638ea009617bbc19f4fee25531436253e84189143e0262fd6786fc7048",
+      "W+E": "3e725b4b595090230df98c67c84984cda85415f3d0550aac3cca01c2ff953a26",
+      "controls": "eb4fbd5f12b3c0da755b82e594380ce23fdac1fd4a74ead1cd8260547211a383",
+      "mechanisms": "96fa4f987e6f3fe56baa250f5cba66e8f661e5632afb90180adaee9a88928f41",
+      "sampling": "3c2c552043f1378a175fa2e81e9c4a9d98e99fc1dba106a1955c0c54f1a3b8e0"
+    },
+    "implementation": "6c471eddcc6e6830c8404f5054848cee89319f6f7d985fe903a8b3aea32ce998",
+    "means": {
+      "E": 0.4012146165583843,
+      "L": 0.102283566283022,
+      "W": 0.18256737572538587,
+      "W+E": 0.41010731424984015,
+      "W+E-smooth100": 0.3294013791766226,
+      "W+E-smooth50": 0.3844565453939238,
+      "W-smooth100": 0.16895425658241575,
+      "W-smooth50": 0.17941088743526976
+    },
+    "method": "W+E",
+    "search": "T32",
+    "seed_offset": 10000
+  },
+  "T40.plan.json": {
+    "arms": {
+      "E": {
+        "T01": {
+          "coordinates": "5a6feba1258f8e872907aa23f38aa70621e3d9aa3d806236f68dbcdd68c6c32f",
+          "dice": 0.2652523008198258,
+          "head": "fa19554deb050908c8b0a684534cbee469aef9b6dd4c85d550efaa9c0ad35d30",
+          "parent": "ade73522066c4d4dffec9f75e0ed36ac889093f76516830eb27303f8242cb355"
+        },
+        "T24": {
+          "coordinates": "0486d1e4877f9cf019b45894df4633d5fb0185d3086d3ae090b9fcab79e322c7",
+          "dice": 0.5156511183248591,
+          "head": "21ec9d69624264b050ae82a6ecda247acca9cb8816da6600aa8950a5ebfd9c5f",
+          "parent": "c31ae7efacdd8463068c68afb930ef48c0359db0e413d488dcc12c45a47e7f20"
+        },
+        "T28": {
+          "coordinates": "2972f8cc4ac0fac4e4c153bda22bec180b9d0f9908c7e77a6d2a3a039efcd104",
+          "dice": 0.39837359020281715,
+          "head": "f9efc0122016a1c3bb1dc7e2eecc9b920bedc0c56d2dfa7e43546c82281f9b10",
+          "parent": "2e3159734579bd6e82e995a226ecdd1b589608e0d064786c30f1fc7e6e7cad32"
+        },
+        "T32": {
+          "coordinates": "377b4ab4ea95fad9ed2cb3fdc8fdd6d06b6d3ecd05ff7d9fbf4d7027550d06a6",
+          "dice": 0.2913853762025228,
+          "head": "5be49e796fca3d7c2700c8d706b5bf6876f13f5b628f031cc558dcbfaaab98f1",
+          "parent": "aad3a88cb6d78e9258503077fec90ab896ece0d34ae40322b95c4bebff4399b6"
+        }
+      },
+      "L": {
+        "T01": {
+          "coordinates": "5a6feba1258f8e872907aa23f38aa70621e3d9aa3d806236f68dbcdd68c6c32f",
+          "dice": 0.03514653371171627,
+          "head": "4b370dc5a9b824e36056744442bdd902df6a923e4740d51f98c66f127c988eaa",
+          "parent": "685541f864e7ee40125b7cc09d6d7a678ed7c2ba63fe86c980123af836a0de53"
+        },
+        "T24": {
+          "coordinates": "0486d1e4877f9cf019b45894df4633d5fb0185d3086d3ae090b9fcab79e322c7",
+          "dice": 0.12613276676928414,
+          "head": "b8c8a4be9f871276364bb9b19de5a6575871e2d783638335d9f07cf1bc9ed59e",
+          "parent": "bfc4fd13d5da2e55bb78a66a76d628f474946c8dcf8a2a2679442ffc47a70ab8"
+        },
+        "T28": {
+          "coordinates": "2972f8cc4ac0fac4e4c153bda22bec180b9d0f9908c7e77a6d2a3a039efcd104",
+          "dice": 0.1297709157044912,
+          "head": "d688e7615aad5cd972ad18176e1c35c3ffa645b5879e1b692e19370ca4239755",
+          "parent": "c586fcccd27e539e1c468ee241799811ea3098a2fc18a61a2e652a1d9cc2265c"
+        },
+        "T32": {
+          "coordinates": "377b4ab4ea95fad9ed2cb3fdc8fdd6d06b6d3ecd05ff7d9fbf4d7027550d06a6",
+          "dice": 0.04069535072792968,
+          "head": "1490eaf4733ca96086f41fd44125a8d7edc75a462ae1c2a29f0c8a2ecb883344",
+          "parent": "cc58457e68a78d9456cbcedcd5f195696c8f076c10bcc9f4f540f9825c177905"
+        }
+      },
+      "W": {
+        "T01": {
+          "coordinates": "5a6feba1258f8e872907aa23f38aa70621e3d9aa3d806236f68dbcdd68c6c32f",
+          "dice": 0.042229167556603116,
+          "head": "a9bbaa577f4c1b414275e17580dc0f314642e63b0589e54c03ae9262c7f02b6f",
+          "parent": "9c032f6ee65d2635a344114a13a0c5130b5b9f3f4ec7ea127a04f8f2a292d0ed"
+        },
+        "T24": {
+          "coordinates": "0486d1e4877f9cf019b45894df4633d5fb0185d3086d3ae090b9fcab79e322c7",
+          "dice": 0.2448775709138171,
+          "head": "65c84d9ec33a3daebde53dde10d360a0a764db3ff655f592e2c279abca2f176e",
+          "parent": "24e0f5208509898ffa16438217235f01c380708da2d62681870d1e112cb5f3c7"
+        },
+        "T28": {
+          "coordinates": "2972f8cc4ac0fac4e4c153bda22bec180b9d0f9908c7e77a6d2a3a039efcd104",
+          "dice": 0.1769893434832186,
+          "head": "077b58a8810a0efbea71cf9f840ac3384af42ec581d3d008d54e16ab5f120cb6",
+          "parent": "5b92f5de50666bf00511d6e71e4458e71706afd9b1af446469602ac7c66152f4"
+        },
+        "T32": {
+          "coordinates": "377b4ab4ea95fad9ed2cb3fdc8fdd6d06b6d3ecd05ff7d9fbf4d7027550d06a6",
+          "dice": 0.0817842059097982,
+          "head": "9f11ba5bbbe55feff45aada97c75c199b12076e9c1b5bd597182b135516a6ee0",
+          "parent": "ba698dc648534b2abca1e99b8b26d513397e657e6077081d83aac31943ef42cc"
+        }
+      },
+      "W+E": {
+        "T01": {
+          "coordinates": "5a6feba1258f8e872907aa23f38aa70621e3d9aa3d806236f68dbcdd68c6c32f",
+          "dice": 0.2661161208849397,
+          "head": "80f1fd7a060b84e43b3635f556cc9f2d5666c0c08211c3067396d62ba2d74a9a",
+          "parent": "9c3adf862c99289ad56c6480eea4e62f162605f89ecbe8b7c1dd974724991da5"
+        },
+        "T24": {
+          "coordinates": "0486d1e4877f9cf019b45894df4633d5fb0185d3086d3ae090b9fcab79e322c7",
+          "dice": 0.55043043320771,
+          "head": "d93d65cfb7f17aee1d1c2c074911ae7c15d65dcd0a0303d17e127ea4c7184ef8",
+          "parent": "c8d589271cb088f70a2c10cfdad54c1266a22ba47378bb61131d154a95e80788"
+        },
+        "T28": {
+          "coordinates": "2972f8cc4ac0fac4e4c153bda22bec180b9d0f9908c7e77a6d2a3a039efcd104",
+          "dice": 0.3922576786892898,
+          "head": "7bbc2abc3738400fd8f4b6f45dd519baa6835d038994634a7691ddacbf36b103",
+          "parent": "a79b9b17b5dfd716cf8b547bf7fbb317c60697a7de0433a9e966946289f38243"
+        },
+        "T32": {
+          "coordinates": "377b4ab4ea95fad9ed2cb3fdc8fdd6d06b6d3ecd05ff7d9fbf4d7027550d06a6",
+          "dice": 0.2796432048976669,
+          "head": "3a00a2a9c55734964ce5d4bc6bd96762a9df535df4f428cf897d85a4c438b1a0",
+          "parent": "19322281c5175be1b94b57bfa70929bfdca75b06bcc3d46a268e6c411053d113"
+        }
+      }
+    },
+    "evidence": {
+      "W": "f5ea684235fd9d9c25d0b04a2274838d5ce32ab5380cbe6f32d95956a67011a7",
+      "W+E": "c1522ef81d31b4953978bd1b378204a566f011ca395c4f09a29f8e89dc248b41",
+      "controls": "490f32e88ce1e23d9f010b35bd76a8413a0aa8b0309ba52a73e7ba4288570794",
+      "mechanisms": "874a42442aebf2818a519269b691175f8a57f28fcdad980cc2e1104f635dfa50",
+      "sampling": "31813de7c1d623f2d03f56774620e1c74474269ad88b861fd51060e68be3e601"
+    },
+    "implementation": "6c471eddcc6e6830c8404f5054848cee89319f6f7d985fe903a8b3aea32ce998",
+    "means": {
+      "E": 0.36766559638750623,
+      "L": 0.08293639172835532,
+      "W": 0.13647007196585925,
+      "W+E": 0.3721118594199016,
+      "W+E-smooth100": 0.28696353970918564,
+      "W+E-smooth50": 0.35006500232319676,
+      "W-smooth100": 0.12684932698496035,
+      "W-smooth50": 0.1348251346869211
+    },
+    "method": "W+E",
+    "search": "T40",
+    "seed_offset": 10000
+  }
+}

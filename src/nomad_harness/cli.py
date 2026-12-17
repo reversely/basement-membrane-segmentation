@@ -137,6 +137,8 @@ def main():
     restore.add_argument("--encoder-cache", type=Path, default=PROJECT/".nomad/features")
     restore.add_argument("--encoder-checkpoint", type=Path,
                          default=PROJECT/".nomad/weights/dinov2_vits14_pretrain.pth")
+    confirm = sub.add_parser("confirm", help="Confirm the leading development method on the second draw")
+    confirm.add_argument("--id", required=True)
     review = sub.add_parser("review", help="Score label-free review lists")
     review.add_argument("--id", required=True)
     repeat = sub.add_parser("repeats", help="Evaluate the four repeat acquisitions")
@@ -167,6 +169,9 @@ def main():
     args = parser.parse_args()
     if args.id and not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", args.id):
         parser.error("ID must contain only letters, digits, _ or -")
+    if args.command == "confirm":
+        from .confirmation import confirm
+        return confirm(args.id)
     if args.command == "review":
         from .review import evaluate
         return evaluate(args.id)
@@ -254,6 +259,9 @@ def main():
     elif args.command == "resume":
         config = json.loads((root / "config.json").read_text())
         ledger.close()
+        if (root/'confirmation').is_dir():
+            from .confirmation import confirm
+            return confirm(args.id)
         if config.get('reproduction'):
             raise SystemExit('Run reproduce again with the original archive and ID to continue regeneration.')
         if config['profile'] == 'native-benchmark':

@@ -1,0 +1,71 @@
+"""Export portable numerical evidence without local paths, drawings or credentials."""
+import argparse
+import json
+from pathlib import Path
+import re
+
+from nomad_harness.data import ROOT
+from nomad_harness.engine import root_for, verify_committed_artifacts
+from nomad_harness.ledger import Ledger, digest_bytes, canonical
+from nomad_harness.encoder import sha256
+
+
+def export(run_id):
+    if not re.fullmatch(r'[a-zA-Z0-9_-]{1,64}',run_id):
+        raise ValueError('Invalid run ID')
+    root = root_for(run_id)
+    config = json.loads((root/'config.json').read_text())
+    target = ROOT/'artifacts/reports'/run_id
+    target.mkdir(exist_ok=True,parents=True)
+    ledger = Ledger(root/'ledger.sqlite')
+    try:
+        verify_committed_artifacts(ledger)
+        for phase in ('inner','confirmation','native'):
+            rows = ledger.rows(phase)
+            if not rows or any(row['state']!='committed' for row in rows):
+                continue
+            receipts = {}
+            for row in rows:
+                record = json.loads(row['receipt'])
+                coords = record.pop('training_coordinates',None)
+                if coords:
+                    record['coordinate_digest'] = digest_bytes(canonical(coords).encode())
+                record.pop('encoder_identity',None)
+                record['receipt_digest'] = digest_bytes(row['receipt'].encode())
+                receipts[row['key']] = record
+            save(target/(phase+'-receipts.json'),receipts)
+    finally:
+        ledger.close()
+    for name,pattern in [('controls','T*.json'),('mechanisms','T*.json'),('sampling','T*.json'),
+                         ('smoothing','*/*/comparison.json'), ('repeats','T*.json'),
+                         ('confirmation','*.json')]:
+        data = {p.relative_to(root/name).as_posix():json.loads(p.read_text())
+                for p in sorted((root/name).glob(pattern))}
+        if data:
+            save(target/(name+'-evidence.json'),data)
+    review = {}
+    for path in sorted((root/'review').glob('*/*/*/T[0-9][0-9].json')):
+        result = json.loads(path.read_text())
+        proposals = path.with_suffix('.proposals.json')
+        if sha256(proposals)!=result['pool_hash']:
+            raise ValueError('Corrupt proposal pool')
+        record = json.loads(proposals.read_text())
+        for mode,values in result['results'].items():
+            values['proposals'] = record['worklists'][mode]
+        result['excluded_positions'] = record['excluded']
+        review[path.relative_to(root/'review').as_posix()] = result
+    if review:
+        save(target/'review-evidence.json',review)
+    print(run_id,len(review),'image worklists, exported to',target)
+
+
+def save(path, data):
+    temp = path.with_suffix('.pending')
+    temp.write_text(json.dumps(data,indent=2,sort_keys=True,allow_nan=False)+'\n',encoding='utf-8',newline='\n')
+    temp.replace(path)
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--id',required=True)
+    export(parser.parse_args().id)

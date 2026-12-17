@@ -175,3 +175,35 @@ The evaluator matches each proposal to the nearest unused eligible interval with
 ### Consequence
 
 The pooled counts give no evidence that contrast sorting alone improved W+E retrieval over score sorting. Determine where targets first disappear before changing tracing or ranking. The development and fixed comparisons are stored separately. Revision d51045f adds the review worklists and deterministic matching.
+
+## 2026-12-16 · 20:28 ET | Completing the 80 development fits
+
+All five searches completed their four validation folds. W+E led four searches. E alone led the T01 search by just 0.069 percentage points. These are development results, so they cannot establish improvement over the 41.04% held-out benchmark.
+
+### Regional results
+
+With T01 sealed, E scored 36.719% versus 36.651% for W+E. With T24 sealed, W+E scored 35.134% versus 34.628% for E. With T28 sealed, W+E scored 37.280% versus 36.540% for E. With T32 sealed, W+E scored 41.011% versus 40.121% for E. With T40 sealed, W+E scored 37.211% versus 36.767% for E. The group named here is excluded from both training and validation.
+
+### Accounting
+
+The 80 committed first-draw workers used 1,364.37 summed wall seconds and 1,748.19 CPU seconds. These totals exclude preprocessing, control experiments and the second draw. Each worker recorded its training coordinates, fixed threshold, head digest and validation fields. No first-draw failure was recorded. All 144 development field-method results have review lists.
+
+### Where to verify
+
+The complete numerical record is in artifacts/reports/inner01/inner-receipts.json. Compare coordinate digests within a fold. The review export preserves each ordered proposal, both flanks, the predicted orientation, competing matches, exclusions and retrieval prefixes. Raw maps remain local.
+
+## 2026-12-16 · 20:31 ET | Starting a fresh training draw
+
+The five searches produced five comparison plans. Each leading challenger is being retrained against W using a second sample of the training pixels. This checks whether the direction of the improvement survives a different draw.
+
+### What advanced
+
+E advanced with T01 sealed. W+E advanced in the four other searches. Both 50 nm and 100 nm smoothing reduced W+E Dice in every search. No grid-specific loss recurred in two development regions of the same search. The T40 search had one such loss in T01, which is insufficient to open a fixed-pitch refit.
+
+### Decision rule
+
+Each pair must cover all four folds. The second seed adds 10,000 to the field number, and W and its challenger must use identical coordinates distinct from the first draw. The frozen first-draw head is replayed on a development image. The challenger needs a strictly positive second mean Dice difference against W. A tie or reversal retains W. Review scores cannot promote a segmentation candidate.
+
+### Limits
+
+The comparisons cover the implemented built-in candidates. This stage does not certify the untrusted coding-agent boundary or every Phase 5 mechanism. A second-draw gain over W is different from beating W+E on an independent test. The monitor keeps outer selection sealed.
