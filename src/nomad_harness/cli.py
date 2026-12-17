@@ -9,6 +9,9 @@ import sys
 import time
 from pathlib import Path
 
+from .supervision import controller_running
+from .coding_agent import coding_prerequisites
+from .isolation import verify_boundary
 from .data import preflight
 from .engine import replay_decisions, root_for, run
 from .ledger import Ledger
@@ -38,8 +41,17 @@ def readiness(config):
     issues = preflight(config["profile"], Path(config["data_root"]) if config.get("data_root") else None,
                        Path(config["encoder_checkpoint"]) if config.get("encoder_checkpoint") else None,
                        config.get("encoder_sha256"))
-    if config.get("agent_backend") != "builtin":
-        issues.append("Requested agent backend is unavailable; only builtin is implemented.")
+    backend = config.get("agent_backend")
+    if config["profile"] == "study" or backend == "codex":
+        try:
+            verify_boundary()
+        except (OSError, RuntimeError, subprocess.SubprocessError) as exc:
+            issues.append(f"Independent worker isolation unavailable. {exc}")
+    if backend == "codex":
+        issues.extend(coding_prerequisites())
+        issues.append("Codex dispatch is not connected to the study controller.")
+    elif backend != "builtin":
+        issues.append(f"Unknown agent backend {backend!r}. Choose builtin or codex.")
     if config["profile"] == "study":
         issues.append("Full adaptive study isolation and policy are incomplete. The fixed real-data benchmark supports L, W, E and W+E; see ./nomad benchmark --help.")
     if config["max_successful_fits"] < 100:
@@ -70,12 +82,8 @@ def launch(study_id, config, foreground):
     ledger.close()
     if current == "complete":
         return show_status(study_id)
-    if (root / "controller.pid").exists():
-        try:
-            os.kill(int((root / "controller.pid").read_text()), 0)
-            return show_status(study_id)
-        except (ProcessLookupError, ValueError):
-            pass
+    if controller_running(root):
+        return show_status(study_id)
     verify_runtime(config.get("runtime"))
     (root / "config.json").write_text(json.dumps(config, sort_keys=True, indent=2))
     if foreground:
@@ -122,6 +130,13 @@ def main():
         p.add_argument("--id", required=True)
         if name == "status":
             p.add_argument("--json", action="store_true")
+    restore = sub.add_parser("reproduce")
+    restore.add_argument("--id", required=True)
+    restore.add_argument("--archive", type=Path, required=True)
+    restore.add_argument("--data-root", type=Path, default=PROJECT/".nomad/inputs/nomad")
+    restore.add_argument("--encoder-cache", type=Path, default=PROJECT/".nomad/features")
+    restore.add_argument("--encoder-checkpoint", type=Path,
+                         default=PROJECT/".nomad/weights/dinov2_vits14_pretrain.pth")
     native = sub.add_parser("benchmark")
     native.add_argument("--id", required=True)
     native.add_argument("--data-root")
@@ -132,6 +147,9 @@ def main():
     args = parser.parse_args()
     if args.id and not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", args.id):
         parser.error("ID must contain only letters, digits, _ or -")
+    if args.command == "reproduce":
+        from .reproduce import reproduce
+        return reproduce(args.id, args.archive, args.data_root, args.encoder_cache, args.encoder_checkpoint)
     if args.command == "benchmark":
         command = [sys.executable, "-m", "nomad_harness.native_benchmark", "--id", args.id]
         if args.data_root: command += ["--data-root", args.data_root]
@@ -180,6 +198,8 @@ def main():
     elif args.command == "resume":
         config = json.loads((root / "config.json").read_text())
         ledger.close()
+        if config.get('reproduction'):
+            raise SystemExit('Run reproduce again with the original archive and ID to continue regeneration.')
         if config['profile'] == 'native-benchmark':
             return subprocess.call([sys.executable, '-m', 'nomad_harness.native_benchmark', '--id', args.id])
         return launch(args.id, config, False)

@@ -1,0 +1,330 @@
+{
+  "native/T01/T01/E/0": {
+    "T05": {
+      "dice": 1.1883267855283819e-06,
+      "intersection": 0,
+      "painted": 0,
+      "precision": 1.0238596655776089e-06,
+      "predicted": -2,
+      "recall": 0.0
+    },
+    "T11": {
+      "dice": 1.167297007048651e-05,
+      "intersection": 1,
+      "painted": 0,
+      "precision": 9.279450656485277e-06,
+      "predicted": 0,
+      "recall": 1.573044312652705e-05
+    },
+    "T17": {
+      "dice": 0.0,
+      "intersection": 0,
+      "painted": 0,
+      "precision": 0.0,
+      "predicted": 0,
+      "recall": 0.0
+    }
+  },
+  "native/T01/T01/L/0": {
+    "T05": {
+      "dice": 0.0,
+      "intersection": 0,
+      "painted": 0,
+      "precision": 0.0,
+      "predicted": 0,
+      "recall": 0.0
+    },
+    "T11": {
+      "dice": 0.0,
+      "intersection": 0,
+      "painted": 0,
+      "precision": 0.0,
+      "predicted": 0,
+      "recall": 0.0
+    },
+    "T17": {
+      "dice": 0.0,
+      "intersection": 0,
+      "painted": 0,
+      "precision": 0.0,
+      "predicted": 0,
+      "recall": 0.0
+    }
+  },
+  "native/T01/T01/W+E/0": {
+    "T05": {
+      "dice": 2.9872089691573844e-06,
+      "intersection": 0,
+      "painted": 0,
+      "precision": 2.5461741984811326e-06,
+      "predicted": -5,
+      "recall": 0.0
+    },
+    "T11": {
+      "dice": -2.529762136826985e-06,
+      "intersection": 0,
+      "painted": 0,
+      "precision": -3.166181933578205e-06,
+      "predicted": 1,
+      "recall": 0.0
+    },
+    "T17": {
+      "dice": 0.0,
+      "intersection": 0,
+      "painted": 0,
+      "precision": 0.0,
+      "predicted": 0,
+      "recall": 0.0
+    }
+  },
+  "native/T01/T01/W/0": {
+    "T05": {
+      "dice": 0.0,
+      "intersection": 0,
+      "painted": 0,
+      "precision": 0.0,
+      "predicted": 0,
+      "recall": 0.0
+    },
+    "T11": {
+      "dice": 0.0,
+      "intersection": 0,
+      "painted": 0,
+      "precision": 0.0,
+      "predicted": 0,
+      "recall": 0.0
+    },
+    "T17": {
+      "dice": 0.0,
+      "intersection": 0,
+      "painted": 0,
+      "precision": 0.0,
+      "predicted": 0,
+      "recall": 0.0
+    }
+  },
+  "native/T24/T24/E/0": {
+    "T26": {
+      "dice": 2.0042603106062984e-06,
+      "intersection": 0,
+      "painted": 0,
+      "precision": 3.7931332796947714e-06,
+      "predicted": -1,
+      "recall": 0.0
+    }
+  },
+  "native/T24/T24/L/0": {
+    "T26": {
+      "dice": 0.0,
+      "intersection": 0,
+      "painted": 0,
+      "precision": 0.0,
+      "predicted": 0,
+      "recall": 0.0
+    }
+  },
+  "native/T24/T24/W+E/0": {
+    "T26": {
+      "dice": 2.8418268608332298e-06,
+      "intersection": 1,
+      "painted": 0,
+      "precision": -7.838505152735209e-07,
+      "predicted": 2,
+      "recall": 7.306149586105981e-06
+    }
+  },
+  "native/T24/T24/W/0": {
+    "T26": {
+      "dice": 0.0,
+      "intersection": 0,
+      "painted": 0,
+      "precision": 0.0,
+      "predicted": 0,
+      "recall": 0.0
+    }
+  },
+  "native/T28/T28/E/0": {
+    "T28": {
+      "dice": 0.0,
+      "intersection": 0,
+      "painted": 0,
+      "precision": 0.0,
+      "predicted": 0,
+      "recall": 0.0
+    }
+  },
+  "native/T28/T28/L/0": {
+    "T28": {
+      "dice": 0.0,
+      "intersection": 0,
+      "painted": 0,
+      "precision": 0.0,
+      "predicted": 0,
+      "recall": 0.0
+    }
+  },
+  "native/T28/T28/W+E/0": {
+    "T28": {
+      "dice": 5.577485982288799e-06,
+      "intersection": 1,
+      "painted": 0,
+      "precision": 3.7587959907936508e-06,
+      "predicted": 1,
+      "recall": 5.940429374240441e-06
+    }
+  },
+  "native/T28/T28/W/0": {
+    "T28": {
+      "dice": 0.0,
+      "intersection": 0,
+      "painted": 0,
+      "precision": 0.0,
+      "predicted": 0,
+      "recall": 0.0
+    }
+  },
+  "native/T32/T32/E/0": {
+    "T38": {
+      "dice": 1.5561823767384908e-06,
+      "intersection": 0,
+      "painted": 0,
+      "precision": 1.1714528337369856e-06,
+      "predicted": -1,
+      "recall": 0.0
+    },
+    "T39": {
+      "dice": 1.7457491203742848e-06,
+      "intersection": 0,
+      "painted": 0,
+      "precision": 1.7429175682148745e-06,
+      "predicted": -1,
+      "recall": 0.0
+    }
+  },
+  "native/T32/T32/L/0": {
+    "T38": {
+      "dice": 0.0,
+      "intersection": 0,
+      "painted": 0,
+      "precision": 0.0,
+      "predicted": 0,
+      "recall": 0.0
+    },
+    "T39": {
+      "dice": 0.0,
+      "intersection": 0,
+      "painted": 0,
+      "precision": 0.0,
+      "predicted": 0,
+      "recall": 0.0
+    }
+  },
+  "native/T32/T32/W+E/0": {
+    "T38": {
+      "dice": 0.0,
+      "intersection": 0,
+      "painted": 0,
+      "precision": 0.0,
+      "predicted": 0,
+      "recall": 0.0
+    },
+    "T39": {
+      "dice": 1.5786874411616303e-06,
+      "intersection": 0,
+      "painted": 0,
+      "precision": 1.5044706269118358e-06,
+      "predicted": -1,
+      "recall": 0.0
+    }
+  },
+  "native/T32/T32/W/0": {
+    "T38": {
+      "dice": 0.0,
+      "intersection": 0,
+      "painted": 0,
+      "precision": 0.0,
+      "predicted": 0,
+      "recall": 0.0
+    },
+    "T39": {
+      "dice": 0.0,
+      "intersection": 0,
+      "painted": 0,
+      "precision": 0.0,
+      "predicted": 0,
+      "recall": 0.0
+    }
+  },
+  "native/T40/T40/E/0": {
+    "T44": {
+      "dice": 0.0,
+      "intersection": 0,
+      "painted": 0,
+      "precision": 0.0,
+      "predicted": 0,
+      "recall": 0.0
+    },
+    "T46": {
+      "dice": 3.247030819386598e-06,
+      "intersection": 0,
+      "painted": 0,
+      "precision": 6.169273218781246e-06,
+      "predicted": -2,
+      "recall": 0.0
+    }
+  },
+  "native/T40/T40/L/0": {
+    "T44": {
+      "dice": 0.0,
+      "intersection": 0,
+      "painted": 0,
+      "precision": 0.0,
+      "predicted": 0,
+      "recall": 0.0
+    },
+    "T46": {
+      "dice": 0.0,
+      "intersection": 0,
+      "painted": 0,
+      "precision": 0.0,
+      "predicted": 0,
+      "recall": 0.0
+    }
+  },
+  "native/T40/T40/W+E/0": {
+    "T44": {
+      "dice": 1.289363362633189e-06,
+      "intersection": 0,
+      "painted": 0,
+      "precision": 2.5334244062036326e-06,
+      "predicted": -1,
+      "recall": 0.0
+    },
+    "T46": {
+      "dice": 0.0,
+      "intersection": 0,
+      "painted": 0,
+      "precision": 0.0,
+      "predicted": 0,
+      "recall": 0.0
+    }
+  },
+  "native/T40/T40/W/0": {
+    "T44": {
+      "dice": 0.0,
+      "intersection": 0,
+      "painted": 0,
+      "precision": 0.0,
+      "predicted": 0,
+      "recall": 0.0
+    },
+    "T46": {
+      "dice": 0.0,
+      "intersection": 0,
+      "painted": 0,
+      "precision": 0.0,
+      "predicted": 0,
+      "recall": 0.0
+    }
+  }
+}
