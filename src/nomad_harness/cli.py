@@ -137,6 +137,8 @@ def main():
     restore.add_argument("--encoder-cache", type=Path, default=PROJECT/".nomad/features")
     restore.add_argument("--encoder-checkpoint", type=Path,
                          default=PROJECT/".nomad/weights/dinov2_vits14_pretrain.pth")
+    controls = sub.add_parser("controls", help="Audit alignment and physical map controls")
+    controls.add_argument("--id", required=True)
     sampling = sub.add_parser("sampling", help="Run controlled digital sampling probes")
     sampling.add_argument("--id", required=True)
     mechanisms = sub.add_parser("mechanisms", help="Investigate development rank and geometry losses")
@@ -159,6 +161,9 @@ def main():
     args = parser.parse_args()
     if args.id and not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", args.id):
         parser.error("ID must contain only letters, digits, _ or -")
+    if args.command == "controls":
+        from .controls import investigate
+        return investigate(args.id)
     if args.command == "sampling":
         from .sampling import investigate
         return investigate(args.id)
