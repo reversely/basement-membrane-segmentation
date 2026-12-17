@@ -1,0 +1,105 @@
+{
+  "server": "valency",
+  "started": "2026-12-17T06:05:56.301251+00:00",
+  "query": {
+    "id": "search-2",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Trainable connectivity aware segmentation with differentiable path consistency loss and hard negative mining for ambiguous faint membrane trajectories in electron microscopy",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  "plan": "9eb962bdd5da1d104f73742b98c208c9ade63bdb87fccfbf80c7d9f6ef1c907e",
+  "response_digest": "4cb04023fdd2de03c8f50242cbb2110d8d819f794cfe7d0ae59d97f12ebeed8a",
+  "papers": [
+    {
+      "id": "2509.03154v1",
+      "title": "Preserving instance continuity and length in segmentation through connectivity-aware loss computation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2509.03154",
+      "first_author": "Karol Szustakowski",
+      "author_count": 5,
+      "first_available": {
+        "value": "2025-09-03",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2501.01022v3",
+      "title": "Efficient Connectivity-Preserving Instance Segmentation with Supervoxel-Based Loss Function",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2501.01022",
+      "first_author": "Anna Grim",
+      "author_count": 3,
+      "first_available": {
+        "value": "2025-01-02",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "1709.02974v4",
+      "title": "Large Scale Image Segmentation with Structured Loss based Deep Learning for Connectome Reconstruction",
+      "doi": "10.1109/TPAMI.2018.2835450",
+      "source": "arxiv",
+      "base_id": "1709.02974",
+      "first_author": "Jan Funke",
+      "author_count": 7,
+      "first_available": {
+        "value": "2017-09-09",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "1905.10535v2",
+      "title": "Leveraging Domain Knowledge to Improve Microscopy Image Segmentation with Lifted Multicuts",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "1905.10535",
+      "first_author": "Constantin Pape",
+      "author_count": 10,
+      "first_available": {
+        "value": "2019-05-25",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "29993708",
+      "title": "Large Scale Image Segmentation with Structured Loss Based Deep Learning for Connectome Reconstruction.",
+      "doi": "10.1109/TPAMI.2018.2835450",
+      "source": "pubmed",
+      "base_id": "29993708",
+      "first_author": "Funke, Jan",
+      "author_count": 7,
+      "first_available": {
+        "value": "2018-05-24",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "1909.09872v2",
+      "title": "Learning and Segmenting Dense Voxel Embeddings for 3D Neuron Reconstruction",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "1909.09872",
+      "first_author": "Kisuk Lee",
+      "author_count": 4,
+      "first_available": {
+        "value": "2019-09-21",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    }
+  ]
+}

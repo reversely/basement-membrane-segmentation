@@ -26,6 +26,15 @@ work remains. Review `errors`, `five.errors`, `matrix.errors`, `transfer.errors`
 Compare with the [published table](../progress/five-region.md) after
 the next publication event.
 
+The Trials pane shows the separate research allowance for follow-up
+questions. Its leases use the same single investigator slot. Inspect
+`continuations.errors` in local state or `cycle_status[].allocations` in
+the API. [Continuation criteria](../progress/cycles/model-investigations/continuations.md)
+link recurring field losses, public Valency searches and threshold diagnostics.
+The [agenda](../progress/literature/agenda.md) includes the resulting
+method proposals. Extra labels and controls mentioned in suggestions
+remain outside the registered measurement.
+
 The [transfer policy](../progress/cycles/model-investigations/transfer.md)
 applies to completed factorial studies. Look under `transfer.entries` for
 the admitted cells, waiting controls, new job identity and report. A

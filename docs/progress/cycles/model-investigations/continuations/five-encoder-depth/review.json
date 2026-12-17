@@ -1,0 +1,197 @@
+{
+  "policy": "09331d91520c9577ace98a1a023425db945662db4610061c09780d3621b62a4b",
+  "screening": {
+    "source": "five-encoder-depth",
+    "area": "representation",
+    "registration": "de43bdfafa0668cc2e651d8cff3b8408cefd00f2d3b021f7cd8f9bb7dccf5755",
+    "outcome": "0a037e8ac5e042ff867da2dc7f6edaf1c72097650e9c7b0104c47396db70770d",
+    "report": "7dab25fbfa5a09cf1f8ee7410c664c5c9c46e1ebb8818eefff9f1ad992ae0284",
+    "candidate": "overlap-middle",
+    "control": "overlap-late",
+    "changes": {
+      "overlap-archive": {
+        "delta": {
+          "dice": 0.01700512697423512,
+          "precision": 0.041590621191015364,
+          "recall": 0.017541571632128772
+        },
+        "relative": 0.03901543631074722,
+        "wins": 4
+      },
+      "overlap-linear": {
+        "delta": {
+          "dice": 0.01681780004375988,
+          "precision": 0.0409311255408078,
+          "recall": 0.017857080483567378
+        },
+        "relative": 0.038569069197293845,
+        "wins": 4
+      },
+      "overlap-late": {
+        "delta": {
+          "dice": 0.01578444472964574,
+          "precision": 0.029452121593540437,
+          "recall": -0.0022662017953937186
+        },
+        "relative": 0.036113642109847494,
+        "wins": 4
+      }
+    },
+    "recurring": {
+      "overlap-archive/precision": {
+        "T01": -0.008267823724272427,
+        "T24": -0.00225473438085122
+      },
+      "overlap-archive/recall": {
+        "T32": -0.0604276056032923,
+        "T40": -0.16997130387639187
+      },
+      "overlap-archive/F": {
+        "T24": -0.12211221122112204,
+        "T40": -0.012893960565129647
+      },
+      "overlap-linear/precision": {
+        "T01": -0.007690065675733705,
+        "T24": -0.006072352704823314
+      },
+      "overlap-linear/recall": {
+        "T32": -0.06112833032966236,
+        "T40": -0.1714903034124307
+      },
+      "overlap-linear/F": {
+        "T24": -0.1188118811881188,
+        "T40": -0.014368886818816984
+      },
+      "overlap-late/precision": {
+        "T01": -0.01446130777713292,
+        "T28": -0.007900797970845197
+      },
+      "overlap-late/recall": {
+        "T28": -0.11829771055851912,
+        "T32": -0.10993293831465889,
+        "T40": -0.00952862995113865
+      },
+      "overlap-late/R": {
+        "T28": -0.02562659978866577,
+        "T32": -0.014243721961975098
+      },
+      "overlap-late/F": {
+        "T28": -0.09174311926605505,
+        "T40": -0.053959012575687
+      },
+      "overlap-late/P": {
+        "T28": -0.032258064516129004,
+        "T32": -0.12142857142857139
+      }
+    },
+    "eligible": true,
+    "reason": "The gain survived every control and a regional trade-off recurred."
+  },
+  "proposal": "15dc93ddd6156229971d413f6c35f81e0ce01c7e01ef120cf543b9ac77d74d37",
+  "packet": "4a4404608a02690e6f2f80f0bdd44f798198e04318b9a2d6293ee1b4b30e4a5f",
+  "searches": [
+    "945f4d856449a61fac0a27c737e4c1f63650d01cb32b52eecebe5da37218f023",
+    "50f6b0b1b5069e4451cc63647dc5bad0f565c03fac1b682a115e6353b78c3667"
+  ],
+  "findings": {
+    "screening": [
+      {
+        "id": "34855126",
+        "status": "included",
+        "reason": "Controlled EM architecture comparisons and reproducibility practices inform fair evaluation. Mitochondria results are indirect."
+      },
+      {
+        "id": "10.1101/2020.02.03.933127v1",
+        "status": "included",
+        "reason": "Low-contrast EM segmentation with limited drawings and classifier ensembles informs representation comparisons. No recall match reported."
+      },
+      {
+        "id": "2611.32290v1",
+        "status": "included",
+        "reason": "Hierarchical experts directly motivate comparing feature depths. Checkpoint ensembling showed no average selection advantage. Sparse volumetric supervision differs."
+      },
+      {
+        "id": "38162122",
+        "status": "included",
+        "reason": "Sparse-label EM model comparisons inform supervision controls. Tumor nuclei and nucleoli differ from lung boundaries."
+      },
+      {
+        "id": "10.1101/2020.07.15.203836v1",
+        "status": "included",
+        "reason": "Image-dependent performance and inconsistent metric winners support regional, multi-metric comparisons and caution against universal superiority."
+      },
+      {
+        "id": "37961180",
+        "status": "duplicate",
+        "reason": "Same title, study description, three datasets and outcomes as 38162122. Count once."
+      },
+      {
+        "id": "2609.29717v1",
+        "status": "included",
+        "reason": "Topology projection addresses membrane fragmentation and identifies limitations of soft penalties. Volumetric cryo-ET evidence is indirect."
+      },
+      {
+        "id": "2404.18539v2",
+        "status": "included",
+        "reason": "Foreground and background skeleton errors guide trainable boundary supervision, including neuron EM. Relevant to discontinuities."
+      },
+      {
+        "id": "42341831",
+        "status": "included",
+        "reason": "Joint connectivity and voxel accuracy evaluation informs omission assessment. Three-dimensional tubular geometry differs."
+      },
+      {
+        "id": "2202.03430v1",
+        "status": "included",
+        "reason": "Topology attention highlights structural errors in EM. Adjacent-slice recurrence requires information unavailable in isolated images."
+      },
+      {
+        "id": "2109.12363v1",
+        "status": "included",
+        "reason": "Hard-pixel sampling supports targeted training. Comparable as well as superior outcomes temper expectations for transfer."
+      },
+      {
+        "id": "2101.02877v1",
+        "status": "included",
+        "reason": "Centerline multitask supervision addresses discontinuities and false positives under limited EM labels. Mitochondrial geometry differs."
+      }
+    ],
+    "evidence": "overlap-late/recall",
+    "match": "recall",
+    "action": "measure",
+    "sources": [
+      "34855126",
+      "2611.32290v1",
+      "10.1101/2020.07.15.203836v1"
+    ],
+    "finding": "Middle gained 0.01578 mean Dice and 0.02945 precision over late, with recall down 0.00227 on average and declining in three regions. A conservative operating point remains plausible. Retained comparisons motivate testing but do not establish matched-recall superiority.",
+    "limits": "Matching training recall tests whether the advantage survives a common training operating point. It cannot fully separate calibration from ranking because validation recall may drift and one operating point cannot establish ranking dominance. Equal-area R, F and P remain invariant under threshold changes alone. These five regions provide no independent validation.",
+    "prediction": "Middle retains positive mean paired validation Dice gains against late and the fresh logistic refit, with higher precision than late and no increase in mean omission length.",
+    "control": "Within each fold use the existing fresh unweighted logistic refit's training recall as the common target. Select middle and late thresholds on training drawings alone using nearest attainable recall with a fixed tie rule. Freeze all scores and thresholds without further fitting. Keep the refit at its reference operating point. Weight five validation regions equally and report paired Dice, precision, achieved recall, route preference, faint reach and omission length, including regional harms.",
+    "reject_if": "Reject superiority if mean Dice gain is nonpositive against either comparator or precision gain against late is nonpositive. Increased mean omission length defeats omission safety. Material achieved-recall differences leave the ranking explanation unresolved.",
+    "method": {
+      "action": "propose",
+      "sources": [
+        "2404.18539v2",
+        "2101.02877v1",
+        "2109.12363v1"
+      ],
+      "change": "Train the middle model with one additional skeleton-weighted positive loss. Skeletonize training drawings, select the lowest-scoring quarter of annotated skeleton pixels per batch using detached current probabilities, and add their mean negative log probability with fixed coefficient one. Skip empty batches for this term.",
+      "control": "Train the identical middle model with its original loss alone using identical initialization, clean inputs, folds, batches, optimizer, update budget and threshold protocol. Retain the fresh logistic reference.",
+      "prediction": "Targeted positive gradients shorten omissions and improve faint reach, especially in T28 and T32. Report T40 separately and check for false bridges and precision loss.",
+      "reject_if": "Reject if equally weighted mean validation Dice gain is nonpositive against either active control or refit, or mean omission length fails to decrease. Reject the recurrent-loss explanation if neither T28 nor T32 improves in recall.",
+      "labels": "Existing training drawings only. Derive skeletons within each training fold. No additional annotations or validation-derived training targets.",
+      "cost": "One additional training arm, cached skeleton masks and per-batch pixel selection. No extra inference parameters or passes."
+    }
+  },
+  "response_digest": "83a4e92123525f478230ff713489be5b7745019d842ef2d0bf411ea879477f5b",
+  "turn": "ac32ae32dadbe8484f1e95fac35ce311f2041d9ea29cd8679425e5cbf4ea3cd0",
+  "usage": {
+    "input_tokens": 13554,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1058,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T06:11:37.784954+00:00"
+}

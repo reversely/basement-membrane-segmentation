@@ -1,0 +1,28 @@
+[
+  {
+    "id": "search-1",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Electron microscopy segmentation nonlinear versus linear classifiers matched sensitivity training threshold calibration precision recall tradeoffs spatial continuity validation distribution shift",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  {
+    "id": "search-2",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Trainable topology aware connectivity loss skeleton supervision for thin membrane segmentation in transmission electron microscopy reducing gaps and recovering faint boundaries",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  }
+]

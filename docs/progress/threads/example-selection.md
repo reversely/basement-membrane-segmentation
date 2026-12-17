@@ -71,6 +71,24 @@ Score-based weighting improved equal-region Dice by 0.279 percentage points over
 
 Skeleton-location weighting and intermediate features are promising complements. Weighting primarily improves recall (+0.00719), while intermediate features primarily improve precision (+0.09691). In the region where intermediate features lose the most recall (−0.17222), weighting independently recovers recall (+0.01218). Their combination could preserve spatial coverage while improving discrimination.
 
+### Result · Five regions · Learning from difficult unmarked tissue
+
+2026-12-17 · 06:05 UTC · Measured result · [Full entry](../cycles/journal.md#model-investigations-result-five-example-selection)
+
+43.54% Dice across all five studied regions. -0.042 pp against archived overlap (-0.10% relative). Precision +0.345 pp, recall -0.367 pp. Dice increased in 3 of five regions.
+
+### Interpret · Five regions · Learning from difficult unmarked tissue
+
+2026-12-17 · 06:05 UTC · Five-region interpretation · [Full entry](../cycles/journal.md#model-investigations-report-five-example-selection)
+
+Across five equally weighted regions, overlap-hard slightly reduced Dice versus archived overlap (0.435439 versus 0.435856, Δ−0.000418). Precision rose 0.003445 and recall fell 0.003667. Route preference P rose 0.012143 and faint reach F rose 0.001933. Dice improved in T24 (+0.000157), T32 (+0.002892) and T40 (+0.006494), and declined in T01 (−0.004389) and T28 (−0.007242). Against matched permuted control and linear refit, Dice fell 0.000810 and 0.000605 respectively. Both comparisons also showed higher precision, lower recall and positive P and F differences.
+
+### Result · Second draw · Learning from difficult unmarked tissue
+
+2026-12-17 · 06:09 UTC · Measured result · [Full entry](../cycles/journal.md#model-investigations-result-example-selection-repeat)
+
+Hard changed Dice by +0.365 pp against the parent (+0.99% relative) and +1.083 pp against permuted. Precision changed by +0.306 pp against the parent and +1.054 pp against permuted.
+
 ## Related questions
 
 - [Recover long missed stretches](course-weighting.md)

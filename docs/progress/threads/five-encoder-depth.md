@@ -2,7 +2,7 @@
 
 [Research map](../research-map.md) · Encoder and learned features · [Open in the dashboard](http://127.0.0.1:8765/research?area=representation&thread=five-encoder-depth)
 
-**Registered** · Compare both grids in all five folds against the archived overlap score, a fresh logistic fit and the matched active control.
+**Supported** · 45.29% Dice across all five studied regions. +1.701 pp against archived overlap (+3.90% relative). Precision +4.159 pp, recall +1.754 pp. Dice increased in 4 of five regions.
 
 ## What would distinguish the explanations?
 
@@ -10,13 +10,43 @@ Overlapping block 6 will improve equal-region Dice over archived W+E overlap, fr
 
 Keep native channels, final normalization, linear-head capacity, estimator recipe, training-pixel selection and calibration procedure matched across fresh arms. Archived W+E overlap anchors the primary comparison. Fresh W+E tests whether refitting explains the gain. Block 9 tests depth specificity. Within-arm grid comparisons assess sensitivity to overlap.
 
-[Trial protocol](../experiments/five-encoder-depth/protocol.md) · [Matched inputs](../experiments/five-encoder-depth/registration.json)
+## Paired results
+
+Fields are averaged within regions. Each region then has equal weight. Relative change divides the Dice difference by the parent mean. Wins count positive regional Dice differences. The repeated training draws use the same fields.
+
+| Comparison | Scope | Parent Dice | New Dice | Change | Relative | Precision Δ | Recall Δ | Wins |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| overlap-middle vs original-archive | Fixed · Five regions | 41.04% | 45.29% | +4.25 pp | +10.35% | +8.73 pp | +2.32 pp | 4/5 |
+| overlap-middle vs original-late | Fixed · Five regions | 42.94% | 45.29% | +2.34 pp | +5.46% | +4.72 pp | -0.080 pp | 4/5 |
+| overlap-middle vs original-linear | Fixed · Five regions | 41.07% | 45.29% | +4.21 pp | +10.25% | +8.69 pp | +2.29 pp | 4/5 |
+| overlap-middle vs original-middle | Fixed · Five regions | 44.68% | 45.29% | +0.61 pp | +1.36% | +0.72 pp | +0.37 pp | 3/5 |
+| overlap-middle vs overlap-late | Fixed · Five regions | 43.71% | 45.29% | +1.58 pp | +3.61% | +2.95 pp | -0.23 pp | 4/5 |
+| overlap-middle vs overlap-linear | Fixed · Five regions | 43.60% | 45.29% | +1.68 pp | +3.86% | +4.09 pp | +1.79 pp | 4/5 |
+| overlap-middle vs overlap-archive | Fixed · Five regions | 43.59% | 45.29% | +1.70 pp | +3.90% | +4.16 pp | +1.75 pp | 4/5 |
+
+### Did the same change help review?
+
+| Comparison | Scope | Recovery Δ | Faint reach Δ | Route preference Δ | Ten-slot retrieval Δ |
+| --- | --- | --- | --- | --- | --- |
+| overlap-middle vs original-archive | Fixed · Five regions | +8.05 pp | +9.38 pp | +0.91 pp | +10.00 pp |
+| overlap-middle vs original-late | Fixed · Five regions | +3.68 pp | -0.17 pp | -0.65 pp | +18.33 pp |
+| overlap-middle vs original-linear | Fixed · Five regions | +8.01 pp | +9.40 pp | +0.84 pp | +7.14 pp |
+| overlap-middle vs original-middle | Fixed · Five regions | +0.78 pp | -0.53 pp | +1.59 pp | +7.38 pp |
+| overlap-middle vs overlap-late | Fixed · Five regions | +2.21 pp | -0.48 pp | +0.19 pp | +10.83 pp |
+| overlap-middle vs overlap-linear | Fixed · Five regions | +4.47 pp | +3.28 pp | +1.43 pp | +8.21 pp |
+| overlap-middle vs overlap-archive | Fixed · Five regions | +4.59 pp | +3.23 pp | +1.43 pp | +10.71 pp |
+
+[Trial protocol](../experiments/five-encoder-depth/protocol.md) · [Matched inputs](../experiments/five-encoder-depth/registration.json) · [Measurements](../experiments/five-encoder-depth/results.json)
 
 ## Next decision
 
-A nonpositive overlapping Dice delta against archived W+E fails the primary prediction. A tie or loss against either fresh overlap control withholds the block-specific claim even if the archive is beaten. Failure to improve route preference against either fresh control limits any surviving claim to mask performance. If image 8 again loses at least 13 Dice points against fresh W+E with lower recall, interpret an aggregate win as a selective tradeoff with a substantial field-level failure. Retain image 7's dual-control reversal and all other counterexamples regardless of the mean.
+Does middle representation retain its Dice advantage over late at matched recall without increasing omission length, particularly in T28 and T40?
 
 [Screened literature and proposals](../literature/representation/README.md) · [Screening decisions](../literature/representation/screening.json)
+
+**Future protocol** · [Training proposal · overlap-middle](../literature/agenda.md#method-five-encoder-depth)
+
+Train the middle model with one additional skeleton-weighted positive loss. Skeletonize training drawings, select the lowest-scoring quarter of annotated skeleton pixels per batch using detached current probabilities, and add their mean negative log probability with fixed coefficient one. Skip empty batches for this term. A new protocol and data-availability check are required.
 
 ## Worklog
 
@@ -26,7 +56,32 @@ A nonpositive overlapping Dice delta against archived W+E fails the primary pred
 
 Block 6 reached 39.73% equal-region Dice, gaining 2.446 percentage points over block 12 and 3.865 over block 9. The broadest gain is measured precision, up 9.691 and 6.689 points respectively, with little aggregate recall change. Dice beat both comparators in three of four regions and four of eight fields. Route preference improved by only 0.257 points over block 12 and 1.925 over block 9. The mask result warrants the authorized exploratory evaluation. The route explanation remains fragile.
 
+### Result · Five regions · Which transformer block follows the drawing?
+
+2026-12-17 · 06:10 UTC · Measured result · [Full entry](../cycles/journal.md#model-investigations-result-five-encoder-depth)
+
+45.29% Dice across all five studied regions. +1.701 pp against archived overlap (+3.90% relative). Precision +4.159 pp, recall +1.754 pp. Dice increased in 4 of five regions.
+
+### Interpret · Five regions · Which transformer block follows the drawing?
+
+2026-12-17 · 06:11 UTC · Five-region interpretation · [Full entry](../cycles/journal.md#model-investigations-report-five-encoder-depth)
+
+Across five equally weighted regions, overlap-middle improved Dice from 0.43586 to 0.45286 (+0.01701, 4/5 wins). Precision rose 0.04159 and recall 0.01754. Route preference P rose 0.01431 and faint reach F rose 0.03229. Against the linear refit, Dice improved 0.01682. Against matched overlap-late, Dice improved 0.01578 and precision 0.02945, while recall fell 0.00227. P rose only 0.00189 and F fell 0.00483. Omission length decreased in seven of nine fields, but increased in T05 (+58 nm) and T38 (+37 nm).
+
+### Match training recall · overlap-middle
+
+2026-12-17 · 06:11 UTC · Follow-up question · [Full entry](../cycles/journal.md#question-five-encoder-depth)
+
+overlap-late/recall · T28 -11.830 pp, T32 -10.993 pp, T40 -0.953 pp
+
+### Research · Match training recall · overlap-middle
+
+2026-12-17 · 06:11 UTC · Valency review · [Full entry](../cycles/journal.md#screen-five-encoder-depth)
+
+Middle gained 0.01578 mean Dice and 0.02945 precision over late, with recall down 0.00227 on average and declining in three regions. A conservative operating point remains plausible. Retained comparisons motivate testing but do not establish matched-recall superiority.
+
 ## Related questions
 
 - [Which transformer block follows the drawing?](encoder-depth.md)
 - [Controlled combinations](interactions.md)
+- [Match training recall · overlap-middle](match-five-encoder-depth.md)

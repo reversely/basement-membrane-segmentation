@@ -337,3 +337,255 @@ Does tanh retain its Dice and route-preference advantage over identity at matche
 Hold overlap inputs, training data, fitting procedure, evaluation fields and region weights fixed. Use identity as the active control and retain linear refit and archive as references. Select thresholds using training data only.
 
 Reject the proposed tanh-specific benefit if matched-recall Dice or P gains disappear, faint reach deteriorates, or mean omission length increases. Inspect T28 and T40 separately for persistent reversals.
+
+<a id="model-investigations-result-five-example-selection"></a>
+
+## 2026-12-17 · 06:05 UTC | Result · Five regions · Learning from difficult unmarked tissue
+
+Measured result · [five-example-selection](../threads/five-example-selection.md) · [example-selection](../threads/example-selection.md) · [Source](../experiments/five-example-selection/results.json)
+
+43.54% Dice across all five studied regions. -0.042 pp against archived overlap (-0.10% relative). Precision +0.345 pp, recall -0.367 pp. Dice increased in 3 of five regions.
+
+Regional Dice changes against the reference were T01 -0.439 pp, T24 +0.016 pp, T28 -0.724 pp, T32 +0.289 pp, T40 +0.649 pp.
+
+16.2 minutes of recorded work across 75 job attempts. All controls completed before publication.
+
+<a id="model-investigations-report-five-example-selection"></a>
+
+## 2026-12-17 · 06:05 UTC | Interpret · Five regions · Learning from difficult unmarked tissue
+
+Five-region interpretation · [five-example-selection](../threads/five-example-selection.md) · [example-selection](../threads/example-selection.md) · [Source](../cycles/model-investigations/reports/example-selection.json)
+
+Across five equally weighted regions, overlap-hard slightly reduced Dice versus archived overlap (0.435439 versus 0.435856, Δ−0.000418). Precision rose 0.003445 and recall fell 0.003667. Route preference P rose 0.012143 and faint reach F rose 0.001933. Dice improved in T24 (+0.000157), T32 (+0.002892) and T40 (+0.006494), and declined in T01 (−0.004389) and T28 (−0.007242). Against matched permuted control and linear refit, Dice fell 0.000810 and 0.000605 respectively. Both comparisons also showed higher precision, lower recall and positive P and F differences.
+
+T40 gained recall (+0.017892) despite lower precision (−0.006632). Its two fields shortened omissions by 122.17 and 126.41 nm. Conversely, T28 lost recall (−0.009998) and Dice despite higher precision and 7.49 nm shorter omissions. Five of nine fields had harmful omission increases, including T17 (+15.78 nm).
+
+The clearest localized benefit was T40. Improved route preference and modest faint reach did not translate into an aggregate Dice advantage. The pattern suggests a precision–recall tradeoff with region-dependent recovery. These are exploratory observations from a previously studied collection.
+
+Does hard-example selection preserve its route and omission benefits when recall is matched, particularly in T01 and T28? Compare prespecified operating points at matched recall and examine paired regional Dice, precision, P, F and omission lengths.
+
+Keep the overlap pipeline, example count, fitting budget, region weights and evaluation fields fixed. Compare hard selection with matched permutation, linear refit and archive. Report results with and without T40 to assess concentration.
+
+Reject the proposed selection benefit if recall-matched Dice fails to improve over the active control and refit, or if omission improvements depend entirely on T40 while other regions deteriorate.
+
+<a id="question-five-course-weighting"></a>
+
+## 2026-12-17 · 06:05 UTC | Match training precision · overlap-course
+
+Follow-up question · [five-course-weighting](../threads/five-course-weighting.md) · [match-five-course-weighting](../threads/match-five-course-weighting.md) · [Source](../cycles/model-investigations/continuations/five-course-weighting/proposal.json)
+
+overlap-archive/P · T01 -2.210 pp, T32 -3.571 pp, T40 -2.632 pp
+
+Route preference declined in three regions despite the aggregate Dice gain. The same three losses recurred against the linear refit. The prior investigation explicitly identified matched precision as the next test of morphology-specific recovery.
+
+The overlap gain may reflect a changed operating point or preferential recovery of easier structures while ambiguous routes remain poorly resolved.
+
+Match each arm to the fresh unweighted logistic arm's precision using training regions only. Freeze thresholds before validation and report achieved validation precision, which may differ. Compare aligned morphology with repeated matched permutations and the linear refit, retaining the archive reference and equal regional weights. A sustained Dice and recall advantage accompanied by preserved route preference and faint reach and shorter omissions supports morphology-specific recovery. Persistent route losses weaken that explanation even if Dice improves. Validation precision divergence limits attribution to morphology.
+
+Electron microscopy segmentation matched precision operating point comparison training threshold calibration regional distribution shift recall topology preservation limitations
+
+Trainable connectivity aware segmentation with differentiable path consistency loss and hard negative mining for ambiguous faint membrane trajectories in electron microscopy
+
+<a id="screen-five-course-weighting"></a>
+
+## 2026-12-17 · 06:06 UTC | Research · Match training precision · overlap-course
+
+Valency review · [five-course-weighting](../threads/five-course-weighting.md) · [match-five-course-weighting](../threads/match-five-course-weighting.md) · [Source](../cycles/model-investigations/continuations/five-course-weighting/review.json)
+
+Aligned morphology gained mean Dice against archive, refit and permutations, but equal-area route preference declined in T01, T32 and T40 against both archive and refit. Retained evidence supports examining this discrepancy. No supplied abstract establishes precision matching as a calibration test.
+
+Training precision matching tests sensitivity to operating point. It cannot cleanly separate calibration from ranking because validation precision may drift and a single precision target does not characterize the ranking. Thresholds alone cannot alter equal-area R, F or P. These five reused regions provide no independent validation.
+
+If morphology improves discrimination beyond an operating-point shift, mean Dice and recall advantages should persist at comparable achieved precision. Existing equal-area route losses already weaken a broad structural recovery claim.
+
+Investigator suggestion · Within each fold use the existing fresh unweighted logistic refit's training precision as the common target. Select each frozen arm's nearest attainable training precision, breaking ties by higher recall then higher threshold. Freeze before validation. Compare aligned morphology with repeated matched permutations and refit, retaining archive. Report achieved precision, recall, Dice, omissions and unchanged equal-area structural diagnostics per region with equal regional weights. Average permutation repeats within region. No refitting or validation tuning.
+
+Registered comparison · Match the precision of the fresh logistic refit on each fold's training fields. Compare overlap-course with its original overlap-permuted control and the refit. Use the nearest attainable training rate, then higher training Dice and the higher cutoff. Reuse the original maps and single draw. No new permutations or fits.
+
+Reject the overlap success criterion if mean validation Dice gain is nonpositive against either permutations or refit. Persistent route losses falsify uniform route recovery even with positive Dice. Divergent validation precision leaves operating-point attribution unresolved.
+
+Propose · Add one differentiable route-ranking loss to the existing aligned model. Sample endpoint pairs along training drawing skeletons. Within a bounded corridor compare the drawn path with the highest-scoring length-matched alternative crossing confirmed background. Penalize failure of the drawn path's soft-minimum foreground logit to exceed the alternative's by a fixed margin using softplus. Skip ambiguous crossings. This adapts connectivity and repulsion principles without changing inference.
+
+Train the same model with identical initialization, batches, endpoints, candidate counts, loss weight, margin and update budget, replacing hardest alternative selection with uniform sampling among eligible alternatives. Retain the logistic refit reference.
+
+Hard alternatives should improve equal-area P in the three recurrent regions, preserve faint reach and shorten omissions without sacrificing mean Dice.
+
+Reject if mean P gain across T01, T32 and T40 is nonpositive against the active control, faint reach declines on average, or five-region mean Dice gain is nonpositive against either active control or refit.
+
+Clean images and existing training drawings only. Derive skeletons and eligible background from training masks. Exclude unlabeled pixels and validation drawings from mining.
+
+Additional training-time skeleton extraction, bounded candidate search and path scoring. No new annotations, inference parameters or postprocessing. Fix search budget and loss settings before evaluation.
+
+<a id="question-five-nonlinear-head"></a>
+
+## 2026-12-17 · 06:06 UTC | Match training recall · overlap-tanh
+
+Follow-up question · [five-nonlinear-head](../threads/five-nonlinear-head.md) · [match-five-nonlinear-head](../threads/match-five-nonlinear-head.md) · [Source](../cycles/model-investigations/continuations/five-nonlinear-head/proposal.json)
+
+overlap-identity/omission_nm · T24 +140.7 nm, T28 +28.4 nm, T32 +118.0 nm, T40 +120.6 nm
+
+Omission length increased in four of five regions against identity. The small residual Dice gain accompanied higher precision and lower recall, leaving increased selectivity as a live explanation.
+
+The nonlinear classifier may improve discrimination while independently worsening spatial continuity. Matching precision would leave the suspected sensitivity difference uncontrolled.
+
+Use the fresh unweighted logistic arm’s training recall as the target. Select separate thresholds for tanh and identity using training regions only, then freeze them. Report achieved validation recall and paired regional Dice, route preference, faint reach and omission length with equal region weights. Retained Dice and route gains without poorer faint reach or longer mean omissions support a nonlinear benefit. Disappearing gains favor selectivity. Persistent omissions suggest a continuity cost, although validation recall mismatch limits attribution. Inspect both regional Dice reversals separately.
+
+Electron microscopy segmentation nonlinear versus linear classifiers matched sensitivity training threshold calibration precision recall tradeoffs spatial continuity validation distribution shift
+
+Trainable topology aware connectivity loss skeleton supervision for thin membrane segmentation in transmission electron microscopy reducing gaps and recovering faint boundaries
+
+<a id="screen-five-nonlinear-head"></a>
+
+## 2026-12-17 · 06:07 UTC | Research · Match training recall · overlap-tanh
+
+Valency review · [five-nonlinear-head](../threads/five-nonlinear-head.md) · [match-five-nonlinear-head](../threads/match-five-nonlinear-head.md) · [Source](../cycles/model-investigations/continuations/five-nonlinear-head/review.json)
+
+Tanh gained 0.00578 mean Dice against identity, winning three regions, with precision up 0.03544 and recall down 0.01267. Omissions increased in T24, T28, T32 and T40 by approximately 141, 28, 118 and 121 nm. Increased selectivity remains plausible.
+
+Training recall matching tests whether an operating-point difference explains the advantage. It cannot uniquely separate calibration from ranking because validation recall can drift and one matched point cannot establish global ranking or probability calibration. Equal-area R, F and P are invariant to threshold changes alone. All twelve supplied records describe distinct studies with substantive abstracts. No duplicate was apparent. None establishes the result in these five reused regions.
+
+A nonlinear discrimination benefit predicts positive mean Dice gains against both comparators and better route preference at comparable achieved recall, without worse faint reach or longer mean omissions. Disappearing gains favor selectivity. Persistent gaps suggest a separate continuity cost.
+
+Investigator suggestion · Use each fold’s existing fresh unweighted logistic refit training recall as the common target. Select thresholds separately on frozen tanh and identity training scores by nearest attainable recall with a predetermined tie rule. Freeze thresholds. Report achieved validation recall and paired Dice, route preference, faint reach and omission length with equal regional weights. Inspect both Dice reversals individually. Preserve equal-area diagnostics. No refitting or validation tuning.
+
+Registered comparison · Match the recall of the fresh logistic refit on each fold's training fields. Compare overlap-tanh with its original overlap-identity control and the refit. Use the nearest attainable training rate, then higher training Dice and the higher cutoff. Reuse the original maps and single draw. No new permutations or fits.
+
+Reject the Dice benefit if either mean validation Dice difference against identity or refit is zero or negative. Reject the broader continuity-preserving interpretation if route preference fails to improve, faint reach declines or mean omissions increase. Recall mismatch weakens attribution.
+
+Propose · In a separate prospective training experiment, add one skeleton recall penalty to the existing tanh objective. For each training drawing skeleton S and predicted foreground probabilities p, add 1 − mean(p over S), with unit weight fixed beforehand. Skip empty skeletons.
+
+Train paired tanh models with identical clean inputs, folds, initialization, sampling, optimizer, updates and decision protocol. Set the penalty weight to zero for the active control. Retain the fresh logistic comparator.
+
+Direct supervision of drawn centerlines should shorten mean omissions and improve faint reach and route preference. Fixed skeletons may penalize valid displaced routes or encourage excess foreground.
+
+Reject if mean omission length fails to decrease against the active control, faint reach or route preference worsens, or mean validation Dice gain is not strictly positive against both active control and refit.
+
+Derive binary skeletons exclusively from existing training drawings. Use no validation-derived targets, additional annotations or corrupted images.
+
+One paired training comparison, cached training-mask skeletonization and a masked probability reduction per update. No additional inference head or inference computation.
+
+<a id="model-investigations-result-example-selection-repeat"></a>
+
+## 2026-12-17 · 06:09 UTC | Result · Second draw · Learning from difficult unmarked tissue
+
+Measured result · [example-selection-repeat](../threads/example-selection-repeat.md) · [example-selection](../threads/example-selection.md) · [Source](../experiments/example-selection-repeat/results.json)
+
+Hard changed Dice by +0.365 pp against the parent (+0.99% relative) and +1.083 pp against permuted. Precision changed by +0.306 pp against the parent and +1.054 pp against permuted.
+
+Regional Dice changes against the reference were T01 +0.505 pp, T24 +0.378 pp, T32 +0.262 pp, T40 +0.316 pp.
+
+4.1 minutes of recorded work across 40 job attempts. All controls completed before publication.
+
+<a id="model-investigations-decision-example-selection-repeat"></a>
+
+## 2026-12-17 · 06:10 UTC | Research · Second draw · Learning from difficult unmarked tissue
+
+Investigator · [example-selection-repeat](../threads/example-selection-repeat.md) · [Source](../cycles/model-investigations/decisions/example-selection-repeat.json)
+
+Score-based weighting replicated its modest, geographically broad mask benefit. Equal-region Dice improved by 0.365 percentage points over W+E and 1.083 over permuted weights. Precision improved by 0.306 and 1.054 points respectively. Both predictions held on both pixel draws. Dice improved in all four regions and six of eight fields against both controls. However, field 6 lost Dice against W+E, and field 8 lost against both controls despite improved recall. Against W+E, recall fell 0.619 points, faint reach fell 0.124 points, route preference fell 1.265 points and recovery fell 0.352 points. Profile error improved by 0.154, while Q10 was essentially unchanged. Commission a focused review of incomplete-annotation learning to investigate whether uncertainty-aware supervision can preserve the mask benefit while reducing missed membrane. The two draws reuse the same images.
+
+Permutation reduced Dice by 0.718 points relative to W+E, explaining much of the apparent advantage over shuffled weights. The smaller advantage over uniform weighting survives this explanation. A competing mechanism is suppression of plausible unmarked membrane rather than improved discrimination of genuine background. Region 2 lost 5.882 points of route preference against both controls, while region 4 gained recall but lost precision. The data cannot establish the annotation status of those disagreements.
+
+After reviewing positive-unlabeled segmentation methods, test a nonnegative positive-unlabeled risk estimator using painted pixels as positives and unmarked pixels as unlabeled. Prespecify a class-prior sensitivity range using training annotations and a blinded audit of sampled unmarked training locations. Freeze the representation, pixel coordinates, fitting budget and evaluation procedure. Evaluate both existing draws separately.
+
+Compare against the existing hard and uniform fits and a conventional weighted loss matched to the proposed estimator's aggregate class contributions. This isolates the risk correction from a simple change in class balance.
+
+Accounting for incomplete annotation will improve recall and faint reach over hard weighting while retaining a Dice advantage over W+E and improving route preference over hard weighting.
+
+Stop if either draw fails to improve recall, faint reach and route preference over hard weighting, fails to exceed W+E Dice, or loses the joint benefit against the class-matched control. Treat strong dependence on an unsupported class prior as insufficient evidence.
+
+<a id="model-investigations-review-example-selection-repeat"></a>
+
+## 2026-12-17 · 06:10 UTC | Research · Second draw · Learning from difficult unmarked tissue
+
+Valency review · [example-selection-repeat](../threads/example-selection-repeat.md) · [Source](../cycles/model-investigations/reviews/example-selection-repeat.json)
+
+Three distinct relevant studies support treating unmarked pixels as potentially positive. They offer complementary approaches to class-prior estimation, background discrimination and uncertainty over plausible masks. The local precision and Dice gains alongside reduced recall, faint reach and route preference justify testing whether hard supervision suppresses plausible membrane.
+
+None establishes that the observed disagreements are genuine missing membrane or validates nonnegative PU risk in lung TEM. Preferential painting of visible membrane may violate representative-positive assumptions. The two pixel draws share images and cannot establish independent generalization.
+
+Test nonnegative PU risk in the frozen segmentation classifier. Estimate positive loss from painted pixels and subtract the prior-scaled positive contribution from negative loss estimated over the full training pixel population, clipping the corrected negative risk at zero. Account for pixel sampling probabilities. Prespecify an audit-supported prior range and evaluate its endpoints and central estimate separately. Freeze representation, coordinates, fitting budget, threshold and evaluation procedure.
+
+Retain hard weighting and uniform W+E. Add conventional weighted binary loss matched to aggregate class contributions at each prior, without PU subtraction or clipping. Use identical splits, draws, initialization and optimization budgets.
+
+On each draw, PU correction improves equal-region recall, faint reach and route preference over hard weighting while retaining higher Dice than W+E. The joint benefit survives class matching. Examine region 2 route preference and field 8 Dice separately for persistent failures.
+
+Reject if either draw fails any predicted improvement against hard weighting, fails to exceed W+E Dice, or fails to improve recall, faint reach and route preference while preserving Dice against the class-matched control. Treat gains confined to unsupported priors or substantial evidence of selective positive labeling that invalidates the estimator as insufficient evidence.
+
+<a id="model-investigations-result-five-encoder-depth"></a>
+
+## 2026-12-17 · 06:10 UTC | Result · Five regions · Which transformer block follows the drawing?
+
+Measured result · [five-encoder-depth](../threads/five-encoder-depth.md) · [encoder-depth](../threads/encoder-depth.md) · [Source](../experiments/five-encoder-depth/results.json)
+
+45.29% Dice across all five studied regions. +1.701 pp against archived overlap (+3.90% relative). Precision +4.159 pp, recall +1.754 pp. Dice increased in 4 of five regions.
+
+Regional Dice changes against the reference were T01 +4.009 pp, T24 +4.619 pp, T28 +5.115 pp, T32 +1.719 pp, T40 -6.959 pp.
+
+35.6 minutes of recorded work across 84 job attempts. All controls completed before publication.
+
+<a id="model-investigations-report-five-encoder-depth"></a>
+
+## 2026-12-17 · 06:11 UTC | Interpret · Five regions · Which transformer block follows the drawing?
+
+Five-region interpretation · [five-encoder-depth](../threads/five-encoder-depth.md) · [encoder-depth](../threads/encoder-depth.md) · [Source](../cycles/model-investigations/reports/encoder-depth.json)
+
+Across five equally weighted regions, overlap-middle improved Dice from 0.43586 to 0.45286 (+0.01701, 4/5 wins). Precision rose 0.04159 and recall 0.01754. Route preference P rose 0.01431 and faint reach F rose 0.03229. Against the linear refit, Dice improved 0.01682. Against matched overlap-late, Dice improved 0.01578 and precision 0.02945, while recall fell 0.00227. P rose only 0.00189 and F fell 0.00483. Omission length decreased in seven of nine fields, but increased in T05 (+58 nm) and T38 (+37 nm).
+
+T40 lost 0.06959 Dice against archive despite gaining 0.17751 precision, with recall falling 0.16997. It gained 0.04993 Dice against late. T28 reversed in the opposite direction, gaining 0.05115 against archive but losing 0.08253 against late. T32 gained Dice despite lower recall.
+
+The matched comparison suggests that middle representation helped precision more consistently than faint recovery at the aggregate level. The archived gains in F and P largely disappear against late. Regional reversals limit any general preference. These are exploratory observations from a previously studied collection.
+
+Does middle representation retain its Dice advantage over late at matched recall without increasing omission length, particularly in T28 and T40?
+
+Vary representation placement alone. Hold overlap processing, training data, refit procedure and evaluation fixed. Compare paired regions at a prespecified matched-recall operating point, retaining equal region weights and reporting P, F and omission length separately.
+
+Reject the proposed precision advantage at matched recall if mean Dice or precision fails to improve. Reject an omission-safe interpretation if mean omission length increases, and report regional harms even when the mean improves.
+
+<a id="question-five-encoder-depth"></a>
+
+## 2026-12-17 · 06:11 UTC | Match training recall · overlap-middle
+
+Follow-up question · [five-encoder-depth](../threads/five-encoder-depth.md) · [match-five-encoder-depth](../threads/match-five-encoder-depth.md) · [Source](../cycles/model-investigations/continuations/five-encoder-depth/proposal.json)
+
+overlap-late/recall · T28 -11.830 pp, T32 -10.993 pp, T40 -0.953 pp
+
+Middle representation improved mean Dice by 0.01578 and precision by 0.02945 against late, yet recall declined in three regions. The small mean recall loss conceals substantial regional losses. The prior investigation explicitly identified matched recall as the unresolved comparison.
+
+A more conservative operating point could explain the apparent precision advantage through reduced positive coverage.
+
+Within each fold, set the recall target using the fresh unweighted logistic arm on training regions only. Calibrate both representations to that target on training regions and freeze thresholds before validation. Hold all other procedures fixed. Compare equally weighted paired validation Dice and precision, reporting achieved recall, route preference, faint reach and omission length separately. Reject the proposed advantage if mean Dice or precision fails to improve. Increased mean omission length defeats the omission-safe interpretation. Validation recall may differ, limiting causal attribution. Report regional harms even when averages improve.
+
+Electron microscopy segmentation encoder feature depth comparison at matched recall using training calibrated thresholds precision Dice regional generalization and operating point limitations
+
+Trainable topology aware segmentation with adaptive hard positive mining and multiscale feature fusion for recovering faint discontinuous membranes in transmission electron microscopy
+
+<a id="screen-five-encoder-depth"></a>
+
+## 2026-12-17 · 06:11 UTC | Research · Match training recall · overlap-middle
+
+Valency review · [five-encoder-depth](../threads/five-encoder-depth.md) · [match-five-encoder-depth](../threads/match-five-encoder-depth.md) · [Source](../cycles/model-investigations/continuations/five-encoder-depth/review.json)
+
+Middle gained 0.01578 mean Dice and 0.02945 precision over late, with recall down 0.00227 on average and declining in three regions. A conservative operating point remains plausible. Retained comparisons motivate testing but do not establish matched-recall superiority.
+
+Matching training recall tests whether the advantage survives a common training operating point. It cannot fully separate calibration from ranking because validation recall may drift and one operating point cannot establish ranking dominance. Equal-area R, F and P remain invariant under threshold changes alone. These five regions provide no independent validation.
+
+Middle retains positive mean paired validation Dice gains against late and the fresh logistic refit, with higher precision than late and no increase in mean omission length.
+
+Investigator suggestion · Within each fold use the existing fresh unweighted logistic refit's training recall as the common target. Select middle and late thresholds on training drawings alone using nearest attainable recall with a fixed tie rule. Freeze all scores and thresholds without further fitting. Keep the refit at its reference operating point. Weight five validation regions equally and report paired Dice, precision, achieved recall, route preference, faint reach and omission length, including regional harms.
+
+Registered comparison · Match the recall of the fresh logistic refit on each fold's training fields. Compare overlap-middle with its original overlap-late control and the refit. Use the nearest attainable training rate, then higher training Dice and the higher cutoff. Reuse the original maps and single draw. No new permutations or fits.
+
+Reject superiority if mean Dice gain is nonpositive against either comparator or precision gain against late is nonpositive. Increased mean omission length defeats omission safety. Material achieved-recall differences leave the ranking explanation unresolved.
+
+Propose · Train the middle model with one additional skeleton-weighted positive loss. Skeletonize training drawings, select the lowest-scoring quarter of annotated skeleton pixels per batch using detached current probabilities, and add their mean negative log probability with fixed coefficient one. Skip empty batches for this term.
+
+Train the identical middle model with its original loss alone using identical initialization, clean inputs, folds, batches, optimizer, update budget and threshold protocol. Retain the fresh logistic reference.
+
+Targeted positive gradients shorten omissions and improve faint reach, especially in T28 and T32. Report T40 separately and check for false bridges and precision loss.
+
+Reject if equally weighted mean validation Dice gain is nonpositive against either active control or refit, or mean omission length fails to decrease. Reject the recurrent-loss explanation if neither T28 nor T32 improves in recall.
+
+Existing training drawings only. Derive skeletons within each training fold. No additional annotations or validation-derived training targets.
+
+One additional training arm, cached skeleton masks and per-batch pixel selection. No extra inference parameters or passes.

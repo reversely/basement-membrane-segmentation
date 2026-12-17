@@ -7,8 +7,11 @@ Each question follows a measured problem and a screened area review. The decisio
 | Question | Decision | Why |
 | --- | --- | --- |
 | [Compare frozen blocks 6, 9 and 12 with a matched linear head](#encoder-depth) | Measured | Middle changed Dice by +2.446 pp against the parent (+6.56% relative) and +3.865 pp against late. Route preference changed by +0.257 pp against the parent and +1.925 pp against late. |
+| [Training proposal · overlap-middle](#method-five-encoder-depth) | Future protocol | Train the middle model with one additional skeleton-weighted positive loss. Skeletonize training drawings, select the lowest-scoring quarter of annotated skeleton pixels per batch using detached current probabilities, and add their mean negative log probability with fixed coefficient one. Skip empty batches for this term. |
 | [Can a shallow nonlinear classifier recover more membrane from the same features?](#nonlinear-head) | Measured | Tanh changed Dice by +3.201 pp against the parent (+8.59% relative) and +0.488 pp against identity. Dice increased in 3 of 4 regions versus the original classifier. Recall changed by +0.505 pp. |
+| [Training proposal · overlap-tanh](#method-five-nonlinear-head) | Future protocol | In a separate prospective training experiment, add one skeleton recall penalty to the existing tanh objective. For each training drawing skeleton S and predicted foreground probabilities p, add 1 − mean(p over S), with unit weight fixed beforehand. Skip empty skeletons. |
 | [Emphasize high-scoring unmarked training pixels](#example-selection) | Measured | Hard changed Dice by +0.279 pp against the parent (+0.75% relative) and +0.779 pp against permuted. Precision changed by +0.208 pp against the parent and +0.653 pp against permuted. |
+| [Development proposal · example-selection-repeat](#method-example-selection-repeat) | Future protocol | Test nonnegative PU risk in the frozen segmentation classifier. Estimate positive loss from painted pixels and subtract the prior-scaled positive contribution from negative loss estimated over the full training pixel population, clipping the corrected negative risk at zero. Account for pixel sampling probabilities. Prespecify an audit-supported prior range and evaluate its endpoints and central estimate separately. Freeze representation, coordinates, fitting budget, threshold and evaluation procedure. |
 | [Check whether the seam moves when cores overlap](#moving-seam) | Measured | The old jump fell and a new jump appeared halfway between the original joins. Their combined excess declined 12.98%. Every validation field showed partial redistribution. The simple seam-repair explanation failed. |
 | [Test the reliability of central versus peripheral core predictions](#core-weighting) | Withheld | With T28 excluded, central predictions lost 2.11 percentage points of marked coverage and removed 0.27 points of unmarked predictions. All four regions showed a trade-off, even without reflected inputs. The controller withheld both weighting arms. |
 | [Compare central and peripheral predictions before blending](#unblended-core-errors) | Measured | With T28 excluded, central predictions lost 2.11 percentage points of marked coverage and removed 0.27 points of unmarked predictions. All four regions showed a trade-off, even without reflected inputs. The controller withheld both weighting arms. |
@@ -17,12 +20,13 @@ Each question follows a measured problem and a screened area review. The decisio
 | [Does weighting gray levels by local gradient reduce sensitivity to tissue coverage?](#gradient-histogram) | Requires evidence | Ordinary histograms give large homogeneous interiors a large vote. A better distribution match can therefore suppress useful intensity differences. Gradient information helped under density changes in other microscopy, but strong edges can also belong to other structures. |
 | [Give represented centreline locations equal training weight](#course-weighting) | Measured | Course changed Dice by +0.425 pp against the parent (+1.08% relative) and +0.635 pp against permuted. Mean longest missed length changed by -15.4 nm against the parent and -23.1 nm against permutation. |
 | [Measure how normal direction affects apparent edge spacing](#profile-direction) | Future protocol | The current profiles measure agreement with drawn sites. They provide no independent anatomical thickness reference. |
+| [Training proposal · overlap-course](#method-five-course-weighting) | Future protocol | Add one differentiable route-ranking loss to the existing aligned model. Sample endpoint pairs along training drawing skeletons. Within a bounded corridor compare the drawn path with the highest-scoring length-matched alternative crossing confirmed background. Penalize failure of the drawn path's soft-minimum foreground logit to exceed the alternative's by a fixed margin using softplus. Skip ambiguous crossings. This adapts connectivity and repulsion principles without changing inference. |
 
 <a id="representation"></a>
 
 ## Encoder and learned features
 
-A frozen layer probe found local edges decodable earlier than depth. The matched comparison changes only the block supplying the 384 learned channels. Transfer to this membrane task is unresolved.
+Middle gained 0.01578 mean Dice and 0.02945 precision over late, with recall down 0.00227 on average and declining in three regions. A conservative operating point remains plausible. Retained comparisons motivate testing but do not establish matched-recall superiority.
 
 <a id="encoder-depth"></a>
 
@@ -46,11 +50,31 @@ A frozen layer probe found local edges decodable earlier than depth. The matched
 
 [Jainum Sanghavi](papers.md#representation-2604-23452v1) · [Fangjian Lin et al.](papers.md#representation-2305-01279v1) · [Mohammad Sarhangzadeh et al.](papers.md#representation-2611-09133v1) · [Ani Vanyan et al.](papers.md#representation-2401-00463v2)
 
+<a id="method-five-encoder-depth"></a>
+
+### Training proposal · overlap-middle
+
+[Match training recall · overlap-middle](../threads/match-five-encoder-depth.md) · [Five regions · Which transformer block follows the drawing?](../threads/five-encoder-depth.md)
+
+**Future protocol** · Train the middle model with one additional skeleton-weighted positive loss. Skeletonize training drawings, select the lowest-scoring quarter of annotated skeleton pixels per batch using detached current probabilities, and add their mean negative log probability with fixed coefficient one. Skip empty batches for this term. A new protocol and data-availability check are required.
+
+**Prediction** · Targeted positive gradients shorten omissions and improve faint reach, especially in T28 and T32. Report T40 separately and check for false bridges and precision loss.
+
+**Matched comparison** · Train the identical middle model with its original loss alone using identical initialization, clean inputs, folds, batches, optimizer, update budget and threshold protocol. Retain the fresh logistic reference.
+
+**Measurement** · Train the middle model with one additional skeleton-weighted positive loss. Skeletonize training drawings, select the lowest-scoring quarter of annotated skeleton pixels per batch using detached current probabilities, and add their mean negative log probability with fixed coefficient one. Skip empty batches for this term.
+
+**When to reject** · Reject if equally weighted mean validation Dice gain is nonpositive against either active control or refit, or mean omission length fails to decrease. Reject the recurrent-loss explanation if neither T28 nor T32 improves in recall.
+
+**Cost and data** · Existing training drawings only. Derive skeletons within each training fold. No additional annotations or validation-derived training targets. One additional training arm, cached skeleton masks and per-batch pixel selection. No extra inference parameters or passes.
+
+[Chuni Liu et al.](papers.md#representation-2404-18539v2) · [Zhimin Yuan et al.](papers.md#representation-2101-02877v1) · [Zhili Li et al.](papers.md#representation-2109-12363v1)
+
 <a id="classifier"></a>
 
 ## Classifier and optimization
 
-Test one shallow tanh head and a matched linear activation on the same pixels. Existing reports motivate a compact decoder but leave its incremental value unresolved.
+Tanh gained 0.00578 mean Dice against identity, winning three regions, with precision up 0.03544 and recall down 0.01267. Omissions increased in T24, T28, T32 and T40 by approximately 141, 28, 118 and 121 nm. Increased selectivity remains plausible.
 
 <a id="nonlinear-head"></a>
 
@@ -74,11 +98,31 @@ Test one shallow tanh head and a matched linear activation on the same pixels. E
 
 [Wei Jiang et al.](papers.md#classifier-2605-07221v1) · [Tommie Kerssies et al.](papers.md#classifier-2404-12172v2) · [Dietlmeier, Julia et al.](papers.md#classifier-32863491) · [Erfan Amidi et al.](papers.md#classifier-2611-27796v1) · [Zice Wang et al.](papers.md#classifier-2603-02293v3)
 
+<a id="method-five-nonlinear-head"></a>
+
+### Training proposal · overlap-tanh
+
+[Match training recall · overlap-tanh](../threads/match-five-nonlinear-head.md) · [Five regions · Does nonlinear feature mixing help?](../threads/five-nonlinear-head.md)
+
+**Future protocol** · In a separate prospective training experiment, add one skeleton recall penalty to the existing tanh objective. For each training drawing skeleton S and predicted foreground probabilities p, add 1 − mean(p over S), with unit weight fixed beforehand. Skip empty skeletons. A new protocol and data-availability check are required.
+
+**Prediction** · Direct supervision of drawn centerlines should shorten mean omissions and improve faint reach and route preference. Fixed skeletons may penalize valid displaced routes or encourage excess foreground.
+
+**Matched comparison** · Train paired tanh models with identical clean inputs, folds, initialization, sampling, optimizer, updates and decision protocol. Set the penalty weight to zero for the active control. Retain the fresh logistic comparator.
+
+**Measurement** · In a separate prospective training experiment, add one skeleton recall penalty to the existing tanh objective. For each training drawing skeleton S and predicted foreground probabilities p, add 1 − mean(p over S), with unit weight fixed beforehand. Skip empty skeletons.
+
+**When to reject** · Reject if mean omission length fails to decrease against the active control, faint reach or route preference worsens, or mean validation Dice gain is not strictly positive against both active control and refit.
+
+**Cost and data** · Derive binary skeletons exclusively from existing training drawings. Use no validation-derived targets, additional annotations or corrupted images. One paired training comparison, cached training-mask skeletonization and a masked probability reduction per update. No additional inference head or inference computation.
+
+[Yannick Kirchhoff et al.](papers.md#classifier-2404-03010v2) · [Chuni Liu et al.](papers.md#classifier-2404-18539v2) · [Junho Moon et al.](papers.md#classifier-2610-22210v1) · [Karol Szustakowski et al.](papers.md#classifier-2509-03154v1)
+
 <a id="examples"></a>
 
 ## Supervision and example selection
 
-Compare one fixed, bounded reweighting of existing unmarked rows with uniform and permuted weights. The literature also supports the competing risk of emphasizing annotation errors.
+Three distinct relevant studies support treating unmarked pixels as potentially positive. They offer complementary approaches to class-prior estimation, background discrimination and uncertainty over plausible masks. The local precision and Dice gains alongside reduced recall, faint reach and route preference justify testing whether hard supervision suppresses plausible membrane.
 
 <a id="example-selection"></a>
 
@@ -101,6 +145,26 @@ Compare one fixed, bounded reweighting of existing unmarked rows with uniform an
 **Cost and data** · Eight refits across four folds. Reuse the original features and four archived heads.
 
 [Lee, Jonghyun et al.](papers.md#examples-38116763) · [Xin Xiao et al.](papers.md#examples-2305-08462v1) · [Yi Li et al.](papers.md#examples-2206-06665v3) · [Zipei Zhao et al.](papers.md#examples-2302-08050v1) · [Li, Huazhang et al.](papers.md#examples-41868213)
+
+<a id="method-example-selection-repeat"></a>
+
+### Development proposal · example-selection-repeat
+
+[Second draw · Learning from difficult unmarked tissue](../threads/example-selection-repeat.md)
+
+**Future protocol** · Keep existing painted positives. Blindly audit sampled unmarked training locations across regions and visibility levels, recording membrane, background and unresolved cases. Use sampling-adjusted estimates and uncertainty bounds for the prior. Keep evaluation labels untouched. Without independent adjudication, interpret apparent recovery as proxy evidence.
+
+**Prediction** · On each draw, PU correction improves equal-region recall, faint reach and route preference over hard weighting while retaining higher Dice than W+E. The joint benefit survives class matching. Examine region 2 route preference and field 8 Dice separately for persistent failures.
+
+**Matched comparison** · Retain hard weighting and uniform W+E. Add conventional weighted binary loss matched to aggregate class contributions at each prior, without PU subtraction or clipping. Use identical splits, draws, initialization and optimization budgets.
+
+**Measurement** · Test nonnegative PU risk in the frozen segmentation classifier. Estimate positive loss from painted pixels and subtract the prior-scaled positive contribution from negative loss estimated over the full training pixel population, clipping the corrected negative risk at zero. Account for pixel sampling probabilities. Prespecify an audit-supported prior range and evaluate its endpoints and central estimate separately. Freeze representation, coordinates, fitting budget, threshold and evaluation procedure.
+
+**When to reject** · Reject if either draw fails any predicted improvement against hard weighting, fails to exceed W+E Dice, or fails to improve recall, faint reach and route preference while preserving Dice against the class-matched control. Treat gains confined to unsupported priors or substantial evidence of selective positive labeling that invalidates the estimator as insufficient evidence.
+
+**Cost and data** · Keep existing painted positives. Blindly audit sampled unmarked training locations across regions and visibility levels, recording membrane, background and unresolved cases. Use sampling-adjusted estimates and uncertainty bounds for the prior. Keep evaluation labels untouched. Without independent adjudication, interpret apparent recovery as proxy evidence. Requires a bounded expert training-label audit and additional classifier fits across priors and matched controls. Reuse frozen features and existing pixel draws.
+
+[Laurent Lejeune et al.](papers.md#examples-2107-08394v1) · [Junwen Wang et al.](papers.md#examples-2411-09553v4) · [Yi, Le et al.](papers.md#examples-40779832)
 
 <a id="context"></a>
 
@@ -252,7 +316,7 @@ First resolve [Test brightness alignment at the encoder input](#encoder-alignmen
 
 ## Continuity and measurement
 
-With T28 excluded, overlap gained 2.07 Dice percentage points but increased mean longest omissions in two of four development regions. Both losses recurred on a second draw. Test the existing course-weighting proposal against uniform and within-field permuted weights on identical rows, with separate cutoffs for each grid.
+Aligned morphology gained mean Dice against archive, refit and permutations, but equal-area route preference declined in T01, T32 and T40 against both archive and refit. Retained evidence supports examining this discrepancy. No supplied abstract establishes precision matching as a calibration test.
 
 <a id="course-weighting"></a>
 
@@ -295,3 +359,23 @@ With T28 excluded, overlap gained 2.07 Dice percentage points but increased mean
 **Cost and data** · Zero new fits. Two direction measurements per saved placement on each eligible view plus evaluator controls. Requires a prospective measurement specification and repeat maps for the same frozen parent.
 
 [Wu, Hai-Shan et al.](papers.md#morphology-19646774) · [Wu, Hai-Shan et al.](papers.md#morphology-20675608) · [Viana, Débora Leal et al.](papers.md#morphology-35012461) · [Das, A K et al.](papers.md#morphology-8672019) · [Uner, Meral et al.](papers.md#morphology-34387014)
+
+<a id="method-five-course-weighting"></a>
+
+### Training proposal · overlap-course
+
+[Match training precision · overlap-course](../threads/match-five-course-weighting.md) · [Five regions · Recover long missed stretches](../threads/five-course-weighting.md)
+
+**Future protocol** · Add one differentiable route-ranking loss to the existing aligned model. Sample endpoint pairs along training drawing skeletons. Within a bounded corridor compare the drawn path with the highest-scoring length-matched alternative crossing confirmed background. Penalize failure of the drawn path's soft-minimum foreground logit to exceed the alternative's by a fixed margin using softplus. Skip ambiguous crossings. This adapts connectivity and repulsion principles without changing inference. A new protocol and data-availability check are required.
+
+**Prediction** · Hard alternatives should improve equal-area P in the three recurrent regions, preserve faint reach and shorten omissions without sacrificing mean Dice.
+
+**Matched comparison** · Train the same model with identical initialization, batches, endpoints, candidate counts, loss weight, margin and update budget, replacing hardest alternative selection with uniform sampling among eligible alternatives. Retain the logistic refit reference.
+
+**Measurement** · Add one differentiable route-ranking loss to the existing aligned model. Sample endpoint pairs along training drawing skeletons. Within a bounded corridor compare the drawn path with the highest-scoring length-matched alternative crossing confirmed background. Penalize failure of the drawn path's soft-minimum foreground logit to exceed the alternative's by a fixed margin using softplus. Skip ambiguous crossings. This adapts connectivity and repulsion principles without changing inference.
+
+**When to reject** · Reject if mean P gain across T01, T32 and T40 is nonpositive against the active control, faint reach declines on average, or five-region mean Dice gain is nonpositive against either active control or refit.
+
+**Cost and data** · Clean images and existing training drawings only. Derive skeletons and eligible background from training masks. Exclude unlabeled pixels and validation drawings from mining. Additional training-time skeleton extraction, bounded candidate search and path scoring. No new annotations, inference parameters or postprocessing. Fix search budget and loss settings before evaluation.
+
+[Jan Funke et al.](papers.md#morphology-1709-02974v4) · [Karol Szustakowski et al.](papers.md#morphology-2509-03154v1) · [Anna Grim et al.](papers.md#morphology-2501-01022v3) · [Kisuk Lee et al.](papers.md#morphology-1909-09872v2)

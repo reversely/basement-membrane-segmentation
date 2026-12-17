@@ -1,0 +1,87 @@
+{
+  "source": "five-encoder-depth",
+  "area": "representation",
+  "registration": "de43bdfafa0668cc2e651d8cff3b8408cefd00f2d3b021f7cd8f9bb7dccf5755",
+  "outcome": "0a037e8ac5e042ff867da2dc7f6edaf1c72097650e9c7b0104c47396db70770d",
+  "report": "7dab25fbfa5a09cf1f8ee7410c664c5c9c46e1ebb8818eefff9f1ad992ae0284",
+  "candidate": "overlap-middle",
+  "control": "overlap-late",
+  "changes": {
+    "overlap-archive": {
+      "delta": {
+        "dice": 0.01700512697423512,
+        "precision": 0.041590621191015364,
+        "recall": 0.017541571632128772
+      },
+      "relative": 0.03901543631074722,
+      "wins": 4
+    },
+    "overlap-linear": {
+      "delta": {
+        "dice": 0.01681780004375988,
+        "precision": 0.0409311255408078,
+        "recall": 0.017857080483567378
+      },
+      "relative": 0.038569069197293845,
+      "wins": 4
+    },
+    "overlap-late": {
+      "delta": {
+        "dice": 0.01578444472964574,
+        "precision": 0.029452121593540437,
+        "recall": -0.0022662017953937186
+      },
+      "relative": 0.036113642109847494,
+      "wins": 4
+    }
+  },
+  "recurring": {
+    "overlap-archive/precision": {
+      "T01": -0.008267823724272427,
+      "T24": -0.00225473438085122
+    },
+    "overlap-archive/recall": {
+      "T32": -0.0604276056032923,
+      "T40": -0.16997130387639187
+    },
+    "overlap-archive/F": {
+      "T24": -0.12211221122112204,
+      "T40": -0.012893960565129647
+    },
+    "overlap-linear/precision": {
+      "T01": -0.007690065675733705,
+      "T24": -0.006072352704823314
+    },
+    "overlap-linear/recall": {
+      "T32": -0.06112833032966236,
+      "T40": -0.1714903034124307
+    },
+    "overlap-linear/F": {
+      "T24": -0.1188118811881188,
+      "T40": -0.014368886818816984
+    },
+    "overlap-late/precision": {
+      "T01": -0.01446130777713292,
+      "T28": -0.007900797970845197
+    },
+    "overlap-late/recall": {
+      "T28": -0.11829771055851912,
+      "T32": -0.10993293831465889,
+      "T40": -0.00952862995113865
+    },
+    "overlap-late/R": {
+      "T28": -0.02562659978866577,
+      "T32": -0.014243721961975098
+    },
+    "overlap-late/F": {
+      "T28": -0.09174311926605505,
+      "T40": -0.053959012575687
+    },
+    "overlap-late/P": {
+      "T28": -0.032258064516129004,
+      "T32": -0.12142857142857139
+    }
+  },
+  "eligible": true,
+  "reason": "The gain survived every control and a regional trade-off recurred."
+}

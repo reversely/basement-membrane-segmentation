@@ -1,0 +1,28 @@
+[
+  {
+    "id": "search-1",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Electron microscopy segmentation encoder feature depth comparison at matched recall using training calibrated thresholds precision Dice regional generalization and operating point limitations",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  {
+    "id": "search-2",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Trainable topology aware segmentation with adaptive hard positive mining and multiscale feature fusion for recovering faint discontinuous membranes in transmission electron microscopy",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  }
+]

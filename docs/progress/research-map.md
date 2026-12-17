@@ -42,9 +42,10 @@ How much spatial information survives the frozen encoder, and at which depth?
 | --- | --- | --- |
 | [Which transformer block follows the drawing?](threads/encoder-depth.md) | Supported | Middle changed Dice by +2.446 pp against the parent (+6.56% relative) and +3.865 pp against late. Route preference changed by +0.257 pp against the parent and +1.925 pp against late. |
 | [Second draw · Which transformer block follows the drawing?](threads/encoder-depth-repeat.md) | Registered | Repeat the same intervention and controls with new training pixels in every fold. |
-| [Five regions · Which transformer block follows the drawing?](threads/five-encoder-depth.md) | Registered | Compare both grids in all five folds against the archived overlap score, a fresh logistic fit and the matched active control. |
+| [Five regions · Which transformer block follows the drawing?](threads/five-encoder-depth.md) | Supported | 45.29% Dice across all five studied regions. +1.701 pp against archived overlap (+3.90% relative). Precision +4.159 pp, recall +1.754 pp. Dice increased in 4 of five regions. |
+| [Match training recall · overlap-middle](threads/match-five-encoder-depth.md) | Registered | Middle gained 0.01578 mean Dice and 0.02945 precision over late, with recall down 0.00227 on average and declining in three regions. A conservative operating point remains plausible. Retained comparisons motivate testing but do not establish matched-recall superiority. |
 
-[Area review](literature/representation/README.md) · 3 searches · 23 distinct IDs · 4 retained abstracts · [0 open proposals](literature/agenda.md#representation)
+[Area review](literature/representation/README.md) · 5 searches · 35 distinct IDs · 15 retained abstracts · [1 open proposals](literature/agenda.md#representation)
 
 ## Classifier and optimization
 
@@ -57,8 +58,9 @@ Is the linear readout limiting the usefulness of existing features?
 | [Does nonlinear feature mixing help?](threads/nonlinear-head.md) | Supported | Tanh changed Dice by +3.201 pp against the parent (+8.59% relative) and +0.488 pp against identity. Dice increased in 3 of 4 regions versus the original classifier. Recall changed by +0.505 pp. |
 | [Five regions · Does nonlinear feature mixing help?](threads/five-nonlinear-head.md) | Supported | 45.79% Dice across all five studied regions. +2.205 pp against archived overlap (+5.06% relative). Precision +5.543 pp, recall -0.505 pp. Dice increased in 4 of five regions. |
 | [Second draw · Does nonlinear feature mixing help?](threads/nonlinear-head-repeat.md) | Registered | Repeat the same intervention and controls with new training pixels in every fold. |
+| [Match training recall · overlap-tanh](threads/match-five-nonlinear-head.md) | Registered | Tanh gained 0.00578 mean Dice against identity, winning three regions, with precision up 0.03544 and recall down 0.01267. Omissions increased in T24, T28, T32 and T40 by approximately 141, 28, 118 and 121 nm. Increased selectivity remains plausible. |
 
-[Area review](literature/classifier/README.md) · 3 searches · 24 distinct IDs · 5 retained abstracts · [0 open proposals](literature/agenda.md#classifier)
+[Area review](literature/classifier/README.md) · 5 searches · 36 distinct IDs · 17 retained abstracts · [1 open proposals](literature/agenda.md#classifier)
 
 ## Supervision and example selection
 
@@ -69,10 +71,10 @@ Which training pixels carry the most useful information when drawings may be inc
 | Thread | Decision | Evidence |
 | --- | --- | --- |
 | [Learning from difficult unmarked tissue](threads/example-selection.md) | Supported | Hard changed Dice by +0.279 pp against the parent (+0.75% relative) and +0.779 pp against permuted. Precision changed by +0.208 pp against the parent and +0.653 pp against permuted. |
-| [Second draw · Learning from difficult unmarked tissue](threads/example-selection-repeat.md) | Registered | Repeat the same intervention and controls with new training pixels in every fold. |
-| [Five regions · Learning from difficult unmarked tissue](threads/five-example-selection.md) | Registered | Compare both grids in all five folds against the archived overlap score, a fresh logistic fit and the matched active control. |
+| [Second draw · Learning from difficult unmarked tissue](threads/example-selection-repeat.md) | Supported | Hard changed Dice by +0.365 pp against the parent (+0.99% relative) and +1.083 pp against permuted. Precision changed by +0.306 pp against the parent and +1.054 pp against permuted. |
+| [Five regions · Learning from difficult unmarked tissue](threads/five-example-selection.md) | Discard | 43.54% Dice across all five studied regions. -0.042 pp against archived overlap (-0.10% relative). Precision +0.345 pp, recall -0.367 pp. Dice increased in 3 of five regions. |
 
-[Area review](literature/examples/README.md) · 2 searches · 16 distinct IDs · 5 retained abstracts · [0 open proposals](literature/agenda.md#examples)
+[Area review](literature/examples/README.md) · 3 searches · 24 distinct IDs · 8 retained abstracts · [1 open proposals](literature/agenda.md#examples)
 
 ## Image context and tiling
 
@@ -122,8 +124,9 @@ When does a better mask preserve the same course and the image evidence a reader
 | [Repeat-view stability](threads/repeats.md) | Inconclusive | Reach varied by pair. The original drawings do not independently mark the repeat images or supply true anatomical thickness. |
 | [Second draw · Recover long missed stretches](threads/course-weighting-repeat.md) | Supported | Course changed Dice by +0.161 pp against the parent (+0.41% relative) and +0.224 pp against permuted. Mean longest missed length changed by -23.0 nm against the parent and -6.9 nm against permutation. |
 | [Five regions · Recover long missed stretches](threads/five-course-weighting.md) | Supported | 44.20% Dice across all five studied regions. +0.618 pp against archived overlap (+1.42% relative). Precision +0.370 pp, recall +0.617 pp. Dice increased in 4 of five regions. |
+| [Match training precision · overlap-course](threads/match-five-course-weighting.md) | Registered | Aligned morphology gained mean Dice against archive, refit and permutations, but equal-area route preference declined in T01, T32 and T40 against both archive and refit. Retained evidence supports examining this discrepancy. No supplied abstract establishes precision matching as a calibration test. |
 
-[Area review](literature/morphology/README.md) · 12 searches · 118 distinct IDs · 30 retained abstracts · [1 open proposals](literature/agenda.md#morphology)
+[Area review](literature/morphology/README.md) · 14 searches · 130 distinct IDs · 38 retained abstracts · [2 open proposals](literature/agenda.md#morphology)
 
 ## Experiment design and execution
 

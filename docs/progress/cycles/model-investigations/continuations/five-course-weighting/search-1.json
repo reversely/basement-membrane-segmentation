@@ -1,0 +1,105 @@
+{
+  "server": "valency",
+  "started": "2026-12-17T06:05:53.091712+00:00",
+  "query": {
+    "id": "search-1",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Electron microscopy segmentation matched precision operating point comparison training threshold calibration regional distribution shift recall topology preservation limitations",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  "plan": "9eb962bdd5da1d104f73742b98c208c9ade63bdb87fccfbf80c7d9f6ef1c907e",
+  "response_digest": "614b9d17742527104787207ee2c08615a96a693ee970eab9c49be50ad8c02389",
+  "papers": [
+    {
+      "id": "10.64898/2026.11.27.769664v1",
+      "title": "Where Pretrained Models Fall Short: Domain-specific Deep Learning for Mitochondria and Cristae Segmentation in Volume EM",
+      "doi": "10.64898/2026.11.27.769664",
+      "source": "biorxiv",
+      "base_id": "10.64898/2026.11.27.769664",
+      "first_author": "Freckmann, L.",
+      "author_count": 12,
+      "first_available": {
+        "value": "2026-12-03",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "1503.05430v3",
+      "title": "What Properties are Desirable from an Electron Microscopy Segmentation Algorithm",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "1503.05430",
+      "first_author": "Toufiq Parag",
+      "author_count": 1,
+      "first_available": {
+        "value": "2015-03-18",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "30483069",
+      "title": "Analyzing Image Segmentation for Connectomics.",
+      "doi": "10.3389/fncir.2018.00102",
+      "source": "pubmed",
+      "base_id": "30483069",
+      "first_author": "Plaza, Stephen M",
+      "author_count": 2,
+      "first_available": {
+        "value": "2018-11-13",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "41550775",
+      "title": "A distribution-aware semi-supervised pipeline for cost-effective neuron segmentation.",
+      "doi": "10.1016/j.isci.2025.114507",
+      "source": "pubmed",
+      "base_id": "41550775",
+      "first_author": "Zhang, Yanchao",
+      "author_count": 6,
+      "first_available": {
+        "value": "2025-12-19",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "2602.19423v4",
+      "title": "Prefer-DAS: Learning from Local Preferences and Sparse Prompts for Domain Adaptive Segmentation of Electron Microscopy",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2602.19423",
+      "first_author": "Jiabao Chen",
+      "author_count": 3,
+      "first_available": {
+        "value": "2026-02-23",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2606.21605v1",
+      "title": "$\\mu$Match: Foundation Models for Semi-supervised Learning and Domain Adaptation in EM",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2606.21605",
+      "first_author": "Marei Freitag",
+      "author_count": 5,
+      "first_available": {
+        "value": "2026-06-19",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    }
+  ]
+}

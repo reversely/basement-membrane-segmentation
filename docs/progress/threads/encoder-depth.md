@@ -71,6 +71,18 @@ Block 6 reached 39.73% equal-region Dice, gaining 2.446 percentage points over b
 
 Skeleton-location weighting and intermediate features are promising complements. Weighting primarily improves recall (+0.00719), while intermediate features primarily improve precision (+0.09691). In the region where intermediate features lose the most recall (−0.17222), weighting independently recovers recall (+0.01218). Their combination could preserve spatial coverage while improving discrimination.
 
+### Result · Five regions · Which transformer block follows the drawing?
+
+2026-12-17 · 06:10 UTC · Measured result · [Full entry](../cycles/journal.md#model-investigations-result-five-encoder-depth)
+
+45.29% Dice across all five studied regions. +1.701 pp against archived overlap (+3.90% relative). Precision +4.159 pp, recall +1.754 pp. Dice increased in 4 of five regions.
+
+### Interpret · Five regions · Which transformer block follows the drawing?
+
+2026-12-17 · 06:11 UTC · Five-region interpretation · [Full entry](../cycles/journal.md#model-investigations-report-five-encoder-depth)
+
+Across five equally weighted regions, overlap-middle improved Dice from 0.43586 to 0.45286 (+0.01701, 4/5 wins). Precision rose 0.04159 and recall 0.01754. Route preference P rose 0.01431 and faint reach F rose 0.03229. Against the linear refit, Dice improved 0.01682. Against matched overlap-late, Dice improved 0.01578 and precision 0.02945, while recall fell 0.00227. P rose only 0.00189 and F fell 0.00483. Omission length decreased in seven of nine fields, but increased in T05 (+58 nm) and T38 (+37 nm).
+
 ## Related questions
 
 - [Frozen features and local context](encoder.md)

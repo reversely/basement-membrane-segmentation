@@ -1,0 +1,15 @@
+{
+  "query": {
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Positive-unlabeled risk estimation for thin structure semantic segmentation with incomplete spatial annotations, uncertain boundaries, class prior sensitivity and matched class weighting controls",
+      "limit": 8,
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ]
+    }
+  },
+  "decision": "260ea482829f9c4903b2f71b3dd95114770bf9966d66f32dc322bafb75258af8"
+}

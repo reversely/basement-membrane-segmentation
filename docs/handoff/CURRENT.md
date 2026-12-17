@@ -11,6 +11,23 @@ stretch grew in six images, by 206 nm on T46. The [review](../progress/cycles/mo
 asks whether the gain survives a training-only recall match. The score
 table recomputes both wins and losses across the nine studied images.
 
+All four individual five-region comparisons have released. [Block 6](../progress/threads/five-encoder-depth.md)
+reached **45.29% Dice**, with precision up 4.16 points and recall up 1.75
+against the archive. T40 lost 6.96 Dice points. [Difficult example selection](../progress/threads/five-example-selection.md)
+fell 0.042 points to 43.54%, despite positive comparisons on two development
+draws. The second draw gained 0.365 points over its parent and 1.083 over
+permutation. The region set, training cohorts and grid differ between
+development and fixed studies.
+
+Three positive fixed studies had recurring losses. The controller assigned
+three area reviews and two Valency searches per review. The resulting
+[precision](../progress/threads/match-five-course-weighting.md) and
+[recall](../progress/threads/match-five-nonlinear-head.md) comparisons,
+including the [encoder study](../progress/threads/match-five-encoder-depth.md),
+are registered. The [protocol](../progress/cycles/model-investigations/continuations.md)
+defines matching on training fields only. Threshold diagnostics never
+replace the main reported endpoint.
+
 **Scored investigations now run in the harness.** The [controller journal](../progress/cycles/journal.md)
 tracks each numeric release and bounded Codex decision. Four interventions
 with T28 excluded beat both controls on draw one. Their Dice gains over

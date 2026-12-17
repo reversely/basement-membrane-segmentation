@@ -1,0 +1,77 @@
+{
+  "trial": "example-selection-repeat",
+  "decision": "260ea482829f9c4903b2f71b3dd95114770bf9966d66f32dc322bafb75258af8",
+  "search": "ea269af34ca7e7a2219cf7bc8425a913ac549e2c15da34b54743bae4db48ad59",
+  "retained": [
+    "2107.08394v1",
+    "2411.09553v4",
+    "40779832"
+  ],
+  "review": {
+    "screening": [
+      {
+        "id": "2107.08394v1",
+        "status": "included",
+        "reason": "Directly relevant PU segmentation with sparse positives and iterative Bayesian class-prior estimation. Sequence tracking limits transfer to individual TEM fields."
+      },
+      {
+        "id": "2411.09553v4",
+        "status": "included",
+        "reason": "Directly addresses pixel-wise positive-only supervision and mixed unlabeled pixels through out-of-distribution detection. Multiclass surgical imaging differs from binary membrane segmentation."
+      },
+      {
+        "id": "2612.18657v1",
+        "status": "background",
+        "reason": "Separates omission and false-inclusion risks for sparse structures and weak boundaries. Requires labeled calibration information and studies semi-supervised 3D segmentation."
+      },
+      {
+        "id": "40779832",
+        "status": "included",
+        "reason": "Directly models incomplete annotation of confidently discernible regions through probabilistic PU segmentation, expectation-maximization and latent mask uncertainty."
+      },
+      {
+        "id": "41946232",
+        "status": "excluded",
+        "reason": "Duplicate OOD-SEG study represented by 2411.09553v4. No independent evidence."
+      },
+      {
+        "id": "34461559",
+        "status": "excluded",
+        "reason": "Duplicate point-supervised medical sequence study represented by 2107.08394v1. No independent evidence."
+      },
+      {
+        "id": "36251907",
+        "status": "background",
+        "reason": "Supports explicit estimation of risk on unlabeled images. The abstract does not establish a pixel-wise PU correction for selectively painted foreground."
+      },
+      {
+        "id": "2511.15406v1",
+        "status": "excluded",
+        "reason": "Post-hoc mask shrinkage targets false positives and cannot directly recover omitted membrane."
+      }
+    ],
+    "action": "propose",
+    "sources": [
+      "2107.08394v1",
+      "2411.09553v4",
+      "40779832"
+    ],
+    "finding": "Three distinct relevant studies support treating unmarked pixels as potentially positive. They offer complementary approaches to class-prior estimation, background discrimination and uncertainty over plausible masks. The local precision and Dice gains alongside reduced recall, faint reach and route preference justify testing whether hard supervision suppresses plausible membrane.",
+    "limitation": "None establishes that the observed disagreements are genuine missing membrane or validates nonnegative PU risk in lung TEM. Preferential painting of visible membrane may violate representative-positive assumptions. The two pixel draws share images and cannot establish independent generalization.",
+    "method": "Test nonnegative PU risk in the frozen segmentation classifier. Estimate positive loss from painted pixels and subtract the prior-scaled positive contribution from negative loss estimated over the full training pixel population, clipping the corrected negative risk at zero. Account for pixel sampling probabilities. Prespecify an audit-supported prior range and evaluate its endpoints and central estimate separately. Freeze representation, coordinates, fitting budget, threshold and evaluation procedure.",
+    "control": "Retain hard weighting and uniform W+E. Add conventional weighted binary loss matched to aggregate class contributions at each prior, without PU subtraction or clipping. Use identical splits, draws, initialization and optimization budgets.",
+    "prediction": "On each draw, PU correction improves equal-region recall, faint reach and route preference over hard weighting while retaining higher Dice than W+E. The joint benefit survives class matching. Examine region 2 route preference and field 8 Dice separately for persistent failures.",
+    "reject_if": "Reject if either draw fails any predicted improvement against hard weighting, fails to exceed W+E Dice, or fails to improve recall, faint reach and route preference while preserving Dice against the class-matched control. Treat gains confined to unsupported priors or substantial evidence of selective positive labeling that invalidates the estimator as insufficient evidence.",
+    "labels": "Keep existing painted positives. Blindly audit sampled unmarked training locations across regions and visibility levels, recording membrane, background and unresolved cases. Use sampling-adjusted estimates and uncertainty bounds for the prior. Keep evaluation labels untouched. Without independent adjudication, interpret apparent recovery as proxy evidence.",
+    "cost": "Requires a bounded expert training-label audit and additional classifier fits across priors and matched controls. Reuse frozen features and existing pixel draws."
+  },
+  "turn": "5b20386f013330319f2dec4a26d4a4c9cdaedfc44f3568b9a12ef563f1085daa",
+  "usage": {
+    "input_tokens": 12983,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 797,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T06:10:30.195991+00:00"
+}

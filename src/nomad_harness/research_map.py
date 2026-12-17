@@ -127,12 +127,83 @@ def literature_round(directory):
                 protocol=protocol, brief=brief,screened=len(papers)-counts['unscreened'])
 
 
+def score_rounds(area):
+    """Keep original source IDs and query provenance when joining score-driven area reviews."""
+    for path in sorted((DOCS/'cycles').glob('*/reviews/*.json')):
+        trial = path.stem
+        if read(DOCS/'experiments'/trial/'design.json')['area']!=area:
+            continue
+        root = path.parent.parent
+        source = root/'searches'/path.name
+        record,report,decision = read(source),read(path),read(root/'decisions'/path.name)
+        v = report['review']
+        status = {x['id']:x for x in v['screening']}
+        if (digest(decision)!=report['decision'] or record['decision']!=digest(decision)
+                or report['search']!=record['response_digest'] or record['server']!='valency'
+                or set(status)!={p['id'] for p in record['papers']} or len(status)!=len(v['screening'])
+                or set(v['sources'])-{i for i,r in status.items() if r['status']=='included'}):
+            raise ValueError('Invalid development literature receipt')
+        name = slug('research-'+trial)
+        query = dict(record['query'],id=name,status='recorded',ids=[p['id'] for p in record['papers']],
+                     started=record['started'],digest=record['response_digest'])
+        papers = {}
+        for p in record['papers']:
+            row = status[p['id']]
+            entry = papers[p['id']] = dict(p,url=source_link(p),queries=[name],query=name,status=row['status'],
+                        reason=row['reason'],receipt=source.relative_to(DOCS).as_posix())
+            if row['status']=='included':
+                entry.update(method='Screened for '+trial+'.',evidence='abstract or excerpt',
+                             finding=row['reason'],limits=v['limitation'])
+        brief = dict(round=name,area=area,thread=trial,created=record['started'],
+                     next_question=decision['decision']['next_experiment'])
+        yield dict(searches=[query],hits=len(record['papers']),records=len(papers),papers=list(papers.values()),
+                   counts=dict(Counter(p['status'] for p in papers.values())),question=brief['next_question'],
+                   conclusion=v['finding'],limitations=v['limitation'],proposals=[],brief=brief,
+                   protocol=decision['decision']['rationale']+' '+v['control'],screened=len(papers))
+    for review in sorted((DOCS/'cycles').glob('*/continuations/*/review.json')):
+        record = read(review)
+        s,v = record['screening'],record['findings']
+        if s['area']!=area:
+            continue
+        folder = review.parent
+        protocol = (folder.parent.parent/'continuations.md').read_text(encoding='utf-8')
+        proposal = read(folder/'proposal.json')
+        name = 'match-'+s['source']
+        status = {k['id']:k for k in v['screening']}
+        papers,searches = {},[]
+        for q in read(folder/'queries.json'):
+            path = folder/(q['id']+'.json')
+            row = read(path)
+            raw = slug(name+'-'+q['id'])
+            searches.append(dict(q,id=raw,status='recorded',ids=[p['id'] for p in row['papers']],
+                                 started=row['started'],digest=row['response_digest']))
+            for p in row['papers']:
+                k = p['id']
+                info = status[k]
+                entry = papers.setdefault(k,dict(p,url=source_link(p),queries=[],query=raw,
+                        status=info['status'],reason=info['reason'],receipt=path.relative_to(DOCS).as_posix()))
+                if entry['source']!=p['source']:
+                    raise ValueError('Ambiguous Valency ID')
+                entry['queries'].append(raw)
+                if entry['status']=='included':
+                    entry.update(method='Screened for the '+s['candidate']+' follow-up.',
+                                 evidence='abstract or excerpt',finding=info['reason'],limits=v['limits'])
+        rows = list(papers.values())
+        counts = Counter(p['status'] for p in rows)
+        brief = dict(round=name,area=area,thread=name,created=proposal['completed'],
+                     next_question=proposal['hypotheses']['discriminator'])
+        yield dict(searches=searches,hits=sum(len(q['ids']) for q in searches),records=len(rows),
+                   papers=rows,counts=dict(counts),question=brief['next_question'],conclusion=v['finding'],
+                   limitations=v['limits'],proposals=[],protocol=protocol,brief=brief,screened=len(rows))
+
+
 def literature(directory):
     """Count a repeated source once per area while preserving each screening decision."""
     base = literature_round(directory)
     if not base:
         return None
     extensions = [literature_round(p.parent) for p in (directory/'rounds').glob('*/registration.json')]
+    extensions.extend(score_rounds(directory.name))
     reviews = [base,*sorted(extensions,key=lambda r:r['brief']['created'])]
     priority = ['unscreened','duplicate','excluded','background','selected','included']
     records, searches, rounds, ideas = {}, [], [], []
@@ -167,7 +238,7 @@ def literature(directory):
     return dict(base,searches=searches,rounds=rounds,hits=sum(r['hits'] for r in rounds),records=len(records),
                 counts=dict(counts),screened=len(records)-counts['unscreened'],papers=ordered,proposals=ideas,
                 conclusion=latest['conclusion'],limitations=latest['limitations'],
-                protocol='\n\n'.join(r['protocol'] for r in rounds))
+                protocol='\n\n'.join(dict.fromkeys(r['protocol'] for r in rounds)))
 
 
 def attach_observation(topic, ideas):
@@ -392,6 +463,51 @@ def diagnostics(studies, topics):
           'Verification against existing predictions. The same fields do not add independent scientific evidence.')
 
 
+def append_investigator_proposals(areas,topics,cycles,index):
+    by_area = {a['id']:a for a in areas}
+    def include(area,entry):
+        name,stage = entry['id'],entry['stage']
+        if name in index['proposal_order']:
+            raise ValueError('Duplicate continuation proposal')
+        index['proposal_order'].append(name)
+        index['stages'][stage] = index['stages'].get(stage,0)+1
+        by_area[area]['literature']['completed' if stage=='withheld' else 'proposals'].append(entry)
+        for k in entry['threads']:
+            topics[k]['proposals'].append(name)
+    for cycle in cycles:
+        for item in cycle['reviews']:
+            v = item['review']
+            if v['action']!='propose':
+                continue
+            trial = item['trial']
+            entry = dict(id=slug('method-'+trial),stage='future-protocol',stage_label=STAGES['future-protocol'],
+                         title='Development proposal · '+trial,sources=v['sources'],threads=[trial],depends_on=[],
+                         reason=v['method'],requires=v['labels'],prediction=v['prediction'],control=v['control'],
+                         measure=v['method'],reject=v['reject_if'],cost=v['labels']+' '+v['cost'])
+            include(topics[trial]['area'],entry)
+        for item in cycle['continuations']:
+            if not item.get('review'):
+                continue
+            s = item['screening']
+            v = item['review']['findings']
+            method = v['method']
+            if method['action']!='propose':
+                continue
+            decision = item.get('report',{}).get('review',{}).get('method')
+            stage = 'withheld' if decision=='discard' else 'deferred' if decision=='defer' else 'future-protocol'
+            name = slug('method-'+s['source'])
+            thread = 'match-'+s['source']
+            entry = dict(id=name,stage=stage,stage_label=STAGES.get(stage,'Withheld'),
+                         title='Training proposal · '+s['candidate'],sources=method['sources'],
+                         threads=[thread,s['source']],depends_on=[],reason=method['change'],
+                         requires=method['change']+' A new protocol and data-availability check are required.',
+                         prediction=method['prediction'],control=method['control'],measure=method['change'],
+                         reject=method['reject_if'],cost=method['labels']+' '+method['cost'])
+            if decision:
+                entry['outcome'] = topics[thread]['next']
+            include(s['area'],entry)
+
+
 def research():
     paths = [DOCS/'research-areas.json', DOCS/'research-journal.md']
     paths.extend(sorted((DOCS/'literature').glob('**/*.json')))
@@ -418,6 +534,7 @@ def _research(version):
     entries = journal((DOCS/'research-journal.md').read_text(encoding='utf-8'),topics)
     from .cycle_records import attach
     cycles,timeline = attach(config['areas'],topics)
+    append_investigator_proposals(config['areas'],topics,cycles,review)
     manual_results = {run for entry in entries if entry['stage']=='Result' for run in entry['runs']}
     entries.extend(event for event in timeline if event['stage']!='Measured result'
                    or not manual_results.intersection(event['runs']))

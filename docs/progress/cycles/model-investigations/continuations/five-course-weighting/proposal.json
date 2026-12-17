@@ -1,0 +1,110 @@
+{
+  "policy": "09331d91520c9577ace98a1a023425db945662db4610061c09780d3621b62a4b",
+  "screening": {
+    "source": "five-course-weighting",
+    "area": "morphology",
+    "registration": "269dfef80ceacb39c979ded304622eea8935bdcda60c18ce2cef1d77b21b999e",
+    "outcome": "2359f3dbabb4e6e21b0b5abb343f4af2316d7a2f4ce224b4c8f90dbfaf59691b",
+    "report": "20aae9dda847016d72e62443efbc0d984a0cbb083aadebea38d048dfcbc9e537",
+    "candidate": "overlap-course",
+    "control": "overlap-permuted",
+    "changes": {
+      "overlap-archive": {
+        "delta": {
+          "dice": 0.006179561588908311,
+          "precision": 0.0036983100152288007,
+          "recall": 0.006165147986550545
+        },
+        "relative": 0.014177976557639704,
+        "wins": 4
+      },
+      "overlap-linear": {
+        "delta": {
+          "dice": 0.005992234658433071,
+          "precision": 0.0030388143650212363,
+          "recall": 0.006480656837989152
+        },
+        "relative": 0.013742279762285618,
+        "wins": 4
+      },
+      "overlap-permuted": {
+        "delta": {
+          "dice": 0.009697574919488972,
+          "precision": 0.0034322615017484126,
+          "recall": 0.011798510267294504
+        },
+        "relative": 0.022430521061253674,
+        "wins": 5
+      }
+    },
+    "recurring": {
+      "overlap-archive/recall": {
+        "T32": -0.006684042918847888,
+        "T40": -0.008428408214076782
+      },
+      "overlap-archive/R": {
+        "T32": -0.010064125061035156,
+        "T40": -0.0030930787324905396
+      },
+      "overlap-archive/F": {
+        "T01": -0.002713547638611554,
+        "T40": -0.017264399937897884
+      },
+      "overlap-archive/P": {
+        "T01": -0.02209595959595963,
+        "T32": -0.0357142857142857,
+        "T40": -0.026315789473684237
+      },
+      "overlap-archive/omission_nm": {
+        "T24": 2.6045027499848175,
+        "T40": 4.215655097012132
+      },
+      "overlap-linear/recall": {
+        "T32": -0.007384767645217949,
+        "T40": -0.009947407750115628
+      },
+      "overlap-linear/R": {
+        "T32": -0.01335519552230835,
+        "T40": -0.004939809441566467
+      },
+      "overlap-linear/P": {
+        "T01": -0.02209595959595963,
+        "T32": -0.0357142857142857,
+        "T40": -0.026315789473684237
+      },
+      "overlap-permuted/R": {
+        "T32": -0.0006683766841888428,
+        "T40": -0.002856224775314331
+      },
+      "overlap-permuted/P": {
+        "T01": -0.02209595959595963,
+        "T32": -0.010714285714285676
+      }
+    },
+    "eligible": true,
+    "reason": "The gain survived every control and a regional trade-off recurred."
+  },
+  "prior": "20aae9dda847016d72e62443efbc0d984a0cbb083aadebea38d048dfcbc9e537",
+  "hypotheses": {
+    "evidence": "overlap-archive/P",
+    "match": "precision",
+    "rationale": "Route preference declined in three regions despite the aggregate Dice gain. The same three losses recurred against the linear refit. The prior investigation explicitly identified matched precision as the next test of morphology-specific recovery.",
+    "alternative": "The overlap gain may reflect a changed operating point or preferential recovery of easier structures while ambiguous routes remain poorly resolved.",
+    "discriminator": "Match each arm to the fresh unweighted logistic arm's precision using training regions only. Freeze thresholds before validation and report achieved validation precision, which may differ. Compare aligned morphology with repeated matched permutations and the linear refit, retaining the archive reference and equal regional weights. A sustained Dice and recall advantage accompanied by preserved route preference and faint reach and shorter omissions supports morphology-specific recovery. Persistent route losses weaken that explanation even if Dice improves. Validation precision divergence limits attribution to morphology.",
+    "queries": [
+      "Electron microscopy segmentation matched precision operating point comparison training threshold calibration regional distribution shift recall topology preservation limitations",
+      "Trainable connectivity aware segmentation with differentiable path consistency loss and hard negative mining for ambiguous faint membrane trajectories in electron microscopy"
+    ]
+  },
+  "packet": "4f39888b4d74aaf55151425a40abd19f1f2d562e20cd17d5060b36f8bb9b3321",
+  "response_digest": "4a4e92a047614f96e9d4325118163ec66ee274708b8db23f918de7a8151d8c13",
+  "turn": "f6e922c5b28bfcf9a10a337dbde54d4304b88831019ca84ffad48b17f8bd22a1",
+  "usage": {
+    "input_tokens": 11177,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 234,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T06:05:49.155877+00:00"
+}

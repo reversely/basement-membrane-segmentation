@@ -1,0 +1,105 @@
+{
+  "server": "valency",
+  "started": "2026-12-17T06:11:16.337062+00:00",
+  "query": {
+    "id": "search-1",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Electron microscopy segmentation encoder feature depth comparison at matched recall using training calibrated thresholds precision Dice regional generalization and operating point limitations",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  "plan": "15dc93ddd6156229971d413f6c35f81e0ce01c7e01ef120cf543b9ac77d74d37",
+  "response_digest": "c93645ee71be7de614b3171dbbb215d3c31561c5e50e7cfe56abda63ff6403e3",
+  "papers": [
+    {
+      "id": "34855126",
+      "title": "Stable Deep Neural Network Architectures for Mitochondria Segmentation on Electron Microscopy Volumes.",
+      "doi": "10.1007/s12021-021-09556-1",
+      "source": "pubmed",
+      "base_id": "34855126",
+      "first_author": "Franco-Barranco, Daniel",
+      "author_count": 3,
+      "first_available": {
+        "value": "2021-12-02",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "10.1101/2020.02.03.933127v1",
+      "title": "EM-net: Deep learning for electron microscopy image segmentation",
+      "doi": "10.1101/2020.02.03.933127",
+      "source": "biorxiv",
+      "base_id": "10.1101/2020.02.03.933127",
+      "first_author": "Khadangi, A.",
+      "author_count": 3,
+      "first_available": {
+        "value": "2020-02-04",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2611.32290v1",
+      "title": "$\\epsilon$-Seg++: Ensembling Across Hierarchy and Training Time for Label-Efficient EM Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2611.32290",
+      "first_author": "Edoardo Giacomello",
+      "author_count": 4,
+      "first_available": {
+        "value": "2026-11-24",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "38162122",
+      "title": "Efficient semi-supervised semantic segmentation of electron microscopy cancer images with sparse annotations.",
+      "doi": "10.3389/fbinf.2023.1308707",
+      "source": "pubmed",
+      "base_id": "38162122",
+      "first_author": "Pagano, Lucas",
+      "author_count": 6,
+      "first_available": {
+        "value": "2023-12-15",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "10.1101/2020.07.15.203836v1",
+      "title": "EM-stellar: benchmarking deep learning for electron microscopy image segmentation",
+      "doi": "10.1101/2020.07.15.203836",
+      "source": "biorxiv",
+      "base_id": "10.1101/2020.07.15.203836",
+      "first_author": "Khadangi, A.",
+      "author_count": 3,
+      "first_available": {
+        "value": "2020-07-15",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "37961180",
+      "title": "Efficient semi-supervised semantic segmentation of electron microscopy cancer images with sparse annotations.",
+      "doi": "10.1101/2023.10.30.563998",
+      "source": "pubmed",
+      "base_id": "37961180",
+      "first_author": "Pagano, Lucas",
+      "author_count": 6,
+      "first_available": {
+        "value": "2023-11-01",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    }
+  ]
+}

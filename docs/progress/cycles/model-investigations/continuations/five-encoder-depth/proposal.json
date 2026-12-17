@@ -1,0 +1,113 @@
+{
+  "policy": "09331d91520c9577ace98a1a023425db945662db4610061c09780d3621b62a4b",
+  "screening": {
+    "source": "five-encoder-depth",
+    "area": "representation",
+    "registration": "de43bdfafa0668cc2e651d8cff3b8408cefd00f2d3b021f7cd8f9bb7dccf5755",
+    "outcome": "0a037e8ac5e042ff867da2dc7f6edaf1c72097650e9c7b0104c47396db70770d",
+    "report": "7dab25fbfa5a09cf1f8ee7410c664c5c9c46e1ebb8818eefff9f1ad992ae0284",
+    "candidate": "overlap-middle",
+    "control": "overlap-late",
+    "changes": {
+      "overlap-archive": {
+        "delta": {
+          "dice": 0.01700512697423512,
+          "precision": 0.041590621191015364,
+          "recall": 0.017541571632128772
+        },
+        "relative": 0.03901543631074722,
+        "wins": 4
+      },
+      "overlap-linear": {
+        "delta": {
+          "dice": 0.01681780004375988,
+          "precision": 0.0409311255408078,
+          "recall": 0.017857080483567378
+        },
+        "relative": 0.038569069197293845,
+        "wins": 4
+      },
+      "overlap-late": {
+        "delta": {
+          "dice": 0.01578444472964574,
+          "precision": 0.029452121593540437,
+          "recall": -0.0022662017953937186
+        },
+        "relative": 0.036113642109847494,
+        "wins": 4
+      }
+    },
+    "recurring": {
+      "overlap-archive/precision": {
+        "T01": -0.008267823724272427,
+        "T24": -0.00225473438085122
+      },
+      "overlap-archive/recall": {
+        "T32": -0.0604276056032923,
+        "T40": -0.16997130387639187
+      },
+      "overlap-archive/F": {
+        "T24": -0.12211221122112204,
+        "T40": -0.012893960565129647
+      },
+      "overlap-linear/precision": {
+        "T01": -0.007690065675733705,
+        "T24": -0.006072352704823314
+      },
+      "overlap-linear/recall": {
+        "T32": -0.06112833032966236,
+        "T40": -0.1714903034124307
+      },
+      "overlap-linear/F": {
+        "T24": -0.1188118811881188,
+        "T40": -0.014368886818816984
+      },
+      "overlap-late/precision": {
+        "T01": -0.01446130777713292,
+        "T28": -0.007900797970845197
+      },
+      "overlap-late/recall": {
+        "T28": -0.11829771055851912,
+        "T32": -0.10993293831465889,
+        "T40": -0.00952862995113865
+      },
+      "overlap-late/R": {
+        "T28": -0.02562659978866577,
+        "T32": -0.014243721961975098
+      },
+      "overlap-late/F": {
+        "T28": -0.09174311926605505,
+        "T40": -0.053959012575687
+      },
+      "overlap-late/P": {
+        "T28": -0.032258064516129004,
+        "T32": -0.12142857142857139
+      }
+    },
+    "eligible": true,
+    "reason": "The gain survived every control and a regional trade-off recurred."
+  },
+  "prior": "7dab25fbfa5a09cf1f8ee7410c664c5c9c46e1ebb8818eefff9f1ad992ae0284",
+  "hypotheses": {
+    "evidence": "overlap-late/recall",
+    "match": "recall",
+    "rationale": "Middle representation improved mean Dice by 0.01578 and precision by 0.02945 against late, yet recall declined in three regions. The small mean recall loss conceals substantial regional losses. The prior investigation explicitly identified matched recall as the unresolved comparison.",
+    "alternative": "A more conservative operating point could explain the apparent precision advantage through reduced positive coverage.",
+    "discriminator": "Within each fold, set the recall target using the fresh unweighted logistic arm on training regions only. Calibrate both representations to that target on training regions and freeze thresholds before validation. Hold all other procedures fixed. Compare equally weighted paired validation Dice and precision, reporting achieved recall, route preference, faint reach and omission length separately. Reject the proposed advantage if mean Dice or precision fails to improve. Increased mean omission length defeats the omission-safe interpretation. Validation recall may differ, limiting causal attribution. Report regional harms even when averages improve.",
+    "queries": [
+      "Electron microscopy segmentation encoder feature depth comparison at matched recall using training calibrated thresholds precision Dice regional generalization and operating point limitations",
+      "Trainable topology aware segmentation with adaptive hard positive mining and multiscale feature fusion for recovering faint discontinuous membranes in transmission electron microscopy"
+    ]
+  },
+  "packet": "e6cf77ec743b8bcc6e164e2354c2f4d20dff3efa1c02ede4beed7e246b747285",
+  "response_digest": "db39e3c8446af387ae206df00e839a1e85786f775221eafdb170153e56d48110",
+  "turn": "09c4d381b74dd1c4b6fc41faffe278d5a8523c34190f420196f7838a80c1bb78",
+  "usage": {
+    "input_tokens": 11195,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 262,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T06:11:13.098706+00:00"
+}

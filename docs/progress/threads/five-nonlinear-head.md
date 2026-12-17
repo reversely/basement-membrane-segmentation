@@ -44,6 +44,10 @@ Does tanh retain its Dice and route-preference advantage over identity at matche
 
 [Screened literature and proposals](../literature/classifier/README.md) · [Screening decisions](../literature/classifier/screening.json)
 
+**Future protocol** · [Training proposal · overlap-tanh](../literature/agenda.md#method-five-nonlinear-head)
+
+In a separate prospective training experiment, add one skeleton recall penalty to the existing tanh objective. For each training drawing skeleton S and predicted foreground probabilities p, add 1 − mean(p over S), with unit weight fixed beforehand. Skip empty skeletons. A new protocol and data-availability check are required.
+
 ## Worklog
 
 ### Test all regions · Does nonlinear feature mixing help?
@@ -64,7 +68,20 @@ Tanh raised equal-region Dice from 37.28% to 40.48% against W+E (+3.201 percenta
 
 Across five equally weighted regions, overlap-tanh improved Dice from 0.43586 to 0.45791 (+0.02205), winning four regions. Precision rose 0.05543 and recall fell 0.00505. Route preference P rose 0.01441 and faint reach F rose 0.01462. Against the linear refit, Dice improved 0.02187. Against matched identity, the gain narrowed to 0.00578, with precision +0.03544, recall −0.01267, P +0.01625 and F +0.00205. Omission length increased in six of nine fields, averaging approximately +17.1 nm with equal region weights.
 
+### Match training recall · overlap-tanh
+
+2026-12-17 · 06:06 UTC · Follow-up question · [Full entry](../cycles/journal.md#question-five-nonlinear-head)
+
+overlap-identity/omission_nm · T24 +140.7 nm, T28 +28.4 nm, T32 +118.0 nm, T40 +120.6 nm
+
+### Research · Match training recall · overlap-tanh
+
+2026-12-17 · 06:07 UTC · Valency review · [Full entry](../cycles/journal.md#screen-five-nonlinear-head)
+
+Tanh gained 0.00578 mean Dice against identity, winning three regions, with precision up 0.03544 and recall down 0.01267. Omissions increased in T24, T28, T32 and T40 by approximately 141, 28, 118 and 121 nm. Increased selectivity remains plausible.
+
 ## Related questions
 
 - [Does nonlinear feature mixing help?](nonlinear-head.md)
 - [Controlled combinations](interactions.md)
+- [Match training recall · overlap-tanh](match-five-nonlinear-head.md)

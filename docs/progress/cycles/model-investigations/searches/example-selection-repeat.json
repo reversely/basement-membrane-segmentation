@@ -1,0 +1,132 @@
+{
+  "server": "valency",
+  "query": {
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Positive-unlabeled risk estimation for thin structure semantic segmentation with incomplete spatial annotations, uncertain boundaries, class prior sensitivity and matched class weighting controls",
+      "limit": 8,
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ]
+    }
+  },
+  "decision": "260ea482829f9c4903b2f71b3dd95114770bf9966d66f32dc322bafb75258af8",
+  "started": "2026-12-17T06:10:02.375530+00:00",
+  "response_digest": "ea269af34ca7e7a2219cf7bc8425a913ac549e2c15da34b54743bae4db48ad59",
+  "papers": [
+    {
+      "id": "2107.08394v1",
+      "title": "A Positive/Unlabeled Approach for the Segmentation of Medical Sequences using Point-Wise Supervision",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2107.08394",
+      "first_author": "Laurent Lejeune",
+      "author_count": 2,
+      "first_available": {
+        "value": "2021-07-18",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2411.09553v4",
+      "title": "OOD-SEG: Exploiting out-of-distribution detection techniques for learning image segmentation from sparse multi-class positive-only annotations",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2411.09553",
+      "first_author": "Junwen Wang",
+      "author_count": 5,
+      "first_available": {
+        "value": "2024-11-14",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2612.18657v1",
+      "title": "Risk-Budgeted Action Posterior Matching for Semi-Supervised 3D Medical Image Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2612.18657",
+      "first_author": "Dechen Hao",
+      "author_count": 4,
+      "first_available": {
+        "value": "2026-12-11",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "40779832",
+      "title": "Learning from certain regions of interest in medical images via probabilistic positive-unlabeled networks.",
+      "doi": "10.1016/j.media.2025.103745",
+      "source": "pubmed",
+      "base_id": "40779832",
+      "first_author": "Yi, Le",
+      "author_count": 4,
+      "first_available": {
+        "value": "2025-08-05",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "41946232",
+      "title": "OOD-SEG: Exploiting out-of-distribution detection techniques for learning image segmentation from sparse multi-class positive-only annotations.",
+      "doi": "10.1016/j.media.2026.104046",
+      "source": "pubmed",
+      "base_id": "41946232",
+      "first_author": "Wang, Junwen",
+      "author_count": 5,
+      "first_available": {
+        "value": "2026-03-28",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "34461559",
+      "title": "A positive/unlabeled approach for the segmentation of medical sequences using point-wise supervision.",
+      "doi": "10.1016/j.media.2021.102185",
+      "source": "pubmed",
+      "base_id": "34461559",
+      "first_author": "Lejeune, Laurent",
+      "author_count": 2,
+      "first_available": {
+        "value": "2021-07-31",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "36251907",
+      "title": "Minimizing Estimated Risks on Unlabeled Data: A New Formulation for Semi-Supervised Medical Image Segmentation.",
+      "doi": "10.1109/TPAMI.2022.3215186",
+      "source": "pubmed",
+      "base_id": "36251907",
+      "first_author": "Wu, Fuping",
+      "author_count": 2,
+      "first_available": {
+        "value": "2023-04-03",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "2511.15406v1",
+      "title": "Controlling False Positives in Image Segmentation via Conformal Prediction",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2511.15406",
+      "first_author": "Luca Mossina",
+      "author_count": 2,
+      "first_available": {
+        "value": "2025-11-19",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    }
+  ]
+}

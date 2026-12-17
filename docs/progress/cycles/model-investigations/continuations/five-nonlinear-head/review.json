@@ -1,0 +1,199 @@
+{
+  "policy": "09331d91520c9577ace98a1a023425db945662db4610061c09780d3621b62a4b",
+  "screening": {
+    "source": "five-nonlinear-head",
+    "area": "classifier",
+    "registration": "74ae5045348e73295e443c48a9a1f6ae91c6b1524076052ea0396e49b63b67f3",
+    "outcome": "07ed66b712840cf4bc865b460c429ff0455ca3484cbcd9d1ffc0adc91c45b1ae",
+    "report": "3f936f8d829a49d17c5f08251391008fd7351742667da076e8de1b71e3bcab35",
+    "candidate": "overlap-tanh",
+    "control": "overlap-identity",
+    "changes": {
+      "overlap-archive": {
+        "delta": {
+          "dice": 0.02205333955528299,
+          "precision": 0.0554285712776173,
+          "recall": -0.005053087317365645
+        },
+        "relative": 0.050597720685183374,
+        "wins": 4
+      },
+      "overlap-linear": {
+        "delta": {
+          "dice": 0.02186601262480775,
+          "precision": 0.054769075627409736,
+          "recall": -0.004737578465927039
+        },
+        "relative": 0.050146377754564306,
+        "wins": 4
+      },
+      "overlap-identity": {
+        "delta": {
+          "dice": 0.005784479983673929,
+          "precision": 0.03544339344460046,
+          "recall": -0.012673633122504135
+        },
+        "relative": 0.01279397704790862,
+        "wins": 3
+      }
+    },
+    "recurring": {
+      "overlap-archive/recall": {
+        "T01": -0.005023465259526534,
+        "T32": -0.03728073803512935,
+        "T40": -0.07018510183394591
+      },
+      "overlap-archive/omission_nm": {
+        "T24": 110.14156132873131,
+        "T32": 132.15883123532888,
+        "T40": 151.40282475926165
+      },
+      "overlap-linear/recall": {
+        "T01": -0.005300439690233101,
+        "T32": -0.03798146276149941,
+        "T40": -0.07170410136998476
+      },
+      "overlap-linear/F": {
+        "T24": -0.03960396039603964,
+        "T32": -0.0015861779665460873
+      },
+      "overlap-linear/omission_nm": {
+        "T24": 106.06510191410894,
+        "T32": 130.49267465259527,
+        "T40": 151.74052971446167
+      },
+      "overlap-identity/dice": {
+        "T28": -0.008334275727165719,
+        "T40": -0.017131077040709014
+      },
+      "overlap-identity/recall": {
+        "T28": -0.02087466882106237,
+        "T32": -0.030342339473966,
+        "T40": -0.06077398489406627
+      },
+      "overlap-identity/F": {
+        "T24": -0.0363036303630363,
+        "T28": -0.003058103975535187,
+        "T32": -0.02092181846783081
+      },
+      "overlap-identity/omission_nm": {
+        "T24": 140.7378496054007,
+        "T28": 28.353936443854764,
+        "T32": 117.98838981405021,
+        "T40": 120.5923358988843
+      }
+    },
+    "eligible": true,
+    "reason": "The gain survived every control and a regional trade-off recurred."
+  },
+  "proposal": "67da5efe71d1f156ef6ea082d6ba20e5a39d5484e64ab159bb6c92cc7430d1bc",
+  "packet": "9bf425a5b863ecfc7503d51aba0ed55a71cee2e58489addef7a73905c465b4ee",
+  "searches": [
+    "34f6104807841262aeb06dda1cb554e588d7ab4f283724cb93bc5bbe642a9845",
+    "0e0c5e2fc3c5a81c550cbfbe10e7d72f75820d06656364f2d3d0d520041c6a62"
+  ],
+  "findings": {
+    "screening": [
+      {
+        "id": "1503.05430v3",
+        "status": "included",
+        "reason": "EM classifier training prioritizes false merges over splits. Demonstrates error tradeoffs, indirectly relevant to selectivity."
+      },
+      {
+        "id": "10.64898/2026.11.27.769664v1",
+        "status": "included",
+        "reason": "Rare-condition EM exposes pretrained failures and morphometric bias despite strong aggregate scores. Indirect transfer warning."
+      },
+      {
+        "id": "30092759",
+        "status": "included",
+        "reason": "Multiscale joint EM classification improves discrimination. Supports a competing feature explanation, without matched recall."
+      },
+      {
+        "id": "41550775",
+        "status": "included",
+        "reason": "EM distribution mismatch motivates checking achieved recall. Semi-supervised intervention requires additional data."
+      },
+      {
+        "id": "23285599",
+        "status": "included",
+        "reason": "Spatial context distinguishes locally similar EM structures. Indirect evidence for genuine ranking improvements."
+      },
+      {
+        "id": "10.1101/2022.06.01.494316v1",
+        "status": "included",
+        "reason": "Improved within-ROI segmentation transferred poorly beyond it. Relevant negative evidence for training-rate transfer."
+      },
+      {
+        "id": "2404.18539v2",
+        "status": "included",
+        "reason": "Foreground and background skeleton supervision targets membrane topology errors directly."
+      },
+      {
+        "id": "2404.03010v2",
+        "status": "included",
+        "reason": "Skeleton recall provides an efficient trainable connectivity objective. Tubular applications are indirect."
+      },
+      {
+        "id": "2610.22210v1",
+        "status": "included",
+        "reason": "Prediction-adaptive bottleneck supervision addresses alternative reconnection routes and limitations of fixed centerlines."
+      },
+      {
+        "id": "2506.11134v1",
+        "status": "included",
+        "reason": "Contextual critical-pixel supervision targets missed connections across segmentation datasets."
+      },
+      {
+        "id": "2509.03154v1",
+        "status": "included",
+        "reason": "Connectivity losses reduce discontinuities under missing signal. Fluorescence axons provide indirect evidence for faint omissions."
+      },
+      {
+        "id": "2501.01022v3",
+        "status": "included",
+        "reason": "Supervoxel topology loss offers distinct connectivity supervision with EM benchmark coverage. Instance segmentation differs from this task."
+      }
+    ],
+    "evidence": "overlap-identity/omission_nm",
+    "match": "recall",
+    "action": "measure",
+    "sources": [
+      "1503.05430v3",
+      "23285599",
+      "10.64898/2026.11.27.769664v1",
+      "41550775",
+      "10.1101/2022.06.01.494316v1"
+    ],
+    "finding": "Tanh gained 0.00578 mean Dice against identity, winning three regions, with precision up 0.03544 and recall down 0.01267. Omissions increased in T24, T28, T32 and T40 by approximately 141, 28, 118 and 121 nm. Increased selectivity remains plausible.",
+    "limits": "Training recall matching tests whether an operating-point difference explains the advantage. It cannot uniquely separate calibration from ranking because validation recall can drift and one matched point cannot establish global ranking or probability calibration. Equal-area R, F and P are invariant to threshold changes alone. All twelve supplied records describe distinct studies with substantive abstracts. No duplicate was apparent. None establishes the result in these five reused regions.",
+    "prediction": "A nonlinear discrimination benefit predicts positive mean Dice gains against both comparators and better route preference at comparable achieved recall, without worse faint reach or longer mean omissions. Disappearing gains favor selectivity. Persistent gaps suggest a separate continuity cost.",
+    "control": "Use each fold’s existing fresh unweighted logistic refit training recall as the common target. Select thresholds separately on frozen tanh and identity training scores by nearest attainable recall with a predetermined tie rule. Freeze thresholds. Report achieved validation recall and paired Dice, route preference, faint reach and omission length with equal regional weights. Inspect both Dice reversals individually. Preserve equal-area diagnostics. No refitting or validation tuning.",
+    "reject_if": "Reject the Dice benefit if either mean validation Dice difference against identity or refit is zero or negative. Reject the broader continuity-preserving interpretation if route preference fails to improve, faint reach declines or mean omissions increase. Recall mismatch weakens attribution.",
+    "method": {
+      "action": "propose",
+      "sources": [
+        "2404.03010v2",
+        "2404.18539v2",
+        "2610.22210v1",
+        "2509.03154v1"
+      ],
+      "change": "In a separate prospective training experiment, add one skeleton recall penalty to the existing tanh objective. For each training drawing skeleton S and predicted foreground probabilities p, add 1 − mean(p over S), with unit weight fixed beforehand. Skip empty skeletons.",
+      "control": "Train paired tanh models with identical clean inputs, folds, initialization, sampling, optimizer, updates and decision protocol. Set the penalty weight to zero for the active control. Retain the fresh logistic comparator.",
+      "prediction": "Direct supervision of drawn centerlines should shorten mean omissions and improve faint reach and route preference. Fixed skeletons may penalize valid displaced routes or encourage excess foreground.",
+      "reject_if": "Reject if mean omission length fails to decrease against the active control, faint reach or route preference worsens, or mean validation Dice gain is not strictly positive against both active control and refit.",
+      "labels": "Derive binary skeletons exclusively from existing training drawings. Use no validation-derived targets, additional annotations or corrupted images.",
+      "cost": "One paired training comparison, cached training-mask skeletonization and a masked probability reduction per update. No additional inference head or inference computation."
+    }
+  },
+  "response_digest": "9b380440184503b7498f6d2c339ef0034ca4e39370705017e56b4ebf9bdc86aa",
+  "turn": "7a6ff435c527c8addea6becc019aa9abefe3fb5790b1de0752647dbadc1be067",
+  "usage": {
+    "input_tokens": 13335,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1114,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T06:07:22.841074+00:00"
+}

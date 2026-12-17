@@ -1,0 +1,28 @@
+{
+  "proposal": "match-five-course-weighting",
+  "area": "morphology",
+  "cycle": "model-investigations",
+  "operator": "match-rate",
+  "study": "overlap01",
+  "source_trial": "five-course-weighting",
+  "search": "all",
+  "seed_offset": 0,
+  "arms": [
+    "linear",
+    "permuted",
+    "course"
+  ],
+  "primary": "course",
+  "control": "permuted",
+  "parent": "W+E",
+  "match": "precision",
+  "review": "72eef6d423efec20f6048a8dbe384910db5d870f43d8ce09ce5f1e45c4c6563a",
+  "policy": "09331d91520c9577ace98a1a023425db945662db4610061c09780d3621b62a4b",
+  "limits": {
+    "max_fits": 0,
+    "max_cpu_hours": 18,
+    "max_seconds": 18000,
+    "max_gb": 12,
+    "max_attempts": 2
+  }
+}

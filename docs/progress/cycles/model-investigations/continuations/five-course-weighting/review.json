@@ -1,0 +1,195 @@
+{
+  "policy": "09331d91520c9577ace98a1a023425db945662db4610061c09780d3621b62a4b",
+  "screening": {
+    "source": "five-course-weighting",
+    "area": "morphology",
+    "registration": "269dfef80ceacb39c979ded304622eea8935bdcda60c18ce2cef1d77b21b999e",
+    "outcome": "2359f3dbabb4e6e21b0b5abb343f4af2316d7a2f4ce224b4c8f90dbfaf59691b",
+    "report": "20aae9dda847016d72e62443efbc0d984a0cbb083aadebea38d048dfcbc9e537",
+    "candidate": "overlap-course",
+    "control": "overlap-permuted",
+    "changes": {
+      "overlap-archive": {
+        "delta": {
+          "dice": 0.006179561588908311,
+          "precision": 0.0036983100152288007,
+          "recall": 0.006165147986550545
+        },
+        "relative": 0.014177976557639704,
+        "wins": 4
+      },
+      "overlap-linear": {
+        "delta": {
+          "dice": 0.005992234658433071,
+          "precision": 0.0030388143650212363,
+          "recall": 0.006480656837989152
+        },
+        "relative": 0.013742279762285618,
+        "wins": 4
+      },
+      "overlap-permuted": {
+        "delta": {
+          "dice": 0.009697574919488972,
+          "precision": 0.0034322615017484126,
+          "recall": 0.011798510267294504
+        },
+        "relative": 0.022430521061253674,
+        "wins": 5
+      }
+    },
+    "recurring": {
+      "overlap-archive/recall": {
+        "T32": -0.006684042918847888,
+        "T40": -0.008428408214076782
+      },
+      "overlap-archive/R": {
+        "T32": -0.010064125061035156,
+        "T40": -0.0030930787324905396
+      },
+      "overlap-archive/F": {
+        "T01": -0.002713547638611554,
+        "T40": -0.017264399937897884
+      },
+      "overlap-archive/P": {
+        "T01": -0.02209595959595963,
+        "T32": -0.0357142857142857,
+        "T40": -0.026315789473684237
+      },
+      "overlap-archive/omission_nm": {
+        "T24": 2.6045027499848175,
+        "T40": 4.215655097012132
+      },
+      "overlap-linear/recall": {
+        "T32": -0.007384767645217949,
+        "T40": -0.009947407750115628
+      },
+      "overlap-linear/R": {
+        "T32": -0.01335519552230835,
+        "T40": -0.004939809441566467
+      },
+      "overlap-linear/P": {
+        "T01": -0.02209595959595963,
+        "T32": -0.0357142857142857,
+        "T40": -0.026315789473684237
+      },
+      "overlap-permuted/R": {
+        "T32": -0.0006683766841888428,
+        "T40": -0.002856224775314331
+      },
+      "overlap-permuted/P": {
+        "T01": -0.02209595959595963,
+        "T32": -0.010714285714285676
+      }
+    },
+    "eligible": true,
+    "reason": "The gain survived every control and a regional trade-off recurred."
+  },
+  "proposal": "9eb962bdd5da1d104f73742b98c208c9ade63bdb87fccfbf80c7d9f6ef1c907e",
+  "packet": "66da1da9f6319d6d988630d665085f072a04de54b8cd507b3bd8eb954b2566cc",
+  "searches": [
+    "92821f3f0c01c7c339ef62e4f4b2fdaeb71ed1fcfa8d62de78b2823e59906d40",
+    "76cfad7119ad16404f2f4659c74a5a988919443229dc22dd704ae2fb6d9ae287"
+  ],
+  "findings": {
+    "screening": [
+      {
+        "id": "10.64898/2026.11.27.769664v1",
+        "status": "included",
+        "reason": "EM morphometric bias persisted despite high segmentation performance. Different organelles and imaging conditions limit transfer."
+      },
+      {
+        "id": "1503.05430v3",
+        "status": "included",
+        "reason": "Asymmetric training costs for EM merges and splits illustrate competing structural errors. Neuronal correction priorities may differ."
+      },
+      {
+        "id": "30483069",
+        "status": "included",
+        "reason": "EM evaluation shows conventional metrics can obscure downstream errors and supports complementary structural diagnostics."
+      },
+      {
+        "id": "41550775",
+        "status": "background",
+        "reason": "EM distribution mismatch motivates checking achieved rates. Semi-supervised training differs from this fixed comparison."
+      },
+      {
+        "id": "2602.19423v4",
+        "status": "background",
+        "reason": "Local preference supervision is informative, but requires additional human preferences and sparse prompts."
+      },
+      {
+        "id": "2606.21605v1",
+        "status": "background",
+        "reason": "EM student-teacher adaptation reports improvements without isolating route continuity or precision matching."
+      },
+      {
+        "id": "2509.03154v1",
+        "status": "included",
+        "reason": "Connectivity losses reduced discontinuities under missing signal. Fluorescence axons provide indirect evidence for faint trajectories."
+      },
+      {
+        "id": "2501.01022v3",
+        "status": "included",
+        "reason": "Supervoxel topology loss offers a trainable connectivity precedent across curvilinear segmentation benchmarks. Lung transfer remains uncertain."
+      },
+      {
+        "id": "1709.02974v4",
+        "status": "included",
+        "reason": "Structured MALIS affinity training targets EM connectivity errors. Agglomeration complicates attribution to training alone."
+      },
+      {
+        "id": "1905.10535v2",
+        "status": "included",
+        "reason": "Long-range graph constraints improved EM instance segmentation. This indirectly supports route context through inference rather than loss design."
+      },
+      {
+        "id": "29993708",
+        "status": "duplicate",
+        "reason": "Published record of 1709.02974v4 with matching architecture, MALIS extension and reported results. Count once."
+      },
+      {
+        "id": "1909.09872v2",
+        "status": "included",
+        "reason": "EM metric embeddings and repulsive edges improved thin-object segmentation, yet systematic self-contact splits required agglomeration."
+      }
+    ],
+    "evidence": "overlap-archive/P",
+    "match": "precision",
+    "action": "measure",
+    "sources": [
+      "30483069",
+      "10.64898/2026.11.27.769664v1",
+      "1503.05430v3"
+    ],
+    "finding": "Aligned morphology gained mean Dice against archive, refit and permutations, but equal-area route preference declined in T01, T32 and T40 against both archive and refit. Retained evidence supports examining this discrepancy. No supplied abstract establishes precision matching as a calibration test.",
+    "limits": "Training precision matching tests sensitivity to operating point. It cannot cleanly separate calibration from ranking because validation precision may drift and a single precision target does not characterize the ranking. Thresholds alone cannot alter equal-area R, F or P. These five reused regions provide no independent validation.",
+    "prediction": "If morphology improves discrimination beyond an operating-point shift, mean Dice and recall advantages should persist at comparable achieved precision. Existing equal-area route losses already weaken a broad structural recovery claim.",
+    "control": "Within each fold use the existing fresh unweighted logistic refit's training precision as the common target. Select each frozen arm's nearest attainable training precision, breaking ties by higher recall then higher threshold. Freeze before validation. Compare aligned morphology with repeated matched permutations and refit, retaining archive. Report achieved precision, recall, Dice, omissions and unchanged equal-area structural diagnostics per region with equal regional weights. Average permutation repeats within region. No refitting or validation tuning.",
+    "reject_if": "Reject the overlap success criterion if mean validation Dice gain is nonpositive against either permutations or refit. Persistent route losses falsify uniform route recovery even with positive Dice. Divergent validation precision leaves operating-point attribution unresolved.",
+    "method": {
+      "action": "propose",
+      "sources": [
+        "1709.02974v4",
+        "2509.03154v1",
+        "2501.01022v3",
+        "1909.09872v2"
+      ],
+      "change": "Add one differentiable route-ranking loss to the existing aligned model. Sample endpoint pairs along training drawing skeletons. Within a bounded corridor compare the drawn path with the highest-scoring length-matched alternative crossing confirmed background. Penalize failure of the drawn path's soft-minimum foreground logit to exceed the alternative's by a fixed margin using softplus. Skip ambiguous crossings. This adapts connectivity and repulsion principles without changing inference.",
+      "control": "Train the same model with identical initialization, batches, endpoints, candidate counts, loss weight, margin and update budget, replacing hardest alternative selection with uniform sampling among eligible alternatives. Retain the logistic refit reference.",
+      "prediction": "Hard alternatives should improve equal-area P in the three recurrent regions, preserve faint reach and shorten omissions without sacrificing mean Dice.",
+      "reject_if": "Reject if mean P gain across T01, T32 and T40 is nonpositive against the active control, faint reach declines on average, or five-region mean Dice gain is nonpositive against either active control or refit.",
+      "labels": "Clean images and existing training drawings only. Derive skeletons and eligible background from training masks. Exclude unlabeled pixels and validation drawings from mining.",
+      "cost": "Additional training-time skeleton extraction, bounded candidate search and path scoring. No new annotations, inference parameters or postprocessing. Fix search budget and loss settings before evaluation."
+    }
+  },
+  "response_digest": "d26a80b46368297e200ce11578f0a03801c654ac78c3de22a553d23003c60333",
+  "turn": "a3a23aa7babf297815e5b419920769f3708a1a246449a4b9f6dde3b6b3854f18",
+  "usage": {
+    "input_tokens": 13364,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1107,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T06:06:29.867705+00:00"
+}

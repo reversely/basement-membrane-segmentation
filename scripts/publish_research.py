@@ -76,6 +76,25 @@ def thread_page(data, area, topic, topics):
         if 'outcome' in topic:
             links.append(f'[Measurements]({folder}/results.json)')
         lines += [' · '.join(links),'']
+    if topic.get('screening'):
+        lines += ['[Score-triggered screening and next intervention](../'+topic['screening']+')','']
+    if topic.get('outcome',{}).get('results',{}).get('intervention')=='threshold':
+        r = topic['outcome']['results']
+        m = r['objective']
+        lines += ['## Achieved training '+m,'',
+                  'The common target is the refit at its original training cutoff. '
+                  'Only the cutoffs of the two other arms are eligible to change.','']
+        lines += table(['Held out','Arm','Target','Achieved','Difference','Previous cutoff','Matched cutoff'],
+                       [[g,a,percent(x['target']),percent(x['actual'][m]),f"{x['residual']*100:+.6f} pp",
+                         f"{x['original']:.7g}",f"{x['threshold']:.7g}"]
+                        for g,arms in r['training'].items() for a,x in arms.items()])
+        pair = r['comparisons'][r['control']]['estimate']
+        lines += ['## Validation against the matched control','',
+                  'A training match does not guarantee a match on the held-out field.','']
+        lines += table(['Region','Control '+m,'Candidate '+m,'Difference','Dice change','Omission change (nm)'],
+                       [[g,percent(x['parent'][m]),percent(x['candidate'][m]),change(x['delta'][m]),
+                         change(x['delta']['dice']),f"{r['omissions_nm'][r['control']][g]:+.1f}"]
+                        for g,x in pair['regions'].items()])
     if 'observations' in topic:
         obs = topic['observations']
         lines += ['## Observed outcomes','',obs['note'],'',*table(obs['columns'],obs['rows']),
@@ -191,7 +210,8 @@ def bibliography(data):
                       f"### {author(p)} · {when}",'',f"[{p['title']}]({p['url']})",'',
                       p['method']+' '+p['finding'],'','**Transfer limit** · '+p['limits'],'']
             root = key+('/rounds/'+p['round'] if p['round'] else '')
-            links = [f"[{p['source']} {p['id']}]({root}/searches/{p['query']}.json)"]
+            where = '../'+p['receipt'] if p.get('receipt') else f"{root}/searches/{p['query']}.json"
+            links = [f"[{p['source']} {p['id']}]({where})"]
             links += [f"[{idea['title']}](agenda.md#{idea['id']})" for idea in proposals(lit) if p['id'] in idea['sources']]
             links += [f"[Also reviewed in {other}](#{paper_id(other,p['id'])})" for other in p['also_included']]
             lines += [' · '.join(links),'']

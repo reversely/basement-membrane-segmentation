@@ -1,0 +1,105 @@
+{
+  "server": "valency",
+  "started": "2026-12-17T06:06:46.360482+00:00",
+  "query": {
+    "id": "search-1",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Electron microscopy segmentation nonlinear versus linear classifiers matched sensitivity training threshold calibration precision recall tradeoffs spatial continuity validation distribution shift",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  "plan": "67da5efe71d1f156ef6ea082d6ba20e5a39d5484e64ab159bb6c92cc7430d1bc",
+  "response_digest": "4cfdd3dce2afc86909f43679b07856d99062b8fdcfaeaebd1eb7c47bcad3d027",
+  "papers": [
+    {
+      "id": "1503.05430v3",
+      "title": "What Properties are Desirable from an Electron Microscopy Segmentation Algorithm",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "1503.05430",
+      "first_author": "Toufiq Parag",
+      "author_count": 1,
+      "first_available": {
+        "value": "2015-03-18",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "10.64898/2026.11.27.769664v1",
+      "title": "Where Pretrained Models Fall Short: Domain-specific Deep Learning for Mitochondria and Cristae Segmentation in Volume EM",
+      "doi": "10.64898/2026.11.27.769664",
+      "source": "biorxiv",
+      "base_id": "10.64898/2026.11.27.769664",
+      "first_author": "Freckmann, L.",
+      "author_count": 12,
+      "first_available": {
+        "value": "2026-12-03",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "30092759",
+      "title": "Multi-class segmentation of neuronal structures in electron microscopy images.",
+      "doi": "10.1186/s12859-018-2305-0",
+      "source": "pubmed",
+      "base_id": "30092759",
+      "first_author": "Cetina, Kendrick",
+      "author_count": 3,
+      "first_available": {
+        "value": "2018-08-09",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "41550775",
+      "title": "A distribution-aware semi-supervised pipeline for cost-effective neuron segmentation.",
+      "doi": "10.1016/j.isci.2025.114507",
+      "source": "pubmed",
+      "base_id": "41550775",
+      "first_author": "Zhang, Yanchao",
+      "author_count": 6,
+      "first_available": {
+        "value": "2025-12-19",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "23285599",
+      "title": "Learning context cues for synapse segmentation in EM volumes.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "23285599",
+      "first_author": "Becker, Carlos",
+      "author_count": 4,
+      "first_available": {
+        "value": "2012",
+        "precision": "year",
+        "basis": "journal_issue"
+      }
+    },
+    {
+      "id": "10.1101/2022.06.01.494316v1",
+      "title": "Evaluation of training data, ground truth and shape variability in the semantic segmentation of HeLa cells observed with electron microscopy",
+      "doi": "10.1101/2022.06.01.494316",
+      "source": "biorxiv",
+      "base_id": "10.1101/2022.06.01.494316",
+      "first_author": "Karabag, C.",
+      "author_count": 2,
+      "first_available": {
+        "value": "2022-06-02",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    }
+  ]
+}

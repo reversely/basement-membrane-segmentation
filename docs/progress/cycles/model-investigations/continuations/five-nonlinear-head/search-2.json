@@ -1,0 +1,105 @@
+{
+  "server": "valency",
+  "started": "2026-12-17T06:06:48.974008+00:00",
+  "query": {
+    "id": "search-2",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Trainable topology aware connectivity loss skeleton supervision for thin membrane segmentation in transmission electron microscopy reducing gaps and recovering faint boundaries",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  "plan": "67da5efe71d1f156ef6ea082d6ba20e5a39d5484e64ab159bb6c92cc7430d1bc",
+  "response_digest": "e770ae0b2ec114cf51053d5730eae6ebaf477a9da398f6735445d215839d186d",
+  "papers": [
+    {
+      "id": "2404.18539v2",
+      "title": "Enhancing Boundary Segmentation for Topological Accuracy with Skeleton-based Methods",
+      "doi": "10.24963/ijcai.2024/121",
+      "source": "arxiv",
+      "base_id": "2404.18539",
+      "first_author": "Chuni Liu",
+      "author_count": 8,
+      "first_available": {
+        "value": "2024-04-29",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2404.03010v2",
+      "title": "Skeleton Recall Loss for Connectivity Conserving and Resource Efficient Segmentation of Thin Tubular Structures",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2404.03010",
+      "first_author": "Yannick Kirchhoff",
+      "author_count": 11,
+      "first_available": {
+        "value": "2024-04-03",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2610.22210v1",
+      "title": "TRACE: Topology-Aware Reconnection via Prediction-Adaptive Connectivity Enforcement for Thin-Structure Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2610.22210",
+      "first_author": "Junho Moon",
+      "author_count": 2,
+      "first_available": {
+        "value": "2026-10-15",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2506.11134v1",
+      "title": "ContextLoss: Context Information for Topology-Preserving Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2506.11134",
+      "first_author": "Benedict Schacht",
+      "author_count": 5,
+      "first_available": {
+        "value": "2025-06-10",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2509.03154v1",
+      "title": "Preserving instance continuity and length in segmentation through connectivity-aware loss computation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2509.03154",
+      "first_author": "Karol Szustakowski",
+      "author_count": 5,
+      "first_available": {
+        "value": "2025-09-03",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2501.01022v3",
+      "title": "Efficient Connectivity-Preserving Instance Segmentation with Supervoxel-Based Loss Function",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2501.01022",
+      "first_author": "Anna Grim",
+      "author_count": 3,
+      "first_available": {
+        "value": "2025-01-02",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    }
+  ]
+}

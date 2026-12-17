@@ -1,6 +1,6 @@
 # Reviewed papers by area
 
-42 Valency searches returned 417 records and 330 distinct source IDs. The workers retained 75 distinct IDs for 76 readings across areas. These counts use source IDs, so two versions of a study need separate screening.
+49 Valency searches returned 461 records and 358 distinct source IDs. The workers retained 102 distinct IDs for 110 readings across areas. These counts use source IDs, so two versions of a study need separate screening.
 
 Dates refer to the first availability reported by Valency. Month and year precision are preserved. These readings cover the abstracts. Follow the linked titles for the primary sources.
 
@@ -10,9 +10,81 @@ Dates refer to the first availability reported by Valency. Month and year precis
 
 Does reading a middle transformer block help the same classifier follow membrane bends better than reading late or final tokens?
 
-The evidence comes from Valency abstracts. No source measured the proposed single-layer comparison on lung TEM under the present folds and head.
+Matching training recall tests whether the advantage survives a common training operating point. It cannot fully separate calibration from ranking because validation recall may drift and one operating point cannot establish ranking dominance. Equal-area R, F and P remain invariant under threshold changes alone. These five regions provide no independent validation.
 
 [Review](representation/README.md) · [Queries](representation/queries.json) · [All screening decisions](representation/screening.json)
+
+<a id="representation-10-1101-2020-02-03-933127v1"></a>
+
+### Khadangi, A. et al. · 2020-02-04 · preprint posted
+
+[EM-net: Deep learning for electron microscopy image segmentation](https://doi.org/10.1101/2020.02.03.933127)
+
+Screened for the overlap-middle follow-up. Low-contrast EM segmentation with limited drawings and classifier ensembles informs representation comparisons. No recall match reported.
+
+**Transfer limit** · Matching training recall tests whether the advantage survives a common training operating point. It cannot fully separate calibration from ranking because validation recall may drift and one operating point cannot establish ranking dominance. Equal-area R, F and P remain invariant under threshold changes alone. These five regions provide no independent validation.
+
+[biorxiv 10.1101/2020.02.03.933127v1](../cycles/model-investigations/continuations/five-encoder-depth/search-1.json)
+
+<a id="representation-10-1101-2020-07-15-203836v1"></a>
+
+### Khadangi, A. et al. · 2020-07-15 · preprint posted
+
+[EM-stellar: benchmarking deep learning for electron microscopy image segmentation](https://doi.org/10.1101/2020.07.15.203836)
+
+Screened for the overlap-middle follow-up. Image-dependent performance and inconsistent metric winners support regional, multi-metric comparisons and caution against universal superiority.
+
+**Transfer limit** · Matching training recall tests whether the advantage survives a common training operating point. It cannot fully separate calibration from ranking because validation recall may drift and one operating point cannot establish ranking dominance. Equal-area R, F and P remain invariant under threshold changes alone. These five regions provide no independent validation.
+
+[biorxiv 10.1101/2020.07.15.203836v1](../cycles/model-investigations/continuations/five-encoder-depth/search-1.json)
+
+<a id="representation-2101-02877v1"></a>
+
+### Zhimin Yuan et al. · 2021-01-08 · preprint posted
+
+[HIVE-Net: Centerline-Aware HIerarchical View-Ensemble Convolutional Network for Mitochondria Segmentation in EM Images](https://arxiv.org/abs/2101.02877v1)
+
+Screened for the overlap-middle follow-up. Centerline multitask supervision addresses discontinuities and false positives under limited EM labels. Mitochondrial geometry differs.
+
+**Transfer limit** · Matching training recall tests whether the advantage survives a common training operating point. It cannot fully separate calibration from ranking because validation recall may drift and one operating point cannot establish ranking dominance. Equal-area R, F and P remain invariant under threshold changes alone. These five regions provide no independent validation.
+
+[arxiv 2101.02877v1](../cycles/model-investigations/continuations/five-encoder-depth/search-2.json) · [Training proposal · overlap-middle](agenda.md#method-five-encoder-depth)
+
+<a id="representation-2109-12363v1"></a>
+
+### Zhili Li et al. · 2021-09-25 · preprint posted
+
+[Contrastive Learning for Mitochondria Segmentation](https://arxiv.org/abs/2109.12363v1)
+
+Screened for the overlap-middle follow-up. Hard-pixel sampling supports targeted training. Comparable as well as superior outcomes temper expectations for transfer.
+
+**Transfer limit** · Matching training recall tests whether the advantage survives a common training operating point. It cannot fully separate calibration from ranking because validation recall may drift and one operating point cannot establish ranking dominance. Equal-area R, F and P remain invariant under threshold changes alone. These five regions provide no independent validation.
+
+[arxiv 2109.12363v1](../cycles/model-investigations/continuations/five-encoder-depth/search-2.json) · [Training proposal · overlap-middle](agenda.md#method-five-encoder-depth)
+
+<a id="representation-34855126"></a>
+
+### Franco-Barranco, Daniel et al. · 2021-12-02 · electronic publication
+
+[Stable Deep Neural Network Architectures for Mitochondria Segmentation on Electron Microscopy Volumes.](https://pubmed.ncbi.nlm.nih.gov/34855126/)
+
+Screened for the overlap-middle follow-up. Controlled EM architecture comparisons and reproducibility practices inform fair evaluation. Mitochondria results are indirect.
+
+**Transfer limit** · Matching training recall tests whether the advantage survives a common training operating point. It cannot fully separate calibration from ranking because validation recall may drift and one operating point cannot establish ranking dominance. Equal-area R, F and P remain invariant under threshold changes alone. These five regions provide no independent validation.
+
+[pubmed 34855126](../cycles/model-investigations/continuations/five-encoder-depth/search-1.json)
+
+<a id="representation-2202-03430v1"></a>
+
+### Jiaqi Yang et al. · 2022-02-07 · preprint posted
+
+[A Topology-Attention ConvLSTM Network and Its Application to EM Images](https://arxiv.org/abs/2202.03430v1)
+
+Screened for the overlap-middle follow-up. Topology attention highlights structural errors in EM. Adjacent-slice recurrence requires information unavailable in isolated images.
+
+**Transfer limit** · Matching training recall tests whether the advantage survives a common training operating point. It cannot fully separate calibration from ranking because validation recall may drift and one operating point cannot establish ranking dominance. Equal-area R, F and P remain invariant under threshold changes alone. These five regions provide no independent validation.
+
+[arxiv 2202.03430v1](../cycles/model-investigations/continuations/five-encoder-depth/search-2.json)
 
 <a id="representation-2305-01279v1"></a>
 
@@ -26,6 +98,18 @@ Lin and colleagues selected and fused transformer features for semantic segmenta
 
 [arxiv 2305.01279v1](representation/searches/dense-layer-probes.json) · [Compare frozen blocks 6, 9 and 12 with a matched linear head](agenda.md#encoder-depth)
 
+<a id="representation-38162122"></a>
+
+### Pagano, Lucas et al. · 2023-12-15 · electronic publication
+
+[Efficient semi-supervised semantic segmentation of electron microscopy cancer images with sparse annotations.](https://pubmed.ncbi.nlm.nih.gov/38162122/)
+
+Screened for the overlap-middle follow-up. Sparse-label EM model comparisons inform supervision controls. Tumor nuclei and nucleoli differ from lung boundaries.
+
+**Transfer limit** · Matching training recall tests whether the advantage survives a common training operating point. It cannot fully separate calibration from ranking because validation recall may drift and one operating point cannot establish ranking dominance. Equal-area R, F and P remain invariant under threshold changes alone. These five regions provide no independent validation.
+
+[pubmed 38162122](../cycles/model-investigations/continuations/five-encoder-depth/search-1.json)
+
 <a id="representation-2401-00463v2"></a>
 
 ### Ani Vanyan et al. · 2023-12-31 · preprint posted
@@ -37,6 +121,18 @@ Vanyan and colleagues compared patch representations for few-shot segmentation, 
 **Transfer limit** · A different encoder and retrieval task cannot determine layer choice for the shared mask objective.
 
 [arxiv 2401.00463v2](representation/searches/late-layer-locality.json) · [Compare frozen blocks 6, 9 and 12 with a matched linear head](agenda.md#encoder-depth)
+
+<a id="representation-2404-18539v2"></a>
+
+### Chuni Liu et al. · 2024-04-29 · preprint posted
+
+[Enhancing Boundary Segmentation for Topological Accuracy with Skeleton-based Methods](https://arxiv.org/abs/2404.18539v2)
+
+Screened for the overlap-middle follow-up. Foreground and background skeleton errors guide trainable boundary supervision, including neuron EM. Relevant to discontinuities.
+
+**Transfer limit** · Matching training recall tests whether the advantage survives a common training operating point. It cannot fully separate calibration from ranking because validation recall may drift and one operating point cannot establish ranking dominance. Equal-area R, F and P remain invariant under threshold changes alone. These five regions provide no independent validation.
+
+[arxiv 2404.18539v2](../cycles/model-investigations/continuations/five-encoder-depth/search-2.json) · [Training proposal · overlap-middle](agenda.md#method-five-encoder-depth) · [Also reviewed in classifier](#classifier-2404-18539v2) · [Also reviewed in morphology](#morphology-2404-18539v2)
 
 <a id="representation-2604-23452v1"></a>
 
@@ -50,6 +146,30 @@ Sanghavi probed a frozen ViT-B/16 for local boundaries and depth at successive l
 
 [arxiv 2604.23452v1](representation/searches/dense-layer-probes.json) · [Compare frozen blocks 6, 9 and 12 with a matched linear head](agenda.md#encoder-depth)
 
+<a id="representation-42341831"></a>
+
+### Sun, Yiwen et al. · 2026-07-08 · electronic publication
+
+[Topology-aware segmentation for tubular structure in 3D microscopy.](https://pubmed.ncbi.nlm.nih.gov/42341831/)
+
+Screened for the overlap-middle follow-up. Joint connectivity and voxel accuracy evaluation informs omission assessment. Three-dimensional tubular geometry differs.
+
+**Transfer limit** · Matching training recall tests whether the advantage survives a common training operating point. It cannot fully separate calibration from ranking because validation recall may drift and one operating point cannot establish ranking dominance. Equal-area R, F and P remain invariant under threshold changes alone. These five regions provide no independent validation.
+
+[pubmed 42341831](../cycles/model-investigations/continuations/five-encoder-depth/search-2.json)
+
+<a id="representation-2609-29717v1"></a>
+
+### Rohit Kumar Salla et al. · 2026-08-31 · preprint posted
+
+[TopoFuse: Topology-Aware Tri-Planar Fusion for 3D Cryo-Electron Tomography Segmentation](https://arxiv.org/abs/2609.29717v1)
+
+Screened for the overlap-middle follow-up. Topology projection addresses membrane fragmentation and identifies limitations of soft penalties. Volumetric cryo-ET evidence is indirect.
+
+**Transfer limit** · Matching training recall tests whether the advantage survives a common training operating point. It cannot fully separate calibration from ranking because validation recall may drift and one operating point cannot establish ranking dominance. Equal-area R, F and P remain invariant under threshold changes alone. These five regions provide no independent validation.
+
+[arxiv 2609.29717v1](../cycles/model-investigations/continuations/five-encoder-depth/search-2.json)
+
 <a id="representation-2611-09133v1"></a>
 
 ### Mohammad Sarhangzadeh et al. · 2026-11-06 · preprint posted
@@ -62,13 +182,61 @@ Sarhangzadeh and colleagues used multilevel DINOv2 features for microscopy nucle
 
 [arxiv 2611.09133v1](representation/searches/biomedical-feature-depth.json) · [Compare frozen blocks 6, 9 and 12 with a matched linear head](agenda.md#encoder-depth)
 
+<a id="representation-2611-32290v1"></a>
+
+### Edoardo Giacomello et al. · 2026-11-24 · preprint posted
+
+[$\epsilon$-Seg++: Ensembling Across Hierarchy and Training Time for Label-Efficient EM Segmentation](https://arxiv.org/abs/2611.32290v1)
+
+Screened for the overlap-middle follow-up. Hierarchical experts directly motivate comparing feature depths. Checkpoint ensembling showed no average selection advantage. Sparse volumetric supervision differs.
+
+**Transfer limit** · Matching training recall tests whether the advantage survives a common training operating point. It cannot fully separate calibration from ranking because validation recall may drift and one operating point cannot establish ranking dominance. Equal-area R, F and P remain invariant under threshold changes alone. These five regions provide no independent validation.
+
+[arxiv 2611.32290v1](../cycles/model-investigations/continuations/five-encoder-depth/search-1.json)
+
 ## Classifier and optimization
 
 Does nonlinear mixing of frozen encoder and native features improve segmentation?
 
-Abstract-level review only. No retrieved study isolates this activation on lung TEM. Fixed features, optimization and task differ across sources.
+Training recall matching tests whether an operating-point difference explains the advantage. It cannot uniquely separate calibration from ranking because validation recall can drift and one matched point cannot establish global ranking or probability calibration. Equal-area R, F and P are invariant to threshold changes alone. All twelve supplied records describe distinct studies with substantive abstracts. No duplicate was apparent. None establishes the result in these five reused regions.
 
 [Review](classifier/README.md) · [Queries](classifier/queries.json) · [All screening decisions](classifier/screening.json)
+
+<a id="classifier-23285599"></a>
+
+### Becker, Carlos et al. · 2012 · journal issue
+
+[Learning context cues for synapse segmentation in EM volumes.](https://pubmed.ncbi.nlm.nih.gov/23285599/)
+
+Screened for the overlap-tanh follow-up. Spatial context distinguishes locally similar EM structures. Indirect evidence for genuine ranking improvements.
+
+**Transfer limit** · Training recall matching tests whether an operating-point difference explains the advantage. It cannot uniquely separate calibration from ranking because validation recall can drift and one matched point cannot establish global ranking or probability calibration. Equal-area R, F and P are invariant to threshold changes alone. All twelve supplied records describe distinct studies with substantive abstracts. No duplicate was apparent. None establishes the result in these five reused regions.
+
+[pubmed 23285599](../cycles/model-investigations/continuations/five-nonlinear-head/search-1.json)
+
+<a id="classifier-1503-05430v3"></a>
+
+### Toufiq Parag · 2015-03-18 · preprint posted
+
+[What Properties are Desirable from an Electron Microscopy Segmentation Algorithm](https://arxiv.org/abs/1503.05430v3)
+
+Screened for the overlap-tanh follow-up. EM classifier training prioritizes false merges over splits. Demonstrates error tradeoffs, indirectly relevant to selectivity.
+
+**Transfer limit** · Training recall matching tests whether an operating-point difference explains the advantage. It cannot uniquely separate calibration from ranking because validation recall can drift and one matched point cannot establish global ranking or probability calibration. Equal-area R, F and P are invariant to threshold changes alone. All twelve supplied records describe distinct studies with substantive abstracts. No duplicate was apparent. None establishes the result in these five reused regions.
+
+[arxiv 1503.05430v3](../cycles/model-investigations/continuations/five-nonlinear-head/search-1.json) · [Also reviewed in morphology](#morphology-1503-05430v3)
+
+<a id="classifier-30092759"></a>
+
+### Cetina, Kendrick et al. · 2018-08-09 · electronic publication
+
+[Multi-class segmentation of neuronal structures in electron microscopy images.](https://pubmed.ncbi.nlm.nih.gov/30092759/)
+
+Screened for the overlap-tanh follow-up. Multiscale joint EM classification improves discrimination. Supports a competing feature explanation, without matched recall.
+
+**Transfer limit** · Training recall matching tests whether an operating-point difference explains the advantage. It cannot uniquely separate calibration from ranking because validation recall can drift and one matched point cannot establish global ranking or probability calibration. Equal-area R, F and P are invariant to threshold changes alone. All twelve supplied records describe distinct studies with substantive abstracts. No duplicate was apparent. None establishes the result in these five reused regions.
+
+[pubmed 30092759](../cycles/model-investigations/continuations/five-nonlinear-head/search-1.json)
 
 <a id="classifier-32863491"></a>
 
@@ -82,6 +250,30 @@ Dietlmeier and colleagues interpolated VGG features for each FIB-SEM pixel, sele
 
 [pubmed 32863491](classifier/searches/microscopy-pixel-classifiers.json) · [Can a shallow nonlinear classifier recover more membrane from the same features?](agenda.md#nonlinear-head)
 
+<a id="classifier-10-1101-2022-06-01-494316v1"></a>
+
+### Karabag, C. et al. · 2022-06-02 · preprint posted
+
+[Evaluation of training data, ground truth and shape variability in the semantic segmentation of HeLa cells observed with electron microscopy](https://doi.org/10.1101/2022.06.01.494316)
+
+Screened for the overlap-tanh follow-up. Improved within-ROI segmentation transferred poorly beyond it. Relevant negative evidence for training-rate transfer.
+
+**Transfer limit** · Training recall matching tests whether an operating-point difference explains the advantage. It cannot uniquely separate calibration from ranking because validation recall can drift and one matched point cannot establish global ranking or probability calibration. Equal-area R, F and P are invariant to threshold changes alone. All twelve supplied records describe distinct studies with substantive abstracts. No duplicate was apparent. None establishes the result in these five reused regions.
+
+[biorxiv 10.1101/2022.06.01.494316v1](../cycles/model-investigations/continuations/five-nonlinear-head/search-1.json)
+
+<a id="classifier-2404-03010v2"></a>
+
+### Yannick Kirchhoff et al. · 2024-04-03 · preprint posted
+
+[Skeleton Recall Loss for Connectivity Conserving and Resource Efficient Segmentation of Thin Tubular Structures](https://arxiv.org/abs/2404.03010v2)
+
+Screened for the overlap-tanh follow-up. Skeleton recall provides an efficient trainable connectivity objective. Tubular applications are indirect.
+
+**Transfer limit** · Training recall matching tests whether an operating-point difference explains the advantage. It cannot uniquely separate calibration from ranking because validation recall can drift and one matched point cannot establish global ranking or probability calibration. Equal-area R, F and P are invariant to threshold changes alone. All twelve supplied records describe distinct studies with substantive abstracts. No duplicate was apparent. None establishes the result in these five reused regions.
+
+[arxiv 2404.03010v2](../cycles/model-investigations/continuations/five-nonlinear-head/search-2.json) · [Training proposal · overlap-tanh](agenda.md#method-five-nonlinear-head) · [Also reviewed in morphology](#morphology-2404-03010v2)
+
 <a id="classifier-2404-12172v2"></a>
 
 ### Tommie Kerssies et al. · 2024-04-18 · preprint posted
@@ -93,6 +285,66 @@ Kerssies and colleagues benchmarked semantic segmentation under varying decoder,
 **Transfer limit** · Fine-tuning changes the representation. The fixed-encoder trial has a narrower interpretation.
 
 [arxiv 2404.12172v2](classifier/searches/frozen-dense-probes.json) · [Can a shallow nonlinear classifier recover more membrane from the same features?](agenda.md#nonlinear-head)
+
+<a id="classifier-2404-18539v2"></a>
+
+### Chuni Liu et al. · 2024-04-29 · preprint posted
+
+[Enhancing Boundary Segmentation for Topological Accuracy with Skeleton-based Methods](https://arxiv.org/abs/2404.18539v2)
+
+Screened for the overlap-tanh follow-up. Foreground and background skeleton supervision targets membrane topology errors directly.
+
+**Transfer limit** · Training recall matching tests whether an operating-point difference explains the advantage. It cannot uniquely separate calibration from ranking because validation recall can drift and one matched point cannot establish global ranking or probability calibration. Equal-area R, F and P are invariant to threshold changes alone. All twelve supplied records describe distinct studies with substantive abstracts. No duplicate was apparent. None establishes the result in these five reused regions.
+
+[arxiv 2404.18539v2](../cycles/model-investigations/continuations/five-nonlinear-head/search-2.json) · [Training proposal · overlap-tanh](agenda.md#method-five-nonlinear-head) · [Also reviewed in representation](#representation-2404-18539v2) · [Also reviewed in morphology](#morphology-2404-18539v2)
+
+<a id="classifier-2501-01022v3"></a>
+
+### Anna Grim et al. · 2025-01-02 · preprint posted
+
+[Efficient Connectivity-Preserving Instance Segmentation with Supervoxel-Based Loss Function](https://arxiv.org/abs/2501.01022v3)
+
+Screened for the overlap-tanh follow-up. Supervoxel topology loss offers distinct connectivity supervision with EM benchmark coverage. Instance segmentation differs from this task.
+
+**Transfer limit** · Training recall matching tests whether an operating-point difference explains the advantage. It cannot uniquely separate calibration from ranking because validation recall can drift and one matched point cannot establish global ranking or probability calibration. Equal-area R, F and P are invariant to threshold changes alone. All twelve supplied records describe distinct studies with substantive abstracts. No duplicate was apparent. None establishes the result in these five reused regions.
+
+[arxiv 2501.01022v3](../cycles/model-investigations/continuations/five-nonlinear-head/search-2.json) · [Also reviewed in morphology](#morphology-2501-01022v3)
+
+<a id="classifier-2506-11134v1"></a>
+
+### Benedict Schacht et al. · 2025-06-10 · preprint posted
+
+[ContextLoss: Context Information for Topology-Preserving Segmentation](https://arxiv.org/abs/2506.11134v1)
+
+Screened for the overlap-tanh follow-up. Contextual critical-pixel supervision targets missed connections across segmentation datasets.
+
+**Transfer limit** · Training recall matching tests whether an operating-point difference explains the advantage. It cannot uniquely separate calibration from ranking because validation recall can drift and one matched point cannot establish global ranking or probability calibration. Equal-area R, F and P are invariant to threshold changes alone. All twelve supplied records describe distinct studies with substantive abstracts. No duplicate was apparent. None establishes the result in these five reused regions.
+
+[arxiv 2506.11134v1](../cycles/model-investigations/continuations/five-nonlinear-head/search-2.json)
+
+<a id="classifier-2509-03154v1"></a>
+
+### Karol Szustakowski et al. · 2025-09-03 · preprint posted
+
+[Preserving instance continuity and length in segmentation through connectivity-aware loss computation](https://arxiv.org/abs/2509.03154v1)
+
+Screened for the overlap-tanh follow-up. Connectivity losses reduce discontinuities under missing signal. Fluorescence axons provide indirect evidence for faint omissions.
+
+**Transfer limit** · Training recall matching tests whether an operating-point difference explains the advantage. It cannot uniquely separate calibration from ranking because validation recall can drift and one matched point cannot establish global ranking or probability calibration. Equal-area R, F and P are invariant to threshold changes alone. All twelve supplied records describe distinct studies with substantive abstracts. No duplicate was apparent. None establishes the result in these five reused regions.
+
+[arxiv 2509.03154v1](../cycles/model-investigations/continuations/five-nonlinear-head/search-2.json) · [Training proposal · overlap-tanh](agenda.md#method-five-nonlinear-head) · [Also reviewed in morphology](#morphology-2509-03154v1)
+
+<a id="classifier-41550775"></a>
+
+### Zhang, Yanchao et al. · 2025-12-19 · electronic publication
+
+[A distribution-aware semi-supervised pipeline for cost-effective neuron segmentation.](https://pubmed.ncbi.nlm.nih.gov/41550775/)
+
+Screened for the overlap-tanh follow-up. EM distribution mismatch motivates checking achieved recall. Semi-supervised intervention requires additional data.
+
+**Transfer limit** · Training recall matching tests whether an operating-point difference explains the advantage. It cannot uniquely separate calibration from ranking because validation recall can drift and one matched point cannot establish global ranking or probability calibration. Equal-area R, F and P are invariant to threshold changes alone. All twelve supplied records describe distinct studies with substantive abstracts. No duplicate was apparent. None establishes the result in these five reused regions.
+
+[pubmed 41550775](../cycles/model-investigations/continuations/five-nonlinear-head/search-1.json)
 
 <a id="classifier-2603-02293v3"></a>
 
@@ -118,6 +370,18 @@ Jiang and colleagues fitted lightweight MLP probes on three frozen DINOv3 blocks
 
 [arxiv 2605.07221v1](classifier/searches/frozen-dense-probes.json) · [Can a shallow nonlinear classifier recover more membrane from the same features?](agenda.md#nonlinear-head)
 
+<a id="classifier-2610-22210v1"></a>
+
+### Junho Moon et al. · 2026-10-15 · preprint posted
+
+[TRACE: Topology-Aware Reconnection via Prediction-Adaptive Connectivity Enforcement for Thin-Structure Segmentation](https://arxiv.org/abs/2610.22210v1)
+
+Screened for the overlap-tanh follow-up. Prediction-adaptive bottleneck supervision addresses alternative reconnection routes and limitations of fixed centerlines.
+
+**Transfer limit** · Training recall matching tests whether an operating-point difference explains the advantage. It cannot uniquely separate calibration from ranking because validation recall can drift and one matched point cannot establish global ranking or probability calibration. Equal-area R, F and P are invariant to threshold changes alone. All twelve supplied records describe distinct studies with substantive abstracts. No duplicate was apparent. None establishes the result in these five reused regions.
+
+[arxiv 2610.22210v1](../cycles/model-investigations/continuations/five-nonlinear-head/search-2.json) · [Training proposal · overlap-tanh](agenda.md#method-five-nonlinear-head)
+
 <a id="classifier-2611-27796v1"></a>
 
 ### Erfan Amidi et al. · 2026-11-20 · preprint posted
@@ -130,13 +394,37 @@ Amidi and colleagues compared readouts in a multiresolution transformer trained 
 
 [arxiv 2611.27796v1](classifier/searches/microscopy-pixel-classifiers.json) · [Can a shallow nonlinear classifier recover more membrane from the same features?](agenda.md#nonlinear-head)
 
+<a id="classifier-10-64898-2026-11-27-769664v1"></a>
+
+### Freckmann, L. et al. · 2026-12-03 · preprint posted
+
+[Where Pretrained Models Fall Short: Domain-specific Deep Learning for Mitochondria and Cristae Segmentation in Volume EM](https://doi.org/10.64898/2026.11.27.769664)
+
+Screened for the overlap-tanh follow-up. Rare-condition EM exposes pretrained failures and morphometric bias despite strong aggregate scores. Indirect transfer warning.
+
+**Transfer limit** · Training recall matching tests whether an operating-point difference explains the advantage. It cannot uniquely separate calibration from ranking because validation recall can drift and one matched point cannot establish global ranking or probability calibration. Equal-area R, F and P are invariant to threshold changes alone. All twelve supplied records describe distinct studies with substantive abstracts. No duplicate was apparent. None establishes the result in these five reused regions.
+
+[biorxiv 10.64898/2026.11.27.769664v1](../cycles/model-investigations/continuations/five-nonlinear-head/search-1.json) · [Also reviewed in morphology](#morphology-10-64898-2026-11-27-769664v1)
+
 ## Supervision and example selection
 
 Can high-scoring unmarked training rows reduce predictions outside paint without reducing Dice?
 
-Two Valency searches returned 16 IDs. Five abstracts informed this comparison. None tests this exact weighting rule on a fixed lung TEM classifier. The drawing cannot verify negative tissue identity.
+None establishes that the observed disagreements are genuine missing membrane or validates nonnegative PU risk in lung TEM. Preferential painting of visible membrane may violate representative-positive assumptions. The two pixel draws share images and cannot establish independent generalization.
 
 [Review](examples/README.md) · [Queries](examples/queries.json) · [All screening decisions](examples/screening.json)
+
+<a id="examples-2107-08394v1"></a>
+
+### Laurent Lejeune et al. · 2021-07-18 · preprint posted
+
+[A Positive/Unlabeled Approach for the Segmentation of Medical Sequences using Point-Wise Supervision](https://arxiv.org/abs/2107.08394v1)
+
+Screened for example-selection-repeat. Directly relevant PU segmentation with sparse positives and iterative Bayesian class-prior estimation. Sequence tracking limits transfer to individual TEM fields.
+
+**Transfer limit** · None establishes that the observed disagreements are genuine missing membrane or validates nonnegative PU risk in lung TEM. Preferential painting of visible membrane may violate representative-positive assumptions. The two pixel draws share images and cannot establish independent generalization.
+
+[arxiv 2107.08394v1](../cycles/model-investigations/searches/example-selection-repeat.json) · [Development proposal · example-selection-repeat](agenda.md#method-example-selection-repeat)
 
 <a id="examples-2206-06665v3"></a>
 
@@ -185,6 +473,30 @@ Lee and colleagues trained a first classifier, identified false positives and tr
 **Transfer limit** · This is a staged classification study. It cannot quantify gains from reweighting pixels in an unchanged representation.
 
 [pubmed 38116763](examples/searches/hard-mining.json) · [Emphasize high-scoring unmarked training pixels](agenda.md#example-selection)
+
+<a id="examples-2411-09553v4"></a>
+
+### Junwen Wang et al. · 2024-11-14 · preprint posted
+
+[OOD-SEG: Exploiting out-of-distribution detection techniques for learning image segmentation from sparse multi-class positive-only annotations](https://arxiv.org/abs/2411.09553v4)
+
+Screened for example-selection-repeat. Directly addresses pixel-wise positive-only supervision and mixed unlabeled pixels through out-of-distribution detection. Multiclass surgical imaging differs from binary membrane segmentation.
+
+**Transfer limit** · None establishes that the observed disagreements are genuine missing membrane or validates nonnegative PU risk in lung TEM. Preferential painting of visible membrane may violate representative-positive assumptions. The two pixel draws share images and cannot establish independent generalization.
+
+[arxiv 2411.09553v4](../cycles/model-investigations/searches/example-selection-repeat.json) · [Development proposal · example-selection-repeat](agenda.md#method-example-selection-repeat)
+
+<a id="examples-40779832"></a>
+
+### Yi, Le et al. · 2025-08-05 · electronic publication
+
+[Learning from certain regions of interest in medical images via probabilistic positive-unlabeled networks.](https://pubmed.ncbi.nlm.nih.gov/40779832/)
+
+Screened for example-selection-repeat. Directly models incomplete annotation of confidently discernible regions through probabilistic PU segmentation, expectation-maximization and latent mask uncertainty.
+
+**Transfer limit** · None establishes that the observed disagreements are genuine missing membrane or validates nonnegative PU risk in lung TEM. Preferential painting of visible membrane may violate representative-positive assumptions. The two pixel draws share images and cannot establish independent generalization.
+
+[pubmed 40779832](../cycles/model-investigations/searches/example-selection-repeat.json) · [Development proposal · example-selection-repeat](agenda.md#method-example-selection-repeat)
 
 <a id="examples-41868213"></a>
 
@@ -602,7 +914,7 @@ Curti and colleagues applied active semi-supervised segmentation and a separate 
 
 Can a change that improves membrane overlap also preserve the drawn course and the original image evidence used for measurement?
 
-Four Valency queries returned 40 hits, 37 distinct IDs and 14 retained abstracts. None tests this weighting rule on a fixed logistic head. The same eight fields recur across draws. T24 has only three measured chains. A missed drawing cannot identify an anatomical break or true thickness.
+Training precision matching tests sensitivity to operating point. It cannot cleanly separate calibration from ranking because validation precision may drift and a single precision target does not characterize the ranking. Thresholds alone cannot alter equal-area R, F or P. These five reused regions provide no independent validation.
 
 [Review](morphology/README.md) · [Queries](morphology/queries.json) · [All screening decisions](morphology/screening.json)
 
@@ -666,6 +978,30 @@ Kamenetsky and colleagues combined semiautomatic split-and-merge segmentation, m
 
 [pubmed 19760293](morphology/searches/renal-agreement.json)
 
+<a id="morphology-1503-05430v3"></a>
+
+### Toufiq Parag · 2015-03-18 · preprint posted
+
+[What Properties are Desirable from an Electron Microscopy Segmentation Algorithm](https://arxiv.org/abs/1503.05430v3)
+
+Screened for the overlap-course follow-up. Asymmetric training costs for EM merges and splits illustrate competing structural errors. Neuronal correction priorities may differ.
+
+**Transfer limit** · Training precision matching tests sensitivity to operating point. It cannot cleanly separate calibration from ranking because validation precision may drift and a single precision target does not characterize the ranking. Thresholds alone cannot alter equal-area R, F or P. These five reused regions provide no independent validation.
+
+[arxiv 1503.05430v3](../cycles/model-investigations/continuations/five-course-weighting/search-1.json) · [Also reviewed in classifier](#classifier-1503-05430v3)
+
+<a id="morphology-1709-02974v4"></a>
+
+### Jan Funke et al. · 2017-09-09 · preprint posted
+
+[Large Scale Image Segmentation with Structured Loss based Deep Learning for Connectome Reconstruction](https://arxiv.org/abs/1709.02974v4)
+
+Screened for the overlap-course follow-up. Structured MALIS affinity training targets EM connectivity errors. Agglomeration complicates attribution to training alone.
+
+**Transfer limit** · Training precision matching tests sensitivity to operating point. It cannot cleanly separate calibration from ranking because validation precision may drift and a single precision target does not characterize the ranking. Thresholds alone cannot alter equal-area R, F or P. These five reused regions provide no independent validation.
+
+[arxiv 1709.02974v4](../cycles/model-investigations/continuations/five-course-weighting/search-2.json) · [Training proposal · overlap-course](agenda.md#method-five-course-weighting)
+
 <a id="morphology-29993396"></a>
 
 ### Yan, Zengqiang et al. · 2018-04-19 · electronic publication
@@ -677,6 +1013,42 @@ Yan and colleagues added segment-level supervision of thin retinal vessel thickn
 **Transfer limit** · The networks learned new features and used vessel thickness supervision. A painted lung course provides location information without reliable anatomical thickness.
 
 [pubmed 29993396](morphology/rounds/missed-course/searches/pixel-weighting.json)
+
+<a id="morphology-30483069"></a>
+
+### Plaza, Stephen M et al. · 2018-11-13 · electronic publication
+
+[Analyzing Image Segmentation for Connectomics.](https://pubmed.ncbi.nlm.nih.gov/30483069/)
+
+Screened for the overlap-course follow-up. EM evaluation shows conventional metrics can obscure downstream errors and supports complementary structural diagnostics.
+
+**Transfer limit** · Training precision matching tests sensitivity to operating point. It cannot cleanly separate calibration from ranking because validation precision may drift and a single precision target does not characterize the ranking. Thresholds alone cannot alter equal-area R, F or P. These five reused regions provide no independent validation.
+
+[pubmed 30483069](../cycles/model-investigations/continuations/five-course-weighting/search-1.json)
+
+<a id="morphology-1905-10535v2"></a>
+
+### Constantin Pape et al. · 2019-05-25 · preprint posted
+
+[Leveraging Domain Knowledge to Improve Microscopy Image Segmentation with Lifted Multicuts](https://arxiv.org/abs/1905.10535v2)
+
+Screened for the overlap-course follow-up. Long-range graph constraints improved EM instance segmentation. This indirectly supports route context through inference rather than loss design.
+
+**Transfer limit** · Training precision matching tests sensitivity to operating point. It cannot cleanly separate calibration from ranking because validation precision may drift and a single precision target does not characterize the ranking. Thresholds alone cannot alter equal-area R, F or P. These five reused regions provide no independent validation.
+
+[arxiv 1905.10535v2](../cycles/model-investigations/continuations/five-course-weighting/search-2.json)
+
+<a id="morphology-1909-09872v2"></a>
+
+### Kisuk Lee et al. · 2019-09-21 · preprint posted
+
+[Learning and Segmenting Dense Voxel Embeddings for 3D Neuron Reconstruction](https://arxiv.org/abs/1909.09872v2)
+
+Screened for the overlap-course follow-up. EM metric embeddings and repulsive edges improved thin-object segmentation, yet systematic self-contact splits required agglomeration.
+
+**Transfer limit** · Training precision matching tests sensitivity to operating point. It cannot cleanly separate calibration from ranking because validation precision may drift and a single precision target does not characterize the ranking. Thresholds alone cannot alter equal-area R, F or P. These five reused regions provide no independent validation.
+
+[arxiv 1909.09872v2](../cycles/model-investigations/continuations/five-course-weighting/search-2.json) · [Training proposal · overlap-course](agenda.md#method-five-course-weighting)
 
 <a id="morphology-2002-01036v1"></a>
 
@@ -796,7 +1168,7 @@ Kirchhoff and colleagues targeted skeleton recall in thin-structure training on 
 
 **Transfer limit** · This is a motivation for testing training emphasis. It does not establish the proposed weighting effect with a linear classifier.
 
-[arxiv 2404.03010v2](morphology/searches/thin-paths.json) · [Give represented centreline locations equal training weight](agenda.md#course-weighting)
+[arxiv 2404.03010v2](morphology/searches/thin-paths.json) · [Give represented centreline locations equal training weight](agenda.md#course-weighting) · [Also reviewed in classifier](#classifier-2404-03010v2)
 
 <a id="morphology-2404-18539v2"></a>
 
@@ -808,7 +1180,7 @@ Liu and colleagues combined skeleton-derived weighting and a boundary correction
 
 **Transfer limit** · The abstract cannot attribute the improvement to weighting alone and does not establish a lung Dice effect.
 
-[arxiv 2404.18539v2](morphology/searches/em-continuity.json) · [Give represented centreline locations equal training weight](agenda.md#course-weighting)
+[arxiv 2404.18539v2](morphology/searches/em-continuity.json) · [Give represented centreline locations equal training weight](agenda.md#course-weighting) · [Also reviewed in representation](#representation-2404-18539v2) · [Also reviewed in classifier](#classifier-2404-18539v2)
 
 <a id="morphology-2406-13128v2"></a>
 
@@ -846,6 +1218,18 @@ Berger and colleagues examined the effect of connectivity conventions, annotated
 
 [arxiv 2412.14619v1](morphology/searches/topology-failures.json) · [Also reviewed in context](#context-2412-14619v1)
 
+<a id="morphology-2501-01022v3"></a>
+
+### Anna Grim et al. · 2025-01-02 · preprint posted
+
+[Efficient Connectivity-Preserving Instance Segmentation with Supervoxel-Based Loss Function](https://arxiv.org/abs/2501.01022v3)
+
+Screened for the overlap-course follow-up. Supervoxel topology loss offers a trainable connectivity precedent across curvilinear segmentation benchmarks. Lung transfer remains uncertain.
+
+**Transfer limit** · Training precision matching tests sensitivity to operating point. It cannot cleanly separate calibration from ranking because validation precision may drift and a single precision target does not characterize the ranking. Thresholds alone cannot alter equal-area R, F or P. These five reused regions provide no independent validation.
+
+[arxiv 2501.01022v3](../cycles/model-investigations/continuations/five-course-weighting/search-2.json) · [Training proposal · overlap-course](agenda.md#method-five-course-weighting) · [Also reviewed in classifier](#classifier-2501-01022v3)
+
 <a id="morphology-40223818"></a>
 
 ### Laudon, Aksel et al. · 2025-03-28 · electronic publication
@@ -869,6 +1253,18 @@ Viana da Silva and colleagues varied the training images in VessMAP, a fluoresce
 **Transfer limit** · This comparison changes which images train the model. It motivates fixing images and coordinates across arms and gives no estimate for a change in row weights.
 
 [pubmed 40424440](morphology/rounds/missed-course/searches/pixel-weighting.json)
+
+<a id="morphology-2509-03154v1"></a>
+
+### Karol Szustakowski et al. · 2025-09-03 · preprint posted
+
+[Preserving instance continuity and length in segmentation through connectivity-aware loss computation](https://arxiv.org/abs/2509.03154v1)
+
+Screened for the overlap-course follow-up. Connectivity losses reduced discontinuities under missing signal. Fluorescence axons provide indirect evidence for faint trajectories.
+
+**Transfer limit** · Training precision matching tests sensitivity to operating point. It cannot cleanly separate calibration from ranking because validation precision may drift and a single precision target does not characterize the ranking. Thresholds alone cannot alter equal-area R, F or P. These five reused regions provide no independent validation.
+
+[arxiv 2509.03154v1](../cycles/model-investigations/continuations/five-course-weighting/search-2.json) · [Training proposal · overlap-course](agenda.md#method-five-course-weighting) · [Also reviewed in classifier](#classifier-2509-03154v1)
 
 <a id="morphology-2511-17146v3"></a>
 
@@ -953,6 +1349,18 @@ Adhikary and colleagues compared Dice, clDice and connected components on 235 he
 **Transfer limit** · The reference masks were generated algorithmically. This measures disagreement in CT, with no independent anatomical adjudication.
 
 [pubmed 43083645](morphology/searches/topology-failures.json) · [Give represented centreline locations equal training weight](agenda.md#course-weighting)
+
+<a id="morphology-10-64898-2026-11-27-769664v1"></a>
+
+### Freckmann, L. et al. · 2026-12-03 · preprint posted
+
+[Where Pretrained Models Fall Short: Domain-specific Deep Learning for Mitochondria and Cristae Segmentation in Volume EM](https://doi.org/10.64898/2026.11.27.769664)
+
+Screened for the overlap-course follow-up. EM morphometric bias persisted despite high segmentation performance. Different organelles and imaging conditions limit transfer.
+
+**Transfer limit** · Training precision matching tests sensitivity to operating point. It cannot cleanly separate calibration from ranking because validation precision may drift and a single precision target does not characterize the ranking. Thresholds alone cannot alter equal-area R, F or P. These five reused regions provide no independent validation.
+
+[biorxiv 10.64898/2026.11.27.769664v1](../cycles/model-investigations/continuations/five-course-weighting/search-1.json) · [Also reviewed in classifier](#classifier-10-64898-2026-11-27-769664v1)
 
 <a id="morphology-20675608"></a>
 

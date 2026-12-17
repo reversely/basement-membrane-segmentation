@@ -59,10 +59,16 @@ def attach(root,program,topics,by_area,append):
             raise ValueError('Changed screening for '+parent)
         entry['searches'] = readings
         method = v['method']
-        t.update(prediction=v['prediction'],control=v['control'],decision=v['finding'],next=v['reject_if'],
+        locked = (f"Match the {rate} of the fresh logistic refit on each fold's training fields. "
+                  f"Compare {s['candidate']} with its original {s['control']} control and the refit. "
+                  'Use the nearest attainable training rate, then higher training Dice and the higher '
+                  'cutoff. Reuse the original maps and single draw. No new permutations or fits.')
+        t.update(prediction=v['prediction'],control=locked if v['action']=='measure' else v['control'],
+                 decision=v['finding'],next=v['reject_if'],screening=path.relative_to(PUBLIC.parent).as_posix(),
                  status='Authorized' if v['action']=='measure' else 'Closed')
         append(review['completed'],'Valency review','Research · '+title,[parent,name],[parent],
-               [v['finding'],v['limits'],v['prediction'],v['control'],v['reject_if'],
+               [v['finding'],v['limits'],v['prediction'],'Investigator suggestion · '+v['control'],
+                *(['Registered comparison · '+locked] if v['action']=='measure' else []),v['reject_if'],
                 method['action'].capitalize()+' · '+method['change'],method['control'],method['prediction'],
                 method['reject_if'],method['labels'],method['cost']],'screen-'+parent,path)
         public = PUBLIC/name

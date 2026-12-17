@@ -1,0 +1,131 @@
+{
+  "trial": "five-encoder-depth",
+  "assignment": "7d7a7bd550dc2097005d0567882cf1b6018ec95e07e6f893c29a5e381163cdf1",
+  "outcome": "0a037e8ac5e042ff867da2dc7f6edaf1c72097650e9c7b0104c47396db70770d",
+  "estimate": {
+    "parent": {
+      "dice": 0.4358563835809488,
+      "precision": 0.44641560358464144,
+      "recall": 0.5074072805216951
+    },
+    "candidate": {
+      "dice": 0.4528615105551839,
+      "precision": 0.4880062247756568,
+      "recall": 0.5249488521538239
+    },
+    "delta": {
+      "dice": 0.01700512697423512,
+      "precision": 0.041590621191015364,
+      "recall": 0.017541571632128772
+    },
+    "regions": {
+      "T01": {
+        "parent": {
+          "dice": 0.3131000011587805,
+          "precision": 0.25909490528115303,
+          "recall": 0.43451253756590197
+        },
+        "candidate": {
+          "dice": 0.35319422211550827,
+          "precision": 0.2508270815568806,
+          "recall": 0.5991726905176197
+        },
+        "delta": {
+          "dice": 0.040094220956727766,
+          "precision": -0.008267823724272427,
+          "recall": 0.1646601529517177
+        }
+      },
+      "T24": {
+        "parent": {
+          "dice": 0.5792139936392549,
+          "precision": 0.6011127788823488,
+          "recall": 0.5588546879908819
+        },
+        "candidate": {
+          "dice": 0.6254036636072602,
+          "precision": 0.5988580445014976,
+          "recall": 0.6544118184275705
+        },
+        "delta": {
+          "dice": 0.04618966996800533,
+          "precision": -0.00225473438085122,
+          "recall": 0.09555713043668856
+        }
+      },
+      "T28": {
+        "parent": {
+          "dice": 0.4965602279647828,
+          "precision": 0.6762091985092353,
+          "recall": 0.39232971759198754
+        },
+        "candidate": {
+          "dice": 0.5477073170731708,
+          "precision": 0.699083127329078,
+          "recall": 0.4502192018439093
+        },
+        "delta": {
+          "dice": 0.051147089108388,
+          "precision": 0.022873928819842626,
+          "recall": 0.05788948425192175
+        }
+      },
+      "T32": {
+        "parent": {
+          "dice": 0.332898631331546,
+          "precision": 0.22881994613648138,
+          "recall": 0.70101685232446
+        },
+        "candidate": {
+          "dice": 0.35008787450308926,
+          "precision": 0.24691570966117796,
+          "recall": 0.6405892467211677
+        },
+        "delta": {
+          "dice": 0.017189243171543245,
+          "precision": 0.01809576352469658,
+          "recall": -0.0604276056032923
+        }
+      },
+      "T40": {
+        "parent": {
+          "dice": 0.4575090638103798,
+          "precision": 0.4668411891139886,
+          "recall": 0.4503226071352444
+        },
+        "candidate": {
+          "dice": 0.387914475476891,
+          "precision": 0.6443471608296498,
+          "recall": 0.28035130325885255
+        },
+        "delta": {
+          "dice": -0.0695945883334888,
+          "precision": 0.17750597171566124,
+          "recall": -0.16997130387639187
+        }
+      }
+    },
+    "fields": 9,
+    "relative": 0.03901543631074722,
+    "wins": 4
+  },
+  "meets_target": true,
+  "method_supported": true,
+  "review": {
+    "finding": "Across five equally weighted regions, overlap-middle improved Dice from 0.43586 to 0.45286 (+0.01701, 4/5 wins). Precision rose 0.04159 and recall 0.01754. Route preference P rose 0.01431 and faint reach F rose 0.03229. Against the linear refit, Dice improved 0.01682. Against matched overlap-late, Dice improved 0.01578 and precision 0.02945, while recall fell 0.00227. P rose only 0.00189 and F fell 0.00483. Omission length decreased in seven of nine fields, but increased in T05 (+58 nm) and T38 (+37 nm).",
+    "counterexample": "T40 lost 0.06959 Dice against archive despite gaining 0.17751 precision, with recall falling 0.16997. It gained 0.04993 Dice against late. T28 reversed in the opposite direction, gaining 0.05115 against archive but losing 0.08253 against late. T32 gained Dice despite lower recall.",
+    "interpretation": "The matched comparison suggests that middle representation helped precision more consistently than faint recovery at the aggregate level. The archived gains in F and P largely disappear against late. Regional reversals limit any general preference. These are exploratory observations from a previously studied collection.",
+    "next_experiment": "Does middle representation retain its Dice advantage over late at matched recall without increasing omission length, particularly in T28 and T40?",
+    "control": "Vary representation placement alone. Hold overlap processing, training data, refit procedure and evaluation fixed. Compare paired regions at a prespecified matched-recall operating point, retaining equal region weights and reporting P, F and omission length separately.",
+    "reject_if": "Reject the proposed precision advantage at matched recall if mean Dice or precision fails to improve. Reject an omission-safe interpretation if mean omission length increases, and report regional harms even when the mean improves."
+  },
+  "request": "a5f93b9f30058f4c79c18606c1dfde2649665df7bb7459923ee4aef446f8b86b",
+  "usage": {
+    "input_tokens": 12778,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 466,
+    "reasoning_output_tokens": 44
+  },
+  "completed": "2026-12-17T06:11:01.571492+00:00"
+}

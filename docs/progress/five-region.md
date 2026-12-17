@@ -13,7 +13,9 @@ The leading candidate must improve on the archived overlap mask and every matche
 | Overlap candidate | Dice | vs archive | Relative | Precision | Recall | Regions improved | All controls beaten |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | [overlap-tanh](threads/five-nonlinear-head.md) | 45.79% | +2.21 pp | +5.06% | 50.18% | 50.24% | 4/5 | Yes |
+| [overlap-middle](threads/five-encoder-depth.md) | 45.29% | +1.70 pp | +3.90% | 48.80% | 52.49% | 4/5 | Yes |
 | [overlap-course](threads/five-course-weighting.md) | 44.20% | +0.62 pp | +1.42% | 45.01% | 51.36% | 4/5 | Yes |
+| [overlap-hard](threads/five-example-selection.md) | 43.54% | -0.042 pp | -0.096% | 44.99% | 50.37% | 3/5 | No |
 
 ## Where gains came from
 
@@ -22,7 +24,9 @@ Changes below use archived overlap on the same fields. Recovery measures coverag
 | Arm | Recovery | Faint reach | Route preference | Ten-slot retrieval | Placement error (nm) |
 | --- | --- | --- | --- | --- | --- |
 | overlap-tanh | +3.55 pp | +1.46 pp | +1.44 pp | +16.90 pp | -3.54 |
+| overlap-middle | +4.59 pp | +3.23 pp | +1.43 pp | +10.71 pp | -0.34 |
 | overlap-course | +0.13 pp | -0.10 pp | -1.68 pp | +3.49 pp | -0.28 |
+| overlap-hard | +0.43 pp | +0.19 pp | +1.21 pp | +14.05 pp | +0.00 |
 
 ## overlap-course
 
@@ -95,3 +99,75 @@ Overlapping tanh will exceed archived W+E overlap in equal-region Dice and also 
 Positive omission changes mean longer missed stretches along the drawing. The microscope scale converts lengths to nanometres. These values do not measure membrane thickness.
 
 **Next question** · Does tanh retain its Dice and route-preference advantage over identity at matched recall without increasing omission length? Compare paired threshold sweeps with a prespecified recall target and region-level reporting.
+
+## overlap-hard
+
+2026-12-17 06:05:06 UTC · Primary candidate · [Protocol](experiments/five-example-selection/protocol.md) · [All scores](experiments/five-example-selection/results.json)
+
+Overlapping hard will exceed archived W+E, fresh W+E and permuted overlap on equal-region Dice. Precision will exceed both fresh controls. A repeated image 4 loss against permutation accompanied by lower recall and faint reach would qualify even a mean win as a field-dependent tradeoff. A loss there against fresh W+E too would strengthen concern about suppressing useful membrane predictions.
+
+| Control | Control Dice | Dice gain | Relative | Precision change | Recall change | Wins |
+| --- | --- | --- | --- | --- | --- | --- |
+| overlap-archive | 43.59% | -0.042 pp | -0.096% | +0.34 pp | -0.37 pp | 3 |
+| overlap-linear | 43.60% | -0.060 pp | -0.14% | +0.28 pp | -0.34 pp | 3 |
+| overlap-permuted | 43.62% | -0.081 pp | -0.19% | +0.71 pp | -0.83 pp | 2 |
+
+| Region | Archive | Candidate | Dice change | Precision change | Recall change |
+| --- | --- | --- | --- | --- | --- |
+| T01 | 31.31% | 30.87% | -0.44 pp | -0.088 pp | -0.45 pp |
+| T24 | 57.92% | 57.94% | +0.016 pp | +1.86 pp | -1.49 pp |
+| T28 | 49.66% | 48.93% | -0.72 pp | +0.32 pp | -1.00 pp |
+| T32 | 33.29% | 33.58% | +0.29 pp | +0.29 pp | -0.68 pp |
+| T40 | 45.75% | 46.40% | +0.65 pp | -0.66 pp | +1.79 pp |
+
+| Field | Region | Archive | Candidate | Dice change | Precision | Recall | Longest omission change (nm) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| T05 | T01 | 19.10% | 18.94% | -0.17 pp | 12.35% | 40.59% | +7.6 |
+| T11 | T01 | 48.27% | 48.65% | +0.38 pp | 39.14% | 64.27% | +3.2 |
+| T17 | T01 | 26.55% | 25.03% | -1.53 pp | 25.98% | 24.14% | +15.8 |
+| T26 | T24 | 57.92% | 57.94% | +0.016 pp | 61.97% | 54.39% | +2.3 |
+| T28 | T28 | 49.66% | 48.93% | -0.72 pp | 67.94% | 38.23% | -7.5 |
+| T38 | T32 | 30.65% | 31.17% | +0.53 pp | 19.03% | 86.10% | +13.5 |
+| T39 | T32 | 35.93% | 35.99% | +0.051 pp | 27.31% | 52.74% | -38.2 |
+| T44 | T40 | 47.49% | 49.06% | +1.57 pp | 47.78% | 50.42% | -122.2 |
+| T46 | T40 | 44.01% | 43.74% | -0.27 pp | 44.26% | 43.22% | -126.4 |
+
+Positive omission changes mean longer missed stretches along the drawing. The microscope scale converts lengths to nanometres. These values do not measure membrane thickness.
+
+**Next question** · Does hard-example selection preserve its route and omission benefits when recall is matched, particularly in T01 and T28? Compare prespecified operating points at matched recall and examine paired regional Dice, precision, P, F and omission lengths.
+
+## overlap-middle
+
+2026-12-17 06:10:43 UTC · Primary candidate · [Protocol](experiments/five-encoder-depth/protocol.md) · [All scores](experiments/five-encoder-depth/results.json)
+
+Overlapping block 6 will improve equal-region Dice over archived W+E overlap, fresh W+E overlap and block 9 overlap. The joint representation explanation additionally predicts improved marked-route preference over both fresh controls. Report original-grid effects, precision, recall, recovery, faint reach, review hits, error and displacement separately. Auxiliary gains cannot rescue a failed primary comparison.
+
+| Control | Control Dice | Dice gain | Relative | Precision change | Recall change | Wins |
+| --- | --- | --- | --- | --- | --- | --- |
+| overlap-archive | 43.59% | +1.70 pp | +3.90% | +4.16 pp | +1.75 pp | 4 |
+| overlap-linear | 43.60% | +1.68 pp | +3.86% | +4.09 pp | +1.79 pp | 4 |
+| overlap-late | 43.71% | +1.58 pp | +3.61% | +2.95 pp | -0.23 pp | 4 |
+
+| Region | Archive | Candidate | Dice change | Precision change | Recall change |
+| --- | --- | --- | --- | --- | --- |
+| T01 | 31.31% | 35.32% | +4.01 pp | -0.83 pp | +16.47 pp |
+| T24 | 57.92% | 62.54% | +4.62 pp | -0.23 pp | +9.56 pp |
+| T28 | 49.66% | 54.77% | +5.11 pp | +2.29 pp | +5.79 pp |
+| T32 | 33.29% | 35.01% | +1.72 pp | +1.81 pp | -6.04 pp |
+| T40 | 45.75% | 38.79% | -6.96 pp | +17.75 pp | -17.00 pp |
+
+| Field | Region | Archive | Candidate | Dice change | Precision | Recall | Longest omission change (nm) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| T05 | T01 | 19.10% | 27.02% | +7.92 pp | 18.53% | 49.88% | +58.2 |
+| T11 | T01 | 48.27% | 40.74% | -7.54 pp | 29.55% | 65.54% | -158.4 |
+| T17 | T01 | 26.55% | 38.20% | +11.65 pp | 27.17% | 64.33% | -807.6 |
+| T26 | T24 | 57.92% | 62.54% | +4.62 pp | 59.89% | 65.44% | -299.5 |
+| T28 | T28 | 49.66% | 54.77% | +5.11 pp | 69.91% | 45.02% | -957.4 |
+| T38 | T32 | 30.65% | 32.17% | +1.53 pp | 20.66% | 72.66% | +36.7 |
+| T39 | T32 | 35.93% | 37.85% | +1.91 pp | 28.72% | 55.46% | -1027.3 |
+| T44 | T40 | 47.49% | 50.50% | +3.00 pp | 75.59% | 37.91% | -103.2 |
+| T46 | T40 | 44.01% | 27.09% | -16.92 pp | 53.28% | 18.16% | -171.1 |
+
+Positive omission changes mean longer missed stretches along the drawing. The microscope scale converts lengths to nanometres. These values do not measure membrane thickness.
+
+**Next question** · Does middle representation retain its Dice advantage over late at matched recall without increasing omission length, particularly in T28 and T40?

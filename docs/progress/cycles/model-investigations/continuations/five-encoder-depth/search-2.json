@@ -1,0 +1,105 @@
+{
+  "server": "valency",
+  "started": "2026-12-17T06:11:18.863525+00:00",
+  "query": {
+    "id": "search-2",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Trainable topology aware segmentation with adaptive hard positive mining and multiscale feature fusion for recovering faint discontinuous membranes in transmission electron microscopy",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  "plan": "15dc93ddd6156229971d413f6c35f81e0ce01c7e01ef120cf543b9ac77d74d37",
+  "response_digest": "a190359c2a0d4f5d7534cee47e0b0a65fe1a2982def1a2f1267f78f766bc9508",
+  "papers": [
+    {
+      "id": "2609.29717v1",
+      "title": "TopoFuse: Topology-Aware Tri-Planar Fusion for 3D Cryo-Electron Tomography Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2609.29717",
+      "first_author": "Rohit Kumar Salla",
+      "author_count": 4,
+      "first_available": {
+        "value": "2026-08-31",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2404.18539v2",
+      "title": "Enhancing Boundary Segmentation for Topological Accuracy with Skeleton-based Methods",
+      "doi": "10.24963/ijcai.2024/121",
+      "source": "arxiv",
+      "base_id": "2404.18539",
+      "first_author": "Chuni Liu",
+      "author_count": 8,
+      "first_available": {
+        "value": "2024-04-29",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "42341831",
+      "title": "Topology-aware segmentation for tubular structure in 3D microscopy.",
+      "doi": "10.1088/1361-6560/ae8216",
+      "source": "pubmed",
+      "base_id": "42341831",
+      "first_author": "Sun, Yiwen",
+      "author_count": 8,
+      "first_available": {
+        "value": "2026-07-08",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "2202.03430v1",
+      "title": "A Topology-Attention ConvLSTM Network and Its Application to EM Images",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2202.03430",
+      "first_author": "Jiaqi Yang",
+      "author_count": 4,
+      "first_available": {
+        "value": "2022-02-07",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2109.12363v1",
+      "title": "Contrastive Learning for Mitochondria Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2109.12363",
+      "first_author": "Zhili Li",
+      "author_count": 4,
+      "first_available": {
+        "value": "2021-09-25",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2101.02877v1",
+      "title": "HIVE-Net: Centerline-Aware HIerarchical View-Ensemble Convolutional Network for Mitochondria Segmentation in EM Images",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2101.02877",
+      "first_author": "Zhimin Yuan",
+      "author_count": 5,
+      "first_available": {
+        "value": "2021-01-08",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    }
+  ]
+}

@@ -44,6 +44,10 @@ Does correctly aligned morphology information improve Dice at matched precision 
 
 [Screened literature and proposals](../literature/morphology/README.md) · [Screening decisions](../literature/morphology/screening.json)
 
+**Future protocol** · [Training proposal · overlap-course](../literature/agenda.md#method-five-course-weighting)
+
+Add one differentiable route-ranking loss to the existing aligned model. Sample endpoint pairs along training drawing skeletons. Within a bounded corridor compare the drawn path with the highest-scoring length-matched alternative crossing confirmed background. Penalize failure of the drawn path's soft-minimum foreground logit to exceed the alternative's by a fixed margin using softplus. Skip ambiguous crossings. This adapts connectivity and repulsion principles without changing inference. A new protocol and data-availability check are required.
+
 ## Worklog
 
 ### Test all regions · Recover long missed stretches
@@ -64,7 +68,20 @@ Equal centreline weighting raised equal-region Dice by 0.425 percentage points o
 
 With equal region weights, overlap-course improved Dice from 0.435856 to 0.442036 versus archived overlap (+0.006180), with precision +0.003698 and recall +0.006165. Four of five regions improved, led by T28 (+0.012887) and T24 (+0.012695). Dice also improved against matched permuted (+0.009698) and linear refit (+0.005992). Against archive, route preference P fell 0.016825 and faint reach F fell 0.001030. Both also declined against permuted and refit. Omission length decreased in seven of nine fields.
 
+### Match training precision · overlap-course
+
+2026-12-17 · 06:05 UTC · Follow-up question · [Full entry](../cycles/journal.md#question-five-course-weighting)
+
+overlap-archive/P · T01 -2.210 pp, T32 -3.571 pp, T40 -2.632 pp
+
+### Research · Match training precision · overlap-course
+
+2026-12-17 · 06:06 UTC · Valency review · [Full entry](../cycles/journal.md#screen-five-course-weighting)
+
+Aligned morphology gained mean Dice against archive, refit and permutations, but equal-area route preference declined in T01, T32 and T40 against both archive and refit. Retained evidence supports examining this discrepancy. No supplied abstract establishes precision matching as a calibration test.
+
 ## Related questions
 
 - [Recover long missed stretches](course-weighting.md)
 - [Controlled combinations](interactions.md)
+- [Match training precision · overlap-course](match-five-course-weighting.md)

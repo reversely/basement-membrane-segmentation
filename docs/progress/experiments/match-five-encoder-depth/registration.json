@@ -1,0 +1,147 @@
+{
+  "design": {
+    "proposal": "match-five-encoder-depth",
+    "area": "representation",
+    "cycle": "model-investigations",
+    "operator": "match-rate",
+    "study": "overlap01",
+    "source_trial": "five-encoder-depth",
+    "search": "all",
+    "seed_offset": 0,
+    "arms": [
+      "linear",
+      "late",
+      "middle"
+    ],
+    "primary": "middle",
+    "control": "late",
+    "parent": "W+E",
+    "match": "recall",
+    "review": "1da755d8e4c70a9b4b29b3a7cf451eb093e50579433c8a327cd5caeac36dffda",
+    "policy": "09331d91520c9577ace98a1a023425db945662db4610061c09780d3621b62a4b",
+    "limits": {
+      "max_fits": 0,
+      "max_cpu_hours": 18,
+      "max_seconds": 18000,
+      "max_gb": 12,
+      "max_attempts": 2
+    }
+  },
+  "protocol": "b88a55bf876b76a7b7671368fb1e8d9b0277082fabb4ac94589b6fdfcd734a8b",
+  "controller": "e1f7905487c7a60373ddd962699d7fd8b2f3544084339c8ebca26a1650f24148",
+  "reference": "093a302a8f5d2819075fb33a64533fdd3c20e1749eead5768976ba2cd6641692",
+  "inputs": {
+    "T01": {
+      "head": "4ef33c1242c955737460c217022684b4a6e09a5442abfab464fac5ba3cc58ba7",
+      "parent": "515aec73958e14251529249e15983df515ec8b96d3a47f2cc29ab8b02f1ee122",
+      "parent_threshold": 2.8186511993408203,
+      "test": [
+        "T05",
+        "T11",
+        "T17"
+      ],
+      "train": [
+        "T26",
+        "T28",
+        "T38",
+        "T39",
+        "T44",
+        "T46"
+      ],
+      "coordinate_digest": "a230c1a17f29be19b56f23f22c421ea6cb8e2f15f8c704f5abf4293e5fc7f430"
+    },
+    "T24": {
+      "head": "de292ca053282e60fa51951da4267020abba4164b27e150b75e1dc5ca0ebf45f",
+      "parent": "23f5351ae5aa55d9be1a97d963ea97ac508d134a938d21c41e87688cdc44b862",
+      "parent_threshold": 2.7727537155151367,
+      "test": [
+        "T26"
+      ],
+      "train": [
+        "T05",
+        "T11",
+        "T17",
+        "T28",
+        "T38",
+        "T39",
+        "T44",
+        "T46"
+      ],
+      "coordinate_digest": "7f64721b74544f5724c1552944d97fead8de6344d20f0a673c9b3222d892b67c"
+    },
+    "T28": {
+      "head": "655c1e2e43df6f30a1d22ab61be09d4ad6412055a2fb28057ae8d0cff383b96e",
+      "parent": "986187879a766058a2c08d36441278c8d7a9e3b5842774f4706271687854a396",
+      "parent_threshold": 3.0041637420654297,
+      "test": [
+        "T28"
+      ],
+      "train": [
+        "T05",
+        "T11",
+        "T17",
+        "T26",
+        "T38",
+        "T39",
+        "T44",
+        "T46"
+      ],
+      "coordinate_digest": "4354cd52970fa788069e8e84f7596c55c5acea8600523b56221a3e769bbdd69f"
+    },
+    "T32": {
+      "head": "7223b3034dbbd174da8ab81c314f8d16bbbb9f8fa6c301e2d0ab4a4102fa8eed",
+      "parent": "9963de771fcb4bc152d3afd07a99f1422d59555f10f9b3e315502ef6f7fb3c8b",
+      "parent_threshold": 2.8100757598876953,
+      "test": [
+        "T38",
+        "T39"
+      ],
+      "train": [
+        "T05",
+        "T11",
+        "T17",
+        "T26",
+        "T28",
+        "T44",
+        "T46"
+      ],
+      "coordinate_digest": "420ded1833f7128f67698ed886923c9fd6bfc03c3b17c0970616558beb5473c7"
+    },
+    "T40": {
+      "head": "17aa24abff0aa87e28e171416f37b0bf91a4a7b503b3eaa25ff262b7900b0f48",
+      "parent": "4083cf064822285dcedb42e8557f9d18e8267d443945125b58a693617bd567cd",
+      "parent_threshold": 2.887362480163574,
+      "test": [
+        "T44",
+        "T46"
+      ],
+      "train": [
+        "T05",
+        "T11",
+        "T17",
+        "T26",
+        "T28",
+        "T38",
+        "T39"
+      ],
+      "coordinate_digest": "6bf23d8649cbf8cd3a0044d5401ba4cccaab92f4d631cadf907472f564521286"
+    }
+  },
+  "sources": {
+    "match_trial.py": "7bf1dc1567fb3040f5a826bd09eb43931558df1cca30c613b8406d917a3a3566",
+    "continuation_design.py": "e5359a9414ea237e7eec87d7388a159de81a079150c2518fc988453bc0625191",
+    "course_trial.py": "7d58a779494346f23715b862950f7bd0ba9ff3bf2959a4a39ca15f96ec0571bd",
+    "five_depth.py": "8d661d3f1a74aee6cd4fe2b69ddbaf528d1654d0cbc35e3796f7bb0e6d55b892",
+    "five_models.py": "282c8e0f43508bbb3821f703413888bd0385d668b61beef8de80d76e6886efe7",
+    "five_trial.py": "010d1cbdd03a3499d3f0aed47a5203ff5345e501f43fe084ece28e93dcdb90d0",
+    "fixed_board.py": "400e1351f1868dd5b20aeac30bc5dbb622be30173abee331aff3ad4a959b98bd",
+    "grid_features.py": "eb99b5a4e1a0d6af85d69e1f1c0997f9bddc70a631269406319d1239d3fd6d3f",
+    "head_models.py": "1268cdfccb8a92c7df47158bf2f7eb33363acb848bb706093a906be9a74c307d",
+    "map_evidence.py": "1c82f00d8ac09955e850fa279094e4bca6c16e9cd6a5fea23bd77cc42b77120f",
+    "matched_rate.py": "11cc7a12b3866b9cebdc27788aef5cfc9e728017108a78cfb730d16594952aac",
+    "matrix_trial.py": "9883fbe2c2aaa793fde3f4c6806273dedbe17c40064bd654bc1dc529202e3b7f",
+    "trial_measure.py": "92423e3f4f2960c336740b8f015ee3e9b11e55f1a2bb6a4a4034cff45f641436"
+  },
+  "prior": "de43bdfafa0668cc2e651d8cff3b8408cefd00f2d3b021f7cd8f9bb7dccf5755",
+  "outcome": "0a037e8ac5e042ff867da2dc7f6edaf1c72097650e9c7b0104c47396db70770d"
+}

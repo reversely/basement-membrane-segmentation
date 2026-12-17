@@ -1,0 +1,28 @@
+{
+  "proposal": "match-five-nonlinear-head",
+  "area": "classifier",
+  "cycle": "model-investigations",
+  "operator": "match-rate",
+  "study": "overlap01",
+  "source_trial": "five-nonlinear-head",
+  "search": "all",
+  "seed_offset": 0,
+  "arms": [
+    "linear",
+    "identity",
+    "tanh"
+  ],
+  "primary": "tanh",
+  "control": "identity",
+  "parent": "W+E",
+  "match": "recall",
+  "review": "788e2df8bb9fc0d8652d93121da105fd7cedd6062c57a8dc7240b54ceddbb5e5",
+  "policy": "09331d91520c9577ace98a1a023425db945662db4610061c09780d3621b62a4b",
+  "limits": {
+    "max_fits": 0,
+    "max_cpu_hours": 18,
+    "max_seconds": 18000,
+    "max_gb": 12,
+    "max_attempts": 2
+  }
+}
