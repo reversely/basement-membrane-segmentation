@@ -205,7 +205,8 @@ def run(name,action):
                 (cycle.local/'pause').unlink(missing_ok=True)
                 # Retry blocked transitions from the same signed packets. A completed
                 # answer is replayed, and outstanding token and job limits still apply.
-                for scope in (cycle.state,cycle.state.get('five',{}),cycle.state.get('matrix',{})):
+                for scope in (cycle.state,cycle.state.get('five',{}),cycle.state.get('matrix',{}),
+                              cycle.state.get('transfer',{})):
                     for task in list(scope.get('errors',{})):
                         if cycle.state['dispatches'].get(task,0)>=cycle.limits['dispatch_attempts']:
                             continue

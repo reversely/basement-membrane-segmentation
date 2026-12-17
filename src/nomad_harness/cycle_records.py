@@ -211,6 +211,8 @@ def attach(areas,topics):
                    [summary[k] for k in ('finding','limitation','method','control','prediction','reject_if')],
                    root.name+'-review-'+topic['id'],file)
         matrices(root,program,topics,by_area,append)
+        from . import transfer_records
+        transfer_records.attach(root,program,topics,by_area,append)
         for name in list(plan['seeds'])+[k for k,_ in records]:
             topic = topics[name]
             if 'outcome' not in topic:
@@ -238,7 +240,7 @@ def local_status(programs):
         state = read(path)
         active = state.get('agent')
         row = {k:state[k] for k in ('id','status','started','used','dispatches','successors','errors','five','matrix',
-                                  'publication_error')
+                                  'transfer','publication_error')
                if k in state}
         row['limits'] = p['plan']['limits']
         row['investigator'] = {k:active[k] for k in ('task','started','attempt') if k in active} if active else None

@@ -40,6 +40,37 @@ An investigator still has to interpret new mechanisms and define new
 operators. The trial runner cannot grant itself permission to rewrite the
 sealed scientific procedure.
 
+## How a promising combination reaches the common score
+
+```mermaid
+flowchart TD
+    A["Matched development matrix · every factor subset"] --> B["Verify Dice from native counts"]
+    B --> C{"Above strongest single and every one-factor removal?"}
+    C -->|No| D["Keep full result and rejection reason"]
+    C -->|Yes| E["Admit every qualifying cell"]
+    E --> F["Select primary by largest minimum gain"]
+    F --> G["Assign the combination investigator a forecast and falsifier"]
+    G --> H{"All fixed controls complete and identical where shared?"}
+    H -->|Missing| I["Wait for registered single-method studies"]
+    I --> H
+    H -->|Conflict| J["Record block and preserve receipts"]
+    H -->|Verified| K["Reserve union of new subsets across five folds"]
+    K --> L["Verify training rows, labels, weights and initialization"]
+    L --> M["Fit, calibrate on training fields and seal both grids"]
+    M --> N["Score every region, control and original-grid contrast"]
+    N --> O{"Above archive, refit, all singles and immediate subsets?"}
+    O -->|Yes| P["Rank by overlap Dice"]
+    O -->|No| Q["Record tied or losing control"]
+    P --> R["Publish full table and assign interpretation"]
+    Q --> R
+```
+
+The [admission policy](../cycles/model-investigations/transfer.md) precedes
+the first matrix release. The [score table](../five-region.md) uses only
+complete fixed cases. A new score cannot change which development contrast
+was primary. Shared subsets carry the same row and threshold identities
+in every comparison that uses them.
+
 ## Evidence across the research areas
 
 | Observation | Alternative explanations | Discriminating comparison | Evidence record |

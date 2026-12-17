@@ -20,11 +20,19 @@ validates its citations and records the decision. A repeat uses the second
 archived training draw. The five-region worker separately repeats promising
 interventions on the common benchmark. Both register before fitting. The
 queue stops when every transition finishes, time runs out or no authorized
-work remains. Review `errors`, `five.errors`, `matrix.errors` and
+work remains. Review `errors`, `five.errors`, `matrix.errors`, `transfer.errors` and
 `publication_error` for a blocked branch. The Overview pane follows
 `best_fixed` in the [research feed](http://127.0.0.1:8765/api/research).
 Compare with the [published table](../progress/five-region.md) after
 the next publication event.
+
+The [transfer policy](../progress/cycles/model-investigations/transfer.md)
+applies to completed factorial studies. Look under `transfer.entries` for
+the admitted cells, waiting controls, new job identity and report. A
+screening with no accepted cells closes that branch. The investigator
+can explain a forecast or loss, and the controller determines admission
+from the unrounded evidence. Labeled validation images are never supplied
+to the reviewer. The [flowchart](../progress/maps/harness.md) covers both outcomes.
 
 Inspect `.nomad/cycles/model-investigations/state.json` for agent activity,
 reservations and events. `turns/<task>/<attempt>/` holds the scoped packet,

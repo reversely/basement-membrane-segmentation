@@ -3,7 +3,7 @@ import time
 import subprocess
 import sys
 
-from . import desk, five_policy, matrix_cycle, repeat_trial, score_review
+from . import desk, five_policy, matrix_cycle, repeat_trial, score_review, transfer_cycle
 from .cycle import pin
 from .data import ROOT
 from .trial_control import PUBLIC, digest, read, slug
@@ -99,7 +99,7 @@ def active_trials():
 def publish(cycle):
     """Only the controller writes generated pages. A failed export does not invalidate a fit."""
     state = cycle.state
-    allowed = ('decisions','successors','five','matrix','proposals','errors','trials')
+    allowed = ('decisions','successors','five','matrix','transfer','proposals','errors','trials')
     public = {k:state[k] for k in allowed if k in state}
     released = {f.parent.name:f.stat().st_mtime_ns for f in PUBLIC.glob('*/results.json')}
     version = digest(dict(study=public,results=released))
@@ -121,7 +121,8 @@ def dispatch(cycle,running):
     if room<=0:
         return
     state = cycle.state
-    targets = {**matrix_cycle.pending(cycle),**five_policy.pending(cycle),**state['trials']}
+    targets = {**transfer_cycle.pending(cycle),**matrix_cycle.pending(cycle),
+               **five_policy.pending(cycle),**state['trials']}
     for name,expected in targets.items():
         if (name in state['errors'] or name in running or (PUBLIC/name/'results.json').exists()
                 or name in state['decisions']):
@@ -165,6 +166,7 @@ def advance(cycle):
         if cycle.state.get('five'):
             five_policy.assess(cycle)
         matrix_cycle.advance(cycle)
+        transfer_cycle.advance(cycle)
         publish(cycle)
         running = active_trials()
         dispatch(cycle,running)
@@ -184,9 +186,10 @@ def advance(cycle):
         pending = sorted(set(state['trials'])-state['errors'].keys()-state['successors'].keys())
         pending += sorted(set(five_policy.pending(cycle))-state['errors'].keys())
         pending += sorted(set(matrix_cycle.pending(cycle))-state['errors'].keys())
+        pending += sorted(set(transfer_cycle.pending(cycle))-state['errors'].keys())
         if not pending:
             blocked = {**state['errors'],**state.get('five',{}).get('errors',{}),
-                       **state.get('matrix',{}).get('errors',{})}
+                       **state.get('matrix',{}).get('errors',{}),**state.get('transfer',{}).get('errors',{})}
             cycle.status('blocked' if blocked else 'complete',errors=blocked,used=cycle.used)
             return
         if pending!=idle:

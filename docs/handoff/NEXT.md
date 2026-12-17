@@ -20,8 +20,9 @@ The matched contributors exposed a trade-off in every region. Do not retry
 the center-weighting branch under the same hypothesis. The intensity
 alignment test closed after a loss. Track the [five-region queue](../progress/five-region.md)
 and [interaction matrix](../progress/experiments/joint-t28-0/README.md).
-Implement and observe the [transfer contract](../progress/cycles/model-investigations/transfer.md)
-for joint changes. Retain the independent
+Observe the [transfer contract](../progress/cycles/model-investigations/transfer.md)
+for joint changes when the matrix releases. The operator can verify two
+released single-method studies. Its first joint result is pending. Retain the independent
 mechanism tests and the interaction with grid spacing.
 The [context](../progress/literature/context/README.md) map distinguishes a
 moving score discontinuity from a wrong turn. The [robustness](../progress/literature/robustness/README.md)
