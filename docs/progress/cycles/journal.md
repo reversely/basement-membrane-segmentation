@@ -1937,3 +1937,55 @@ None. Close this gating claim under the unchanged registered decision.
 Matched uniform fusion and shuffled weights already tested the proposed weighting mechanism.
 
 The registered decision is final. No retrospective threshold or target-region exception is warranted.
+
+<a id="paired-draws-screening"></a>
+
+## 2026-12-17 · 14:12 UTC | Does centerline support shorten omissions across training draws?
+
+Evidence review · [paired-draws](../threads/paired-draws.md) · [foreground-five-nonlinear-head-grids](../threads/foreground-five-nonlinear-head-grids.md) · [five-nonlinear-head](../threads/five-nonlinear-head.md) · [Source](../cycles/paired-draws/review/screening.json)
+
+The first matched draw changed the equal-region longest missed run by -80.99 nm and Dice by +0.727 pp against equal-count painted support.
+
+Repeat the paired centerline versus foreground comparison across independently randomized training draws and matched initialization seeds. Prespecify equal-region overlap longest omission as primary, with five-region Dice, original-grid interaction, T40 and all registered secondary metrics retained.
+
+Reject the directional mechanism if the replicated equal-region overlap mean is nonnegative. Require a draw-level uncertainty interval entirely below zero before claiming reproducibility. Assess the Dice advantage separately and flag persistent T40 harm.
+
+<a id="paired-draws-proposal"></a>
+
+## 2026-12-17 · 14:12 UTC | Frame the paired training test
+
+Investigator · [paired-draws](../threads/paired-draws.md) · [foreground-five-nonlinear-head-grids](../threads/foreground-five-nonlinear-head-grids.md) · [five-nonlinear-head](../threads/five-nonlinear-head.md) · [Source](../cycles/paired-draws/review/proposal.json)
+
+Does centerline sampling reproducibly shorten the longest segmentation omissions on these exact lung TEM images across independently randomized training draws? The current single draw supports the registered direction. Repeated paired draws can estimate the effect and its uncertainty conditional on these images and the training protocol. They cannot establish generalization to independent tissue, specimens or imaging conditions, or prove the underlying biological mechanism. Reused grids and leave-one-region-out analyses provide sensitivity checks, not independent replications.
+
+Centerline sampling may concentrate supervision along thin, continuous structures, reducing extended gaps in predicted masks. The overlap-grid equal-region omission difference was −80.986 nm, favoring centerline in seven of nine fields and four of five regions. Every leave-one-region-out mean remained negative. The original grid also favored centerline (−68.140 nm). Overlap Dice increased by 0.007272 across all five regions, with higher mean precision and recall. Dice remains a separate endpoint.
+
+Random training-sample composition and initialization may produce an apparent continuity advantage that depends on grid placement. T40 reversed from favorable on the original grid (−27.774 nm) to adverse on overlap (+13.919 nm), where both T44 and T46 worsened despite improved regional Dice. Repeat paired draws with matched initialization, sample budgets, eligible populations, optimization and evaluation settings. Record shared samples and analyze paired differences by draw and region. Prespecify equal-region overlap longest omission as primary. Reject the directional mechanism if the replicated mean is nonnegative. Require a draw-level uncertainty interval entirely below zero for reproducibility, and retain grid interactions, contrary regions and registered secondary metrics.
+
+<a id="paired-draws-review"></a>
+
+## 2026-12-17 · 14:12 UTC | Screen the evidence for replication
+
+Valency review · [paired-draws](../threads/paired-draws.md) · [foreground-five-nonlinear-head-grids](../threads/foreground-five-nonlinear-head-grids.md) · [five-nonlinear-head](../threads/five-nonlinear-head.md) · [Source](../cycles/paired-draws/review/review.json)
+
+Connectivity-aware supervision can reduce discontinuities in elongated structures, and training randomness can produce apparently significant segmentation differences. Neither abstract establishes the registered effect directly. The local matched control supplies the strongest justification. Centerline minus foreground averaged −80.986 nm on overlap, favoring seven of nine fields and four of five regions. Every omitted-region mean remained negative. The original-grid mean was −68.140 nm. Separately, overlap Dice increased by 0.007272, or 0.727 percentage points and 1.58% relative to foreground, across all five regions.
+
+The connectivity study used 3D fluorescence microscopy, different losses and discontinuity counts. The seed study used multiclass 3D medical segmentation and Dice. Neither establishes the expected magnitude, variance or power for lung TEM longest omissions. The local evidence comes from one draw. T40 reversed from −27.774 nm on the original grid to +13.919 nm on overlap despite improved overlap Dice. Reused fields, grids and omitted-region analyses provide sensitivity checks. Five draws give limited precision and assume independent, approximately normal draw effects for the t interval. These runs cannot establish generalization across tissue sources, specimens or imaging conditions, or prove a biological mechanism.
+
+Authorize the registered 100 logical fits. The signed question explicitly requests independent paired training draws and matched initialization on the same nine available fields. Both motivating directional criteria passed. The fresh draws can distinguish a repeatable conditional advantage from a favorable training realization and reveal recurring grid-dependent harm. This information warrants replication despite the absence of an exact external precedent.
+
+Preserve the registered five draws, five folds and four fits per fold. Match coordinates, initialization, batches, scaler, optimization and per-field support counts while varying support location as registered. Record shared samples, verify ordinary versus zero-weight reproduction and the archived comparator, and calibrate each arm using training fields only. Verify all nine fields, both grids and all scored arms. Retain registered secondary metrics, field weighting, omitted-region estimates, grid interaction and explicit T40 reporting.
+
+Across five fresh draws, the mean centerline-minus-foreground equal-region longest missed run on the overlapping grid will be negative in nm. Concentrating supervision along thin structures may reduce extended gaps. Separately, predict a positive equal-region overlap Dice difference.
+
+Reject the missed-length direction if the five-draw mean is nonnegative. A negative mean with a two-sided 95% Student t interval reaching zero is inconclusive. Require an upper endpoint below zero for reproducibility. Separately reject the Dice direction if its mean is nonpositive and require a lower endpoint above zero for support. Use four degrees of freedom, publish all five paired estimates and exclude the motivating draw. Flag repeated T40 harm. Withhold the aggregate for any failed or missing draw. No substitution, interim selection or early positive stopping.
+
+<a id="paired-draws-registration"></a>
+
+## 2026-12-17 · 14:12 UTC | Reserve all matched training draws
+
+Registration · [paired-draws](../threads/paired-draws.md) · [foreground-five-nonlinear-head-grids](../threads/foreground-five-nonlinear-head-grids.md) · [five-nonlinear-head](../threads/five-nonlinear-head.md) · [paired-draws-1](../threads/paired-draws-1.md) · [paired-draws-2](../threads/paired-draws-2.md) · [paired-draws-3](../threads/paired-draws-3.md) · [paired-draws-4](../threads/paired-draws-4.md) · [paired-draws-5](../threads/paired-draws-5.md) · [Source](../cycles/paired-draws/registrations.json)
+
+100 fits across 5 paired draws. All comparisons use the same nine fields.
+
+Each fold has an ordinary reference, a zero-weight reproduction and two equal-count supervision arms. Every draw must finish before the effect across draws is assessed.

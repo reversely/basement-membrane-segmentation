@@ -1,0 +1,105 @@
+{
+  "server": "valency",
+  "started": "2026-12-17T14:12:27.615607+00:00",
+  "query": {
+    "id": "search-2",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "How can paired randomized training draws, matched initialization and spatial grid sensitivity controls distinguish sampling effects from stochastic variation in biomedical image segmentation?",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  "plan": "30278ab9bee950a463c76f1282ea42f144a54f08527560880c542d9efdf89220",
+  "response_digest": "f9bfcb3e845e08132cfec4452190b6c6207084014beddd474f8394bfed3124d4",
+  "papers": [
+    {
+      "id": "39096609",
+      "title": "Random effects during training: Implications for deep learning-based medical image segmentation.",
+      "doi": "10.1016/j.compbiomed.2024.108944",
+      "source": "pubmed",
+      "base_id": "39096609",
+      "first_author": "Åkesson, Julius",
+      "author_count": 3,
+      "first_available": {
+        "value": "2024-08-02",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "27198913",
+      "title": "Sampling image segmentations for uncertainty quantification.",
+      "doi": "10.1016/j.media.2016.04.005",
+      "source": "pubmed",
+      "base_id": "27198913",
+      "first_author": "Lê, Matthieu",
+      "author_count": 4,
+      "first_available": {
+        "value": "2016-05-03",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "28772163",
+      "title": "Designing image segmentation studies: Statistical power, sample size and reference standard quality.",
+      "doi": "10.1016/j.media.2017.07.004",
+      "source": "pubmed",
+      "base_id": "28772163",
+      "first_author": "Gibson, Eli",
+      "author_count": 4,
+      "first_available": {
+        "value": "2017-07-22",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "2006.06015v2",
+      "title": "Stochastic Segmentation Networks: Modelling Spatially Correlated Aleatoric Uncertainty",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2006.06015",
+      "first_author": "Miguel Monteiro",
+      "author_count": 8,
+      "first_available": {
+        "value": "2020-06-10",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2210.14677v3",
+      "title": "How precise are performance estimates for typical medical image segmentation tasks?",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2210.14677",
+      "first_author": "Rosana El Jurdi",
+      "author_count": 2,
+      "first_available": {
+        "value": "2022-10-26",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2012.02755v2",
+      "title": "Statistical inference of the inter-sample Dice distribution for discriminative CNN brain lesion segmentation models",
+      "doi": "10.5220/0010286201680173",
+      "source": "arxiv",
+      "base_id": "2012.02755",
+      "first_author": "Kevin Raina",
+      "author_count": 1,
+      "first_available": {
+        "value": "2020-12-04",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    }
+  ]
+}

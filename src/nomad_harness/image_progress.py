@@ -14,7 +14,7 @@ from .valency import digest
 
 
 OVERLAP_OPERATORS = ('five-region','five-combinations','fixed-loss','refinement-transfer','site-control',
-                     'objective-matrix')
+                     'objective-matrix','paired-draw')
 FIELD_PREDICTION_OPERATORS = ('prompt-transfer','refinement','refinement-transfer','secondary-fusion')
 
 
@@ -59,6 +59,9 @@ def released_case(design, record, arm=None):
             raise PermissionError('Arm is outside the published comparison')
         return candidate,case
     if design.get('operator')=='prompt-transfer' and candidate in design['arms']:
+        return candidate,result
+    if (design.get('operator')=='paired-draw' and candidate.startswith('overlap-')
+            and candidate.removeprefix('overlap-') in design['arms']):
         return candidate,result
     if candidate!=result.get('candidate'):
         raise PermissionError('Arm is outside the published comparison')

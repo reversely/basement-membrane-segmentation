@@ -6,6 +6,10 @@ The challenge uses marked basal lamina in lung TEM. The common result is mean wh
 
 The map covers the path from input and supervision through the model to review and measurement. Each linked area has a decision tree. The coverage table also lists questions without an experiment. An open branch has no efficacy estimate.
 
+The [paired training map](replication-fit.md) traces the matched centerline
+and painted-site controls. The [replication decision tree](../cycles/paired-draws/protocol.md)
+shows how evidence from all five new draws will be combined.
+
 The [private selection and confirmation map](finalist.md) covers the
 separate question of which procedure to carry into a sealed region.
 It traces the two training draws, paired evidence, ties, replay and

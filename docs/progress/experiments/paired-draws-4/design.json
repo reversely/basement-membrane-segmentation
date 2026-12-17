@@ -1,0 +1,56 @@
+{
+  "operator": "paired-draw",
+  "proposal": "paired-draws-4",
+  "cycle": "paired-draws",
+  "source_trial": "foreground-five-nonlinear-head-grids",
+  "policy": "c9be90ed5082f5250957b8edade26cbba6810e1c7c1fc0becae24b4baf71637f",
+  "report": "523bdbf44a60f54ae049df9ee41736b239b41ae28332219d4e0af2b637dcfa25",
+  "assignment": "d0320fbecdd23179c209b5b31b84740d6d95513af4e83c815ce6bf9f8289b3a9",
+  "area": "classifier",
+  "study": "overlap01",
+  "search": "all",
+  "parent": "W+E",
+  "implementation": "five-nonlinear-head",
+  "factor": "head",
+  "draw": {
+    "offset": 2008232404,
+    "initialization": 1204408505,
+    "foreground": 1321832676
+  },
+  "index": 4,
+  "schedule": "620ca23325a8d9b8774a0412f5a9fe85cb4dfa486d3e0b8424f8d5337d5d2dbc",
+  "seed_offset": 2008232404,
+  "recipe": {
+    "parent": "head",
+    "activation": "tanh",
+    "objective": "Mean of one minus mean sigmoid probability over each nonempty training drawing skeleton",
+    "weight": 1,
+    "control_weight": 0
+  },
+  "revision": "e92bd0b376a2f0d775ed00f9efc4daab63c7d31e880dd3203c45dea1605cf0a2",
+  "primary": "centerline",
+  "control": "foreground",
+  "required": [
+    "archive",
+    "unchanged",
+    "foreground"
+  ],
+  "arms": [
+    "unchanged",
+    "centerline",
+    "foreground"
+  ],
+  "reference": "ordinary",
+  "grids": [
+    "original",
+    "overlap"
+  ],
+  "limits": {
+    "max_cpu_hours": 42,
+    "max_seconds": 21600,
+    "max_gb": 32,
+    "max_attempts": 2,
+    "fit_seconds": 1800,
+    "max_fits": 20
+  }
+}

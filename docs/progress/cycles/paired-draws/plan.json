@@ -1,0 +1,52 @@
+{
+  "id": "paired-draws",
+  "purpose": "Test whether the omission and Dice advantages of supporting centerline sites survive new matched training draws on the same five regions.",
+  "seeds": [
+    "foreground-five-nonlinear-head-grids"
+  ],
+  "policy": {
+    "kind": "paired-objective-replication",
+    "predecessor": "model-investigations",
+    "request": "specificity",
+    "scope": "fixed-exploratory",
+    "draws": 5,
+    "primary": "longest_omission_nm",
+    "candidate": "centerline",
+    "control": "foreground",
+    "untreated": "unchanged",
+    "reference": "ordinary",
+    "grids": [
+      "original",
+      "overlap"
+    ],
+    "primary_grid": "overlap",
+    "confidence": 0.95,
+    "stream": "PCG64",
+    "seed_namespace": "paired-training-v1",
+    "max_parallel_draws": 2
+  },
+  "limits": {
+    "active_investigators": 1,
+    "active_trials": 3,
+    "turns": 6,
+    "attempts_per_review": 2,
+    "max_output_tokens": 3000,
+    "max_input_tokens": 22000,
+    "max_response_chars": 12000,
+    "turn_seconds": 210,
+    "output_tokens": 18000,
+    "input_tokens": 132000,
+    "additional_fits": 100,
+    "max_seconds": 57600,
+    "searches": 2,
+    "hits_per_search": 6,
+    "dispatch_attempts": 2
+  },
+  "per_draw": {
+    "max_cpu_hours": 42,
+    "max_seconds": 21600,
+    "max_gb": 32,
+    "max_attempts": 2,
+    "fit_seconds": 1800
+  }
+}

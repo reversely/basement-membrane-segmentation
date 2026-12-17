@@ -167,12 +167,14 @@ def score_rounds(area):
     followups.extend((DOCS/'cycles').glob('*/specificity/*/review.json'))
     followups.extend((DOCS/'cycles').glob('*/objective-matrix/*/review.json'))
     followups.extend((DOCS/'cycles').glob('*/fusion-controls/*/review.json'))
+    followups.extend((DOCS/'cycles').glob('*/review/review.json'))
     for review in sorted(followups):
         record = read(review)
         folder = review.parent
         branch = folder.parent.name
         original = branch=='references'
-        control = branch in ('specificity','objective-matrix','fusion-controls')
+        replication = folder.name=='review'
+        control = replication or branch in ('specificity','objective-matrix','fusion-controls')
         transfer = folder.name=='followup'
         if transfer:
             root = folder.parents[2]
@@ -191,7 +193,10 @@ def score_rounds(area):
             v = record['review']
         elif control:
             q = read(folder/'screening.json')['question']
-            if branch=='objective-matrix':
+            if replication:
+                previous = read(DOCS/'experiments'/q['parent']/'design.json')
+                s = dict(area=previous['area'],source=branch,candidate='centerline support')
+            elif branch=='objective-matrix':
                 s = dict(area=q['area'],source=folder.name,candidate=q['plan']['primary'])
             elif branch=='fusion-controls':
                 s = dict(area=q['area'],source='controls-'+q['draws'][0]['trial'],candidate='block 6 and 9')
@@ -207,7 +212,8 @@ def score_rounds(area):
         if s['area']!=area:
             continue
         if not transfer:
-            protocol = (folder.parent.parent/(branch+'.md')).read_text(encoding='utf-8')
+            path = folder.parent/'protocol.md' if replication else folder.parent.parent/(branch+'.md')
+            protocol = path.read_text(encoding='utf-8')
             proposal = read(folder/'proposal.json')
         name = s['source'] if original or transfer or control else 'match-'+s['source']
         limits = v['limitation'] if original or transfer or control else v['limits']

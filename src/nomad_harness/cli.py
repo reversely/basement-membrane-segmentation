@@ -267,6 +267,8 @@ def main():
             from .specificity_trial import run as controlled
         elif operator=='objective-matrix':
             from .objective_trial import run as controlled
+        elif operator=='paired-draw':
+            from .replication_trial import run as controlled
         elif operator=='five-combinations':
             from .transfer_trial import run as controlled
         elif operator=='match-rate':

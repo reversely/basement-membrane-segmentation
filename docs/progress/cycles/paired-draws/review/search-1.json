@@ -1,0 +1,100 @@
+{
+  "server": "valency",
+  "started": "2026-12-17T14:12:22.311106+00:00",
+  "query": {
+    "id": "search-1",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "How does centerline sampling influence continuity and longest segmentation gaps in thin anatomical structures in transmission electron microscopy?",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  "plan": "30278ab9bee950a463c76f1282ea42f144a54f08527560880c542d9efdf89220",
+  "response_digest": "8f3cd46e329f36e79edacec7d8554686bfad43da46fe4b851b02362778831e82",
+  "papers": [
+    {
+      "id": "4094476",
+      "title": "Approximation of missing sections in computer reconstruction of serial EM pictures.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "4094476",
+      "first_author": "Zsuppán, F",
+      "author_count": 2
+    },
+    {
+      "id": "35763876",
+      "title": "Automatic segmentation and reconstruction of intracellular compartments in volumetric electron microscopy data.",
+      "doi": "10.1016/j.cmpb.2022.106959",
+      "source": "pubmed",
+      "base_id": "35763876",
+      "first_author": "Žerovnik Mekuč, Manca",
+      "author_count": 6,
+      "first_available": {
+        "value": "2022-06-16",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "28610459",
+      "title": "An automated pipeline for mitochondrial segmentation on ATUM-SEM stacks.",
+      "doi": "10.1142/S0219720017500159",
+      "source": "pubmed",
+      "base_id": "28610459",
+      "first_author": "Li, Weifu",
+      "author_count": 6,
+      "first_available": {
+        "value": "2017-05-26",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "35075171",
+      "title": "High-throughput segmentation of unmyelinated axons by deep learning.",
+      "doi": "10.1038/s41598-022-04854-3",
+      "source": "pubmed",
+      "base_id": "35075171",
+      "first_author": "Plebani, Emanuele",
+      "author_count": 10,
+      "first_available": {
+        "value": "2022-01-24",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "2411.02562v2",
+      "title": "Segment Anything for Dendrites from Electron Microscopy",
+      "doi": "10.1109/IPAS63548.2025.10924514",
+      "source": "arxiv",
+      "base_id": "2411.02562",
+      "first_author": "Zewen Zhuo",
+      "author_count": 7,
+      "first_available": {
+        "value": "2024-11-04",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2509.03154v1",
+      "title": "Preserving instance continuity and length in segmentation through connectivity-aware loss computation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2509.03154",
+      "first_author": "Karol Szustakowski",
+      "author_count": 5,
+      "first_available": {
+        "value": "2025-09-03",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Reviewed papers by area
 
-65 Valency searches returned 561 records and 404 distinct source IDs. The workers retained 119 distinct IDs for 137 readings across areas. These counts use source IDs, so two versions of a study need separate screening.
+67 Valency searches returned 573 records and 414 distinct source IDs. The workers retained 120 distinct IDs for 138 readings across areas. These counts use source IDs, so two versions of a study need separate screening.
 
 Dates refer to the first availability reported by Valency. Month and year precision are preserved. These readings cover the abstracts. Follow the linked titles for the primary sources.
 
@@ -318,7 +318,7 @@ Screened for the block 6 and 9 follow-up. GobletNet uses attention to fuse raw a
 
 Does nonlinear mixing of frozen encoder and native features improve segmentation?
 
-No included abstract establishes this factorial interaction in lung EM. Optical neurons, coronary vessels and other tubular benchmarks differ in anatomy, imaging, topology and annotation. Their effect sizes cannot be transferred directly. Reusing nine drawings permits exploratory within-study comparison only. Independent precision-matched transfer requires new tissue.
+The connectivity study used 3D fluorescence microscopy, different losses and discontinuity counts. The seed study used multiclass 3D medical segmentation and Dice. Neither establishes the expected magnitude, variance or power for lung TEM longest omissions. The local evidence comes from one draw. T40 reversed from −27.774 nm on the original grid to +13.919 nm on overlap despite improved overlap Dice. Reused fields, grids and omitted-region analyses provide sensitivity checks. Five draws give limited precision and assume independent, approximately normal draw effects for the t interval. These runs cannot establish generalization across tissue sources, specimens or imaging conditions, or prove a biological mechanism.
 
 [Review](classifier/README.md) · [Queries](classifier/queries.json) · [All screening decisions](classifier/screening.json)
 
@@ -501,6 +501,18 @@ Screened for the overlap-tanh follow-up. Foreground and background skeleton supe
 **Transfer limit** · Training recall matching tests whether an operating-point difference explains the advantage. It cannot uniquely separate calibration from ranking because validation recall can drift and one matched point cannot establish global ranking or probability calibration. Equal-area R, F and P are invariant to threshold changes alone. All twelve supplied records describe distinct studies with substantive abstracts. No duplicate was apparent. None establishes the result in these five reused regions.
 
 [arxiv 2404.18539v2](../cycles/model-investigations/continuations/five-nonlinear-head/search-2.json) · [Training proposal · overlap-tanh](agenda.md#method-five-nonlinear-head) · [Also reviewed in representation](#representation-2404-18539v2) · [Also reviewed in morphology](#morphology-2404-18539v2)
+
+<a id="classifier-39096609"></a>
+
+### Åkesson, Julius et al. · 2024-08-02 · electronic publication
+
+[Random effects during training: Implications for deep learning-based medical image segmentation.](https://pubmed.ncbi.nlm.nih.gov/39096609/)
+
+Screened for the centerline support follow-up. The substantive excerpt reports experiments with 50 seeds across three segmentation tasks and substantial variation in apparent Dice superiority. It directly motivates repeated training draws.
+
+**Transfer limit** · The connectivity study used 3D fluorescence microscopy, different losses and discontinuity counts. The seed study used multiclass 3D medical segmentation and Dice. Neither establishes the expected magnitude, variance or power for lung TEM longest omissions. The local evidence comes from one draw. T40 reversed from −27.774 nm on the original grid to +13.919 nm on overlap despite improved overlap Dice. Reused fields, grids and omitted-region analyses provide sensitivity checks. Five draws give limited precision and assume independent, approximately normal draw effects for the t interval. These runs cannot establish generalization across tissue sources, specimens or imaging conditions, or prove a biological mechanism.
+
+[pubmed 39096609](../cycles/paired-draws/review/search-2.json)
 
 <a id="classifier-2501-01022v3"></a>
 

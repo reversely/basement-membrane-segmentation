@@ -1,0 +1,329 @@
+{
+  "question": {
+    "parent": "foreground-five-nonlinear-head-grids",
+    "implementation": "five-nonlinear-head",
+    "registration": "33eb0b095e8e988e657e19238293a3599253fddfd51642830222bbf997961473",
+    "outcome": "45620a6a5488d304103afeb8441c7b9426497ea5c3c75b99073a20c774d051a2",
+    "report": "523bdbf44a60f54ae049df9ee41736b239b41ae28332219d4e0af2b637dcfa25",
+    "policy": "c9be90ed5082f5250957b8edade26cbba6810e1c7c1fc0becae24b4baf71637f",
+    "eligible": true,
+    "favorable": true,
+    "findings": {
+      "original": {
+        "scores": {
+          "parent": {
+            "dice": 0.4442622941137865,
+            "precision": 0.4653007587784175,
+            "recall": 0.5074544040257217
+          },
+          "candidate": {
+            "dice": 0.44982150126181764,
+            "precision": 0.47520474927091333,
+            "recall": 0.516041576073674
+          },
+          "delta": {
+            "dice": 0.005559207148031153,
+            "precision": 0.009903990492495851,
+            "recall": 0.00858717204795223
+          },
+          "regions": {
+            "T01": {
+              "parent": {
+                "dice": 0.3234873559130034,
+                "precision": 0.288375805825679,
+                "recall": 0.3979907694935118
+              },
+              "candidate": {
+                "dice": 0.3353471298502369,
+                "precision": 0.29606487434122875,
+                "recall": 0.41341163790070773
+              },
+              "delta": {
+                "dice": 0.011859773937233475,
+                "precision": 0.007689068515549735,
+                "recall": 0.01542086840719592
+              }
+            },
+            "T24": {
+              "parent": {
+                "dice": 0.6077241002474736,
+                "precision": 0.5376313866561745,
+                "recall": 0.6988332079110988
+              },
+              "candidate": {
+                "dice": 0.6116982743007943,
+                "precision": 0.5487562160186147,
+                "recall": 0.6909498725076897
+              },
+              "delta": {
+                "dice": 0.003974174053320678,
+                "precision": 0.011124829362440192,
+                "recall": -0.00788333540340913
+              }
+            },
+            "T28": {
+              "parent": {
+                "dice": 0.5188006422463687,
+                "precision": 0.6983874859256877,
+                "recall": 0.41268162862811725
+              },
+              "candidate": {
+                "dice": 0.5297901931472515,
+                "precision": 0.7082604199809099,
+                "recall": 0.42316054604426806
+              },
+              "delta": {
+                "dice": 0.010989550900882827,
+                "precision": 0.009872934055222271,
+                "recall": 0.010478917416150813
+              }
+            },
+            "T32": {
+              "parent": {
+                "dice": 0.33140267641473004,
+                "precision": 0.22799213748650218,
+                "recall": 0.6552445176622352
+              },
+              "candidate": {
+                "dice": 0.33804833940435636,
+                "precision": 0.23073837272387293,
+                "recall": 0.6917997614801756
+              },
+              "delta": {
+                "dice": 0.006645662989626322,
+                "precision": 0.0027462352373707477,
+                "recall": 0.0365552438179404
+              }
+            },
+            "T40": {
+              "parent": {
+                "dice": 0.4398966957473566,
+                "precision": 0.5741169779980442,
+                "recall": 0.3725218964336455
+              },
+              "candidate": {
+                "dice": 0.4342235696064492,
+                "precision": 0.5922038632899402,
+                "recall": 0.36088606243552845
+              },
+              "delta": {
+                "dice": -0.005673126140907425,
+                "precision": 0.01808688529189606,
+                "recall": -0.011635833998117073
+              }
+            }
+          },
+          "fields": 9,
+          "relative": 0.012513344530218682,
+          "wins": 4
+        },
+        "omissions": {
+          "fields": {
+            "T05": -53.111094963154756,
+            "T11": -57.727145717859116,
+            "T17": -82.04173561205744,
+            "T26": -84.04967100716203,
+            "T28": -66.88717854013407,
+            "T38": -139.0303472574895,
+            "T39": -56.3621445843944,
+            "T44": 2.367934678437109,
+            "T46": -57.91554700475865
+          },
+          "regions": {
+            "T01": -64.29332543102377,
+            "T24": -84.04967100716203,
+            "T28": -66.88717854013407,
+            "T32": -97.69624592094195,
+            "T40": -27.77380616316077
+          },
+          "field_mean": -66.08410333428587,
+          "region_mean": -68.14004541248453,
+          "without": {
+            "T01": -69.1017254078497,
+            "T24": -64.16263901381514,
+            "T28": -68.45326213057213,
+            "T32": -60.750995285370166,
+            "T40": -78.23160522481545
+          }
+        }
+      },
+      "overlap": {
+        "scores": {
+          "parent": {
+            "dice": 0.46049416250930175,
+            "precision": 0.4975896243836139,
+            "recall": 0.5142846502633418
+          },
+          "candidate": {
+            "dice": 0.4677658973880855,
+            "precision": 0.5058635549153301,
+            "recall": 0.5229033644619452
+          },
+          "delta": {
+            "dice": 0.007271734878783742,
+            "precision": 0.008273930531716156,
+            "recall": 0.008618714198603383
+          },
+          "regions": {
+            "T01": {
+              "parent": {
+                "dice": 0.33751745231111074,
+                "precision": 0.3164079795912634,
+                "recall": 0.3927365631469915
+              },
+              "candidate": {
+                "dice": 0.3518722024549153,
+                "precision": 0.3239221712761904,
+                "recall": 0.4104626771471403
+              },
+              "delta": {
+                "dice": 0.014354750143804551,
+                "precision": 0.007514191684927007,
+                "recall": 0.017726114000148785
+              }
+            },
+            "T24": {
+              "parent": {
+                "dice": 0.6305835282948496,
+                "precision": 0.5883182862095799,
+                "recall": 0.679391543862469
+              },
+              "candidate": {
+                "dice": 0.6334522255457221,
+                "precision": 0.5964255758436028,
+                "recall": 0.6753804677396965
+              },
+              "delta": {
+                "dice": 0.002868697250872465,
+                "precision": 0.008107289634022852,
+                "recall": -0.004011076122772517
+              }
+            },
+            "T28": {
+              "parent": {
+                "dice": 0.5397572362278245,
+                "precision": 0.7268740192330906,
+                "recall": 0.42925542658223337
+              },
+              "candidate": {
+                "dice": 0.5524695835239594,
+                "precision": 0.7388695989573488,
+                "recall": 0.4411719279069491
+              },
+              "delta": {
+                "dice": 0.012712347296134907,
+                "precision": 0.011995579724258243,
+                "recall": 0.011916501324715723
+              }
+            },
+            "T32": {
+              "parent": {
+                "dice": 0.3519904180378747,
+                "precision": 0.24467611515148768,
+                "recall": 0.7052584656590652
+              },
+              "candidate": {
+                "dice": 0.3563746711419985,
+                "precision": 0.24843628024723757,
+                "recall": 0.7203372785927704
+              },
+              "delta": {
+                "dice": 0.004384253104123825,
+                "precision": 0.00376016509574989,
+                "recall": 0.015078812933705166
+              }
+            },
+            "T40": {
+              "parent": {
+                "dice": 0.44262217767484935,
+                "precision": 0.6116717217326482,
+                "recall": 0.3647812520659496
+              },
+              "candidate": {
+                "dice": 0.44466080427383214,
+                "precision": 0.6216641482522707,
+                "recall": 0.3671644709231694
+              },
+              "delta": {
+                "dice": 0.0020386265989827956,
+                "precision": 0.00999242651962251,
+                "recall": 0.0023832188572198154
+              }
+            }
+          },
+          "fields": 9,
+          "relative": 0.015791155395236647,
+          "wins": 5
+        },
+        "omissions": {
+          "fields": {
+            "T05": -195.2918422376324,
+            "T11": -19.31632514538842,
+            "T17": -262.96761196898785,
+            "T26": -22.979936921749868,
+            "T28": -127.8534017611571,
+            "T38": -24.481402908633015,
+            "T39": -193.16858200028457,
+            "T44": 20.30229723237153,
+            "T46": 7.535449928996286
+          },
+          "regions": {
+            "T01": -159.19192645066957,
+            "T24": -22.979936921749868,
+            "T28": -127.8534017611571,
+            "T32": -108.8249924544588,
+            "T40": 13.918873580683908
+          },
+          "field_mean": -90.9134839758295,
+          "region_mean": -80.98627680147028,
+          "without": {
+            "T01": -61.434864389170464,
+            "T24": -95.48786177140039,
+            "T28": -69.26949556154858,
+            "T32": -74.02659788822317,
+            "T40": -104.71256439700883
+          }
+        }
+      }
+    },
+    "request": {
+      "finding": "The primary mechanism passes its registered directional criterion. The equal-region overlap mean for longest omission is −80.986 nm (centerline minus foreground), favoring centerline. Separately, foreground Dice is 0.46049, precision 0.49759 and recall 0.51428. Foreground loses Dice to centerline in all five regions, averaging −0.007272 (−1.55% relative). The foreground claim is unsupported.",
+      "mechanism": "Centerline sampling is consistent with reducing long omissions. On the overlap grid, seven of nine fields and four of five regions favor centerline. Equal-field weighting gives −90.913 nm, exaggerating the benefit relative to equal-region weighting because regions contribute unequal field counts and T01 contributes three strongly favorable fields on average. Every leave-one-region-out mean remains negative, ranging from −104.713 to −61.435 nm. The original grid also favors centerline, with equal-region −68.140 nm, equal-field −66.084 nm and leave-one-region-out means from −78.232 to −60.751 nm.",
+      "risk": "Overlap fields T44 (+20.302 nm) and T46 (+7.535 nm) are adverse, making T40 adverse (+13.919 nm). On the original grid only T44 is adverse (+2.368 nm), and T40 favors centerline (−27.774 nm). Overlap strengthens the overall omission advantage by 12.846 nm but reverses T40 and substantially redistributes field effects. The Dice disadvantage also increases from −0.005559 on the original grid to −0.007272 on overlap.",
+      "limitation": "Against centerline, foreground overlap precision and recall change by −0.008274 and −0.008619. F and P decline by 0.011701 and 0.023979, Err worsens by 0.799884, while Q10 improves by 0.041905. Foreground gains Dice against archive, linear and unchanged by 0.024638, 0.024450 and 0.002584 respectively, but Err worsens against all three. One training draw with partially shared samples cannot establish repeatability, isolate sampling effects from training randomness, or establish generalization. The grids and leave-one-out analyses reuse observations.",
+      "action": "propose",
+      "next_experiment": "Repeat the paired centerline versus foreground comparison across independently randomized training draws and matched initialization seeds. Prespecify equal-region overlap longest omission as primary, with five-region Dice, original-grid interaction, T40 and all registered secondary metrics retained.",
+      "control": "Match per-field sample budgets, eligible populations, model, optimization, evaluation fields and grid settings. Record shared samples and analyze paired differences by draw and region.",
+      "reject_if": "Reject the directional mechanism if the replicated equal-region overlap mean is nonnegative. Require a draw-level uncertainty interval entirely below zero before claiming reproducibility. Assess the Dice advantage separately and flag persistent T40 harm."
+    },
+    "schedule": [
+      {
+        "offset": 1462998833,
+        "initialization": 1743280294,
+        "foreground": 1085858001
+      },
+      {
+        "offset": 798424056,
+        "initialization": 1612507743,
+        "foreground": 754211834
+      },
+      {
+        "offset": 1820092494,
+        "initialization": 1097478914,
+        "foreground": 154874084
+      },
+      {
+        "offset": 2008232404,
+        "initialization": 1204408505,
+        "foreground": 1321832676
+      },
+      {
+        "offset": 34110614,
+        "initialization": 969120695,
+        "foreground": 1030302085
+      }
+    ],
+    "fits": 100
+  },
+  "completed": "2026-12-17T14:12:00.533567+00:00"
+}

@@ -101,7 +101,7 @@ def active_trials():
 def publish(cycle):
     """Only the controller writes generated pages. A failed export does not invalidate a fit."""
     state = cycle.state
-    allowed = ('decisions','successors',*SCOPES,'proposals','errors','trials')
+    allowed = ('decisions','successors',*SCOPES,'proposals','errors','trials','paired')
     public = {k:state[k] for k in allowed if k in state}
     released = {f.parent.name:f.stat().st_mtime_ns for f in PUBLIC.glob('*/results.json')}
     version = digest(dict(study=public,results=released))
@@ -130,12 +130,12 @@ def targets(cycle):
     return result
 
 
-def dispatch(cycle,running):
+def dispatch(cycle,running,*,only=None):
     room = cycle.limits['active_trials']-len(running)
     if room<=0:
         return
     state = cycle.state
-    for name,expected in targets(cycle).items():
+    for name,expected in (targets(cycle) if only is None else only).items():
         if (name in state['errors'] or name in running or (PUBLIC/name/'results.json').exists()
                 or name in state['decisions']):
             continue
@@ -156,7 +156,23 @@ def dispatch(cycle,running):
             return
 
 
-def advance(cycle):
+def advance(cycle,*,resume=False):
+    from . import replication_cycle
+    if cycle.plan['policy'].get('kind') == replication_cycle.design.KIND:
+        replication_cycle.finish(cycle)
+        return
+    child = replication_cycle.continuation(cycle)
+    if child and not (child.local/'pause').exists():
+        if resume and child.state['status'] not in ('complete','exhausted'):
+            child.recheck()
+        if child.state['status']=='paused' or resume and child.state['status']=='blocked':
+            child.status('running')
+    _advance(cycle,child)
+    if child and cycle.state['status'] in ('complete','exhausted') and not (cycle.local/'pause').exists():
+        replication_cycle.finish(child,cycle)
+
+
+def _advance(cycle,child):
     state = cycle.state
     state.setdefault('successors',{})
     state.pop('agent',None)
@@ -164,6 +180,8 @@ def advance(cycle):
     idle = None
     while cycle.limits_ok():
         if (cycle.local/'pause').exists():
+            if child and child.state['status']=='running':
+                child.status('paused',reason='Workspace admission paused')
             cycle.status('paused')
             return
         for name in list(state['decisions']):
@@ -195,6 +213,9 @@ def advance(cycle):
             continue
         running = active_trials()
         dispatch(cycle,running)
+        if child:
+            from . import replication_cycle
+            replication_cycle.step(child)
         ready = cycle.ready()
         if ready:
             name = ready[0]

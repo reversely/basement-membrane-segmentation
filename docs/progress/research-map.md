@@ -72,8 +72,14 @@ Is the linear readout limiting the usefulness of existing features?
 | [Can foreground supervision improve the joint classifier?](threads/foreground-joint-t28-0.md) | Closed | The objective did not pass its original comparisons and review. |
 | [Boundary calibration · offset 0](threads/contour-nonlinear-head.md) | Discard | 40.48% Dice, -0.001 pp versus original-tanh (-0.00% relative). Precision +0.012 pp, recall -0.006 pp. 0 of 4 regions improved. Failed the registered mechanism test. Worse on F, P, Q10, Err. |
 | [Boundary calibration · offset 10000](threads/contour-nonlinear-head-repeat.md) | Discard | 39.36% Dice, -0.005 pp versus original-tanh (-0.01% relative). Precision +0.011 pp, recall -0.010 pp. 0 of 4 regions improved. Failed the registered mechanism test. Worse on F, P, Q10, Err. |
+| [Does centerline support shorten omissions across training draws?](threads/paired-draws.md) | Registered | 0 of 5 matched training draws measured. The original draw is excluded. |
+| [Centerline versus painted support · Draw 1](threads/paired-draws-1.md) | Registered | Hold out each of the five regions. Match the sampling and initialization within each fold. |
+| [Centerline versus painted support · Draw 2](threads/paired-draws-2.md) | Registered | Hold out each of the five regions. Match the sampling and initialization within each fold. |
+| [Centerline versus painted support · Draw 3](threads/paired-draws-3.md) | Registered | Hold out each of the five regions. Match the sampling and initialization within each fold. |
+| [Centerline versus painted support · Draw 4](threads/paired-draws-4.md) | Registered | Hold out each of the five regions. Match the sampling and initialization within each fold. |
+| [Centerline versus painted support · Draw 5](threads/paired-draws-5.md) | Registered | Hold out each of the five regions. Match the sampling and initialization within each fold. |
 
-[Area review](literature/classifier/README.md) · 12 searches · 66 distinct IDs · 28 retained abstracts · [2 open proposals](literature/agenda.md#classifier)
+[Area review](literature/classifier/README.md) · 14 searches · 77 distinct IDs · 29 retained abstracts · [2 open proposals](literature/agenda.md#classifier)
 
 ## Supervision and example selection
 

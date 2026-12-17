@@ -1,0 +1,94 @@
+{
+  "response_digest": "6d1a5c13fe9b89b5cfffe9d8472297ea2f78840d93537e1a2e96b3bd9324c795",
+  "turn": "26caaa92939e1301ae3024f248a852b0311983944121c202a099b0cdb7175186",
+  "usage": {
+    "input_tokens": 17082,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1062,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T14:12:57.498370+00:00",
+  "review": {
+    "screening": [
+      {
+        "id": "4094476",
+        "status": "excluded",
+        "reason": "Interpolates missing serial EM sections. It does not evaluate learned segmentation omissions or training randomness."
+      },
+      {
+        "id": "35763876",
+        "status": "background",
+        "reason": "Demonstrates volumetric EM compartment segmentation and reconstruction, without a matched sampling or continuity comparison."
+      },
+      {
+        "id": "28610459",
+        "status": "background",
+        "reason": "Uses membrane geometry and ridge detection for mitochondrial segmentation. It provides structural context without testing centerline supervision."
+      },
+      {
+        "id": "35075171",
+        "status": "background",
+        "reason": "The substantive excerpt examines training strategies for TEM axon segmentation but reports no centerline contrast or longest-gap endpoint."
+      },
+      {
+        "id": "2411.02562v2",
+        "status": "background",
+        "reason": "Evaluates dendrite mask quality after EM foundation-model training across datasets. It does not isolate support placement or seed variability."
+      },
+      {
+        "id": "2509.03154v1",
+        "status": "included",
+        "reason": "Reports fewer discontinuities and improved length estimation with connectivity-aware losses in elongated structures. This supports the proposed continuity mechanism indirectly."
+      },
+      {
+        "id": "39096609",
+        "status": "included",
+        "reason": "The substantive excerpt reports experiments with 50 seeds across three segmentation tasks and substantial variation in apparent Dice superiority. It directly motivates repeated training draws."
+      },
+      {
+        "id": "27198913",
+        "status": "excluded",
+        "reason": "Samples plausible boundaries from expert annotations to represent segmentation uncertainty. The randomness concerns reference contours."
+      },
+      {
+        "id": "28772163",
+        "status": "background",
+        "reason": "Examines study power and reference quality for voxel accuracy. Its sample-size calculations do not establish power for paired training draws."
+      },
+      {
+        "id": "2006.06015v2",
+        "status": "excluded",
+        "reason": "Models aleatoric uncertainty through spatially correlated label distributions rather than variation across independent training runs."
+      },
+      {
+        "id": "2210.14677v3",
+        "status": "background",
+        "reason": "Quantifies Dice estimation precision across test samples. That uncertainty differs from training variability conditional on fixed images."
+      },
+      {
+        "id": "2012.02755v2",
+        "status": "excluded",
+        "reason": "Uses sampled predictions from a trained model to assess individual patient robustness. It does not compare independently trained paired models."
+      }
+    ],
+    "sources": [
+      "2509.03154v1",
+      "39096609"
+    ],
+    "finding": "Connectivity-aware supervision can reduce discontinuities in elongated structures, and training randomness can produce apparently significant segmentation differences. Neither abstract establishes the registered effect directly. The local matched control supplies the strongest justification. Centerline minus foreground averaged −80.986 nm on overlap, favoring seven of nine fields and four of five regions. Every omitted-region mean remained negative. The original-grid mean was −68.140 nm. Separately, overlap Dice increased by 0.007272, or 0.727 percentage points and 1.58% relative to foreground, across all five regions.",
+    "limitation": "The connectivity study used 3D fluorescence microscopy, different losses and discontinuity counts. The seed study used multiclass 3D medical segmentation and Dice. Neither establishes the expected magnitude, variance or power for lung TEM longest omissions. The local evidence comes from one draw. T40 reversed from −27.774 nm on the original grid to +13.919 nm on overlap despite improved overlap Dice. Reused fields, grids and omitted-region analyses provide sensitivity checks. Five draws give limited precision and assume independent, approximately normal draw effects for the t interval. These runs cannot establish generalization across tissue sources, specimens or imaging conditions, or prove a biological mechanism.",
+    "action": "compare",
+    "fit": "exact",
+    "data": "available",
+    "reason": "Authorize the registered 100 logical fits. The signed question explicitly requests independent paired training draws and matched initialization on the same nine available fields. Both motivating directional criteria passed. The fresh draws can distinguish a repeatable conditional advantage from a favorable training realization and reveal recurring grid-dependent harm. This information warrants replication despite the absence of an exact external precedent.",
+    "prediction": "Across five fresh draws, the mean centerline-minus-foreground equal-region longest missed run on the overlapping grid will be negative in nm. Concentrating supervision along thin structures may reduce extended gaps. Separately, predict a positive equal-region overlap Dice difference.",
+    "control": "Preserve the registered five draws, five folds and four fits per fold. Match coordinates, initialization, batches, scaler, optimization and per-field support counts while varying support location as registered. Record shared samples, verify ordinary versus zero-weight reproduction and the archived comparator, and calibrate each arm using training fields only. Verify all nine fields, both grids and all scored arms. Retain registered secondary metrics, field weighting, omitted-region estimates, grid interaction and explicit T40 reporting.",
+    "reject_if": "Reject the missed-length direction if the five-draw mean is nonnegative. A negative mean with a two-sided 95% Student t interval reaching zero is inconclusive. Require an upper endpoint below zero for reproducibility. Separately reject the Dice direction if its mean is nonpositive and require a lower endpoint above zero for support. Use four degrees of freedom, publish all five paired estimates and exclude the motivating draw. Flag repeated T40 harm. Withhold the aggregate for any failed or missing draw. No substitution, interim selection or early positive stopping."
+  },
+  "proposal": "30278ab9bee950a463c76f1282ea42f144a54f08527560880c542d9efdf89220",
+  "searches": [
+    "992dd941c2ccfddf46dbbceb40e60faae4c9d2510a2bf0dcfcd34bf1442e586c",
+    "16d71ef6742f36544959dd1dbbbf3c6f2bd721732aedebfc525ed396ffaf53a8"
+  ]
+}

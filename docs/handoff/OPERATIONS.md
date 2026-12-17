@@ -216,6 +216,17 @@ not repeat fitting. The exploratory controller uses trusted operators on
 this machine. It does not provide the full five-search isolation or
 release guarantees required for the adaptive score.
 
+The [paired replication](../progress/cycles/paired-draws/protocol.md)
+shares the exclusive controller with `model-investigations`. It admits at
+most two draws and respects the three-trial workspace limit. Inspect its
+receipts with `.\nomad.cmd cycle --id paired-draws status`. During joint
+operation use `.\nomad.cmd cycle --id model-investigations pause` and
+`.\nomad.cmd submit cycle --id model-investigations resume` to pause
+admission and then recheck both plans. Numeric work in flight continues.
+Each plan retains its own start time, resource limits and attempt counts.
+An explicit pause on the second plan stays in force. Once the first plan
+finishes, the same controller follows the remaining draws to assessment.
+
 ## Observe existing measurements
 
 The [moving seam protocol](../progress/experiments/moving-seam/protocol.md)

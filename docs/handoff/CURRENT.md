@@ -2,6 +2,22 @@
 
 17 December 2026, Toronto
 
+The [paired replication](../progress/threads/paired-draws.md) opened
+from the investigator's signed request. Two Valency searches and a
+[recorded review](../progress/cycles/paired-draws/review/review.json)
+preceded registration of five fresh training draws. All 100 fits are
+reserved. The first two draws finished their ordinary references and
+began the three supervision arms. No replication estimate is available yet.
+The [training map](../progress/maps/replication-fit.md) explains the
+earlier 80.99 nm reduction in the mean longest gap and the reversal in
+T40. This replication and the seven joint classifiers address separate
+questions on the same images.
+
+The visible [activity view](http://127.0.0.1:8765/) distinguished two
+active sessions, three numeric trials and zero outstanding failures.
+The controller resumed and republished 59 threads from 173 entries.
+Registration links now cover the block and every individual draw.
+
 The [isolated worker replay](../progress/maps/study-roles.md) matched
 every T28 W+E score, mask and overlap count after excluding T01. It
 recovered the fitted state after a ledger reopen and refused duplicate

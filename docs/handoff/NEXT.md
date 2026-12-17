@@ -52,7 +52,11 @@ Integrate that path into prospective scheduling. The weakest-quarter objective w
 The [skeleton comparison](../progress/threads/loss-five-nonlinear-head-layout.md)
 passed its five-region test. The [control review](../progress/cycles/model-investigations/specificity.md)
 reconstructs the prior scores and adjudication. The [investigator](../progress/cycles/model-investigations/specificity/five-nonlinear-head/report.json)
-requests new paired training draws for the omission effect. The registered
+requested new paired training draws for the omission effect. The
+[registered block](../progress/cycles/paired-draws/registrations.json)
+requires every draw before the aggregate and final interpretation.
+Check the [sign rules and uncertainty](../progress/cycles/paired-draws/protocol.md)
+for both measures and the T40 exception. The registered
 [joint objective study](../progress/cycles/model-investigations/objective-matrix.md)
 asks a different question. Report the incremental Dice against each
 untreated model and subtract the objective-alone increment before claiming

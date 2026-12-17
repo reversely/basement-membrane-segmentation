@@ -79,6 +79,16 @@ class Cycle:
         self.state.update(status=status)
         self.log(status,**values)
 
+    def recheck(self):
+        """Replay the original signed packets without replenishing any allowance."""
+        self.state.pop('publication_error',None)
+        for scope in [self.state,*(self.state.get(name,{}) for name in SCOPES)]:
+            for task in list(scope.get('errors',{})):
+                if self.state['dispatches'].get(task,0)>=self.limits['dispatch_attempts']:
+                    continue
+                reason = scope['errors'].pop(task)
+                self.log('recheck blocked transition',trial=task,previous=reason)
+
     def limits_ok(self):
         elapsed = (datetime.fromisoformat(stamp())-datetime.fromisoformat(self.state['started'])).total_seconds()
         return elapsed<self.limits['max_seconds']
@@ -240,16 +250,10 @@ def run(name,action):
         lock_controller(lock)
         cycle = Cycle(name)
         try:
-            if action=='resume':
+            resume = action=='resume'
+            if resume:
                 (cycle.local/'pause').unlink(missing_ok=True)
-                # Retry blocked transitions from the same signed packets. A completed
-                # answer is replayed, and outstanding token and job limits still apply.
-                for scope in [cycle.state,*(cycle.state.get(name,{}) for name in SCOPES)]:
-                    for task in list(scope.get('errors',{})):
-                        if cycle.state['dispatches'].get(task,0)>=cycle.limits['dispatch_attempts']:
-                            continue
-                        reason = scope['errors'].pop(task)
-                        cycle.log('recheck blocked transition',trial=task,previous=reason)
+                cycle.recheck()
                 action = 'run'
             cycle.status('running')
             if action=='review':
@@ -260,7 +264,7 @@ def run(name,action):
                 cycle.status('reviewed')
             elif action=='run':
                 from .cycle_runner import advance
-                advance(cycle)
+                advance(cycle,resume=resume)
             else:
                 raise ValueError('Unknown cycle operation')
         except BaseException as exc:
