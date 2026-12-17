@@ -3,7 +3,8 @@ from statistics import mean
 
 import pytest
 
-from interplane import paired_design, paired_pilot
+from interplane import paired_design, paired_heads, paired_pilot
+from nomad_harness import frontier_trial
 from nomad_harness.cycle_records import checked_result
 from nomad_harness.data import GROUPS
 from nomad_harness.five_trial import GRIDS
@@ -43,7 +44,7 @@ def test_measured_advantage_and_independent_budget():
         assert q==read(FOLDER/'trigger.json')['trigger']
 
 
-def test_no_entry_without_signed_admission_and_independent_schedule_proof():
+def test_no_entry_without_signed_admission_and_independent_schedule_proof(registered_tensor_runtime):
     _,spec,pilot = paired_design.specification(FOLDER)
     if not (FOLDER/'pairing'/'assignment.json').exists():
         with pytest.raises((FileNotFoundError,ValueError)):
@@ -69,4 +70,29 @@ def test_no_entry_without_signed_admission_and_independent_schedule_proof():
         assert fresh['expected']=={g:r['expected'] for g,r in pre['results']['verification']['folds'].items()}
     pytest.importorskip('torch')
     proof = pre['results']['verification']
-    assert set(paired_pilot.expected(proof,reg['schedules']))==set(GROUPS)
+    assert proof['receipt']==digest({k:v for k,v in proof.items() if k!='receipt'})
+    assert proof['schedules']==reg['schedules'] and set(proof['folds'])==set(GROUPS)
+    # The row order is portable. Linear initialization uses native floating point
+    # kernels, so the signed parent runtime must be checked before a byte replay.
+    orders = {}
+    for g,row in proof['folds'].items():
+        size = row['rows']
+        assert row['fold']==g and all(h['rows']==size for h in row['heads'].values())
+        assert set(row['expected'])==set(reg['schedules'])
+        starts = set()
+        for pair,seeds in reg['schedules'].items():
+            assert set(row['expected'][pair])==set(seeds)
+            for tag,seed in seeds.items():
+                receipt = row['expected'][pair][tag]
+                if (seed,size) not in orders:
+                    orders[seed,size] = paired_heads.schedule(seed,size)
+                for k in ('seed','iterations','permutations'):
+                    assert receipt[k]==orders[seed,size][k], (g,pair,tag,k)
+                starts.add(receipt['initialization'])
+        assert len(starts)==2*len(reg['schedules'])
+    panel = read(PUBLIC/reg['design']['source_trial']/'registration.json')
+    parent = read(PUBLIC/panel['design']['source_trial']/'registration.json')
+    assert digest(panel)==reg['parent'] and digest(parent)==panel['parent']
+    with registered_tensor_runtime(parent):
+        assert frontier_trial.setup(panel['design']['proposal'])[0]==panel
+        assert set(paired_pilot.expected(proof,reg['schedules']))==set(GROUPS)
