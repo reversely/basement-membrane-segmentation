@@ -102,7 +102,7 @@ def active_trials(*, include_studies=False):
     return trials
 
 
-def publish(cycle):
+def publish(cycle,*,retry_failed=False):
     """Only the controller writes generated pages. A failed export does not invalidate a fit."""
     state = cycle.state
     allowed = ('decisions','successors',*SCOPES,'proposals','errors','trials','paired','localization',
@@ -110,7 +110,8 @@ def publish(cycle):
     public = {k:state[k] for k in allowed if k in state}
     released = {f.parent.name:f.stat().st_mtime_ns for f in PUBLIC.glob('*/results.json')}
     version = digest(dict(study=public,results=released))
-    if state.get('published')==version or state.get('publication_error',{}).get('version')==version:
+    if state.get('published')==version or (
+            not retry_failed and state.get('publication_error',{}).get('version')==version):
         return
     try:
         subprocess.run([sys.executable,'-X','utf8',str(ROOT/'scripts'/'publish_research.py')],
@@ -188,11 +189,14 @@ def advance(cycle,*,resume=False):
     """One workspace lock and investigator slot across independently funded questions."""
     from . import directional_cycle, frontier_cycle, replication_cycle
     from interplane import capacity_review, evidence_cycle, paired_cycle, prerequisite_cycle, serial_cycle, successor
-    from interplane import spatial_cycle as residual
+    from interplane import route_review, spatial_cycle as residual
     owners = {m.design.KIND:m for m in (replication_cycle,directional_cycle,frontier_cycle,
                                         serial_cycle,evidence_cycle,prerequisite_cycle,paired_cycle,residual)}
     owners[capacity_review.KIND] = capacity_review
+    owners[route_review.KIND] = route_review
     own = owners.get(cycle.plan['policy'].get('kind'))
+    if resume and cycle.state.get('publication_error'):
+        publish(cycle,retry_failed=True)
     if own:
         while own.step(cycle):
             time.sleep(3)
@@ -220,6 +224,10 @@ def advance(cycle,*,resume=False):
                 if not owner.ready(cycle.public,plan):
                     continue
                 child = children[name] = Cycle(name)
+                # A finished scientific decision can still have an unpublished journal.
+                # Rebuild once per explicit resume without repeating any job or investigator turn.
+                if resume and child.state.get('publication_error'):
+                    publish(child,retry_failed=True)
                 if not (child.local/'pause').exists() and child.state['status'] not in ('complete','exhausted'):
                     if resume:
                         child.recheck()
@@ -246,7 +254,6 @@ def _advance(cycle,step_children):
     state = cycle.state
     state.setdefault('successors',{})
     state.pop('agent',None)
-    state.pop('publication_error',None)
     idle = None
     while cycle.limits_ok():
         if (cycle.local/'pause').exists():

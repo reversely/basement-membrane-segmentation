@@ -17,10 +17,13 @@ def decisions():
 
 
 def test_all_cycle_plans_can_enter_the_supervisor_with_their_actual_limits():
+    from interplane import route_review
     for path in PLANS.glob('*/plan.json'):
         plan = read(path)
         validate_plan(path.parent.name,plan)
-        if plan['limits'].get('additional_fits')==0:
+        if plan['policy'].get('kind')==route_review.KIND:
+            assert plan['limits']['additional_fits']==0 and 'experiments' not in plan['policy']
+        elif plan['limits'].get('additional_fits')==0:
             assert all(v['limits']['max_fits']==0 for v in plan['policy']['experiments'].values())
 
 

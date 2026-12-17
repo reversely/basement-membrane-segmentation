@@ -3452,3 +3452,61 @@ At four reviews per field, same-column products will recover more marked windows
 Use the same final projection, all nonzero shifts within each field and four reviews.
 
 Reject if either exact paired yield difference is zero or negative, or if selections never differ on drawn fields. Retain shared, gained and lost hits, cutoff ties, leave-one-region-out sensitivity and the final comparator.
+
+<a id="route-provenance-proof"></a>
+
+## 2026-12-17 · 21:37 UTC | Where did the paired curved paths come from?
+
+Input provenance · [route-provenance](../threads/route-provenance.md) · [curved-route-opportunity](../threads/curved-route-opportunity.md) · [Source](../cycles/route-provenance/check.json)
+
+18 geometry packets reproduced byte for byte from the original native predictions.
+
+Each pair probes two paths between the same predicted tips. No path was scored or painted.
+
+Region · Field · Grid · Cutoff · Mask pixels · Tips · Paired paths
+
+T01 · T05 · original · 2.69120 · 128,664 · 297 · 47
+
+T01 · T05 · overlap · 2.57839 · 119,059 · 342 · 66
+
+T01 · T11 · original · 2.69120 · 78,531 · 118 · 109
+
+T01 · T11 · overlap · 2.57839 · 83,530 · 92 · 70
+
+T01 · T17 · original · 2.69120 · 47,439 · 108 · 159
+
+T01 · T17 · overlap · 2.57839 · 45,795 · 113 · 250
+
+T24 · T26 · original · 2.71887 · 133,711 · 144 · 394
+
+T24 · T26 · overlap · 2.68292 · 130,581 · 115 · 291
+
+T28 · T28 · original · 2.88804 · 94,069 · 104 · 87
+
+T28 · T28 · overlap · 2.71205 · 99,810 · 102 · 75
+
+T32 · T38 · original · 2.62220 · 114,333 · 150 · 196
+
+T32 · T38 · overlap · 2.53983 · 120,638 · 141 · 204
+
+T32 · T39 · original · 2.62220 · 77,152 · 154 · 199
+
+T32 · T39 · overlap · 2.53983 · 79,220 · 134 · 140
+
+T40 · T44 · original · 2.98220 · 106,676 · 117 · 331
+
+T40 · T44 · overlap · 2.80961 · 111,253 · 116 · 282
+
+T40 · T46 · original · 2.98220 · 23,017 · 68 · 136
+
+T40 · T46 · overlap · 2.80961 · 26,073 · 69 · 225
+
+<a id="route-provenance-review"></a>
+
+## 2026-12-17 · 21:37 UTC | Where did the paired curved paths come from?
+
+Source reassessment · [route-provenance](../threads/route-provenance.md) · [curved-route-opportunity](../threads/curved-route-opportunity.md) · [Source](../cycles/route-provenance/assessment.json)
+
+All three inputs trace to the same frozen geometry library. The supplied replay reproduced all 18 sealed packets from native acquisition-derived scores, thresholds, predicted skeleton tips and matched geometric transforms. Every arm uses identical candidate coordinates. The parabolic arcs and reflections specify where to query existing pixels. They introduce no synthetic observations, anatomical structures or labels. Their coordinates are derived model hypotheses and provide no independent evidence of anatomical continuity. Blinded adjudication remains necessary for later continuity or false-bridge claims, but is unnecessary for establishing the exploratory measurement’s input provenance. The prerequisites classification covers the frozen library only. All other classifications remain unchanged. This reassessment authorizes no scoring, training or mask changes.
+
+Check feasibility under a separate protocol. No scoring has been approved.

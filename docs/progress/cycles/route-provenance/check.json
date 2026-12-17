@@ -1,0 +1,689 @@
+{
+  "evidence": {
+    "plan": "f678a727ec30640618fb171c1388bd94def4825e7be32e29bca498a8e7a3fb92",
+    "proof": {
+      "trial": "curved-route-opportunity",
+      "registration": "0a9485465667c8721035e1b586e88fae4e4f6f532cd68896bb816ff2e9aeeda8",
+      "result": "128626e3c5bf7aa9f37e0d7764db91f1b2371cf95c714759575ef367d496d13f",
+      "review": "b0af11fd14d2ccec70a9852ebb9cf0806fe1c0d822c4d26af56b5929240e28f7",
+      "inputs": "1e58d6390628acea52ef2b4e96aa5e8553a54187257b6e17879c22868afee2ed",
+      "decision": "defer",
+      "unknown": [
+        {
+          "section": "change",
+          "origin": "unknown",
+          "evidence": "Freeze identical-endpoint, equal-length, equal-added-area curved pairs.",
+          "scope": "Source of the matched pairs and their endpoints"
+        },
+        {
+          "section": "control",
+          "origin": "unknown",
+          "evidence": "candidate geometry",
+          "scope": "Identity of the candidate geometry available to every arm"
+        },
+        {
+          "section": "prerequisites",
+          "origin": "unknown",
+          "evidence": "Freeze the library, scoring definitions, orientation estimator, strata, splits and missing-data rules before evaluation.",
+          "scope": "Frozen library only. Scoring, orientation, strata and missing-data rules remain separate."
+        }
+      ],
+      "manifest": "9f85d76db6f390284c5dc1bc4b4974f51e3a367536f10cb6c97cf147f7be2de2",
+      "barrier": "c2f4e12e5725b418b46a045c6f050ae8fb13ef53d4a9c90d55707a008a12426f",
+      "folds": {
+        "T01": {
+          "train": [
+            "T26",
+            "T28",
+            "T38",
+            "T39",
+            "T44",
+            "T46"
+          ],
+          "test": [
+            "T05",
+            "T11",
+            "T17"
+          ],
+          "states": {
+            "centerline-course-depth-examples-head": "42fdf0faf62756cfc14106fb96b11b35b3fb8091a010d480694acc1c3105eb0a",
+            "centerline-course-examples-head": "764f1be863a582ae8995c6575748cbd765bebecb02af8a288ee18ee5c83ac8b0"
+          },
+          "calibration": "9e9784ba454d069816f8c17f55c48c234a1d4db594417ea5778edfb6c84f21d9",
+          "coordinates": "a230c1a17f29be19b56f23f22c421ea6cb8e2f15f8c704f5abf4293e5fc7f430"
+        },
+        "T24": {
+          "train": [
+            "T05",
+            "T11",
+            "T17",
+            "T28",
+            "T38",
+            "T39",
+            "T44",
+            "T46"
+          ],
+          "test": [
+            "T26"
+          ],
+          "states": {
+            "centerline-course-depth-examples-head": "bbc1d05bb28fa2411f447e9a09db3e8bb124d450ee31c170e637ad242c4db518",
+            "centerline-course-examples-head": "28ae86f6a5fc8be97b341d776850e2339131253a47b8846e5b53b572df6aa53b"
+          },
+          "calibration": "7aab07d5f4e78997fcdeb2fee558f0dec80fb18e00288ed75de83725f44cb27a",
+          "coordinates": "7f64721b74544f5724c1552944d97fead8de6344d20f0a673c9b3222d892b67c"
+        },
+        "T28": {
+          "train": [
+            "T05",
+            "T11",
+            "T17",
+            "T26",
+            "T38",
+            "T39",
+            "T44",
+            "T46"
+          ],
+          "test": [
+            "T28"
+          ],
+          "states": {
+            "centerline-course-depth-examples-head": "84fa1378559bcb29bd1d27003191d00e52424ae1c5799a0bd8cc6e8ae93c1295",
+            "centerline-course-examples-head": "1683d7a8b9f1db17c7dbb3e37f5739cffb73813cb693488068ae4ea18de2e870"
+          },
+          "calibration": "94d0f880948facc1babbe520d77f1e64e83dcf3910381caaa9e00d425d8a91b2",
+          "coordinates": "4354cd52970fa788069e8e84f7596c55c5acea8600523b56221a3e769bbdd69f"
+        },
+        "T32": {
+          "train": [
+            "T05",
+            "T11",
+            "T17",
+            "T26",
+            "T28",
+            "T44",
+            "T46"
+          ],
+          "test": [
+            "T38",
+            "T39"
+          ],
+          "states": {
+            "centerline-course-depth-examples-head": "0e910dd2cc0225579664bbc984f413b50dee7c7b5c027dc87ca77512481aba64",
+            "centerline-course-examples-head": "e43da6bdcd13bd0954570b9a71d951e2fed10ccf853f536c50717d9096b64ad1"
+          },
+          "calibration": "7fffca476f33735eadff3a0d2528a64d5055be42a12651a0776c033a554de1d8",
+          "coordinates": "420ded1833f7128f67698ed886923c9fd6bfc03c3b17c0970616558beb5473c7"
+        },
+        "T40": {
+          "train": [
+            "T05",
+            "T11",
+            "T17",
+            "T26",
+            "T28",
+            "T38",
+            "T39"
+          ],
+          "test": [
+            "T44",
+            "T46"
+          ],
+          "states": {
+            "centerline-course-depth-examples-head": "b8c4ce5c94d5d582ab8ffe2d46f7e179e569fbf46fe13e49355fb21018b0097c",
+            "centerline-course-examples-head": "ab1f872314cb1f49123a340c2e255df6522cd61c8690a0f286b30fcee51b9cdb"
+          },
+          "calibration": "eceae826e61b8d7c8f909f2f3710ef916f2b3e99ab857298ed4fda599574de46",
+          "coordinates": "6bf23d8649cbf8cd3a0044d5401ba4cccaab92f4d631cadf907472f564521286"
+        }
+      },
+      "fields": {
+        "T05": {
+          "original": {
+            "fold": "T01",
+            "image": "79add3c74679b9c391161ae226c3ad1022a2b4b055a5f0aa92bdb01ca0ba19dd",
+            "pitch_nm": 15.6100340973353,
+            "state": "ae6f6e37ca428d5862e38ce52351eb343643ca183c2621ded7fb7fc8b08155c7",
+            "map": "fbf29e0cbfc120e23930a95c942b5a1d90ed9dd6865d319460dda380dbe43ff2",
+            "threshold": 2.6911966800689697,
+            "mask": {
+              "rule": "score >= threshold",
+              "predicted": 128664
+            },
+            "prediction": "bfa6a690a7d31640d1081436f05ca36afa3b6e9bf5f585a7fe3554abbad1cee2",
+            "input": "5327a06c3c40a47f55d8747a5866cec8b26d126a157924d6e94c72687c134012",
+            "inventory": "591b7bde7b8519f8392e277fd6d2c50b7590bec52d6d7d74dbcb0a7d6b55e644",
+            "geometry": "1925b66d85498ee8add12b4af5e197a09040a90e8f86d45809aa007250e74c70",
+            "sha256": "5375c4c168d10f7c89d4f9615f00e6dde61c0aa0ffc0e9b045cc345f8c60026a",
+            "tips": 297,
+            "competing": 47
+          },
+          "overlap": {
+            "fold": "T01",
+            "image": "79add3c74679b9c391161ae226c3ad1022a2b4b055a5f0aa92bdb01ca0ba19dd",
+            "pitch_nm": 15.6100340973353,
+            "state": "ae6f6e37ca428d5862e38ce52351eb343643ca183c2621ded7fb7fc8b08155c7",
+            "map": "409d65c81294847b2a23a64192bf40fd0bddec2e7261c36cd30f61048ce1a9bf",
+            "threshold": 2.5783891677856445,
+            "mask": {
+              "rule": "score >= threshold",
+              "predicted": 119059
+            },
+            "prediction": "bfa6a690a7d31640d1081436f05ca36afa3b6e9bf5f585a7fe3554abbad1cee2",
+            "input": "8ef951497ba0de44304185ee9c627b3b3b0d722e4bc255d4cf2efc6aabac3ee6",
+            "inventory": "f36dfe6dbb5ef1bb686dc88a7799df427003f741264dc477108824f66d825a82",
+            "geometry": "fa82c4d38d4855e72299216d7399d8ba00814f5f1f805685a6c43e6ece472394",
+            "sha256": "b4ac108ede3fa0f1d06b4444cfc4631f1cd9978eab4d7cbb62629dc5745c90a7",
+            "tips": 342,
+            "competing": 66
+          }
+        },
+        "T11": {
+          "original": {
+            "fold": "T01",
+            "image": "3f45278efdd73edf4f12c36eda934e30c54f3b46647ed6ac2c3cba5197a10bd6",
+            "pitch_nm": 5.51034327145317,
+            "state": "ae6f6e37ca428d5862e38ce52351eb343643ca183c2621ded7fb7fc8b08155c7",
+            "map": "64c88ddf5204049b869b9b635b0786dfc2fd0485ee4d85cf2f0e4eb2d7328d42",
+            "threshold": 2.6911966800689697,
+            "mask": {
+              "rule": "score >= threshold",
+              "predicted": 78531
+            },
+            "prediction": "de89776c72c1d358409075cfdc6b4e03e53f5ccb324c0fc6bdf9c179564fa016",
+            "input": "68450d4d1a54dae246a03c28dcf67bb0794e0b8883596ad22fee95b8d968c17d",
+            "inventory": "6dea44a85d81d9f18955648795e2f9e55026c93969da01ca6f618b6fd3854df3",
+            "geometry": "f1effebd6daa50bcf33545f7c09915bbbd4cc8b98bc5f7c68b4a486d43ea0b78",
+            "sha256": "7bf3993f4b6e9003572bb57c5133d6182a96628ed6a832812deac54b9a274332",
+            "tips": 118,
+            "competing": 109
+          },
+          "overlap": {
+            "fold": "T01",
+            "image": "3f45278efdd73edf4f12c36eda934e30c54f3b46647ed6ac2c3cba5197a10bd6",
+            "pitch_nm": 5.51034327145317,
+            "state": "ae6f6e37ca428d5862e38ce52351eb343643ca183c2621ded7fb7fc8b08155c7",
+            "map": "a0f53d880007d5ba99ab4dfbf72d79b9e07d5515c1c763ccd83db45a69be6c6d",
+            "threshold": 2.5783891677856445,
+            "mask": {
+              "rule": "score >= threshold",
+              "predicted": 83530
+            },
+            "prediction": "de89776c72c1d358409075cfdc6b4e03e53f5ccb324c0fc6bdf9c179564fa016",
+            "input": "a931a13ee7b540ea4699c2ef24a6a103642412d3fa7ef94dbae63780ad7449c4",
+            "inventory": "a90c21d17369b47aa8c4736117d421a5c754abe8e251441d95f5fbce133873a4",
+            "geometry": "1b2a3ab1bf91391538908fe0469eca61674f6c47a9b31f3213120d8eb9f8f25d",
+            "sha256": "04aedd772f7dc57e2f3122c80103da0caafe5ad5cf8182df26771d3e5910bd2f",
+            "tips": 92,
+            "competing": 70
+          }
+        },
+        "T17": {
+          "original": {
+            "fold": "T01",
+            "image": "cdd886eb2e73bc8c86b4cef11a8f458e862defe108f765b1345f66236b988cb9",
+            "pitch_nm": 3.37704955200024,
+            "state": "ae6f6e37ca428d5862e38ce52351eb343643ca183c2621ded7fb7fc8b08155c7",
+            "map": "a757363de24b177c394632318da6b5b2d7ddb2338dcf108db4ce1ff3fcdddfbb",
+            "threshold": 2.6911966800689697,
+            "mask": {
+              "rule": "score >= threshold",
+              "predicted": 47439
+            },
+            "prediction": "1aead474d076978a7c4b7ce374cd24db586eea7df21c44f54c12299504561570",
+            "input": "49cab4e72e5d1c3e03e0ad136d853d2613fe288c41cabe57c32a9a9ce86ba6ef",
+            "inventory": "11bad551cd1057efc5f57ba92316c81b7aef5690807e23e7c9e5df82e3a6ef85",
+            "geometry": "4b3ded97d8131b3ee6e371f4a623b2feb62eeb2c9059dd8fe8c9ecdcb0546050",
+            "sha256": "2d01e654f8bb00dc5a20363639e639d69569d6261b558598d2c53462cdb07e63",
+            "tips": 108,
+            "competing": 159
+          },
+          "overlap": {
+            "fold": "T01",
+            "image": "cdd886eb2e73bc8c86b4cef11a8f458e862defe108f765b1345f66236b988cb9",
+            "pitch_nm": 3.37704955200024,
+            "state": "ae6f6e37ca428d5862e38ce52351eb343643ca183c2621ded7fb7fc8b08155c7",
+            "map": "e114b871bdeb3ed4d416e9d6abd86f791cf730367454b0823b1d63c4a17bea9e",
+            "threshold": 2.5783891677856445,
+            "mask": {
+              "rule": "score >= threshold",
+              "predicted": 45795
+            },
+            "prediction": "1aead474d076978a7c4b7ce374cd24db586eea7df21c44f54c12299504561570",
+            "input": "f7da81c135e6245a0cb9b8ff6ca326185264cc7aa3e154f6569e53935f8708d2",
+            "inventory": "8f4c36dbf4249f8ade5da34b6df4a6a5bbafd19386c0dedce13b5a03aa4bd803",
+            "geometry": "e5b84f5207649a892d8fee85fba902e4d7715627b41f77488656670c41e7b86c",
+            "sha256": "1d547179eea21b138ea91f1b421084bede707b49c932f988990f86160eef442e",
+            "tips": 113,
+            "competing": 250
+          }
+        },
+        "T26": {
+          "original": {
+            "fold": "T24",
+            "image": "90ca33623347c55e5f9d890bc68de67842954c96cdaee9edbda30868c96a70a2",
+            "pitch_nm": 3.37704955200024,
+            "state": "8269608c387fa32592b424c5e6cc33aeb247c0d23698affb75cb47b01e2c9869",
+            "map": "67748200b7fb1eb863a562bc163b1378729de0edad419f2bf64085c0be069e02",
+            "threshold": 2.718871593475342,
+            "mask": {
+              "rule": "score >= threshold",
+              "predicted": 133711
+            },
+            "prediction": "38ce171882d328f6d928b36d7f84ba495b26d8dae837be454450be1d43d68127",
+            "input": "a8c0e9ab65b3bcdea3c480eb2a9a848acbebda35c3904e2e01b9720563b1c602",
+            "inventory": "7065bb09475ebd5fddf4b3dba02c04e5f404cf75c737c57006ea973d178da6db",
+            "geometry": "df4bcbfd3e18744f4c0a8e94689b852579a8f6d9339fb080856f9a4bc2038be4",
+            "sha256": "a4e59ade4f2a383107981c68a5164064c5fa468490a9f33c8e594ac327579dc8",
+            "tips": 144,
+            "competing": 394
+          },
+          "overlap": {
+            "fold": "T24",
+            "image": "90ca33623347c55e5f9d890bc68de67842954c96cdaee9edbda30868c96a70a2",
+            "pitch_nm": 3.37704955200024,
+            "state": "8269608c387fa32592b424c5e6cc33aeb247c0d23698affb75cb47b01e2c9869",
+            "map": "4eb5d17f439ace93e476727de506b0a742804e4bdc9db51f637b8539a625c527",
+            "threshold": 2.6829240322113037,
+            "mask": {
+              "rule": "score >= threshold",
+              "predicted": 130581
+            },
+            "prediction": "38ce171882d328f6d928b36d7f84ba495b26d8dae837be454450be1d43d68127",
+            "input": "6988162a8373ba9bce302ebd0ca9207f1d8063a0d95fa05c71320cc64e425935",
+            "inventory": "56a771d98a3a6803225768a5c70d53badb07598cec61dbccfc76efe1d660ba39",
+            "geometry": "69a0b13f549ef58cbfe67e14cb7f303007dd577a02790515c22760439cc64fce",
+            "sha256": "76cc030513c6044c9efbe8a241b7a0274f54b0f2fc0c29e83da73a578b2e7106",
+            "tips": 115,
+            "competing": 291
+          }
+        },
+        "T28": {
+          "original": {
+            "fold": "T28",
+            "image": "e9f7ee9e122196677ec9a278b41e32989074b5c878b413ebe74283fa6769a03e",
+            "pitch_nm": 5.51034327145317,
+            "state": "79a83d2bc6b10728d0528e86c20f5e5daa0dc2d02f6b53ec3d5f0c9562aca97d",
+            "map": "37afbfa44381ed40f6541c6664bbff44c367d4e634bf63c4217a3456c82dac1c",
+            "threshold": 2.8880414962768555,
+            "mask": {
+              "rule": "score >= threshold",
+              "predicted": 94069
+            },
+            "prediction": "58257fdbaeb57695f07e855d311601b172de38ed7b53691da3b9b0fdaade0387",
+            "input": "31cd4e76ba5857111c7bd516ac4a82666810da4b981e366b6a1f03d0472461f2",
+            "inventory": "5b3b01b1e29a9e8d399d1ca55308e55e04d0b8cd8aacfc53939c44456c2766fa",
+            "geometry": "f923765fa26b755ea6bb5aeecc4c60439724c5d7cced0a9ecd6c20a333c3ee42",
+            "sha256": "03eb559361e2c30ecacfbb707af03109099972be5f416301f131918811fa2217",
+            "tips": 104,
+            "competing": 87
+          },
+          "overlap": {
+            "fold": "T28",
+            "image": "e9f7ee9e122196677ec9a278b41e32989074b5c878b413ebe74283fa6769a03e",
+            "pitch_nm": 5.51034327145317,
+            "state": "79a83d2bc6b10728d0528e86c20f5e5daa0dc2d02f6b53ec3d5f0c9562aca97d",
+            "map": "f7ae4a8e88a099d27d6d567315633eb871711e35ed6500d8306cdc25df17a7b6",
+            "threshold": 2.7120494842529297,
+            "mask": {
+              "rule": "score >= threshold",
+              "predicted": 99810
+            },
+            "prediction": "58257fdbaeb57695f07e855d311601b172de38ed7b53691da3b9b0fdaade0387",
+            "input": "d73fd2391ba18b7b7060e9042d06359a9f9315d2e84a844eafbac7c13b89981f",
+            "inventory": "bc0a6d247d133b5f6c31813a57e829e28b57be96378aed8fc812516e3440cabf",
+            "geometry": "ab248bba1ea9c6e3d87c831e7703f4465d77033fbc247453c3dec72c0d8ada10",
+            "sha256": "acf41c80548befc30f8cbdcec294e1ba8fccbdc8b71e909539d8568641a5fa13",
+            "tips": 102,
+            "competing": 75
+          }
+        },
+        "T38": {
+          "original": {
+            "fold": "T32",
+            "image": "f7be7115872e246005d1221416244863b625ee4087bb4d07b9a6e1d30b3cf4f2",
+            "pitch_nm": 5.51034327145317,
+            "state": "400b27dc575fa2f0f551c7bd458f9dac3c646023687be67da851417a814c8e78",
+            "map": "1c9f4550095c4013679929930dfdfa5aca4a33f15f8d5da7af2a760a1257fd04",
+            "threshold": 2.6221985816955566,
+            "mask": {
+              "rule": "score >= threshold",
+              "predicted": 114333
+            },
+            "prediction": "a444fff3ae25b87f4809a3fb3ff94450892e9cf6e76d76a7fc218aecffe7bc6e",
+            "input": "b9542e1a9f0f957f0e196aea85c32e8aa721131204bcf38a493995140dddd7b6",
+            "inventory": "4875a1de04cd747098f0a88c61c0b32b46fdad2d99b3b7e3df2a6cce73dcab6a",
+            "geometry": "85ed859b1e0714fa3d15c67c09cf58169d78a95d9a3a1c6b8f74f7f537ad4673",
+            "sha256": "4208201cefd4b45db785189e5d95729e2341feba74370ffbffdf2a6add6ee5ed",
+            "tips": 150,
+            "competing": 196
+          },
+          "overlap": {
+            "fold": "T32",
+            "image": "f7be7115872e246005d1221416244863b625ee4087bb4d07b9a6e1d30b3cf4f2",
+            "pitch_nm": 5.51034327145317,
+            "state": "400b27dc575fa2f0f551c7bd458f9dac3c646023687be67da851417a814c8e78",
+            "map": "cdc77e10d56fc21fecda6d1bc6860947127af6fd7385cbdc39d20a2ed6455985",
+            "threshold": 2.539827346801758,
+            "mask": {
+              "rule": "score >= threshold",
+              "predicted": 120638
+            },
+            "prediction": "a444fff3ae25b87f4809a3fb3ff94450892e9cf6e76d76a7fc218aecffe7bc6e",
+            "input": "8412d49ea9d3af4fff86ff51dd18a2675c1b792dda266714513faff0bd9bf22c",
+            "inventory": "47b91307f836b4e0590d9b0bbff5f6449d13977381f353f07e9b6812c26fd8aa",
+            "geometry": "5c0316556702e794ab9eb241d33806e11d7d22f4ba39538a517c4be8baa120eb",
+            "sha256": "e047ab502fc25bba36aec7c95516a253df34665c3c62f5e0b59c0e305e2e0cd4",
+            "tips": 141,
+            "competing": 204
+          }
+        },
+        "T39": {
+          "original": {
+            "fold": "T32",
+            "image": "4ebb41024e0935cf43883178af5ce645459a49390ac5a33e524c567c365813f3",
+            "pitch_nm": 5.51034327145317,
+            "state": "400b27dc575fa2f0f551c7bd458f9dac3c646023687be67da851417a814c8e78",
+            "map": "af6d9a2600e83bf118b3832c9bf3c44a174bd7864d1466bfd6ddcdae6df6e147",
+            "threshold": 2.6221985816955566,
+            "mask": {
+              "rule": "score >= threshold",
+              "predicted": 77152
+            },
+            "prediction": "b8ebe63849f5d432db05548cae81ce380d27bf53c0f7d554ca8b6acfabd92e36",
+            "input": "f2d6012a35b5a020311eb2959f0519058c92c58af9b4ece4454a00bdf65fdaa4",
+            "inventory": "2c0a4cbd35671213deb67e0e2acded4bfdffea23fbc5f26b9dad91a502e035ef",
+            "geometry": "eda4c40c126b6551a3d0fe0cd97880a9117e0e05d45c06e4c27b2688511ebdce",
+            "sha256": "b9667b5623b71bc9cc062deb2733e9ca7f9ac965b8f1402824e17e3406fc073f",
+            "tips": 154,
+            "competing": 199
+          },
+          "overlap": {
+            "fold": "T32",
+            "image": "4ebb41024e0935cf43883178af5ce645459a49390ac5a33e524c567c365813f3",
+            "pitch_nm": 5.51034327145317,
+            "state": "400b27dc575fa2f0f551c7bd458f9dac3c646023687be67da851417a814c8e78",
+            "map": "1c1a33ccecea432d3ff94f1bc907808776ef2cf8469a8a982109b37bb76f1b60",
+            "threshold": 2.539827346801758,
+            "mask": {
+              "rule": "score >= threshold",
+              "predicted": 79220
+            },
+            "prediction": "b8ebe63849f5d432db05548cae81ce380d27bf53c0f7d554ca8b6acfabd92e36",
+            "input": "53a03711f20b11955611d742e695481a14244d1e17961f9c250906fd092742eb",
+            "inventory": "5d8bf1b4f3935771b15117a628c3dc2a4a2a1b3a389ad10af7c22bebe1befd8a",
+            "geometry": "f3afcc526b93cce9b3c24c076049910816cccfa41ccf1e3fa833c3ff34e25a97",
+            "sha256": "f7f6aeb4e91cec2b91d09b0fd0c318c6c323e2776da06e31fc6911fffbe1b8fb",
+            "tips": 134,
+            "competing": 140
+          }
+        },
+        "T44": {
+          "original": {
+            "fold": "T40",
+            "image": "f3ad9e2b7c94e63eeadf0cdffe32da32a82d8f9dc106d6b9f9fb0da08cea94f1",
+            "pitch_nm": 3.37704955200024,
+            "state": "506ccdba4ab387aa0bb38ddacff0dcb38a1031517410ae53af44226723d9dcd5",
+            "map": "67ccdce2857030990a788b9af8f907e6db32f87b6a2fd10fb7b86e888ec0427a",
+            "threshold": 2.982198715209961,
+            "mask": {
+              "rule": "score >= threshold",
+              "predicted": 106676
+            },
+            "prediction": "32fb70c7cb680188f6b77ca2c6893a63140023ecb3454400db35225959fed6f6",
+            "input": "05e399c7c0d5a9a153f7faf0ef5da1b878801add44951b9e1928650acbbb1a57",
+            "inventory": "c44560d057f310b6b88a2401efaa4303751dd4591dd9f76373431e3a064647e0",
+            "geometry": "ca6dadea251ca99cc47b18a99e1b520746285bc42690cd72d3322002480271d3",
+            "sha256": "85fe7b72d646706ab39549fd27786015a4d8b2e6e8213f65370e5e6f8b203ee0",
+            "tips": 117,
+            "competing": 331
+          },
+          "overlap": {
+            "fold": "T40",
+            "image": "f3ad9e2b7c94e63eeadf0cdffe32da32a82d8f9dc106d6b9f9fb0da08cea94f1",
+            "pitch_nm": 3.37704955200024,
+            "state": "506ccdba4ab387aa0bb38ddacff0dcb38a1031517410ae53af44226723d9dcd5",
+            "map": "5b0b7571f4f2ef455181e3a7e0c2da0d646640cac95ba574c8a4e1e1db47bc89",
+            "threshold": 2.8096108436584473,
+            "mask": {
+              "rule": "score >= threshold",
+              "predicted": 111253
+            },
+            "prediction": "32fb70c7cb680188f6b77ca2c6893a63140023ecb3454400db35225959fed6f6",
+            "input": "41a2810e6c0f65ce20f2f4282095641daac305fee804d9b688d9f41e2bfa5524",
+            "inventory": "e6bce75ff7986240ec1b1c8cb397f2fe5fd6fb0e183335e8b126bfc6033a47e4",
+            "geometry": "155be271ab2d4fe3b0154723750f869d7eabde1c2990c4f0393537dd4573bdf2",
+            "sha256": "ad0a11ee8b0ca1c653cc26c456ca50a3a51f87d4effed8f6e76780cb559525b6",
+            "tips": 116,
+            "competing": 282
+          }
+        },
+        "T46": {
+          "original": {
+            "fold": "T40",
+            "image": "a3754c33a4856b2dd58d8abb39e0170b21f467acb46561c3a942ae4d18be3c94",
+            "pitch_nm": 3.37704955200024,
+            "state": "506ccdba4ab387aa0bb38ddacff0dcb38a1031517410ae53af44226723d9dcd5",
+            "map": "bbce6332696f7a8ff557653ae31611ee61f524f9584be840442658436320d5b1",
+            "threshold": 2.982198715209961,
+            "mask": {
+              "rule": "score >= threshold",
+              "predicted": 23017
+            },
+            "prediction": "a623a313c9ca1c96955288f9b9447b822633a69e905cbed819576a5255011bea",
+            "input": "e0a1287c0d02b446036fb70e2c709ff3683b5a1de2f883c0aa3bc0165a0ae024",
+            "inventory": "062c416e546585f7f10e6f138cd559424df0d2038e31509afb408176d74425b8",
+            "geometry": "bc049613aadba4426395f9033d93ad7119d6bc9f9e3637c5d0a679e059d70a88",
+            "sha256": "0efd485d263822786fa313a8ac0b38510aaa36e2ab3d5f838d1ec1d2f93fa75d",
+            "tips": 68,
+            "competing": 136
+          },
+          "overlap": {
+            "fold": "T40",
+            "image": "a3754c33a4856b2dd58d8abb39e0170b21f467acb46561c3a942ae4d18be3c94",
+            "pitch_nm": 3.37704955200024,
+            "state": "506ccdba4ab387aa0bb38ddacff0dcb38a1031517410ae53af44226723d9dcd5",
+            "map": "0a9ba38445e2796507a133d713761c54bbf333e64cd5f3c6f229d6fd5f7e2906",
+            "threshold": 2.8096108436584473,
+            "mask": {
+              "rule": "score >= threshold",
+              "predicted": 26073
+            },
+            "prediction": "a623a313c9ca1c96955288f9b9447b822633a69e905cbed819576a5255011bea",
+            "input": "9a8bd804c61fe2db4a724a3aef9a3513e0ea2d7e5625b43be462918f9d0b01a5",
+            "inventory": "f81da229d6101a96213d459676d841d352a8c1883edd48a871f0732a2078a83a",
+            "geometry": "89f224aa586e0559706ebb2fbbc31b979781aa00ab6e44cfe916da13ed68921c",
+            "sha256": "23b125dbc17f7e476117c6a1e43da0c7123e4b5da0be23654812bc5540bec9d1",
+            "tips": 69,
+            "competing": 225
+          }
+        }
+      },
+      "source": {
+        "trial": "five-directional-gaps",
+        "registration": "8db56de97282df62aaf3bb7dcac26766671d49c814db11125642439709894cb8",
+        "result": "ddd436cce2229e223bbe9eecbfd59193bd81fa82988ae52b1f71d8811f1a7386"
+      },
+      "late": {
+        "trial": "five-split-depth",
+        "registration": "c48f6ad2f58b724a6262a6da0f94bdf18c2e38599f6c86e3cf0352cf9ee06dd2",
+        "result": "7673fe15641eb3a4642fa50713bb462ce75c0367db303a73a1bc4976cc5900cb"
+      },
+      "receipt": "9ab95cbc08d98b742f1518b4f5859cd302bbaadff3e9bf1683c318eff9a48098"
+    },
+    "protocol": "62d1c2ee7016d218305a1888a68bc74a43348e6462bb10b4a7859606fbbc83b4",
+    "method": "90a5f7e837d492607ac92dadabe949924df2e6b5f948e314d0a70716d067edb4",
+    "operator": "ce6aa9c72eae9d95aa2a77e2372a647e9bdc3d22571422f32a1d58e75d0504b9"
+  },
+  "replay": {
+    "verification": "9ab95cbc08d98b742f1518b4f5859cd302bbaadff3e9bf1683c318eff9a48098",
+    "barrier": "c2f4e12e5725b418b46a045c6f050ae8fb13ef53d4a9c90d55707a008a12426f",
+    "packets": 18,
+    "fields": {
+      "T05": {
+        "original": {
+          "score_sha256": "e9a632d744bd27acd757fd5d769a589b0af16002d5085475eae508802ff28ccd",
+          "mask_sha256": "b9281c6ebcf9287d10a113ff41d27295f28191cacc5f747cd4c08281ed5a3e47",
+          "geometry": "1925b66d85498ee8add12b4af5e197a09040a90e8f86d45809aa007250e74c70",
+          "sha256": "5375c4c168d10f7c89d4f9615f00e6dde61c0aa0ffc0e9b045cc345f8c60026a",
+          "tips": 297,
+          "competing": 47
+        },
+        "overlap": {
+          "score_sha256": "08a195fac1f1befd912930e4445d4f5bef674b7d23507f9f987664931f0e6df9",
+          "mask_sha256": "dffe9b12b53c2250300e79603c2b2619236911b3f50f96290f90a165d1de3198",
+          "geometry": "fa82c4d38d4855e72299216d7399d8ba00814f5f1f805685a6c43e6ece472394",
+          "sha256": "b4ac108ede3fa0f1d06b4444cfc4631f1cd9978eab4d7cbb62629dc5745c90a7",
+          "tips": 342,
+          "competing": 66
+        }
+      },
+      "T11": {
+        "original": {
+          "score_sha256": "230534aa6b90b6cb1df36229748a28b6c370f620961f6e146c02f33ddacb7a57",
+          "mask_sha256": "820d49c1056316af52826627ca8043f01dd01a0cf74d2e3fdb4f5d0c662b658f",
+          "geometry": "f1effebd6daa50bcf33545f7c09915bbbd4cc8b98bc5f7c68b4a486d43ea0b78",
+          "sha256": "7bf3993f4b6e9003572bb57c5133d6182a96628ed6a832812deac54b9a274332",
+          "tips": 118,
+          "competing": 109
+        },
+        "overlap": {
+          "score_sha256": "bc8ee71fdc71c3017792affda99e3ae25625ea618df827e1195520690e58c19c",
+          "mask_sha256": "8320cd03c6be80287f9640f809f115802b2562de1d872ee219d93d8eb65ea372",
+          "geometry": "1b2a3ab1bf91391538908fe0469eca61674f6c47a9b31f3213120d8eb9f8f25d",
+          "sha256": "04aedd772f7dc57e2f3122c80103da0caafe5ad5cf8182df26771d3e5910bd2f",
+          "tips": 92,
+          "competing": 70
+        }
+      },
+      "T17": {
+        "original": {
+          "score_sha256": "5e92166bb1b42546639a1c57af9de5051af8c4abedc3f91c5ea320d49809cd5c",
+          "mask_sha256": "4c398880df3b72582f088edceb4f595e2ea308a6d8909aa1ce32af63bd48b6bc",
+          "geometry": "4b3ded97d8131b3ee6e371f4a623b2feb62eeb2c9059dd8fe8c9ecdcb0546050",
+          "sha256": "2d01e654f8bb00dc5a20363639e639d69569d6261b558598d2c53462cdb07e63",
+          "tips": 108,
+          "competing": 159
+        },
+        "overlap": {
+          "score_sha256": "6199361df19b093e204b33c7f24db5e809e8eb6faa0b705d40bd61dc356d659d",
+          "mask_sha256": "29bd67603c6f9302bfb26ec77885e7e2b00e9954563bcea555013517841d020e",
+          "geometry": "e5b84f5207649a892d8fee85fba902e4d7715627b41f77488656670c41e7b86c",
+          "sha256": "1d547179eea21b138ea91f1b421084bede707b49c932f988990f86160eef442e",
+          "tips": 113,
+          "competing": 250
+        }
+      },
+      "T26": {
+        "original": {
+          "score_sha256": "cefa7b4ffca23dd96e0f5bfba5844644251cdf739771d8404274e9a4e166bca2",
+          "mask_sha256": "1b484605f7307dda14a5abaac35f19dae6bbb82d30a660f25f0c3364e7c97e32",
+          "geometry": "df4bcbfd3e18744f4c0a8e94689b852579a8f6d9339fb080856f9a4bc2038be4",
+          "sha256": "a4e59ade4f2a383107981c68a5164064c5fa468490a9f33c8e594ac327579dc8",
+          "tips": 144,
+          "competing": 394
+        },
+        "overlap": {
+          "score_sha256": "5a54a243068e34870145b10289fac2d034d795124b55926e9d092aa15f01551f",
+          "mask_sha256": "5bd81daf2705938f71610de134127a0a08b68ee03fbd2395138f0810faa52d7c",
+          "geometry": "69a0b13f549ef58cbfe67e14cb7f303007dd577a02790515c22760439cc64fce",
+          "sha256": "76cc030513c6044c9efbe8a241b7a0274f54b0f2fc0c29e83da73a578b2e7106",
+          "tips": 115,
+          "competing": 291
+        }
+      },
+      "T28": {
+        "original": {
+          "score_sha256": "0c557c296510fa2d7b4054a2ed87b171f2e6c0d9c42f2005e9b7f44b1894966a",
+          "mask_sha256": "a32f7898f04a82eaaf3b43de259bfcb31ddeb4fdcaff49482de0527cc4dac17f",
+          "geometry": "f923765fa26b755ea6bb5aeecc4c60439724c5d7cced0a9ecd6c20a333c3ee42",
+          "sha256": "03eb559361e2c30ecacfbb707af03109099972be5f416301f131918811fa2217",
+          "tips": 104,
+          "competing": 87
+        },
+        "overlap": {
+          "score_sha256": "aa4e895c26defc6242a8e77894a2ac290aaf5c8526a529f234747cadc3026cfb",
+          "mask_sha256": "116fa00ea4148152d19a75b53505bd15b6ab23edcf08a4819d59cce41fbe15e9",
+          "geometry": "ab248bba1ea9c6e3d87c831e7703f4465d77033fbc247453c3dec72c0d8ada10",
+          "sha256": "acf41c80548befc30f8cbdcec294e1ba8fccbdc8b71e909539d8568641a5fa13",
+          "tips": 102,
+          "competing": 75
+        }
+      },
+      "T38": {
+        "original": {
+          "score_sha256": "92c0ff39c914237c0521c33a289b989ebc351d70d8755874c87f69656d697aed",
+          "mask_sha256": "574494be024ec9a7f35a843e80b7c87ce17cd4a3c252bc03c1d18d34c42d1688",
+          "geometry": "85ed859b1e0714fa3d15c67c09cf58169d78a95d9a3a1c6b8f74f7f537ad4673",
+          "sha256": "4208201cefd4b45db785189e5d95729e2341feba74370ffbffdf2a6add6ee5ed",
+          "tips": 150,
+          "competing": 196
+        },
+        "overlap": {
+          "score_sha256": "6c9bc51b5880e172456dd4a762366e6795c9ae1c1cc722d6f45e1172173e1c03",
+          "mask_sha256": "4f3787053fc437f8031e3856a67c4ee7b7e1ac13d8940346391debafa9c98932",
+          "geometry": "5c0316556702e794ab9eb241d33806e11d7d22f4ba39538a517c4be8baa120eb",
+          "sha256": "e047ab502fc25bba36aec7c95516a253df34665c3c62f5e0b59c0e305e2e0cd4",
+          "tips": 141,
+          "competing": 204
+        }
+      },
+      "T39": {
+        "original": {
+          "score_sha256": "e494f5d5ae5f365b5682da596a2caa1686981c210d867b5c322418dfcbccc7b3",
+          "mask_sha256": "33cf8f37062e04b7de38777bcae6da595d1b216d711e6fa7a026d700213ae56b",
+          "geometry": "eda4c40c126b6551a3d0fe0cd97880a9117e0e05d45c06e4c27b2688511ebdce",
+          "sha256": "b9667b5623b71bc9cc062deb2733e9ca7f9ac965b8f1402824e17e3406fc073f",
+          "tips": 154,
+          "competing": 199
+        },
+        "overlap": {
+          "score_sha256": "c61c2f77939a1a60070838d3fa63b5df5be0de7da2115ae2bda13f35d83c3607",
+          "mask_sha256": "0f34f11221e90942cffc290079a040acdf2aa7932d39b36eda75108498a02e0d",
+          "geometry": "f3afcc526b93cce9b3c24c076049910816cccfa41ccf1e3fa833c3ff34e25a97",
+          "sha256": "f7f6aeb4e91cec2b91d09b0fd0c318c6c323e2776da06e31fc6911fffbe1b8fb",
+          "tips": 134,
+          "competing": 140
+        }
+      },
+      "T44": {
+        "original": {
+          "score_sha256": "d88cbe2c20b0d972e5bcdb1e292af58ead601f5e4c3fc65c18557918736cb50b",
+          "mask_sha256": "de3f9d5290e7475f21655a8a6e6fe13e9a23d389051b57a99f6a325c7ae59294",
+          "geometry": "ca6dadea251ca99cc47b18a99e1b520746285bc42690cd72d3322002480271d3",
+          "sha256": "85fe7b72d646706ab39549fd27786015a4d8b2e6e8213f65370e5e6f8b203ee0",
+          "tips": 117,
+          "competing": 331
+        },
+        "overlap": {
+          "score_sha256": "b6256dcb6c32f3589dd51e7041530a4e3ee7fffc71b293d12c1f095be9368c43",
+          "mask_sha256": "ddb1ae017692e8049b2c40ad90dbe2442dc94e607d1daefb13badc66d4251779",
+          "geometry": "155be271ab2d4fe3b0154723750f869d7eabde1c2990c4f0393537dd4573bdf2",
+          "sha256": "ad0a11ee8b0ca1c653cc26c456ca50a3a51f87d4effed8f6e76780cb559525b6",
+          "tips": 116,
+          "competing": 282
+        }
+      },
+      "T46": {
+        "original": {
+          "score_sha256": "c5bb54c5583c7f3d1c5e8e88b02dcfb17cfd525640be7b996c201009b89e521a",
+          "mask_sha256": "43e7be3f802f78f2fbc9ed4a46ba7fa0af06faad2a87d395930d4e37ac948e6b",
+          "geometry": "bc049613aadba4426395f9033d93ad7119d6bc9f9e3637c5d0a679e059d70a88",
+          "sha256": "0efd485d263822786fa313a8ac0b38510aaa36e2ab3d5f838d1ec1d2f93fa75d",
+          "tips": 68,
+          "competing": 136
+        },
+        "overlap": {
+          "score_sha256": "33172d34880fbf27e0a0d0dee739169327cb9d033a530ee3bee9e5976b73aa96",
+          "mask_sha256": "fa524805279b073cbe9e290670b46685246d29ab3426bbdfabd2bcc244b9a2ee",
+          "geometry": "89f224aa586e0559706ebb2fbbc31b979781aa00ab6e44cfe916da13ed68921c",
+          "sha256": "23b125dbc17f7e476117c6a1e43da0c7123e4b5da0be23654812bc5540bec9d1",
+          "tips": 69,
+          "competing": 225
+        }
+      }
+    },
+    "receipt": "f97b9b53c7d606b0d2ade77893591d4476eb1fe0eab809de9dc6137737b218f7"
+  },
+  "completed": "2026-12-17T21:37:34.429350+00:00"
+}

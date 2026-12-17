@@ -100,6 +100,22 @@ def test_common_ranking_retains_every_control_and_ignores_secondary_grids():
         assert r['supported']==supported
 
 
+def test_frozen_path_reassessment_preserves_deferral_and_publishes_a_separate_proposal():
+    from interplane import route_review
+    folder = DOCS/'cycles'/route_review.KIND
+    item = read(folder/'assessment.json')
+    parent = route_review.audit.TRIAL
+    area = next(a for a in research()['areas'] if a['id']==read(folder/'plan.json')['policy']['area'])
+    topics = {t['id']:t for t in area['threads']}
+    assert topics[parent]['source_check']['status']=='defer'
+    revised = topics[parent]['prerequisite']
+    assert revised['trial']==folder.name and revised['assessment']['action']==item['decision']
+    assert revised['assessment']['finding']==item['classification']['reason']
+    assert len(topics[folder.name]['observations']['rows'])==read(folder/'check.json')['replay']['packets']
+    idea = next(p for p in area['literature']['proposals'] if p['id']=='after-'+parent)
+    assert idea['stage']=='future-protocol' and revised['assessment']['finding'] in idea['reason']
+
+
 def test_every_screened_id_and_journal_thread_is_reachable():
     data = research()
     json.dumps(data,allow_nan=False)

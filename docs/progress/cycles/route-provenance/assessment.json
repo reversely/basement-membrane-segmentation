@@ -1,0 +1,34 @@
+{
+  "response_digest": "6e8cf5ca3efdb3543dc96bc50b9159fa1026bbda5f1621f29f8f967893f8b66e",
+  "turn": "ed8895e30db4358b5b1e2644b1398b69fe3a7f08e2b6eca0793061c7adf49597",
+  "usage": {
+    "input_tokens": 14653,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 229,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T21:37:43.333363+00:00",
+  "check": "6d9b81fc1aea7c6dacf5cf23ea2021c7d4d2960d3ce801e48c951601f9e7abd3",
+  "classification": {
+    "inputs": [
+      {
+        "section": "change",
+        "origin": "derived",
+        "evidence": "Freeze identical-endpoint, equal-length, equal-added-area curved pairs."
+      },
+      {
+        "section": "control",
+        "origin": "derived",
+        "evidence": "candidate geometry"
+      },
+      {
+        "section": "prerequisites",
+        "origin": "derived",
+        "evidence": "Freeze the library, scoring definitions, orientation estimator, strata, splits and missing-data rules before evaluation."
+      }
+    ],
+    "reason": "All three inputs trace to the same frozen geometry library. The supplied replay reproduced all 18 sealed packets from native acquisition-derived scores, thresholds, predicted skeleton tips and matched geometric transforms. Every arm uses identical candidate coordinates. The parabolic arcs and reflections specify where to query existing pixels. They introduce no synthetic observations, anatomical structures or labels. Their coordinates are derived model hypotheses and provide no independent evidence of anatomical continuity. Blinded adjudication remains necessary for later continuity or false-bridge claims, but is unnecessary for establishing the exploratory measurement’s input provenance. The prerequisites classification covers the frozen library only. All other classifications remain unchanged. This reassessment authorizes no scoring, training or mask changes."
+  },
+  "decision": "eligible"
+}

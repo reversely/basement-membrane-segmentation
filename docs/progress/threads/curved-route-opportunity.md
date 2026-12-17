@@ -52,13 +52,13 @@ Different counts marked internal pixels reached by exactly one route in a pair. 
 
 ## Next decision
 
-Needs additional evidence · The frozen curved-pair library is essential, but its provenance is unspecified. Matching geometric properties does not establish whether the routes were derived from observations or artificially constructed. Shuffled orientations are permitted derived controls. Blinded anatomical adjudication is required only for later biological claims and is excluded from the exploratory measurement’s dependencies.
+Check feasibility under a separate protocol. No scoring has been approved.
 
 [Screened literature and proposals](../literature/representation/README.md) · [Screening decisions](../literature/representation/screening.json)
 
-**Trigger absent** · [Does orientation improve held-out route preference beyond transverse contrast? After separate approval, freeze the matched library and compare contrast alone, contrast plus native orientation and contrast plus shuffled orientation under identical training, regional holdouts, budgets and abstention rules. Measure paired differences in P on common informative contests, retain ties and exclusions, and evaluate image error and longest omission at matched recall. Require independent native-image edge assessment and blinded anatomical adjudication of proposed connections. Leave unavailable common comparisons unresolved.](../literature/agenda.md#after-curved-route-opportunity)
+**Future protocol** · [Does orientation improve held-out route preference beyond transverse contrast? After separate approval, freeze the matched library and compare contrast alone, contrast plus native orientation and contrast plus shuffled orientation under identical training, regional holdouts, budgets and abstention rules. Measure paired differences in P on common informative contests, retain ties and exclusions, and evaluate image error and longest omission at matched recall. Require independent native-image edge assessment and blinded anatomical adjudication of proposed connections. Leave unavailable common comparisons unresolved.](../literature/agenda.md#after-curved-route-opportunity)
 
-Requires admissible acquired evidence.
+Check feasibility under a separate protocol. No scoring has been approved.
 
 ## Worklog
 
@@ -104,6 +104,19 @@ Test whether coherent native tangent alignment across a bend improves held-out r
 
 The frozen curved-pair library is essential, but its provenance is unspecified. Matching geometric properties does not establish whether the routes were derived from observations or artificially constructed. Shuffled orientations are permitted derived controls. Blinded anatomical adjudication is required only for later biological claims and is excluded from the exploratory measurement’s dependencies.
 
+### Where did the paired curved paths come from?
+
+2026-12-17 · 21:37 UTC · Input provenance · [Full entry](../cycles/journal.md#route-provenance-proof)
+
+18 geometry packets reproduced byte for byte from the original native predictions.
+
+### Where did the paired curved paths come from?
+
+2026-12-17 · 21:37 UTC · Source reassessment · [Full entry](../cycles/journal.md#route-provenance-review)
+
+All three inputs trace to the same frozen geometry library. The supplied replay reproduced all 18 sealed packets from native acquisition-derived scores, thresholds, predicted skeleton tips and matched geometric transforms. Every arm uses identical candidate coordinates. The parabolic arcs and reflections specify where to query existing pixels. They introduce no synthetic observations, anatomical structures or labels. Their coordinates are derived model hypotheses and provide no independent evidence of anatomical continuity. Blinded adjudication remains necessary for later continuity or false-bridge claims, but is unnecessary for establishing the exploratory measurement’s input provenance. The prerequisites classification covers the frozen library only. All other classifications remain unchanged. This reassessment authorizes no scoring, training or mask changes.
+
 ## Related questions
 
 - [Do opposing tips recover more marked membrane than intensity alone?](five-directional-gaps.md)
+- [Where did the paired curved paths come from?](route-provenance.md)

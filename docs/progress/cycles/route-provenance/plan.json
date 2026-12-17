@@ -1,0 +1,31 @@
+{
+  "id": "route-provenance",
+  "purpose": "Where did the paired curved paths come from?",
+  "seeds": [
+    "curved-route-opportunity"
+  ],
+  "policy": {
+    "kind": "route-provenance",
+    "predecessor": "model-investigations",
+    "area": "representation",
+    "branch": "opportunity",
+    "evidence": "route-provenance.md",
+    "review": "b0af11fd14d2ccec70a9852ebb9cf0806fe1c0d822c4d26af56b5929240e28f7",
+    "deferral": "1e58d6390628acea52ef2b4e96aa5e8553a54187257b6e17879c22868afee2ed"
+  },
+  "limits": {
+    "active_investigators": 1,
+    "active_trials": 3,
+    "dispatch_attempts": 2,
+    "turns": 2,
+    "attempts_per_review": 2,
+    "max_output_tokens": 2200,
+    "max_input_tokens": 26000,
+    "max_response_chars": 9500,
+    "turn_seconds": 240,
+    "output_tokens": 4400,
+    "input_tokens": 52000,
+    "max_seconds": 86400,
+    "additional_fits": 0
+  }
+}

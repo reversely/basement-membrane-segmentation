@@ -22,9 +22,11 @@ comparison needs its own allowance.
   before ordering them by contrast or directional evidence. The
   [census](../progress/maps/curved-routes-result.md) found alternatives
   in all five regions. The [source review](../progress/cycles/route-opportunity/opportunity/followup/inputs.json)
-  deferred scoring. Verify the actual path library against the frozen
-  mask, pitch, predicted endpoints and pre-reveal geometry before
-  considering the proposed preference comparison.
+  deferred scoring. A [second reader](../progress/cycles/route-provenance/assessment.json)
+  verified the source after the frozen masks and endpoint geometry
+  reproduced. A scoring design must still isolate training by held
+  region, freeze the common library and contrast controls, predefine
+  orientation strata and show the denominator for each region.
 - The [orientation comparison](../progress/cycles/axis-exchange/protocol.md) tests
   whether an exact transpose gives complementary recognition on the same
   acquired tissue. The trigger reproduced and the investigator admitted

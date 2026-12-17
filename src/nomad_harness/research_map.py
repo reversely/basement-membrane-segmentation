@@ -568,9 +568,14 @@ def append_investigator_proposals(areas,topics,cycles,index):
                 stage = {'eligible':'future-protocol','exclude':'withheld'}.get(status,'deferred')
                 measured = topics[trial].get('prerequisite')
                 if measured and status!='exclude':
-                    observed = measured['assessment']
-                    stage = {'investigate':'future-protocol','defer':'deferred','close':'withheld'}[observed['action']]
-                    v = dict(v,finding=measured['verdict']+' '+observed['finding'],prerequisites=observed['next'])
+                    observed = measured.get('assessment')
+                    if observed is None:
+                        stage = 'deferred'
+                        v = dict(v,finding=measured['verdict'],prerequisites=topics[trial]['next'])
+                    else:
+                        stage = {'investigate':'future-protocol','eligible':'future-protocol','defer':'deferred',
+                                 'close':'withheld','exclude':'withheld'}[observed['action']]
+                        v = dict(v,finding=measured['verdict']+' '+observed['finding'],prerequisites=observed['next'])
                 elif status!='eligible':
                     reason = topics[trial]['next']
                     v = dict(v,finding=reason,change=reason,prerequisites='Requires admissible acquired evidence.')

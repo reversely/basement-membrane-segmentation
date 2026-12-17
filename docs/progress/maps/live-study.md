@@ -85,6 +85,11 @@ never earns a zero score. A failed implementation retains its failure reason.
 | 15:53:00 | The controller granted the first 18 sampling calls and leased the coarse encoder check on T26. | First adaptive experiment, no ranking claim |
 | 15:58:15 | The six sampling arms finished with zero failed steps. The assessment authorized a smoothing comparison. | First complete adaptive decision in the live study |
 | 16:02–16:03 | The attached Overview and visible browser both showed T01 smoothing, training draw 5 and directional prediction. Both earlier failed trial registrations had verified successors. | Two active numerical trials, one adaptive study, zero items needing attention |
+| 17:01:47 | T01 completed confirmation and the controller recorded its lock. | 12 assessed batches through confirmation, zero failed batches |
+| 17:29:15 | T24 benchmark passed and its adaptive search began. | A new excluded region and independent decision history |
+| 18:40:01 | T24 completed confirmation and locked. | 13 assessed batches and no failures |
+| 19:07:49 | T28 benchmark passed. The search later admitted overlapping cores for confirmation. | The original, paired and overlap versions share the same evaluation regions. |
+| 21:40:05 | T28 completed confirmation and locked. T32 opened its benchmark. | 15 T28 batches and no failures. Three of five regional locks. No released score. |
 
 ## Why an earlier failed attempt can still be visible
 
@@ -119,5 +124,6 @@ The launch manifest digest is
 `4500b617ad2bbc8d819fc2fd1cf096c86507559ad4dd774c96277d025216edb9`.
 The [measurement receipt](../../../artifacts/reports/measurement/d82a3c178c1446b62b80d216b0804e0735a99b154e1e8c6821b061a4de6dd2be.json)
 identifies the resource inputs. The ledger retains individual attempts,
-including technical failures. The first prospective search, paired
-confirmation, all five locks and final release still need live verification.
+including technical failures. The three completed locks account for
+40 assessed batches. The T32 and T40 locks, outer evaluation and
+joint release remain open.

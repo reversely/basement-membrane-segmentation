@@ -158,6 +158,15 @@ average. One has access only to the central logits and their nonlinear
 transforms. The other sees responses 50 nm away, rounded to the
 nearest native pixel. The current admission carries no held scoring.
 
+At 21:37:43 UTC the [source reassessment](../progress/threads/route-provenance.md)
+resolved all three unknowns in the earlier deferral. Replaying the
+threshold, skeleton tips and matched queries reproduced all **18**
+geometry packets and their pooled lock. The paths are derived from
+the native predictions. Approval covers input provenance alone.
+At 21:39:45 the supervisor recovered a journal publication failure
+without repeating the review. The retained history shows the original
+deferral and the new evidence separately.
+
 The [prospective study](../progress/maps/live-study.md) began in the
 attached workspace at 15:22 UTC with the built-in backend. The controller
 assessed all 16 T01-excluded benchmark jobs at 15:43 UTC. It measured
@@ -168,8 +177,11 @@ grid-shift assessment finished at 16:35 UTC. Local and global brightness
 cost measurements followed. The controller completed T01 confirmation and
 started T24 benchmarks by 17:04 UTC. T24 entered adaptive sampling cost
 measurements by 17:30 UTC. The T28 sampling assessment finished at
-19:24 UTC. The controller selected smoothing. The outer comparison
-remains sealed.
+19:24 UTC. The controller selected smoothing. T28 later admitted
+overlapping cores and completed confirmation at 21:40:05 UTC.
+T01, T24 and T28 are locked. Across those searches the supervisor
+assessed 40 groups of operations without a failed group. T32 began its
+benchmark. The outer comparison remains sealed.
 The [current reserve](../progress/maps/study-timing.md) is 145 protected
 fits, 10.19 elapsed hours, 9.39 CPU hours and 60.12 GB. The figure excludes
 adaptive experiments and is a projection. No outer score has been released.

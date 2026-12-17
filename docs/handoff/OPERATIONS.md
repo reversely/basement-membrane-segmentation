@@ -91,6 +91,20 @@ published results and local ledgers.
 .\interplane.cmd submit trial --id five-spatial-head replay
 ```
 
+## Recover a journal export after a completed decision
+
+Open the [route provenance record](http://127.0.0.1:8765/research?area=representation&thread=route-provenance)
+for an example. The original record names the earlier deferral.
+The follow-up lists the 18 field and grid bindings and the review.
+An export failure can follow a completed scientific operation. Inspect
+the publication error in the supervisor log and repair its cause.
+When the supervisor resumes, it retries each affected journal once,
+including completed children. The scientific receipts and investigator
+budgets stay unchanged. A repeated failure stays visible until fixed.
+The [replay test](../../tests/test_route_provenance.py) verifies the
+public commitments and compares the native packets on a workstation
+with the original artifacts.
+
 ## Inspect the orientation and curved-route decisions
 
 The supervisor reads the [orientation](../progress/cycles/axis-exchange/plan.json)
