@@ -19,6 +19,12 @@ The [directional comparison](directional-continuity.md) connects the
 [frozen sources](directional-sources.md) and [operator](directional-filter.md)
 to the shuffled-control failure and field inspector.
 
+The [context selection map](context-selection.md) follows 208 withheld
+TEM windows from selection to the four review slots per field. The
+[serial identity map](serial-identity.md) asks how to distinguish a
+tracked membrane course from a common shift of the image. Both maps
+separate what the archives establish from tests proposed for the next run.
+
 Three investigations follow the results on 17 December.
 
 - [Encoder depths and longer omissions](depth-readouts-result.md) checks

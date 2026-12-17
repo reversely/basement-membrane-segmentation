@@ -1,0 +1,259 @@
+{
+  "area": "context-selection",
+  "date_utc": "2026-12-17",
+  "scope": "Evidence for choosing a fixed number of withheld TEM windows from flanking context, and the strongest alternative explanation for apparent enrichment.",
+  "inspection": "Returned Valency metadata and abstracts only. No full-text assessment. Native links identify each source.",
+  "policy": "Keep mechanism or evaluation evidence with a concrete bearing on this comparison. Mark related results as background and represent a matched journal and preprint pair once.",
+  "counts": {
+    "queries": 2,
+    "records": 12,
+    "include": 6,
+    "background": 4,
+    "duplicate": 1,
+    "exclude": 1
+  },
+  "searches": [
+    {
+      "role": "mechanism",
+      "server": "valency",
+      "tool": "semantic_search_papers",
+      "version": "0.12.6",
+      "request_id": "c9b3be5490b34b83868ec7aa9a8ec89f",
+      "arguments": {
+        "query": "Automated detection of rare membrane structures in electron microscopy using contextual features to nominate candidate regions for sparse annotation and review",
+        "limit": 6,
+        "include_abstract": true
+      },
+      "count": 6,
+      "confidence": "good_match",
+      "warnings": [],
+      "papers": [
+        {
+          "rank": 1,
+          "id": "10.64898/2026.07.13.738355v1",
+          "source": "biorxiv",
+          "title": "SparseSeg: Target-Conditioned Discovery Segmentation of Cryo-Volume Electron Microscopy Under Sparse Annotation",
+          "authors": [
+            "Shi, B.",
+            "Li, Y.",
+            "Ouyang, Q.",
+            "Zhu, Y."
+          ],
+          "url": "https://doi.org/10.64898/2026.07.13.738355",
+          "relevance_score": 0.8816,
+          "decision": "background",
+          "relevance": "Sparse exemplars can guide discovery in cryo-volume EM.",
+          "limit": "Propagation, training and geometric refinement are bundled. The proposed selector has frozen weights and uses two visible flanks."
+        },
+        {
+          "rank": 2,
+          "id": "23285599",
+          "source": "pubmed",
+          "title": "Learning context cues for synapse segmentation in EM volumes.",
+          "authors": [
+            "Becker, Carlos",
+            "Ali, Karim",
+            "Knott, Graham",
+            "Fua, Pascal"
+          ],
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23285599/",
+          "relevance_score": 0.8786,
+          "decision": "background",
+          "relevance": "A spatial-context EM synapse classifier motivates comparison with local evidence.",
+          "limit": "The same four authors and task recur in PMID 23771317. Treat these as overlapping evidence, with no claim about withheld lung TEM windows."
+        },
+        {
+          "rank": 3,
+          "id": "23771317",
+          "source": "pubmed",
+          "title": "Learning context cues for synapse segmentation.",
+          "authors": [
+            "Becker, Carlos",
+            "Ali, Karim",
+            "Knott, Graham",
+            "Fua, Pascal"
+          ],
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23771317/",
+          "relevance_score": 0.8716,
+          "decision": "include",
+          "relevance": "Context may distinguish biological structures with similar local texture. Keep an active local-feature control.",
+          "limit": "The endpoint is synapse recognition in EM stacks. The images and anatomic cues differ from pulmonary basal lamina."
+        },
+        {
+          "rank": 4,
+          "id": "22003676",
+          "source": "pubmed",
+          "title": "Detection of neuron membranes in electron microscopy images using multi-scale context and radon-like features.",
+          "authors": [
+            "Seyedhosseini, Mojtaba",
+            "Kumar, Ritwik",
+            "Jurrus, Elizabeth",
+            "Giuly, Rick",
+            "Ellisman, Mark",
+            "Pfister, Hanspeter",
+            "Tasdizen, Tolga"
+          ],
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22003676/",
+          "relevance_score": 0.8684,
+          "decision": "include",
+          "relevance": "Multi-scale context improved neural membrane detection in the reported EM task. Compare the frozen middle and final depths to their mean.",
+          "limit": "The study used sequential contextual models and Radon-like features. It did not remove target bands or test these readouts."
+        },
+        {
+          "rank": 5,
+          "id": "2610.06020v1",
+          "source": "arxiv",
+          "title": "Patch-based Querying Identifies Structures of Interest in Electron Microscopy",
+          "authors": [
+            "Niels Vyncke",
+            "Nicolas Nadisic",
+            "Yvan Saeys",
+            "Aleksandra Pizurica"
+          ],
+          "url": "https://arxiv.org/abs/2610.06020",
+          "relevance_score": 0.8672,
+          "decision": "duplicate",
+          "relevance": "Same paper as the journal record PMID 42863279 by authors, title and method.",
+          "limit": "The journal record represents this evidence once."
+        },
+        {
+          "rank": 6,
+          "id": "42863279",
+          "source": "pubmed",
+          "title": "Patch-based querying identifies structures of interest in electron microscopy.",
+          "authors": [
+            "Vyncke, Niels",
+            "Nadisic, Nicolas",
+            "Saeys, Yvan",
+            "Pižurica, Aleksandra"
+          ],
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42863279/",
+          "relevance_score": 0.8671,
+          "decision": "include",
+          "relevance": "Patch descriptors can prioritize a short list of structures for review. Test yield with a fixed review budget.",
+          "limit": "Manual query selection and refinement cannot enter this drawing-blind selector. The reported targets were volumetric."
+        }
+      ]
+    },
+    {
+      "role": "competing explanation",
+      "server": "valency",
+      "tool": "semantic_search_papers",
+      "version": "0.12.6",
+      "request_id": "28588e726d134a6e89e746cb82770d24",
+      "arguments": {
+        "query": "Selection bias in medical image segmentation evaluation with incomplete annotations, biased region sampling and spatial leakage when patches from the same specimen enter training and testing",
+        "limit": 6,
+        "include_abstract": true
+      },
+      "count": 6,
+      "confidence": "good_match",
+      "warnings": [
+        "67% of results lack DOI. Use filter_papers_with_doi to restrict to papers with DOI identifiers."
+      ],
+      "papers": [
+        {
+          "rank": 1,
+          "id": "2605.06891v2",
+          "source": "arxiv",
+          "title": "Towards Fairness under Label Bias in Image Segmentation: Impact, Measurement and Mitigation",
+          "authors": [
+            "Aditya Parikh",
+            "Stella Frank",
+            "Sneha Das",
+            "Aasa Feragen"
+          ],
+          "url": "https://arxiv.org/abs/2605.06891",
+          "relevance_score": 0.8652,
+          "decision": "background",
+          "relevance": "Annotation styles can systematically change segmentation audits. Keep brush width and incomplete coverage in the interpretation.",
+          "limit": "The study concerns demographic label bias and suspected errors. This panel has no independent negative adjudication."
+        },
+        {
+          "rank": 2,
+          "id": "2309.00451v1",
+          "source": "arxiv",
+          "title": "Unsupervised bias discovery in medical image segmentation",
+          "authors": [
+            "Nicol'as Gaggion",
+            "Rodrigo Echeveste",
+            "Lucas Mansilla",
+            "Diego H. Milone",
+            "Enzo Ferrante"
+          ],
+          "url": "https://arxiv.org/abs/2309.00451",
+          "relevance_score": 0.8577,
+          "decision": "exclude",
+          "relevance": "Reverse classification accuracy estimates group fairness without target labels.",
+          "limit": "This does not test context ranking or paired hit rates on a fixed set of bands."
+        },
+        {
+          "rank": 3,
+          "id": "2604.15561v1",
+          "source": "arxiv",
+          "title": "CTSCAN: Evaluation Leakage in Chest CT Segmentation and a Reproducible Patient-Disjoint Benchmark",
+          "authors": [
+            "Anton Ivchenko"
+          ],
+          "url": "https://arxiv.org/abs/2604.15561",
+          "relevance_score": 0.8502,
+          "decision": "include",
+          "relevance": "In the reported CT experiment, splitting slices across sets inflated performance relative to disjoint cases. Freeze all tissue exclusions.",
+          "limit": "CT studies and lung TEM acquisition groups are different units. This result supplies no transferable effect size or assurance of donor independence."
+        },
+        {
+          "rank": 4,
+          "id": "2206.14919v1",
+          "source": "arxiv",
+          "title": "Identifying and Combating Bias in Segmentation Networks by leveraging multiple resolutions",
+          "authors": [
+            "Leonie Henschel",
+            "David Kugler",
+            "Derek S Andrews",
+            "Christine W Nordahl",
+            "Martin Reuter"
+          ],
+          "url": "https://arxiv.org/abs/2206.14919",
+          "relevance_score": 0.8474,
+          "decision": "include",
+          "relevance": "Resolution differences can alter segmentation by group. Report pitch and native footprint separately.",
+          "limit": "The work studies resolution-dependent training. This comparison cannot estimate a magnification correction or assign cause."
+        },
+        {
+          "rank": 5,
+          "id": "35725483",
+          "source": "pubmed",
+          "title": "Towards a guideline for evaluation metrics in medical image segmentation.",
+          "authors": [
+            "Müller, Dominik",
+            "Soto-Rey, Iñaki",
+            "Kramer, Frank"
+          ],
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35725483/",
+          "relevance_score": 0.8453,
+          "decision": "include",
+          "relevance": "Metric evaluation is sensitive to imbalance and aggregation. Show hits per review slot and all denominators separately from pixel overlap.",
+          "limit": "The guidance does not prescribe the proposed four-slot budget or advancement rule."
+        },
+        {
+          "rank": 6,
+          "id": "2610.41763v1",
+          "source": "arxiv",
+          "title": "Measuring What Matters: A Causal Reliance Score for Histopathology Image Segmentation",
+          "authors": [
+            "Samuel Thomas",
+            "Daniel Tweneboah Anyimadu",
+            "Ahmed Karam Eldaly",
+            "Somaia Elsheikh",
+            "Mohammed M. Abdelsamea"
+          ],
+          "url": "https://arxiv.org/abs/2610.41763",
+          "relevance_score": 0.8446,
+          "decision": "background",
+          "relevance": "A model can exploit background variation despite strong overlap. Audit whether a gain concentrates within one tissue region.",
+          "limit": "Histopathology perturbation tests do not identify causality here. No image interventions from that study are proposed."
+        }
+      ]
+    }
+  ]
+}

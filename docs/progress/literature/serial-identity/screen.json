@@ -1,0 +1,159 @@
+{
+  "date_utc": "2026-12-17",
+  "tool": "mcp__valency__semantic_search_papers",
+  "scope": "Title and abstract screening for prediction of withheld serial contours and spurious registration agreement. No source or category filter.",
+  "searches": [
+    {
+      "question": "support",
+      "request": {
+        "query": "Can registration across serial block-face electron microscopy sections track the same membrane contour and predict its location in a withheld intermediate section?",
+        "limit": 6,
+        "include_abstract": true
+      },
+      "server": {
+        "request_id": "08354f8776994c7fb231479f66d548de",
+        "tool": "semantic_search_papers",
+        "duration_ms": 884,
+        "server_version": "0.12.6",
+        "db_duration_ms": 884
+      },
+      "confidence": "good_match",
+      "count": 6,
+      "partial": false,
+      "warnings": [],
+      "hits": [
+        {
+          "key": "A1",
+          "rank": 1,
+          "id": "17870180",
+          "title": "Contour-propagation algorithms for semi-automated reconstruction of neural processes.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17870180/",
+          "decision": "include",
+          "relevance": "Semi-automated SBF-SEM membrane contour tracing motivates testing a continued local course. It provides no validation of lung sheet identity."
+        },
+        {
+          "key": "A2",
+          "rank": 2,
+          "id": "35601904",
+          "title": "Neuronal Morphological Model-Driven Image Registration for Serial Electron Microscopy Sections.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35601904/",
+          "decision": "include",
+          "relevance": "Appearance changes complicate matches. Stable rounded neuronal structures motivate checking registration separately from the target. No equivalent lung landmark is established."
+        },
+        {
+          "key": "A3",
+          "rank": 3,
+          "id": "36120082",
+          "title": "Expected affine: A registration method for damaged section in serial sections electron microscopy.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36120082/",
+          "decision": "exclude",
+          "relevance": "Damaged-section affine repair addresses a different failure. Damage has not been established in these seven acquisitions."
+        },
+        {
+          "key": "A4",
+          "rank": 4,
+          "id": "23285567",
+          "title": "Anisotropic ssTEM image segmentation using dense correspondence across sections.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23285567/",
+          "decision": "include",
+          "relevance": "Neighbouring sections helped brain membrane segmentation in anisotropic serial TEM. Test that information gain against same-site controls here."
+        },
+        {
+          "key": "A5",
+          "rank": 5,
+          "id": "32081999",
+          "title": "Restoring drifted electron microscope volumes using synaptic vesicles at sub-pixel accuracy.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32081999/",
+          "decision": "include",
+          "relevance": "Generic alignment can underestimate cumulative FIB-SEM drift. Check independent registration estimates. Its vesicle model and numerical drift estimate do not transfer."
+        },
+        {
+          "key": "A6",
+          "rank": 6,
+          "id": "20713087",
+          "title": "Automatic mosaicking and volume assembly for high-throughput serial-section transmission electron microscopy.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20713087/",
+          "decision": "exclude",
+          "relevance": "Large tiled TEM mosaics and nonlinear deformation correction do not test a selected patch on native block faces."
+        }
+      ]
+    },
+    {
+      "question": "confound",
+      "request": {
+        "query": "How can repeated structures, specimen distortion or drift cause false correspondences in serial electron microscopy image registration despite a high image similarity score, and how can independent landmark checks detect this?",
+        "limit": 6,
+        "include_abstract": true
+      },
+      "server": {
+        "request_id": "6da02da103eb4e52be47a732a91a981b",
+        "tool": "semantic_search_papers",
+        "duration_ms": 783,
+        "server_version": "0.12.6",
+        "db_duration_ms": 783
+      },
+      "confidence": "ambiguous_match",
+      "count": 6,
+      "partial": false,
+      "warnings": [
+        "Multiple similar results - top match may not be definitive"
+      ],
+      "hits": [
+        {
+          "key": "B1",
+          "rank": 1,
+          "id": "1810.01159v1",
+          "title": "A Highly Accurate Model Based Registration Method for FIB-SEM Images of Neurons",
+          "url": "https://arxiv.org/abs/1810.01159",
+          "decision": "include",
+          "relevance": "Optimizing adjacent image agreement can bias planar orientation in FIB-SEM. Separate drift from local contour motion. Treat as related to the vesicle paper, without counting independent replication."
+        },
+        {
+          "key": "B2",
+          "rank": 2,
+          "id": "20529937",
+          "title": "As-rigid-as-possible mosaicking and serial section registration of large ssTEM datasets.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20529937/",
+          "decision": "include",
+          "relevance": "Landmark consistency and distortions motivate spatially separated registration checks. The ssTEM mosaic and its accuracy benchmark differ from these acquisitions."
+        },
+        {
+          "key": "B3",
+          "rank": 3,
+          "id": "3193239",
+          "title": "Image registration in electron microscopy: application of a robust method.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/3193239/",
+          "decision": "exclude",
+          "relevance": "Robust grey-level registration addresses outliers in two images without testing an unseen serial trajectory."
+        },
+        {
+          "key": "B4",
+          "rank": 4,
+          "id": "19397789",
+          "title": "Marker-free image registration of electron tomography tilt-series.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19397789/",
+          "decision": "exclude",
+          "relevance": "Tilt-series pairwise alignment bias is relevant in principle. A rotating projection differs from successive cut faces."
+        },
+        {
+          "key": "B5",
+          "rank": 5,
+          "id": "20508322",
+          "title": "Fast and accurate marker-based projective registration method for uncalibrated transmission electron microscope tilt series.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20508322/",
+          "decision": "exclude",
+          "relevance": "Projective tilt calibration requires a different geometry and marker trajectories."
+        },
+        {
+          "key": "B6",
+          "rank": 6,
+          "id": "32081999",
+          "title": "Restoring drifted electron microscope volumes using synaptic vesicles at sub-pixel accuracy.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32081999/",
+          "decision": "duplicate",
+          "relevance": "Same PubMed record as A5. Count its drift caveat once."
+        }
+      ]
+    }
+  ]
+}

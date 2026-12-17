@@ -20,3 +20,8 @@ src/nomad_harness/proposals.py -text !eol whitespace=cr-at-eol
 src/nomad_harness/repeats.py -text !eol whitespace=cr-at-eol
 src/nomad_harness/review.py -text !eol whitespace=cr-at-eol
 src/nomad_harness/sampling.py -text !eol whitespace=cr-at-eol
+# The microscopy archive records the exact bytes of its selection and scoring operators.
+microscopy/conditional.py -text !eol whitespace=cr-at-eol
+microscopy/interplane_inputs.py -text !eol whitespace=cr-at-eol
+microscopy/interplane_eval.py -text !eol whitespace=cr-at-eol
+microscopy/patches.py -text !eol whitespace=cr-at-eol
