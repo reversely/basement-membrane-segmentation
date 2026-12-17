@@ -1,40 +1,59 @@
-"""Exercise the two admission rules on the authenticated releases, including CI."""
+"""Exercise every paired evidence admission rule against its authenticated releases."""
 from statistics import mean
 
 import pytest
 
-from interplane import boundary, evidence_cycle, evidence_design as design, evidence_records
+from interplane import boundary, evidence_cycle, evidence_design as design, evidence_records, interruption_design
 from nomad_harness.cycle_records import PROGRAMS, checked_result, ordered_programs
 from nomad_harness.data import GROUPS, MARKED
 from nomad_harness.trial_control import PUBLIC, digest, read, source
 
 
 PLANS = [p for p,plan in ordered_programs() if plan['policy'].get('kind')==design.KIND]
+OPERATORS = {**design.OPERATORS,interruption_design.BRANCH:interruption_design.OPERATOR}
+
+
+def controller(folder):
+    return evidence_cycle.definition(read(folder/'plan.json'))
 
 
 def test_predecessor_and_measured_trigger_order():
     order = [p.name for p,_ in ordered_programs()]
-    assert {design.specification(p)[1] for p in PLANS} >= set(design.OPERATORS)
+    assert {controller(p).specification(p)[1] for p in PLANS}==set(OPERATORS)
     for p in PLANS:
-        plan,branch,spec = design.specification(p)
+        plan,branch,spec = controller(p).specification(p)
+        assert spec['operator']==OPERATORS[branch]
         predecessor = plan['policy']['predecessor']
         assert evidence_cycle.ready(PROGRAMS/predecessor,plan)
         assert order.index(predecessor)<order.index(p.name)
         for name in plan['seeds']:
             trial = read(PUBLIC/name/'design.json')
             assert order.index(trial['cycle'])<order.index(p.name)
-        assert spec['limits']['max_fits']==0
+        needed = len(GROUPS) if branch==interruption_design.BRANCH else 0
+        assert spec['limits']['max_fits']==needed==plan['limits'].get('additional_fits',0)
 
 
 @pytest.mark.parametrize('folder',PLANS,ids=lambda p:p.name)
 def test_reconstruct_condition_from_published_counts(folder):
-    plan,branch,spec = design.specification(folder)
-    q = design.question(folder)
+    owner = controller(folder)
+    plan,branch,spec = owner.specification(folder)
+    q = owner.question(folder)
     assert q['eligible'] and q['branch']==branch and q['name']==spec['trial']
     assert q['protocol']==source(folder/'protocol.md')
     assert all(evidence_records.statement(q))
     seed = plan['seeds'][0]
     r = read(PUBLIC/seed/'results.json')['results']
+    if branch==interruption_design.BRANCH:
+        assert q['outcome']==digest(r) and q['source_trial']==seed
+        assert q['inventory']==plan['seeds'][1]
+        proof = checked_result(q['inventory'],q['registration'])
+        assert proof['result_digest']==q['result']
+        assert q['counts']==proof['results']['distinct_bounded_spans']
+        assert q['prior']['source']=='verified' and q['prior']['action']=='investigate'
+        for grid in q['counts'][q['target']]['evaluation']:
+            assert proof['results']['coverage'][q['target']]['evaluation'][q['target']][grid]['distinct_bounded_spans']>0
+            assert all(v[role][grid]>0 for role in ('training','evaluation') for v in q['counts'].values())
+        return
     assert q['origin'][seed]['result']==digest(r)
     if branch=='references':
         m,b = ('overlap-'+q[k] for k in ('baseline','alternate'))
@@ -64,11 +83,12 @@ def test_reconstruct_condition_from_published_counts(folder):
 
 @pytest.mark.parametrize('folder',PLANS,ids=lambda p:p.name)
 def test_registered_decision_and_independent_release(folder):
-    _,branch,spec = design.specification(folder)
+    owner = controller(folder)
+    _,branch,spec = owner.specification(folder)
     path = folder/branch/'registration.json'
     if not path.is_file():
         pytest.skip('No admitted measurement yet in '+folder.name)
-    d = design.authorized(folder)
+    d = owner.authorized(folder)
     reg = read(PUBLIC/d['proposal']/'registration.json')
     assert reg['design']==d and digest(reg)==read(path)['registration']
     assert d['primary']==spec['primary'] and d['primary'] not in d['controls']
@@ -83,6 +103,12 @@ def test_registered_decision_and_independent_release(folder):
         lines = evidence_records.measured_reference(t,reg,r)
         assert len(t['effects'])==len(d['controls'])==len(packet['effect'])
         assert set(r['queries'])==set(MARKED)
+    elif branch==interruption_design.BRANCH:
+        lines = evidence_records.measured_interruptions(t,reg,r)
+        assert len(t['effects'])==len(d['controls'])*len(d['grids'])
+        assert set(packet['fits'])==set(GROUPS)
+        assert set(packet['selected_per_arm'])==set(MARKED)
+        assert r['barrier']==digest(r['predictions'])
     else:
         lines = evidence_records.measured_boundary(t,reg,r)
         assert packet['total']==reg['inputs']['count'] and r['seal']==digest(r['predictions'])
