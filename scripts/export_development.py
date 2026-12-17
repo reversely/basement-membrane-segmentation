@@ -28,6 +28,20 @@ def export(run_id):
                     for pattern in ('*.plan.json','*/results.json')
                     for p in sorted((root/'grid').glob(pattern))}
             save(target/'grid-evidence.json',grid)
+        if (root/'grid-actions').exists():
+            from nomad_harness.grid_scoring import replay
+            if not replay(root,ledger)[0]:
+                raise ValueError('Finish the grid interventions before exporting them')
+            reports = {p.relative_to(root/'grid-actions').as_posix():json.loads(p.read_text())
+                       for p in sorted((root/'grid-actions').glob('*/*/results.json'))}
+            save(target/'grid-interventions.json',reports)
+        if (root/'assessment').exists():
+            from nomad_harness.adaptive_assessment import replay
+            if not replay(root,ledger)[0]:
+                raise ValueError('Incomplete paired diagnoses')
+            reports = {p.relative_to(root/'assessment').as_posix():json.loads(p.read_text())
+                       for p in sorted((root/'assessment').glob('*/*/results.json'))}
+            save(target/'assessment-evidence.json',reports)
         for phase in ('inner','confirmation','native','adaptive'):
             rows = ledger.rows(phase)
             if not rows or any(row['state']!='committed' for row in rows):

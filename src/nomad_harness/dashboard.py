@@ -1,6 +1,7 @@
 """Loopback, read-only run monitor. Outer evidence is sealed until release."""
 
 import argparse
+import gzip
 import hashlib
 import json
 import re
@@ -14,10 +15,11 @@ from urllib.parse import parse_qs, urlparse
 import numpy as np
 import psutil
 
-from .data import MARKED, study_field
+from .data import GROUPS, MARKED, study_field
 from .progress import latest_event
 
 PROJECT = Path(__file__).resolve().parents[2]
+REGIONS = {g:sorted(f for f,v in MARKED.items() if v['group']==g) for g in GROUPS}
 
 
 def operations(root):
@@ -75,6 +77,43 @@ def grid_comparisons(root):
                 row['regions'].append(dict(fold=fold,fields=sorted(fields),counts=counts,**summary))
         rows.append(row)
     return rows
+
+
+def map_results(root):
+    """Serve only complete, within-search map comparisons. Do not count them as trained fits."""
+    comparisons,results = [],[]
+    for path in sorted((root/'grid-actions').glob('*/*/results.json'),key=lambda p:p.stat().st_mtime_ns):
+        action,search = path.parent.name,path.parent.parent.name
+        report = json.loads(path.read_text())
+        plan = report['plan']
+        if (search not in REGIONS or plan['search']!=search or action not in ('average','overlap')
+                or report['action']!=action or not plan['questions'].get(action)
+                or set(report['fields'])!=set(REGIONS)-{search}):
+            raise ValueError('Unrecognized grid comparison')
+        name = plan['parent']+'-G-'+action
+        comparisons.append(dict(search=search,action=action,method=name,parent=plan['parent'],
+                                trigger=plan['questions'][action],summary=report['summary']))
+        for fold,items in report['fields'].items():
+            directory = path.parent/fold
+            raw = (directory/'outputs.json').read_bytes()
+            split = json.loads(raw)
+            if (split!=report['calibration'][fold] or split['fold']!=fold
+                    or sorted(items)!=REGIONS[fold] or sorted(split['fields'])!=REGIONS[fold]):
+                raise ValueError('Unmatched map fold')
+            for field,item in items.items():
+                if (item['method']!=name or item['field']!=field
+                        or item['inputs']!=hashlib.sha256(raw).hexdigest()):
+                    raise ValueError('Unmatched map prediction')
+                source = split['fields'][field]
+                metrics = item['assessment']['methods'][name]
+                if not re.fullmatch('[0-9a-f]{64}',source['artifact']) or metrics['threshold']!=split['threshold']:
+                    raise ValueError('Changed map identity or threshold')
+                results.append(dict(phase='maps',method=name,search=search,fold=fold,action=action,
+                    key='/'.join(['maps',search,fold,action,field]),seed_offset=0,
+                    artifact_hash=source['artifact'],details=item['assessment']['details'],
+                    proposals=source['proposals'],sealed=False,
+                    receipt=dict(fields={field:metrics},threshold=split['threshold'])))
+    return comparisons,results
 
 
 def read_agents():
@@ -137,7 +176,9 @@ def read_run(study_id):
         for path in sorted((root/'smoothing').glob('*/*/comparison.json'), key=lambda p: p.stat().st_mtime_ns):
             result = json.loads(path.read_text())
             comparisons.append({k: result[k] for k in ('search', 'parent', 'scales', 'wall_seconds')})
+        interventions,maps = map_results(root) if manifest.get('scope')=='development' else ([],[])
         return {'comparisons': comparisons, 'operations':operations(root), 'trials':development_trials(root),
+                'regions':REGIONS,'interventions':interventions,'maps':maps,
                 'grid':grid_comparisons(root),
                 'id': study_id, 'state': study['state'], 'reason': study['reason'],
                 'profile': manifest['profile'], 'reproduction': manifest.get('reproduction'), 'methods': manifest.get('methods', []), 'started': study['started'],
@@ -157,7 +198,7 @@ def png(rgb):
 
 def image_bytes(study_id, key, field, layer):
     run = read_run(study_id)
-    job = next((j for j in run['jobs'] if j['key'] == key), None)
+    job = next((j for j in [*run['jobs'],*run['maps']] if j['key'] == key), None)
     if job is None or job['sealed'] or not job['receipt'] or field not in job['receipt']['fields']:
         raise PermissionError('This image result is unavailable or sealed')
     root = PROJECT / '.nomad' / study_id
@@ -230,14 +271,24 @@ def overview():
 
 def review_detail(study_id, key, field):
     run = read_run(study_id)
-    job = next((j for j in run['jobs'] if j['key']==key), None)
+    job = next((j for j in [*run['jobs'],*run['maps']] if j['key']==key), None)
     if (not job or job['sealed'] or not job['receipt'] or field not in MARKED
-            or field not in job['receipt']['fields'] or job['phase'] not in ('inner','native','adaptive')):
+            or field not in job['receipt']['fields'] or job['phase'] not in ('inner','native','adaptive','maps')):
         raise PermissionError('Review unavailable for this result')
     parts = [job['search'], job['fold'], job['method']]
     if not all(re.fullmatch(r'[A-Za-z0-9_+-]+',p) for p in parts):
         raise ValueError('Invalid review key')
     root = PROJECT/'.nomad'/study_id
+    if job['phase']=='maps':
+        directory = root/'grid-actions'/job['search']/job['action']/job['fold']
+        records = (directory/(field+'.json.gz')).read_bytes()
+        proposals = (directory/(field+'.proposals.json')).read_bytes()
+        if (hashlib.sha256(records).hexdigest()!=job['details']
+                or hashlib.sha256(proposals).hexdigest()!=job['proposals']):
+            raise ValueError('Changed grid assessment or proposals')
+        result = json.loads(gzip.decompress(records))['methods'][job['method']]['review']
+        result['worklists'] = json.loads(proposals)['worklists']
+        return result
     directory = root.joinpath('review',*parts)
     path = directory/(field+'.json')
     if not path.exists():

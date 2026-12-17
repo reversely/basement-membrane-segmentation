@@ -96,8 +96,8 @@ continues to reject a full adaptive launch.
 
 ## Verification and history
 
-Windows with pinned PyTorch 2.9.1 CPU passed 76 tests before adding Windows
-isolation. The separate research and isolation suite then passed all 12 tests
+Windows with pinned PyTorch 2.9.1 CPU passed all 87 tests at the first frozen
+grid checkpoint. The research and isolation suite passed all 12 tests
 using a capability-free AppContainer, including the six previously skipped on
 Windows. The probe verified an output grant, private read/write denial, source
 write denial and failure to connect to a reachable loopback listener. The

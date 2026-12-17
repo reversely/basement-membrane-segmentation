@@ -375,3 +375,19 @@ In T32 the drawings supplied nine seam routes in T38 and twelve in T39. The join
 ### Test authorized before scoring
 
 For the T28 search only, keep each original W+E head and use a 112-pixel stride between 224-pixel cores. Average coincident scores on the original image grid. Recalibrate the threshold on that fold’s training fields. Test the frozen intervention across all four validation regions, including the three that did not trigger it. Compare with W+E and with W. Look first for improved seam preference on exactly the original routes in T32, then inspect interior preference, Dice, precision, recall, recovery, faint reach, placement and retrieval. A seam gain with a loss elsewhere would be a trade-off. The shared feature cache may reuse identical inputs across training splits. No T28 image enters this comparison.
+
+## 2026-12-16 · 21:52 ET | Distinguishing narrower masks from lost courses
+
+The local brightness channel increased native Dice and reduced recall in all five searches. The next check follows lost painted pixels and sampled sites back to the same locations on the original image. It uses all 43 local-scaling comparisons in inner01, including the separate joint experiment. These are repeated uses of nine fields.
+
+### What the evaluator can distinguish
+
+If a position disappears from the calibrated mask but still has a high-ranking response within 100 nm at equal area, the training threshold may explain the loss. If a previously reached low-contrast position disappears, the evaluator looks within 250 nm along the same normal. A response above the cutoff beyond 100 nm indicates possible displacement. Otherwise it records a rank loss. A nearby structure is an alternative explanation. Record the original component, route and bend alongside the position and compare selection at 1%, 2% and 4% of image area.
+
+### Controls and accounting
+
+Compare local scaling with global scaling and the unmodified parent. In the joint experiment compare with W separately. Reconstruct each review assignment from its original sealed proposal list. For every gained or lost target record where its counterpart stopped. A repeat measurement of an existing score consumes evaluator time and storage. It adds no model fits or prediction passes.
+
+### Verification while extraction runs
+
+For T05, all encoder cores shared with the original 224-pixel grid had identical feature arrays. Directly interpolating the feature channels and applying the saved classifier at corner, edge and interior locations agreed with projecting the channels first and averaging the coincident predictions. On T26, independent evaluation reproduced the W and W+E binary scores and assignments for all three worklist orders.

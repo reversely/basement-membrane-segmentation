@@ -169,6 +169,12 @@ def main():
     probe.add_argument("--id",required=True)
     overlap = sub.add_parser("grid-prepare",help="Prepare overlapping cores if both seam shifts lost preference")
     overlap.add_argument("--id",required=True)
+    grid_infer = sub.add_parser("grid-infer",help="Calibrate and seal authorized grid interventions")
+    grid_infer.add_argument("--id",required=True)
+    grid_score = sub.add_parser("grid-score",help="Evaluate the sealed grid interventions")
+    grid_score.add_argument("--id",required=True)
+    assessment = sub.add_parser("assess",help="Compare new segmentations with parent, control and W")
+    assessment.add_argument("--id",required=True)
     smoothing = sub.add_parser("smoothing", help="Evaluate calibrated smoothing and conditional placement")
     smoothing.add_argument("--id", required=True)
     development = sub.add_parser("develop", help="Run the real inner comparisons with sealed outer groups")
@@ -208,6 +214,15 @@ def main():
     if args.command == "grid-prepare":
         from .grid_interventions import prepare
         return prepare(args.id)
+    if args.command == "grid-infer":
+        from .grid_inference import infer
+        return infer(args.id)
+    if args.command == "grid-score":
+        from .grid_scoring import score
+        return score(args.id)
+    if args.command == "assess":
+        from .adaptive_assessment import investigate
+        return investigate(args.id)
     if args.command == "confirm":
         from .confirmation import confirm
         return confirm(args.id)

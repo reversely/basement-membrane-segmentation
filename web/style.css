@@ -22,3 +22,7 @@
 @media(max-width:740px){.review-grid{grid-template-columns:1fr}}
 #grid-tables article + article{margin-top:1rem}
 #grid-tables h4,#grid-tables article>p{margin-inline:1.25rem}
+#interventions article{margin-top:1.25rem}
+#interventions article>:is(h4,p,button){margin-inline:1.25rem}
+#interventions button{margin-block:.75rem}
+#interventions tr.overall{font-weight:bold;background:#f0f8f3}
