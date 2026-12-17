@@ -266,9 +266,17 @@ def eligibility(search, parent, scale, *, report, review, native, observations):
         raise ValueError('Different common-site comparison')
     summary = smooth_review.summarize(review['fields'], geometry)
     actions = summary['actions']
+    # This comparison asks which action the *change* in retrieval supports.
+    # An independently retrieved strong interval can qualify the same field
+    # for an additional investigation regardless of smoothing.
+    relative = {'smoothing_loss','faint_gain_without_retrieval'}
+    changes = {k:sorted(g for g,region in result['review']['regions'].items()
+                        if any(x['action']==k and relative.intersection(x['reasons'])
+                               for x in region['authorization']))
+               for k in result['review']['actions']}
     if (summary != {k:v for k,v in review['summary'].items() if k != 'placement'}
             or 'placement' in review['summary'] and not actions['M']
-            or any(actions[k] != groups for k,groups in result['review']['actions'].items())):
+            or any(actions[k] != groups for k,groups in changes.items())):
         raise ValueError('Different review decisions or unauthorized placement')
     regions, pending = {}, {}
     for g,item in summary['regions'].items():

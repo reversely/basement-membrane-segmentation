@@ -27,6 +27,9 @@ The [encoder planner](study-encoder-plan.md) compares tile shifts and
 seams before permitting a new grid or a channel-count control. The
 [sampling planner](study-sampling-plan.md) assigns probes only where
 fine fields permit a measured coarsening and round trip.
+The [placement planner](study-placement-plan.md) keeps the mask, routing
+and review results of smoothing together. The [worklist planner](study-worklist-plan.md)
+tests tracing and ranking separately before considering a combined list.
 
 ## From evidence to a decision
 

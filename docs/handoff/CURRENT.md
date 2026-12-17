@@ -78,6 +78,11 @@ The [placement assessment](../progress/maps/placement-triggers.md)
 replayed 20 smoothing decisions. None authorized M. With T32 excluded,
 100 nm smoothing improved recovery and faint reach for W in T01. Two
 fields lacked shared sites, so the effect on profile error is unresolved.
+The [placement planner](../progress/maps/study-placement-plan.md)
+replayed all four T01-excluded changes. At 50 nm, W gained 0.16 Dice
+points but lost 4.40 recall points and 5.91 points of faint-site reach.
+Its ten-slot retrieval rose 12.50 points. The [worklist planner](../progress/maps/study-worklist-plan.md)
+keeps that outcome separate from the segmentation ranking.
 The [tracing and ranking replay](../progress/maps/review-triggers.md)
 recovered 255 added tensor proposals for E with T24 excluded. Ten-slot
 retrieval tied, twenty-slot retrieval improved by 3.125 points and
