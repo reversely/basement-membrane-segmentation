@@ -97,8 +97,9 @@ do not turn faintness or a review ranking into the sole research objective.
   saved-build replay. Keep a failed build separate from a negative result.
 - Maintain five private search contexts and workspaces, with no foreign evidence,
   fitted state, labels, patches or released outer results entering a search.
-- Finish separate fit and inference roles. The current trusted real benchmark
-  process is not the isolated adaptive worker architecture.
+- Connect the [isolated numeric roles](../progress/maps/study-roles.md)
+  to supervision and the global barrier. The real split replay covers
+  fit, calibration, inference, independent scoring and a ledger reopen.
 - Charge actual failed and successful attempts, calibration, feature extraction,
   coding tokens and map-only work. Current API reservations are conservative and
   incomplete; token usage is checked after a turn, not hard-capped in flight.

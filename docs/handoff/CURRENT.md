@@ -2,6 +2,13 @@
 
 17 December 2026, Toronto
 
+The [isolated worker replay](../progress/maps/study-roles.md) matched
+every T28 W+E score, mask and overlap count after excluding T01. It
+recovered the fitted state after a ledger reopen and refused duplicate
+results. A separate check reproduced the W 50 nm training cutoff and
+every smoothed score. Both used the original solver concurrency. The
+two-thread attempt had small raw differences despite an identical mask.
+
 Three original private-search operators now have real-image checks on
 Windows. [Directional support](../progress/maps/directional-support.md)
 uses matched ellipses, [digital sampling](../progress/maps/pitch-control.md)

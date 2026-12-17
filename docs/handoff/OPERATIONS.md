@@ -1,5 +1,14 @@
 # Operations and storage
 
+## Verify an isolated study split
+
+Use `.\nomad.cmd submit test -q -s -rs --tb=short tests/test_study_roles.py`.
+The [replay](../progress/maps/study-roles.md) needs the original inner01
+ledger, audited export, score objects and frozen encoder cache. It uses
+real training partitions and fresh numeric processes, so allow several
+minutes on Windows. The original study stays read-only. Keep the recorded
+BLAS count fixed through fitting, calibration, inference and replay.
+
 ## Monitor a scored investigation
 
 Use `.\nomad.cmd desk --open` and check Trials. The controller owns the queue.
