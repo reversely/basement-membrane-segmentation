@@ -44,7 +44,18 @@ def test_original_rules_and_actual_receipts(path):
     if (folder/'review.json').exists():
         reviewed = read(folder/'review.json')
         paper_ids = {s['id'] for s in reviewed['review']['screening']}
-        assert paper_ids=={p['id'] for p in area['literature']['papers']}
+        literature = area['literature']
+        original = spec['reference']
+        queries = [q for q in literature['searches'] if q['round']==original]
+        records = [read(folder/(q['id']+'.json')) for q in read(folder/'queries.json')]
+        assert reviewed['searches']==[digest(record) for record in records]
+        assert [q['digest'] for q in queries]==[record['response_digest'] for record in records]
+        assert paper_ids=={k for q in queries for k in q['ids']}
+        assert paper_ids=={p['id'] for p in literature['papers']
+                           if any(row['round']==original for row in p['readings'])}
+        # Later rounds can retain a different reading of a paper already in the library.
+        assert {p['id'] for p in literature['papers']}=={
+            k for q in literature['searches'] for k in q['ids']}
         assert set(reviewed['review']['sources'])<=paper_ids
         assert all(q['status']=='recorded' for q in area['literature']['searches'])
         assert reviewed['response_digest']==digest(reviewed['review'])

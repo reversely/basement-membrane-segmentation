@@ -20,7 +20,7 @@ def questions():
 
 
 @pytest.mark.parametrize('root,parent,sites',questions())
-def test_complete_admission_and_one_fit_per_subset(root,parent,sites):
+def test_complete_admission_and_one_fit_per_subset(root,parent,sites,registered_tensor_runtime):
     q = policy.screen(root,parent,sites)
     if not q['eligible']:
         assert not q['plan']
@@ -44,7 +44,8 @@ def test_complete_admission_and_one_fit_per_subset(root,parent,sites):
         reg = read(PUBLIC/name/'registration.json')
         assert policy.design(root,parent,sites)==reg['design']
         assert digest(reg)==read(folder/'job.json')['registration']
-        assert objective_trial.setup(name)[0]==reg
+        with registered_tensor_runtime(reg):
+            assert objective_trial.setup(name)[0]==reg
 
 
 def test_cached_drawings_reconstruct_every_real_control_before_fitting(tmp_path):

@@ -85,7 +85,7 @@ def test_operator_eligibility_needs_a_retained_specific_proposal(path):
 
 
 @pytest.mark.parametrize('path',identities('validation'),ids=lambda p:p.parent.name)
-def test_submitted_revision_and_gradient_checks_are_bound(path):
+def test_submitted_revision_and_gradient_checks_are_bound(path, registered_tensor_runtime):
     folder = path.parent
     root = folder.parent.parent
     assignment,submission = (read(folder/(k+'.json')) for k in ('assignment','submission'))
@@ -109,7 +109,10 @@ def test_submitted_revision_and_gradient_checks_are_bound(path):
         policy.design(root,changed,validation)
     if (folder/'job.json').exists():
         name = design['proposal']
-        assert read(PUBLIC/name/'registration.json')==loss_trial.setup(name)[0]
+        registration = read(PUBLIC/name/'registration.json')
+        assert registration['design']==design
+        with registered_tensor_runtime(registration):
+            assert registration==loss_trial.setup(name)[0]
         topics = {t['id']:t for a in research()['areas'] for t in a['threads']}
         assert set(topics[name]['related'])>={folder.name,design['diagnostic']}
         assert topics[name]['entries']

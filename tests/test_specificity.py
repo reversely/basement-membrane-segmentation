@@ -18,7 +18,7 @@ def sources():
 
 
 @pytest.mark.parametrize('root,parent',sources())
-def test_support_needs_every_registered_control_and_mechanism(root,parent):
+def test_support_needs_every_registered_control_and_mechanism(root,parent,registered_tensor_runtime):
     q = policy.question(root,parent)
     result = read(PUBLIC/q['source']/'results.json')['results']
     assert q['flags']['dice']==result['prediction_met']==(min(q['changes'].values())>0)
@@ -38,7 +38,8 @@ def test_support_needs_every_registered_control_and_mechanism(root,parent):
         assert reg['design']==policy.design(root,parent)
         assert reg['design']['limits']['max_fits']==len(GROUPS)
         assert digest(reg)==job['registration']
-        study.run(job['name'],'register')
+        with registered_tensor_runtime(reg):
+            study.run(job['name'],'register')
 
 
 def test_sampling_every_original_drawing_is_reproducible_and_training_only(tmp_path):

@@ -4,4 +4,13 @@ docs/reference/nomad_inputs.json text eol=lf
 docs/agent_log.md text eol=lf
 third_party/dinov2/** text eol=lf
 third_party/markdown-it/** text eol=lf
-src/nomad_harness/encoder.py text eol=lf
+*.py text eol=lf
+# Published byte hashes include the original final CRLF on these operators.
+# No conversion on checkout, staging or cross-platform replay.
+src/nomad_harness/confirmation.py -text !eol whitespace=cr-at-eol
+src/nomad_harness/controls.py -text !eol whitespace=cr-at-eol
+src/nomad_harness/mechanisms.py -text !eol whitespace=cr-at-eol
+src/nomad_harness/proposals.py -text !eol whitespace=cr-at-eol
+src/nomad_harness/repeats.py -text !eol whitespace=cr-at-eol
+src/nomad_harness/review.py -text !eol whitespace=cr-at-eol
+src/nomad_harness/sampling.py -text !eol whitespace=cr-at-eol
