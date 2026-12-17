@@ -1,4 +1,5 @@
 """Live terminal views for the research workspace. Read from the same records as the UI."""
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from functools import lru_cache
 import json
@@ -13,7 +14,7 @@ from urllib.request import urlopen
 
 from . import adaptive_progress, trial_records
 from .data import ROOT
-from .dashboard import operations
+from .dashboard import _revision, operations
 from .desk import Commands, show_progress, trial_status
 from .research_map import research, publication_version
 from .cycle_records import local_status
@@ -63,12 +64,56 @@ def _published(version):
                 scope=catalog['studies']['overlap'], comparison=load(results)['results'] if results.exists() else None)
 
 
-def collect(view, commands):
+def publication():
+    """One verified edition, shared by all attached views and the dashboard."""
+    revision = _revision()
+    report = dict(_published(publication_version()))
+    pairs = report.pop('replacements',{})
+    return dict(revision=revision if revision==_revision() else None,report=report,
+                replacements=[[trial,identity,new] for (trial,identity),new in pairs.items()])
+
+
+def _edition(packet):
+    report = dict(packet['report'])
+    if 'issue' not in report:
+        report['replacements'] = {(trial,identity):new for trial,identity,new in packet['replacements']}
+    return report
+
+
+class MonitorPublication:
+    """Read the Monitor's verified report without delaying live numeric progress."""
+    def __init__(self,port):
+        self.url = f'http://127.0.0.1:{port}/api/desk-publication'
+        self.pool = ThreadPoolExecutor(max_workers=1)
+        self.future = self.latest = None
+
+    def fetch(self):
+        with urlopen(self.url,timeout=90) as response:
+            return json.load(response)
+
+    def __call__(self):
+        revision = _revision()
+        if self.future is not None and self.future.done():
+            future,self.future = self.future,None
+            try:
+                self.latest = future.result()
+            except (OSError,ValueError) as exc:
+                return dict(issue=safe(exc))
+        if self.latest is not None and self.latest['revision']==revision:
+            return _edition(self.latest)
+        if self.future is None:
+            self.future = self.pool.submit(self.fetch)
+        return dict(verifying=True)
+
+
+def collect(view, commands, publication_reader=None):
     """Poll only the live sources shown by this pane. Never join a job view to a literature rebuild."""
     data = {}
+    def current():
+        return publication_reader() if publication_reader else _published(publication_version())
     if view in ('Overview', 'Research', 'Journal'):
-        report = _published(publication_version())
-        if 'issue' in report:
+        report = current()
+        if 'issue' in report or report.get('verifying'):
             data.update(report)
         elif view == 'Journal':
             data['entries'] = report['entries']
@@ -86,11 +131,17 @@ def collect(view, commands):
             trials = trial_status()
             successors = {}
             if any(t['status']=='blocked' for t in trials):
-                report = _published(publication_version())
+                report = current()
                 successors = report.get('replacements',{})
                 if 'issue' in report:
                     data['issue'] = report['issue']
+                elif report.get('verifying'):
+                    data['verifying'] = True
             trial_records.classify(trials,live,successors)
+            if data.get('verifying'):
+                for trial in trials:
+                    if trial['status']=='blocked':
+                        trial['status'] = 'verifying'
             plans = []
             for path in sorted((PROGRESS/'cycles').glob('*/plan.json')):
                 plan = load(path)
@@ -149,6 +200,8 @@ def screen(view, data, width, height, port, online):
         label('Research update unavailable')
         paragraph(data['issue'])
         paragraph(r'Checking for new records. After a code update, reload with .\interplane.cmd desk --refresh '+view)
+    if data.get('verifying'):
+        row('Monitor is checking new publications…', SKY)
     if view == 'Overview':
         running = data['running']
         counts = f"{data['threads']} threads   /   {len(entries)} entries" if 'threads' in data else ''
@@ -195,7 +248,7 @@ def screen(view, data, width, height, port, online):
         if entries and height-len(lines) >= 5:
             label('Latest journal entry', entries[-1]['date'])
             paragraph(entries[-1]['text'])
-    elif 'issue' in data:
+    elif 'issue' in data or (data.get('verifying') and view!='Trials'):
         pass
     elif view == 'Research':
         total = data['review']
@@ -319,6 +372,7 @@ def show(view, port):
     sys.stdout.reconfigure(encoding='utf-8', newline='\n')
     previous, last, online = '', 0., False
     commands = Commands()
+    publication_reader = MonitorPublication(port)
     print('\033[?25l\033[2J', end='')
     try:
         while True:
@@ -331,7 +385,7 @@ def show(view, port):
                     online = False
                 last = time.monotonic()
             try:
-                frame = screen(view, collect(view, commands), cols, rows, port, online)
+                frame = screen(view, collect(view, commands, publication_reader), cols, rows, port, online)
             except (OSError, ValueError, KeyError, TypeError, sqlite3.Error) as exc:
                 frame = '\033[H\033[2JResearch record unavailable. ' + safe(exc)
             if frame != previous:
@@ -339,4 +393,5 @@ def show(view, port):
                 previous = frame
             time.sleep(2)
     finally:
+        publication_reader.pool.shutdown(wait=False,cancel_futures=True)
         print('\033[0m\033[?25h', end='', flush=True)

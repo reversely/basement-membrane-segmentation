@@ -80,10 +80,21 @@ cannot promote a model.
 
 ## How do I inspect a prediction?
 
+The Monitor builds a single verified publication for the browser and
+the attached psmux views. [The terminal report](http://127.0.0.1:8765/api/desk-publication)
+returns a publication revision, the compact journal and research summary,
+and the superseded trial identities. Each replacement includes the old
+trial, its exact registration digest and its successor. A null revision
+means that an input changed during verification. The panes keep polling
+live ledgers during that interval, withhold the previous summary and
+verify historical failures before assigning a status.
+
 The [alignment reader](http://127.0.0.1:8765/research?area=representation&thread=visible-flank-profiles#flankEvidence)
 joins the released visible strips to the window study by registration
 and result digest. Select a field, offset and window. The address
-records all three choices. The table compares the aligned and shifted
+records all three choices. When no field is specified, the initial field
+has the largest absolute rate difference from the shifted control.
+The table compares the aligned and shifted
 slots with the original final-layer ranking. The two plots use the same
 pixel columns. A field without a drawing still has profiles and ranks.
 It has no hit rate. The displayed mean averages all nonzero shifts for

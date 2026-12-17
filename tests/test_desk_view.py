@@ -58,3 +58,20 @@ def test_live_classification_preserves_the_published_map():
         if t['status']=='superseded':
             assert t['ledger_status']=='blocked'
             assert t['superseded_by'] in {k['id'] for k in live['trials']}
+
+def test_monitor_report_preserves_ledger_identities_across_the_wire():
+    import json
+    packet = json.loads(json.dumps(desk_view.publication()))
+    assert 'issue' not in packet['report']
+    assert packet['revision'] is None or len(packet['revision'])==64
+    decoded = desk_view._edition(packet)
+    original = desk_view.trial_records.replacements(desk_view.research())
+    assert decoded['replacements']==original
+    assert decoded['entries'] and decoded['threads']>=len(decoded['areas'])
+    assert 'replacements' not in packet['report']
+    commands = desk_view.Commands()
+    for view in ('Overview','Research','Journal','Trials'):
+        report = desk_view.collect(view,commands,lambda:decoded)
+        assert 'issue' not in report
+        frame = desk_view.screen(view,report,130,48,8765,True)
+        assert view.upper() in frame

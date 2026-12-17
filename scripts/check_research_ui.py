@@ -295,9 +295,11 @@ def inspect(url, output):
                     else:
                         field,undrawn=page.evaluate("""() => {
                           const r=thread.outcome.results;
-                          return [Object.keys(r.evaluations).sort()[0],
+                          return [Object.keys(r.evaluations).sort().sort((a,b)=>
+                            Math.abs(r.summary.fields[b].delta.value)-Math.abs(r.summary.fields[a].delta.value))[0],
                             Object.keys(r.predictions).find(f=>!r.evaluations[f])];
                         }""")
+                        assert panel.locator('#flankField').input_value()==field
                         panel.locator('#flankField').select_option(field)
                         for select in ('#flankOffset','#flankWindow'):
                             element=panel.locator(select)

@@ -588,6 +588,9 @@ class Handler(BaseHTTPRequestHandler):
                              'text/html',200 if targets else 503)
             elif request.path == '/api/live-work':
                 self.respond(json.dumps(live_work()).encode(), 'application/json')
+            elif request.path == '/api/desk-publication':
+                from .desk_view import publication
+                self.respond(json.dumps(publication()).encode(), 'application/json')
             elif request.path == '/api/overview':
                 self.respond(json.dumps(overview()).encode(), 'application/json')
             elif request.path.removeprefix('/api') in METHOD_PAGES and request.path.startswith('/api/'):

@@ -48,15 +48,17 @@ window.flankEvidence=function(t){
   }
   const field=control('Field','Field'), offset=control('Offset','Shift lower flank');
   const pick=control('Window','Window by aligned rank');
-  const scored=fields.find(f=>samples[f]);
-  options(field,fields.map(f=>[f,f+(samples[f]?' · Scored':' · No drawing')]),initial.get('field')||scored);
+  const scored=fields.filter(f=>evaluations[f]);
+  const sensitive=scored.toSorted((a,b)=>Math.abs(summary.fields[b].delta.value)-
+    Math.abs(summary.fields[a].delta.value))[0];
+  options(field,fields.map(f=>[f,f+(samples[f]?' · Scored':' · No drawing')]),initial.get('field')||sensitive);
   function block(id,cls){
     const n=el('div',null,cls);
     n.id='flank'+id;
     return n;
   }
   const totals=block('Totals','metricRow'), paired=block('Paired'), slots=block('Slots','scroll');
-  const profiles=block('Profiles','traceImages'), selected=block('Selected'), evidence=block('Evidence');
+  const profiles=block('Profiles','traceImages'), selected=block('Selected'), evidence=block('Source');
   selected.setAttribute('aria-live','polite');
   selected.setAttribute('aria-atomic','true');
   const legend=el('div',null,'legend');
@@ -69,6 +71,11 @@ window.flankEvidence=function(t){
   }
   const intro=el('p','The model saw only surrounding tissue. Each profile averages the final layer’s sigmoid scores in one visible strip. These scores are uncalibrated. Shifting the lower profile wraps its values around the window. The same shift applies to every candidate in the field.');
   root.insertBefore(intro,notice);
+  const moved=scored.filter(f=>summary.fields[f].delta.numerator!==0);
+  const difference=el('p',moved.length+' of '+scored.length+' drawn fields changed hit rate against the mean shift. '+
+    'The largest absolute change was in '+sensitive+' ('+delta(summary.fields[sensitive].delta.value)+'). '+
+    'This field opens first unless a field is specified in the link.');
+  root.insertBefore(difference,notice);
   root.insertBefore(tools,notice);
   root.append(totals,paired,selected,profiles,legend,slots,evidence,
     el('small','Fields without drawings ('+undrawn.join(', ')+') have no hit scores. A hit means at least one painted pixel in the hidden target. These reused drawings cannot establish anatomical continuity.'));
