@@ -2,7 +2,7 @@
 
 [Research map](../research-map.md) · Encoder and learned features · [Open in the dashboard](http://127.0.0.1:8765/research?area=representation&thread=five-split-depth)
 
-**Mixed** · Overlap Dice 48.81% → 51.77% (+2.966 pp, +6.08% relative). Precision +2.724 pp and recall +1.600 pp. Mean longest omission changed by +131.43 nm. The primary did not beat overlap-late. Recovery passed the field and region checks. Reversing the initialized columns changed Dice by +3.077 pp.
+**Mixed** · Overlap Dice 48.81% → 51.77% (+2.966 pp, +6.08% relative). Precision +2.724 pp and recall +1.600 pp. Mean longest omission changed by +131.43 nm. The primary did not beat overlap-late. Averaging the two single-depth scores reached 52.30% Dice (+3.497 pp vs the parent). It was a registered control. All three trained arms inherited the original weights, so no weight reassignment was required. Recovery passed the field and region checks. Reversing the initialized columns changed Dice by +3.077 pp.
 
 ## What would distinguish the explanations?
 
@@ -133,7 +133,7 @@ Locked primary split. Newly scored arms include split, reversed, early, late.
 
 2026-12-17 · 17:45 UTC · Measured result · [Full entry](../cycles/journal.md#five-split-depth-measured)
 
-The primary did not beat overlap-late. Recovery passed the field and region checks. Reversing the initialized columns changed Dice by +3.077 pp.
+The primary did not beat overlap-late. Averaging the two single-depth scores reached 52.30% Dice (+3.497 pp vs the parent). It was a registered control. All three trained arms inherited the original weights, so no weight reassignment was required. Recovery passed the field and region checks. Reversing the initialized columns changed Dice by +3.077 pp.
 
 ### Review the representation result
 

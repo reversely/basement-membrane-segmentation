@@ -334,6 +334,7 @@ def image_overview():
         for field,metrics in job['receipt']['fields'].items():
             development[field] = dict(run=run,job=job['key'],search=job['search'],dice=metrics['dice'])
     return dict(fixed=fixed,fixed_available=available,development=development,trials=trial_previews(PROJECT),
+                strongest_readout_control=record.get('strongest_readout_control'),
                 archive=comparison['estimate'],best_fixed=best,best_fixed_images=fixed_preview_fields(PROJECT,best))
 
 
@@ -404,6 +405,7 @@ def overview():
                   proposals=len(a['literature']['proposals']) if a['literature'] else 0) for a in record['areas']]
     return dict(runs=sorted(runs,key=lambda r:r['started']), journal=text, entries=record['entries'],
                 commands=show_progress(commands,record['trials']),trials=record['trials'],trial_topics=trial_topics,
+                strongest_readout_control=record.get('strongest_readout_control'),
                 areas=areas, comparison=record['comparison']['estimate'],best_fixed=record.get('best_fixed'), **journey())
 
 

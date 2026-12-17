@@ -435,6 +435,27 @@ function scoredQuestion(summary){
   summary.append(el('small','Five regions · Nine reused drawings · '+thread.method),row);
   trialProgress(summary);
   if(effect)summary.append(el('p',thread.decision));
+  if(thread.arm_scores?.length){
+    const wrap=el('div',null,'scroll'),table=el('table'),head=el('thead'),body=el('tbody');
+    wrap.id='readouts';
+    const header=el('tr');
+    for(const label of ['Readout','Role','Dice','Precision','Recall','Dice Δ','Relative','Wins']){
+      header.append(el('th',label));
+    }
+    head.append(header);
+    for(const arm of thread.arm_scores){
+      const item=el('tr');
+      item.dataset.arm=arm.arm;
+      item.append(el('th',arm.title),el('td',arm.role),el('td',pct(arm.scores.dice)),
+        el('td',pct(arm.scores.precision)),el('td',pct(arm.scores.recall)),
+        el('td',delta(arm.delta.dice),tone(arm.delta.dice)),el('td',delta(arm.relative,'%')),
+        el('td',arm.wins+' / '+Object.keys(effect.regions).length));
+      body.append(item);
+    }
+    table.append(head,body);
+    wrap.append(table);
+    summary.append(wrap,el('small','Overlap grid · Changes and wins compare each arm with the same parent. Only the primary can pass this study.'));
+  }
   const reasons=details('Why test this change?');
   reasons.open=!effect;
   if(q.signal){

@@ -8,6 +8,9 @@ from .trial_records import points
 
 METHODS = dict(representation='Separate depth projections',sampling='Local teacher ranks',
                interaction='Depth and rank interaction')
+READOUTS = dict(split='Split projection', reversed='Reversed assignment', early='Mean features',
+                late='Mean scores', ordered='Sample-order ranks', spatial='Local ranks',
+                combined='Split projection with local ranks')
 CONTROLS = dict(
     representation='Keep 16 hidden units. Compare the split against both single depths, averaging before '
                    'the head and averaging two trained outputs. Reverse the split to check initialization.',
@@ -47,10 +50,21 @@ def measured(t,d,release):
     frontier_measure.validate(d,r)
     lines,rows = [],[]
     t['outcome'] = release
+    t['arm_scores'] = []
     for grid in GRIDS:
         scores = r if grid=='overlap' else r[grid]
         primary,base = (key(d[k],grid) for k in ('primary','baseline'))
         scope = 'Five regions · '+grid.capitalize()
+        if grid=='overlap':
+            for arm in d['arms']:
+                label = key(arm,grid)
+                role = 'Primary' if label==primary else 'Diagnostic' if arm in d['diagnostics'] else 'Control'
+                effect = fixed_board.paired(r['fields'],label,base)
+                prior = scores['comparisons'][base if label==primary else label]['estimate']
+                if effect['candidate']!=prior['candidate' if label==primary else 'parent']:
+                    raise ValueError('Arm score differs from registered comparison')
+                t['arm_scores'].append(dict(arm=label,role=role,title=READOUTS[arm],scores=effect['candidate'],
+                                            delta=effect['delta'],relative=effect['relative'],wins=effect['wins']))
         for c,item in sorted(scores['comparisons'].items(),key=lambda pair:pair[0]==base):
             t['effects'].append(dict(name=primary+' vs '+c,scope=scope,trial=t['id'],run=t['id'],
                                      evidence='results.json',diagnostic=item['metrics'],**item['estimate']))
@@ -71,6 +85,10 @@ def measured(t,d,release):
     outcome = ('The primary beat every required overlap comparator.' if test['supported']
                else 'The primary did not beat '+', '.join(test['failed'])+'.')
     if d['branch']=='representation':
+        late = next(x for x in t['arm_scores'] if x['arm']==key('late','overlap'))
+        outcome += (f" Averaging the two single-depth scores reached {late['scores']['dice']:.2%} Dice "
+                    f"({points(late['delta']['dice'])} vs the parent). It was a registered control. "
+                    "All three trained arms inherited the original weights, so no weight reassignment was required.")
         outcome += ' Recovery '+('passed' if test['recovery'] else 'failed')+' the field and region checks.'
         outcome += ' Reversing the initialized columns changed Dice by '+points(test['swapped']['dice'])+'.'
     if d['branch']=='sampling':

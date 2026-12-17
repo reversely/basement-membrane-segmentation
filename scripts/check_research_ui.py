@@ -41,6 +41,12 @@ def inspect(url, output):
             assert page.locator('#currentBreakdown').inner_text()
             assert page.get_by_role('link',name='Microscopy').get_attribute('href')=='/microscopy'
             assert page.locator('.brand').inner_text()=='INTERPLANE'
+            scores=page.request.get(url+'/api/image-overview').json()
+            comparison=scores.get('strongest_readout_control')
+            if comparison and scores['best_fixed'] and comparison['scores']['dice']>scores['best_fixed']['candidate']['dice']:
+                link=page.locator('#fixedSummary .readout-control a')
+                assert comparison['trial'] in link.get_attribute('href')
+                assert f"{comparison['scores']['dice']:.2%}" in link.inner_text()
             snapshot('dashboard-links')
             page.locator('.site-nav').get_by_role('link',name='Method',exact=True).click()
             page.wait_for_selector('#brief math')
@@ -124,6 +130,10 @@ def inspect(url, output):
                     const q=thread.trigger;
                     const row=document.querySelector('#scoredQuestion .metricRow');
                     if(!row.innerText.includes(pct(q.current.dice)))return false;
+                    for (const arm of thread.arm_scores||[]){
+                        const line=document.querySelector('#readouts tr[data-arm="'+arm.arm+'"]');
+                        if(!line||!line.innerText.includes(pct(arm.scores.dice))||!line.innerText.includes(arm.role))return false;
+                    }
                     const bars=document.querySelectorAll('#scoredQuestion .regionSignal div');
                     if(q.signal && bars.length!==Object.keys(q.signal.contrasts.centerline.regions).length)return false;
                     const live=data.trials.find(t=>t.id===thread.trial);

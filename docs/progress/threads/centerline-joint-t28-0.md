@@ -295,7 +295,7 @@ Freeze every decision across 7 serial planes before opening the drawing.
 
 2026-12-17 · 17:45 UTC · Measured result · [Full entry](../cycles/journal.md#five-split-depth-measured)
 
-The primary did not beat overlap-late. Recovery passed the field and region checks. Reversing the initialized columns changed Dice by +3.077 pp.
+The primary did not beat overlap-late. Averaging the two single-depth scores reached 52.30% Dice (+3.497 pp vs the parent). It was a registered control. All three trained arms inherited the original weights, so no weight reassignment was required. Recovery passed the field and region checks. Reversing the initialized columns changed Dice by +3.077 pp.
 
 ### Review the representation result
 

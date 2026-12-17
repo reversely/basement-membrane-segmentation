@@ -94,7 +94,22 @@ def test_public_readouts_follow_the_approved_hypotheses():
         frontier_measure.validate(d,t['outcome']['results'])
         assert len(rows)==1 and rows[0]['arm']=='overlap-'+d['primary']
         assert rows[0]['supported']==t['outcome']['results']['prediction_met']
+        scores = {x['arm']:x for x in t['arm_scores']}
+        assert set(scores)=={'overlap-'+arm for arm in d['arms']}
+        result = t['outcome']['results']
         for arm in d['arms']:
             assert image_progress.candidate_format(d,t['outcome'],'overlap-'+arm)==(arm,'overlap.npy')
+            label = 'overlap-'+arm
+            row = scores[label]
+            effect = fixed_board.paired(result['fields'],label,result['control'])
+            assert row['scores']==effect['candidate'] and row['delta']==effect['delta']
+            assert row['wins']==effect['wins'] and row['relative']==effect['relative']
+            assert row['role']==('Primary' if arm==d['primary'] else
+                                 'Diagnostic' if arm in d['diagnostics'] else 'Control')
         with pytest.raises(PermissionError):
             image_progress.candidate_format(d,t['outcome'],'overlap-'+d['baseline'])
+    controls = [r for t in topics.values() for r in t.get('arm_scores',[]) if r['role']=='Control']
+    if controls:
+        leader = record['strongest_readout_control']
+        assert leader['scores']['dice']==max(x['scores']['dice'] for x in controls)
+        assert (record['best_fixed']['trial'],record['best_fixed']['arm'])!=(leader['trial'],leader['arm'])

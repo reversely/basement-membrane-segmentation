@@ -234,10 +234,18 @@ function showImagePreviews(){
     label.append(create('strong',best.title),create('small',best.arm+' · 9 previously studied images · 5 equal-weight regions'));
     const dice=create('div',undefined,'fixed-dice');
     dice.append(create('strong',percent(best.reference.dice)+' → '+percent(best.candidate.dice)),
-      create('small','Mean Dice · '+changes(best.delta.dice)+' vs archived overlap'));
+      create('small','Best passing candidate · '+changes(best.delta.dice)+' vs archived overlap'));
     const secondary=create('div');
     secondary.append(create('small','Precision '+changes(best.delta.precision)+' · Recall '+changes(best.delta.recall)),archived);
     summary.append(label,dice,secondary);
+    const control=imageData.strongest_readout_control;
+    if(control&&control.scores.dice>best.candidate.dice){
+      const note=create('div',undefined,'readout-control');
+      const review='/research?'+new URLSearchParams({area:control.area,thread:control.trial})+'#readouts';
+      note.append(link(control.title+' · '+percent(control.scores.dice)+' Dice',review),
+        create('small','Higher-scoring control · Review all arms'));
+      summary.append(note);
+    }
   }else{
     summary.append(archived,create('small','Mean Dice · 9 previously studied images'));
   }

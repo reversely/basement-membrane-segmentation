@@ -2317,7 +2317,7 @@ Source training cutoffs remain fixed. Each fold votes once. Vote fractions are n
 
 Measured result · [five-split-depth](../threads/five-split-depth.md) · [centerline-joint-t28-0](../threads/centerline-joint-t28-0.md) · [Source](../experiments/five-split-depth/results.json)
 
-The primary did not beat overlap-late. Recovery passed the field and region checks. Reversing the initialized columns changed Dice by +3.077 pp.
+The primary did not beat overlap-late. Averaging the two single-depth scores reached 52.30% Dice (+3.497 pp vs the parent). It was a registered control. All three trained arms inherited the original weights, so no weight reassignment was required. Recovery passed the field and region checks. Reversing the initialized columns changed Dice by +3.077 pp.
 
 Original Dice 48.12% → 50.11% (+1.996 pp, +4.15% relative). Precision +2.506 pp and recall +0.978 pp. Mean longest omission changed by +113.49 nm.
 

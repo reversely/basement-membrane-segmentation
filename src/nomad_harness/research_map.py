@@ -708,5 +708,9 @@ def _research(version):
     scores.extend(objective_ranked(topics,comparison))
     scores.extend(readout_ranked(topics,comparison))
     scores.sort(key=lambda r:(-r['candidate']['dice'],r['trial'],r['arm']))
+    controls = [dict(row,trial=t['id'],area=t['area']) for t in topics.values()
+                for row in t.get('arm_scores',[]) if row['role']=='Control']
+    controls.sort(key=lambda row:(-row['scores']['dice'],row['trial'],row['arm']))
     return dict(config,entries=entries,comparison=comparison,review=review,cycles=cycles,
+                strongest_readout_control=next(iter(controls),None),
                 fixed_results=scores,best_fixed=next((r for r in scores if r['supported']),None))

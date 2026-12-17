@@ -321,6 +321,16 @@ def five_region(data,topics):
                    [[f"[{label(r)}](threads/{r['trial']}.md)",percent(r['candidate']['dice']),change(r['delta']['dice']),
                      change(r['relative'],'%'),percent(r['candidate']['precision']),percent(r['candidate']['recall']),
                      f"{r['wins']}/{len(r['regions'])}",'Yes' if r['supported'] else 'No'] for r in rows])
+    comparisons = [t for t in topics.values() if t.get('arm_scores')]
+    if comparisons:
+        lines += ['## Readout comparisons','',
+                  'All arms use the same region weights. Each change is measured against the parent of that study. '
+                  'Controls and diagnostics cannot replace the primary after measurement.','']
+        lines += table(['Study','Readout','Role','Dice','Change','Relative','Precision','Recall','Wins'],
+                       [[f"[{t['id']}](threads/{t['id']}.md)",a['title'],a['role'],percent(a['scores']['dice']),
+                         change(a['delta']['dice']),change(a['relative'],'%'),percent(a['scores']['precision']),
+                         percent(a['scores']['recall']),str(a['wins'])]
+                        for t in comparisons for a in t['arm_scores']])
     lines += ['## Where gains came from','',
               'Changes below use archived overlap on the same fields. Recovery measures coverage along the '
               'drawing. Faint reach concerns weak sites, route preference compares marked and competing routes, '

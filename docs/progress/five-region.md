@@ -35,6 +35,17 @@ The leading candidate must improve on archived overlap and every registered matc
 | [overlap-hard](threads/five-example-selection.md) | 43.54% | -0.042 pp | -0.096% | 44.99% | 50.37% | 3/5 | No |
 | [CoFi · protected](threads/cofi-lung.md) | 7.09% | -36.50 pp | -83.74% | 5.40% | 16.27% | 0/5 | No |
 
+## Readout comparisons
+
+All arms use the same region weights. Each change is measured against the parent of that study. Controls and diagnostics cannot replace the primary after measurement.
+
+| Study | Readout | Role | Dice | Change | Relative | Precision | Recall | Wins |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [five-split-depth](threads/five-split-depth.md) | Split projection | Primary | 51.77% | +2.97 pp | +6.08% | 57.33% | 54.83% | 5 |
+| [five-split-depth](threads/five-split-depth.md) | Reversed assignment | Diagnostic | 51.88% | +3.08 pp | +6.30% | 56.79% | 55.51% | 5 |
+| [five-split-depth](threads/five-split-depth.md) | Mean features | Control | 51.34% | +2.54 pp | +5.20% | 54.98% | 56.11% | 5 |
+| [five-split-depth](threads/five-split-depth.md) | Mean scores | Control | 52.30% | +3.50 pp | +7.16% | 60.56% | 54.18% | 4 |
+
 ## Where gains came from
 
 Changes below use archived overlap on the same fields. Recovery measures coverage along the drawing. Faint reach concerns weak sites, route preference compares marked and competing routes, and ten-slot retrieval counts targets reached within the review budget. None is a Dice score.
