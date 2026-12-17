@@ -482,7 +482,9 @@ class Handler(BaseHTTPRequestHandler):
             elif request.path == '/api/trial-image':
                 from .image_progress import trial_overlay
                 q = parse_qs(request.query)
-                self.respond(png(trial_overlay(PROJECT,q['trial'][0],q['field'][0],q.get('preview')==['1'])), 'image/png')
+                image = trial_overlay(PROJECT,q['trial'][0],q['field'][0],q.get('preview')==['1'],
+                                      arm=q.get('arm',[None])[0])
+                self.respond(png(image), 'image/png')
             elif request.path == '/api/journey':
                 self.respond(json.dumps(journey()).encode(), 'application/json')
             elif request.path == '/figure.jpg':

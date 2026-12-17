@@ -65,6 +65,34 @@ def test_five_region_preview_tracks_recorded_release():
     assert record['results']['candidate'] == 'overlap-'+arm
     assert filename == 'overlap.npy'
     assert rgb.shape == (512,512,3)
+    selected = image_progress.trial_overlay(project,name,field,preview=True,arm=record['results']['candidate'])
+    assert (selected==rgb).all()
+    with pytest.raises(PermissionError,match='Arm is outside the published comparison'):
+        image_progress.trial_overlay(project,name,field,preview=True,arm=record['results']['reference'])
+
+
+def test_fixed_combination_preview_uses_recorded_non_primary_arm():
+    from nomad_harness import image_progress
+
+    project = dashboard.PROJECT
+    for path in sorted((project/'docs/progress/experiments').glob('*/results.json')):
+        if not (project/'.nomad/trials'/path.parent.name/'ledger.sqlite').is_file():
+            continue
+        record = image_progress.read(path)
+        result = record['results']
+        if not result.get('cases'):
+            continue
+        design = image_progress.read(path.with_name('registration.json'))['design']
+        if design['operator']!='five-combinations':
+            continue
+        arm = next((key for key in result['cases'] if key!=result['candidate']),None)
+        if arm is None:
+            continue
+        field = next(iter(image_progress.candidate_fields(design,record,arm)))
+        rgb = image_progress.trial_overlay(project,path.parent.name,field,preview=True,arm=arm)
+        assert rgb.shape == (512,512,3)
+        return
+    pytest.skip('Needs a published five-region combination with a non-primary arm')
 
 
 def test_real_frozen_comparisons_include_only_unsealed_development_images():

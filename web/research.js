@@ -159,7 +159,7 @@ function comparison(){
     row.append(summary);
     for(const [layer,label] of layers){
       const cell=el('td');
-      const source=layer==='best'?'/api/trial-image?'+new URLSearchParams({trial:best.trial,field}):
+      const source=layer==='best'?'/api/trial-image?'+new URLSearchParams({trial:best.trial,arm:best.arm,field}):
         data.images?base+layer:null;
       if(!source){
         cell.append(el('span','Image unavailable','image-missing'));

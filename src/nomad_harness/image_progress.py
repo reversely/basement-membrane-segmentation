@@ -42,11 +42,25 @@ def score_rows(root, identity):
         """).fetchall()
 
 
-def candidate_format(design, record):
-    candidate = record['results'].get('candidate','')
+def released_case(design, record, arm=None):
+    result = record['results']
+    candidate = result.get('candidate','') if arm is None else arm
     if not isinstance(candidate,str) or not re.fullmatch(r'[a-z0-9-]+',candidate):
         raise ValueError('Invalid published prediction arm')
-    if design.get('operator')=='five-region' and design.get('search')=='all':
+    if design.get('operator')=='five-combinations':
+        case = result.get('cases',{}).get(candidate)
+        if (not candidate.startswith('overlap-') or candidate.removeprefix('overlap-') not in design['admitted']
+                or not case or case['candidate']!=candidate):
+            raise PermissionError('Arm is outside the published comparison')
+        return candidate,case
+    if candidate!=result.get('candidate'):
+        raise PermissionError('Arm is outside the published comparison')
+    return candidate,result
+
+
+def candidate_format(design, record, arm=None):
+    candidate,_ = released_case(design,record,arm)
+    if design.get('operator') in ('five-region','five-combinations') and design.get('search')=='all':
         arm = candidate.removeprefix('overlap-')
         if arm and candidate.startswith('overlap-') and arm in design['arms']:
             return arm,'overlap.npy'
@@ -55,9 +69,9 @@ def candidate_format(design, record):
     raise ValueError('Unsupported published prediction format')
 
 
-def candidate_fields(design, record):
+def candidate_fields(design, record, arm=None):
     result = record['results']
-    candidate = result.get('candidate')
+    candidate,_ = released_case(design,record,arm)
     return {field: summary['metrics'][candidate]['whole']
             for field,summary in result.get('fields',{}).items()
             if field in MARKED and MARKED[field]['group']!=design.get('search')
@@ -75,17 +89,17 @@ def fixed_preview_fields(project, best):
         return {}
     try:
         root, design, record, identity = release(project,best['trial'])
-        result = record['results']
-        if result['candidate']!=best['arm'] or result.get('reference')!='overlap-archive':
+        candidate,case = released_case(design,record,best['arm'])
+        if case.get('reference')!='overlap-archive':
             return {}
-        estimate = result['comparisons']['overlap-archive']['estimate']
+        estimate = case['comparisons']['overlap-archive']['estimate']
         if (estimate['parent']!=best['reference'] or estimate['candidate']!=best['candidate']
                 or estimate['delta']!=best['delta']):
             return {}
-        arm, filename = candidate_format(design,record)
+        arm, filename = candidate_format(design,record,candidate)
         if filename!='overlap.npy':
             return {}
-        fields = local_candidate_fields(root,identity,candidate_fields(design,record),arm)
+        fields = local_candidate_fields(root,identity,candidate_fields(design,record,candidate),arm)
         return {field: {metric: row[metric] for metric in ('dice','precision','recall')}
                 for field,row in fields.items()}
     except (OSError, ValueError, KeyError, sqlite3.Error):
@@ -115,12 +129,13 @@ def trial_previews(project):
     return previews
 
 
-def trial_overlay(project, name, field, preview):
+def trial_overlay(project, name, field, preview, arm=None):
     root, design, record, identity = release(project,name)
-    metrics = candidate_fields(design,record)
+    label,_ = released_case(design,record,arm)
+    metrics = candidate_fields(design,record,label)
     if field not in metrics:
         raise PermissionError('Field is outside the published comparison')
-    candidate, filename = candidate_format(design,record)
+    candidate, filename = candidate_format(design,record,label)
     fold = MARKED[field]['group']
     matches = [row for row in score_rows(root,identity) if row[1:3]==(fold,candidate+'-'+field)]
     if len(matches)!=1:
@@ -145,7 +160,7 @@ def trial_overlay(project, name, field, preview):
     config = read(project/'.nomad'/design['study']/'config.json')
     image, truth, _ = study_field(field,Path(config['data_root']))
     score = np.load(score_path,allow_pickle=False)
-    threshold = record['results']['fields'][field]['thresholds'][record['results']['candidate']]
+    threshold = record['results']['fields'][field]['thresholds'][label]
     if score.shape!=truth.shape or not np.isfinite(threshold):
         raise ValueError('Invalid comparison score map')
     selected = score>=threshold

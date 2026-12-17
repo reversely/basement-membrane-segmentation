@@ -188,7 +188,7 @@ function showImagePreviews(){
   const best=imageData.best_fixed, bestField=imageData.best_fixed_images[field];
   const canCompareBest=best&&Object.keys(imageData.best_fixed_images).length>0;
   const bestLink='/research?'+new URLSearchParams({area:'context',thread:'overlap',field,compare:'best'})+'#fields';
-  const bestImage=bestField?'/api/trial-image?'+new URLSearchParams({trial:best.trial,field,preview:'1'}):null;
+  const bestImage=bestField?'/api/trial-image?'+new URLSearchParams({trial:best.trial,arm:best.arm,field,preview:'1'}):null;
   const fixedImage=layer=>imageData.fixed_available?'/api/overlap?'+new URLSearchParams({field,layer,preview:'1'}):null;
   const developmentImage=development?'/api/image?'+new URLSearchParams({
     run:development.run,job:development.job,field,layer:'errors'
@@ -214,7 +214,7 @@ function showImagePreviews(){
   summary.replaceChildren();
   if(best){
     const label=create('div');
-    label.append(create('strong',best.title),create('small','9 previously studied images · 5 equal-weight regions'));
+    label.append(create('strong',best.title),create('small',best.arm+' · 9 previously studied images · 5 equal-weight regions'));
     const dice=create('div',undefined,'fixed-dice');
     dice.append(create('strong',percent(best.reference.dice)+' → '+percent(best.candidate.dice)),
       create('small','Mean Dice · '+changes(best.delta.dice)+' vs archived overlap'));
