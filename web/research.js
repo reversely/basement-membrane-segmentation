@@ -131,7 +131,7 @@ function comparison(){
 
 function interaction(match){
   const panel=el('section',null,'resultCard');
-  panel.append(title('Does brightness still help?'),
+  panel.append(title('Brightness interaction'),
     el('p',match.search+' excluded · '+Object.keys(match.record.coordinates).length+' matched folds · Seed offset '+match.offset+'. The interaction is the joint gain minus the native gain.'));
   for(const arm of match.record.interactions){
     const native=arm.first_only,joint=arm.over_second;
@@ -161,7 +161,7 @@ function findings(){
     aside.append(a);
   }
   const summary=el('section',null,'resultCard');
-  summary.append(title(thread.title, thread.status),el('p',thread.decision));
+  summary.append(title(thread.title, thread.status));
   const top=thread.effects.at(-1);
   if(top&&thread.effects.length<=3){
     const points=el('div',null,'metricRow');
@@ -169,15 +169,16 @@ function findings(){
       metric('Absolute',delta(top.delta.dice),tone(top.delta.dice)),metric('Relative',delta(top.relative,'%'),tone(top.relative)));
     summary.append(el('small',top.scope+' · '+top.name+' · '+top.fields+' images'),points);
   }
-  summary.append(prose('Prediction',thread.prediction),prose('Matched control',thread.control),prose('Next decision',thread.next));
   main.append(summary);
+  if(thread.id==='overlap')main.append(comparison());
   if(thread.contrasts)main.append(...thread.contrasts.map(interaction));
   if(thread.effects.length){
     const results=el('div',null,'resultCard');
+    results.id='outcomes';
     results.append(title('Matched comparisons'),matrix(thread.effects),
       el('small','Wins count regions with a positive Dice change. Absolute changes use percentage points. Relative change divides the gain by parent Dice.'));
     if(thread.effects.some(r=>r.diagnostic)){
-      const d=details('What happened to recovery, routes and review?');
+      const d=details('Recovery, route preference and retrieval');
       for(const row of thread.effects.filter(r=>r.diagnostic)){
         const v=row.diagnostic;
         d.append(el('strong',row.scope+' · '+row.name),el('p','Recovery '+delta(v.R)+' · Faint reach '+delta(v.F)+' · Route preference '+delta(v.P)+' · Ten-slot retrieval '+delta(v.Q10)));
@@ -186,10 +187,10 @@ function findings(){
     }
     main.append(results);
   }
-  if(thread.id==='overlap')main.append(comparison());
   if(thread.observations){
     const evidence=thread.observations;
     const panel=el('div',null,'resultCard'),wrap=el('div',null,'scroll'),table=el('table');
+    if(!thread.effects.length)panel.id='outcomes';
     for(const [i,values] of [evidence.columns,...evidence.rows].entries()){
       const row=el('tr');
       row.append(...values.map(v=>el(i?'td':'th',v)));
@@ -199,6 +200,11 @@ function findings(){
     panel.append(title('Measured outcomes'),wrap,el('p',evidence.note),link('Inspect '+evidence.run+' →','/monitor?run='+evidence.run));
     main.append(panel);
   }
+  const context=details('Interpretation and next decision');
+  context.open=!thread.effects.length&&!thread.observations&&!thread.contrasts;
+  context.append(el('p',thread.decision),prose('Prediction',thread.prediction),prose('Matched control',thread.control),
+    prose('Next decision',thread.next));
+  main.append(context);
   const log=el('section',null,'resultCard'),entries=el('ol',null,'timeline');
   for(const entry of data.entries.filter(e=>e.threads.includes(thread.id))){
     const li=el('li');
@@ -262,7 +268,10 @@ function literature(){
 
 function proposals(){
   const node=el('div'),lit=area.literature;
-  node.append(el('p','These proposals have no measured improvement. A new study needs an explicit decision, a registered comparison and a complete allocation before training.'));
+  if(!lit.proposals.length){
+    node.append(el('p','No open proposals in this area.','empty-proposals'));
+    return node;
+  }
   for(const item of lit.proposals){
     const card=el('article',null,'resultCard');
     card.append(title(item.title,'Proposed'),prose('Prediction',item.prediction),prose('Control',item.control),

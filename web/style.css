@@ -6,8 +6,11 @@
 
 #extraction{font-weight:600;color:var(--accent)}
 #reference{margin:16px 0;max-width:650px}#reference img{width:100%;display:block}
-#challenge a{color:var(--accent)}.guide details{padding:10px 0;margin:0;border:0;border-bottom:1px solid var(--line)}
-.guide summary{font-size:15px;font-weight:600}.guide>a{display:block;margin-top:14px}
+#worker-activity{scroll-margin-top:24px}
+.field-metric{display:grid;min-width:110px;gap:2px}
+.field-metric strong{font-size:22px}
+.field-metric span{color:var(--muted);font-size:13px}
+.field-metric .gain{color:#146047}.field-metric .loss{color:#9c302a}
 #history article{margin:16px 0;overflow:auto}#history h3{margin:0}#extraction{padding:15px;background:var(--tint)}#extraction:empty{display:none}
 #paired{overflow-x:auto}#smoothing article{margin:12px 0}#smoothing p{margin:5px 0 14px}
 .review-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(180px,1fr);gap:14px;margin-top:16px}

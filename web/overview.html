@@ -11,31 +11,27 @@
 <body>
 <header><div class="shell top">
   <a class="brand" href="/">Basement Membrane Research</a>
-  <nav class="site-nav" aria-label="Main navigation"><a href="/">Overview</a><a href="/research">Research map</a><a href="/monitor">Run monitor</a><a href="/journal">Worklog</a></nav>
+  <nav class="site-nav" aria-label="Main navigation"><a href="/">Dashboard</a><a href="/research">Research map</a><a href="/monitor">Run monitor</a><a href="/journal">Worklog</a></nav>
   <small id="connection" role="status">Connecting</small>
 </div></header>
 <main class="shell">
   <div id="alert" role="alert" hidden></div>
   <section id="overview">
-    <div class="intro">
-      <div class="intro-copy">
+    <div class="dashboard-heading">
       <h1>AI-Powered Basement Membrane Segmentation and Quantification</h1>
-      <p>Trace the basal lamina in human lung electron micrographs and evaluate how well the masks support measurements of thickness and continuity.</p>
-      <a class="go" href="#findings">See the latest result</a></div>
-      <figure id="micrograph" hidden><img alt="Human lung alveolar septum with an enlarged view of the basal lamina"><figcaption>Human lung TEM · <a href="/monitor#challenge">Source and scale</a></figcaption></figure>
+      <div class="dashboard-links"><a href="/monitor#scores">Image scores</a><a href="#findings">Measured changes</a><a href="/journal">Decision log</a></div>
     </div>
-    <div class="sectionTitle"><h2 id="findings">Current finding</h2><a href="/research?area=context&amp;thread=overlap#fields">Inspect the nine images →</a></div>
+    <div class="sectionTitle"><h2 id="activity">Run activity</h2><a href="/monitor" id="currentLink">Open run monitor</a></div>
+    <div id="activitySummary" role="status"></div>
+    <div id="live" class="activity-rows"></div>
+    <div class="sectionTitle"><h2 id="findings">Measured changes</h2></div>
     <div id="effectOverview" class="card"></div>
-    <div class="sectionTitle"><h2>Research areas</h2><a href="/research">Explore the evidence →</a></div>
+    <div id="trialOutcomes" hidden></div>
+    <div class="sectionTitle"><h2>Research threads</h2><a href="/research">Open research map</a></div>
     <div id="areaCards"></div>
-    <div class="sectionTitle"><h2>Run activity</h2><a href="/monitor" id="currentLink">Inspect run →</a></div>
-    <div id="live" aria-live="polite"></div>
-    <details id="historyBox" hidden><summary>Workspace commands</summary><div id="deskHistory"></div></details>
-    <div class="sectionTitle"><h2>Research updates</h2><a href="/journal">Read all entries →</a></div>
+    <div class="sectionTitle"><h2>Recent worklog entries</h2><a href="/journal">Open worklog</a></div>
     <div id="updates"></div>
-    <div class="sectionTitle" id="analysisHeading" hidden><h2>Analysis history</h2><small>Oldest first</small></div>
-    <div id="analyses"></div>
-    <div class="sectionTitle"><h2>What the models recovered</h2><a href="/monitor#journey">Compare runs →</a></div>
+    <div class="sectionTitle"><h2>Fixed benchmark</h2><a href="/monitor#scores">Compare image scores</a></div>
     <div class="card bench">
       <div><div class="big" id="best">—</div><h3>Fixed benchmark mean Dice</h3>
         <p id="baseline"></p><p>Each region has equal weight. Scores measure agreement with the supplied drawings.</p></div>
@@ -45,6 +41,8 @@
     </div>
     <div class="sectionTitle"><h2>Local runs</h2><small>Oldest first</small></div>
     <div id="runs" class="card"></div>
+    <details id="historyBox" hidden><summary>Workspace commands</summary><div id="deskHistory"></div></details>
+    <details id="analysisHistory" hidden><summary>Analysis history</summary><div id="analyses"></div></details>
   </section>
   <section id="journal" hidden>
     <h1>Research worklog</h1>

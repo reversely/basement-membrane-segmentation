@@ -4,7 +4,11 @@ function option(value,text){const n=el('option',text);n.value=value;return n}
 let groups={};
 const pct=x=>x==null?'Undefined':(100*x).toFixed(1)+'%';
 function parentOf(job,field){const phase=['adaptive','maps'].includes(job.phase)?'inner':job.phase;return current.jobs.find(j=>j.search===job.search&&j.phase===phase&&j.seed_offset===job.seed_offset&&j.method==='W'&&j.receipt?.fields[field]);}
-function delta(job,field){const parent=parentOf(job,field);return parent?job.receipt.fields[field].dice-parent.receipt.fields[field].dice:null;}
+function delta(job,field,metric='dice'){
+  const baseline=parentOf(job,field)?.receipt.fields[field][metric];
+  const value=job.receipt.fields[field][metric];
+  return Number.isFinite(value)&&Number.isFinite(baseline)?value-baseline:null;
+}
 function changeText(x){
   if(x==null)return 'Pending';
   if(x!==0&&Math.abs(x)<0.0001)return x>0?'Gain <0.01 pp':'Loss <0.01 pp';
@@ -75,7 +79,23 @@ async function loadReview(run,job,field){
 }
 function inspect(job,field){loadReview(current.id,job,field);selected={key:job.key,field};$('image-empty').hidden=true;$('image-detail').hidden=false;$('image-title').textContent=`${field} / ${job.method} / ${phaseNames[job.phase]} / search ${job.search}`;
 for(const [id,layer]of [['clean','image'],['prediction','prediction'],['errors','errors']])$(id).src=imageURL(job,field,layer);
-const m=job.receipt.fields[field];$('image-metrics').replaceChildren(...['dice','precision','recall'].map(k=>el('span',`${k[0].toUpperCase()+k.slice(1)} ${pct(m[k])}`)),el('span',`Painted pixels ${m.painted.toLocaleString()}`),el('span',`Dice vs W ${changeText(delta(job,field))}`));document.querySelectorAll('td button').forEach(b=>b.classList.toggle('selected',b.dataset.job===job.key&&b.dataset.field===field));}
+const scores=job.receipt.fields[field];
+const metrics=['dice','precision','recall'].map(metric=>{
+  const cell=el('div',undefined,'field-metric');
+  const change=delta(job,field,metric);
+  cell.append(el('strong',pct(scores[metric])),el('span',metric[0].toUpperCase()+metric.slice(1)));
+  if(change!==null)cell.append(el('small',changeText(change)+' vs W',change<0?'loss':change>0?'gain':''));
+  return cell;
+});
+const reference=el('div',undefined,'field-metric');
+reference.append(el('strong',scores.painted.toLocaleString()),el('span','Painted pixels'));
+$('image-metrics').replaceChildren(...metrics,reference);
+document.querySelectorAll('td button').forEach(button=>{
+  const chosen=button.dataset.job===job.key&&button.dataset.field===field;
+  button.classList.toggle('selected',chosen);
+  button.setAttribute('aria-pressed',chosen);
+});
+}
 function matrix(){if(!current)return;const search=$('search').value,phase=$('phase').value,metric=$('metric').value;const jobs=phase==='maps'?
   [...current.maps.filter(j=>j.search===search),
    ...current.jobs.filter(j=>j.search===search&&j.phase==='inner'&&
@@ -83,7 +103,11 @@ function matrix(){if(!current)return;const search=$('search').value,phase=$('pha
   current.jobs.filter(j=>j.search===search&&j.phase===phase);const fields=(phase==='outer'||phase==='native')?groups[search]:Object.entries(groups).filter(([g])=>g!==search).flatMap(([,v])=>v);const methods=[...new Set(jobs.map(j=>j.method))].sort();const wrap=$('matrix');wrap.replaceChildren();$('sealing').textContent=phase==='outer'&&!current.released?'Outer evidence is sealed until all searches and outer scoring finish.':'Each cell is one held-out image. Different searches fit different training regions.';
 if(!methods.length){wrap.append(el('div','No jobs in this phase yet.','empty'));return}
 const table=el('table'),thead=el('thead'),header=el('tr');header.append(el('th','Method'));fields.forEach(f=>{const th=el('th',f);th.scope='col';header.append(th)});thead.append(header);table.append(thead);const body=el('tbody');let first=null;
-for(const method of methods){const tr=el('tr'),th=el('th',method);th.scope='row';tr.append(th);for(const field of fields){const td=el('td'),job=jobs.find(j=>j.method===method&&j.receipt?.fields[field]);if(job){const value=metric==='delta'?delta(job,field):job.receipt.fields[field][metric];const button=el('button',metric==='delta'?changeText(value):pct(value));button.dataset.job=job.key;button.dataset.field=field;button.style.setProperty('--strength',`${Math.round((value||0)*80)}%`);if(metric==='delta'){button.style.background=value==null?'#f2f7f0':value<0?'#ffe0d4':value>0?'#c2e7d6':'#edf1ed';}button.setAttribute('aria-label',`${field}, ${method}, ${metric} ${metric==='delta'?changeText(value):pct(value)}`);button.onclick=()=>inspect(job,field);button.classList.toggle('selected',selected?.key===job.key&&selected?.field===field);td.append(button);if(!first)first={job,field}}else{td.append(el('span',phase==='outer'&&!current.released?'Sealed':'—','cell-empty'))}tr.append(td)}body.append(tr)}table.append(body);wrap.append(table);if(!selected&&first)inspect(first.job,first.field);}
+for(const method of methods){const tr=el('tr'),th=el('th',method);th.scope='row';tr.append(th);for(const field of fields){const td=el('td'),job=jobs.find(j=>j.method===method&&j.receipt?.fields[field]);if(job){const value=metric==='delta'?delta(job,field):job.receipt.fields[field][metric];const button=el('button',metric==='delta'?changeText(value):pct(value));button.dataset.job=job.key;button.dataset.field=field;button.style.setProperty('--strength',`${Math.round((value||0)*80)}%`);if(metric==='delta'){button.style.background=value==null?'#f2f7f0':value<0?'#ffe0d4':value>0?'#c2e7d6':'#edf1ed';}button.setAttribute('aria-label',`${field}, ${method}, ${metric} ${metric==='delta'?changeText(value):pct(value)}`);button.onclick=()=>{
+    inspect(job,field);
+    $('inspection-heading').focus({preventScroll:true});
+    $('inspection').scrollIntoView();
+  };const chosen=selected?.key===job.key&&selected?.field===field;button.classList.toggle('selected',chosen);button.setAttribute('aria-pressed',chosen);td.append(button);if(!first)first={job,field}}else{td.append(el('span',phase==='outer'&&!current.released?'Sealed':'—','cell-empty'))}tr.append(td)}body.append(tr)}table.append(body);wrap.append(table);if(!selected&&first)inspect(first.job,first.field);}
 function quality(data){
 const wrap=$('quality');wrap.hidden=data.profile!=='native-benchmark';wrap.replaceChildren();if(wrap.hidden)return;
 const methods=data.methods.length?data.methods:['L','W'],table=el('table'),head=el('tr');head.append(el('th','Held-out region'));methods.forEach(m=>head.append(el('th',m)));const thead=el('thead');thead.append(head);table.append(thead);const body=el('tbody'),values={};
@@ -150,7 +174,7 @@ async function refreshAgents(){
   }
 }
 async function refresh(){refreshAgents();try{const id=$('runs').value;if(!id)return;const data=await get('/api/runs/'+encodeURIComponent(id));if($('runs').value!==id)return;render(data);$('connection').textContent='Updated '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'});$('error').hidden=true}catch(e){$('error').hidden=false;$('error').textContent=e.message;$('connection').textContent='Connection interrupted'}}
-async function init(){try{const runs=await get('/api/runs');runs.sort((a,b)=>a.started-b.started);$('runs').replaceChildren(...runs.map(r=>option(r.id,r.id)));if(!runs.length){$('title').textContent='No active run';$('summary').textContent='Archived comparisons are under Research progress.';$('connection').textContent='Connected';setTimeout(init,5000);return}const requested=new URLSearchParams(location.search).get('run');$('runs').value=runs.some(r=>r.id===requested)?requested:runs.at(-1).id;$('runs').onchange=()=>{selected=null;renderKey='';reviewToken++;$('review').hidden=true;$('image-detail').hidden=true;$('image-empty').hidden=false;history.replaceState(null,'','?run='+encodeURIComponent($('runs').value));refresh()};for(const id of ['search','phase','metric'])$(id).onchange=()=>{
+async function init(){try{const runs=await get('/api/runs');runs.sort((a,b)=>a.started-b.started);$('runs').replaceChildren(...runs.map(r=>option(r.id,r.id)));if(!runs.length){$('title').textContent='No active run';$('summary').textContent='Archived comparisons are under Run history.';$('connection').textContent='Connected';setTimeout(init,5000);return}const requested=new URLSearchParams(location.search).get('run');$('runs').value=runs.some(r=>r.id===requested)?requested:runs.at(-1).id;$('runs').onchange=()=>{selected=null;renderKey='';reviewToken++;$('review').hidden=true;$('image-detail').hidden=true;$('image-empty').hidden=false;history.replaceState(null,'','?run='+encodeURIComponent($('runs').value));refresh()};for(const id of ['search','phase','metric'])$(id).onchange=()=>{
   if(id!=='metric'){
     selected=null;
     $('image-detail').hidden=true;

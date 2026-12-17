@@ -15,7 +15,7 @@ const inspect = id => '/monitor?run='+encodeURIComponent(id);
 const mean = values => values.reduce((a,b)=>a+b,0)/values.length;
 const percent = x => x == null ? 'Unavailable' : (100*x).toFixed(2)+'%';
 const clock = timestamp => new Date(timestamp*1000).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'});
-let previousJournal='', entries=[], archive, topics={};
+let previousJournal='', previousActivity='', entries=[], archive, topics={};
 $('overview').hidden=journal;
 $('journal').hidden=!journal;
 document.querySelector('nav a[href="'+location.pathname+'"]').setAttribute('aria-current','page');
@@ -57,26 +57,37 @@ function readJournal(data){
   topics=Object.fromEntries(areas.flatMap(a=>a.threads.map(t=>[t.id,{...t,area:a.id}])));
   if(!journal){
     const headline=create('div');
-    headline.append(create('h3','Overlapping tiles'),
+    headline.append(create('h3','Fixed W+E overlap comparison'),
       create('div',percent(comparison.parent.dice)+' → '+percent(comparison.candidate.dice),'big'),
-      create('strong',changes(comparison.delta.dice)+' Dice   ·   '+changes(comparison.relative,'%')+' relative'));
+      create('strong',changes(comparison.delta.dice)+' Dice · '+changes(comparison.relative,'%')+' relative'));
     const description=create('div');
-    description.append(create('p',comparison.wins+' of '+Object.keys(comparison.regions).length+' regions improved in the fixed comparison.'),
-      create('p','Precision '+changes(comparison.delta.precision)+'   ·   Recall '+changes(comparison.delta.recall)),
-      create('p','Same W+E models, training-only calibration and previously studied fields. The adaptive comparison remains sealed.'),
-      link('See the controls and counterexamples →',topicURL(topics.overlap)));
+    const changesByMetric=create('dl',undefined,'metric-diffs');
+    for(const metric of ['precision','recall']){
+      changesByMetric.append(create('dt',metric==='precision'?'Precision':'Recall'),create('dd',changes(comparison.delta[metric])));
+    }
+    const losses=Object.entries(comparison.regions).filter(([,row])=>row.delta?.dice<0);
+    description.append(changesByMetric,
+      create('p',comparison.wins+' of '+Object.keys(comparison.regions).length+' regions improved'+
+        (losses.length?' · '+losses.map(([id,row])=>id+' '+changes(row.delta.dice)+' Dice').join(' · '):'')),
+      link('Field differences and masks',topicURL(topics.overlap)+'#fields'));
     $('effectOverview').replaceChildren(headline,description);
     $('areaCards').replaceChildren(...areas.map(a=>{
-      const card=link('',topicURL(topics[a.lead]));
-      card.className='card area-card';
-      card.append(create('h3',a.title+' ↗'),create('p',a.question),
-        create('small',a.threads.length+' threads'+(a.included===null?'':' · '+a.included+' abstracts · '+a.proposals+' proposals')));
-      return card;
+      const section=create('section',undefined,'thread-group');
+      const heading=create('h3'), list=create('ul');
+      heading.append(link(a.title,topicURL(topics[a.lead])));
+      for(const thread of a.threads){
+        const row=create('li');
+        row.append(link(thread.title,topicURL(topics[thread.id])),stateLabel(thread.status));
+        list.append(row);
+      }
+      section.append(heading,list);
+      return section;
     }));
     $('updates').replaceChildren(...entries.slice(-3).map(item=>{
       const card=create('article',undefined,'card');
-      card.append(create('h3',item.title),create('small',item.date),create('p',item.blocks[0]),
-                  link('Read the evidence →','/journal#'+item.slug),tags(item));
+      const heading=create('h3');
+      heading.append(link(item.title,'/journal#'+item.slug));
+      card.append(heading,create('small',item.date),tags(item));
       return card;
     }));
   }else{
@@ -225,82 +236,121 @@ function chart(){
   }));
 }
 $('metric').onchange=chart;
-function live(runs){
-  const latest=runs.filter(r=>r.state==='running'||r.operations?.some(x=>x.status==='running')).at(-1)||runs.at(-1);
-  if(!latest){
-    $('live').textContent='No local run ledger is available. Archived results remain below.';
-    return;
-  }
-  $('currentLink').href=inspect(latest.id);
-  const card=create('article',undefined,'liveGrid'),text=create('div'),status=create('div');
-  const done=latest.counts.committed||0, total=Object.values(latest.counts).reduce((a,b)=>a+b,0);
-  const groups=latest.groups.filter(g=>g.done===g.total).length;
-  const development=latest.scope==='development';
-  const confirming=latest.confirmations?.length>0;
-  const confirmed=latest.confirmations?.reduce((count,item)=>count+item.done,0)||0;
-  const finished=latest.state==='complete';
-  const adapting=latest.adaptive?.total>0&&(latest.active.some(k=>k.startsWith('adaptive/'))||
-    latest.adaptive.done<latest.adaptive.total||finished);
-  const heading=adapting?(finished?'Adaptive fits verified':'Testing segmentation changes'):
-    confirming?(finished?'Second training draw verified':'Checking the second training draw'):
-    development?(finished?'First training draw complete':'Testing how well each method transfers'):
-    (finished?'Native predictions complete':'Regenerating native predictions');
-  text.append(create('h3',heading),
-    create('small',latest.id+' · '+(development?'Fitting':'Prediction')+' · '+latest.state),
-    create('p',latest.reason||(development?groups+' of '+latest.groups.length+' searches have all four methods across all four validation regions.':'Restoring saved models and thresholds.')));
-  if(latest.active.length){
-    const [,search,fold,method]=latest.active[0].split('/');
-    text.append(create('small',method+' · Validating '+fold+(development?' · '+search+' sealed':'')));
-  }
-  const row=create('div',undefined,'row'),progress=create('progress');
-  progress.max=total||1;progress.value=done;
-  progress.setAttribute('aria-label','Committed jobs');
-  row.append(create('strong',done+' / '+total),create('small',development?'Development fits':'Prediction jobs'));
-  status.append(row,progress);
-  if(latest.adaptive?.total)status.append(create('p',latest.adaptive.done+' / '+latest.adaptive.total+' adaptive fits'));
-  if(confirming)status.append(create('p',confirmed+' / '+latest.confirmations.reduce((n,c)=>n+c.total,0)+' confirmation fits · '+groups+' complete first-draw searches'));
-  const t=latest.tasks;
-  status.append(create('p',development?t.smoothing+' smoothing comparisons · '+t.sampling+' sampling reports · '+latest.reviews+' review lists':
-    t.repeats+' repeat pairs · '+latest.reviews+' review lists'));
-  if(latest.latest)status.append(create('small','Last commit to ledger at '+clock(latest.latest)));
-  card.append(text,status);
-  const operations=(latest.operations||[]).map(task=>{
-    const panel=create('article',undefined,'liveGrid'),summary=create('div'),meter=create('div');
-    summary.append(create('h3',task.title),
-      create('small',latest.id+' · '+task.status),create('p',task.detail));
-    const bar=create('progress');
-    bar.max=task.total||1;bar.value=task.done;
-    bar.setAttribute('aria-label',task.title);
-    meter.append(create('strong',task.done+' / '+task.total),bar,create('small','Updated '+clock(task.updated)));
-    panel.append(summary,meter);
-    return panel;
-  });
-  $('live').replaceChildren(...operations.filter((_,i)=>latest.operations[i].status==='running'),card);
-  $('analyses').replaceChildren(...operations.filter((_,i)=>latest.operations[i].status!=='running'));
-  $('analysisHeading').hidden=!$('analyses').children.length;
-  $('runs').replaceChildren(...runs.map(r=>{
-    const row=create('div',undefined,'run');
-    row.append(link(r.id+' ↗',inspect(r.id)),create('small',new Date(r.started*1000).toLocaleString()),
-               create('span',r.scope),create('strong',r.operations?.some(task=>task.status==='running')?'Analyzing':
-                 r.scope==='development'&&r.state==='complete'?'Fits verified':r.state));
-    return row;
-  }));
+function stateLabel(state){
+  const key=state.toLowerCase().replaceAll(' ','-');
+  return create('span',state.replace(/^./,c=>c.toUpperCase()),'task-state '+key);
 }
-function commands(history){
-  $('historyBox').hidden=!history.length;
-  const active=history.filter(c=>['running','starting'].includes(c.status));
-  $('historyBox').querySelector('summary').textContent='Workspace commands · '+active.length+' active · '+history.length+' recorded';
-  $('deskHistory').replaceChildren(...history.map(c=>{
-    const row=create('div',undefined,'run');
-    row.append(create('small',new Date(c.started*1000).toLocaleString()),create('strong',c.label),
-      create('small',c.ended?((c.ended-c.started).toFixed(1)+' s'):'—'),create('span',c.status));
+function meter(label,done,total){
+  const row=create('div',undefined,'phase-meter');
+  row.append(create('span',label),create('strong',total?done+' / '+total:'Pending'));
+  if(total){
+    const bar=create('progress');
+    bar.max=total;bar.value=done;bar.setAttribute('aria-label',label);
+    row.append(bar);
+  }
+  return row;
+}
+function renderActivity({runs,trials=[],commands=[]}){
+  const trialStates=trials.map(({id,status,current,stages,reason,updated})=>[id,status,current,stages,reason,updated]);
+  const commandStates=commands.map(({id,status,label})=>[id,status,label]);
+  const signature=JSON.stringify([runs,trialStates,commandStates]);
+  if(signature===previousActivity)return;
+  previousActivity=signature;
+  const active=state=>state==='running'||state==='starting';
+  const liveRuns=runs.filter(r=>r.state==='running'||r.active.length||r.operations?.some(item=>active(item.status)));
+  const liveTrials=trials.filter(t=>active(t.status));
+  const trialIds=new Set(trials.map(t=>t.id));
+  const liveCommands=commands.filter(c=>active(c.status)&&!trialIds.has(c.trial_id));
+  const inspected=liveRuns.at(-1)||runs.at(-1);
+  $('currentLink').href=inspected?inspect(inspected.id):'/monitor';
+  const leased=runs.reduce((sum,run)=>sum+run.active.length,0);
+  const state=liveRuns.length||liveTrials.length||liveCommands.length?'Work in progress':'No active jobs reported';
+  const summary=state+' · '+liveTrials.length+' running trials · '+leased+' leased run jobs · '+liveCommands.length+' other workspace commands';
+  if($('activitySummary').textContent!==summary)$('activitySummary').textContent=summary;
+  const rows=[];
+  const priority={running:0,starting:0,blocked:1,failed:1};
+  const ordered=trials.filter(t=>t.status!=='complete')
+    .sort((a,b)=>(priority[a.status]??2)-(priority[b.status]??2)||b.updated-a.updated);
+  for(const trial of ordered){
+    const topic=topics[trial.id], heading=create('h3');
+    const name=topic?.title||trial.id.replaceAll('-',' ');
+    heading.append(topic?link(name,topicURL(topic)):name);
+    const summary=create('div'), progress=create('div',undefined,'task-meters');
+    summary.append(heading,stateLabel(trial.status));
+    if(trial.current){
+      const {phase,fold,method}=trial.current;
+      summary.append(create('p',[phase,fold,method].filter(Boolean).join(' · ')));
+    }
+    if(trial.reason)summary.append(create('p',trial.reason));
+    const stages=trial.stages||[];
+    const current=stages.find(step=>step.phase===trial.current?.phase)||stages.at(-1);
+    if(current){
+      progress.append(meter(current.phase,current.done,current.total));
+      if(current.blocked)progress.append(create('small',current.blocked+' blocked in '+current.phase));
+    }
+    const otherStages=stages.filter(step=>step!==current);
+    if(otherStages.length)progress.append(create('small',otherStages.map(step=>step.phase+' '+step.done+'/'+step.total+
+      (step.blocked?' ('+step.blocked+' blocked)':'')).join(' · ')));
+    const row=create('article',undefined,'activity-row');
+    row.append(summary,progress);
+    rows.push(row);
+  }
+  for(const run of liveRuns){
+    const row=create('article',undefined,'activity-row'), summary=create('div'), progress=create('div',undefined,'task-meters');
+    const heading=create('h3');
+    heading.append(link(run.id,inspect(run.id)));
+    summary.append(heading,stateLabel(run.state==='complete'?'Analyzing':run.state));
+    if(run.active.length)summary.append(create('p',run.active.length+' leased jobs'));
+    const total=Object.values(run.counts).reduce((sum,count)=>sum+count,0);
+    progress.append(meter('Committed jobs',run.counts.committed||0,total));
+    for(const task of (run.operations||[]).filter(item=>active(item.status))){
+      progress.append(meter(task.title,task.done,task.total));
+    }
+    row.append(summary,progress);
+    rows.push(row);
+  }
+  for(const command of liveCommands){
+    const row=create('article',undefined,'activity-row');
+    row.append(create('h3',command.label),stateLabel(command.status));
+    rows.push(row);
+  }
+  $('live').replaceChildren(...rows);
+  $('live').hidden=!rows.length;
+  const outcomes=trials.filter(t=>t.status==='complete'&&topics[t.id]).sort((a,b)=>b.updated-a.updated);
+  $('trialOutcomes').hidden=!outcomes.length;
+  $('trialOutcomes').replaceChildren(...outcomes.map(trial=>{
+    const topic=topics[trial.id], row=create('div',undefined,'run');
+    row.append(link(topic.title+' · Measured outcomes',topicURL(topic)),stateLabel(topic.status));
     return row;
   }));
-  for(const c of active){
-    const card=create('article',undefined,'liveGrid');
-    card.append(create('h3',c.label),create('p',c.status+' · started '+clock(c.started)));
-    $('live').prepend(card);
-  }
+  $('runs').replaceChildren(...runs.map(run=>{
+    const row=create('div',undefined,'run');
+    row.append(link(run.id,inspect(run.id)),create('span',run.scope.replaceAll('-',' ')),
+      create('small',(run.counts.committed||0)+' committed jobs'),stateLabel(
+        run.state==='complete'&&run.scope==='development'?'Development fits complete':run.state));
+    return row;
+  }));
+  if(!runs.length)$('runs').textContent='No local run ledgers available.';
+  const finishedAnalyses=[
+    ...trials.filter(t=>t.status==='complete').map(t=>({...t,title:topics[t.id]?.title||t.id.replaceAll('-',' '),topic:topics[t.id]})),
+    ...runs.flatMap(run=>(run.operations||[]).filter(item=>!active(item.status)).map(item=>({...item,run:run.id})))
+  ].sort((a,b)=>b.updated-a.updated);
+  $('analysisHistory').hidden=!finishedAnalyses.length;
+  $('analyses').replaceChildren(...finishedAnalyses.map(item=>{
+    const row=create('div',undefined,'run');
+    row.append(item.topic?link(item.title,topicURL(item.topic)):create('span',item.title));
+    if(item.run)row.append(link(item.run,inspect(item.run)));
+    row.append(stateLabel(item.status));
+    if(item.status==='blocked'||item.status==='failed')row.append(create('small',item.detail));
+    return row;
+  }));
+  $('historyBox').hidden=!commands.length;
+  $('historyBox').querySelector('summary').textContent='Workspace commands · '+commands.length+' recorded';
+  $('deskHistory').replaceChildren(...[...commands].reverse().map(command=>{
+    const row=create('div',undefined,'run');
+    row.append(create('strong',command.label),create('small',new Date(command.started*1000).toLocaleString()),stateLabel(command.status));
+    return row;
+  }));
 }
 async function refresh(){
   try{
@@ -309,12 +359,7 @@ async function refresh(){
     const data=await response.json();
     if(data.entries)readJournal(data);
     if(!journal){
-      live(data.runs);
-      commands(data.commands||[]);
-      if(data.figure&&$('micrograph').hidden){
-        $('micrograph').hidden=false;
-        $('micrograph').querySelector('img').src='/figure.jpg';
-      }
+      renderActivity(data);
       archive=data.archives.at(-1);
       chart();
     }
