@@ -4,7 +4,7 @@ import subprocess
 import sys
 
 from . import (continuation_cycle, desk, five_policy, implementation_cycle, loss_cycle, matrix_cycle,
-               prompt_cycle, reference_cycle, repeat_trial, score_review, transfer_cycle)
+               prompt_cycle, reference_cycle, refinement_cycle, repeat_trial, score_review, transfer_cycle)
 from .cycle import pin
 from .data import ROOT
 from .trial_control import PUBLIC, digest, read, slug
@@ -101,7 +101,7 @@ def publish(cycle):
     """Only the controller writes generated pages. A failed export does not invalidate a fit."""
     state = cycle.state
     allowed = ('decisions','successors','five','matrix','transfer','continuations','references',
-               'implementation','prompting','proposals','errors','trials')
+               'implementation','prompting','refinements','proposals','errors','trials')
     public = {k:state[k] for k in allowed if k in state}
     released = {f.parent.name:f.stat().st_mtime_ns for f in PUBLIC.glob('*/results.json')}
     version = digest(dict(study=public,results=released))
@@ -125,7 +125,7 @@ def dispatch(cycle,running):
     state = cycle.state
     targets = {**transfer_cycle.pending(cycle),**matrix_cycle.pending(cycle),
                **five_policy.pending(cycle),**state['trials'],**continuation_cycle.pending(cycle),
-               **loss_cycle.pending(cycle),**prompt_cycle.pending(cycle)}
+               **loss_cycle.pending(cycle),**prompt_cycle.pending(cycle),**refinement_cycle.pending(cycle)}
     for name,expected in targets.items():
         if (name in state['errors'] or name in running or (PUBLIC/name/'results.json').exists()
                 or name in state['decisions']):
@@ -176,6 +176,7 @@ def advance(cycle):
         implementation_cycle.advance(cycle,room)
         loss_cycle.advance(cycle)
         prompt_cycle.advance(cycle)
+        refinement_cycle.advance(cycle)
         publish(cycle)
         if (cycle.local/'pause').exists():
             continue
@@ -202,11 +203,13 @@ def advance(cycle):
         pending += sorted(set(loss_cycle.pending(cycle))-state['errors'].keys())
         pending += loss_cycle.waiting_decode(cycle)
         pending += sorted(set(prompt_cycle.pending(cycle))-state['errors'].keys())
+        pending += sorted(set(refinement_cycle.pending(cycle))-state['errors'].keys())
         if not pending:
             blocked = {**state['errors'],**state.get('five',{}).get('errors',{}),
                        **state.get('matrix',{}).get('errors',{}),**state.get('transfer',{}).get('errors',{}),
                        **state.get('continuations',{}).get('errors',{}),**state.get('references',{}).get('errors',{}),
-                       **state.get('implementation',{}).get('errors',{}),**state.get('prompting',{}).get('errors',{})}
+                       **state.get('implementation',{}).get('errors',{}),**state.get('prompting',{}).get('errors',{}),
+                       **state.get('refinements',{}).get('errors',{})}
             cycle.status('blocked' if blocked else 'complete',errors=blocked,used=cycle.used)
             return
         if pending!=idle:

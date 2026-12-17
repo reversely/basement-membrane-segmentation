@@ -11,6 +11,37 @@ from nomad_harness.data import MARKED, ROOT, study_field
 from nomad_harness.trial_control import PRIVATE, PUBLIC, read
 
 
+def test_pair_authorization_and_fit_reservations_are_traceable():
+    from nomad_harness import refinement_cycle
+    from nomad_harness.research_map import research
+    from nomad_harness.trial_control import digest
+    data = research()
+    topics = {t['id']:t for a in data['areas'] for t in a['threads']}
+    for cycle in data['cycles']:
+        total = 0
+        for h in cycle['refinements']:
+            q = h['screening']['question']
+            if 'jobs' not in h:
+                assert not q['eligible'] or 'assignment' not in h or h['assignment']['decision']['decision']=='defer'
+                continue
+            assert q['eligible']
+            jobs = h['jobs']
+            assert len(jobs['jobs'])==len(q['draws'])==2 and h['assignment']['decision']['decision']=='execute'
+            assert jobs['assignment']==digest(h['assignment'])
+            total += q['fits']
+            for t,draw in zip(jobs['order'],q['draws'],strict=True):
+                r = read(PUBLIC/t/'registration.json')
+                assert jobs['jobs'][t]==digest(r)
+                assert r['outcome']==draw['outcome'] and r['design']['seed_offset']==draw['draw']
+                assert set(r['inputs'])==set(draw['changes']['parent']['regions'])
+                assert topics[t]['entries'] and topics[t]['proposals']
+            if 'decision' in h:
+                releases = refinement_cycle.released(jobs)
+                assert h['decision']['eligible']==all(r['results']['mask_gain'] for r in releases.values())
+        if total:
+            assert total<=policy.rules(PLANS/cycle['id'])[0]['max_fits']
+
+
 def screens():
     for p in sorted(PLANS.glob('*/refinements.json')):
         for v in sorted((p.parent/'reviews').glob('*.json')):

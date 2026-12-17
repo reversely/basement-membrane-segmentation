@@ -1,0 +1,317 @@
+{
+  "design": {
+    "operator": "refinement",
+    "proposal": "contour-nonlinear-head-repeat",
+    "source_trial": "nonlinear-head-repeat",
+    "reviewed": "nonlinear-head-repeat",
+    "cycle": "model-investigations",
+    "area": "classifier",
+    "search": "T28",
+    "seed_offset": 10000,
+    "study": "inner01",
+    "parent": "W+E",
+    "recipe": {
+      "operator": "contour",
+      "regional_control": "identity",
+      "field_control": "identity",
+      "anchor": "identity",
+      "primary": "contour-tanh",
+      "parent": "original-tanh",
+      "control": "global-tanh",
+      "arms": [
+        "original-identity",
+        "original-tanh",
+        "global-identity",
+        "global-tanh",
+        "contour-identity",
+        "contour-tanh",
+        "shuffled-identity",
+        "shuffled-tanh"
+      ],
+      "required": [
+        "original-tanh",
+        "global-tanh",
+        "shuffled-tanh",
+        "contour-identity"
+      ],
+      "new_fits_per_fold": 0,
+      "geometry": "inner 8-connected contour with disk dilation of one encoder patch pitch in native pixels",
+      "steps_per_logit": 32,
+      "span_logits": 4
+    },
+    "arms": [
+      "original-identity",
+      "original-tanh",
+      "global-identity",
+      "global-tanh",
+      "contour-identity",
+      "contour-tanh",
+      "shuffled-identity",
+      "shuffled-tanh"
+    ],
+    "primary": "contour-tanh",
+    "control": "global-tanh",
+    "region": "T40",
+    "fields": [
+      "T46",
+      "T44"
+    ],
+    "assignment": "80e886102920039ee22b8640d409a328c5e880a8d8840b14f604b20a6a843fa5",
+    "limits": {
+      "max_cpu_hours": 16,
+      "max_seconds": 14400,
+      "max_gb": 18,
+      "max_attempts": 2,
+      "max_fits": 0
+    }
+  },
+  "sources": {
+    "refinement_design.py": "e79a4b410912eac16f9719871d789d913c9f98e799149bcb0fd1732358d2ffaa",
+    "score_review.py": "e7ef120c69b2c92873a57f7bb7b01cb758260a3284b6662422a13730924e42a7",
+    "trial_measure.py": "92423e3f4f2960c336740b8f015ee3e9b11e55f1a2bb6a4a4034cff45f641436",
+    "grid_evaluation.py": "e52ba2b95f530c1ad0a8fc580881d1336c8cda11f5ad72a6236e45e36cb383b2",
+    "map_evidence.py": "1c82f00d8ac09955e850fa279094e4bca6c16e9cd6a5fea23bd77cc42b77120f",
+    "matrix_trial.py": "9883fbe2c2aaa793fde3f4c6806273dedbe17c40064bd654bc1dc529202e3b7f",
+    "contour_decisions.py": "cbb68c5bc477b7af6637689191db02c1db5b0be58caa187890f148993966d482",
+    "head_models.py": "1268cdfccb8a92c7df47158bf2f7eb33363acb848bb706093a906be9a74c307d",
+    "head_trial.py": "9954876a9a0aa848527c15ccd34ba58ce566b20683e277345ee724667f0e5a5f",
+    "metrics.py": "a75e10f447c83a379b88b7ecf8fe2d887efd5e3e1e77b012221d376aaf486553",
+    "proposals.py": "bee6f6e7bf8f3db4338486eab3ff79d4457cc48c1e4a657e83600192c3328ff1",
+    "refinement_trial.py": "eb403750a102f5f85bf2bcad0c50453467f9796a2b2a92387cf913e200cce080"
+  },
+  "protocol": "acbe2c7f7476f7ac1bff4c6cfdaec8c5b25aad95dd6e7a1d06a3b0da017b554e",
+  "controller": "e1f7905487c7a60373ddd962699d7fd8b2f3544084339c8ebca26a1650f24148",
+  "parent": "63a02c697202f1088bdc91c25900aa8be2a180bf1f23d62e1f0e2d6c237ae1bb",
+  "outcome": "f3ffbb779ab69f6fcb54cd39a749776cc6729fbbaea5175839694b607a6e5ec5",
+  "inputs": {
+    "T01": {
+      "receipt": {
+        "coordinate_digest": "e8d12df23605e1043bde7606498b07de63eaebc7a3aa66cc8530b300ddd80c1c",
+        "cpu_seconds": 32.4375,
+        "feature_cache_hashes": {
+          "T05": "ab02c09b38eb194237a6748e70ef083780196406610b053e1b8521a3f5ed4f44",
+          "T11": "bb01f5ecf32c022d5a9ecdb946902d042c1ab371befa5a7c3f6ccc71afe5a809",
+          "T17": "264b68ad58c8a901bd23685040dc098a7295bee8b1475ac79e1804fecfeb39c2",
+          "T26": "d451ef053b0a854a251dac8a6c29d9356df88ff49b720a26b1fdf9a6070f294c",
+          "T38": "ff951893be73812e4b71501b0ea8b0e2865ba1b2396bddb41f20c98926552ff5",
+          "T39": "21ca029ece984470ff3325409eee13514256c639b3a5984efa839928488f4f17",
+          "T44": "88f02a26fb36c73d520adb34ad19186e645ded965978248f06ebfcc8cf1913ca",
+          "T46": "074c9ea70b5bed4547bc47d77e82cf2d1aee2a4d43ae7714b8b39e527b349f7d"
+        },
+        "fields": {
+          "T05": {
+            "dice": 0.16698663199955657,
+            "intersection": 16570,
+            "painted": 61658,
+            "precision": 0.1211248455786142,
+            "predicted": 136801,
+            "recall": 0.26874047163385123
+          },
+          "T11": {
+            "dice": 0.40088474563562976,
+            "intersection": 32080,
+            "painted": 63571,
+            "precision": 0.3325213785954911,
+            "predicted": 96475,
+            "recall": 0.5046326155007786
+          },
+          "T17": {
+            "dice": 0.2415350186050823,
+            "intersection": 9120,
+            "painted": 45318,
+            "precision": 0.30199675485943245,
+            "predicted": 30199,
+            "recall": 0.20124453859393618
+          }
+        },
+        "fitted_state_hash": "f250c2c41e554d76e41f26aa86e0cb5090511f566e49feddebe2a09aa734d0cb",
+        "fold": "T01",
+        "iterations": 116,
+        "method": "W+E",
+        "receipt_digest": "72ee983f7e38e38945421542c85788c61758dc6381dafb2879df33a18fbe99a8",
+        "runtime_digest": "7f5987aa53e4459218b63528412862c759d1586b4ff8ae6ce63a10dcb9adde7c",
+        "seconds": 22.369608499924652,
+        "seed_offset": 10000,
+        "threshold": 2.9807701110839844,
+        "train_fields": [
+          "T26",
+          "T38",
+          "T39",
+          "T44",
+          "T46"
+        ],
+        "validation_fields": [
+          "T05",
+          "T11",
+          "T17"
+        ],
+        "wall_seconds": 20.709337300038897
+      },
+      "archive": "1a0e623a99b4db8cd2fa7167f5fb25b74aca63c53c0fb73eee724effcca7d4dc"
+    },
+    "T24": {
+      "receipt": {
+        "coordinate_digest": "3c7436d271c1f3feda3dd2dd5b512b0014973347b8b6ddd9f64150451d529f2d",
+        "cpu_seconds": 39.5625,
+        "feature_cache_hashes": {
+          "T05": "ab02c09b38eb194237a6748e70ef083780196406610b053e1b8521a3f5ed4f44",
+          "T11": "bb01f5ecf32c022d5a9ecdb946902d042c1ab371befa5a7c3f6ccc71afe5a809",
+          "T17": "264b68ad58c8a901bd23685040dc098a7295bee8b1475ac79e1804fecfeb39c2",
+          "T26": "d451ef053b0a854a251dac8a6c29d9356df88ff49b720a26b1fdf9a6070f294c",
+          "T38": "ff951893be73812e4b71501b0ea8b0e2865ba1b2396bddb41f20c98926552ff5",
+          "T39": "21ca029ece984470ff3325409eee13514256c639b3a5984efa839928488f4f17",
+          "T44": "88f02a26fb36c73d520adb34ad19186e645ded965978248f06ebfcc8cf1913ca",
+          "T46": "074c9ea70b5bed4547bc47d77e82cf2d1aee2a4d43ae7714b8b39e527b349f7d"
+        },
+        "fields": {
+          "T26": {
+            "dice": 0.5382048955382436,
+            "intersection": 97273,
+            "painted": 136871,
+            "precision": 0.43309246174326915,
+            "predicted": 224601,
+            "recall": 0.7106910886893498
+          }
+        },
+        "fitted_state_hash": "13e0314d26814a6d5209df5dbba42201cdb3ef9350084a33a20fd5321edebf93",
+        "fold": "T24",
+        "iterations": 134,
+        "method": "W+E",
+        "receipt_digest": "13ec08a09f63c12cd96390903206f6f67fd28181b926ae0e2cdb0a80c8a072da",
+        "runtime_digest": "7f5987aa53e4459218b63528412862c759d1586b4ff8ae6ce63a10dcb9adde7c",
+        "seconds": 23.63084210001398,
+        "seed_offset": 10000,
+        "threshold": 2.9253244400024414,
+        "train_fields": [
+          "T05",
+          "T11",
+          "T17",
+          "T38",
+          "T39",
+          "T44",
+          "T46"
+        ],
+        "validation_fields": [
+          "T26"
+        ],
+        "wall_seconds": 22.331778899999335
+      },
+      "archive": "c08a44a44edd90b009c13e2530420a98e3b89850e97aa315bbd3f660b944e3e2"
+    },
+    "T32": {
+      "receipt": {
+        "coordinate_digest": "57ace20a3244568e09fd70762b6040352ea56dc86d2c8015cffc966eadf424a9",
+        "cpu_seconds": 36.21875,
+        "feature_cache_hashes": {
+          "T05": "ab02c09b38eb194237a6748e70ef083780196406610b053e1b8521a3f5ed4f44",
+          "T11": "bb01f5ecf32c022d5a9ecdb946902d042c1ab371befa5a7c3f6ccc71afe5a809",
+          "T17": "264b68ad58c8a901bd23685040dc098a7295bee8b1475ac79e1804fecfeb39c2",
+          "T26": "d451ef053b0a854a251dac8a6c29d9356df88ff49b720a26b1fdf9a6070f294c",
+          "T38": "ff951893be73812e4b71501b0ea8b0e2865ba1b2396bddb41f20c98926552ff5",
+          "T39": "21ca029ece984470ff3325409eee13514256c639b3a5984efa839928488f4f17",
+          "T44": "88f02a26fb36c73d520adb34ad19186e645ded965978248f06ebfcc8cf1913ca",
+          "T46": "074c9ea70b5bed4547bc47d77e82cf2d1aee2a4d43ae7714b8b39e527b349f7d"
+        },
+        "fields": {
+          "T38": {
+            "dice": 0.2934025051310239,
+            "intersection": 27090,
+            "painted": 36682,
+            "precision": 0.1830665161948655,
+            "predicted": 147979,
+            "recall": 0.738509350635189
+          },
+          "T39": {
+            "dice": 0.2569727792868289,
+            "intersection": 22232,
+            "painted": 55943,
+            "precision": 0.18987590424214473,
+            "predicted": 117087,
+            "recall": 0.39740450100995656
+          }
+        },
+        "fitted_state_hash": "51e55fca9b19fb49649e8e0ee64233ae655bd6c138d04822be9d7c5fd566f8c1",
+        "fold": "T32",
+        "iterations": 120,
+        "method": "W+E",
+        "receipt_digest": "7fefd0b3c9daeaa8beaf306ac53ba320302145f42dd494276c836a5afbc4a1be",
+        "runtime_digest": "7f5987aa53e4459218b63528412862c759d1586b4ff8ae6ce63a10dcb9adde7c",
+        "seconds": 23.160179700003937,
+        "seed_offset": 10000,
+        "threshold": 2.8054847717285156,
+        "train_fields": [
+          "T05",
+          "T11",
+          "T17",
+          "T26",
+          "T44",
+          "T46"
+        ],
+        "validation_fields": [
+          "T38",
+          "T39"
+        ],
+        "wall_seconds": 21.71239489992149
+      },
+      "archive": "aa1f2f40fb7c8a6b3a8114daad27b476b4e11aeee7701a0c0357041329618d2b"
+    },
+    "T40": {
+      "receipt": {
+        "coordinate_digest": "3f9095e0f04eaacf25df2f9e1487402e8b2e1eb1891b59cec38268cf3d92ba38",
+        "cpu_seconds": 34.0625,
+        "feature_cache_hashes": {
+          "T05": "ab02c09b38eb194237a6748e70ef083780196406610b053e1b8521a3f5ed4f44",
+          "T11": "bb01f5ecf32c022d5a9ecdb946902d042c1ab371befa5a7c3f6ccc71afe5a809",
+          "T17": "264b68ad58c8a901bd23685040dc098a7295bee8b1475ac79e1804fecfeb39c2",
+          "T26": "d451ef053b0a854a251dac8a6c29d9356df88ff49b720a26b1fdf9a6070f294c",
+          "T38": "ff951893be73812e4b71501b0ea8b0e2865ba1b2396bddb41f20c98926552ff5",
+          "T39": "21ca029ece984470ff3325409eee13514256c639b3a5984efa839928488f4f17",
+          "T44": "88f02a26fb36c73d520adb34ad19186e645ded965978248f06ebfcc8cf1913ca",
+          "T46": "074c9ea70b5bed4547bc47d77e82cf2d1aee2a4d43ae7714b8b39e527b349f7d"
+        },
+        "fields": {
+          "T44": {
+            "dice": 0.416811824699586,
+            "intersection": 66043,
+            "painted": 174224,
+            "precision": 0.46290091959179097,
+            "predicted": 142672,
+            "recall": 0.3790694737808798
+          },
+          "T46": {
+            "dice": 0.3804519821761444,
+            "intersection": 40513,
+            "painted": 103547,
+            "precision": 0.3702319375651125,
+            "predicted": 109426,
+            "recall": 0.3912522815726192
+          }
+        },
+        "fitted_state_hash": "ea0bb31fb070471dba0029a8895fd34082a31a515eede0fcce04d4b558251d95",
+        "fold": "T40",
+        "iterations": 112,
+        "method": "W+E",
+        "receipt_digest": "50242d7604d9a209f2815fe4cb54941e169919cace882998f21386d1d529f18f",
+        "runtime_digest": "7f5987aa53e4459218b63528412862c759d1586b4ff8ae6ce63a10dcb9adde7c",
+        "seconds": 23.410903599928133,
+        "seed_offset": 10000,
+        "threshold": 3.094083786010742,
+        "train_fields": [
+          "T05",
+          "T11",
+          "T17",
+          "T26",
+          "T38",
+          "T39"
+        ],
+        "validation_fields": [
+          "T44",
+          "T46"
+        ],
+        "wall_seconds": 21.978891099919565
+      },
+      "archive": "92de48f88346674ff2f57a3a6ca9299b0607f34d72a80bb6537dc9cd819557ab"
+    }
+  },
+  "encoder": "af2348d52df19383212be389fcd00605a898d947914f6f134fc67948102d35e2"
+}

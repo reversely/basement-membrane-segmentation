@@ -1,0 +1,12 @@
+{
+  "jobs": {
+    "fusion-encoder-depth": "d3aff0d1e8098e56d6745e811631a1257a3183435f03322319c0affc07b06373",
+    "fusion-encoder-depth-repeat": "33d2e3e0c5c8954ef37d31166c28df2dd4b35af988582ae78c7801c7461d0c30"
+  },
+  "order": [
+    "fusion-encoder-depth",
+    "fusion-encoder-depth-repeat"
+  ],
+  "assignment": "e84c872c0fe41f89090a7849e8d50e5ccb4716b71b1d759cae2b285eb3dc4cd7",
+  "created": "2026-12-17T07:31:55.046120+00:00"
+}

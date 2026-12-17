@@ -53,11 +53,24 @@ def test_scored_decisions_bind_the_released_comparison(path):
 
 
 def test_repeats_keep_the_same_regions_and_change_every_training_draw():
-    for path in PUBLIC.glob('*-repeat/registration.json'):
+    pairs = []
+    for path in PUBLIC.glob('*/registration.json'):
         plan = read(path)
         design = plan['design']
-        parent = read(PUBLIC/design['repeat_of']/'registration.json')
-        assert plan['parent_registration']==digest(parent)
+        if 'repeat_of' in design:
+            parent = read(PUBLIC/design['repeat_of']/'registration.json')
+            assert plan['parent_registration']==digest(parent)
+            pairs.append((parent,plan))
+    for path in PLANS.glob('*/refinements/*/jobs.json'):
+        a,b = read(path)['order']
+        parent,plan = [read(PUBLIC/n/'registration.json') for n in (a,b)]
+        assert parent['design']['assignment']==plan['design']['assignment']
+        assert parent['design']['recipe']==plan['design']['recipe']
+        pairs.append((parent,plan))
+    assert pairs
+    for parent,plan in pairs:
+        design = plan['design']
+        assert set(plan['inputs'])==set(parent['inputs'])
         assert design['arms']==parent['design']['arms']
         assert design['limits']==parent['design']['limits']
         assert design['seed_offset']!=parent['design']['seed_offset']

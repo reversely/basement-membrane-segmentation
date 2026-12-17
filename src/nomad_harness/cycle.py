@@ -244,7 +244,7 @@ def run(name,action):
                 for scope in (cycle.state,cycle.state.get('five',{}),cycle.state.get('matrix',{}),
                               cycle.state.get('transfer',{}),cycle.state.get('continuations',{}),
                               cycle.state.get('references',{}),cycle.state.get('implementation',{}),
-                              cycle.state.get('prompting',{})):
+                              cycle.state.get('prompting',{}),cycle.state.get('refinements',{})):
                     for task in list(scope.get('errors',{})):
                         if cycle.state['dispatches'].get(task,0)>=cycle.limits['dispatch_attempts']:
                             continue

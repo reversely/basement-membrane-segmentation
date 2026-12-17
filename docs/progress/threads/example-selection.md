@@ -89,6 +89,12 @@ Across five equally weighted regions, overlap-hard slightly reduced Dice versus 
 
 Hard changed Dice by +0.365 pp against the parent (+0.99% relative) and +1.083 pp against permuted. Precision changed by +0.306 pp against the parent and +1.054 pp against permuted.
 
+### Two training draws · example-selection-repeat
+
+2026-12-17 · 07:31 UTC · Deferred · [Full entry](../cycles/journal.md#model-investigations-paired-example-selection-repeat-screen)
+
+The screened prior requires a blinded, independent audit of unmarked training locations with positive, negative and unresolved judgments. No such adjudications are available.
+
 ## Related questions
 
 - [Recover long missed stretches](course-weighting.md)

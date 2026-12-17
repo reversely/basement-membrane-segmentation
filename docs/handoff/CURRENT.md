@@ -19,6 +19,18 @@ draws. The second draw gained 0.365 points over its parent and 1.083 over
 permutation. The region set, training cohorts and grid differ between
 development and fixed studies.
 
+**Why T40 is being investigated** · Both independent training draws
+lost Dice and recall in this region against the prespecified comparison.
+The [classifier investigator](../progress/cycles/model-investigations/refinements/nonlinear-head-repeat/assignment.json)
+identified T44 and T46. Its [boundary test](../progress/threads/contour-nonlinear-head.md)
+uses the fitted heads, a global cutoff and an area-matched shuffled
+band. The [encoder investigator](../progress/cycles/model-investigations/refinements/encoder-depth-repeat/assignment.json)
+identified T44 and requested [contrast-weighted fusion](../progress/threads/fusion-encoder-depth.md).
+The controller registered 32 new classifier fits for the fusion arms.
+Both methods use the original fields and [two-draw rule](../progress/cycles/model-investigations/refinements.md).
+They have no measured effects yet. The example-selection proposal requires
+independent adjudications of unmarked training locations and is deferred.
+
 Three positive fixed studies had recurring losses. The controller assigned
 three area reviews and two Valency searches per review. The resulting
 [precision](../progress/threads/match-five-course-weighting.md) and

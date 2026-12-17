@@ -35,9 +35,9 @@ Test a fixed equal-weight average of separately normalized, spatially aligned fr
 
 [Screened literature and proposals](../literature/representation/README.md) · [Screening decisions](../literature/representation/screening.json)
 
-**Future protocol** · [Development proposal · encoder-depth-repeat](../literature/agenda.md#method-encoder-depth-repeat)
+**Registered** · [Development proposal · encoder-depth-repeat](../literature/agenda.md#method-encoder-depth-repeat)
 
-Reuse existing marked references exclusively. Treat unmarked tissue as unknown. Make no inference about unmarked false positives or generalization to new images.
+Both unrounded releases satisfy admission. Block 6 improves equal-region Dice over block 12 by 2.4464 and 2.0080 percentage points and over block 9 by 3.8648 and 3.1390 points. T40 alone loses both Dice and recall against block 12 twice, with recall deficits of 17.2223 and 21.0021 points. T44 loses Dice against block 9 by 1.9279 and 7.4176 points. T40 and T44 correspond to blinded region 4 and image 7. Report T46 alongside T44. The frozen contrast-percentile gate, separate normalization, native-width fusion, unchanged linear estimator, matched pixels and six arms implement the proposal. Existing drawings and frozen representations suffice for 32 new fits across four folds and two draws, excluding T28. The screened studies motivate this experiment without establishing lung TEM complementarity.
 
 ## Worklog
 
@@ -65,7 +65,27 @@ Block 6 replicated the joint prediction on a new training-pixel draw from the sa
 
 SAFViT reports that spatially selective fusion improves nucleus segmentation, with gains concentrated in a minority class. The EM study supports frozen-backbone segmentation within individual domains while exposing substantial domain mismatch. Together these motivate testing whether selective fusion can recover locally missed membrane without sacrificing block 6's broader advantage.
 
+### Two training draws · encoder-depth-repeat
+
+2026-12-17 · 07:31 UTC · Eligibility · [Full entry](../cycles/journal.md#model-investigations-paired-encoder-depth-repeat-screen)
+
+Both draws improved mean Dice and reproduced the same regional loss.
+
+### Proposal fit · execute · encoder-depth-repeat
+
+2026-12-17 · 07:31 UTC · Investigator · [Full entry](../cycles/journal.md#model-investigations-paired-encoder-depth-repeat-assigned)
+
+Both unrounded releases satisfy admission. Block 6 improves equal-region Dice over block 12 by 2.4464 and 2.0080 percentage points and over block 9 by 3.8648 and 3.1390 points. T40 alone loses both Dice and recall against block 12 twice, with recall deficits of 17.2223 and 21.0021 points. T44 loses Dice against block 9 by 1.9279 and 7.4176 points. T40 and T44 correspond to blinded region 4 and image 7. Report T46 alongside T44. The frozen contrast-percentile gate, separate normalization, native-width fusion, unchanged linear estimator, matched pixels and six arms implement the proposal. Existing drawings and frozen representations suffice for 32 new fits across four folds and two draws, excluding T28. The screened studies motivate this experiment without establishing lung TEM complementarity.
+
+### Local contrast fusion · both draws
+
+2026-12-17 · 07:31 UTC · Controlled comparison · [Full entry](../cycles/journal.md#model-investigations-paired-encoder-depth-repeat-registered)
+
+Test a parameter-free spatial gate distinct from uniform averaging. Separately normalize and align frozen blocks 6 and 12. Compute each block's local feature contrast as the Euclidean distance between its feature vector and the mean of its eight neighboring vectors. Convert contrasts to percentiles using training-pixel distributions. Weight block 12 by its percentile divided by the sum of both percentiles, using equal weights when both vanish. Fuse at native width and train the unchanged linear head. Freeze the rule before evaluation.
+
 ## Related questions
 
 - [Which transformer block follows the drawing?](encoder-depth.md)
 - [Controlled combinations](interactions.md)
+- [Local contrast fusion · offset 0](fusion-encoder-depth.md)
+- [Local contrast fusion · offset 10000](fusion-encoder-depth-repeat.md)

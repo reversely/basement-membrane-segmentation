@@ -35,9 +35,9 @@ Freeze both fitted heads and compare their existing calibration with a cross-fit
 
 [Screened literature and proposals](../literature/classifier/README.md) · [Screening decisions](../literature/classifier/screening.json)
 
-**Future protocol** · [Development proposal · nonlinear-head-repeat](../literature/agenda.md#method-nonlinear-head-repeat)
+**Registered** · [Development proposal · nonlinear-head-repeat](../literature/agenda.md#method-nonlinear-head-repeat)
 
-Use only existing annotation-aware scoring domains. Exclude evaluated-region annotations from threshold selection. Leave unmarked tissue unknown throughout. Region exclusion applies to calibration and does not establish independent model-training validation.
+Both unrounded releases qualify. Mean Dice gains against parent and identity respectively were +3.200504 and +0.487904 percentage points on draw 0, and +2.320383 and +0.979217 on draw 10000. Against identity, precision increased and recall decreased on both draws. Region 4 maps to T40, the sole recurring joint Dice and recall loss. Its Dice deficits were 3.865335 and 2.850854 points, with recall deficits of 7.149723 and 4.543666 points. Both T44 (image 7) and T46 (image 8) repeatedly lost Dice, with T46 having the larger mean deficit. Report both separately. The frozen heads, existing drawings and coordinate draws support the proposed experiment without new fits. The 14-pixel predicted-contour dilation, prespecified grid, tie-breaking, identity recall target and training-only threshold selection implement the screened question exactly. The included literature motivates the test without establishing efficacy in lung TEM.
 
 ## Worklog
 
@@ -65,7 +65,27 @@ The nonlinear Dice advantage replicated on a new training-pixel draw from the sa
 
 The replicated tanh advantage is precision-led, with reduced recall and recurrent region 4 losses. The relevant literature motivates spatially selective calibration and cross-validation. A single recall-targeted threshold could conceal differences between ambiguous membrane neighborhoods and confident predictions.
 
+### Two training draws · nonlinear-head-repeat
+
+2026-12-17 · 07:31 UTC · Eligibility · [Full entry](../cycles/journal.md#model-investigations-paired-nonlinear-head-repeat-screen)
+
+Both draws improved mean Dice and reproduced the same regional loss.
+
+### Proposal fit · execute · nonlinear-head-repeat
+
+2026-12-17 · 07:32 UTC · Investigator · [Full entry](../cycles/journal.md#model-investigations-paired-nonlinear-head-repeat-assigned)
+
+Both unrounded releases qualify. Mean Dice gains against parent and identity respectively were +3.200504 and +0.487904 percentage points on draw 0, and +2.320383 and +0.979217 on draw 10000. Against identity, precision increased and recall decreased on both draws. Region 4 maps to T40, the sole recurring joint Dice and recall loss. Its Dice deficits were 3.865335 and 2.850854 points, with recall deficits of 7.149723 and 4.543666 points. Both T44 (image 7) and T46 (image 8) repeatedly lost Dice, with T46 having the larger mean deficit. Report both separately. The frozen heads, existing drawings and coordinate draws support the proposed experiment without new fits. The 14-pixel predicted-contour dilation, prespecified grid, tie-breaking, identity recall target and training-only threshold selection implement the screened question exactly. The included literature motivates the test without establishing efficacy in lung TEM.
+
+### Boundary calibration · both draws
+
+2026-12-17 · 07:32 UTC · Controlled comparison · [Full entry](../cycles/journal.md#model-investigations-paired-nonlinear-head-repeat-registered)
+
+Test a two-threshold decision rule using frozen score maps. Define candidate boundary neighborhoods from a fixed-width dilation of each head's original predicted contour, without annotations. Allow a lower threshold inside that neighborhood and a separate threshold elsewhere. With each region held out, select the threshold pair on the remaining annotated regions to maximize equal-region Dice subject to reaching the identity head's original calibration recall. Prespecify neighborhood width, threshold grid and tie-breaking. Apply the selected pair unchanged to the held-out region. Report both region 4 fields separately.
+
 ## Related questions
 
 - [Does nonlinear feature mixing help?](nonlinear-head.md)
 - [Controlled combinations](interactions.md)
+- [Boundary calibration · offset 0](contour-nonlinear-head.md)
+- [Boundary calibration · offset 10000](contour-nonlinear-head-repeat.md)

@@ -89,6 +89,24 @@ Across five equally weighted regions, overlap-middle improved Dice from 0.43586 
 
 Middle changed Dice by +2.008 pp against the parent (+5.42% relative) and +3.139 pp against late. Route preference changed by +3.222 pp against the parent and +3.985 pp against late.
 
+### Two training draws · encoder-depth-repeat
+
+2026-12-17 · 07:31 UTC · Eligibility · [Full entry](../cycles/journal.md#model-investigations-paired-encoder-depth-repeat-screen)
+
+Both draws improved mean Dice and reproduced the same regional loss.
+
+### Proposal fit · execute · encoder-depth-repeat
+
+2026-12-17 · 07:31 UTC · Investigator · [Full entry](../cycles/journal.md#model-investigations-paired-encoder-depth-repeat-assigned)
+
+Both unrounded releases satisfy admission. Block 6 improves equal-region Dice over block 12 by 2.4464 and 2.0080 percentage points and over block 9 by 3.8648 and 3.1390 points. T40 alone loses both Dice and recall against block 12 twice, with recall deficits of 17.2223 and 21.0021 points. T44 loses Dice against block 9 by 1.9279 and 7.4176 points. T40 and T44 correspond to blinded region 4 and image 7. Report T46 alongside T44. The frozen contrast-percentile gate, separate normalization, native-width fusion, unchanged linear estimator, matched pixels and six arms implement the proposal. Existing drawings and frozen representations suffice for 32 new fits across four folds and two draws, excluding T28. The screened studies motivate this experiment without establishing lung TEM complementarity.
+
+### Local contrast fusion · both draws
+
+2026-12-17 · 07:31 UTC · Controlled comparison · [Full entry](../cycles/journal.md#model-investigations-paired-encoder-depth-repeat-registered)
+
+Test a parameter-free spatial gate distinct from uniform averaging. Separately normalize and align frozen blocks 6 and 12. Compute each block's local feature contrast as the Euclidean distance between its feature vector and the mean of its eight neighboring vectors. Convert contrasts to percentiles using training-pixel distributions. Weight block 12 by its percentile divided by the sum of both percentiles, using equal weights when both vanish. Fuse at native width and train the unchanged linear head. Freeze the rule before evaluation.
+
 ## Related questions
 
 - [Frozen features and local context](encoder.md)
@@ -98,3 +116,5 @@ Middle changed Dice by +2.008 pp against the parent (+5.42% relative) and +3.139
 - [Second draw · Which transformer block follows the drawing?](encoder-depth-repeat.md)
 - [Five regions · Which transformer block follows the drawing?](five-encoder-depth.md)
 - [Which changes work together? · T28 excluded](joint-t28-0.md)
+- [Local contrast fusion · offset 0](fusion-encoder-depth.md)
+- [Local contrast fusion · offset 10000](fusion-encoder-depth-repeat.md)

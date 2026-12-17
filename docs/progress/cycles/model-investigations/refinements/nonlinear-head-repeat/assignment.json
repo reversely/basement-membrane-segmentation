@@ -1,0 +1,256 @@
+{
+  "response_digest": "fc90a85b67117d935ccda4a09d488db8625bd4f1bb4889e09d6bceeea49f641e",
+  "turn": "975c1437428f3bd39bbe636e2b5c7b566ebcb6d0b6bd2e49a65a0b51b5c7c77d",
+  "usage": {
+    "input_tokens": 14245,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 463,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T07:32:12.365507+00:00",
+  "question": {
+    "parent": "nonlinear-head-repeat",
+    "base": "nonlinear-head",
+    "review": "c5f88097a07216313b27ffbe57645ca5e5d1e6f93322d505a1e7eb54da35f365",
+    "policy": "ebc19d2d80690ff8f5bf8bede8ea05390d10c6d97dd70b9c56eaf876b44b05b6",
+    "family": "head",
+    "area": "classifier",
+    "search": "T28",
+    "draws": [
+      {
+        "trial": "nonlinear-head",
+        "registration": "2396dc1647af790ae95a7374a9f696af8a7e3100f6948190b28817bbb6bf4086",
+        "outcome": "d00983ef7346997c15604cb2a4925d38d2337b356d06ef4e806b9498e10a87c8",
+        "decision": "836be2667aa7b2bc4643895192c7e2d047ab2f440105cf32380d3bcd06af2b92",
+        "draw": 0,
+        "candidate": "tanh",
+        "changes": {
+          "parent": {
+            "delta": {
+              "dice": 0.03200504278061711,
+              "precision": 0.07495956901280276,
+              "recall": 0.005051356610127067
+            },
+            "relative": 0.08585009547212667,
+            "regions": {
+              "T01": {
+                "dice": 0.06053619099415841,
+                "precision": 0.056038175499910914,
+                "recall": 0.05278718962900414
+              },
+              "T24": {
+                "dice": 0.02577665273848495,
+                "precision": 0.02026671191084839,
+                "recall": 0.0343242907555289
+              },
+              "T32": {
+                "dice": 0.048202020979437155,
+                "precision": 0.052963726613534934,
+                "recall": 0.014739146437172224
+              },
+              "T40": {
+                "dice": -0.006494693589612077,
+                "precision": 0.17056966202691687,
+                "recall": -0.08164520038119688
+              }
+            },
+            "fields": {
+              "T05": 0.05761645200961815,
+              "T11": 0.053306324105423075,
+              "T17": 0.07068579686743406,
+              "T26": 0.02577665273848495,
+              "T38": 0.003945650834623948,
+              "T39": 0.09245839112425036,
+              "T44": -0.004485083809104784,
+              "T46": -0.00850430337011937
+            }
+          },
+          "identity": {
+            "delta": {
+              "dice": 0.0048790434300775565,
+              "precision": 0.033984302476033346,
+              "recall": -0.01031498315306334
+            },
+            "relative": 0.012199820376085949,
+            "regions": {
+              "T01": {
+                "dice": 0.029926652755943306,
+                "precision": 0.03381143640743561,
+                "recall": 0.021620643028892772
+              },
+              "T24": {
+                "dice": 0.007648969262196048,
+                "precision": 0.014379852688904404,
+                "recall": -0.006122553353157367
+              },
+              "T32": {
+                "dice": 0.020593903230679556,
+                "precision": 0.020143457453659808,
+                "recall": 0.014739207106696961
+              },
+              "T40": {
+                "dice": -0.038653351528508684,
+                "precision": 0.06760246335413367,
+                "recall": -0.07149722939468556
+              }
+            },
+            "fields": {
+              "T05": 0.02894819881950636,
+              "T11": 0.04667357520258425,
+              "T17": 0.014158184245739391,
+              "T26": 0.007648969262196048,
+              "T38": 0.004908943477707484,
+              "T39": 0.03627886298365157,
+              "T44": -0.036792575945297556,
+              "T46": -0.04051412711171981
+            }
+          }
+        },
+        "positive": true
+      },
+      {
+        "trial": "nonlinear-head-repeat",
+        "registration": "63a02c697202f1088bdc91c25900aa8be2a180bf1f23d62e1f0e2d6c237ae1bb",
+        "outcome": "f3ffbb779ab69f6fcb54cd39a749776cc6729fbbaea5175839694b607a6e5ec5",
+        "decision": "d4cb7af5bb2af15cd2dc81d2eba33b13db94773403cd41a775c09d39d224cd1a",
+        "draw": 10000,
+        "candidate": "tanh",
+        "changes": {
+          "parent": {
+            "delta": {
+              "dice": 0.023203827229513696,
+              "precision": 0.07637047940828712,
+              "recall": -0.01599524601621366
+            },
+            "relative": 0.0626357433404243,
+            "regions": {
+              "T01": {
+                "dice": 0.03339256471853519,
+                "precision": 0.048495197211816665,
+                "recall": 0.010585362371458518
+              },
+              "T24": {
+                "dice": 0.03605202513194483,
+                "precision": 0.035991039425793514,
+                "recall": 0.02953145662704293
+              },
+              "T32": {
+                "dice": 0.05727476656510894,
+                "precision": 0.05916710405049966,
+                "recall": 0.01390914128858578
+              },
+              "T40": {
+                "dice": -0.03390404749753423,
+                "precision": 0.16182857694503883,
+                "recall": -0.11800694435194203
+              }
+            },
+            "fields": {
+              "T05": 0.03899480338902514,
+              "T11": 0.002518512950020091,
+              "T17": 0.05866437781656031,
+              "T26": 0.03605202513194483,
+              "T38": -0.008101272554131844,
+              "T39": 0.12265080568434966,
+              "T44": -0.034560070273561116,
+              "T46": -0.033248024721507285
+            }
+          },
+          "identity": {
+            "delta": {
+              "dice": 0.009792168508438615,
+              "precision": 0.03100988908387098,
+              "recall": -0.010300211477803078
+            },
+            "relative": 0.025509187542882058,
+            "regions": {
+              "T01": {
+                "dice": 0.034887212970532266,
+                "precision": 0.0420224752380024,
+                "recall": 0.015561900456123878
+              },
+              "T24": {
+                "dice": 0.004462616737838765,
+                "precision": 0.00286539983731654,
+                "recall": 0.007686069364584158
+              },
+              "T32": {
+                "dice": 0.028327381688088793,
+                "precision": 0.03264425952319208,
+                "recall": -0.019012158078217545
+              },
+              "T40": {
+                "dice": -0.028508537362705255,
+                "precision": 0.046507421736972976,
+                "recall": -0.04543665765370275
+              }
+            },
+            "fields": {
+              "T05": 0.01717770765265872,
+              "T11": 0.05148216753412399,
+              "T17": 0.03600176372481412,
+              "T26": 0.004462616737838765,
+              "T38": -0.007910759535225576,
+              "T39": 0.06456552291140316,
+              "T44": -0.018947091702144814,
+              "T46": -0.03806998302326564
+            }
+          }
+        },
+        "positive": true
+      }
+    ],
+    "region": "T40",
+    "fields": [
+      "T46",
+      "T44"
+    ],
+    "recipe": {
+      "operator": "contour",
+      "regional_control": "identity",
+      "field_control": "identity",
+      "anchor": "identity",
+      "primary": "contour-tanh",
+      "parent": "original-tanh",
+      "control": "global-tanh",
+      "arms": [
+        "original-identity",
+        "original-tanh",
+        "global-identity",
+        "global-tanh",
+        "contour-identity",
+        "contour-tanh",
+        "shuffled-identity",
+        "shuffled-tanh"
+      ],
+      "required": [
+        "original-tanh",
+        "global-tanh",
+        "shuffled-tanh",
+        "contour-identity"
+      ],
+      "new_fits_per_fold": 0,
+      "geometry": "inner 8-connected contour with disk dilation of one encoder patch pitch in native pixels",
+      "steps_per_logit": 32,
+      "span_logits": 4
+    },
+    "eligible": true,
+    "reason": "Both draws improved mean Dice and reproduced the same regional loss.",
+    "fits": 0
+  },
+  "decision": {
+    "decision": "execute",
+    "correspondence": "exact",
+    "data": "available",
+    "references": [
+      "2307.08163v1",
+      "37302375",
+      "2609.12892v2"
+    ],
+    "reason": "Both unrounded releases qualify. Mean Dice gains against parent and identity respectively were +3.200504 and +0.487904 percentage points on draw 0, and +2.320383 and +0.979217 on draw 10000. Against identity, precision increased and recall decreased on both draws. Region 4 maps to T40, the sole recurring joint Dice and recall loss. Its Dice deficits were 3.865335 and 2.850854 points, with recall deficits of 7.149723 and 4.543666 points. Both T44 (image 7) and T46 (image 8) repeatedly lost Dice, with T46 having the larger mean deficit. Report both separately. The frozen heads, existing drawings and coordinate draws support the proposed experiment without new fits. The 14-pixel predicted-contour dilation, prespecified grid, tie-breaking, identity recall target and training-only threshold selection implement the screened question exactly. The included literature motivates the test without establishing efficacy in lung TEM.",
+    "control": "Preserve all eight arms across the same four folds, excluding T28. The area-matched within-field shuffled contour is critical for isolating localization from threshold flexibility. Global tanh controls for recall targeting, and contour identity controls for head-specific benefit. Retain whole-field scoring and equal-region weighting.",
+    "risk": "Sparse positive drawings leave anatomy outside them unknown while every predicted pixel consumes Dice area. A gain could reflect annotation coverage or operating-point changes without better anatomical recovery. Both draws reuse the same images and establish only training sensitivity. Report precision, recall, route preference, faint reach, profile error and Q10, retaining structural deterioration as unresolved.",
+    "refutation": "Reject localization if contour tanh fails to improve both mean and T40 Dice over global tanh, fails to narrow the original T40 recall deficit against correspondingly calibrated identity, or ties or loses to contour identity or shuffled tanh on mean Dice. Advancement separately requires strictly higher mean Dice than original tanh and all three other required controls on both draws."
+  }
+}

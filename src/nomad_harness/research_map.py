@@ -163,6 +163,7 @@ def score_rounds(area):
     followups = list((DOCS/'cycles').glob('*/continuations/*/review.json'))
     followups.extend((DOCS/'cycles').glob('*/references/*/review.json'))
     followups.extend((DOCS/'cycles').glob('*/references/*/followup/review.json'))
+    followups.extend((DOCS/'cycles').glob('*/refinements/*/followup/review.json'))
     for review in sorted(followups):
         record = read(review)
         folder = review.parent
@@ -171,12 +172,18 @@ def score_rounds(area):
         transfer = folder.name=='followup'
         if transfer:
             root = folder.parents[2]
-            policy = read(root/'prompt-transfer.json')
-            if policy['source']!=folder.parent.name:
-                raise ValueError('Unbound prompt literature review')
-            s = dict(area=policy['area'],source=policy['trial'],candidate=policy['trial'])
+            if folder.parent.parent.name=='refinements':
+                q = read(folder.parent/'screening.json')['question']
+                s = dict(area=q['area'],source=read(folder.parent/'jobs.json')['order'][0],
+                         candidate=q['recipe']['primary'])
+                protocol = (root/'refinements.md').read_text(encoding='utf-8')
+            else:
+                policy = read(root/'prompt-transfer.json')
+                if policy['source']!=folder.parent.name:
+                    raise ValueError('Unbound prompt literature review')
+                s = dict(area=policy['area'],source=policy['trial'],candidate=policy['trial'])
+                protocol = (root/'prompt-transfer.md').read_text(encoding='utf-8')
             proposal = read(folder.parent/'interpretation.json')
-            protocol = (root/'prompt-transfer.md').read_text(encoding='utf-8')
             v = record['review']
         elif original:
             policy = read(folder.parent.parent/'references.json')
@@ -504,10 +511,13 @@ def append_investigator_proposals(areas,topics,cycles,index):
             raise ValueError('Duplicate continuation proposal')
         index['proposal_order'].append(name)
         index['stages'][stage] = index['stages'].get(stage,0)+1
-        by_area[area]['literature']['completed' if stage=='withheld' else 'proposals'].append(entry)
+        group = ('completed' if stage in ('measured','withheld') else
+                 'registered' if stage=='registered' else 'proposals')
+        by_area[area]['literature'][group].append(entry)
         for k in entry['threads']:
             topics[k]['proposals'].append(name)
     for cycle in cycles:
+        refinements = {x['screening']['question']['parent']:x for x in cycle['refinements']}
         for item in cycle['prompt_transfers']:
             if 'report' not in item:
                 continue
@@ -529,6 +539,33 @@ def append_investigator_proposals(areas,topics,cycles,index):
                          title='Development proposal · '+trial,sources=v['sources'],threads=[trial],depends_on=[],
                          reason=v['method'],requires=v['labels'],prediction=v['prediction'],control=v['control'],
                          measure=v['method'],reject=v['reject_if'],cost=v['labels']+' '+v['cost'])
+            if trial in refinements:
+                h = refinements[trial]
+                q = h['screening']['question']
+                if not q['eligible'] or h.get('assignment',{}).get('decision',{}).get('decision')=='defer':
+                    entry.update(stage='deferred',stage_label='Deferred',
+                                 outcome=h['assignment']['decision']['reason'] if q['eligible'] else q['reason'])
+                elif 'jobs' in h:
+                    names = h['jobs']['order']
+                    entry['threads'].extend(names)
+                    if 'decision' in h:
+                        entry.update(stage='measured',stage_label='Measured',
+                                     outcome=' '.join(topics[t]['decision'] for t in names))
+                    else:
+                        entry.update(stage='registered',stage_label='Registered',
+                                     outcome=h['assignment']['decision']['reason'])
+            include(topics[trial]['area'],entry)
+        for trial,h in refinements.items():
+            if 'report' not in h:
+                continue
+            v = h['report']['review']
+            stage = {'close':'withheld','defer':'deferred','propose':'future-protocol'}[v['action']]
+            names = h['jobs']['order']
+            entry = dict(id=slug('method-'+names[0]),stage=stage,stage_label=STAGES.get(stage,'Withheld'),
+                         title='After two draws · '+h['interpretation']['hypotheses']['question'],
+                         sources=v['sources'],threads=names,depends_on=['method-'+trial],
+                         reason=v['finding'],requires=v['prerequisites'],prediction=v['prediction'],
+                         control=v['control'],measure=v['change'],reject=v['reject_if'],cost=v['limitation'])
             include(topics[trial]['area'],entry)
         for item in cycle['continuations']:
             if not item.get('review'):

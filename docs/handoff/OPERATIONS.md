@@ -23,7 +23,8 @@ archived training draw. The five-region worker separately repeats promising
 interventions on the common benchmark. Both register before fitting. The
 queue stops when every transition finishes, time runs out or no authorized
 work remains. Review `errors`, `five.errors`, `matrix.errors`, `transfer.errors`,
-`continuations.errors`, `references.errors` and
+`continuations.errors`, `references.errors`, `implementation.errors`,
+`prompting.errors`, `refinements.errors` and
 `publication_error` for a blocked branch. The Overview pane follows
 `best_fixed` in the [research feed](http://127.0.0.1:8765/api/research).
 Compare with the [published table](../progress/five-region.md) after
@@ -37,6 +38,15 @@ link recurring field losses, public Valency searches and threshold diagnostics.
 The [agenda](../progress/literature/agenda.md) includes the resulting
 method proposals. Extra labels and controls mentioned in suggestions
 remain outside the registered measurement.
+
+The [paired development queue](../progress/cycles/model-investigations/refinements.md)
+operates on signed repeat decisions and Valency reviews. Each
+`refinements.entries` item links a regional screen, an investigator
+assignment and two registrations. Look in the matching
+`docs/progress/cycles/model-investigations/refinements/` directory for
+the full record. A deferred item carries its reason. Check the two
+independent mask decisions together before reading the transfer decision.
+The controller records mechanistic failures separately.
 
 The [transfer policy](../progress/cycles/model-investigations/transfer.md)
 applies to completed factorial studies. Look under `transfer.entries` for

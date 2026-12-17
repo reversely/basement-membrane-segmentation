@@ -1,0 +1,66 @@
+{
+  "operator": "refinement",
+  "proposal": "contour-nonlinear-head",
+  "source_trial": "nonlinear-head",
+  "reviewed": "nonlinear-head-repeat",
+  "cycle": "model-investigations",
+  "area": "classifier",
+  "search": "T28",
+  "seed_offset": 0,
+  "study": "inner01",
+  "parent": "W+E",
+  "recipe": {
+    "operator": "contour",
+    "regional_control": "identity",
+    "field_control": "identity",
+    "anchor": "identity",
+    "primary": "contour-tanh",
+    "parent": "original-tanh",
+    "control": "global-tanh",
+    "arms": [
+      "original-identity",
+      "original-tanh",
+      "global-identity",
+      "global-tanh",
+      "contour-identity",
+      "contour-tanh",
+      "shuffled-identity",
+      "shuffled-tanh"
+    ],
+    "required": [
+      "original-tanh",
+      "global-tanh",
+      "shuffled-tanh",
+      "contour-identity"
+    ],
+    "new_fits_per_fold": 0,
+    "geometry": "inner 8-connected contour with disk dilation of one encoder patch pitch in native pixels",
+    "steps_per_logit": 32,
+    "span_logits": 4
+  },
+  "arms": [
+    "original-identity",
+    "original-tanh",
+    "global-identity",
+    "global-tanh",
+    "contour-identity",
+    "contour-tanh",
+    "shuffled-identity",
+    "shuffled-tanh"
+  ],
+  "primary": "contour-tanh",
+  "control": "global-tanh",
+  "region": "T40",
+  "fields": [
+    "T46",
+    "T44"
+  ],
+  "assignment": "80e886102920039ee22b8640d409a328c5e880a8d8840b14f604b20a6a843fa5",
+  "limits": {
+    "max_cpu_hours": 16,
+    "max_seconds": 14400,
+    "max_gb": 18,
+    "max_attempts": 2,
+    "max_fits": 0
+  }
+}

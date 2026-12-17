@@ -1,0 +1,235 @@
+{
+  "question": {
+    "parent": "encoder-depth-repeat",
+    "base": "encoder-depth",
+    "review": "a73d2ad9eaaa594d135c4384de3f86ba8910632f9f7a15d55afa72c3cc8fd017",
+    "policy": "ebc19d2d80690ff8f5bf8bede8ea05390d10c6d97dd70b9c56eaf876b44b05b6",
+    "family": "depth",
+    "area": "representation",
+    "search": "T28",
+    "draws": [
+      {
+        "trial": "encoder-depth",
+        "registration": "a5a44d1c8f69f6b9e59f5d60d40f2fd17444f8e10a8ffc1d50a3782f04aeb4d2",
+        "outcome": "538c0a8553696aa9949a450c6015563ba7f1e6699b2a609ef8f4d11dac80951e",
+        "decision": "28bf684d197478d681d0dcecfc10480a8b03758fc9c9232010541a1e68bd25ed",
+        "draw": 0,
+        "candidate": "middle",
+        "changes": {
+          "parent": {
+            "delta": {
+              "dice": 0.02446375321404448,
+              "precision": 0.09691401415860706,
+              "recall": 0.001901644556522697
+            },
+            "relative": 0.06562139483544752,
+            "regions": {
+              "T01": {
+                "dice": 0.060444214132099605,
+                "precision": -0.0019519835357713344,
+                "recall": 0.1658877251513367
+              },
+              "T24": {
+                "dice": 0.06306902527977287,
+                "precision": 0.1259803878458669,
+                "recall": -0.025045480781173524
+              },
+              "T32": {
+                "dice": 0.06184134769219629,
+                "precision": 0.050832468640756356,
+                "recall": 0.03898755913454921
+              },
+              "T40": {
+                "dice": -0.08749957424789079,
+                "precision": 0.21279518368357647,
+                "recall": -0.17222322527862155
+              }
+            },
+            "fields": {
+              "T05": 0.05567020289464028,
+              "T11": -0.022903364029789597,
+              "T17": 0.14856580353144813,
+              "T26": 0.06306902527977287,
+              "T38": 0.05800388792961969,
+              "T39": 0.06567880745477289,
+              "T44": -0.044865425519794444,
+              "T46": -0.13013372297598708
+            }
+          },
+          "late": {
+            "delta": {
+              "dice": 0.03864816485345468,
+              "precision": 0.06688525615417379,
+              "recall": -0.003158091475421787
+            },
+            "relative": 0.1077700090136677,
+            "regions": {
+              "T01": {
+                "dice": 0.04251307076497729,
+                "precision": -0.016641313290442356,
+                "recall": 0.16447071912429118
+              },
+              "T24": {
+                "dice": 0.05419459020842743,
+                "precision": 0.10954259860770366,
+                "recall": -0.020077299062621012
+              },
+              "T32": {
+                "dice": 0.017918633308006027,
+                "precision": 0.037295406535887254,
+                "recall": -0.14618378607136928
+              },
+              "T40": {
+                "dice": 0.03996636513240803,
+                "precision": 0.13734433276354663,
+                "recall": -0.010841999891988058
+              }
+            },
+            "fields": {
+              "T05": 0.02812045462207588,
+              "T11": 0.0436479961778366,
+              "T17": 0.05577076149501936,
+              "T26": 0.05419459020842743,
+              "T38": 0.05685218943020859,
+              "T39": -0.02101492281419659,
+              "T44": -0.019279205429722612,
+              "T46": 0.09921193569453876
+            }
+          }
+        },
+        "positive": true
+      },
+      {
+        "trial": "encoder-depth-repeat",
+        "registration": "76c2b44788386103836137a3c233d631ff21387b94bb233d8a1764957f93c838",
+        "outcome": "d269b9aed286c7d42956905cdb1fa7308ad06ec5c7d9160d157a44f7f7180332",
+        "decision": "00e0f636cdc82e0fd20874fc7659ed239b5e7e75098ddd80fd0cac7f882bd0f4",
+        "draw": 10000,
+        "candidate": "middle",
+        "changes": {
+          "parent": {
+            "delta": {
+              "dice": 0.020079965420217394,
+              "precision": 0.10726290408834604,
+              "recall": -0.03096861002427642
+            },
+            "relative": 0.05420328068748903,
+            "regions": {
+              "T01": {
+                "dice": 0.05560390060022341,
+                "precision": -0.001531913883097702,
+                "recall": 0.14387128354000722
+              },
+              "T24": {
+                "dice": 0.07040968585276897,
+                "precision": 0.16452029837081134,
+                "recall": -0.09066201021399711
+              },
+              "T32": {
+                "dice": 0.08055337424863979,
+                "precision": 0.07015812356092743,
+                "recall": 0.03293679153704632
+              },
+              "T40": {
+                "dice": -0.12624709902076275,
+                "precision": 0.19590510830474317,
+                "recall": -0.21002050496016234
+              }
+            },
+            "fields": {
+              "T05": 0.045899453982702926,
+              "T11": -0.00996783208318891,
+              "T17": 0.13088007990115613,
+              "T26": 0.07040968585276897,
+              "T38": 0.06061011132049465,
+              "T39": 0.10049663717678486,
+              "T44": -0.08314167662032423,
+              "T46": -0.16935252142120133
+            }
+          },
+          "late": {
+            "delta": {
+              "dice": 0.03139016858620508,
+              "precision": 0.06889578421644271,
+              "recall": -0.014616237982164826
+            },
+            "relative": 0.0874021431844601,
+            "regions": {
+              "T01": {
+                "dice": 0.03805471190975912,
+                "precision": -0.030025603412187407,
+                "recall": 0.16566875584763008
+              },
+              "T24": {
+                "dice": 0.06921814163243667,
+                "precision": 0.1339923476194652,
+                "recall": -0.024753234797729284
+              },
+              "T32": {
+                "dice": 0.04046104844157794,
+                "precision": 0.0552656956420744,
+                "recall": -0.14464908514454955
+              },
+              "T40": {
+                "dice": -0.022173227638953408,
+                "precision": 0.11635069701641848,
+                "recall": -0.054731387834010714
+              }
+            },
+            "fields": {
+              "T05": 0.029910489230824122,
+              "T11": 0.06621005367951,
+              "T17": 0.0180435928189433,
+              "T26": 0.06921814163243667,
+              "T38": 0.05904729535975667,
+              "T39": 0.0218748015233991,
+              "T44": -0.07417593407596351,
+              "T46": 0.029829478798056613
+            }
+          }
+        },
+        "positive": true
+      }
+    ],
+    "region": "T40",
+    "fields": [
+      "T44"
+    ],
+    "recipe": {
+      "operator": "fusion",
+      "regional_control": "parent",
+      "field_control": "late",
+      "anchor": "middle",
+      "primary": "gate",
+      "parent": "middle",
+      "control": "uniform",
+      "arms": [
+        "middle",
+        "final",
+        "uniform",
+        "gate",
+        "shuffled",
+        "adjacent"
+      ],
+      "required": [
+        "middle",
+        "final",
+        "uniform",
+        "shuffled",
+        "adjacent"
+      ],
+      "new_fits_per_fold": 4,
+      "geometry": "eight native neighbors of the bilinearly aligned vector, reflected at image limits",
+      "blocks": [
+        6,
+        9,
+        12
+      ],
+      "features": "final LayerNorm separately per block. Empirical mid-ranks of local contrasts at training draw pixels. Pointwise percentile ratio at 384 channels."
+    },
+    "eligible": true,
+    "reason": "Both draws improved mean Dice and reproduced the same regional loss.",
+    "fits": 32
+  },
+  "completed": "2026-12-17T07:31:39.222109+00:00"
+}

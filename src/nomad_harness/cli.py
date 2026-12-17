@@ -255,6 +255,8 @@ def main():
             if args.action!='register':
                 verify(args.id)
             from .matrix_trial import run as controlled
+        elif operator=='refinement':
+            from .refinement_trial import run as controlled
         elif operator=='five-combinations':
             from .transfer_trial import run as controlled
         elif operator=='match-rate':

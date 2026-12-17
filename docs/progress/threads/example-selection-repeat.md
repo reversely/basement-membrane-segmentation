@@ -35,9 +35,9 @@ After reviewing positive-unlabeled segmentation methods, test a nonnegative posi
 
 [Screened literature and proposals](../literature/examples/README.md) · [Screening decisions](../literature/examples/screening.json)
 
-**Future protocol** · [Development proposal · example-selection-repeat](../literature/agenda.md#method-example-selection-repeat)
+**Deferred** · [Development proposal · example-selection-repeat](../literature/agenda.md#method-example-selection-repeat)
 
-Keep existing painted positives. Blindly audit sampled unmarked training locations across regions and visibility levels, recording membrane, background and unresolved cases. Use sampling-adjusted estimates and uncertainty bounds for the prior. Keep evaluation labels untouched. Without independent adjudication, interpret apparent recovery as proxy evidence.
+The screened prior requires a blinded, independent audit of unmarked training locations with positive, negative and unresolved judgments. No such adjudications are available.
 
 ## Worklog
 
@@ -64,6 +64,12 @@ Score-based weighting replicated its modest, geographically broad mask benefit. 
 2026-12-17 · 06:10 UTC · Valency review · [Full entry](../cycles/journal.md#model-investigations-review-example-selection-repeat)
 
 Three distinct relevant studies support treating unmarked pixels as potentially positive. They offer complementary approaches to class-prior estimation, background discrimination and uncertainty over plausible masks. The local precision and Dice gains alongside reduced recall, faint reach and route preference justify testing whether hard supervision suppresses plausible membrane.
+
+### Two training draws · example-selection-repeat
+
+2026-12-17 · 07:31 UTC · Deferred · [Full entry](../cycles/journal.md#model-investigations-paired-example-selection-repeat-screen)
+
+The screened prior requires a blinded, independent audit of unmarked training locations with positive, negative and unresolved judgments. No such adjudications are available.
 
 ## Related questions
 

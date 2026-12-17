@@ -1151,3 +1151,99 @@ Both arms retain their own learned weights. Require byte-identical control check
 Pair unit-weight tanh with zero-weight tanh using identical clean inputs, folds, seeds, initialization, features, sampling, AdamW updates, grids, calibration and decision rules. Retain the fresh logistic refit with full-batch logistic loss and require L-BFGS convergence. Preserve both architectures.
 
 Reject if mean omission length fails to decrease against zero-weight tanh, faint reach or route preference worsens against that control, or mean validation Dice gain is not strictly positive against each of zero-weight tanh and the fresh logistic refit.
+
+<a id="model-investigations-paired-example-selection-repeat-screen"></a>
+
+## 2026-12-17 · 07:31 UTC | Two training draws · example-selection-repeat
+
+Deferred · [example-selection-repeat](../threads/example-selection-repeat.md) · [example-selection](../threads/example-selection.md) · [Source](../cycles/model-investigations/refinements/example-selection-repeat/screening.json)
+
+The screened prior requires a blinded, independent audit of unmarked training locations with positive, negative and unresolved judgments. No such adjudications are available.
+
+<a id="model-investigations-paired-encoder-depth-repeat-screen"></a>
+
+## 2026-12-17 · 07:31 UTC | Two training draws · encoder-depth-repeat
+
+Eligibility · [encoder-depth-repeat](../threads/encoder-depth-repeat.md) · [encoder-depth](../threads/encoder-depth.md) · [Source](../cycles/model-investigations/refinements/encoder-depth-repeat/screening.json)
+
+Both draws improved mean Dice and reproduced the same regional loss.
+
+Offset 0 · T40 against parent. Dice -8.750 pp, recall -17.222 pp.
+
+Offset 10000 · T40 against parent. Dice -12.625 pp, recall -21.002 pp.
+
+Recurring field losses · T44.
+
+<a id="model-investigations-paired-encoder-depth-repeat-assigned"></a>
+
+## 2026-12-17 · 07:31 UTC | Proposal fit · execute · encoder-depth-repeat
+
+Investigator · [encoder-depth-repeat](../threads/encoder-depth-repeat.md) · [encoder-depth](../threads/encoder-depth.md) · [Source](../cycles/model-investigations/refinements/encoder-depth-repeat/assignment.json)
+
+Both unrounded releases satisfy admission. Block 6 improves equal-region Dice over block 12 by 2.4464 and 2.0080 percentage points and over block 9 by 3.8648 and 3.1390 points. T40 alone loses both Dice and recall against block 12 twice, with recall deficits of 17.2223 and 21.0021 points. T44 loses Dice against block 9 by 1.9279 and 7.4176 points. T40 and T44 correspond to blinded region 4 and image 7. Report T46 alongside T44. The frozen contrast-percentile gate, separate normalization, native-width fusion, unchanged linear estimator, matched pixels and six arms implement the proposal. Existing drawings and frozen representations suffice for 32 new fits across four folds and two draws, excluding T28. The screened studies motivate this experiment without establishing lung TEM complementarity.
+
+The within-field shuffled gate preserves the weight distribution while disrupting spatial assignment. Retain both single blocks, uniform fusion and gated 6+9. Apply both the original cutoff policy and the prespecified training-recall sweep to all six arms. Report residuals and realized validation recall. Preserve field means followed by equal-region weighting and every structural endpoint.
+
+Local contrast may favor texture unrelated to painted membrane. Whole-field Dice charges all predicted area, although unmarked anatomy remains unknown. Training-recall matching cannot guarantee equal validation recall. The two draws reuse images and cannot establish new-image generalization.
+
+Advance only if gated 6+12 strictly beats all five original-policy Dice controls on both draws. Reject spatial selection if the required matched-recall advantages disappear, shuffled gating erases the advantage, T40 recall or T44 Dice fails to improve over block 6, or route preference declines. Reject block 12 specificity separately if gated 6+9 matches or exceeds gated 6+12 under either cutoff policy. Report structural costs even if Dice advances.
+
+<a id="model-investigations-paired-encoder-depth-repeat-registered"></a>
+
+## 2026-12-17 · 07:31 UTC | Local contrast fusion · both draws
+
+Controlled comparison · [encoder-depth-repeat](../threads/encoder-depth-repeat.md) · [encoder-depth](../threads/encoder-depth.md) · [fusion-encoder-depth](../threads/fusion-encoder-depth.md) · [fusion-encoder-depth-repeat](../threads/fusion-encoder-depth-repeat.md) · [Source](../cycles/model-investigations/refinements/encoder-depth-repeat/jobs.json)
+
+Test a parameter-free spatial gate distinct from uniform averaging. Separately normalize and align frozen blocks 6 and 12. Compute each block's local feature contrast as the Euclidean distance between its feature vector and the mean of its eight neighboring vectors. Convert contrasts to percentiles using training-pixel distributions. Weight block 12 by its percentile divided by the sum of both percentiles, using equal weights when both vanish. Fuse at native width and train the unchanged linear head. Freeze the rule before evaluation.
+
+Compare single blocks 6 and 12, uniform 6+12 averaging, identically gated 6+9, and 6+12 with spatially shuffled gate weights within each field. Match training pixels, normalization, estimator, feature width and evaluation fields. Prespecify a threshold sweep and compare Dice at common recall, including threshold-adjusted block 6. Report equal-region results and individual regions and fields, especially region 4 and field 7.
+
+Spatial gating improves equal-region Dice over both single blocks and uniform averaging, recovers region 4 recall and field 7 Dice versus block 6, and preserves block 6 route preference. Its Dice advantage persists at matched recall and exceeds shuffled gating.
+
+Reject the proposed spatial-selection mechanism if any primary Dice comparison fails, region 4 recall or field 7 Dice fails to improve, route preference declines, or matched-recall or shuffled-gate comparisons erase the advantage. Reject block 12 specificity if gated 6+9 matches the gains.
+
+32 new fits. Both draws must beat every required Dice control for transfer.
+
+<a id="model-investigations-paired-nonlinear-head-repeat-screen"></a>
+
+## 2026-12-17 · 07:31 UTC | Two training draws · nonlinear-head-repeat
+
+Eligibility · [nonlinear-head-repeat](../threads/nonlinear-head-repeat.md) · [nonlinear-head](../threads/nonlinear-head.md) · [Source](../cycles/model-investigations/refinements/nonlinear-head-repeat/screening.json)
+
+Both draws improved mean Dice and reproduced the same regional loss.
+
+Offset 0 · T40 against identity. Dice -3.865 pp, recall -7.150 pp.
+
+Offset 10000 · T40 against identity. Dice -2.851 pp, recall -4.544 pp.
+
+Recurring field losses · T46, T44.
+
+<a id="model-investigations-paired-nonlinear-head-repeat-assigned"></a>
+
+## 2026-12-17 · 07:32 UTC | Proposal fit · execute · nonlinear-head-repeat
+
+Investigator · [nonlinear-head-repeat](../threads/nonlinear-head-repeat.md) · [nonlinear-head](../threads/nonlinear-head.md) · [Source](../cycles/model-investigations/refinements/nonlinear-head-repeat/assignment.json)
+
+Both unrounded releases qualify. Mean Dice gains against parent and identity respectively were +3.200504 and +0.487904 percentage points on draw 0, and +2.320383 and +0.979217 on draw 10000. Against identity, precision increased and recall decreased on both draws. Region 4 maps to T40, the sole recurring joint Dice and recall loss. Its Dice deficits were 3.865335 and 2.850854 points, with recall deficits of 7.149723 and 4.543666 points. Both T44 (image 7) and T46 (image 8) repeatedly lost Dice, with T46 having the larger mean deficit. Report both separately. The frozen heads, existing drawings and coordinate draws support the proposed experiment without new fits. The 14-pixel predicted-contour dilation, prespecified grid, tie-breaking, identity recall target and training-only threshold selection implement the screened question exactly. The included literature motivates the test without establishing efficacy in lung TEM.
+
+Preserve all eight arms across the same four folds, excluding T28. The area-matched within-field shuffled contour is critical for isolating localization from threshold flexibility. Global tanh controls for recall targeting, and contour identity controls for head-specific benefit. Retain whole-field scoring and equal-region weighting.
+
+Sparse positive drawings leave anatomy outside them unknown while every predicted pixel consumes Dice area. A gain could reflect annotation coverage or operating-point changes without better anatomical recovery. Both draws reuse the same images and establish only training sensitivity. Report precision, recall, route preference, faint reach, profile error and Q10, retaining structural deterioration as unresolved.
+
+Reject localization if contour tanh fails to improve both mean and T40 Dice over global tanh, fails to narrow the original T40 recall deficit against correspondingly calibrated identity, or ties or loses to contour identity or shuffled tanh on mean Dice. Advancement separately requires strictly higher mean Dice than original tanh and all three other required controls on both draws.
+
+<a id="model-investigations-paired-nonlinear-head-repeat-registered"></a>
+
+## 2026-12-17 · 07:32 UTC | Boundary calibration · both draws
+
+Controlled comparison · [nonlinear-head-repeat](../threads/nonlinear-head-repeat.md) · [nonlinear-head](../threads/nonlinear-head.md) · [contour-nonlinear-head](../threads/contour-nonlinear-head.md) · [contour-nonlinear-head-repeat](../threads/contour-nonlinear-head-repeat.md) · [Source](../cycles/model-investigations/refinements/nonlinear-head-repeat/jobs.json)
+
+Test a two-threshold decision rule using frozen score maps. Define candidate boundary neighborhoods from a fixed-width dilation of each head's original predicted contour, without annotations. Allow a lower threshold inside that neighborhood and a separate threshold elsewhere. With each region held out, select the threshold pair on the remaining annotated regions to maximize equal-region Dice subject to reaching the identity head's original calibration recall. Prespecify neighborhood width, threshold grid and tie-breaking. Apply the selected pair unchanged to the held-out region. Report both region 4 fields separately.
+
+Compare both heads under original thresholds, the proposed global recall-targeted calibration and the two-threshold rule. Use identical folds, recall targets, search grids, scoring masks and selection criteria. Include a spatially shuffled neighborhood mask matched in area to test whether boundary localization matters. Freeze features, weights and training pixels.
+
+Boundary-localized calibration will recover missed membrane pixels more selectively than global calibration, improving tanh region 4 Dice and narrowing its recall deficit while retaining a positive equal-region Dice advantage over equally calibrated identity.
+
+Reject spatial calibration if tanh fails to improve equal-region and region 4 Dice over globally calibrated tanh, fails to narrow the original recall deficit, ties or loses against spatially calibrated identity, or fails to outperform the shuffled-mask control on equal-region Dice. Report precision, route preference, profile error and Q10 alongside recall. Treat deterioration in structural metrics as an unresolved cost.
+
+0 new fits. Both draws must beat every required Dice control for transfer.

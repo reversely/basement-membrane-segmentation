@@ -1,0 +1,12 @@
+{
+  "jobs": {
+    "contour-nonlinear-head": "4c7de61608cf0fce80bf5f37a013e18ab164ff90f55ebb75f52f008e860b4f17",
+    "contour-nonlinear-head-repeat": "1021bd66b5ee38621dc84658ce833d87ec6f6839072041ea28f2600fd8ad7994"
+  },
+  "order": [
+    "contour-nonlinear-head",
+    "contour-nonlinear-head-repeat"
+  ],
+  "assignment": "80e886102920039ee22b8640d409a328c5e880a8d8840b14f604b20a6a843fa5",
+  "created": "2026-12-17T07:32:12.628546+00:00"
+}

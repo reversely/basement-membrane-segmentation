@@ -1,0 +1,66 @@
+{
+  "operator": "refinement",
+  "proposal": "fusion-encoder-depth-repeat",
+  "source_trial": "encoder-depth-repeat",
+  "reviewed": "encoder-depth-repeat",
+  "cycle": "model-investigations",
+  "area": "representation",
+  "search": "T28",
+  "seed_offset": 10000,
+  "study": "inner01",
+  "parent": "W+E",
+  "recipe": {
+    "operator": "fusion",
+    "regional_control": "parent",
+    "field_control": "late",
+    "anchor": "middle",
+    "primary": "gate",
+    "parent": "middle",
+    "control": "uniform",
+    "arms": [
+      "middle",
+      "final",
+      "uniform",
+      "gate",
+      "shuffled",
+      "adjacent"
+    ],
+    "required": [
+      "middle",
+      "final",
+      "uniform",
+      "shuffled",
+      "adjacent"
+    ],
+    "new_fits_per_fold": 4,
+    "geometry": "eight native neighbors of the bilinearly aligned vector, reflected at image limits",
+    "blocks": [
+      6,
+      9,
+      12
+    ],
+    "features": "final LayerNorm separately per block. Empirical mid-ranks of local contrasts at training draw pixels. Pointwise percentile ratio at 384 channels."
+  },
+  "arms": [
+    "middle",
+    "final",
+    "uniform",
+    "gate",
+    "shuffled",
+    "adjacent"
+  ],
+  "primary": "gate",
+  "control": "uniform",
+  "region": "T40",
+  "fields": [
+    "T44"
+  ],
+  "assignment": "e84c872c0fe41f89090a7849e8d50e5ccb4716b71b1d759cae2b285eb3dc4cd7",
+  "limits": {
+    "max_cpu_hours": 16,
+    "max_seconds": 14400,
+    "max_gb": 18,
+    "max_attempts": 2,
+    "max_fits": 16
+  }
+}
