@@ -48,6 +48,12 @@ The [brightness and direction replay](../progress/maps/native-triggers.md)
 found recurring native rank losses in all five separate searches. With
 T01 excluded the verified direction loss persisted in T32 alone. It
 permits an image probe. A removal refit requires a second region.
+The [private comparison planner](../progress/maps/study-native-plan.md)
+bound the T32 and T40 rank losses to eight brightness fits across the
+four development folds. Those are authorized job specifications. The
+measured bound admitted one timing field before any fit could launch.
+The coding-agent path kept the assignment pending without a matching
+approval for this exact question.
 The [encoder replay](../progress/maps/encoder-triggers.md) recovered
 two grid questions. With T28 excluded both shifts reduced route preference
 near seams in T32, permitting overlapping cores. No recorded search met

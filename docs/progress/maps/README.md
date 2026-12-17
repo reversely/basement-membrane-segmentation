@@ -20,6 +20,8 @@ reservations. Follow an [isolated fit and prediction](study-roles.md),
 through the [independent evaluator](study-evidence.md) and
 [review worklist](study-review.md) to see how measurements produce
 the next question.
+The [brightness and direction planner](study-native-plan.md) shows how
+signed losses lead to paired training, a single-region probe, or closure.
 
 ## From evidence to a decision
 
