@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "scope": "development",
+  "admit": "two-draw-reversal-and-screened-method",
+  "families": {
+    "head": {
+      "operator": "contour",
+      "regional_control": "identity",
+      "field_control": "identity",
+      "anchor": "identity",
+      "primary": "contour-tanh",
+      "parent": "original-tanh",
+      "control": "global-tanh",
+      "arms": [
+        "original-identity",
+        "original-tanh",
+        "global-identity",
+        "global-tanh",
+        "contour-identity",
+        "contour-tanh",
+        "shuffled-identity",
+        "shuffled-tanh"
+      ],
+      "required": [
+        "original-tanh",
+        "global-tanh",
+        "shuffled-tanh",
+        "contour-identity"
+      ],
+      "new_fits_per_fold": 0,
+      "geometry": "inner 8-connected contour with disk dilation of one encoder patch pitch in native pixels",
+      "steps_per_logit": 32,
+      "span_logits": 4
+    },
+    "depth": {
+      "operator": "fusion",
+      "regional_control": "parent",
+      "field_control": "late",
+      "anchor": "middle",
+      "primary": "gate",
+      "parent": "middle",
+      "control": "uniform",
+      "arms": [
+        "middle",
+        "final",
+        "uniform",
+        "gate",
+        "shuffled",
+        "adjacent"
+      ],
+      "required": [
+        "middle",
+        "final",
+        "uniform",
+        "shuffled",
+        "adjacent"
+      ],
+      "new_fits_per_fold": 4,
+      "geometry": "eight native neighbors of the bilinearly aligned vector, reflected at image limits",
+      "blocks": [
+        6,
+        9,
+        12
+      ],
+      "features": "final LayerNorm separately per block. Empirical mid-ranks of local contrasts at training draw pixels. Pointwise percentile ratio at 384 channels."
+    }
+  },
+  "unavailable": {
+    "examples": "The screened prior requires a blinded, independent audit of unmarked training locations with positive, negative and unresolved judgments. No such adjudications are available."
+  },
+  "max_fits": 32,
+  "limits": {
+    "max_cpu_hours": 16,
+    "max_seconds": 14400,
+    "max_gb": 18,
+    "max_attempts": 2
+  },
+  "review": {
+    "turns": 12,
+    "attempts_per_review": 2,
+    "max_output_tokens": 2700,
+    "max_input_tokens": 20800,
+    "max_response_chars": 10900,
+    "turn_seconds": 180,
+    "output_tokens": 26500,
+    "input_tokens": 230000,
+    "max_seconds": 43200,
+    "searches": 4,
+    "hits_per_search": 6
+  }
+}

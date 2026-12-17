@@ -16,6 +16,11 @@ tracks model, label, acquisition, context and measurement coverage.
 Check the primary methods and their transfer limitations before adopting a proposal.
 The [experiment agenda](../progress/literature/agenda.md) lists which
 observations are missing. The check on existing maps showed redistribution.
+The [two-draw protocol](../progress/cycles/model-investigations/refinements.md)
+defines tests of boundary calibration and local feature contrast. Its
+reversal rule reproduces T40 on both independent draws. The audit of
+unmarked training locations requires independent judgments. Keep it
+deferred while those judgments are unavailable.
 The matched contributors exposed a trade-off in every region. Do not retry
 the center-weighting branch under the same hypothesis. The intensity
 alignment test closed after a loss. Track the [five-region queue](../progress/five-region.md)

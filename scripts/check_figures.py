@@ -32,6 +32,7 @@ def local_mermaid(cache):
 def check_maps(page,root,output):
     path = root/'docs'/'progress'
     diagrams = [path/'research-map.md',*sorted((path/'maps').glob('*.md')),
+                *sorted((path/'cycles').glob('*/*.md')),
                 *sorted((path/'experiments').glob('*/protocol.md')),
                 *sorted((path/'experiments').glob('*/README.md'))]
     page.goto('about:blank')
