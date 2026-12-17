@@ -8,12 +8,13 @@ does not qualify as a withheld prediction.
 
 ## Visual presentation
 
-Choose **Play visual story** on the dashboard or open
+Choose **Open presentation** on the dashboard or open
 [Tracing the basement membrane](http://127.0.0.1:8765/presentation).
-The Three.js viewer uses WebGL 2. Press Space to play or pause, use the arrow
-buttons to change chapters and press F for full screen. Drag to rotate.
-Under **Serial imaging**, use **Single face** to compare the contours with the
-acquired pixels. **Virtual section** updates the projected profile as you tilt
+The Three.js viewer uses WebGL 2. Select a section or use **Previous** and
+**Next** to move at your own pace. Press F for full screen. Drag to rotate.
+**Segmentation** shows all four TEM examples together. **Hide drawings** reveals
+the original pixels. Under **SBF-SEM**, use **Single face** to compare each
+contour with its image. **Virtual sectioning** updates the projected profile as you tilt
 the plane. The source panel explains the evidence limits.
 
 The page ships with local assets. To present away from the dashboard, run

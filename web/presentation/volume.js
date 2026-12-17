@@ -165,15 +165,14 @@ function labels() {
   for (const color of ['#85f5d2', '#e1efef']) {
     svg.insertAdjacentHTML(
       'beforeend',
-      `<g stroke="${color}" stroke-width="1">
-      <path opacity=".76"/><circle r="7" opacity=".7"/><circle r="3" fill="${color}"/></g>`
+      `<path stroke="${color}" stroke-width="1" opacity=".8"/>`
     )
   }
   return (index, point, width, height) => {
     const x = ((point.x + 1) * width) / 2,
       y = ((1 - point.y) * height) / 2
     const label = $(index ? '#stack' : '#lamina')
-    const group = svg.children[index]
+    const leader = svg.children[index]
     const right = index === 1
     const tx = right ? width * 0.94 - label.offsetWidth : width * 0.085
     const ty = height / 2 + (right ? 0.32 : -0.4) * Math.min(height, width * 0.95)
@@ -181,18 +180,14 @@ function labels() {
     label.style.top = ty + 'px'
     const end = right ? tx : tx + label.offsetWidth
     const line = ty + label.offsetHeight + 5
-    group.firstElementChild.setAttribute(
+    leader.setAttribute(
       'd',
       `M${x} ${y} L${end} ${line} H${right ? tx + label.offsetWidth : tx}`
     )
-    for (const circle of group.querySelectorAll('circle')) {
-      circle.setAttribute('cx', x)
-      circle.setAttribute('cy', y)
-    }
   }
 }
 
-export function volume(traces, images, pause) {
+export function volume(traces, images, invalidate) {
   const renderer = new T.WebGLRenderer({ canvas: screen, alpha: true, antialias: true })
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2))
   const scene = new T.Scene()
@@ -247,13 +242,12 @@ export function volume(traces, images, pause) {
     yaw,
     pitch,
     drag,
-    manual,
-    dirty = true
+    manual
   function reset() {
     yaw = -0.67
     pitch = 0.52
     manual = false
-    dirty = true
+    invalidate()
   }
   reset()
   $('#home').onclick = reset
@@ -264,12 +258,12 @@ export function volume(traces, images, pause) {
     }
     yaw += x
     pitch = clamp(pitch + y, 0.08, 1.54)
-    manual = dirty = true
+    manual = true
+    invalidate()
   }
   screen.onpointerdown = (e) => {
     if (!e.isPrimary) return
     screen.setPointerCapture(e.pointerId)
-    pause()
     drag = e
   }
   screen.onpointermove = (e) => {
@@ -285,7 +279,6 @@ export function volume(traces, images, pause) {
     if (step) {
       e.preventDefault()
       e.stopPropagation()
-      pause()
       turn(...step)
     }
   }
@@ -300,29 +293,28 @@ export function volume(traces, images, pause) {
     camera.top = (height * span) / 2
     camera.bottom = -camera.top
     camera.updateProjectionMatrix()
-    dirty = true
+    invalidate()
   }).observe(screen)
-  let lastChapter, lastValue
-  return function draw(chapter, value, t, moving, elapsed) {
+  let lastChapter
+  return function draw(chapter, value, t) {
     if (!width || !height) return
     if (chapter !== lastChapter) reset()
-    if (!dirty && (!moving || manual) && value === lastValue) return
     const serial = chapter === 3,
       slicing = chapter === 4
     const active = 31 - value
     // The serial sequence opens looking down on the marked face. Pull
     // back to see the depth estimates, then dissolve the acquisition planes.
-    const overhead = serial && !manual ? 1 - smoothstep(elapsed, 38.5, 41.3) : 0
-    const transition = slicing ? smoothstep(elapsed, 49, 51) : 0
-    const angle = yaw + 0.43 * transition + Math.sin(t * 0.42) * 0.12
+    const overhead = serial && !manual ? 1 - smoothstep(t, 0, 1.4) : 0
+    const transition = slicing ? smoothstep(t, 0, 1.2) : 0
+    const angle = yaw + 0.43 * transition + Math.sin(t * 0.8) * 0.08
     model.rotation.set(
-      manual ? pitch : T.MathUtils.lerp(pitch + 0.04 * Math.sin(t * 0.65), Math.PI / 2, overhead),
+      manual ? pitch : T.MathUtils.lerp(pitch + 0.025 * Math.sin(t * 0.8), Math.PI / 2, overhead),
       manual ? yaw : angle * (1 - overhead),
       0,
       'XYZ'
     )
     model.scale.setScalar(1 + 0.22 * overhead)
-    phase.value = ((t * 0.14) % 1.5) - 0.25
+    phase.value = t * 0.45 - 0.25
     for (const [i, { face, ink, stroke, halo, sheet }] of layers.entries()) {
       const selected = serial && i === active
       const above = serial && i < active
@@ -341,7 +333,5 @@ export function volume(traces, images, pause) {
       place(1, project(new V(0.5, -halfDepth * 0.67, 0.24)), width, height)
     }
     lastChapter = chapter
-    lastValue = value
-    dirty = false
   }
 }

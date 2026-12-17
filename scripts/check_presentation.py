@@ -1,12 +1,12 @@
 ﻿"""Check the visual story against a running dashboard in one disposable tab."""
 import argparse
-import re
 import sys
+from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
 
 
-def check(page, url):
+def check(page, url, output):
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.on("response", lambda r: errors.append(r.url) if r.status >= 400 else None)
@@ -16,36 +16,56 @@ def check(page, url):
     expect(page.locator("#message")).to_be_hidden()
     page.locator("#source").click()
     expect(page.locator("dialog")).to_be_visible()
+    expect(page.locator("dialog a[target='_blank']")).to_have_text("Challenge 1.12 source data ↗")
     page.keyboard.press("Escape")
-    page.locator("#playback").click()
-    expect(page.locator("#elapsed")).to_have_text("0:01")
-    page.locator("#playback").click()
+    expect(page.locator("#playback, #kicker, h1 em, #leaders circle")).to_have_count(0)
 
     def chapter(index):
         button = page.locator("nav button").nth(index)
         button.click()
         expect(button).to_have_attribute("aria-current", "step")
+        expect(page.locator("h1")).to_have_css("font-style", "normal")
+        assert "Instrument Sans" in page.locator("h1").evaluate("e => getComputedStyle(e).fontFamily")
         assert page.evaluate("document.body.scrollWidth <= innerWidth")
+        if output:
+            page.screenshot(path=output / f"chapter-{index}-{page.viewport_size['width']}.png")
 
     chapter(0)
-    dot = page.locator("#leaders circle").first
-    expect(dot).to_have_attribute("cx", re.compile(r"[0-9.]+"))
-    before = dot.get_attribute("cx")
+    leader = page.locator("#leaders path").first
+    page.wait_for_function("document.querySelector('#leaders path').getTotalLength() > 0")
+    before = leader.get_attribute("d")
     page.locator("#volume").press("ArrowLeft")
-    expect(dot).not_to_have_attribute("cx", before)
+    expect(leader).not_to_have_attribute("d", before)
     page.locator("#home").click()
-    expect(dot).to_have_attribute("cx", before)
+    expect(leader).to_have_attribute("d", before)
 
     chapter(1)
     expect(page.locator("#field")).to_contain_text("T11")
     chapter(2)
-    for i, name in enumerate(("T44", "T11", "T39", "T17")):
-        page.locator("#choices button").nth(i).click()
-        expect(page.locator("#field")).to_contain_text(name)
-        page.locator("#annotation").click()
-        expect(page.locator("#spot")).to_be_hidden()
-        page.locator("#annotation").click()
-        expect(page.locator("#spot")).to_be_visible()
+    expect(page.locator("#examples .field")).to_have_text(["TEM T44", "TEM T11", "TEM T39", "TEM T17"])
+    panels = page.locator("#examples figure")
+    boxes = [panel.bounding_box() for panel in panels.all()]
+    assert boxes[0]["x"] == boxes[2]["x"] < boxes[1]["x"] == boxes[3]["x"]
+    assert boxes[0]["y"] == boxes[1]["y"] < boxes[2]["y"] == boxes[3]["y"]
+    for panel in panels.all():
+        expect(panel).to_be_in_viewport(ratio=0.99)
+    images = page.locator("#examples canvas")
+    # The source pixels are greyscale. Only the drawing adds colour.
+    has_drawing = """list => list.map(c => {
+        const pixels = c.getContext('2d').getImageData(0, 0, c.width, c.height).data
+        for (let i = 0; i < pixels.length; i += 4) {
+            if (pixels[i] !== pixels[i+1]) return true
+        }
+        return false
+    })"""
+    assert all(images.evaluate_all(has_drawing))
+    page.locator("#drawings").click()
+    assert not any(images.evaluate_all(has_drawing))
+    page.locator("#drawings").click()
+    page.locator("#forward").click()
+    expect(page.locator("#modes")).to_be_visible()
+    page.locator("#prev").click()
+    expect(page.locator("#examples")).to_be_visible()
 
     chapter(3)
     page.locator("#modes button").last.click()
@@ -70,14 +90,15 @@ def check(page, url):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--url", default="http://127.0.0.1:8765/presentation")
+    parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     with sync_playwright() as api:
-        browser = api.chromium.launch(channel="msedge" if sys.platform == "win32" else None)
+        browser = api.chromium.launch(headless=False, channel="msedge" if sys.platform == "win32" else None)
         page = browser.new_page(reduced_motion="reduce")
         try:
             for width, height in ((1440, 900), (390, 844)):
                 page.set_viewport_size(dict(width=width, height=height))
-                check(page, args.url)
+                check(page, args.url, args.output)
                 print(f"Presentation checked at {width} x {height}")
         finally:
             browser.close()

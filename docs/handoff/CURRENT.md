@@ -538,11 +538,11 @@ Full study dispatch and the coding backend still require end-to-end verification
 
 ## Virtual section evidence
 
-The [one-minute presentation](http://127.0.0.1:8765/presentation) illustrates
-four TEM segmentation challenges and a separate SBF-SEM surface. Its optical
+The [presentation](http://127.0.0.1:8765/presentation) shows four TEM
+segmentation challenges in a single grid and a separate SBF-SEM surface. Its optical
 flow starts from the drawing on 0031. The six propagated contours and expanded
 depth are illustrative. They supply no independent validation of the serial
-detector or a TEM prediction. Edge playback, rotation, single-face inspection,
+detector or a TEM prediction. Manual navigation, rotation, single-face inspection,
 overlay toggles and live sectioning were checked on Windows. See the
 [presentation commands](OPERATIONS.md#visual-presentation).
 

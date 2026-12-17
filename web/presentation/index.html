@@ -4,51 +4,35 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#060d12">
-  <title>Tracing the basement membrane · INTERPLANE</title>
+  <title>Tracing the basement membrane | INTERPLANE</title>
   <link rel="icon" href="/interplane.svg">
   <link rel="preload" href="/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/presentation/story.css">
   <script type="module" src="/presentation/story.js"></script>
 </head>
 <body>
-<svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/></symbol>
-  <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
-  <symbol id="shrink" viewBox="0 0 24 24"><path d="M9 4v5H4m11-5v5h5m0 6h-5v5m-6 0v-5H4"/></symbol>
-  <symbol id="play" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M6 4.7q0-2.4 2.2-1l12 7.1q2 1.2 0 2.4l-12 7.1Q6 21.7 6 19.3Z"/></symbol>
-  <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="5" stroke-linecap="butt" d="M7 4v16M17 4v16"/></symbol>
-  <symbol id="next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
-  <symbol id="orbit" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="5" ry="10"/><path d="M17 16c3-1 5-2.2 5-4 0-2.5-4.5-4.6-10-4.6S2 9.5 2 12c0 2 3 3.9 7.8 4.5l3.2.1m-2-2.5 2.4 2.5L11 19"/></symbol>
-  <symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2.5 8M4 4v6h6"/></symbol>
-  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
-  <symbol id="eye" viewBox="0 0 24 24"><path d="M1.5 12q10.5-16 21 0-10.5 16-21 0"/><circle cx="12" cy="12" r="3"/></symbol>
-</svg>
 <header>
   <a class="brand" href="/" aria-label="Interplane dashboard">
-    <svg viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" fill-opacity=".22" d="m2 12 18-9 18 9-18 9Z"/><path d="m2 20 18 9 18-9M2 28l18 9 18-9"/></svg>INTERPLANE
+    <img src="/interplane.svg" alt="">INTERPLANE
   </a>
   <div class="tools">
-    <button id="source"><svg><use href="#book"/></svg>Sources</button>
-    <button id="fullscreen" aria-label="Enter full screen" title="Full screen (F)"><svg><use href="#expand"/></svg></button>
+    <button id="source">Sources</button>
+    <button id="fullscreen" title="Full screen (F)">Full screen</button>
   </div>
 </header>
 <main>
   <article>
     <div id="narrative" aria-live="polite">
-      <div id="kicker"></div>
       <h1></h1>
       <p id="description"></p>
     </div>
-    <div id="choices" hidden aria-label="Segmentation challenges" role="group"></div>
+    <button id="drawings" hidden>Hide drawings</button>
     <div id="modes" hidden role="group" aria-label="Serial view">
       <button aria-pressed="true">3D stack</button>
       <button aria-pressed="false">Single face</button>
     </div>
-    <div class="playback">
-      <button id="playback" title="Play or pause (Space)"><svg><use href="#play"/></svg><span>Play story</span></button>
-      <div class="clock"><span id="elapsed">0:00</span> / 1:00</div>
-    </div>
   </article>
+  <section id="examples" hidden aria-label="Four TEM segmentation examples"></section>
   <section id="visual" aria-label="Microscopy viewer">
     <div id="scene">
       <canvas id="volume" tabindex="0" aria-label="Three-dimensional model from seven SBF-SEM faces. Drag or use arrow keys to rotate."></canvas>
@@ -64,31 +48,30 @@
       <div id="plate">
         <canvas id="tem"></canvas>
         <div id="scale"></div>
-        <div id="spot"></div>
         <div id="field"></div>
       </div>
     </div>
     <div class="viewerbar">
-      <div id="rotate"><svg><use href="#orbit"/></svg>Drag to rotate<button id="home" aria-label="Reset view" title="Reset view"><svg><use href="#reset"/></svg></button></div>
-      <button id="annotation" hidden aria-pressed="true"><svg><use href="#eye"/></svg><span>Hide drawing</span></button>
+      <div id="rotate">Drag to rotate<button id="home">Reset view</button></div>
+      <button id="annotation" hidden>Hide drawing</button>
       <label id="slider" hidden><span></span><input type="range"><output></output></label>
     </div>
-    <div id="message" role="status">Loading micrographs…</div>
   </section>
+  <div id="message" role="status">Loading micrographs…</div>
 </main>
 <footer>
-  <nav aria-label="Story chapters"></nav>
+  <nav aria-label="Presentation sections"></nav>
   <div class="arrows">
-    <button id="prev" title="Previous chapter (←)" aria-label="Previous chapter"><svg><use href="#next"/></svg></button>
-    <button id="forward" title="Next chapter (→)" aria-label="Next chapter"><svg><use href="#next"/></svg></button>
+    <button id="prev" title="Previous section (←)">Previous</button>
+    <button id="forward" title="Next section (→)">Next</button>
   </div>
 </footer>
 <dialog aria-labelledby="notes">
-  <button id="dismiss" aria-label="Close sources"><svg><use href="#close"/></svg></button>
-  <h2 id="notes">Sources &amp; interpretation</h2>
-  <p>Human lung tissue, Os80_IIb. Charité – Universitätsmedizin Berlin, <a href="https://nomad.physik.hu-berlin.de/projects/NE1mfyAZTMGXYMzBg_bhCQ/files" target="_blank" rel="noopener">NOMAD challenge 1.12 ↗</a>. The two modalities show different sites.</p>
+  <button id="dismiss">Close</button>
+  <h2 id="notes">Sources and interpretation</h2>
+  <p>Human lung tissue, Os80_IIb. Charité – Universitätsmedizin Berlin, <a href="https://nomad.physik.hu-berlin.de/projects/NE1mfyAZTMGXYMzBg_bhCQ/files" target="_blank" rel="noopener">Challenge 1.12 source data ↗</a>. The two modalities show different sites.</p>
   <h3>Transmission electron microscopy</h3>
-  <p>T11 and T39 sample 5.510 nm per pixel. T17 and T44 sample 3.377 nm per pixel. The mint overlays are supplied basal lamina drawings. Their brush widths cannot establish physical thickness. Circles indicate areas for discussion.</p>
+  <p>T11 and T39 sample 5.510 nm per pixel. T17 and T44 sample 3.377 nm per pixel. The mint overlays are supplied basal lamina drawings. Their brush widths cannot establish physical thickness.</p>
   <h3>Serial block-face scanning electron microscopy</h3>
   <p>Seven 1,024 × 960 px crops of faces 0025–0031 at 7 nm per pixel. Only 0031 has a drawing. We traced its centre and estimated the other six contours by following local image motion. The shaded sheet interpolates these estimates. Its identity across depth is unverified.</p>
   <h3>Virtual sectioning</h3>

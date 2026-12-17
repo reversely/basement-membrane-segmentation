@@ -5,156 +5,74 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)')
 const chapters = [
   [
     'Introduction',
-    0,
-    'Human lung · Electron microscopy',
-    'Tracing the <br>basement <br><em>membrane</em>',
-    'The basement membrane is a thin sheet of extracellular matrix. In a transmission electron micrograph, we see a two-dimensional profile of that sheet.'
+    'Tracing the basement membrane',
+    'When researchers examine a basement membrane under a transmission electron microscope, they see a two-dimensional view of a three-dimensional structure.'
   ],
   [
-    'TEM imaging',
-    8,
-    'Transmission electron microscopy',
-    'A sheet <br>in <em>section</em>',
-    'The mint drawing locates the basal lamina, the part of the basement membrane we want to segment. To find its physical edges, we need to examine the original pixels.'
+    'TEM',
+    'Basal lamina in a TEM image',
+    'The drawing shows where the basal lamina runs through this section of human lung tissue. To find its edges, researchers examine changes in contrast across the band.'
   ],
-  ['Segmentation', 18, 'Automated segmentation'],
+  ['Segmentation', 'Segmentation challenges'],
   [
-    'Serial imaging',
-    38,
-    'Serial block-face SEM',
-    'Following <br>the <em>surface</em>',
-    'At a different site in the lung, a scanning electron microscope images successive faces of a tissue block. We track the contour drawn on face 0031 through six earlier images to estimate a surface.'
+    'SBF-SEM',
+    'Serial block-face electron microscopy',
+    'At a different site in the lung, we can follow the basal lamina through seven successive images. We start with the drawing on face 0031 and estimate its course in the six earlier images.'
   ],
   [
-    'Virtual section',
-    49,
-    'Computational sectioning',
-    'A virtual <br><em>section</em>',
-    'Tilt the gold plane through the reconstructed sheet. The line where they meet shows how the same surface can produce different two-dimensional profiles.'
+    'Virtual sectioning',
+    'Virtual sectioning',
+    'We reconstruct a local surface from the seven contours. Tilt the cutting plane to see how the same surface appears in two dimensions at different angles.'
   ]
 ]
+// Focus positions are fractions of the verified TEM crops.
 const challenges = [
-  [
-    'Curvature',
-    'bend',
-    'A sharp <br><em>bend</em>',
-    'A segmentation algorithm can take a shortcut across a fold. The trace may stay connected while losing the curvature of the basal lamina.',
-    45,
-    54
-  ],
-  [
-    'Weak contrast',
-    'contrast',
-    'A fading <br><em>boundary</em>',
-    'As contrast falls, the basal lamina blends into the surrounding tissue. An algorithm may drop a stretch of the band or misplace its edges.',
-    61,
-    76
-  ],
-  [
-    'Nearby boundaries',
-    'adjacent',
-    'Competing <br><em>boundaries</em>',
-    'A nearby cell border can look like the basal lamina. A trace that switches to it can look continuous while following the wrong structure.',
-    60,
-    41
-  ],
-  [
-    'Apparent gap',
-    'gap',
-    'A genuine <br><em>opening?</em>',
-    'Weak contrast, an oblique cut or a real aperture can all leave a gap in the trace. Filling it automatically could hide an opening.',
-    62,
-    58
-  ]
+  ['bend', 'Curvature', 'A trace can cut across a bend and miss part of the membrane.', 0.45, 0.54],
+  ['contrast', 'Weak contrast', 'The algorithm can lose track of the membrane as it fades.', 0.61, 0.76],
+  ['adjacent', 'Nearby boundaries', 'The trace can switch to a neighbouring cell boundary.', 0.60, 0.41],
+  ['gap', 'Apparent gap', 'A gap in the trace alone cannot confirm a genuine opening.', 0.62, 0.58]
 ]
-let chapter = -1,
-  example = -1,
-  elapsed = 0,
-  playing = false,
-  drawn = true,
-  value = 31
-let study,
-  renderVolume,
-  lastFrame,
-  idle = 0,
-  reveal = 0,
-  single = false
+const sections = ['introduction', 'tem', 'segmentation', 'sbf-sem', 'virtual-section']
+
+let chapter = 0, drawn = true, single = false, value = 31
+let study, renderVolume, start, request
 const faces = []
-const duration = 60
 const frames = new Map()
 const mic = $('#tem')
 const plate = mic.getContext('2d')
-const overlay = document.createElement('canvas')
-const mask = overlay.getContext('2d', { willReadFrequently: true })
-const buttons = chapters.map(([name, start], i) => {
+const buttons = chapters.map(([name], i) => {
   const button = document.createElement('button')
-  button.innerHTML = '<span>0' + (i + 1) + '</span>' + name
-  button.setAttribute('aria-label', name)
-  button.onclick = () => seek(start)
+  button.textContent = name
+  button.onclick = () => showChapter(i)
   $('nav').append(button)
   return button
 })
-const options = challenges.map(([name], i) => {
-  const button = document.createElement('button')
-  button.textContent = name
-  button.onclick = () => seek(chapters[2][1] + 5 * i)
-  $('#choices').append(button)
-  return button
+
+const examples = challenges.map(([key, name, note, x, y]) => {
+  const figure = document.createElement('figure')
+  figure.innerHTML = `<div class="crop"><canvas></canvas><span class="field"></span><span class="scale"></span></div>
+    <figcaption><strong></strong><span></span></figcaption>`
+  figure.querySelector('strong').textContent = name
+  figure.querySelector('figcaption span').textContent = note
+  $('#examples').append(figure)
+  return { key, name, x, y, figure, canvas: figure.querySelector('canvas') }
 })
 
-function animate(element) {
-  if (!reduceMotion.matches)
-    element.animate(
-      [
-        { opacity: 0.2, transform: 'translateY(8px)' },
-        { opacity: 1, transform: 'none' }
-      ],
-      { duration: 460, easing: 'ease-out' }
-    )
+async function load(key) {
+  const image = new Image()
+  image.src = window.embeddedStudy?.images[key] ?? '/presentation/data/' + key + '.png'
+  await image.decode()
+  return image
 }
 
-function showFace() {
-  const i = 31 - value
-  const label = i ? 'Estimated contour' : 'Drawing centre'
-  $('#field').textContent = 'SBF-SEM · 00' + value + (drawn ? ' · ' + label : '')
-  $('#scale').textContent = '1 µm'
-  $('#scale').style.width = 100000 / (7 * 1024) + '%'
-  $('#spot').hidden = true
-  mic.width = 1024
-  mic.height = 960
-  mic.setAttribute('aria-label', $('#field').textContent)
-  plate.drawImage(faces[i], 0, 0)
-  if (drawn) {
-    plate.beginPath()
-    for (const [x, y] of study.traces[i]) plate.lineTo(x, y)
-    plate.strokeStyle = '#55ffcf'
-    plate.lineWidth = 6
-    plate.stroke()
-  }
-}
-
-function setImage() {
-  const key = example < 0 ? 'field' : challenges[example][1]
-  const {
-    pitch,
-    field,
-    crop: [, , w, h]
-  } = study.tem[key]
-  const [image, drawing] = frames.get(key)
-  mic.width = overlay.width = w
-  mic.height = overlay.height = h
-  mic.setAttribute('aria-label', 'TEM ' + field + (example >= 0 ? ' · ' + challenges[example][0] : ''))
-  $('#field').textContent = 'TEM · ' + field
-  const nm = pitch * w > 5000 ? 1000 : 500
-  $('#scale').textContent = nm === 1000 ? '1 µm' : '500 nm'
-  $('#scale').style.width = (nm * 100) / (pitch * w) + '%'
-  $('#spot').hidden = example < 0
-  if (example >= 0) {
-    $('#spot').style.left = challenges[example][4] + '%'
-    $('#spot').style.top = challenges[example][5] + '%'
-  }
+async function prepareTEM(key) {
+  const [image, drawing] = await Promise.all([load(key), load(key + '-mask')])
+  const overlay = document.createElement('canvas')
+  overlay.width = drawing.width
+  overlay.height = drawing.height
+  const mask = overlay.getContext('2d')
   mask.drawImage(drawing, 0, 0)
-  const pixels = mask.getImageData(0, 0, w, h)
+  const pixels = mask.getImageData(0, 0, drawing.width, drawing.height)
   for (let i = 0; i < pixels.data.length; i += 4) {
     pixels.data[i + 3] = pixels.data[i] ? 182 : 0
     pixels.data[i] = 20
@@ -162,227 +80,196 @@ function setImage() {
     pixels.data[i + 2] = 192
   }
   mask.putImageData(pixels, 0, 0)
-  reveal = reduceMotion.matches ? 1 : 0
-  plate.drawImage(image, 0, 0)
-  animate($('#plate'))
+  frames.set(key, { image, overlay })
 }
-function paint() {
-  if (single) return showFace()
-  const key = example < 0 ? 'field' : challenges[example][1]
-  plate.drawImage(frames.get(key)[0], 0, 0)
-  if (drawn && reveal > 0) {
-    const width = mic.width * reveal
-    plate.drawImage(overlay, 0, 0, width, mic.height, 0, 0, width, mic.height)
+
+function scaleBar(element, widthNm) {
+  const compact = element.parentElement.clientWidth < 320
+  const nm = widthNm > (compact ? 2000 : 5000) ? 1000 : 500
+  element.textContent = nm === 1000 ? '1 µm' : nm + ' nm'
+  element.style.width = (nm * 100) / widthNm + '%'
+}
+
+// Fit each panel without stretching the image. Both layers and the scale bar
+// use the same native-pixel window, including after a resize or full screen.
+function drawExamples() {
+  if (!study || chapter !== 2) return
+  for (const { key, name, x, y, figure, canvas } of examples) {
+    const { field, pitch } = study.tem[key]
+    const { image, overlay } = frames.get(key)
+    const ratio = canvas.clientWidth / canvas.clientHeight
+    if (!Number.isFinite(ratio) || !ratio) continue
+    const w = Math.min(image.width, Math.round(image.height * ratio))
+    const h = Math.min(image.height, Math.round(image.width / ratio))
+    const left = Math.round(Math.max(0, Math.min(image.width - w, image.width * x - w / 2)))
+    const top = Math.round(Math.max(0, Math.min(image.height - h, image.height * y - h / 2)))
+    canvas.width = w
+    canvas.height = h
+    const ctx = canvas.getContext('2d')
+    ctx.drawImage(image, -left, -top)
+    if (drawn) ctx.drawImage(overlay, -left, -top)
+    canvas.setAttribute('aria-label', name + ' in TEM ' + field)
+    figure.querySelector('.field').textContent = 'TEM ' + field
+    scaleBar(figure.querySelector('.scale'), w * pitch)
   }
-  $('#spot').hidden = example < 0 || !drawn
 }
-function controls() {
-  $('#playback span').textContent = playing
-    ? 'Pause'
-    : elapsed === duration
-      ? 'Replay'
-      : elapsed
-        ? 'Resume'
-        : 'Play story'
-  $('#playback use').setAttribute('href', playing ? '#pause' : elapsed === duration ? '#reset' : '#play')
-  $('#annotation span').textContent = (drawn ? 'Hide ' : 'Show ') + (single ? 'contour' : 'drawing')
-  $('#annotation').setAttribute('aria-pressed', drawn)
-  $('#prev').disabled = chapter === 0
-  $('#forward').disabled = chapter === 4
+const resize = new ResizeObserver(drawExamples)
+for (const { canvas } of examples) resize.observe(canvas)
+
+function drawImage() {
+  if (!study) return
+  if (chapter === 2) return drawExamples()
+  if (!single && chapter !== 1) return
+  const index = 31 - value
+  const { field, pitch } = study.tem.field
+  const { image, overlay } = frames.get('field')
+  const source = single ? faces[index] : image
+  mic.width = source.width
+  mic.height = source.height
+  let label = 'TEM ' + field
+  if (single) {
+    label = 'SBF-SEM 00' + value
+    if (drawn) label += index ? ' (estimated contour)' : ' (drawing centre)'
+  }
+  $('#field').textContent = label
+  mic.setAttribute('aria-label', label)
+  scaleBar($('#scale'), mic.width * (single ? 7 : pitch))
+  plate.drawImage(source, 0, 0)
+  if (!drawn) return
+  if (!single) return plate.drawImage(overlay, 0, 0)
+  plate.beginPath()
+  for (const [x, y] of study.traces[index]) plate.lineTo(x, y)
+  plate.strokeStyle = '#55ffcf'
+  plate.lineWidth = 6
+  plate.stroke()
 }
-function pause() {
-  playing = false
-  controls()
+
+function toggleDrawing() {
+  drawn = !drawn
+  updateDrawing()
 }
-function seek(seconds) {
-  pause()
-  elapsed = seconds
-  update()
-  if (seconds === 38) slider(31)
-  if (seconds === 49) slider(20)
+function updateDrawing() {
+  const action = drawn ? 'Hide ' : 'Show '
+  $('#annotation').textContent = action + (single ? 'contour' : 'drawing')
+  $('#drawings').textContent = action + 'drawings'
+  drawImage()
 }
-function toggle() {
-  if (elapsed === duration) seek(0)
-  playing = !playing
-  controls()
-}
+
 function slider(n) {
-  const changed = n !== value
   value = n
   $('#slider input').value = n
   $('#slider output').textContent = chapter === 3 ? '00' + n : n + '°'
   if (chapter === 3) $('#lamina').textContent = n === 31 ? 'Drawn contour' : 'Estimated contour'
-  if (changed && single && study) showFace()
+  if (single) drawImage()
 }
+
 function mode(useFace) {
   single = useFace
-  const flat = single || chapter === 1 || chapter === 2
+  const flat = single || chapter === 1
   $('#micrograph').hidden = $('#annotation').hidden = !flat
-  $('#scene').hidden = $('#rotate').hidden = flat
+  $('#scene').hidden = $('#rotate').hidden = flat || chapter === 2
   $('#plate').classList.toggle('serial', single)
   $('#modes').hidden = chapter !== 3
   $('#modes button:first-child').setAttribute('aria-pressed', !single)
   $('#modes button:last-child').setAttribute('aria-pressed', single)
-  if (single && study) showFace()
-  controls()
+  updateDrawing()
+  invalidate()
 }
-function update() {
-  const index = chapters.findLastIndex(([, start]) => elapsed >= start)
-  const target = index === 2 ? Math.min(3, Math.floor((elapsed - 18) / 5)) : -1
-  if (chapter !== index || target !== example) {
-    const changed = chapter !== index
-    chapter = index
-    example = target
-    const micro = index === 1 || index === 2
-    const [, , kicker, title, copy] = chapters[index]
-    $('#kicker').textContent = kicker
-    $('h1').innerHTML = index === 2 ? challenges[target][2] : title
-    $('#description').textContent = index === 2 ? challenges[target][3] : copy
-    $('#choices').hidden = index !== 2
-    options.forEach((option, i) => option.setAttribute('aria-pressed', i === example))
-    buttons.forEach((button, i) => {
-      if (i === chapter) button.setAttribute('aria-current', 'step')
-      else button.removeAttribute('aria-current')
-    })
-    if (changed) drawn = true
-    mode(false)
-    $('#profile').hidden = index !== 4
-    $('#lamina').hidden = $('#stack').hidden = index === 4
-    $('#leaders').toggleAttribute('hidden', index === 4)
-    $('#stack').textContent = index === 3 ? 'Expanded depth' : 'SBF-SEM stack'
-    $('#slider').hidden = index < 3
-    if (index === 0) $('#lamina').textContent = 'Basal lamina'
-    if (index >= 3) {
-      $('#slider span').textContent = index === 3 ? 'Face' : 'Tilt'
-      const input = $('#slider input')
-      input.min = index === 3 ? 25 : -40
-      input.max = index === 3 ? 31 : 40
-      slider(index === 3 ? 31 : 20)
-    }
-    if (micro && study) {
-      setImage()
-      paint()
-    }
-    animate($('#narrative'))
-    if (changed && !micro && !(playing && index === 4)) animate($('#scene'))
-    controls()
-  }
-  if (playing && chapter === 3) slider(31 - Math.min(6, Math.floor(((elapsed - 38) * 7) / 11)))
-  if (playing && chapter === 4) slider(Math.round(37 * Math.cos(((elapsed - 49) * Math.PI) / 10)))
-  $('#elapsed').textContent =
-    Math.floor(elapsed / 60) + ':' + String(Math.floor(elapsed % 60)).padStart(2, '0')
+
+function showChapter(index) {
+  chapter = index
+  const hash = '#' + sections[index]
+  if (location.hash !== hash && (index || location.hash)) history.replaceState(null, '', hash)
+  const [, title, copy] = chapters[index]
+  const grid = index === 2
+  $('main').classList.toggle('comparison', grid)
+  $('h1').textContent = title
+  $('#description').hidden = grid
+  $('#description').textContent = copy ?? ''
+  $('#examples').hidden = $('#drawings').hidden = !grid
+  $('#visual').hidden = grid
   buttons.forEach((button, i) => {
-    const end = chapters[i + 1]?.[1] ?? duration
-    const progress = (elapsed - chapters[i][1]) / (end - chapters[i][1])
-    button.style.setProperty('--progress', Math.min(1, Math.max(i === chapter ? 0.06 : 0, progress)))
+    if (i === chapter) button.setAttribute('aria-current', 'step')
+    else button.removeAttribute('aria-current')
   })
-}
-
-function tick(now) {
-  const delta = lastFrame ? (now - lastFrame) / 1000 : 0
-  lastFrame = now
-  if (playing) {
-    elapsed = Math.min(duration, elapsed + delta)
-    update()
-    if (elapsed === duration) pause()
-  }
-  if (chapter === 1 || chapter === 2) {
-    if (reveal < 1) {
-      reveal = Math.min(1, reveal + delta * 0.8)
-      paint()
-    }
-  } else if (!single) {
-    const moving = !reduceMotion.matches && (playing || (chapter === 0 && !elapsed))
-    if (moving) idle += delta
-    renderVolume?.(chapter, value, idle, moving, playing && moving ? elapsed : duration)
-  }
-  requestAnimationFrame(tick)
-}
-
-$('#playback').onclick = toggle
-$('#prev').onclick = () => seek(chapters[chapter - 1][1])
-$('#forward').onclick = () => seek(chapters[chapter + 1][1])
-$('#slider input').oninput = (e) => {
-  pause()
-  slider(Number(e.target.value))
-}
-$('#modes button:first-child').onclick = () => {
-  pause()
+  $('#prev').disabled = index === 0
+  $('#forward').disabled = index === chapters.length - 1
+  $('#profile').hidden = index !== 4
+  $('#lamina').hidden = $('#stack').hidden = index === 4
+  $('#leaders').toggleAttribute('hidden', index === 4)
+  $('#stack').textContent = index === 3 ? 'Expanded depth' : 'SBF-SEM stack'
+  $('#slider').hidden = index < 3
+  if (index === 0) $('#lamina').textContent = 'Basal lamina'
+  drawn = true
   mode(false)
+  if (index >= 3) {
+    const input = $('#slider input')
+    $('#slider span').textContent = index === 3 ? 'Block face' : 'Section angle'
+    input.min = index === 3 ? 25 : -40
+    input.max = index === 3 ? 31 : 40
+    slider(index === 3 ? 31 : 20)
+  }
+  start = performance.now()
 }
-$('#modes button:last-child').onclick = () => {
-  pause()
-  mode(true)
+
+// Only animate the model as the section opens. Navigation stays manual.
+function draw(now) {
+  const t = reduceMotion.matches ? 4 : Math.min(4, (now - start) / 1000)
+  if (!$('#scene').hidden) renderVolume(chapter, value, t)
+  request = t < 4 && !$('#scene').hidden ? requestAnimationFrame(draw) : null
 }
-$('#annotation').onclick = () => {
-  pause()
-  drawn = !drawn
-  reveal = 1
-  if (study) paint()
-  controls()
+function invalidate() {
+  if (renderVolume && !request && !$('#scene').hidden) request = requestAnimationFrame(draw)
 }
-$('#source').onclick = () => {
-  pause()
-  $('dialog').showModal()
+
+$('#prev').onclick = () => showChapter(chapter - 1)
+$('#forward').onclick = () => showChapter(chapter + 1)
+$('#slider input').oninput = (e) => {
+  slider(Number(e.target.value))
+  invalidate()
 }
+$('#modes button:first-child').onclick = () => mode(false)
+$('#modes button:last-child').onclick = () => mode(true)
+$('#annotation').onclick = $('#drawings').onclick = toggleDrawing
+$('#source').onclick = () => $('dialog').showModal()
 $('#dismiss').onclick = () => $('dialog').close()
 $('#fullscreen').hidden = !document.fullscreenEnabled
 $('#fullscreen').onclick = () =>
   document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()
 document.onfullscreenchange = () => {
-  $('#fullscreen use').setAttribute('href', document.fullscreenElement ? '#shrink' : '#expand')
-  $('#fullscreen').setAttribute(
-    'aria-label',
-    document.fullscreenElement ? 'Exit full screen' : 'Enter full screen'
-  )
+  $('#fullscreen').textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen'
 }
 document.onkeydown = (e) => {
   if ($('dialog').open || e.target.matches('input') || e.ctrlKey || e.metaKey || e.altKey) return
   if (e.key === 'ArrowRight') $('#forward').click()
   if (e.key === 'ArrowLeft') $('#prev').click()
   if (e.key === 'f') $('#fullscreen').click()
-  if (e.code === 'Space' && !e.target.matches('button,a')) {
-    e.preventDefault()
-    toggle()
-  }
-}
-document.onvisibilitychange = () => {
-  lastFrame = null
-  if (document.hidden) pause()
 }
 
+function openSection() {
+  showChapter(Math.max(0, sections.indexOf(location.hash.slice(1))))
+}
+window.addEventListener('hashchange', openSection)
+
 async function init() {
-  update()
-  async function load(key) {
-    const image = new Image()
-    image.src = window.embeddedStudy?.images[key] ?? '/presentation/data/' + key + '.png'
-    await image.decode()
-    return image
-  }
+  openSection()
   const data = window.embeddedStudy?.data ?? (await (await fetch('/presentation/data/study.json')).json())
   await Promise.all([
-    ...data.traces.map(async (_, i) => {
-      faces[i] = await load(31 - i)
-    }),
-    ...Object.keys(data.tem).map(async (name) => {
-      frames.set(name, await Promise.all([load(name), load(name + '-mask')]))
-    })
+    ...data.traces.map(async (_, i) => { faces[i] = await load(31 - i) }),
+    ...Object.keys(data.tem).map(prepareTEM)
   ])
   study = data
+  drawImage()
   try {
-    renderVolume = volume(data.traces, faces, pause)
+    renderVolume = volume(data.traces, faces, invalidate)
+    $('#message').hidden = true
+    start = performance.now()
+    invalidate()
   } catch (error) {
     console.error(error)
     $('#scene').append($('#message'))
     $('#message').textContent = 'The 3D view needs WebGL 2. TEM images and single faces remain available.'
   }
-  if (chapter === 1 || chapter === 2) {
-    setImage()
-    paint()
-  }
-  if (single) showFace()
-  $('#message').hidden = !!renderVolume
-  requestAnimationFrame(tick)
 }
 init().catch((error) => {
   $('#message').textContent = 'Could not load the reference images. Reload to try again.'
