@@ -277,6 +277,13 @@ Each plan retains its own start time, resource limits and attempt counts.
 An explicit pause on the second plan stays in force. Once the first plan
 finishes, the same controller follows the remaining draws to assessment.
 
+A transient Windows sharing violation during replacement of a timing sample
+interrupted admission while draws 1 and 2 kept running. The scheduler now
+reads only command identity and lifecycle. The cost view retries the sample
+read for up to half a second and reports a persistent failure. Resuming the
+controller preserved both original dispatches and admitted 3 and 4 when the
+slots freed. Check dispatch counts before interpreting a restart as a refit.
+
 ## Measure the protected study roles
 
 Use the extracted NOMAD root and pinned encoder from this workspace.

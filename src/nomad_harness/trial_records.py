@@ -107,7 +107,8 @@ def live(record):
     """Show live stage counts without writing workstation state into the published map."""
     from .desk import command_history,trial_status
     trials = trial_status()
-    running = {r['trial_id'] for r in command_history() if 'trial_id' in r and r['status'] in ('starting','running')}
+    running = {r['trial_id'] for r in command_history(progress=False)
+               if 'trial_id' in r and r['status'] in ('starting','running')}
     output = deepcopy(record)
     output['trials'] = trials
     from .cycle_records import local_status

@@ -28,7 +28,20 @@ PANE = ROOT / 'scripts' / 'nomad_pane.py'
 VIEWS = ('Overview', 'Research', 'Journal', 'Monitor', 'Jobs', 'Trials')
 
 
-def trial_status(root=STATE.parent/'trials'):
+def _timings(db, root, identity):
+    """A Windows reader can briefly encounter a sample pending replacement."""
+    until = time.monotonic()+0.5
+    while True:
+        try:
+            return totals(db,root,identity)
+        except PermissionError as exc:
+            if (os.name!='nt' or not exc.filename or Path(exc.filename).parent != root/'usage'
+                    or time.monotonic()>=until):
+                raise
+            time.sleep(0.025)
+
+
+def trial_status(root=STATE.parent/'trials', *, timings=True):
     """Only disclose coverage and timing while a comparison is still in progress."""
     records = []
     for path in sorted(root.glob('*/ledger.sqlite')):
@@ -42,7 +55,7 @@ def trial_status(root=STATE.parent/'trials'):
                 stages = db.execute("""SELECT phase,count(*),sum(state='committed'),
                     sum(state='blocked'),sum(attempt) FROM jobs GROUP BY phase ORDER BY min(rowid)""").fetchall()
                 current = db.execute("SELECT phase,fold,method,leased_at FROM jobs WHERE state='leased'").fetchone()
-                usage = totals(db,path.parent,study[-1])
+                usage = _timings(db,path.parent,study[-1]) if timings else {}
             finally:
                 db.close()
         except sqlite3.OperationalError:
@@ -56,10 +69,10 @@ def trial_status(root=STATE.parent/'trials'):
     return sorted(records,key=lambda r:r['started'])
 
 
-def command_history(state=STATE):
+def command_history(state=STATE, *, progress=True):
     """Expose command names, scope and status while keeping raw arguments and stdout local."""
     records = []
-    trials = {t['id']:t for t in trial_status(state.parent/'trials')}
+    trials = {t['id']:t for t in trial_status(state.parent/'trials',timings=False)} if progress else {}
     for source in (state/'commands').glob('*/request.json'):
         request = json.loads(source.read_text(encoding='utf-8'))
         args = request['arguments']

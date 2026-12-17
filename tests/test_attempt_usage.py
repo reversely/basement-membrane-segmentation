@@ -1,11 +1,28 @@
 """Reconcile actual study attempts with the local timing stream."""
 import json
 import sqlite3
+from cProfile import Profile
 
 import pytest
 
 from nomad_harness import attempt_usage, desk
 from nomad_harness.trial_control import PRIVATE
+
+
+def test_scheduler_reads_only_command_lifecycle():
+    """A sampled timing file cannot decide whether there is room for more work."""
+    from nomad_harness.cycle_runner import active_trials
+    with Profile() as profile:
+        active = active_trials()
+    called = {v.code for v in profile.getstats()}
+    assert desk.command_history.__code__ in called
+    assert desk.trial_status.__code__ not in called
+    assert attempt_usage.totals.__code__ not in called
+    assert active <= {row['trial_id'] for row in desk.command_history(progress=False)
+                      if 'trial_id' in row}
+    with Profile() as display:
+        desk.command_history()
+    assert attempt_usage.totals.__code__ not in {v.code for v in display.getstats()}
 
 
 def test_observed_attempts_and_missing_timing_are_disjoint():
@@ -17,7 +34,7 @@ def test_observed_attempts_and_missing_timing_are_disjoint():
             study = db.execute('SELECT manifest_hash FROM study').fetchone()
             if not study:
                 continue
-            t = attempt_usage.totals(db,p.parent,study[0])
+            t = desk._timings(db,p.parent,study[0])
             counts = t['cost_coverage']
             events = [json.loads(r[0]) for r in db.execute("SELECT detail FROM events WHERE kind='cost'")]
             isolated = [json.loads(r[0]) for r in db.execute("SELECT detail FROM events WHERE kind='isolated_cpu'")]

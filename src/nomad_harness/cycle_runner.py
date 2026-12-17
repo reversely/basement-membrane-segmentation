@@ -94,7 +94,7 @@ def enqueue_successor(cycle,parent):
 
 
 def active_trials():
-    return {r['trial_id'] for r in desk.command_history()
+    return {r['trial_id'] for r in desk.command_history(progress=False)
             if r.get('trial_id') and r['status'] in ('running','starting')}
 
 
