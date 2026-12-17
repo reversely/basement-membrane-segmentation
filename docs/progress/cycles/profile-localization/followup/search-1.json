@@ -1,0 +1,105 @@
+{
+  "server": "valency",
+  "started": "2026-12-17T16:04:56.692470+00:00",
+  "query": {
+    "id": "search-1",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Transmission electron microscopy membrane intensity profiles local background subtraction illumination correction quantitative contrast measurement",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  "plan": "14ff7aef298391ad605fe75914270be7d69913da44242bbde13430613d408ab4",
+  "response_digest": "cd5452ed4b6307a2f0467a44e15c2092f71db8f7b0cc1de556a5b49e9c107df7",
+  "papers": [
+    {
+      "id": "30981155",
+      "title": "An ImageJ tool for simplified post-treatment of TEM phase contrast images (SPCI).",
+      "doi": "10.1016/j.micron.2019.01.006",
+      "source": "pubmed",
+      "base_id": "30981155",
+      "first_author": "Amandine, Verguet",
+      "author_count": 4,
+      "first_available": {
+        "value": "2019-03-28",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "25863868",
+      "title": "Accurate membrane tracing in three-dimensional reconstructions from electron cryotomography data.",
+      "doi": "10.1016/j.ultramic.2015.03.021",
+      "source": "pubmed",
+      "base_id": "25863868",
+      "first_author": "Page, Christopher",
+      "author_count": 3,
+      "first_available": {
+        "value": "2015-03-30",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "10573828",
+      "title": "An approach to an objective background subtraction for elemental mapping with core-edges down to 50 eV: description, evaluation and application.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "10573828",
+      "first_author": "Haking, A",
+      "author_count": 6,
+      "first_available": {
+        "value": "1999-11",
+        "precision": "month",
+        "basis": "journal_issue"
+      }
+    },
+    {
+      "id": "22728402",
+      "title": "Fast, spatially varying CTF correction in TEM.",
+      "doi": "10.1016/j.ultramic.2012.05.002",
+      "source": "pubmed",
+      "base_id": "22728402",
+      "first_author": "Voortman, Lenard M",
+      "author_count": 4,
+      "first_available": {
+        "value": "2012-05-14",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "21616152",
+      "title": "A differential structure approach to membrane segmentation in electron tomography.",
+      "doi": "10.1016/j.jsb.2011.05.010",
+      "source": "pubmed",
+      "base_id": "21616152",
+      "first_author": "Martinez-Sanchez, Antonio",
+      "author_count": 3,
+      "first_available": {
+        "value": "2011-05-17",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "19169423",
+      "title": "ENHANCEMENT OF CELL BOUNDARIES IN TRANSMISSION ELECTRON MICROSCOPY IMAGES.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "19169423",
+      "first_author": "Tasdizen, Tolga",
+      "author_count": 4,
+      "first_available": {
+        "value": "2005",
+        "precision": "year",
+        "basis": "journal_issue"
+      }
+    }
+  ]
+}

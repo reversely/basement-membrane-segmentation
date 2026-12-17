@@ -9,6 +9,9 @@ The map covers the path from input and supervision through the model to review a
 The [paired training map](replication-fit.md) traces the matched centerline
 and painted-site controls. The [replication decision tree](../cycles/paired-draws/protocol.md)
 shows how evidence from all five new draws will be combined.
+The [directional comparison](directional-continuity.md) connects the
+[frozen sources](directional-sources.md) and [operator](directional-filter.md)
+to the shuffled-control failure and field inspector.
 
 The [private selection and confirmation map](finalist.md) covers the
 separate question of which procedure to carry into a sealed region.

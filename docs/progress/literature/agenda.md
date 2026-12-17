@@ -31,7 +31,7 @@ Each question follows a measured problem and a screened area review. The decisio
 
 ## Encoder and learned features
 
-The included abstracts provide indirect methodological support. None establishes an aligned-gating advantage in lung TEM. The observed Dice gains justify testing whether complementary representations alone explain the improvement.
+Propose a controlled mechanism test. The hypothesis is that slowly varying local intensity offsets explain a measurable component of persistent shared-site error independently of boundary displacement. Profile modeling and localization uncertainty motivate this decomposition (21616152, 23085430, 15458626). An alternative boundary definition provides a competing explanation (25863868). The strongest counterevidence is that shuffled consistently beats aligned on error despite inferior Dice. T39 also worsens at jointly reached sites on both draws by 0.391 and 0.678 grey levels. These observations undermine a coverage-only explanation and leave displacement, profile distortion and annotation error plausible. They do not establish background bias.
 
 <a id="encoder-depth"></a>
 

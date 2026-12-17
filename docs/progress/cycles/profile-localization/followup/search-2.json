@@ -1,0 +1,95 @@
+{
+  "server": "valency",
+  "started": "2026-12-17T16:05:00.154321+00:00",
+  "query": {
+    "id": "search-2",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Electron microscopy membrane boundary localization subpixel edge fitting normal intensity profiles displacement uncertainty and segmentation coverage",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  "plan": "14ff7aef298391ad605fe75914270be7d69913da44242bbde13430613d408ab4",
+  "response_digest": "0d16dff497bc96304b66bd368622b3549b59549cfde142fc859808274461ac1a",
+  "papers": [
+    {
+      "id": "21616152",
+      "title": "A differential structure approach to membrane segmentation in electron tomography.",
+      "doi": "10.1016/j.jsb.2011.05.010",
+      "source": "pubmed",
+      "base_id": "21616152",
+      "first_author": "Martinez-Sanchez, Antonio",
+      "author_count": 3,
+      "first_available": {
+        "value": "2011-05-17",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "25863868",
+      "title": "Accurate membrane tracing in three-dimensional reconstructions from electron cryotomography data.",
+      "doi": "10.1016/j.ultramic.2015.03.021",
+      "source": "pubmed",
+      "base_id": "25863868",
+      "first_author": "Page, Christopher",
+      "author_count": 3,
+      "first_available": {
+        "value": "2015-03-30",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "15458626",
+      "title": "Methods for generating high-resolution structural models from electron microscope tomography data.",
+      "doi": "10.1016/j.str.2004.07.022",
+      "source": "pubmed",
+      "base_id": "15458626",
+      "first_author": "Ress, David B",
+      "author_count": 4
+    },
+    {
+      "id": "23085430",
+      "title": "A ridge-based framework for segmentation of 3D electron microscopy datasets.",
+      "doi": "10.1016/j.jsb.2012.10.002",
+      "source": "pubmed",
+      "base_id": "23085430",
+      "first_author": "Martinez-Sanchez, Antonio",
+      "author_count": 3,
+      "first_available": {
+        "value": "2012-10-17",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "42537199",
+      "title": "Super-resolved segmentation in blurred and noisy images by iterative edge reconstruction.",
+      "doi": "10.1364/OL.600248",
+      "source": "pubmed",
+      "base_id": "42537199",
+      "first_author": "Vazquez, Guillermo D Brinatti",
+      "author_count": 3,
+      "first_available": {
+        "value": "2026-08-01",
+        "precision": "day",
+        "basis": "journal_issue"
+      }
+    },
+    {
+      "id": "22479430",
+      "title": "A 3D image filter for parameter-free segmentation of macromolecular structures from electron tomograms.",
+      "doi": "10.1371/journal.pone.0033697",
+      "source": "pubmed",
+      "base_id": "22479430",
+      "first_author": "Ali, Rubbiya A",
+      "author_count": 6
+    }
+  ]
+}

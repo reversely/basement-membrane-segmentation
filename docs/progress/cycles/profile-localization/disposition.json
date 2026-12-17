@@ -1,0 +1,7 @@
+{
+  "review": "a7d0df29d683447a989e30e9236dfb60225dacdb70be47b0a82310e1d65227af",
+  "recorded": "2026-12-17T16:08:51Z",
+  "action": "defer",
+  "reason": "The proposed gradient and displacement test requires manufactured perturbations. The project uses acquired images and observed measurements. No perturbed images, masks or scores were created.",
+  "reopen": "A separate real-data question would need paired acquisitions with measured displacement or illumination differences, defined scoring regions and complete controls. Existing predictions remain available for inspection."
+}

@@ -2124,3 +2124,65 @@ Measured result · [paired-draws-3](../threads/paired-draws-3.md) · [paired-dra
 Centerline minus equal-count painted support changed the mean longest omission by -32.86 nm. Dice changed +1.118 pp (+2.49% relative), precision +1.190 pp and recall +1.676 pp.
 
 With equal field weights the omission change was -25.96 nm. T40 changed +16.09 nm.
+
+<a id="directional-continuity-measured"></a>
+
+## 2026-12-17 · 16:04 UTC | Does following local tangents improve profile localization?
+
+Measured result · [directional-continuity](../threads/directional-continuity.md) · [fusion-encoder-depth](../threads/fusion-encoder-depth.md) · [fusion-encoder-depth-repeat](../threads/fusion-encoder-depth-repeat.md) · [controls-fusion-encoder-depth](../threads/controls-fusion-encoder-depth.md) · [controls-fusion-encoder-depth-repeat](../threads/controls-fusion-encoder-depth-repeat.md) · [Source](../experiments/directional-continuity/results.json)
+
+Draw 1 had higher or equal profile error against shuffled (+0.3035), higher error than block 6 on T46. Draw 2 had higher or equal profile error against shuffled (+0.1248). The filter stays out of the five-region comparison.
+
+Draw 1 · Equal recall against block 6. Mean field error changed -0.1852 grey levels, mean profile reach +0.150 pp and equal-region Dice +0.710 pp (+1.66% relative). T44 error -0.1256 · T46 error +0.2629.
+
+Draw 1 · Frozen cutoff against block 6. Mean field error changed -0.2782 grey levels, mean profile reach -0.146 pp and equal-region Dice +0.427 pp (+1.07% relative). T44 error -0.4909 · T46 error -0.4169.
+
+Draw 2 · Equal recall against block 6. Mean field error changed -0.1802 grey levels, mean profile reach -0.477 pp and equal-region Dice +0.519 pp (+1.20% relative). T44 error -0.3983 · T46 error -0.1189.
+
+Draw 2 · Frozen cutoff against block 6. Mean field error changed -0.1960 grey levels, mean profile reach -1.165 pp and equal-region Dice +0.328 pp (+0.84% relative). T44 error -0.4080 · T46 error -0.1768.
+
+<a id="directional-continuity-interpretation"></a>
+
+## 2026-12-17 · 16:04 UTC | Reconcile placement and coverage
+
+Interpretation · [directional-continuity](../threads/directional-continuity.md) · [fusion-encoder-depth](../threads/fusion-encoder-depth.md) · [fusion-encoder-depth-repeat](../threads/fusion-encoder-depth-repeat.md) · [controls-fusion-encoder-depth](../threads/controls-fusion-encoder-depth.md) · [controls-fusion-encoder-depth-repeat](../threads/controls-fusion-encoder-depth-repeat.md) · [Source](../cycles/profile-localization/interpretation.json)
+
+Reject promotion. Both draws pass matched Dice and five of six profile comparisons, but fail shuffled. The prediction is unmet, consistency fails and eligibility is false. Nothing is unresolved. Against middle, matched error improves by 0.185 and 0.180 grey levels, below 0.5, with Dice gains of 0.0071 and 0.0052. Frozen-threshold error improves by 0.278 and 0.196, with Dice gains of 0.0043 and 0.0033. Matched error improves in six of eight fields on each draw. Deployed error improves in seven and six respectively.
+
+Shuffled beats aligned on both draws. Aligned error increases by 0.304 and 0.125 matched, and 0.179 and 0.092 deployed, despite higher Dice. On repeat, deployed error also rises against isotropic and contrast by 0.052 and 0.002. Against middle, the first draw’s worst matched field is T46 (+0.263), failing the guard despite T44 passing. Both guards pass on repeat, but T39 worsens by 0.413 matched. T39 is the worst deployed field on both draws (+0.345 and +0.404).
+
+Coverage and contrast fidelity diverge. Against middle, matched reach changes by +0.0015 and −0.0048. Deployed reach falls by 0.0015 and 0.0117 despite small recall gains. T46 deployed reach falls by 0.0263 and 0.0762, with Dice losses of 0.0130 and 0.0211 despite lower error. Shared-site error improves in seven of eight fields on both draws. T39 alone worsens by 0.391 across 703 sites and 0.678 across 714 sites. Changing site coverage alone cannot explain that persistent error.
+
+Matched recall uses the drawing. Only deployed thresholds are frozen. Shared-site comparisons condition on jointly reached sites and cannot establish performance at missed sites. Field deltas are against middle only. Reused drawings provide no independent validation or causal attribution.
+
+Can local background correction distinguish contrast bias from boundary displacement at jointly reached sites, and reduce the worst-field error on independent lung TEM drawings without sacrificing frozen-threshold reach or Dice?
+
+<a id="directional-continuity-research"></a>
+
+## 2026-12-17 · 16:05 UTC | Screen the next localization question
+
+Valency review · [directional-continuity](../threads/directional-continuity.md) · [fusion-encoder-depth](../threads/fusion-encoder-depth.md) · [fusion-encoder-depth-repeat](../threads/fusion-encoder-depth-repeat.md) · [controls-fusion-encoder-depth](../threads/controls-fusion-encoder-depth.md) · [controls-fusion-encoder-depth-repeat](../threads/controls-fusion-encoder-depth-repeat.md) · [Source](../cycles/profile-localization/followup/review.json)
+
+Propose a controlled mechanism test. The hypothesis is that slowly varying local intensity offsets explain a measurable component of persistent shared-site error independently of boundary displacement. Profile modeling and localization uncertainty motivate this decomposition (21616152, 23085430, 15458626). An alternative boundary definition provides a competing explanation (25863868). The strongest counterevidence is that shuffled consistently beats aligned on error despite inferior Dice. T39 also worsens at jointly reached sites on both draws by 0.391 and 0.678 grey levels. These observations undermine a coverage-only explanation and leave displacement, profile distortion and annotation error plausible. They do not establish background bias.
+
+The included abstracts concern predominantly three-dimensional EM or tomography. Their acquisition geometry, profile assumptions and validation targets differ from two-dimensional lung TEM. No reported effect size transfers. Existing clean images support controlled perturbations with known reference intensities and displacements. Incomplete drawings support sampling annotated stretches only. They cannot establish whole-field specificity, independent anatomical accuracy or performance at unmarked boundaries.
+
+Freeze the existing estimator, thresholds, sampling coordinates and profile normals. Add a measurement-only correction that estimates a linear local background from fixed outer profile bands and subtracts its deviation from the clean reference background for diagnostic evaluation. For the deployable arm, estimate background from the observed profile alone and express membrane contrast relative to that baseline. Evaluate displacement separately using a prespecified asymmetric profile fit. Never supply clean reference values to the deployable arm.
+
+On held-out clean-image patches subjected to known additive background gradients, the observed-only correction will reduce worst-field mean absolute contrast error relative to the uncorrected estimator. It will preserve localization under displacement-only perturbations and retain frozen-threshold reach and Dice. A correction benefit confined to reference-assisted measurements fails the hypothesis.
+
+Use paired clean, background-only, displacement-only and combined perturbations at identical annotated sites. Include an unchanged-image sham and a position-only fitting arm. Freeze perturbation magnitudes, flank widths, exclusions and field allocation before evaluation. Score against clean-image contrast and injected displacement. Report each field separately, including T39 and T46 as exploratory stress cases. Keep segmentation fixed for the measurement experiment and verify identical masks.
+
+Reject if the observed-only arm fails to strictly reduce maximum field mean absolute contrast error in either background-containing condition, increases that maximum in the sham, increases maximum field mean absolute displacement error in the displacement-only condition, or changes any frozen mask, reach or Dice. Reject a background-specific interpretation if position-only fitting achieves equal or lower worst-field contrast error in both background-containing conditions.
+
+Confirm access to clean pixel arrays, annotated coordinates, frozen estimator outputs and sufficient uncontaminated flank samples. Reserve previously unused fields for confirmatory perturbation testing. Independent lung drawings with explicit evaluation regions remain necessary before claiming anatomical improvement or promotion. If no unused fields exist, restrict this experiment to exploratory mechanism identification and defer confirmation.
+
+<a id="directional-continuity-scope"></a>
+
+## 2026-12-17 · 16:08 UTC | Defer the perturbation proposal
+
+Scope decision · [directional-continuity](../threads/directional-continuity.md) · [fusion-encoder-depth](../threads/fusion-encoder-depth.md) · [fusion-encoder-depth-repeat](../threads/fusion-encoder-depth-repeat.md) · [controls-fusion-encoder-depth](../threads/controls-fusion-encoder-depth.md) · [controls-fusion-encoder-depth-repeat](../threads/controls-fusion-encoder-depth-repeat.md) · [Source](../cycles/profile-localization/disposition.json)
+
+The proposed gradient and displacement test requires manufactured perturbations. The project uses acquired images and observed measurements. No perturbed images, masks or scores were created.
+
+A separate real-data question would need paired acquisitions with measured displacement or illumination differences, defined scoring regions and complete controls. Existing predictions remain available for inspection.

@@ -1,6 +1,6 @@
 # Reviewed papers by area
 
-67 Valency searches returned 573 records and 414 distinct source IDs. The workers retained 120 distinct IDs for 138 readings across areas. These counts use source IDs, so two versions of a study need separate screening.
+69 Valency searches returned 585 records and 422 distinct source IDs. The workers retained 124 distinct IDs for 142 readings across areas. These counts use source IDs, so two versions of a study need separate screening.
 
 Dates refer to the first availability reported by Valency. Month and year precision are preserved. These readings cover the abstracts. Follow the linked titles for the primary sources.
 
@@ -10,7 +10,7 @@ Dates refer to the first availability reported by Valency. Month and year precis
 
 Does reading a middle transformer block help the same classifier follow membrane bends better than reading late or final tokens?
 
-At T32, gated 6 + 9 loses 0.0220 and 0.0413 Dice against gated 6 + 12 despite increased recall. T46 reverses direction between draws. The prior gate also retained structural advantages. Training-recall matching leaves validation recall differences. Reused images and uncertain unmarked anatomy limit generalization.
+The included abstracts concern predominantly three-dimensional EM or tomography. Their acquisition geometry, profile assumptions and validation targets differ from two-dimensional lung TEM. No reported effect size transfers. Existing clean images support controlled perturbations with known reference intensities and displacements. Incomplete drawings support sampling annotated stretches only. They cannot establish whole-field specificity, independent anatomical accuracy or performance at unmarked boundaries.
 
 [Review](representation/README.md) · [Queries](representation/queries.json) · [All screening decisions](representation/screening.json)
 
@@ -37,6 +37,42 @@ Screened for the gate follow-up. Radon-like features and multiscale context prov
 **Transfer limit** · The strongest counterevidence is that shuffled gating consistently beat contrast gating, uniform fusion nearly tied it, and adjacent-depth fusion won Dice while losing profile fidelity. T44 consistently favored adjacent depth on Dice and T46 reversed. Increased recall also accompanied worse profile error against the middle block. Geometry could reinforce coherent unrelated texture or bridge genuine gaps. Neural EM results cannot establish lung-specific scales, acceptable displacement or effect sizes. Incomplete drawings cannot distinguish unmarked anatomy from false positives.
 
 [pubmed 22003676](../cycles/model-investigations/refinements/encoder-depth-repeat/followup/search-1.json) · [After two draws · Would membrane orientation and continuity cues improve profile fidelity at comparable recall? The next experiment should compare geometry-guided weighting with contrast, uniform and shuffled controls, retain adjacent-depth fusion, and measure profile error and field-level reversals alongside Dice. Independent adjudication of additional predictions would distinguish misplaced boundaries from incomplete annotation and determine whether to prioritize spatial selection or annotation coverage.](agenda.md#method-fusion-encoder-depth) · [Also reviewed in context](#context-22003676)
+
+<a id="representation-21616152"></a>
+
+### Martinez-Sanchez, Antonio et al. · 2011-05-17 · electronic publication
+
+[A differential structure approach to membrane segmentation in electron tomography.](https://pubmed.ncbi.nlm.nih.gov/21616152/)
+
+Screened for the aligned follow-up. Local differential structure and membrane profile modeling motivate separate estimation of position and intensity.
+
+**Transfer limit** · The included abstracts concern predominantly three-dimensional EM or tomography. Their acquisition geometry, profile assumptions and validation targets differ from two-dimensional lung TEM. No reported effect size transfers. Existing clean images support controlled perturbations with known reference intensities and displacements. Incomplete drawings support sampling annotated stretches only. They cannot establish whole-field specificity, independent anatomical accuracy or performance at unmarked boundaries.
+
+[pubmed 21616152](../cycles/profile-localization/followup/search-1.json)
+
+<a id="representation-23085430"></a>
+
+### Martinez-Sanchez, Antonio et al. · 2012-10-17 · electronic publication
+
+[A ridge-based framework for segmentation of 3D electron microscopy datasets.](https://pubmed.ncbi.nlm.nih.gov/23085430/)
+
+Screened for the aligned follow-up. Asymmetric ridge modeling provides a concrete way to distinguish profile shape from position.
+
+**Transfer limit** · The included abstracts concern predominantly three-dimensional EM or tomography. Their acquisition geometry, profile assumptions and validation targets differ from two-dimensional lung TEM. No reported effect size transfers. Existing clean images support controlled perturbations with known reference intensities and displacements. Incomplete drawings support sampling annotated stretches only. They cannot establish whole-field specificity, independent anatomical accuracy or performance at unmarked boundaries.
+
+[pubmed 23085430](../cycles/profile-localization/followup/search-2.json)
+
+<a id="representation-25863868"></a>
+
+### Page, Christopher et al. · 2015-03-30 · electronic publication
+
+[Accurate membrane tracing in three-dimensional reconstructions from electron cryotomography data.](https://pubmed.ncbi.nlm.nih.gov/25863868/)
+
+Screened for the aligned follow-up. Provides an alternative boundary-localization principle independent of explicit membrane tracing.
+
+**Transfer limit** · The included abstracts concern predominantly three-dimensional EM or tomography. Their acquisition geometry, profile assumptions and validation targets differ from two-dimensional lung TEM. No reported effect size transfers. Existing clean images support controlled perturbations with known reference intensities and displacements. Incomplete drawings support sampling annotated stretches only. They cannot establish whole-field specificity, independent anatomical accuracy or performance at unmarked boundaries.
+
+[pubmed 25863868](../cycles/profile-localization/followup/search-1.json)
 
 <a id="representation-30483069"></a>
 
@@ -301,6 +337,18 @@ Screened for the overlap-middle follow-up. Hierarchical experts directly motivat
 **Transfer limit** · Matching training recall tests whether the advantage survives a common training operating point. It cannot fully separate calibration from ranking because validation recall may drift and one operating point cannot establish ranking dominance. Equal-area R, F and P remain invariant under threshold changes alone. These five regions provide no independent validation.
 
 [arxiv 2611.32290v1](../cycles/model-investigations/continuations/five-encoder-depth/search-1.json)
+
+<a id="representation-15458626"></a>
+
+### Ress, David B et al. · Undated · date basis unavailable
+
+[Methods for generating high-resolution structural models from electron microscope tomography data.](https://pubmed.ncbi.nlm.nih.gov/15458626/)
+
+Screened for the aligned follow-up. Gradient-based spatial uncertainty and synthetic validation inform localization controls.
+
+**Transfer limit** · The included abstracts concern predominantly three-dimensional EM or tomography. Their acquisition geometry, profile assumptions and validation targets differ from two-dimensional lung TEM. No reported effect size transfers. Existing clean images support controlled perturbations with known reference intensities and displacements. Incomplete drawings support sampling annotated stretches only. They cannot establish whole-field specificity, independent anatomical accuracy or performance at unmarked boundaries.
+
+[pubmed 15458626](../cycles/profile-localization/followup/search-2.json)
 
 <a id="representation-39365717"></a>
 

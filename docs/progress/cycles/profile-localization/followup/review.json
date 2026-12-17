@@ -1,0 +1,85 @@
+{
+  "response_digest": "667f8ee223543dc1f8a88948f56cf1e3eb5d48822b1ab8311c9111211b98fdfc",
+  "turn": "df589e4d5ae4eccd9b0e1c2084b5a4b80adea7a15303fe3fc4fb2d3e582e76e8",
+  "usage": {
+    "input_tokens": 12696,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 915,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T16:05:33.762564+00:00",
+  "review": {
+    "action": "propose",
+    "screening": [
+      {
+        "id": "30981155",
+        "status": "background",
+        "reason": "Single-image phase retrieval offers qualitative enhancement without quantitative contrast validation."
+      },
+      {
+        "id": "25863868",
+        "status": "included",
+        "reason": "Provides an alternative boundary-localization principle independent of explicit membrane tracing."
+      },
+      {
+        "id": "10573828",
+        "status": "excluded",
+        "reason": "Spectral background estimation requires energy-filtered measurements unavailable here."
+      },
+      {
+        "id": "22728402",
+        "status": "background",
+        "reason": "Spatially varying defocus is a competing explanation for contrast variation, but correction requires acquisition information."
+      },
+      {
+        "id": "21616152",
+        "status": "included",
+        "reason": "Local differential structure and membrane profile modeling motivate separate estimation of position and intensity."
+      },
+      {
+        "id": "19169423",
+        "status": "background",
+        "reason": "Relevant TEM enhancement problem, but the abstract reports no quantitative validation or separation of mechanisms."
+      },
+      {
+        "id": "15458626",
+        "status": "included",
+        "reason": "Gradient-based spatial uncertainty and synthetic validation inform localization controls."
+      },
+      {
+        "id": "23085430",
+        "status": "included",
+        "reason": "Asymmetric ridge modeling provides a concrete way to distinguish profile shape from position."
+      },
+      {
+        "id": "42537199",
+        "status": "background",
+        "reason": "Supports testing localization under blur and noise, with insufficient evidence of applicability to lung TEM membranes."
+      },
+      {
+        "id": "22479430",
+        "status": "excluded",
+        "reason": "Truncated abstract prevents complete assessment of the reported validation and limitations."
+      }
+    ],
+    "sources": [
+      "25863868",
+      "21616152",
+      "15458626",
+      "23085430"
+    ],
+    "finding": "Propose a controlled mechanism test. The hypothesis is that slowly varying local intensity offsets explain a measurable component of persistent shared-site error independently of boundary displacement. Profile modeling and localization uncertainty motivate this decomposition (21616152, 23085430, 15458626). An alternative boundary definition provides a competing explanation (25863868). The strongest counterevidence is that shuffled consistently beats aligned on error despite inferior Dice. T39 also worsens at jointly reached sites on both draws by 0.391 and 0.678 grey levels. These observations undermine a coverage-only explanation and leave displacement, profile distortion and annotation error plausible. They do not establish background bias.",
+    "limitation": "The included abstracts concern predominantly three-dimensional EM or tomography. Their acquisition geometry, profile assumptions and validation targets differ from two-dimensional lung TEM. No reported effect size transfers. Existing clean images support controlled perturbations with known reference intensities and displacements. Incomplete drawings support sampling annotated stretches only. They cannot establish whole-field specificity, independent anatomical accuracy or performance at unmarked boundaries.",
+    "change": "Freeze the existing estimator, thresholds, sampling coordinates and profile normals. Add a measurement-only correction that estimates a linear local background from fixed outer profile bands and subtracts its deviation from the clean reference background for diagnostic evaluation. For the deployable arm, estimate background from the observed profile alone and express membrane contrast relative to that baseline. Evaluate displacement separately using a prespecified asymmetric profile fit. Never supply clean reference values to the deployable arm.",
+    "prediction": "On held-out clean-image patches subjected to known additive background gradients, the observed-only correction will reduce worst-field mean absolute contrast error relative to the uncorrected estimator. It will preserve localization under displacement-only perturbations and retain frozen-threshold reach and Dice. A correction benefit confined to reference-assisted measurements fails the hypothesis.",
+    "control": "Use paired clean, background-only, displacement-only and combined perturbations at identical annotated sites. Include an unchanged-image sham and a position-only fitting arm. Freeze perturbation magnitudes, flank widths, exclusions and field allocation before evaluation. Score against clean-image contrast and injected displacement. Report each field separately, including T39 and T46 as exploratory stress cases. Keep segmentation fixed for the measurement experiment and verify identical masks.",
+    "reject_if": "Reject if the observed-only arm fails to strictly reduce maximum field mean absolute contrast error in either background-containing condition, increases that maximum in the sham, increases maximum field mean absolute displacement error in the displacement-only condition, or changes any frozen mask, reach or Dice. Reject a background-specific interpretation if position-only fitting achieves equal or lower worst-field contrast error in both background-containing conditions.",
+    "prerequisites": "Confirm access to clean pixel arrays, annotated coordinates, frozen estimator outputs and sufficient uncontaminated flank samples. Reserve previously unused fields for confirmatory perturbation testing. Independent lung drawings with explicit evaluation regions remain necessary before claiming anatomical improvement or promotion. If no unused fields exist, restrict this experiment to exploratory mechanism identification and defer confirmation."
+  },
+  "interpretation": "14ff7aef298391ad605fe75914270be7d69913da44242bbde13430613d408ab4",
+  "searches": [
+    "9f86c4f491b41344c5e7b0dd19c2a2b0b729beb8b6d88e3e4228cd7c3cf2f080",
+    "527e1d2de65a80e8e3ba3029f22344e23e104775adfe40e7cc4e5f15eb3e7e77"
+  ]
+}

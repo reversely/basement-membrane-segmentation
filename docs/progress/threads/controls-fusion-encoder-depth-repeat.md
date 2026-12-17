@@ -100,6 +100,30 @@ Spend the comparison. The registered test isolates directional propagation on fr
 
 Match marked recall at 50%. Compare the aligned filter with four matched controls and both original references. Use the frozen training cutoffs for a second reading.
 
+### Does following local tangents improve profile localization?
+
+2026-12-17 · 16:04 UTC · Measured result · [Full entry](../cycles/journal.md#directional-continuity-measured)
+
+Draw 1 had higher or equal profile error against shuffled (+0.3035), higher error than block 6 on T46. Draw 2 had higher or equal profile error against shuffled (+0.1248). The filter stays out of the five-region comparison.
+
+### Reconcile placement and coverage
+
+2026-12-17 · 16:04 UTC · Interpretation · [Full entry](../cycles/journal.md#directional-continuity-interpretation)
+
+Reject promotion. Both draws pass matched Dice and five of six profile comparisons, but fail shuffled. The prediction is unmet, consistency fails and eligibility is false. Nothing is unresolved. Against middle, matched error improves by 0.185 and 0.180 grey levels, below 0.5, with Dice gains of 0.0071 and 0.0052. Frozen-threshold error improves by 0.278 and 0.196, with Dice gains of 0.0043 and 0.0033. Matched error improves in six of eight fields on each draw. Deployed error improves in seven and six respectively.
+
+### Screen the next localization question
+
+2026-12-17 · 16:05 UTC · Valency review · [Full entry](../cycles/journal.md#directional-continuity-research)
+
+Propose a controlled mechanism test. The hypothesis is that slowly varying local intensity offsets explain a measurable component of persistent shared-site error independently of boundary displacement. Profile modeling and localization uncertainty motivate this decomposition (21616152, 23085430, 15458626). An alternative boundary definition provides a competing explanation (25863868). The strongest counterevidence is that shuffled consistently beats aligned on error despite inferior Dice. T39 also worsens at jointly reached sites on both draws by 0.391 and 0.678 grey levels. These observations undermine a coverage-only explanation and leave displacement, profile distortion and annotation error plausible. They do not establish background bias.
+
+### Defer the perturbation proposal
+
+2026-12-17 · 16:08 UTC · Scope decision · [Full entry](../cycles/journal.md#directional-continuity-scope)
+
+The proposed gradient and displacement test requires manufactured perturbations. The project uses acquired images and observed measurements. No perturbed images, masks or scores were created.
+
 ## Related questions
 
 - [Does spatial weighting improve block 6 and 9 fusion? · offset 0](controls-fusion-encoder-depth.md)

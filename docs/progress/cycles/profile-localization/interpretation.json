@@ -1,0 +1,25 @@
+{
+  "response_digest": "5a41fddca5099daff86abcb3c42922db4d5794a9b58e5d5fd728c21e5b4006d1",
+  "turn": "8a5b7c19d8c56c1b4e98c1320a68cac12f9a8602a6dd9ceffb766ae4c4e23419",
+  "usage": {
+    "input_tokens": 14522,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 533,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T16:04:52.597955+00:00",
+  "packet": "7f19b27f4bb9dde0b222e167c4f91396753661dbb7b1b858101a545babf4f68e",
+  "outcome": "1068f5d8b4510fa23cd3674fae3fa3a85aff79dca08592a35ff653d66e7fd595",
+  "hypotheses": {
+    "finding": "Reject promotion. Both draws pass matched Dice and five of six profile comparisons, but fail shuffled. The prediction is unmet, consistency fails and eligibility is false. Nothing is unresolved. Against middle, matched error improves by 0.185 and 0.180 grey levels, below 0.5, with Dice gains of 0.0071 and 0.0052. Frozen-threshold error improves by 0.278 and 0.196, with Dice gains of 0.0043 and 0.0033. Matched error improves in six of eight fields on each draw. Deployed error improves in seven and six respectively.",
+    "counterexample": "Shuffled beats aligned on both draws. Aligned error increases by 0.304 and 0.125 matched, and 0.179 and 0.092 deployed, despite higher Dice. On repeat, deployed error also rises against isotropic and contrast by 0.052 and 0.002. Against middle, the first draw’s worst matched field is T46 (+0.263), failing the guard despite T44 passing. Both guards pass on repeat, but T39 worsens by 0.413 matched. T39 is the worst deployed field on both draws (+0.345 and +0.404).",
+    "mechanism": "Coverage and contrast fidelity diverge. Against middle, matched reach changes by +0.0015 and −0.0048. Deployed reach falls by 0.0015 and 0.0117 despite small recall gains. T46 deployed reach falls by 0.0263 and 0.0762, with Dice losses of 0.0130 and 0.0211 despite lower error. Shared-site error improves in seven of eight fields on both draws. T39 alone worsens by 0.391 across 703 sites and 0.678 across 714 sites. Changing site coverage alone cannot explain that persistent error.",
+    "limitation": "Matched recall uses the drawing. Only deployed thresholds are frozen. Shared-site comparisons condition on jointly reached sites and cannot establish performance at missed sites. Field deltas are against middle only. Reused drawings provide no independent validation or causal attribution.",
+    "question": "Can local background correction distinguish contrast bias from boundary displacement at jointly reached sites, and reduce the worst-field error on independent lung TEM drawings without sacrificing frozen-threshold reach or Dice?",
+    "queries": [
+      "Transmission electron microscopy membrane intensity profiles local background subtraction illumination correction quantitative contrast measurement",
+      "Electron microscopy membrane boundary localization subpixel edge fitting normal intensity profiles displacement uncertainty and segmentation coverage"
+    ]
+  }
+}

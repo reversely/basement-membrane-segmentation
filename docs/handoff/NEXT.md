@@ -106,12 +106,12 @@ do not turn faintness or a review ranking into the sole research objective.
 
 ## 3. Monitor supervision, budgets, replay and GUI
 
-- Follow the first adaptive sampling comparison in `lung01` through the
-  [scheduler](../progress/maps/study-policy.md) decision. The T01 benchmark
-  has completed. Timing grants and efficacy comparisons count separately.
-- Check the [localization decision](../progress/cycles/profile-localization/protocol.md)
-  across every matched control. Retain the frozen operating cutoff and
-  diagnostic recall readings separately from the five-region ranking.
+- Follow the matched smoothing comparison in `lung01` through the
+  [scheduler](../progress/maps/study-policy.md) decision. Sampling finished.
+  Timing grants and efficacy comparisons count separately.
+- The [localization decision](../progress/maps/directional-continuity.md)
+  rejected the filter. Keep the perturbation proposal deferred. New
+  evidence requires observed acquisitions and independent comparison regions.
 - Verify the [private confirmation policy](../progress/maps/study-selection.md)
   on fresh scores and the saved-build replay. Keep a failed build separate
   from a negative result.

@@ -12,10 +12,21 @@ def measured(t, d, outcome):
     name = t['id']
     r = outcome['results']
     owner.check_result(d,r)
+    failures = []
+    for i,v in enumerate(r['draws'].values(),1):
+        if v['tests'] is None:
+            continue
+        tests = v['tests']
+        reasons = ['higher or equal profile error against '+k+' ('+signed(v['matched'][k]['error']['delta'])+')'
+                   for k,ok in tests['profile'].items() if not ok]
+        if not tests['dice']:
+            reasons.append('lower Dice than block 6')
+        reasons.extend('higher error than block 6 on '+f for f,ok in tests['guard'].items() if not ok)
+        if reasons:
+            failures.append('Draw '+str(i)+' had '+', '.join(reasons)+'.')
     text = ('Insufficient common support. The mechanism is unresolved.' if not r['available']
             else 'The aligned operator passed both draws and the field consistency check.' if r['eligible']
-            else 'The aggregate prediction held, with worse localization on a guard field.' if r['prediction_met']
-            else 'At least one required error or Dice comparison failed. No transfer.')
+            else ' '.join(failures)+' The filter stays out of the five-region comparison.')
     t.update(status='Supported' if r['eligible'] else 'Discard' if r['prediction_met'] is False else 'Mixed',
              outcome=outcome,decision=text,next='Interpret both draws and investigate the strongest counterexample.')
     lines, rows = [text],[]
@@ -129,4 +140,12 @@ def attach(root, program, topics, by_area, append):
         append(report['completed'],'Valency review','Screen the next localization question',tags,[name],
                [v[k] for k in ('finding','limitation','change','prediction','control','reject_if','prerequisites')],
                name+'-research',path)
+        disposition = root/'disposition.json'
+        if disposition.is_file():
+            decision = history['disposition'] = read(disposition)
+            if decision['review'] != digest(report) or decision['action'] != 'defer':
+                raise ValueError('Unbound scope decision')
+            t['next'] = decision['reason']
+            append(decision['recorded'],'Scope decision','Defer the perturbation proposal',tags,[name],
+                   [decision['reason'],decision['reopen']],name+'-scope',disposition)
     return True
