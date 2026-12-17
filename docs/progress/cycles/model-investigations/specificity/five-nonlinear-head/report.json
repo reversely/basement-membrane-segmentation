@@ -1,0 +1,25 @@
+{
+  "response_digest": "3e2d2af51f5595204f6ded84931c0b959934b91b844dc06aecbec49c3640d5a1",
+  "turn": "d998b8291b45b8b7e756ca25599f5f509bdb96ea40d5e88b241d99f99825e49b",
+  "usage": {
+    "input_tokens": 12019,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 617,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T13:07:12.792985+00:00",
+  "review": {
+    "finding": "The primary mechanism passes its registered directional criterion. The equal-region overlap mean for longest omission is −80.986 nm (centerline minus foreground), favoring centerline. Separately, foreground Dice is 0.46049, precision 0.49759 and recall 0.51428. Foreground loses Dice to centerline in all five regions, averaging −0.007272 (−1.55% relative). The foreground claim is unsupported.",
+    "mechanism": "Centerline sampling is consistent with reducing long omissions. On the overlap grid, seven of nine fields and four of five regions favor centerline. Equal-field weighting gives −90.913 nm, exaggerating the benefit relative to equal-region weighting because regions contribute unequal field counts and T01 contributes three strongly favorable fields on average. Every leave-one-region-out mean remains negative, ranging from −104.713 to −61.435 nm. The original grid also favors centerline, with equal-region −68.140 nm, equal-field −66.084 nm and leave-one-region-out means from −78.232 to −60.751 nm.",
+    "risk": "Overlap fields T44 (+20.302 nm) and T46 (+7.535 nm) are adverse, making T40 adverse (+13.919 nm). On the original grid only T44 is adverse (+2.368 nm), and T40 favors centerline (−27.774 nm). Overlap strengthens the overall omission advantage by 12.846 nm but reverses T40 and substantially redistributes field effects. The Dice disadvantage also increases from −0.005559 on the original grid to −0.007272 on overlap.",
+    "limitation": "Against centerline, foreground overlap precision and recall change by −0.008274 and −0.008619. F and P decline by 0.011701 and 0.023979, Err worsens by 0.799884, while Q10 improves by 0.041905. Foreground gains Dice against archive, linear and unchanged by 0.024638, 0.024450 and 0.002584 respectively, but Err worsens against all three. One training draw with partially shared samples cannot establish repeatability, isolate sampling effects from training randomness, or establish generalization. The grids and leave-one-out analyses reuse observations.",
+    "action": "propose",
+    "next_experiment": "Repeat the paired centerline versus foreground comparison across independently randomized training draws and matched initialization seeds. Prespecify equal-region overlap longest omission as primary, with five-region Dice, original-grid interaction, T40 and all registered secondary metrics retained.",
+    "control": "Match per-field sample budgets, eligible populations, model, optimization, evaluation fields and grid settings. Record shared samples and analyze paired differences by draw and region.",
+    "reject_if": "Reject the directional mechanism if the replicated equal-region overlap mean is nonnegative. Require a draw-level uncertainty interval entirely below zero before claiming reproducibility. Assess the Dice advantage separately and flag persistent T40 harm."
+  },
+  "packet": "d70b9bf7c8a49cc026864fb7f4c35d8f4a3c31a0ccf52845158cbb1bf5204550",
+  "registration": "33eb0b095e8e988e657e19238293a3599253fddfd51642830222bbf997961473",
+  "outcome": "45620a6a5488d304103afeb8441c7b9426497ea5c3c75b99073a20c774d051a2"
+}

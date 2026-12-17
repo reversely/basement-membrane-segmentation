@@ -165,12 +165,13 @@ def score_rounds(area):
     followups.extend((DOCS/'cycles').glob('*/references/*/followup/review.json'))
     followups.extend((DOCS/'cycles').glob('*/refinements/*/followup/review.json'))
     followups.extend((DOCS/'cycles').glob('*/specificity/*/review.json'))
+    followups.extend((DOCS/'cycles').glob('*/objective-matrix/*/review.json'))
     for review in sorted(followups):
         record = read(review)
         folder = review.parent
         branch = folder.parent.name
         original = branch=='references'
-        control = branch=='specificity'
+        control = branch in ('specificity','objective-matrix')
         transfer = folder.name=='followup'
         if transfer:
             root = folder.parents[2]
@@ -189,7 +190,10 @@ def score_rounds(area):
             v = record['review']
         elif control:
             q = read(folder/'screening.json')['question']
-            s = dict(area=q['area'],source='foreground-'+q['implementation'],candidate='foreground')
+            if branch=='objective-matrix':
+                s = dict(area=q['area'],source=folder.name,candidate=q['plan']['primary'])
+            else:
+                s = dict(area=q['area'],source='foreground-'+q['implementation'],candidate='foreground')
             v = record['review']
         elif original:
             policy = read(folder.parent.parent/'references.json')
@@ -640,11 +644,13 @@ def _research(version):
     from .prompt_records import ranked as native_ranked
     from .spatial_records import ranked as spatial_ranked
     from .specificity_records import ranked as control_ranked
+    from .objective_records import ranked as objective_ranked
     scores = board(topics,comparison)['fixed_results']
     scores.extend(ranked(topics,comparison))
     scores.extend(native_ranked(topics,comparison))
     scores.extend(spatial_ranked(topics,comparison))
     scores.extend(control_ranked(topics,comparison))
+    scores.extend(objective_ranked(topics,comparison))
     scores.sort(key=lambda r:(-r['candidate']['dice'],r['trial'],r['arm']))
     return dict(config,entries=entries,comparison=comparison,review=review,cycles=cycles,
                 fixed_results=scores,best_fixed=next((r for r in scores if r['supported']),None))

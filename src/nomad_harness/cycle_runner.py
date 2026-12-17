@@ -4,9 +4,9 @@ import subprocess
 import sys
 
 from . import (continuation_cycle, desk, five_policy, implementation_cycle, loss_cycle, matrix_cycle,
-               prompt_cycle, reference_cycle, refinement_cycle, repeat_trial, score_review, spatial_cycle,
+               objective_cycle, prompt_cycle, reference_cycle, refinement_cycle, repeat_trial, score_review, spatial_cycle,
                specificity_cycle, transfer_cycle)
-from .cycle import pin
+from .cycle import SCOPES, pin
 from .data import ROOT
 from .trial_control import PUBLIC, digest, read, slug
 
@@ -101,8 +101,7 @@ def active_trials():
 def publish(cycle):
     """Only the controller writes generated pages. A failed export does not invalidate a fit."""
     state = cycle.state
-    allowed = ('decisions','successors','five','matrix','transfer','continuations','references',
-               'implementation','prompting','refinements','spatial','specificity','proposals','errors','trials')
+    allowed = ('decisions','successors',*SCOPES,'proposals','errors','trials')
     public = {k:state[k] for k in allowed if k in state}
     released = {f.parent.name:f.stat().st_mtime_ns for f in PUBLIC.glob('*/results.json')}
     version = digest(dict(study=public,results=released))
@@ -119,16 +118,24 @@ def publish(cycle):
         cycle.log('publication blocked',reason=str(error))
 
 
+def targets(cycle):
+    """Dispatch and completion must use the same ordered set of funded registrations."""
+    result = {}
+    for owner in (objective_cycle,transfer_cycle,spatial_cycle,matrix_cycle,five_policy,None,
+                  continuation_cycle,loss_cycle,specificity_cycle,prompt_cycle,refinement_cycle):
+        jobs = owner.pending(cycle) if owner is not None else cycle.state['trials']
+        for name,identity in jobs.items():
+            if result.setdefault(name,identity)!=identity:
+                raise ValueError('Conflicting registrations for '+name)
+    return result
+
+
 def dispatch(cycle,running):
     room = cycle.limits['active_trials']-len(running)
     if room<=0:
         return
     state = cycle.state
-    targets = {**transfer_cycle.pending(cycle),**spatial_cycle.pending(cycle),**matrix_cycle.pending(cycle),
-               **five_policy.pending(cycle),**state['trials'],**continuation_cycle.pending(cycle),
-               **loss_cycle.pending(cycle),**specificity_cycle.pending(cycle),
-               **prompt_cycle.pending(cycle),**refinement_cycle.pending(cycle)}
-    for name,expected in targets.items():
+    for name,expected in targets(cycle).items():
         if (name in state['errors'] or name in running or (PUBLIC/name/'results.json').exists()
                 or name in state['decisions']):
             continue
@@ -178,6 +185,7 @@ def advance(cycle):
         implementation_cycle.advance(cycle,room)
         loss_cycle.advance(cycle)
         specificity_cycle.advance(cycle)
+        objective_cycle.advance(cycle)
         prompt_cycle.advance(cycle)
         refinement_cycle.advance(cycle)
         spatial_cycle.advance(cycle)
@@ -199,24 +207,12 @@ def advance(cycle):
                 else:
                     cycle.log('review needs another attempt',trial=name,reason=str(error)[:500])
             continue
-        pending = sorted(set(state['trials'])-state['errors'].keys()-state['successors'].keys())
-        pending += sorted(set(five_policy.pending(cycle))-state['errors'].keys())
-        pending += sorted(set(matrix_cycle.pending(cycle))-state['errors'].keys())
-        pending += sorted(set(transfer_cycle.pending(cycle))-state['errors'].keys())
-        pending += sorted(set(continuation_cycle.pending(cycle))-state['errors'].keys())
-        pending += sorted(set(loss_cycle.pending(cycle))-state['errors'].keys())
+        pending = sorted(set(targets(cycle))-state['errors'].keys()-state['successors'].keys())
         pending += loss_cycle.waiting_decode(cycle)
-        pending += sorted(set(prompt_cycle.pending(cycle))-state['errors'].keys())
-        pending += sorted(set(refinement_cycle.pending(cycle))-state['errors'].keys())
-        pending += sorted(set(spatial_cycle.pending(cycle))-state['errors'].keys())
-        pending += sorted(set(specificity_cycle.pending(cycle))-state['errors'].keys())
         if not pending:
-            blocked = {**state['errors'],**state.get('five',{}).get('errors',{}),
-                       **state.get('matrix',{}).get('errors',{}),**state.get('transfer',{}).get('errors',{}),
-                       **state.get('continuations',{}).get('errors',{}),**state.get('references',{}).get('errors',{}),
-                       **state.get('implementation',{}).get('errors',{}),**state.get('prompting',{}).get('errors',{}),
-                       **state.get('refinements',{}).get('errors',{}),**state.get('spatial',{}).get('errors',{}),
-                       **state.get('specificity',{}).get('errors',{})}
+            blocked = dict(state['errors'])
+            for scope in SCOPES:
+                blocked.update(state.get(scope,{}).get('errors',{}))
             cycle.status('blocked' if blocked else 'complete',errors=blocked,used=cycle.used)
             return
         if pending!=idle:

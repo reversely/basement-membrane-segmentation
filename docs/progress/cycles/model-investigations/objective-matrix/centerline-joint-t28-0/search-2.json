@@ -1,0 +1,105 @@
+{
+  "server": "valency",
+  "started": "2026-12-17T13:11:14.399118+00:00",
+  "query": {
+    "id": "search-2",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Can foreground reweighting and precision recall tradeoffs explain apparent continuity improvements in thin structure segmentation without improving anatomical path selection?",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  "plan": "2703fccdc9ba6eb2ffeb2edd39e977e4b8fe4bb3e5e526eee4298bf52cddf0a6",
+  "response_digest": "baf13221e6c4b8485ad4e08846c46e59b6722ec2bbc1c544907c232b05f52359",
+  "papers": [
+    {
+      "id": "2610.22210v1",
+      "title": "TRACE: Topology-Aware Reconnection via Prediction-Adaptive Connectivity Enforcement for Thin-Structure Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2610.22210",
+      "first_author": "Junho Moon",
+      "author_count": 2,
+      "first_available": {
+        "value": "2026-10-15",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2611.38115v1",
+      "title": "Seen but Not Connected: Recovering Vessel Trees Below the Threshold",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2611.38115",
+      "first_author": "Yihao Chen",
+      "author_count": 2,
+      "first_available": {
+        "value": "2026-11-27",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2404.03010v2",
+      "title": "Skeleton Recall Loss for Connectivity Conserving and Resource Efficient Segmentation of Thin Tubular Structures",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2404.03010",
+      "first_author": "Yannick Kirchhoff",
+      "author_count": 11,
+      "first_available": {
+        "value": "2024-04-03",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2607.07123v1",
+      "title": "Widest-Path Reachability Fields for Connectivity-Preserving Slender Structure Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2607.07123",
+      "first_author": "Youcheng Zong",
+      "author_count": 5,
+      "first_available": {
+        "value": "2026-07-08",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2609.31740v1",
+      "title": "Beyond Volume Overlap: Surface Matching for Topology-Aware Coronary Artery Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2609.31740",
+      "first_author": "Rafael Velasquez",
+      "author_count": 3,
+      "first_available": {
+        "value": "2026-09-22",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2407.01517v1",
+      "title": "Centerline Boundary Dice Loss for Vascular Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2407.01517",
+      "first_author": "Pengcheng Shi",
+      "author_count": 6,
+      "first_available": {
+        "value": "2024-07-01",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    }
+  ]
+}

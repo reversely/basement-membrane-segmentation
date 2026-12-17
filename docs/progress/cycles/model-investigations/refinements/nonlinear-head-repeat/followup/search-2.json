@@ -1,0 +1,105 @@
+{
+  "server": "valency",
+  "started": "2026-12-17T13:06:16.089581+00:00",
+  "query": {
+    "id": "search-2",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Sparse positive annotation bias in electron microscopy segmentation precision recall calibration and evaluation against exhaustive expert annotations",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  "plan": "acdefb171e14568bc71a05a463c5ebe3a48293a2f39982553e2df2806ea39458",
+  "response_digest": "3482866500b541136eb1453e3c105bd8fc34eca2449e4c8d33bd1f27e53273c8",
+  "papers": [
+    {
+      "id": "38915491",
+      "title": "Sparse Annotation is Sufficient for Bootstrapping Dense Segmentation.",
+      "doi": "10.1101/2024.06.14.599135",
+      "source": "pubmed",
+      "base_id": "38915491",
+      "first_author": "Thiyagarajan, Vijay Venu",
+      "author_count": 4,
+      "first_available": {
+        "value": "2024-10-26",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "39606484",
+      "title": "Sparse Annotation is Sufficient for Bootstrapping Dense Segmentation.",
+      "doi": "10.21203/rs.3.rs-5339143/v1",
+      "source": "pubmed",
+      "base_id": "39606484",
+      "first_author": "Thiyagarajan, Vijay Venu",
+      "author_count": 4,
+      "first_available": {
+        "value": "2024-11-14",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "10.64898/2026.07.13.738355v1",
+      "title": "SparseSeg: Target-Conditioned Discovery Segmentation of Cryo-Volume Electron Microscopy Under Sparse Annotation",
+      "doi": "10.64898/2026.07.13.738355",
+      "source": "biorxiv",
+      "base_id": "10.64898/2026.07.13.738355",
+      "first_author": "Shi, B.",
+      "author_count": 4,
+      "first_available": {
+        "value": "2026-07-14",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "10.1101/2024.06.14.599135v4",
+      "title": "A general method for bootstrapping dense 3D segmentations from sparse 2D annotations",
+      "doi": "10.1101/2024.06.14.599135",
+      "source": "biorxiv",
+      "base_id": "10.1101/2024.06.14.599135",
+      "first_author": "Thiyagarajan, V. V.",
+      "author_count": 4,
+      "first_available": {
+        "value": "2024-06-15",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "1503.05430v3",
+      "title": "What Properties are Desirable from an Electron Microscopy Segmentation Algorithm",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "1503.05430",
+      "first_author": "Toufiq Parag",
+      "author_count": 1,
+      "first_available": {
+        "value": "2015-03-18",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2611.32290v1",
+      "title": "$\\epsilon$-Seg++: Ensembling Across Hierarchy and Training Time for Label-Efficient EM Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2611.32290",
+      "first_author": "Edoardo Giacomello",
+      "author_count": 4,
+      "first_available": {
+        "value": "2026-11-24",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    }
+  ]
+}

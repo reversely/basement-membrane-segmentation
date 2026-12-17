@@ -89,3 +89,39 @@ The omission test averages fields within each region before weighting the
 five regions equally. Its sign is the opposite of the foreground arm's
 Dice comparison. Leaving out a region checks sensitivity. It cannot
 change either primary decision.
+
+## What changed with the same number of positive sites?
+
+The [registered comparison](../threads/foreground-five-nonlinear-head-grids.md)
+used identical inputs, update order and penalty weight. On overlap, uniform
+foreground reached 46.05% Dice, 49.76% precision and 51.43% recall. It gained
+2.464 Dice points against archive (+5.65% relative) and 0.258 against tanh.
+It lost 0.727 points against centerline (−1.55% relative), with losses in all
+five regions. It improved ten-slot retrieval by 4.19 points against centerline.
+
+| Centerline minus foreground, mean longest omission | Original grid | Overlap grid |
+| --- | ---: | ---: |
+| T01 | −64.29 nm | −159.19 nm |
+| T24 | −84.05 nm | −22.98 nm |
+| T28 | −66.89 nm | −127.85 nm |
+| T32 | −97.70 nm | −108.82 nm |
+| T40 | −27.77 nm | +13.92 nm |
+| Equal regions | **−68.14 nm** | **−80.99 nm** |
+| Equal fields | −66.08 nm | −90.91 nm |
+
+Centerline shortened omissions in seven of nine fields on overlap. The
+exceptions are T44 (+20.30 nm) and T46 (+7.54 nm). Removing each region in
+turn leaves a negative mean between −104.71 and −61.43 nm. These are repeated
+analyses of the same observations. The [investigator](../cycles/model-investigations/specificity/five-nonlinear-head/report.json)
+requests independent training draws with matched initialization to test repeatability.
+
+The [interaction protocol](../cycles/model-investigations/objective-matrix.md)
+opened a [centerline experiment](../threads/centerline-joint-t28-0.md) and
+closed [foreground eligibility](../threads/foreground-joint-t28-0.md).
+There are six admitted combinations. The additional difficult-examples
+plus head crossing is only a shared comparator. The primary comparison
+adds centerline supervision to the 48.40% untreated model. Its Dice must
+improve on every registered removal. To establish positive interaction
+the gain also needs to exceed the exact objective-alone gain of about
+0.986 points. The investigator's 158.48 nm forecast uses field weighting.
+The paired regional reference is 148.17 nm.

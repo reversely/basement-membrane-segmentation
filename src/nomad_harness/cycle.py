@@ -12,6 +12,9 @@ from .trial_control import PUBLIC, digest, read, slug, stamp, write
 
 PLANS = PUBLIC.parent/'cycles'
 WORK = ROOT/'.nomad'/'cycles'
+ALLOCATIONS = ('continuations','references','implementation','prompting','refinements',
+               'spatial','specificity','objective-matrix')
+SCOPES = ('five','matrix','transfer',*ALLOCATIONS)
 
 
 def pin(path,value):
@@ -241,11 +244,7 @@ def run(name,action):
                 (cycle.local/'pause').unlink(missing_ok=True)
                 # Retry blocked transitions from the same signed packets. A completed
                 # answer is replayed, and outstanding token and job limits still apply.
-                for scope in (cycle.state,cycle.state.get('five',{}),cycle.state.get('matrix',{}),
-                              cycle.state.get('transfer',{}),cycle.state.get('continuations',{}),
-                              cycle.state.get('references',{}),cycle.state.get('implementation',{}),
-                              cycle.state.get('prompting',{}),cycle.state.get('refinements',{}),
-                              cycle.state.get('spatial',{}),cycle.state.get('specificity',{})):
+                for scope in [cycle.state,*(cycle.state.get(name,{}) for name in SCOPES)]:
                     for task in list(scope.get('errors',{})):
                         if cycle.state['dispatches'].get(task,0)>=cycle.limits['dispatch_attempts']:
                             continue

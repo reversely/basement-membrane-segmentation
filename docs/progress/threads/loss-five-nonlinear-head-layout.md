@@ -124,6 +124,42 @@ All fields were sealed. Aggregation lacked paired diagnostics for the original g
 
 Retain 64 committed jobs from foreground-five-nonlinear-head. No additional fits.
 
+### Compare centerline and uniform foreground supervision · both grids
+
+2026-12-17 · 13:06 UTC · Measured result · [Full entry](../cycles/journal.md#model-investigations-sites-five-nonlinear-head-outcome)
+
+46.05% Dice across all five studied regions. +2.464 pp against archived overlap (+5.65% relative). Precision +5.117 pp, recall +0.688 pp. Dice increased in 4 of five regions. Centerline omissions were shorter against matched foreground supervision (-80.99 nm, equal regions).
+
+### Compare centerline and uniform foreground supervision · both grids · propose
+
+2026-12-17 · 13:07 UTC · Investigator · [Full entry](../cycles/journal.md#model-investigations-sites-five-nonlinear-head-interpretation)
+
+The primary mechanism passes its registered directional criterion. The equal-region overlap mean for longest omission is −80.986 nm (centerline minus foreground), favoring centerline. Separately, foreground Dice is 0.46049, precision 0.49759 and recall 0.51428. Foreground loses Dice to centerline in all five regions, averaging −0.007272 (−1.55% relative). The foreground claim is unsupported.
+
+### Can centerline supervision improve the joint classifier?
+
+2026-12-17 · 13:10 UTC · Eligibility · [Full entry](../cycles/journal.md#model-investigations-interaction-centerline-joint-t28-0-screen)
+
+The training objective and matched joint parents passed their independent requirements.
+
+### Can centerline supervision improve the joint classifier?
+
+2026-12-17 · 13:11 UTC · Investigator · [Full entry](../cycles/journal.md#model-investigations-interaction-centerline-joint-t28-0-plan)
+
+Does centerline supervision complement depth, course and additional examples by recovering faint structures, or do general foreground supervision and changes in the precision–recall balance explain the gains?
+
+### Can centerline supervision improve the joint classifier? · compare
+
+2026-12-17 · 13:11 UTC · Valency review · [Full entry](../cycles/journal.md#model-investigations-interaction-centerline-joint-t28-0-review)
+
+Skeleton supervision has meaningful external support for connectivity preservation. Alternative route supervision and threshold-dependent recovery demonstrate why shorter omissions alone cannot establish anatomical specificity. Locally, skeleton recall gained 0.00986 Dice and 0.02055 recall while shortening mean omissions by 158.48 nm. Six untreated combinations qualified. The full parent improved faint reach by 0.07911 despite losing 0.01863 route preference. The crossed interaction remains unmeasured.
+
+### Can centerline supervision improve the joint classifier?
+
+2026-12-17 · 13:11 UTC · Controlled comparison · [Full entry](../cycles/journal.md#model-investigations-interaction-centerline-joint-t28-0-registered)
+
+Predict positive complementarity for the full primary. Dice should exceed the additive reference of 0.49384, mean omission shortening should exceed 158.48 nm relative to its parent, and faint-reach improvement should exceed the objective-alone improvement, with improved route preference. Report signed interactions for every admitted combination.
+
 ## Related questions
 
 - [Reward coverage of each complete training centerline](loss-five-nonlinear-head.md)
@@ -131,3 +167,4 @@ Retain 64 committed jobs from foreground-five-nonlinear-head. No additional fits
 - [Match training recall · overlap-tanh](match-five-nonlinear-head.md)
 - [Compare centerline and uniform foreground supervision](foreground-five-nonlinear-head.md)
 - [Compare centerline and uniform foreground supervision · both grids](foreground-five-nonlinear-head-grids.md)
+- [Can centerline supervision improve the joint classifier?](centerline-joint-t28-0.md)

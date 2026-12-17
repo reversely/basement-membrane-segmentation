@@ -13,7 +13,8 @@ from .encoder import sha256
 from .valency import digest
 
 
-OVERLAP_OPERATORS = ('five-region','five-combinations','fixed-loss','refinement-transfer','site-control')
+OVERLAP_OPERATORS = ('five-region','five-combinations','fixed-loss','refinement-transfer','site-control',
+                     'objective-matrix')
 FIELD_PREDICTION_OPERATORS = ('prompt-transfer','refinement','refinement-transfer')
 
 
@@ -51,7 +52,7 @@ def released_case(design, record, arm=None):
     candidate = result.get('candidate','') if arm is None else arm
     if not isinstance(candidate,str) or not re.fullmatch(r'[a-z0-9-]+',candidate):
         raise ValueError('Invalid published prediction arm')
-    if design.get('operator')=='five-combinations':
+    if design.get('operator') in ('five-combinations','objective-matrix'):
         case = result.get('cases',{}).get(candidate)
         if (not candidate.startswith('overlap-') or candidate.removeprefix('overlap-') not in design['admitted']
                 or not case or case['candidate']!=candidate):

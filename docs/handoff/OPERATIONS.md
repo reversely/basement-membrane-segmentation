@@ -24,7 +24,8 @@ interventions on the common benchmark. Both register before fitting. The
 queue stops when every transition finishes, time runs out or no authorized
 work remains. Review `errors`, `five.errors`, `matrix.errors`, `transfer.errors`,
 `continuations.errors`, `references.errors`, `implementation.errors`,
-`prompting.errors`, `refinements.errors`, `spatial.errors`, `specificity.errors` and
+`prompting.errors`, `refinements.errors`, `spatial.errors`, `specificity.errors`,
+`objective-matrix.errors` and
 `publication_error` for a blocked branch. The Overview pane follows
 `best_fixed` in the [research feed](http://127.0.0.1:8765/api/research).
 Compare with the [published table](../progress/five-region.md) after
@@ -74,6 +75,16 @@ The original job, resource coverage and product hashes stay in the
 The measurement ledger checks both grids against the original field records.
 Any discrepancy blocks publication. Inspect `specificity.entries` for the
 retired trial and active registration. Never reset the original ledger.
+
+The [objective matrix](../progress/cycles/model-investigations/objective-matrix.md)
+reads the signed joint and objective reviews. Each support type requires
+its own screening. The controller reserves the union of eligible cells
+and their controls under `objective-matrix`. Inspect `support`, `fit`,
+`calibrate`, `predict` and `evaluate` in that order. The signed training
+code only receives grouped logits from training drawings. Model fitting
+runs with a separate restricted identity per invocation. Replays reopen
+the receipts without allocating any fresh fits. The two grids and every
+control must agree on repeated field measurements for publication.
 
 The Trials pane shows the separate research allowance for follow-up
 questions. Its leases use the same single investigator slot. Inspect

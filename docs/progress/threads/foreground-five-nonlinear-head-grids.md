@@ -2,7 +2,7 @@
 
 [Research map](../research-map.md) · Classifier and optimization · [Open in the dashboard](http://127.0.0.1:8765/research?area=classifier&thread=foreground-five-nonlinear-head-grids)
 
-**Registered** · The existing binary training drawings supply both thinned counts and painted populations. The registered recipe implements the investigator's proposed location-only intervention exactly. The registered equal-region endpoint resolves the original unspecified averaging convention. The investigator's proposal and observed effects warrant the comparison independently of literature precedent.
+**Mixed** · 46.05% Dice across all five studied regions. +2.464 pp against archived overlap (+5.65% relative). Precision +5.117 pp, recall +0.688 pp. Dice increased in 4 of five regions. Centerline omissions were shorter against matched foreground supervision (-80.99 nm, equal regions).
 
 ## What would distinguish the explanations?
 
@@ -10,11 +10,31 @@ Centerline minus matched-foreground mean longest omission will be strictly negat
 
 Commission the registered five fits. Per training drawing, uniformly sample distinct painted positions without replacement equal to its thinned count, allowing chance centerline overlap. Use registered PCG64 seeds, row-major sorting, caching and digest checks. Hold inputs, features, folds, coordinates, eligible drawings, unit weight, normalization, binary cross-entropy, scaler, initialization, permutations, batches, optimizer, updates, calibration and decision rules fixed. Preserve zero-weight tanh and all reference maps and cutoffs. Seal predictions before scoring. Report nine paired changes, field mean, leave-one-region-out effects, secondary grid and all registered secondary metrics separately.
 
-[Trial protocol](../experiments/foreground-five-nonlinear-head-grids/protocol.md) · [Matched inputs](../experiments/foreground-five-nonlinear-head-grids/registration.json)
+## Paired results
+
+Fields are averaged within regions. Each region then has equal weight. Relative change divides the Dice difference by the parent mean. Wins count positive regional Dice differences. The repeated training draws use the same fields.
+
+| Comparison | Scope | Parent Dice | New Dice | Change | Relative | Precision Δ | Recall Δ | Wins |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| overlap-foreground vs overlap-centerline | Fixed · Five regions | 46.78% | 46.05% | -0.73 pp | -1.55% | -0.83 pp | -0.86 pp | 0/5 |
+| overlap-foreground vs overlap-linear | Fixed · Five regions | 43.60% | 46.05% | +2.45 pp | +5.61% | +5.05 pp | +0.72 pp | 4/5 |
+| overlap-foreground vs overlap-unchanged | Fixed · Five regions | 45.79% | 46.05% | +0.26 pp | +0.56% | -0.43 pp | +1.19 pp | 3/5 |
+| overlap-foreground vs overlap-archive | Fixed · Five regions | 43.59% | 46.05% | +2.46 pp | +5.65% | +5.12 pp | +0.69 pp | 4/5 |
+
+### Did the same change help review?
+
+| Comparison | Scope | Recovery Δ | Faint reach Δ | Route preference Δ | Ten-slot retrieval Δ |
+| --- | --- | --- | --- | --- | --- |
+| overlap-foreground vs overlap-centerline | Fixed · Five regions | -1.26 pp | -1.17 pp | -2.40 pp | +4.19 pp |
+| overlap-foreground vs overlap-linear | Fixed · Five regions | +4.15 pp | +1.54 pp | +0.26 pp | +16.37 pp |
+| overlap-foreground vs overlap-unchanged | Fixed · Five regions | +0.73 pp | +0.032 pp | -1.18 pp | +1.97 pp |
+| overlap-foreground vs overlap-archive | Fixed · Five regions | +4.27 pp | +1.49 pp | +0.26 pp | +18.87 pp |
+
+[Trial protocol](../experiments/foreground-five-nonlinear-head-grids/protocol.md) · [Matched inputs](../experiments/foreground-five-nonlinear-head-grids/registration.json) · [Measurements](../experiments/foreground-five-nonlinear-head-grids/results.json)
 
 ## Next decision
 
-Verify exact agreement with the original pixel counts and omission lengths.
+Propose · Repeat the paired centerline versus foreground comparison across independently randomized training draws and matched initialization seeds. Prespecify equal-region overlap longest omission as primary, with five-region Dice, original-grid interaction, T40 and all registered secondary metrics retained.
 
 [Screened literature and proposals](../literature/classifier/README.md) · [Screening decisions](../literature/classifier/screening.json)
 
@@ -38,8 +58,27 @@ All fields were sealed. Aggregation lacked paired diagnostics for the original g
 
 Retain 64 committed jobs from foreground-five-nonlinear-head. No additional fits.
 
+### Compare centerline and uniform foreground supervision · both grids
+
+2026-12-17 · 13:06 UTC · Measured result · [Full entry](../cycles/journal.md#model-investigations-sites-five-nonlinear-head-outcome)
+
+46.05% Dice across all five studied regions. +2.464 pp against archived overlap (+5.65% relative). Precision +5.117 pp, recall +0.688 pp. Dice increased in 4 of five regions. Centerline omissions were shorter against matched foreground supervision (-80.99 nm, equal regions).
+
+### Compare centerline and uniform foreground supervision · both grids · propose
+
+2026-12-17 · 13:07 UTC · Investigator · [Full entry](../cycles/journal.md#model-investigations-sites-five-nonlinear-head-interpretation)
+
+The primary mechanism passes its registered directional criterion. The equal-region overlap mean for longest omission is −80.986 nm (centerline minus foreground), favoring centerline. Separately, foreground Dice is 0.46049, precision 0.49759 and recall 0.51428. Foreground loses Dice to centerline in all five regions, averaging −0.007272 (−1.55% relative). The foreground claim is unsupported.
+
+### Can foreground supervision improve the joint classifier?
+
+2026-12-17 · 13:11 UTC · Eligibility · [Full entry](../cycles/journal.md#model-investigations-interaction-foreground-joint-t28-0-screen)
+
+The objective did not pass its original comparisons and review.
+
 ## Related questions
 
 - [Compare centerline and uniform foreground supervision](foreground-five-nonlinear-head.md)
 - [Reward coverage of each complete training centerline](loss-five-nonlinear-head-layout.md)
 - [Five regions · Does nonlinear feature mixing help?](five-nonlinear-head.md)
+- [Can foreground supervision improve the joint classifier?](foreground-joint-t28-0.md)

@@ -263,6 +263,8 @@ def main():
             from .site_measure import run as controlled
         elif operator=='site-control':
             from .specificity_trial import run as controlled
+        elif operator=='objective-matrix':
+            from .objective_trial import run as controlled
         elif operator=='five-combinations':
             from .transfer_trial import run as controlled
         elif operator=='match-rate':

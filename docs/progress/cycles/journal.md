@@ -1533,3 +1533,201 @@ Mechanism checks · global_dice failed, regional_dice failed, recall_deficit fai
 Regional Dice against original-tanh · T01 +0.000 pp, T24 -0.002 pp, T32 +0.000 pp, T40 -0.002 pp
 
 Recall shortfall in T40 against the corresponding identity head · +7.150 pp before and +7.169 pp after local calibration.
+
+<a id="model-investigations-paired-nonlinear-head-repeat-result-contour-nonlinear-head-repeat"></a>
+
+## 2026-12-17 · 13:05 UTC | Boundary calibration · offset 10000
+
+Measured result · [contour-nonlinear-head-repeat](../threads/contour-nonlinear-head-repeat.md) · [nonlinear-head-repeat](../threads/nonlinear-head-repeat.md) · [Source](../experiments/contour-nonlinear-head-repeat/results.json)
+
+39.36% Dice, -0.005 pp versus original-tanh (-0.01% relative). Precision +0.011 pp, recall -0.010 pp. 0 of 4 regions improved. Failed the registered mechanism test. Worse on F, P, Q10, Err.
+
+Required Dice changes · original-tanh -0.005 pp, global-tanh -0.005 pp, shuffled-tanh -0.008 pp, contour-identity +0.974 pp
+
+Mechanism checks · global_dice failed, regional_dice failed, recall_deficit failed, activation passed, localization failed
+
+Regional Dice against original-tanh · T01 +0.000 pp, T24 -0.008 pp, T32 +0.000 pp, T40 -0.011 pp
+
+Recall shortfall in T40 against the corresponding identity head · +4.544 pp before and +4.568 pp after local calibration.
+
+<a id="model-investigations-paired-nonlinear-head-repeat-decision"></a>
+
+## 2026-12-17 · 13:05 UTC | Boundary calibration · common comparison
+
+Decision · [nonlinear-head-repeat](../threads/nonlinear-head-repeat.md) · [nonlinear-head](../threads/nonlinear-head.md) · [contour-nonlinear-head](../threads/contour-nonlinear-head.md) · [contour-nonlinear-head-repeat](../threads/contour-nonlinear-head-repeat.md) · [Source](../cycles/model-investigations/refinements/nonlinear-head-repeat/decision.json)
+
+Stop promotion. At least one draw failed to beat every required Dice control.
+
+40.48% Dice, -0.001 pp versus original-tanh (-0.00% relative). Precision +0.012 pp, recall -0.006 pp. 0 of 4 regions improved. Failed the registered mechanism test. Worse on F, P, Q10, Err.
+
+39.36% Dice, -0.005 pp versus original-tanh (-0.01% relative). Precision +0.011 pp, recall -0.010 pp. 0 of 4 regions improved. Failed the registered mechanism test. Worse on F, P, Q10, Err.
+
+<a id="model-investigations-paired-nonlinear-head-repeat-interpretation"></a>
+
+## 2026-12-17 · 13:06 UTC | Boundary calibration · interpret both draws
+
+Investigator · [nonlinear-head-repeat](../threads/nonlinear-head-repeat.md) · [nonlinear-head](../threads/nonlinear-head.md) · [contour-nonlinear-head](../threads/contour-nonlinear-head.md) · [contour-nonlinear-head-repeat](../threads/contour-nonlinear-head-repeat.md) · [Source](../cycles/model-investigations/refinements/nonlinear-head-repeat/interpretation.json)
+
+Neither experiment advances. Against original identity, contour tanh improved mean Dice by +0.004871 and +0.009743, with higher precision and lower recall on both draws. Neither experiment achieved the required mask gain across controls. The two draws reuse the same fields and establish training sensitivity only.
+
+T46 reversed the aggregate Dice gain on both draws (−0.040599 and −0.038183 versus original identity), despite higher precision. T44 also reversed it (−0.036742 and −0.019063). T46 had the larger recurring Dice loss. On the repeat, faint reach improved against original identity (+0.003862) while profile error increased (+0.634452) and review hits declined (−0.125), showing that better faint reach alone need not improve structural recovery.
+
+The nonlinear head retained a mean Dice advantage over contour identity on both draws. Contour localization failed its tests. Against global tanh, mean Dice changed by −0.000008 and −0.000049, and T40 Dice by −0.000017 and −0.000114. The T40 recall deficits widened from 0.071497 to 0.071691 and from 0.045437 to 0.045680. Shuffled tanh also beat contour tanh on mean Dice twice. The observed gain is consistent with a precision–recall tradeoff. Anatomical localization remains unsupported.
+
+The most consequential measured limitation is structural deterioration despite nearly unchanged mask overlap. Against global tanh, profile error increased by +0.173852 and +0.242210, while review hits fell by −0.093750 and −0.062500. Faint reach and route preference also declined on both draws. Sparse drawings leave the anatomical cause unresolved.
+
+Would explicitly preserving weak structural continuity improve profile fidelity and review yield at matched recall? The next experiment should compare continuity-aware recovery with global calibration and shuffled spatial controls, using independently adjudicated faint structures and prespecified structural outcomes. Recovery under matched conditions would support a continuity mechanism. Disappearance of the deficit under fuller annotation would favor coverage bias.
+
+Transmission electron microscopy segmentation of low-contrast membranes structural continuity preservation boundary profile accuracy and faint structure recovery
+
+Sparse positive annotation bias in electron microscopy segmentation precision recall calibration and evaluation against exhaustive expert annotations
+
+<a id="model-investigations-sites-five-nonlinear-head-outcome"></a>
+
+## 2026-12-17 · 13:06 UTC | Compare centerline and uniform foreground supervision · both grids
+
+Measured result · [foreground-five-nonlinear-head-grids](../threads/foreground-five-nonlinear-head-grids.md) · [foreground-five-nonlinear-head](../threads/foreground-five-nonlinear-head.md) · [loss-five-nonlinear-head-layout](../threads/loss-five-nonlinear-head-layout.md) · [five-nonlinear-head](../threads/five-nonlinear-head.md) · [Source](../experiments/foreground-five-nonlinear-head-grids/results.json)
+
+46.05% Dice across all five studied regions. +2.464 pp against archived overlap (+5.65% relative). Precision +5.117 pp, recall +0.688 pp. Dice increased in 4 of five regions. Centerline omissions were shorter against matched foreground supervision (-80.99 nm, equal regions).
+
+Foreground Dice changes · overlap-archive +2.464 pp, overlap-linear +2.445 pp, overlap-unchanged +0.258 pp, overlap-centerline -0.727 pp
+
+Centerline minus foreground longest omission · equal fields -90.91 nm, equal regions -80.99 nm, original grid -68.14 nm.
+
+Individual fields · T05 -195.29 nm, T11 -19.32 nm, T17 -262.97 nm, T26 -22.98 nm, T28 -127.85 nm, T38 -24.48 nm, T39 -193.17 nm, T44 +20.30 nm, T46 +7.54 nm
+
+Leave each region out · without T01 -61.43 nm, without T24 -95.49 nm, without T28 -69.27 nm, without T32 -74.03 nm, without T40 -104.71 nm
+
+<a id="model-investigations-paired-nonlinear-head-repeat-followup"></a>
+
+## 2026-12-17 · 13:06 UTC | Boundary calibration · defer
+
+Literature review · [nonlinear-head-repeat](../threads/nonlinear-head-repeat.md) · [nonlinear-head](../threads/nonlinear-head.md) · [contour-nonlinear-head](../threads/contour-nonlinear-head.md) · [contour-nonlinear-head-repeat](../threads/contour-nonlinear-head-repeat.md) · [Source](../cycles/model-investigations/refinements/nonlinear-head-repeat/followup/review.json)
+
+The next hypothesis is that local directional agreement across weak membrane gaps improves structural recovery at matched recall. Orientation correlation offers a distinct mechanism. The strongest local counterevidence is T46, where Dice fell by 0.040599 and 0.038183 despite higher precision. On repeat, faint reach improved while profile error rose 0.634452 and review hits fell 0.125. Recovering more faint pixels can therefore coincide with worse structure. Shuffled tanh also repeatedly beat contour tanh, undermining the previous localization claim.
+
+The abstracts establish plausible methods and evaluation concerns without demonstrating benefit in lung TEM. Neural membranes, fixation differences, tomographic context and correction costs limit transfer. No external effect size is adopted. Incomplete drawings cannot distinguish genuine missed continuations from correct gaps or unmarked structures. Repeated training on the same fields supplies no independent replication.
+
+Freeze the existing global model. Rescore short candidate gaps using agreement between endpoint tangents and intervening image orientations. Penalize incompatible directions. This changes connectivity evidence without retraining the nonlinear head.
+
+Clean images support computing directional evidence and a technical pilot. Defer the efficacy test until blinded independent experts exhaustively adjudicate presampled regions containing faint continuations, genuine separations and unmarked profiles. Reserve independent calibration and test fields, lock gap lengths and scoring rules before evaluation, and retain T46 and T44 as exploratory stress cases. Rescore the frozen baseline against both drawing sets to assess coverage bias.
+
+Compare frozen global calibration, orientation-blind gap rescoring and within-field shuffled orientations preserving candidate locations and orientation distributions. Use identical candidate generation, review budgets and held-out fields. Select thresholds on separate adjudicated calibration fields.
+
+At matched recall, directional rescoring will reduce mean profile error and increase review-hit rate against every control without increasing false joins.
+
+Require absolute recall differences of at most 0.005 against each control on the adjudicated test set. At matched recall, reject if any comparison gives mean profile-error difference ≥0, review-hit-rate difference ≤0, or false-join-rate difference >0. If recall matching fails, declare the test inconclusive. Define false-join rate as erroneous bridges divided by all adjudicated true gaps between distinct structures.
+
+<a id="model-investigations-spatial-nonlinear-head-repeat-screen"></a>
+
+## 2026-12-17 · 13:06 UTC | Common comparison · contour
+
+Eligibility · [contour-nonlinear-head](../threads/contour-nonlinear-head.md) · [contour-nonlinear-head-repeat](../threads/contour-nonlinear-head-repeat.md) · [Source](../cycles/model-investigations/spatial/nonlinear-head-repeat/screening.json)
+
+No five-region training. At least one required paired contrast was nonpositive.
+
+contour-nonlinear-head · original-tanh -0.001 pp, global-tanh -0.001 pp, shuffled-tanh -0.001 pp, contour-identity +0.475 pp
+
+contour-nonlinear-head-repeat · original-tanh -0.005 pp, global-tanh -0.005 pp, shuffled-tanh -0.008 pp, contour-identity +0.974 pp
+
+<a id="model-investigations-sites-five-nonlinear-head-interpretation"></a>
+
+## 2026-12-17 · 13:07 UTC | Compare centerline and uniform foreground supervision · both grids · propose
+
+Investigator · [foreground-five-nonlinear-head-grids](../threads/foreground-five-nonlinear-head-grids.md) · [foreground-five-nonlinear-head](../threads/foreground-five-nonlinear-head.md) · [loss-five-nonlinear-head-layout](../threads/loss-five-nonlinear-head-layout.md) · [five-nonlinear-head](../threads/five-nonlinear-head.md) · [Source](../cycles/model-investigations/specificity/five-nonlinear-head/report.json)
+
+The primary mechanism passes its registered directional criterion. The equal-region overlap mean for longest omission is −80.986 nm (centerline minus foreground), favoring centerline. Separately, foreground Dice is 0.46049, precision 0.49759 and recall 0.51428. Foreground loses Dice to centerline in all five regions, averaging −0.007272 (−1.55% relative). The foreground claim is unsupported.
+
+Centerline sampling is consistent with reducing long omissions. On the overlap grid, seven of nine fields and four of five regions favor centerline. Equal-field weighting gives −90.913 nm, exaggerating the benefit relative to equal-region weighting because regions contribute unequal field counts and T01 contributes three strongly favorable fields on average. Every leave-one-region-out mean remains negative, ranging from −104.713 to −61.435 nm. The original grid also favors centerline, with equal-region −68.140 nm, equal-field −66.084 nm and leave-one-region-out means from −78.232 to −60.751 nm.
+
+Overlap fields T44 (+20.302 nm) and T46 (+7.535 nm) are adverse, making T40 adverse (+13.919 nm). On the original grid only T44 is adverse (+2.368 nm), and T40 favors centerline (−27.774 nm). Overlap strengthens the overall omission advantage by 12.846 nm but reverses T40 and substantially redistributes field effects. The Dice disadvantage also increases from −0.005559 on the original grid to −0.007272 on overlap.
+
+Against centerline, foreground overlap precision and recall change by −0.008274 and −0.008619. F and P decline by 0.011701 and 0.023979, Err worsens by 0.799884, while Q10 improves by 0.041905. Foreground gains Dice against archive, linear and unchanged by 0.024638, 0.024450 and 0.002584 respectively, but Err worsens against all three. One training draw with partially shared samples cannot establish repeatability, isolate sampling effects from training randomness, or establish generalization. The grids and leave-one-out analyses reuse observations.
+
+Repeat the paired centerline versus foreground comparison across independently randomized training draws and matched initialization seeds. Prespecify equal-region overlap longest omission as primary, with five-region Dice, original-grid interaction, T40 and all registered secondary metrics retained.
+
+Match per-field sample budgets, eligible populations, model, optimization, evaluation fields and grid settings. Record shared samples and analyze paired differences by draw and region.
+
+Reject the directional mechanism if the replicated equal-region overlap mean is nonnegative. Require a draw-level uncertainty interval entirely below zero before claiming reproducibility. Assess the Dice advantage separately and flag persistent T40 harm.
+
+<a id="model-investigations-interaction-centerline-joint-t28-0-screen"></a>
+
+## 2026-12-17 · 13:10 UTC | Can centerline supervision improve the joint classifier?
+
+Eligibility · [centerline-joint-t28-0](../threads/centerline-joint-t28-0.md) · [five-joint-t28-0](../threads/five-joint-t28-0.md) · [loss-five-nonlinear-head-layout](../threads/loss-five-nonlinear-head-layout.md) · [five-nonlinear-head](../threads/five-nonlinear-head.md) · [Source](../cycles/model-investigations/objective-matrix/centerline-joint-t28-0/screening.json)
+
+The training objective and matched joint parents passed their independent requirements.
+
+Objective alone · overlap-archive +3.191 pp, overlap-linear +3.172 pp, overlap-parent +0.986 pp, overlap-unchanged +0.986 pp
+
+Compare the existing unit-weight skeleton penalty with a unit-weight penalty applied to an equal number of uniformly sampled foreground pixels per drawing, using existing training masks. Predefine mean omission change as the primary mechanistic endpoint and retain Dice, F, P and Q10 as secondary outcomes.
+
+Does depth improve faint reach and continuity at matched precision across both grid spacings without sacrificing route choice or T40-like recall?
+
+<a id="model-investigations-interaction-centerline-joint-t28-0-plan"></a>
+
+## 2026-12-17 · 13:11 UTC | Can centerline supervision improve the joint classifier?
+
+Investigator · [centerline-joint-t28-0](../threads/centerline-joint-t28-0.md) · [five-joint-t28-0](../threads/five-joint-t28-0.md) · [loss-five-nonlinear-head-layout](../threads/loss-five-nonlinear-head-layout.md) · [five-nonlinear-head](../threads/five-nonlinear-head.md) · [Source](../cycles/model-investigations/objective-matrix/centerline-joint-t28-0/proposal.json)
+
+Does centerline supervision complement depth, course and additional examples by recovering faint structures, or do general foreground supervision and changes in the precision–recall balance explain the gains?
+
+The objective investigator found that skeleton recall added 0.00986 Dice and 0.02055 recall over the matched zero-weight head, shortened mean omissions by 158.48 nm and improved faint reach and route preference. The interaction investigator found six supported combinations. Dice for course, course plus examples, depth, course plus depth, depth plus examples and all three was respectively 0.46117, 0.46345, 0.47656, 0.48086, 0.48241 and 0.48398. Examples alone scored 0.45581 and failed against the head by 0.00210.
+
+The registered centerline primary is the full combination. Its matched parent scores 0.48398, so an additive objective effect predicts 0.49384 Dice. For every supported combination, subtract its matched parent Dice and then subtract 0.00986. Positive differences indicate complementarity, negative differences indicate attenuation. Repeat for omissions and faint reach. The supplied results lack the combined objective scores, so the interaction remains unmeasured. Both studies reuse nine drawings.
+
+General foreground weighting could recover faint pixels without improving anatomical route selection. The strongest contrary result is that the full parent improves faint reach by 0.07911 while route preference falls 0.01863. Compare skeleton supervision with count-matched uniform foreground supervision across all six combinations, holding training and calibration fixed. Similar omission gains would weaken centerline specificity.
+
+T40 is highest risk. Every depth combination shortens omissions there but loses 0.04121–0.06957 Dice and 0.14212–0.17130 recall despite substantial precision gains. Skeleton supervision alone also loses 0.00719 Dice and 0.01297 recall there. Shorter gaps can coexist with substantial undersegmentation.
+
+Does skeleton recall supervision interact with network depth to improve continuity and faint structure recovery in electron microscopy segmentation?
+
+Can foreground reweighting and precision recall tradeoffs explain apparent continuity improvements in thin structure segmentation without improving anatomical path selection?
+
+<a id="model-investigations-interaction-centerline-joint-t28-0-review"></a>
+
+## 2026-12-17 · 13:11 UTC | Can centerline supervision improve the joint classifier? · compare
+
+Valency review · [centerline-joint-t28-0](../threads/centerline-joint-t28-0.md) · [five-joint-t28-0](../threads/five-joint-t28-0.md) · [loss-five-nonlinear-head-layout](../threads/loss-five-nonlinear-head-layout.md) · [five-nonlinear-head](../threads/five-nonlinear-head.md) · [Source](../cycles/model-investigations/objective-matrix/centerline-joint-t28-0/review.json)
+
+Skeleton supervision has meaningful external support for connectivity preservation. Alternative route supervision and threshold-dependent recovery demonstrate why shorter omissions alone cannot establish anatomical specificity. Locally, skeleton recall gained 0.00986 Dice and 0.02055 recall while shortening mean omissions by 158.48 nm. Six untreated combinations qualified. The full parent improved faint reach by 0.07911 despite losing 0.01863 route preference. The crossed interaction remains unmeasured.
+
+No included abstract establishes this factorial interaction in lung EM. Optical neurons, coronary vessels and other tubular benchmarks differ in anatomy, imaging, topology and annotation. Their effect sizes cannot be transferred directly. Reusing nine drawings permits exploratory within-study comparison only. Independent precision-matched transfer requires new tissue.
+
+The registered crossing directly measures the incremental centerline effect against each matched parent and the objective-alone effect on the same nine fields. Missing crossed scores are experimental outputs to generate, not missing input observations. Retain all 35 fits, six admitted combinations, the examples-only crossing as control-only, and the registered full primary. Preserve all signed implementation and eligibility requirements.
+
+Predict positive complementarity for the full primary. Dice should exceed the additive reference of 0.49384, mean omission shortening should exceed 158.48 nm relative to its parent, and faint-reach improvement should exceed the objective-alone improvement, with improved route preference. Report signed interactions for every admitted combination.
+
+Use every registered control with matched training and training-only calibration. Compare count-matched uniform foreground supervision across the six combinations under its separately qualified protocol for specificity. Inspect regional precision, recall and morphology, especially T40, where shorter omissions have coincided with substantial recall losses.
+
+Reject positive Dice interaction if the full primary's matched-parent increment is at most 0.00986 using unrounded values. Reject the predicted structural complementarity if omission shortening and faint-reach gains fail to exceed their objective-alone effects. Comparable uniform-foreground recovery without a centerline route advantage undermines specificity. Keep Dice promotion separate, requiring strictly positive equal-region overlap Dice differences against every registered control. Preserve a failed primary regardless of secondary results.
+
+11 works screened. Included IDs · 2101.08910v1, 2404.03010v2, 2610.22210v1, 2611.38115v1, 2609.31740v1.
+
+<a id="model-investigations-interaction-centerline-joint-t28-0-registered"></a>
+
+## 2026-12-17 · 13:11 UTC | Can centerline supervision improve the joint classifier?
+
+Controlled comparison · [centerline-joint-t28-0](../threads/centerline-joint-t28-0.md) · [five-joint-t28-0](../threads/five-joint-t28-0.md) · [loss-five-nonlinear-head-layout](../threads/loss-five-nonlinear-head-layout.md) · [five-nonlinear-head](../threads/five-nonlinear-head.md) · [Source](../cycles/model-investigations/objective-matrix/centerline-joint-t28-0/job.json)
+
+Predict positive complementarity for the full primary. Dice should exceed the additive reference of 0.49384, mean omission shortening should exceed 158.48 nm relative to its parent, and faint-reach improvement should exceed the objective-alone improvement, with improved route preference. Report signed interactions for every admitted combination.
+
+Use every registered control with matched training and training-only calibration. Compare count-matched uniform foreground supervision across the six combinations under its separately qualified protocol for specificity. Inspect regional precision, recall and morphology, especially T40, where shorter omissions have coincided with substantial recall losses.
+
+Objective alone · longest omission -158.48 nm across fields, -148.17 nm across regions. Each support type must qualify separately.
+
+Primary · centerline-course-depth-examples-head. 6 comparisons, 7 distinct new models, 35 fits across five regions. Use the original grid as a secondary measurement.
+
+<a id="model-investigations-interaction-foreground-joint-t28-0-screen"></a>
+
+## 2026-12-17 · 13:11 UTC | Can foreground supervision improve the joint classifier?
+
+Eligibility · [foreground-joint-t28-0](../threads/foreground-joint-t28-0.md) · [five-joint-t28-0](../threads/five-joint-t28-0.md) · [foreground-five-nonlinear-head-grids](../threads/foreground-five-nonlinear-head-grids.md) · [five-nonlinear-head](../threads/five-nonlinear-head.md) · [Source](../cycles/model-investigations/objective-matrix/foreground-joint-t28-0/screening.json)
+
+The objective did not pass its original comparisons and review.
+
+Objective alone · overlap-archive +2.464 pp, overlap-linear +2.445 pp, overlap-unchanged +0.258 pp, overlap-centerline -0.727 pp
+
+Repeat the paired centerline versus foreground comparison across independently randomized training draws and matched initialization seeds. Prespecify equal-region overlap longest omission as primary, with five-region Dice, original-grid interaction, T40 and all registered secondary metrics retained.
+
+Does depth improve faint reach and continuity at matched precision across both grid spacings without sacrificing route choice or T40-like recall?

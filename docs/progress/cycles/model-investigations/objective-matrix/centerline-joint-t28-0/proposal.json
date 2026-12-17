@@ -1,0 +1,23 @@
+{
+  "response_digest": "aabe3208e6363c8252516b433cf815ae227b5547b49ee5fe2a9c6fcec222f9ee",
+  "turn": "01e03d727a1afa4889d0259b6fd310bd42a717be61fbe64fd07cc831871eab2a",
+  "usage": {
+    "input_tokens": 15448,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 474,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T13:11:07.059123+00:00",
+  "hypotheses": {
+    "question": "Does centerline supervision complement depth, course and additional examples by recovering faint structures, or do general foreground supervision and changes in the precision–recall balance explain the gains?",
+    "interaction": "The objective investigator found that skeleton recall added 0.00986 Dice and 0.02055 recall over the matched zero-weight head, shortened mean omissions by 158.48 nm and improved faint reach and route preference. The interaction investigator found six supported combinations. Dice for course, course plus examples, depth, course plus depth, depth plus examples and all three was respectively 0.46117, 0.46345, 0.47656, 0.48086, 0.48241 and 0.48398. Examples alone scored 0.45581 and failed against the head by 0.00210.\n\nThe registered centerline primary is the full combination. Its matched parent scores 0.48398, so an additive objective effect predicts 0.49384 Dice. For every supported combination, subtract its matched parent Dice and then subtract 0.00986. Positive differences indicate complementarity, negative differences indicate attenuation. Repeat for omissions and faint reach. The supplied results lack the combined objective scores, so the interaction remains unmeasured. Both studies reuse nine drawings.",
+    "alternative": "General foreground weighting could recover faint pixels without improving anatomical route selection. The strongest contrary result is that the full parent improves faint reach by 0.07911 while route preference falls 0.01863. Compare skeleton supervision with count-matched uniform foreground supervision across all six combinations, holding training and calibration fixed. Similar omission gains would weaken centerline specificity.",
+    "risk": "T40 is highest risk. Every depth combination shortens omissions there but loses 0.04121–0.06957 Dice and 0.14212–0.17130 recall despite substantial precision gains. Skeleton supervision alone also loses 0.00719 Dice and 0.01297 recall there. Shorter gaps can coexist with substantial undersegmentation.",
+    "queries": [
+      "Does skeleton recall supervision interact with network depth to improve continuity and faint structure recovery in electron microscopy segmentation?",
+      "Can foreground reweighting and precision recall tradeoffs explain apparent continuity improvements in thin structure segmentation without improving anatomical path selection?"
+    ]
+  },
+  "screening": "5104f6510c8561d7ddaf97e762781d42ad466e5e325ca200d841828eca8c88fb"
+}

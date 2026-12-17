@@ -19,6 +19,7 @@ The leading candidate must improve on archived overlap and every registered matc
 | [Skeleton recall · overlap-penalty](threads/loss-five-nonlinear-head-layout.md) | 46.78% | +3.19 pp | +7.32% | 50.59% | 52.29% | 4/5 | Yes |
 | [overlap-course-examples-head](threads/five-joint-t28-0.md) | 46.34% | +2.76 pp | +6.33% | 50.06% | 50.79% | 5/5 | Yes |
 | [overlap-course-head](threads/five-joint-t28-0.md) | 46.12% | +2.53 pp | +5.81% | 49.96% | 51.29% | 4/5 | Yes |
+| [overlap-foreground](threads/foreground-five-nonlinear-head-grids.md) | 46.05% | +2.46 pp | +5.65% | 49.76% | 51.43% | 4/5 | No |
 | [overlap-tanh](threads/five-nonlinear-head.md) | 45.79% | +2.21 pp | +5.06% | 50.18% | 50.24% | 4/5 | Yes |
 | [overlap-examples-head](threads/five-joint-t28-0.md) | 45.58% | +2.00 pp | +4.58% | 50.16% | 49.15% | 4/5 | No |
 | [overlap-middle](threads/five-encoder-depth.md) | 45.29% | +1.70 pp | +3.90% | 48.80% | 52.49% | 4/5 | Yes |
@@ -39,6 +40,7 @@ Changes below use archived overlap on the same fields. Recovery measures coverag
 | Skeleton recall · overlap-penalty | +5.53 pp | +2.66 pp | +2.66 pp | +14.68 pp | -3.47 |
 | overlap-course-examples-head | +4.96 pp | +2.28 pp | +0.72 pp | +5.38 pp | -3.03 |
 | overlap-course-head | +4.44 pp | +1.44 pp | +1.51 pp | +10.94 pp | -3.58 |
+| overlap-foreground | +4.27 pp | +1.49 pp | +0.26 pp | +18.87 pp | -1.48 |
 | overlap-tanh | +3.55 pp | +1.46 pp | +1.44 pp | +16.90 pp | -3.54 |
 | overlap-examples-head | +3.85 pp | +1.81 pp | +1.22 pp | +6.02 pp | -3.58 |
 | overlap-middle | +4.59 pp | +3.23 pp | +1.43 pp | +10.71 pp | -0.34 |
@@ -549,3 +551,40 @@ I predict examples-head will retain a positive five-region overlap Dice gain ove
 Positive omission changes mean longer missed stretches along the drawing. The microscope scale converts lengths to nanometres. These values do not measure membrane thickness.
 
 **Next question** · Does depth improve faint reach and continuity at matched precision across both grid spacings without sacrificing route choice or T40-like recall?
+
+## overlap-foreground
+
+2026-12-17 13:06:39 UTC · Primary candidate · [Protocol](experiments/foreground-five-nonlinear-head-grids/protocol.md) · [All scores](experiments/foreground-five-nonlinear-head-grids/results.json)
+
+Centerline minus matched-foreground mean longest omission will be strictly negative on the overlap grid, averaging paired field differences within regions and then weighting all five regions equally. General positive supervision could instead produce equivalent or better foreground recovery.
+
+| Control | Control Dice | Dice gain | Relative | Precision change | Recall change | Wins |
+| --- | --- | --- | --- | --- | --- | --- |
+| overlap-archive | 43.59% | +2.46 pp | +5.65% | +5.12 pp | +0.69 pp | 4 |
+| overlap-linear | 43.60% | +2.45 pp | +5.61% | +5.05 pp | +0.72 pp | 4 |
+| overlap-unchanged | 45.79% | +0.26 pp | +0.56% | -0.43 pp | +1.19 pp | 3 |
+| overlap-centerline | 46.78% | -0.73 pp | -1.55% | -0.83 pp | -0.86 pp | 0 |
+
+| Region | Archive | Candidate | Dice change | Precision change | Recall change |
+| --- | --- | --- | --- | --- | --- |
+| T01 | 31.31% | 33.75% | +2.44 pp | +5.73 pp | -4.18 pp |
+| T24 | 57.92% | 63.06% | +5.14 pp | -1.28 pp | +12.05 pp |
+| T28 | 49.66% | 53.98% | +4.32 pp | +5.07 pp | +3.69 pp |
+| T32 | 33.29% | 35.20% | +1.91 pp | +1.59 pp | +0.42 pp |
+| T40 | 45.75% | 44.26% | -1.49 pp | +14.48 pp | -8.55 pp |
+
+| Field | Region | Archive | Candidate | Dice change | Precision | Recall | Longest omission change (nm) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| T05 | T01 | 19.10% | 23.17% | +4.07 pp | 17.54% | 34.10% | +120.5 |
+| T11 | T01 | 48.27% | 49.93% | +1.66 pp | 42.76% | 60.00% | +86.2 |
+| T17 | T01 | 26.55% | 28.16% | +1.60 pp | 34.62% | 23.73% | -163.7 |
+| T26 | T24 | 57.92% | 63.06% | +5.14 pp | 58.83% | 67.94% | +123.2 |
+| T28 | T28 | 49.66% | 53.98% | +4.32 pp | 72.69% | 42.93% | -255.1 |
+| T38 | T32 | 30.65% | 32.24% | +1.60 pp | 19.86% | 85.55% | +33.0 |
+| T39 | T32 | 35.93% | 38.16% | +2.22 pp | 29.07% | 55.50% | -649.4 |
+| T44 | T40 | 47.49% | 48.27% | +0.78 pp | 52.49% | 44.68% | +88.1 |
+| T46 | T40 | 44.01% | 40.25% | -3.76 pp | 69.85% | 28.27% | +262.6 |
+
+Positive omission changes mean longer missed stretches along the drawing. The microscope scale converts lengths to nanometres. These values do not measure membrane thickness.
+
+**Next question** · Propose · Repeat the paired centerline versus foreground comparison across independently randomized training draws and matched initialization seeds. Prespecify equal-region overlap longest omission as primary, with five-region Dice, original-grid interaction, T40 and all registered secondary metrics retained.

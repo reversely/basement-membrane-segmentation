@@ -1,0 +1,105 @@
+{
+  "server": "valency",
+  "started": "2026-12-17T13:06:12.699337+00:00",
+  "query": {
+    "id": "search-1",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Transmission electron microscopy segmentation of low-contrast membranes structural continuity preservation boundary profile accuracy and faint structure recovery",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  "plan": "acdefb171e14568bc71a05a463c5ebe3a48293a2f39982553e2df2806ea39458",
+  "response_digest": "c8bfb6cb86245e4c51afcfe4ef6539b29c7110b995f34a3b00976419f59d36da",
+  "papers": [
+    {
+      "id": "19169423",
+      "title": "ENHANCEMENT OF CELL BOUNDARIES IN TRANSMISSION ELECTRON MICROSCOPY IMAGES.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "19169423",
+      "first_author": "Tasdizen, Tolga",
+      "author_count": 4,
+      "first_available": {
+        "value": "2005",
+        "precision": "year",
+        "basis": "journal_issue"
+      }
+    },
+    {
+      "id": "21616152",
+      "title": "A differential structure approach to membrane segmentation in electron tomography.",
+      "doi": "10.1016/j.jsb.2011.05.010",
+      "source": "pubmed",
+      "base_id": "21616152",
+      "first_author": "Martinez-Sanchez, Antonio",
+      "author_count": 3,
+      "first_available": {
+        "value": "2011-05-17",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "36852576",
+      "title": "Semiautomatic contour tracking method for biological object segmentation in thin-section electron microscope images with modified zero DC component-type Gabor wavelets.",
+      "doi": "10.1093/jmicro/dfad018",
+      "source": "pubmed",
+      "base_id": "36852576",
+      "first_author": "Maeda, Gen",
+      "author_count": 3,
+      "first_available": {
+        "value": "2023-10-09",
+        "precision": "day",
+        "basis": "journal_issue"
+      }
+    },
+    {
+      "id": "17116405",
+      "title": "Segmentation of thin structures in electron micrographs using orientation fields.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "17116405",
+      "first_author": "Sandberg, Kristian",
+      "author_count": 2,
+      "first_available": {
+        "value": "2006-10-11",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "37505461",
+      "title": "PS-Net: human perception-guided segmentation network for EM cell membrane.",
+      "doi": "10.1093/bioinformatics/btad464",
+      "source": "pubmed",
+      "base_id": "37505461",
+      "first_author": "Shi, Ruohua",
+      "author_count": 8,
+      "first_available": {
+        "value": "2023-08-01",
+        "precision": "day",
+        "basis": "journal_issue"
+      }
+    },
+    {
+      "id": "18450535",
+      "title": "Shape-driven three-dimensional watersnake segmentation of biological membranes in electron tomography.",
+      "doi": "10.1109/TMI.2007.912390",
+      "source": "pubmed",
+      "base_id": "18450535",
+      "first_author": "Nguyen, H",
+      "author_count": 2,
+      "first_available": {
+        "value": "2008-05",
+        "precision": "month",
+        "basis": "journal_issue"
+      }
+    }
+  ]
+}

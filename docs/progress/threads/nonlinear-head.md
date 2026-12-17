@@ -113,6 +113,24 @@ Test a two-threshold decision rule using frozen score maps. Define candidate bou
 
 40.48% Dice, -0.001 pp versus original-tanh (-0.00% relative). Precision +0.012 pp, recall -0.006 pp. 0 of 4 regions improved. Failed the registered mechanism test. Worse on F, P, Q10, Err.
 
+### Boundary calibration · common comparison
+
+2026-12-17 · 13:05 UTC · Decision · [Full entry](../cycles/journal.md#model-investigations-paired-nonlinear-head-repeat-decision)
+
+Stop promotion. At least one draw failed to beat every required Dice control.
+
+### Boundary calibration · interpret both draws
+
+2026-12-17 · 13:06 UTC · Investigator · [Full entry](../cycles/journal.md#model-investigations-paired-nonlinear-head-repeat-interpretation)
+
+Neither experiment advances. Against original identity, contour tanh improved mean Dice by +0.004871 and +0.009743, with higher precision and lower recall on both draws. Neither experiment achieved the required mask gain across controls. The two draws reuse the same fields and establish training sensitivity only.
+
+### Boundary calibration · defer
+
+2026-12-17 · 13:06 UTC · Literature review · [Full entry](../cycles/journal.md#model-investigations-paired-nonlinear-head-repeat-followup)
+
+The next hypothesis is that local directional agreement across weak membrane gaps improves structural recovery at matched recall. Orientation correlation offers a distinct mechanism. The strongest local counterevidence is T46, where Dice fell by 0.040599 and 0.038183 despite higher precision. On repeat, faint reach improved while profile error rose 0.634452 and review hits fell 0.125. Recovering more faint pixels can therefore coincide with worse structure. Shuffled tanh also repeatedly beat contour tanh, undermining the previous localization claim.
+
 ## Related questions
 
 - [Which transformer block follows the drawing?](encoder-depth.md)

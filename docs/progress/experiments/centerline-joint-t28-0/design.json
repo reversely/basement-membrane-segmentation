@@ -1,0 +1,125 @@
+{
+  "operator": "objective-matrix",
+  "proposal": "centerline-joint-t28-0",
+  "area": "classifier",
+  "parent": "W+E",
+  "study": "overlap01",
+  "search": "all",
+  "cycle": "model-investigations",
+  "seed_offset": 0,
+  "sites": "centerline",
+  "source_trial": "five-joint-t28-0",
+  "objective": "loss-five-nonlinear-head-layout",
+  "implementation": "five-nonlinear-head",
+  "origin": "joint-t28-0",
+  "authority": "c781e829834773e0b373a92a3abc2390e35847599a4c5cb43d077ae3e4b12a77",
+  "commission": "22119a316e9d80788c01591f6fc420cdd1d86718b73ad932d3a0cf983dad0790",
+  "factor": "head",
+  "recipe": {
+    "parent": "head",
+    "activation": "tanh",
+    "objective": "Mean of one minus mean sigmoid probability over each nonempty training drawing skeleton",
+    "weight": 1,
+    "control_weight": 0
+  },
+  "revision": "e92bd0b376a2f0d775ed00f9efc4daab63c7d31e880dd3203c45dea1605cf0a2",
+  "grids": [
+    "original",
+    "overlap"
+  ],
+  "limits": {
+    "max_cpu_hours": 60,
+    "max_seconds": 21600,
+    "max_gb": 64,
+    "max_attempts": 2,
+    "fit_seconds": 1800,
+    "max_fits": 35
+  },
+  "primary": "centerline-course-depth-examples-head",
+  "champion": "course-depth-examples-head",
+  "parents": {
+    "centerline-course-depth-examples-head": "course-depth-examples-head",
+    "centerline-course-depth-head": "course-depth-head",
+    "centerline-course-examples-head": "course-examples-head",
+    "centerline-course-head": "course-head",
+    "centerline-depth-examples-head": "depth-examples-head",
+    "centerline-depth-head": "depth-head",
+    "centerline-examples-head": "examples-head"
+  },
+  "admitted": [
+    "centerline-course-depth-examples-head",
+    "centerline-course-depth-head",
+    "centerline-course-examples-head",
+    "centerline-course-head",
+    "centerline-depth-examples-head",
+    "centerline-depth-head"
+  ],
+  "controls": {
+    "centerline-course-depth-examples-head": [
+      "archive",
+      "linear",
+      "head",
+      "centerline",
+      "course-depth-examples-head",
+      "centerline-depth-examples-head",
+      "centerline-course-examples-head",
+      "centerline-course-depth-head"
+    ],
+    "centerline-course-depth-head": [
+      "archive",
+      "linear",
+      "head",
+      "centerline",
+      "course-depth-head",
+      "course-depth-examples-head",
+      "centerline-depth-head",
+      "centerline-course-head"
+    ],
+    "centerline-course-examples-head": [
+      "archive",
+      "linear",
+      "head",
+      "centerline",
+      "course-examples-head",
+      "course-depth-examples-head",
+      "centerline-examples-head",
+      "centerline-course-head"
+    ],
+    "centerline-course-head": [
+      "archive",
+      "linear",
+      "head",
+      "centerline",
+      "course-head",
+      "course-depth-examples-head"
+    ],
+    "centerline-depth-examples-head": [
+      "archive",
+      "linear",
+      "head",
+      "centerline",
+      "depth-examples-head",
+      "course-depth-examples-head",
+      "centerline-examples-head",
+      "centerline-depth-head"
+    ],
+    "centerline-depth-head": [
+      "archive",
+      "linear",
+      "head",
+      "centerline",
+      "depth-head",
+      "course-depth-examples-head"
+    ]
+  },
+  "arms": [
+    "centerline-course-depth-examples-head",
+    "centerline-course-depth-head",
+    "centerline-course-examples-head",
+    "centerline-course-head",
+    "centerline-depth-examples-head",
+    "centerline-depth-head",
+    "centerline-examples-head"
+  ],
+  "fits": 35
+}

@@ -1,0 +1,92 @@
+{
+  "response_digest": "8f76b8ae96e93f3daa3a94ba4c9c4ac2fbc87669ce1887ead05401ae7e13b13e",
+  "turn": "d6536bacfeaa7b8c83f8298acbf8fae8af5021f0ecf250da527fb44a6ab1a6f7",
+  "usage": {
+    "input_tokens": 15147,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 917,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T13:11:40.281871+00:00",
+  "review": {
+    "screening": [
+      {
+        "id": "2101.08910v1",
+        "status": "included",
+        "reason": "Reports improved optical neuron segmentation using graph reasoning and auxiliary skeleton loss together. The skeleton contribution is confounded with graph reasoning."
+      },
+      {
+        "id": "2404.03010v2",
+        "status": "included",
+        "reason": "Reports superior topology-preserving segmentation across five datasets using skeleton recall loss. Directly supports the objective rationale."
+      },
+      {
+        "id": "2308.09917v3",
+        "status": "excluded",
+        "reason": "Studies multiscale self-supervised EM pretraining without a centerline or foreground-weighting comparison."
+      },
+      {
+        "id": "28113967",
+        "status": "background",
+        "reason": "Demonstrates contextual and full-resolution feature integration in neurite EM segmentation without testing skeleton supervision."
+      },
+      {
+        "id": "2609.23019v1",
+        "status": "excluded",
+        "reason": "Partial-label soma instance learning addresses a different segmentation target and supervision problem."
+      },
+      {
+        "id": "35584076",
+        "status": "excluded",
+        "reason": "Tests semi-supervised reconstruction and consistency learning without the proposed structural objective."
+      },
+      {
+        "id": "2610.22210v1",
+        "status": "included",
+        "reason": "Reports connectivity improvements across six benchmarks using adaptive reconnection supervision. Highlights the distinction between fixed skeleton coverage and valid alternative routes."
+      },
+      {
+        "id": "2611.38115v1",
+        "status": "included",
+        "reason": "Reports coronary distal reaching rate increasing from 77% to 91% through probability-map postprocessing. Supports threshold-related explanations for apparent recovery."
+      },
+      {
+        "id": "2607.07123v1",
+        "status": "background",
+        "reason": "Provides a plausible explanation involving sparse connectivity bottlenecks, but the excerpt supplies no comparative outcomes."
+      },
+      {
+        "id": "2609.31740v1",
+        "status": "included",
+        "reason": "Reports greater distal coronary surface recovery at comparable Dice against a matched-epoch control. Supports measuring omissions independently of overlap."
+      },
+      {
+        "id": "2407.01517v1",
+        "status": "background",
+        "reason": "Describes diameter imbalance and radius-aware vascular supervision, but the excerpt lacks interpretable comparative results."
+      }
+    ],
+    "sources": [
+      "2101.08910v1",
+      "2404.03010v2",
+      "2610.22210v1",
+      "2611.38115v1",
+      "2609.31740v1"
+    ],
+    "finding": "Skeleton supervision has meaningful external support for connectivity preservation. Alternative route supervision and threshold-dependent recovery demonstrate why shorter omissions alone cannot establish anatomical specificity. Locally, skeleton recall gained 0.00986 Dice and 0.02055 recall while shortening mean omissions by 158.48 nm. Six untreated combinations qualified. The full parent improved faint reach by 0.07911 despite losing 0.01863 route preference. The crossed interaction remains unmeasured.",
+    "limitation": "No included abstract establishes this factorial interaction in lung EM. Optical neurons, coronary vessels and other tubular benchmarks differ in anatomy, imaging, topology and annotation. Their effect sizes cannot be transferred directly. Reusing nine drawings permits exploratory within-study comparison only. Independent precision-matched transfer requires new tissue.",
+    "action": "compare",
+    "fit": "exact",
+    "data": "available",
+    "reason": "The registered crossing directly measures the incremental centerline effect against each matched parent and the objective-alone effect on the same nine fields. Missing crossed scores are experimental outputs to generate, not missing input observations. Retain all 35 fits, six admitted combinations, the examples-only crossing as control-only, and the registered full primary. Preserve all signed implementation and eligibility requirements.",
+    "prediction": "Predict positive complementarity for the full primary. Dice should exceed the additive reference of 0.49384, mean omission shortening should exceed 158.48 nm relative to its parent, and faint-reach improvement should exceed the objective-alone improvement, with improved route preference. Report signed interactions for every admitted combination.",
+    "control": "Use every registered control with matched training and training-only calibration. Compare count-matched uniform foreground supervision across the six combinations under its separately qualified protocol for specificity. Inspect regional precision, recall and morphology, especially T40, where shorter omissions have coincided with substantial recall losses.",
+    "reject_if": "Reject positive Dice interaction if the full primary's matched-parent increment is at most 0.00986 using unrounded values. Reject the predicted structural complementarity if omission shortening and faint-reach gains fail to exceed their objective-alone effects. Comparable uniform-foreground recovery without a centerline route advantage undermines specificity. Keep Dice promotion separate, requiring strictly positive equal-region overlap Dice differences against every registered control. Preserve a failed primary regardless of secondary results."
+  },
+  "proposal": "2703fccdc9ba6eb2ffeb2edd39e977e4b8fe4bb3e5e526eee4298bf52cddf0a6",
+  "searches": [
+    "3ad759c86bb214e8beb3f1ac058c67c6c90bd510ed05843a7779976abf6fdd25",
+    "a88bfa540e7614e7b492e17c06489774c30fd681c2ff51373cb2194af82442f1"
+  ]
+}

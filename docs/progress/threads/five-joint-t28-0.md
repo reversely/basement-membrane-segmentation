@@ -268,6 +268,36 @@ Primary result · overlap-examples-head reached 45.58% Dice. +1.995 pp against a
 
 The registered overlap-examples-head primary is unsupported. Dice reaches 0.4558 versus 0.4359 (+0.0200), but loses 0.0021 to head alone despite beating depth by 0.0029 and examples by 0.0204. Precision rises from 0.4464 to 0.5016 while recall falls from 0.5074 to 0.4915. Precision improves everywhere, recall only at T24. Dice improves in four regions, reversing at T28 (−0.0126). Missed stretches lengthen at T24 (+137 nm) and T32 (+134 nm).
 
+### Can centerline supervision improve the joint classifier?
+
+2026-12-17 · 13:10 UTC · Eligibility · [Full entry](../cycles/journal.md#model-investigations-interaction-centerline-joint-t28-0-screen)
+
+The training objective and matched joint parents passed their independent requirements.
+
+### Can centerline supervision improve the joint classifier?
+
+2026-12-17 · 13:11 UTC · Investigator · [Full entry](../cycles/journal.md#model-investigations-interaction-centerline-joint-t28-0-plan)
+
+Does centerline supervision complement depth, course and additional examples by recovering faint structures, or do general foreground supervision and changes in the precision–recall balance explain the gains?
+
+### Can centerline supervision improve the joint classifier? · compare
+
+2026-12-17 · 13:11 UTC · Valency review · [Full entry](../cycles/journal.md#model-investigations-interaction-centerline-joint-t28-0-review)
+
+Skeleton supervision has meaningful external support for connectivity preservation. Alternative route supervision and threshold-dependent recovery demonstrate why shorter omissions alone cannot establish anatomical specificity. Locally, skeleton recall gained 0.00986 Dice and 0.02055 recall while shortening mean omissions by 158.48 nm. Six untreated combinations qualified. The full parent improved faint reach by 0.07911 despite losing 0.01863 route preference. The crossed interaction remains unmeasured.
+
+### Can centerline supervision improve the joint classifier?
+
+2026-12-17 · 13:11 UTC · Controlled comparison · [Full entry](../cycles/journal.md#model-investigations-interaction-centerline-joint-t28-0-registered)
+
+Predict positive complementarity for the full primary. Dice should exceed the additive reference of 0.49384, mean omission shortening should exceed 158.48 nm relative to its parent, and faint-reach improvement should exceed the objective-alone improvement, with improved route preference. Report signed interactions for every admitted combination.
+
+### Can foreground supervision improve the joint classifier?
+
+2026-12-17 · 13:11 UTC · Eligibility · [Full entry](../cycles/journal.md#model-investigations-interaction-foreground-joint-t28-0-screen)
+
+The objective did not pass its original comparisons and review.
+
 ## Related questions
 
 - [Which changes work together? · T28 excluded](joint-t28-0.md)
@@ -276,3 +306,5 @@ The registered overlap-examples-head primary is unsupported. Dice reaches 0.4558
 - [Five regions · Learning from difficult unmarked tissue](five-example-selection.md)
 - [Five regions · Does nonlinear feature mixing help?](five-nonlinear-head.md)
 - [Five regions · Which transformer block follows the drawing?](five-encoder-depth.md)
+- [Can centerline supervision improve the joint classifier?](centerline-joint-t28-0.md)
+- [Can foreground supervision improve the joint classifier?](foreground-joint-t28-0.md)

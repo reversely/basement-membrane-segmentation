@@ -1,0 +1,96 @@
+{
+  "response_digest": "b374d3547d1ef52e07e9e2dee167926e12e48fa12f7a536eb99e42253a841f24",
+  "turn": "4b13749fd99f83c8bab39d45f844b56bf68e06e84e10fbee99461d0eb5fda55c",
+  "usage": {
+    "input_tokens": 13575,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 918,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T13:06:46.346754+00:00",
+  "review": {
+    "action": "defer",
+    "screening": [
+      {
+        "id": "19169423",
+        "status": "included",
+        "reason": "Direct TEM precedent for enhancing membrane continuity under low signal-to-noise conditions. No comparative outcome is supplied."
+      },
+      {
+        "id": "21616152",
+        "status": "background",
+        "reason": "Local membrane detection and global integration are relevant, but validation uses 3D tomograms."
+      },
+      {
+        "id": "36852576",
+        "status": "included",
+        "reason": "Thin-section TEM contour tracking distinguishes ridges from step edges. The truncated abstract supports method selection only."
+      },
+      {
+        "id": "17116405",
+        "status": "included",
+        "reason": "Provides a concrete 2D orientation-correlation mechanism for recovering thin structures under uneven contrast."
+      },
+      {
+        "id": "37505461",
+        "status": "included",
+        "reason": "Reports perceptual evidence that structural fidelity and positional agreement differ. Truncation limits performance interpretation."
+      },
+      {
+        "id": "18450535",
+        "status": "excluded",
+        "reason": "Requires volumetric shape information unavailable here and provides incomplete results."
+      },
+      {
+        "id": "38915491",
+        "status": "background",
+        "reason": "Sparse supervision can bootstrap dense neuropil training labels, but this does not validate sparse evaluation."
+      },
+      {
+        "id": "39606484",
+        "status": "excluded",
+        "reason": "Identical supplied abstract to 38915491. Counting both would duplicate evidence."
+      },
+      {
+        "id": "10.64898/2026.07.13.738355v1",
+        "status": "background",
+        "reason": "Geometry-guided sparse propagation is relevant conceptually, but relies on volumetric context and bundled interventions."
+      },
+      {
+        "id": "10.1101/2024.06.14.599135v4",
+        "status": "background",
+        "reason": "Separates boundary prediction from inter-section connectivity, which single lung sections cannot establish."
+      },
+      {
+        "id": "1503.05430v3",
+        "status": "included",
+        "reason": "Identifies false merges as a distinct correction burden, motivating an explicit safeguard against erroneous bridging."
+      },
+      {
+        "id": "2611.32290v1",
+        "status": "excluded",
+        "reason": "Truncated ensemble study addresses sparse training efficiency without isolating continuity or annotation coverage bias."
+      }
+    ],
+    "sources": [
+      "19169423",
+      "36852576",
+      "17116405",
+      "37505461",
+      "1503.05430v3"
+    ],
+    "finding": "The next hypothesis is that local directional agreement across weak membrane gaps improves structural recovery at matched recall. Orientation correlation offers a distinct mechanism. The strongest local counterevidence is T46, where Dice fell by 0.040599 and 0.038183 despite higher precision. On repeat, faint reach improved while profile error rose 0.634452 and review hits fell 0.125. Recovering more faint pixels can therefore coincide with worse structure. Shuffled tanh also repeatedly beat contour tanh, undermining the previous localization claim.",
+    "limitation": "The abstracts establish plausible methods and evaluation concerns without demonstrating benefit in lung TEM. Neural membranes, fixation differences, tomographic context and correction costs limit transfer. No external effect size is adopted. Incomplete drawings cannot distinguish genuine missed continuations from correct gaps or unmarked structures. Repeated training on the same fields supplies no independent replication.",
+    "change": "Freeze the existing global model. Rescore short candidate gaps using agreement between endpoint tangents and intervening image orientations. Penalize incompatible directions. This changes connectivity evidence without retraining the nonlinear head.",
+    "prediction": "At matched recall, directional rescoring will reduce mean profile error and increase review-hit rate against every control without increasing false joins.",
+    "control": "Compare frozen global calibration, orientation-blind gap rescoring and within-field shuffled orientations preserving candidate locations and orientation distributions. Use identical candidate generation, review budgets and held-out fields. Select thresholds on separate adjudicated calibration fields.",
+    "reject_if": "Require absolute recall differences of at most 0.005 against each control on the adjudicated test set. At matched recall, reject if any comparison gives mean profile-error difference ≥0, review-hit-rate difference ≤0, or false-join-rate difference >0. If recall matching fails, declare the test inconclusive. Define false-join rate as erroneous bridges divided by all adjudicated true gaps between distinct structures.",
+    "prerequisites": "Clean images support computing directional evidence and a technical pilot. Defer the efficacy test until blinded independent experts exhaustively adjudicate presampled regions containing faint continuations, genuine separations and unmarked profiles. Reserve independent calibration and test fields, lock gap lengths and scoring rules before evaluation, and retain T46 and T44 as exploratory stress cases. Rescore the frozen baseline against both drawing sets to assess coverage bias."
+  },
+  "interpretation": "acdefb171e14568bc71a05a463c5ebe3a48293a2f39982553e2df2806ea39458",
+  "searches": [
+    "14cafe7af08ac030d49a51f667740bbf2656f3c7d9e36e9bd1c72f5d02ac68d4",
+    "5399cb4d4218e82290f8e82c9c09c68c5cf55e7871d6c5038c8e8e318da28171"
+  ]
+}

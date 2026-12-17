@@ -1,0 +1,477 @@
+{
+  "question": {
+    "parent": "joint-t28-0",
+    "study": "overlap01",
+    "base": "five-joint-t28-0",
+    "implementation": "five-nonlinear-head",
+    "sites": "foreground",
+    "objective": "foreground-five-nonlinear-head-grids",
+    "authority": "c781e829834773e0b373a92a3abc2390e35847599a4c5cb43d077ae3e4b12a77",
+    "registered": "2090248965bc29ae2f2752e2550b0ee718808ce0ffd5138486ac35e9d35c2bef",
+    "result": "80aacde761edfb1c12f332484a992910050c84352116e65872b183e1db233601",
+    "report": "d90fcc41b2dc78cf661230f8c81b9b4753c7ef3bcc39ccc0cbcdf094bf800e0f",
+    "loss_registration": "33eb0b095e8e988e657e19238293a3599253fddfd51642830222bbf997961473",
+    "loss_result": "45620a6a5488d304103afeb8441c7b9426497ea5c3c75b99073a20c774d051a2",
+    "loss_report": "523bdbf44a60f54ae049df9ee41736b239b41ae28332219d4e0af2b637dcfa25",
+    "eligible": false,
+    "plan": null,
+    "objective_changes": {
+      "overlap-archive": 0.02463777892835295,
+      "overlap-linear": 0.02445045199787771,
+      "overlap-unchanged": 0.0025844393730699577,
+      "overlap-centerline": -0.007271734878783742
+    },
+    "objective_arm": "overlap-foreground",
+    "revision": "e92bd0b376a2f0d775ed00f9efc4daab63c7d31e880dd3203c45dea1605cf0a2",
+    "objective_verdict": {
+      "finding": "The primary mechanism passes its registered directional criterion. The equal-region overlap mean for longest omission is −80.986 nm (centerline minus foreground), favoring centerline. Separately, foreground Dice is 0.46049, precision 0.49759 and recall 0.51428. Foreground loses Dice to centerline in all five regions, averaging −0.007272 (−1.55% relative). The foreground claim is unsupported.",
+      "mechanism": "Centerline sampling is consistent with reducing long omissions. On the overlap grid, seven of nine fields and four of five regions favor centerline. Equal-field weighting gives −90.913 nm, exaggerating the benefit relative to equal-region weighting because regions contribute unequal field counts and T01 contributes three strongly favorable fields on average. Every leave-one-region-out mean remains negative, ranging from −104.713 to −61.435 nm. The original grid also favors centerline, with equal-region −68.140 nm, equal-field −66.084 nm and leave-one-region-out means from −78.232 to −60.751 nm.",
+      "risk": "Overlap fields T44 (+20.302 nm) and T46 (+7.535 nm) are adverse, making T40 adverse (+13.919 nm). On the original grid only T44 is adverse (+2.368 nm), and T40 favors centerline (−27.774 nm). Overlap strengthens the overall omission advantage by 12.846 nm but reverses T40 and substantially redistributes field effects. The Dice disadvantage also increases from −0.005559 on the original grid to −0.007272 on overlap.",
+      "limitation": "Against centerline, foreground overlap precision and recall change by −0.008274 and −0.008619. F and P decline by 0.011701 and 0.023979, Err worsens by 0.799884, while Q10 improves by 0.041905. Foreground gains Dice against archive, linear and unchanged by 0.024638, 0.024450 and 0.002584 respectively, but Err worsens against all three. One training draw with partially shared samples cannot establish repeatability, isolate sampling effects from training randomness, or establish generalization. The grids and leave-one-out analyses reuse observations.",
+      "action": "propose",
+      "next_experiment": "Repeat the paired centerline versus foreground comparison across independently randomized training draws and matched initialization seeds. Prespecify equal-region overlap longest omission as primary, with five-region Dice, original-grid interaction, T40 and all registered secondary metrics retained.",
+      "control": "Match per-field sample budgets, eligible populations, model, optimization, evaluation fields and grid settings. Record shared samples and analyze paired differences by draw and region.",
+      "reject_if": "Reject the directional mechanism if the replicated equal-region overlap mean is nonnegative. Require a draw-level uncertainty interval entirely below zero before claiming reproducibility. Assess the Dice advantage separately and flag persistent T40 harm."
+    },
+    "interaction_verdict": {
+      "finding": "The registered overlap-examples-head primary is unsupported. Dice reaches 0.4558 versus 0.4359 (+0.0200), but loses 0.0021 to head alone despite beating depth by 0.0029 and examples by 0.0204. Precision rises from 0.4464 to 0.5016 while recall falls from 0.5074 to 0.4915. Precision improves everywhere, recall only at T24. Dice improves in four regions, reversing at T28 (−0.0126). Missed stretches lengthen at T24 (+137 nm) and T32 (+134 nm).",
+      "interaction": "All six secondary combinations are supported. Dice is 0.4612 for course-head, 0.4634 for course-examples-head, 0.4766 for depth-head, 0.4809 for course-depth-head, 0.4824 for depth-examples-head and 0.4840 for the full combination. Examples lose against head alone but add 0.0023 with course, 0.0059 with depth and 0.0031 with both. Course adds only 0.0016 to depth-examples-head. The full model gains 0.0481 over reference, with precision 0.5383 and recall 0.5306. Depth-examples-head has higher precision (0.5400), course-depth-head higher recall (0.5366).",
+      "counterexample": "All depth combinations shorten omissions everywhere and reverse the primary’s T28 loss, yet lose Dice at T40 (−0.0696 to −0.0412), where large precision gains accompany recall losses of 0.1421–0.1713. T32 also loses recall despite better Dice. Course-examples-head gains Dice everywhere, although omissions lengthen at T24 and T32. Course-head also lengthens omissions at T40 and loses Dice there.",
+      "interpretation": "Faint reach F consistently improves, especially with depth (+0.0622 to +0.0791 versus +0.0144 to +0.0228 without). Route choice P is weakly positive without depth and for depth-head, then reverses in richer depth combinations (−0.0129 to −0.0186). Q10 also reverses with depth plus examples. Every grid interaction is negative. Original gains shrink by 0.0065–0.0084 without depth and 0.0170–0.0192 with depth, remaining positive. Reused fields make these exploratory comparisons.",
+      "next_experiment": "Does depth improve faint reach and continuity at matched precision across both grid spacings without sacrificing route choice or T40-like recall?",
+      "control": "Preregister paired head versus depth-head comparisons on previously unstudied fields, holding training, examples, course and evaluation fixed. Calibrate thresholds separately on development fields.",
+      "reject_if": "Reject a spacing-robust depth benefit if F or omission improvements disappear at either spacing, or prespecified route-choice or recall safeguards fail."
+    },
+    "cases": {
+      "overlap-examples-head": {
+        "scores": {
+          "dice": 0.45581114719908244,
+          "precision": 0.5015781053913977,
+          "recall": 0.4915166864972019
+        },
+        "supported": false,
+        "gains": {
+          "overlap-archive": 0.019954763618133642,
+          "overlap-linear": 0.019767436687658402,
+          "overlap-course": 0.01377520202922533,
+          "overlap-depth": 0.0029496366438985233,
+          "overlap-examples": 0.02037238413600817,
+          "overlap-head": -0.0020985759371493495
+        },
+        "diagnostics": {
+          "R": 0.03847325344880422,
+          "F": 0.0181329558939485,
+          "P": 0.012245860864281902,
+          "Q10": 0.060158730158730155,
+          "displacement_nm": -3.5846083922782177
+        },
+        "regions": {
+          "T01": {
+            "dice": 0.03177164219763451,
+            "precision": 0.05520248631054908,
+            "recall": -0.028140015493996917
+          },
+          "T24": {
+            "dice": 0.05695552135546145,
+            "precision": 0.0334658382928269,
+            "recall": 0.0789137216795377
+          },
+          "T28": {
+            "dice": -0.012604715042900061,
+            "precision": 0.06982176185605238,
+            "recall": -0.034187171048723375
+          },
+          "T32": {
+            "dice": 0.009271044708443477,
+            "precision": 0.01842882749051794,
+            "recall": -0.0630981945087632
+          },
+          "T40": {
+            "dice": 0.014380324872028949,
+            "precision": 0.09889359508383472,
+            "recall": -0.032941310750520425
+          }
+        },
+        "omission_change_nm": {
+          "T01": -89.20430017684565,
+          "T24": 137.43109428597745,
+          "T28": -49.52148676701245,
+          "T32": 134.07617357750664,
+          "T40": -41.63299862178752
+        },
+        "grid_interaction": -0.006540119260913746,
+        "original_gain": 0.026494882879047388
+      },
+      "overlap-depth-examples-head": {
+        "scores": {
+          "dice": 0.48241002764013513,
+          "precision": 0.5400348495316645,
+          "recall": 0.5318229227653066
+        },
+        "supported": true,
+        "gains": {
+          "overlap-archive": 0.04655364405918633,
+          "overlap-linear": 0.04636631712871109,
+          "overlap-course": 0.04037408247027802,
+          "overlap-depth": 0.02954851708495121,
+          "overlap-depth-examples": 0.023604652889340716,
+          "overlap-depth-head": 0.005854660719600724,
+          "overlap-examples": 0.046971264577060856,
+          "overlap-examples-head": 0.026598880441052686,
+          "overlap-head": 0.024500304503903336
+        },
+        "diagnostics": {
+          "R": 0.09393749336401622,
+          "F": 0.07776542430919581,
+          "P": -0.012869800404255631,
+          "Q10": -0.034523809523809526,
+          "displacement_nm": -4.076340193629827
+        },
+        "regions": {
+          "T01": {
+            "dice": 0.07904205756022387,
+            "precision": 0.04007624250046299,
+            "recall": 0.1412215526475143
+          },
+          "T24": {
+            "dice": 0.07655548562163161,
+            "precision": 0.043408962702179865,
+            "recall": 0.10856207669995843
+          },
+          "T28": {
+            "dice": 0.08574750878913179,
+            "precision": 0.06636268794608546,
+            "recall": 0.0866114602763488
+          },
+          "T32": {
+            "dice": 0.0467995428323435,
+            "precision": 0.0454631871471321,
+            "recall": -0.05776886479813759
+          },
+          "T40": {
+            "dice": -0.055376374507399184,
+            "precision": 0.27278514943925497,
+            "recall": -0.15654801360762677
+          }
+        },
+        "omission_change_nm": {
+          "T01": -287.9725396029749,
+          "T24": -261.06595053229944,
+          "T28": -1100.8984413195828,
+          "T32": -413.28033719457767,
+          "T40": -85.26340870628815
+        },
+        "grid_interaction": -0.01737772178722219,
+        "original_gain": 0.06393136584640852
+      },
+      "overlap-course-depth-examples-head": {
+        "scores": {
+          "dice": 0.48398499655841715,
+          "precision": 0.5382854621549313,
+          "recall": 0.5305709188613963
+        },
+        "supported": true,
+        "gains": {
+          "overlap-archive": 0.048128612977468344,
+          "overlap-linear": 0.047941286046993103,
+          "overlap-course": 0.04194905138856003,
+          "overlap-course-depth-examples": 0.020762121513398735,
+          "overlap-course-depth-head": 0.003124644030113144,
+          "overlap-course-examples-head": 0.02053638872939967,
+          "overlap-depth": 0.031123486003233225,
+          "overlap-depth-examples-head": 0.001574968918282016,
+          "overlap-examples": 0.04854623349534287,
+          "overlap-head": 0.026075273422185352
+        },
+        "diagnostics": {
+          "R": 0.09460814595222473,
+          "F": 0.07911408476577364,
+          "P": -0.018630169067850092,
+          "Q10": -0.006190476190476193,
+          "displacement_nm": -4.076340193629827
+        },
+        "regions": {
+          "T01": {
+            "dice": 0.0833242667783875,
+            "precision": 0.045708193607645164,
+            "recall": 0.14099325241104327
+          },
+          "T24": {
+            "dice": 0.07036190852916946,
+            "precision": 0.04954880525429306,
+            "recall": 0.08963914927194228
+          },
+          "T28": {
+            "dice": 0.07535108166328991,
+            "precision": 0.06518577187697394,
+            "recall": 0.07316826860245462
+          },
+          "T32": {
+            "dice": 0.05281491268907529,
+            "precision": 0.04882128859440371,
+            "recall": -0.045859501662785074
+          },
+          "T40": {
+            "dice": -0.04120910477258033,
+            "precision": 0.2500852335181339,
+            "recall": -0.14212297692414927
+          }
+        },
+        "omission_change_nm": {
+          "T01": -301.75287655336837,
+          "T24": -185.4480203092578,
+          "T28": -1057.5558145628468,
+          "T32": -460.234425460583,
+          "T40": -93.99339449595851
+        },
+        "grid_interaction": -0.016994557986555248,
+        "original_gain": 0.06512317096402359
+      },
+      "overlap-depth-head": {
+        "scores": {
+          "dice": 0.4765553669205344,
+          "precision": 0.5316517925959923,
+          "recall": 0.5347221295899833
+        },
+        "supported": true,
+        "gains": {
+          "overlap-archive": 0.040698983339585604,
+          "overlap-linear": 0.040511656409110364,
+          "overlap-course": 0.03451942175067729,
+          "overlap-depth": 0.023693856365350485,
+          "overlap-examples": 0.04111660385746013,
+          "overlap-head": 0.018645643784302612
+        },
+        "diagnostics": {
+          "R": 0.09373494386672973,
+          "F": 0.062157431884177154,
+          "P": 0.006666282846248869,
+          "Q10": 0.11682539682539682,
+          "displacement_nm": -3.738635238429803
+        },
+        "regions": {
+          "T01": {
+            "dice": 0.07547100957147795,
+            "precision": 0.03307916801974259,
+            "recall": 0.152856212291204
+          },
+          "T24": {
+            "dice": 0.06365372966099692,
+            "precision": 0.02027795275512556,
+            "recall": 0.10702778528687595
+          },
+          "T28": {
+            "dice": 0.08511745641280927,
+            "precision": 0.05909533246132381,
+            "recall": 0.08882130000356425
+          },
+          "T32": {
+            "dice": 0.04881832006676945,
+            "precision": 0.04546367323402051,
+            "recall": -0.040829976378074395
+          },
+          "T40": {
+            "dice": -0.06956559901412557,
+            "precision": 0.26826481858654144,
+            "recall": -0.17130107586212923
+          }
+        },
+        "omission_change_nm": {
+          "T01": -268.6603844281849,
+          "T24": -263.78359014204784,
+          "T28": -1030.792880428728,
+          "T32": -457.83328472728726,
+          "T40": -36.24241570608075
+        },
+        "grid_interaction": -0.018450869658840463,
+        "original_gain": 0.05914985299842607
+      },
+      "overlap-course-depth-head": {
+        "scores": {
+          "dice": 0.480860352528304,
+          "precision": 0.53361850942028,
+          "recall": 0.5365804987169144
+        },
+        "supported": true,
+        "gains": {
+          "overlap-archive": 0.0450039689473552,
+          "overlap-linear": 0.04481664201687996,
+          "overlap-course": 0.03882440735844689,
+          "overlap-course-depth": 0.023944938707378516,
+          "overlap-course-head": 0.019686818439919818,
+          "overlap-depth": 0.02799884197312008,
+          "overlap-depth-head": 0.004304985607769596,
+          "overlap-examples": 0.04542158946522973,
+          "overlap-head": 0.022950629392072208
+        },
+        "diagnostics": {
+          "R": 0.0963171531756719,
+          "F": 0.07079548850357248,
+          "P": -0.01357703377864669,
+          "Q10": 0.03349206349206348,
+          "displacement_nm": -3.646796183905584
+        },
+        "regions": {
+          "T01": {
+            "dice": 0.0779954496880031,
+            "precision": 0.03520116239059601,
+            "recall": 0.15824478156557104
+          },
+          "T24": {
+            "dice": 0.05990561970835606,
+            "precision": 0.03186537278762602,
+            "recall": 0.0865267295482608
+          },
+          "T28": {
+            "dice": 0.08837861322165547,
+            "precision": 0.05362112928680274,
+            "recall": 0.0957181385070513
+          },
+          "T32": {
+            "dice": 0.05720109992993344,
+            "precision": 0.05249191583997398,
+            "recall": -0.0334509623479442
+          },
+          "T40": {
+            "dice": -0.05846093781117212,
+            "precision": 0.26283494887319386,
+            "recall": -0.16117259629684294
+          }
+        },
+        "omission_change_nm": {
+          "T01": -294.5842658301089,
+          "T24": -236.9203305061792,
+          "T28": -1084.996767440155,
+          "T32": -463.7006341048873,
+          "T40": -72.70392347184156
+        },
+        "grid_interaction": -0.019205087669639798,
+        "original_gain": 0.064209056616995
+      },
+      "overlap-course-head": {
+        "scores": {
+          "dice": 0.4611735340883842,
+          "precision": 0.4995738597215614,
+          "recall": 0.5128936918379745
+        },
+        "supported": true,
+        "gains": {
+          "overlap-archive": 0.025317150507435382,
+          "overlap-linear": 0.025129823576960142,
+          "overlap-course": 0.01913758891852707,
+          "overlap-depth": 0.008312023533200263,
+          "overlap-examples": 0.02573477102530991,
+          "overlap-head": 0.0032638109521523906
+        },
+        "diagnostics": {
+          "R": 0.04441466331481934,
+          "F": 0.014449946214786477,
+          "P": 0.01510300372142476,
+          "Q10": 0.10936507936507936,
+          "displacement_nm": -3.5846083922782177
+        },
+        "regions": {
+          "T01": {
+            "dice": 0.03123936847452058,
+            "precision": 0.04558733718175301,
+            "recall": -0.00357425473767492
+          },
+          "T24": {
+            "dice": 0.05628818292470339,
+            "precision": -0.00583867559668283,
+            "recall": 0.12270678229866083
+          },
+          "T28": {
+            "dice": 0.020226613832777296,
+            "precision": 0.07517351977891407,
+            "recall": 0.001496988202307259
+          },
+          "T32": {
+            "dice": 0.023482316264002823,
+            "precision": 0.02703855129773408,
+            "recall": -0.023047922882919458
+          },
+          "T40": {
+            "dice": -0.004650728958827177,
+            "precision": 0.12383054802288135,
+            "recall": -0.0701495362989768
+          }
+        },
+        "omission_change_nm": {
+          "T01": -142.15967582156404,
+          "T24": 84.13084833561845,
+          "T28": -251.75502068841956,
+          "T32": 66.99160735051339,
+          "T40": 92.11617370283528
+        },
+        "grid_interaction": -0.00839177824558568,
+        "original_gain": 0.03370892875302106
+      },
+      "overlap-course-examples-head": {
+        "scores": {
+          "dice": 0.4634486078290175,
+          "precision": 0.5005516296796115,
+          "recall": 0.5079395856373293
+        },
+        "supported": true,
+        "gains": {
+          "overlap-archive": 0.027592224248068675,
+          "overlap-linear": 0.027404897317593435,
+          "overlap-course": 0.021412662659160364,
+          "overlap-course-examples": 0.02249871855736496,
+          "overlap-course-head": 0.0022750737406332933,
+          "overlap-depth": 0.010587097273833557,
+          "overlap-examples": 0.028009844765943204,
+          "overlap-examples-head": 0.007637460629935033,
+          "overlap-head": 0.005538884692785684
+        },
+        "diagnostics": {
+          "R": 0.049602723121643065,
+          "F": 0.02283315932055396,
+          "P": 0.007245860864281898,
+          "Q10": 0.05380952380952381,
+          "displacement_nm": -3.0335740651329006
+        },
+        "regions": {
+          "T01": {
+            "dice": 0.031359215069937385,
+            "precision": 0.050266725057421024,
+            "recall": -0.025112864122615708
+          },
+          "T24": {
+            "dice": 0.06013294629569477,
+            "precision": 0.020819148416503785,
+            "recall": 0.09891065309671154
+          },
+          "T28": {
+            "dice": 0.0029426521740951728,
+            "precision": 0.06745283950678871,
+            "recall": -0.0162886573441528
+          },
+          "T32": {
+            "dice": 0.024509082997814347,
+            "precision": 0.025340960077853192,
+            "recall": -0.021165253480787793
+          },
+          "T40": {
+            "dice": 0.019017224702801705,
+            "precision": 0.10680045741628391,
+            "recall": -0.033682352570984564
+          }
+        },
+        "omission_change_nm": {
+          "T01": -113.55459657386696,
+          "T24": 102.24805323803469,
+          "T28": -63.887540076683536,
+          "T32": 47.128920347201614,
+          "T40": -75.73569449058999
+        },
+        "grid_interaction": -0.006523554372888318,
+        "original_gain": 0.034115778620956994
+      }
+    },
+    "area": "classifier",
+    "reason": "The objective did not pass its original comparisons and review."
+  },
+  "completed": "2026-12-17T13:11:42.325677+00:00"
+}

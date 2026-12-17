@@ -51,11 +51,13 @@ brightness training, independent measurement and frozen contrast replay.
 Integrate that path into prospective scheduling. The weakest-quarter objective was rejected.
 The [skeleton comparison](../progress/threads/loss-five-nonlinear-head-layout.md)
 passed its five-region test. The [control review](../progress/cycles/model-investigations/specificity.md)
-reconstructs the prior scores and adjudication. The classifier investigator
-decides whether the matched training foreground comparison can answer the
-original question. Track its screening, literature, fit reservation and
-interpretation under `specificity`. Compare centerline minus foreground
-omission in nm separately from foreground minus centerline Dice.
+reconstructs the prior scores and adjudication. The [investigator](../progress/cycles/model-investigations/specificity/five-nonlinear-head/report.json)
+requests new paired training draws for the omission effect. The registered
+[joint objective study](../progress/cycles/model-investigations/objective-matrix.md)
+asks a different question. Report the incremental Dice against each
+untreated model and subtract the objective-alone increment before claiming
+a positive interaction. Keep the unqualified foreground crossing closed.
+Report both field and region weighting for omission length and check T40.
 Keep those results separate from prospective adaptive decisions.
 Diagnose the shell and file-edit
 failure in `agentcheck04` before another macOS attempt. Keep coding backend

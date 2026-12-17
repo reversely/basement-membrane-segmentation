@@ -1,0 +1,35 @@
+{
+  "screening": {
+    "policy": "5307b2c23cc9b02726c4e7187681b7322c1f0dee389df68cf688beea39c1e40b",
+    "prior": "nonlinear-head-repeat",
+    "base": "nonlinear-head",
+    "decision": "25e9e4fdc439139a72bedf65012e35b042a997fb5a1ccfb5c7b4fcef7cba9568",
+    "draws": {
+      "contour-nonlinear-head": {
+        "deltas": {
+          "original-tanh": -8.259776057117918e-06,
+          "global-tanh": -8.259776057117918e-06,
+          "shuffled-tanh": -1.4782929524614907e-05,
+          "contour-identity": 0.004754420115536284
+        },
+        "eligible": false,
+        "result": "4b86b7e3845a36f2f5c7103638162d9a3b29d81122f0a0e483c193a91ba1089f"
+      },
+      "contour-nonlinear-head-repeat": {
+        "deltas": {
+          "original-tanh": -4.870914031568363e-05,
+          "global-tanh": -4.870914031568363e-05,
+          "shuffled-tanh": -8.196622527173458e-05,
+          "contour-identity": 0.00974426145700702
+        },
+        "eligible": false,
+        "result": "5814bb738b220a9e81028ad68db68ab0bd4de1a96822d7f08a400fb490234d7c"
+      }
+    },
+    "eligible": false,
+    "area": "classifier",
+    "operator": "contour",
+    "fits": 0
+  },
+  "completed": "2026-12-17T13:06:46.466637+00:00"
+}

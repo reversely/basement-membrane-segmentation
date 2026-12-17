@@ -175,7 +175,8 @@ def decision(root,parent,sites):
 def design(root,parent,sites):
     p,identity = rules(root)
     q,review = decision(root,parent,sites)
-    if review['review']['action']!='compare' or review['review']['fit']!='exact':
+    if (review['review']['action']!='compare' or review['review']['fit']!='exact'
+            or review['review']['data']!='available'):
         raise ValueError('No investigator authorization')
     d = read(PUBLIC/q['base']/'design.json')
     prior = read(PUBLIC/q['objective']/'design.json')

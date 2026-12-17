@@ -50,6 +50,18 @@ All fields were sealed. Aggregation lacked paired diagnostics for the original g
 
 Retain 64 committed jobs from foreground-five-nonlinear-head. No additional fits.
 
+### Compare centerline and uniform foreground supervision · both grids
+
+2026-12-17 · 13:06 UTC · Measured result · [Full entry](../cycles/journal.md#model-investigations-sites-five-nonlinear-head-outcome)
+
+46.05% Dice across all five studied regions. +2.464 pp against archived overlap (+5.65% relative). Precision +5.117 pp, recall +0.688 pp. Dice increased in 4 of five regions. Centerline omissions were shorter against matched foreground supervision (-80.99 nm, equal regions).
+
+### Compare centerline and uniform foreground supervision · both grids · propose
+
+2026-12-17 · 13:07 UTC · Investigator · [Full entry](../cycles/journal.md#model-investigations-sites-five-nonlinear-head-interpretation)
+
+The primary mechanism passes its registered directional criterion. The equal-region overlap mean for longest omission is −80.986 nm (centerline minus foreground), favoring centerline. Separately, foreground Dice is 0.46049, precision 0.49759 and recall 0.51428. Foreground loses Dice to centerline in all five regions, averaging −0.007272 (−1.55% relative). The foreground claim is unsupported.
+
 ## Related questions
 
 - [Reward coverage of each complete training centerline](loss-five-nonlinear-head-layout.md)

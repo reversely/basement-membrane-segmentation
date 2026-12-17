@@ -46,9 +46,21 @@ the mean within each region equally.
 The [foreground control](../progress/threads/foreground-five-nonlinear-head.md)
 sealed all 64 jobs. Final aggregation stopped because the pairing used
 only the overlap candidate as an anchor. The [measurement revision](../progress/threads/foreground-five-nonlinear-head-grids.md)
-requires unchanged thresholds, measurements and longest omissions on
-both grids. It reserves zero fits. The [decision tree](../progress/maps/classifier.md)
-separates centerline specificity from leaderboard eligibility.
+verified unchanged thresholds, measurements and longest omissions on
+both grids. It used zero new fits. Foreground reached **46.05% Dice**,
+49.76% precision and 51.43% recall. It gained 0.258 Dice points over
+unmodified tanh but lost 0.727 points to centerline, losing in every
+region. With equal region weights, centerline shortened the mean longest
+omission by 80.99 nm on overlap and 68.14 nm on the original grid.
+The exception on overlap is T40, where omissions grew by 13.92 nm.
+The [decision tree](../progress/maps/classifier.md) shows both signed
+comparisons and the investigator's request for a repeat.
+
+The [centerline interaction study](../progress/threads/centerline-joint-t28-0.md)
+has reserved 35 fits for six five-region tests and one shared control.
+The primary adds the penalty to the full 48.40% combination. The parallel
+[foreground study](../progress/threads/foreground-joint-t28-0.md) closed
+at screening. Its failed centerline comparison precludes a crossing.
 
 The nonlinear
 classifier reached **45.79% Dice** with 50.18% precision and 50.24% recall.
@@ -87,6 +99,11 @@ The [6 and 9 control map](../progress/maps/fusion-controls.md) documents
 the separate comparator gains. Tests reproduced the inputs and verified
 the measurements used in admission. Gated 6 and 9 still needs comparison
 with its own uniform and shuffled controls.
+The [contour repeat](../progress/threads/contour-nonlinear-head-repeat.md)
+also failed. Changes against untouched tanh were −0.00083 and −0.00487
+Dice points on the two draws. Shuffled bands performed better both times.
+Neither result recovered the T40 recall deficit. The [area review](../progress/cycles/model-investigations/refinements/nonlinear-head-repeat/followup/review.json)
+retains the loss on T46 and defers the next comparison.
 The example-selection proposal requires
 independent adjudications of unmarked training locations and is deferred.
 

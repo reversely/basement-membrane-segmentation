@@ -1,6 +1,6 @@
 # Reviewed papers by area
 
-57 Valency searches returned 513 records and 386 distinct source IDs. The workers retained 110 distinct IDs for 123 readings across areas. These counts use source IDs, so two versions of a study need separate screening.
+61 Valency searches returned 537 records and 395 distinct source IDs. The workers retained 115 distinct IDs for 130 readings across areas. These counts use source IDs, so two versions of a study need separate screening.
 
 Dates refer to the first availability reported by Valency. Month and year precision are preserved. These readings cover the abstracts. Follow the linked titles for the primary sources.
 
@@ -24,7 +24,7 @@ Screened for the gate follow-up. Directly motivates membrane continuity enhancem
 
 **Transfer limit** · The strongest counterevidence is that shuffled gating consistently beat contrast gating, uniform fusion nearly tied it, and adjacent-depth fusion won Dice while losing profile fidelity. T44 consistently favored adjacent depth on Dice and T46 reversed. Increased recall also accompanied worse profile error against the middle block. Geometry could reinforce coherent unrelated texture or bridge genuine gaps. Neural EM results cannot establish lung-specific scales, acceptable displacement or effect sizes. Incomplete drawings cannot distinguish unmarked anatomy from false positives.
 
-[pubmed 19169423](../cycles/model-investigations/refinements/encoder-depth-repeat/followup/search-1.json) · [After two draws · Would membrane orientation and continuity cues improve profile fidelity at comparable recall? The next experiment should compare geometry-guided weighting with contrast, uniform and shuffled controls, retain adjacent-depth fusion, and measure profile error and field-level reversals alongside Dice. Independent adjudication of additional predictions would distinguish misplaced boundaries from incomplete annotation and determine whether to prioritize spatial selection or annotation coverage.](agenda.md#method-fusion-encoder-depth)
+[pubmed 19169423](../cycles/model-investigations/refinements/encoder-depth-repeat/followup/search-1.json) · [After two draws · Would membrane orientation and continuity cues improve profile fidelity at comparable recall? The next experiment should compare geometry-guided weighting with contrast, uniform and shuffled controls, retain adjacent-depth fusion, and measure profile error and field-level reversals alongside Dice. Independent adjudication of additional predictions would distinguish misplaced boundaries from incomplete annotation and determine whether to prioritize spatial selection or annotation coverage.](agenda.md#method-fusion-encoder-depth) · [Also reviewed in classifier](#classifier-19169423)
 
 <a id="representation-22003676"></a>
 
@@ -144,7 +144,7 @@ Screened for the gate follow-up. Observer experiments distinguish membrane struc
 
 **Transfer limit** · The strongest counterevidence is that shuffled gating consistently beat contrast gating, uniform fusion nearly tied it, and adjacent-depth fusion won Dice while losing profile fidelity. T44 consistently favored adjacent depth on Dice and T46 reversed. Increased recall also accompanied worse profile error against the middle block. Geometry could reinforce coherent unrelated texture or bridge genuine gaps. Neural EM results cannot establish lung-specific scales, acceptable displacement or effect sizes. Incomplete drawings cannot distinguish unmarked anatomy from false positives.
 
-[pubmed 37505461](../cycles/model-investigations/refinements/encoder-depth-repeat/followup/search-1.json) · [After two draws · Would membrane orientation and continuity cues improve profile fidelity at comparable recall? The next experiment should compare geometry-guided weighting with contrast, uniform and shuffled controls, retain adjacent-depth fusion, and measure profile error and field-level reversals alongside Dice. Independent adjudication of additional predictions would distinguish misplaced boundaries from incomplete annotation and determine whether to prioritize spatial selection or annotation coverage.](agenda.md#method-fusion-encoder-depth) · [Also reviewed in context](#context-37505461)
+[pubmed 37505461](../cycles/model-investigations/refinements/encoder-depth-repeat/followup/search-1.json) · [After two draws · Would membrane orientation and continuity cues improve profile fidelity at comparable recall? The next experiment should compare geometry-guided weighting with contrast, uniform and shuffled controls, retain adjacent-depth fusion, and measure profile error and field-level reversals alongside Dice. Independent adjudication of additional predictions would distinguish misplaced boundaries from incomplete annotation and determine whether to prioritize spatial selection or annotation coverage.](agenda.md#method-fusion-encoder-depth) · [Also reviewed in classifier](#classifier-37505461) · [Also reviewed in context](#context-37505461)
 
 <a id="representation-38162122"></a>
 
@@ -270,9 +270,33 @@ Screened for the overlap-middle follow-up. Hierarchical experts directly motivat
 
 Does nonlinear mixing of frozen encoder and native features improve segmentation?
 
-The prior 158.48 nm reduction used equal field weighting. T39 contributed disproportionately, while T11, T44 and T46 worsened. T40 lost 0.00719 Dice and omissions lengthened 37.85 nm. Q10 fell 0.02222 overall. Several abstracts are truncated. The reused fields provide exploratory evidence only, without independent validation. A positive result would establish an advantage over this particular cached foreground sample within this implementation.
+No included abstract establishes this factorial interaction in lung EM. Optical neurons, coronary vessels and other tubular benchmarks differ in anatomy, imaging, topology and annotation. Their effect sizes cannot be transferred directly. Reusing nine drawings permits exploratory within-study comparison only. Independent precision-matched transfer requires new tissue.
 
 [Review](classifier/README.md) · [Queries](classifier/queries.json) · [All screening decisions](classifier/screening.json)
+
+<a id="classifier-19169423"></a>
+
+### Tasdizen, Tolga et al. · 2005 · journal issue
+
+[ENHANCEMENT OF CELL BOUNDARIES IN TRANSMISSION ELECTRON MICROSCOPY IMAGES.](https://pubmed.ncbi.nlm.nih.gov/19169423/)
+
+Screened for the contour-tanh follow-up. Direct TEM precedent for enhancing membrane continuity under low signal-to-noise conditions. No comparative outcome is supplied.
+
+**Transfer limit** · The abstracts establish plausible methods and evaluation concerns without demonstrating benefit in lung TEM. Neural membranes, fixation differences, tomographic context and correction costs limit transfer. No external effect size is adopted. Incomplete drawings cannot distinguish genuine missed continuations from correct gaps or unmarked structures. Repeated training on the same fields supplies no independent replication.
+
+[pubmed 19169423](../cycles/model-investigations/refinements/nonlinear-head-repeat/followup/search-1.json) · [After two draws · Would explicitly preserving weak structural continuity improve profile fidelity and review yield at matched recall? The next experiment should compare continuity-aware recovery with global calibration and shuffled spatial controls, using independently adjudicated faint structures and prespecified structural outcomes. Recovery under matched conditions would support a continuity mechanism. Disappearance of the deficit under fuller annotation would favor coverage bias.](agenda.md#method-contour-nonlinear-head) · [Also reviewed in representation](#representation-19169423)
+
+<a id="classifier-17116405"></a>
+
+### Sandberg, Kristian et al. · 2006-10-11 · electronic publication
+
+[Segmentation of thin structures in electron micrographs using orientation fields.](https://pubmed.ncbi.nlm.nih.gov/17116405/)
+
+Screened for the contour-tanh follow-up. Provides a concrete 2D orientation-correlation mechanism for recovering thin structures under uneven contrast.
+
+**Transfer limit** · The abstracts establish plausible methods and evaluation concerns without demonstrating benefit in lung TEM. Neural membranes, fixation differences, tomographic context and correction costs limit transfer. No external effect size is adopted. Incomplete drawings cannot distinguish genuine missed continuations from correct gaps or unmarked structures. Repeated training on the same fields supplies no independent replication.
+
+[pubmed 17116405](../cycles/model-investigations/refinements/nonlinear-head-repeat/followup/search-1.json) · [After two draws · Would explicitly preserving weak structural continuity improve profile fidelity and review yield at matched recall? The next experiment should compare continuity-aware recovery with global calibration and shuffled spatial controls, using independently adjudicated faint structures and prespecified structural outcomes. Recovery under matched conditions would support a continuity mechanism. Disappearance of the deficit under fuller annotation would favor coverage bias.](agenda.md#method-contour-nonlinear-head)
 
 <a id="classifier-23285599"></a>
 
@@ -296,7 +320,7 @@ Screened for the overlap-tanh follow-up. EM classifier training prioritizes fals
 
 **Transfer limit** · Training recall matching tests whether an operating-point difference explains the advantage. It cannot uniquely separate calibration from ranking because validation recall can drift and one matched point cannot establish global ranking or probability calibration. Equal-area R, F and P are invariant to threshold changes alone. All twelve supplied records describe distinct studies with substantive abstracts. No duplicate was apparent. None establishes the result in these five reused regions.
 
-[arxiv 1503.05430v3](../cycles/model-investigations/continuations/five-nonlinear-head/search-1.json) · [Also reviewed in morphology](#morphology-1503-05430v3)
+[arxiv 1503.05430v3](../cycles/model-investigations/continuations/five-nonlinear-head/search-1.json) · [After two draws · Would explicitly preserving weak structural continuity improve profile fidelity and review yield at matched recall? The next experiment should compare continuity-aware recovery with global calibration and shuffled spatial controls, using independently adjudicated faint structures and prespecified structural outcomes. Recovery under matched conditions would support a continuity mechanism. Disappearance of the deficit under fuller annotation would favor coverage bias.](agenda.md#method-contour-nonlinear-head) · [Also reviewed in morphology](#morphology-1503-05430v3)
 
 <a id="classifier-30092759"></a>
 
@@ -321,6 +345,18 @@ Dietlmeier and colleagues interpolated VGG features for each FIB-SEM pixel, sele
 **Transfer limit** · Feature selection and boosting changed together. The classifiers, organelles and image formation differ from this trial.
 
 [pubmed 32863491](classifier/searches/microscopy-pixel-classifiers.json) · [Can a shallow nonlinear classifier recover more membrane from the same features?](agenda.md#nonlinear-head)
+
+<a id="classifier-2101-08910v1"></a>
+
+### Heng Wang et al. · 2021-01-22 · preprint posted
+
+[Single Neuron Segmentation using Graph-based Global Reasoning with Auxiliary Skeleton Loss from 3D Optical Microscope Images](https://arxiv.org/abs/2101.08910v1)
+
+Screened for the centerline-course-depth-examples-head follow-up. Reports improved optical neuron segmentation using graph reasoning and auxiliary skeleton loss together. The skeleton contribution is confounded with graph reasoning.
+
+**Transfer limit** · No included abstract establishes this factorial interaction in lung EM. Optical neurons, coronary vessels and other tubular benchmarks differ in anatomy, imaging, topology and annotation. Their effect sizes cannot be transferred directly. Reusing nine drawings permits exploratory within-study comparison only. Independent precision-matched transfer requires new tissue.
+
+[arxiv 2101.08910v1](../cycles/model-investigations/objective-matrix/centerline-joint-t28-0/search-1.json)
 
 <a id="classifier-10-1101-2022-06-01-494316v1"></a>
 
@@ -357,6 +393,30 @@ Screened for nonlinear-head-repeat. Identifies spatially heterogeneous overconfi
 **Transfer limit** · No included abstract establishes that spatial threshold adaptation improves sparsely annotated lung TEM membranes. Boundary-weighted training, ensemble calibration and learned microscopy refinement differ from frozen classifier probes. Repeated draws from the same images establish limited replication. The existing results cannot distinguish threshold effects from discrimination changes.
 
 [arxiv 2307.08163v1](../cycles/model-investigations/searches/nonlinear-head-repeat.json) · [Development proposal · nonlinear-head-repeat](agenda.md#method-nonlinear-head-repeat)
+
+<a id="classifier-37505461"></a>
+
+### Shi, Ruohua et al. · 2023-08-01 · journal issue
+
+[PS-Net: human perception-guided segmentation network for EM cell membrane.](https://pubmed.ncbi.nlm.nih.gov/37505461/)
+
+Screened for the contour-tanh follow-up. Reports perceptual evidence that structural fidelity and positional agreement differ. Truncation limits performance interpretation.
+
+**Transfer limit** · The abstracts establish plausible methods and evaluation concerns without demonstrating benefit in lung TEM. Neural membranes, fixation differences, tomographic context and correction costs limit transfer. No external effect size is adopted. Incomplete drawings cannot distinguish genuine missed continuations from correct gaps or unmarked structures. Repeated training on the same fields supplies no independent replication.
+
+[pubmed 37505461](../cycles/model-investigations/refinements/nonlinear-head-repeat/followup/search-1.json) · [After two draws · Would explicitly preserving weak structural continuity improve profile fidelity and review yield at matched recall? The next experiment should compare continuity-aware recovery with global calibration and shuffled spatial controls, using independently adjudicated faint structures and prespecified structural outcomes. Recovery under matched conditions would support a continuity mechanism. Disappearance of the deficit under fuller annotation would favor coverage bias.](agenda.md#method-contour-nonlinear-head) · [Also reviewed in representation](#representation-37505461) · [Also reviewed in context](#context-37505461)
+
+<a id="classifier-36852576"></a>
+
+### Maeda, Gen et al. · 2023-10-09 · journal issue
+
+[Semiautomatic contour tracking method for biological object segmentation in thin-section electron microscope images with modified zero DC component-type Gabor wavelets.](https://pubmed.ncbi.nlm.nih.gov/36852576/)
+
+Screened for the contour-tanh follow-up. Thin-section TEM contour tracking distinguishes ridges from step edges. The truncated abstract supports method selection only.
+
+**Transfer limit** · The abstracts establish plausible methods and evaluation concerns without demonstrating benefit in lung TEM. Neural membranes, fixation differences, tomographic context and correction costs limit transfer. No external effect size is adopted. Incomplete drawings cannot distinguish genuine missed continuations from correct gaps or unmarked structures. Repeated training on the same fields supplies no independent replication.
+
+[pubmed 36852576](../cycles/model-investigations/refinements/nonlinear-head-repeat/followup/search-1.json) · [After two draws · Would explicitly preserving weak structural continuity improve profile fidelity and review yield at matched recall? The next experiment should compare continuity-aware recovery with global calibration and shuffled spatial controls, using independently adjudicated faint structures and prespecified structural outcomes. Recovery under matched conditions would support a continuity mechanism. Disappearance of the deficit under fuller annotation would favor coverage bias.](agenda.md#method-contour-nonlinear-head)
 
 <a id="classifier-2404-03010v2"></a>
 
@@ -490,6 +550,18 @@ Screened for nonlinear-head-repeat. Proposes selective boundary correction using
 
 [arxiv 2609.12892v2](../cycles/model-investigations/searches/nonlinear-head-repeat.json) · [Development proposal · nonlinear-head-repeat](agenda.md#method-nonlinear-head-repeat)
 
+<a id="classifier-2609-31740v1"></a>
+
+### Rafael Velasquez et al. · 2026-09-22 · preprint posted
+
+[Beyond Volume Overlap: Surface Matching for Topology-Aware Coronary Artery Segmentation](https://arxiv.org/abs/2609.31740v1)
+
+Screened for the centerline-course-depth-examples-head follow-up. Reports greater distal coronary surface recovery at comparable Dice against a matched-epoch control. Supports measuring omissions independently of overlap.
+
+**Transfer limit** · No included abstract establishes this factorial interaction in lung EM. Optical neurons, coronary vessels and other tubular benchmarks differ in anatomy, imaging, topology and annotation. Their effect sizes cannot be transferred directly. Reusing nine drawings permits exploratory within-study comparison only. Independent precision-matched transfer requires new tissue.
+
+[arxiv 2609.31740v1](../cycles/model-investigations/objective-matrix/centerline-joint-t28-0/search-2.json)
+
 <a id="classifier-2610-22210v1"></a>
 
 ### Junho Moon et al. · 2026-10-15 · preprint posted
@@ -513,6 +585,18 @@ Amidi and colleagues compared readouts in a multiresolution transformer trained 
 **Transfer limit** · The encoder learned its context from multiple views, with a cell mask at evaluation. This supports a bounded head comparison only.
 
 [arxiv 2611.27796v1](classifier/searches/microscopy-pixel-classifiers.json) · [Can a shallow nonlinear classifier recover more membrane from the same features?](agenda.md#nonlinear-head)
+
+<a id="classifier-2611-38115v1"></a>
+
+### Yihao Chen et al. · 2026-11-27 · preprint posted
+
+[Seen but Not Connected: Recovering Vessel Trees Below the Threshold](https://arxiv.org/abs/2611.38115v1)
+
+Screened for the centerline-course-depth-examples-head follow-up. Reports coronary distal reaching rate increasing from 77% to 91% through probability-map postprocessing. Supports threshold-related explanations for apparent recovery.
+
+**Transfer limit** · No included abstract establishes this factorial interaction in lung EM. Optical neurons, coronary vessels and other tubular benchmarks differ in anatomy, imaging, topology and annotation. Their effect sizes cannot be transferred directly. Reusing nine drawings permits exploratory within-study comparison only. Independent precision-matched transfer requires new tissue.
+
+[arxiv 2611.38115v1](../cycles/model-investigations/objective-matrix/centerline-joint-t28-0/search-2.json)
 
 <a id="classifier-10-64898-2026-11-27-769664v1"></a>
 
@@ -776,7 +860,7 @@ Shi and colleagues compared human judgments of EM membrane structure with automa
 
 **Transfer limit** · Changes to loss and architecture were bundled. Clinical adjudication of the present drawings and the cause of the route errors are still unknown.
 
-[pubmed 37505461](context/searches/em-context.json) · [Check whether the seam moves when cores overlap](agenda.md#moving-seam) · [Test the reliability of central versus peripheral core predictions](agenda.md#core-weighting) · [Also reviewed in representation](#representation-37505461)
+[pubmed 37505461](context/searches/em-context.json) · [Check whether the seam moves when cores overlap](agenda.md#moving-seam) · [Test the reliability of central versus peripheral core predictions](agenda.md#core-weighting) · [Also reviewed in representation](#representation-37505461) · [Also reviewed in classifier](#classifier-37505461)
 
 <a id="context-2401-02957v2"></a>
 
