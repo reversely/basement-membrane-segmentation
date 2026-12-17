@@ -14,7 +14,7 @@ SOURCE = json.loads((ROOT/'config/challenge.json').read_text(encoding='utf-8'))
 def verified(path,role):
     content = path.read_bytes()
     if hashlib.sha256(content).hexdigest()!=SOURCE[role]['sha256']:
-        raise ValueError('The challenge '+role+' differs from the recorded NOMAD upload.')
+        raise ValueError('The challenge '+role+' differs from the recorded upload.')
     return content
 
 

@@ -1,4 +1,4 @@
-"""The brief is the mirrored NOMAD source. Study calibration comes from the input manifest."""
+"""Keep the organizers' source and INTERPLANE methods independently inspectable."""
 import hashlib
 import json
 from pathlib import Path
@@ -9,8 +9,9 @@ from nomad_harness import challenge
 from nomad_harness.data import MANIFEST, MARKED, ROOT
 
 
-def test_browser_renderer_is_the_pinned_distribution():
-    folder = ROOT/'third_party/markdown-it'
+@pytest.mark.parametrize('name', ['markdown-it','katex','mermaid'])
+def test_browser_renderer_is_the_pinned_distribution(name):
+    folder = ROOT/'third_party'/name
     record = json.loads((folder/'SOURCE.json').read_text(encoding='utf-8'))
     assert any(name.endswith('/LICENSE') for name in record['files'])
     for name,identity in record['files'].items():
@@ -20,7 +21,7 @@ def test_browser_renderer_is_the_pinned_distribution():
 def test_references_are_bound_to_the_real_upload():
     folder = ROOT/'.nomad'
     if not all((folder/challenge.SOURCE[k]['path']).is_file() for k in ('document','figure')):
-        pytest.skip('Run the NOMAD input fetcher to check both original references')
+        pytest.skip('Run the lung input fetcher to check both original references')
     data = challenge.document(folder)
     assert hashlib.sha256(data['markdown'].encode('utf-8')).hexdigest()==data['source']['document']['sha256']
     assert ']('+challenge.SOURCE['figure']['remote']+')' in data['markdown']

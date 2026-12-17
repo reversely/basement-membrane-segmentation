@@ -18,7 +18,7 @@ let previousJournal='', entries=[], topics={};
 $('overview').hidden=journal;
 $('journal').hidden=!journal;
 document.querySelector('nav a[href="'+location.pathname+'"]').setAttribute('aria-current','page');
-if(journal) document.title='Research worklog · Basement Membrane Research';
+if(journal) document.title='Research worklog · INTERPLANE';
 
 function changes(value,suffix=' pp'){
   if(value==null)return 'Unavailable';

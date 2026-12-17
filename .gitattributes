@@ -5,6 +5,9 @@ docs/agent_log.md text eol=lf
 third_party/dinov2/** text eol=lf
 third_party/markdown-it/** text eol=lf
 third_party/katex/** text eol=lf
+third_party/mermaid/** text eol=lf
+# Minified vendor bundles include significant whitespace in string literals.
+third_party/*/*.min.js binary !eol
 interplane text eol=lf
 interplane.cmd text eol=crlf
 *.py text eol=lf

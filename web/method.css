@@ -1,0 +1,35 @@
+#documents{display:flex;gap:24px;border-bottom:1px solid var(--line);padding-top:14px}
+#documents a{padding:10px 0;color:var(--muted);border-bottom:3px solid transparent}
+#documents a[aria-current]{color:var(--accent);border-color:var(--accent)}
+aside{max-height:calc(100vh - 56px);overflow-y:auto;scrollbar-width:thin;padding-right:8px}
+#sections a{padding:8px 0}
+#sections a:last-child{color:var(--ink)}
+#sections a:hover,#sections a[aria-current]{color:var(--accent)}
+#source{font-size:14px}
+#brief h1{letter-spacing:-.045em}
+#brief h2{border:0;margin-top:24px;padding-top:6px}
+#brief h3{margin:28px 0 10px;scroll-margin-top:16px}
+#brief hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+#brief hr+h2{margin-top:0}
+#brief a{overflow-wrap:anywhere}
+#brief table{font-size:15px}
+#brief tr:nth-child(even) td{background:#f8f9fc}
+#brief th{vertical-align:bottom}
+#brief td{vertical-align:top}
+#brief blockquote{font-size:19px;line-height:1.5;text-wrap:pretty}
+#brief .equation{display:block;background:#fff;overflow:auto;padding:20px 12px;margin:16px 0;border-block:1px solid var(--line);font-size:1.22em}
+#brief .katex-mathml{font-family:math}
+#brief .diagram{background:#fff;overflow:auto;max-height:78vh;border:1px solid var(--line);padding:12px}
+.diagram svg{display:block;min-width:745px;margin:auto}
+#brief .diagram-controls{display:flex;gap:18px;align-items:center;margin-bottom:10px;font-size:14px}
+.diagram-controls button{font:inherit;border:1px solid var(--line);padding:7px 12px;color:var(--accent);font-weight:600;background:white;cursor:pointer}
+#brief .diagram:fullscreen{max-height:100vh;padding:20px}
+@media(max-width:820px){
+  #documents{font-size:14px;gap:16px}
+  aside{overflow:visible;max-height:none;padding:0;width:100%}
+  #sections{gap:16px;font-size:13px;margin-bottom:8px}
+  #sections a{display:block;flex:none}
+  #brief blockquote{font-size:16px}
+  #source{font-size:12px}
+  #brief table{font-size:14px}
+}

@@ -40,7 +40,26 @@ def inspect(url, output):
             assert not page.locator('#currentWork .unconfirmed, #currentWork .superseded').count()
             assert page.locator('#currentBreakdown').inner_text()
             assert page.get_by_role('link',name='Microscopy').get_attribute('href')=='/microscopy'
+            assert page.locator('.brand').inner_text()=='INTERPLANE'
             snapshot('dashboard-links')
+            page.locator('.site-nav').get_by_role('link',name='Method',exact=True).click()
+            page.wait_for_selector('#brief math')
+            document=page.request.get(url+'/api/method').json()
+            original=(Path(__file__).resolve().parents[1]/'docs/INTERPLANE.md').read_text(encoding='utf-8')
+            assert document['markdown']==original
+            assert page.locator('#brief h2').count()==len(re.findall('^## ',original,re.M))
+            assert page.locator('#brief .equation math').count()==original.count('$$')//2
+            assert page.locator('#brief math').count()==original.replace('$$','$').count('$')//2
+            snapshot('method')
+            page.locator('#documents').get_by_role('link',name='Evidence map',exact=True).click()
+            page.wait_for_selector('#brief .diagram svg')
+            page.locator('.diagram').scroll_into_view_if_needed()
+            snapshot('method-evidence')
+            page.locator('#documents').get_by_role('link',name='Literature',exact=True).click()
+            page.wait_for_selector('#brief table')
+            for link in page.locator('#brief a[href^="#"]').all():
+                assert page.evaluate('id=>!!document.getElementById(id)',link.get_attribute('href')[1:])
+            snapshot('method-literature')
             page.get_by_role('link',name='Challenge',exact=True).click()
             page.wait_for_selector('#brief h1')
             source=page.request.get(url+'/api/challenge').json()

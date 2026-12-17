@@ -20,7 +20,7 @@ function renderBrief(data){
   const brief=$('brief');
   brief.innerHTML=reader.render(data.markdown);
   const heading=brief.querySelector('h1');
-  document.title=heading.textContent+' · Official brief';
+  document.title=heading.textContent+' · Challenge · INTERPLANE';
   for(const h of brief.querySelectorAll('h2')){
     h.id=h.textContent.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
     $('sections').append(link(h.textContent,'#'+h.id));

@@ -23,6 +23,13 @@ from .trial_records import live as live_trials
 from .desk import Commands, show_progress
 
 PROJECT = Path(__file__).resolve().parents[2]
+METHOD_PAGES = {
+    '/method': 'docs/INTERPLANE.md',
+    '/method/evidence': 'docs/progress/maps/interplane.md',
+    '/method/literature': 'docs/progress/maps/interplane-literature.md',
+}
+RENDERERS = {'/markdown-it.umd.min.js': 'markdown-it', '/katex.min.js': 'katex',
+             '/mermaid.min.js': 'mermaid'}
 COMMANDS = Commands(PROJECT/'.nomad'/'desk')
 REGIONS = {g:sorted(f for f,v in MARKED.items() if v['group']==g) for g in GROUPS}
 
@@ -493,25 +500,30 @@ class Handler(BaseHTTPRequestHandler):
                     self.end_headers()
                     return
                 links = ''.join(f'<p><a href="{url}">{url}</a></p>' for url in targets)
-                info = links or '<p>No local microscopy desk is running for this checkout.</p><code>nomad microscopy desk --open</code>'
-                self.respond(('<!doctype html><meta charset="utf-8"><title>Microscopy</title>'
+                info = links or '<p>No local microscopy desk is running for this checkout.</p><code>interplane microscopy desk --open</code>'
+                self.respond(('<!doctype html><meta charset="utf-8"><title>Microscopy · INTERPLANE</title>'
                               '<link rel="stylesheet" href="/overview.css"><main class="shell">'
                               '<h1>Microscopy</h1>'+info+'<p><a href="/">Research dashboard</a></p></main>').encode(),
                              'text/html',200 if targets else 503)
             elif request.path == '/api/overview':
                 self.respond(json.dumps(overview()).encode(), 'application/json')
+            elif request.path.removeprefix('/api') in METHOD_PAGES and request.path.startswith('/api/'):
+                path = METHOD_PAGES[request.path.removeprefix('/api')]
+                payload = dict(markdown=(PROJECT/path).read_text(encoding='utf-8'),source=path,pages=METHOD_PAGES)
+                self.respond(json.dumps(payload).encode(), 'application/json')
             elif request.path == '/api/challenge':
                 try:
                     payload = challenge.document(PROJECT/'.nomad')
                 except (OSError,ValueError) as exc:
-                    message = ('Fetch the NOMAD input references to open a local copy.'
+                    message = ('Fetch the original challenge files to open a local copy.'
                                if isinstance(exc,OSError) else str(exc))
                     payload = dict(source=challenge.SOURCE,error=message)
                     self.respond(json.dumps(payload).encode(),'application/json',503)
                     return
                 self.respond(json.dumps(payload,allow_nan=False).encode(),'application/json')
-            elif request.path == '/markdown-it.umd.min.js':
-                self.respond((PROJECT/'third_party/markdown-it/markdown-it.umd.min.js').read_bytes(),
+            elif request.path in RENDERERS:
+                directory = PROJECT/'third_party'/RENDERERS[request.path]
+                self.respond((directory/request.path[1:]).read_bytes(),
                              'text/javascript')
             elif request.path == '/api/research':
                 from .image_progress import DIRECTIONAL, directional_preview_fields, fixed_preview_fields
@@ -570,6 +582,9 @@ class Handler(BaseHTTPRequestHandler):
                          '/monitor': 'index.html', '/journal': 'overview.html',
                          '/challenge': 'challenge.html', '/challenge.js': 'challenge.js',
                          '/challenge.css': 'challenge.css',
+                         **{route:'method.html' for route in METHOD_PAGES},
+                         '/method.js':'method.js', '/method.css':'method.css',
+                         '/interplane.svg':'interplane.svg',
                          '/research': 'research.html', '/research.js': 'research.js',
                          '/research.css': 'research.css',
                          '/overview.js': 'overview.js', '/overview.css': 'overview.css',
@@ -579,7 +594,8 @@ class Handler(BaseHTTPRequestHandler):
                     self.send_error(404)
                     return
                 name = files[request.path]
-                types = {'html': 'text/html', 'js': 'text/javascript', 'css': 'text/css', 'woff2': 'font/woff2'}
+                types = {'html': 'text/html', 'js': 'text/javascript', 'css': 'text/css', 'woff2': 'font/woff2',
+                         'svg': 'image/svg+xml'}
                 mime = types[name.rsplit('.', 1)[-1]]
                 self.respond((PROJECT / 'web' / name).read_bytes(), mime)
         except PermissionError as exc:
@@ -604,7 +620,7 @@ def main():
     parser.add_argument('--open', action='store_true', help='Open the monitor in the default browser')
     args = parser.parse_args()
     server = ThreadingHTTPServer(('127.0.0.1', args.port), Handler)
-    print(f'NOMAD monitor: http://127.0.0.1:{args.port}', flush=True)
+    print(f'INTERPLANE monitor · http://127.0.0.1:{args.port}', flush=True)
     if args.open:
         import webbrowser
         webbrowser.open(f'http://127.0.0.1:{server.server_port}/')

@@ -639,7 +639,7 @@ async function start(){
   $('tabs').append(link('Worklog ↗','/journal?thread='+thread.id));
   $('workspace').replaceChildren(current[2]());
   $('connection').textContent=data.entries.length+' worklog entries';
-  document.title=(current[0]==='findings'?thread.title:area.title+' · '+current[1])+' · Basement Membrane Research';
+  document.title=(current[0]==='findings'?thread.title:area.title+' · '+current[1])+' · INTERPLANE';
   if(location.hash)document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
 }
 start().catch(error=>{
