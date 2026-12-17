@@ -5,6 +5,7 @@ from graphlib import TopologicalSorter
 import json
 import os
 import re
+from threading import Lock
 from urllib.parse import quote, urlparse
 
 from .comparisons import compare, paired, read_training
@@ -655,8 +656,14 @@ def publication_version():
     return tuple(sorted(files))
 
 
+_publication_lock = Lock()
+
+
 def research():
-    return _research(publication_version())
+    # lru_cache alone permits concurrent misses. The dashboard and the image
+    # shelf can otherwise replay the same complete journal at the same time.
+    with _publication_lock:
+        return _research(publication_version())
 
 
 @lru_cache(maxsize=1)

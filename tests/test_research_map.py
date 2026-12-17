@@ -10,6 +10,26 @@ from nomad_harness.fixed_board import paired as field_counts
 from nomad_harness.research_map import DOCS, REPORTS, read, research
 
 
+def test_concurrent_consumers_share_one_verified_publication():
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Barrier
+    from nomad_harness.research_map import _research, publication_version
+
+    consumers = Barrier(3)
+    def request():
+        consumers.wait()
+        return research()
+    before = publication_version()
+    _research.cache_clear()
+    with ThreadPoolExecutor(max_workers=consumers.parties) as pool:
+        records = [pool.submit(request) for _ in range(consumers.parties)]
+    result = [f.result() for f in records]
+    if before!=publication_version():
+        pytest.skip('A new result was published during the simultaneous requests')
+    assert all(r is result[0] for r in result)
+    assert _research.cache_info().misses==1
+
+
 def test_visible_totals_match_ordinary_and_isolated_work_receipts():
     from nomad_harness.desk import trial_status
     ledgers = trial_status()
