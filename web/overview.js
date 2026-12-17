@@ -21,7 +21,10 @@ document.querySelector('nav a[href="'+location.pathname+'"]').setAttribute('aria
 if(journal) document.title='Research worklog · Basement Membrane Research';
 
 function changes(value,suffix=' pp'){
-  return value==null?'Unavailable':(value>0?'+':'')+(100*value).toFixed(2)+suffix;
+  if(value==null)return 'Unavailable';
+  const points=100*value;
+  if(points!==0&&Math.abs(points)<0.00005)return (points<0?'−':'+')+'<0.00005'+suffix;
+  return (points>0?'+':'')+points.toFixed(points!==0&&Math.abs(points)<0.01?4:2)+suffix;
 }
 function topicURL(t){
   return '/research?'+new URLSearchParams({area:t.area,thread:t.id});
@@ -173,11 +176,12 @@ $('expand').onclick=()=>{
   updateExpand();
 };
 function stateLabel(state){
-  return create('span',state.replace(/^./,c=>c.toUpperCase()),'task-state '+state.toLowerCase());
+  const text=state==='unconfirmed'?'No recent signal':state.replace(/^./,c=>c.toUpperCase());
+  return create('span',text,'task-state '+state.toLowerCase());
 }
 
 const activeStates=new Set(['active','running','starting','analyzing']);
-const attentionStates=new Set(['blocked','failed','interrupted','unconfirmed','paused']);
+const attentionStates=new Set(['blocked','failed','interrupted','paused']);
 let work=[], previousWork='', view='recent', selectedOutput;
 let imageData, imageSignature='', lastImageCheck=0;
 
@@ -271,7 +275,8 @@ async function refreshImagePreviews(){
 
 function collectWork({runs,trials=[],trial_topics:trialTopics={},commands=[],comparison},agents){
   const rows=agents.map(agent=>({
-    title:agent.name, kind:agent.role||'Workspace agent', state:agent.state, at:agent.changed,
+    title:agent.name, kind:agent.role?'Agent · '+agent.role:'Workspace session', agent:true,
+    state:agent.state, at:agent.seen||agent.changed,
     output:agent.has_output?{id:agent.id,label:'Read output'}:null
   }));
   const trialIds=new Set(trials.map(trial=>trial.id));
@@ -282,11 +287,14 @@ function collectWork({runs,trials=[],trial_topics:trialTopics={},commands=[],com
     const blocked=trial.stages?.reduce((sum,step)=>sum+(step.blocked||0),0)||0;
     const published=topic?.published;
     const deltas=topic?.effect;
-    const output=published?{href:href+(deltas?'#outcomes':''),label:'View result',
+    const replacement=trialTopics[trial.superseded_by];
+    const output=replacement?{href:topicURL({area:replacement.area,id:replacement.thread})+
+      (replacement.published?'#outcomes':''),label:replacement.published?'View corrected result':'Open replacement',
+      summary:'Original attempt stopped',comparison:replacement.title}:published?{href:href+(deltas?'#outcomes':''),label:'View result',
       summary:Number.isFinite(deltas?.dice)?'Dice '+changes(deltas.dice):topic.status,
       comparison:topic.comparison}:null;
     const state=topic?.status==='Interrupted'?'interrupted':trial.status;
-    rows.push({title:topic?.title||trial.id.replaceAll('-',' '),kind:'Numeric trial',href,state,
+    rows.push({title:topic?.title||trial.id.replaceAll('-',' '),kind:'Numeric trial',numeric:true,href,state,
       at:trial.updated,phase:activeStates.has(state)?phase:null,blocked,output});
   }
   for(const run of runs){
@@ -319,16 +327,24 @@ function collectWork({runs,trials=[],trial_topics:trialTopics={},commands=[],com
 }
 
 function renderWork(){
-  const active=work.filter(row=>activeStates.has(row.state));
-  const attention=work.filter(row=>attentionStates.has(row.state)||row.blocked);
-  const outputs=work.filter(row=>row.output);
+  const active=work.filter(row=>activeStates.has(row.state)).sort((a,b)=>
+    Number(!!b.agent)-Number(!!a.agent)||Number(!!b.numeric)-Number(!!a.numeric));
+  const attention=work.filter(row=>attentionStates.has(row.state)||(row.blocked&&row.state!=='superseded'));
+  const outputs=work.filter(row=>row.output&&row.state!=='superseded');
   $('activeCount').textContent=active.length;
   $('attentionCount').textContent=attention.length;
   $('outputCount').textContent=outputs.length;
+  const agents=active.filter(row=>row.agent).length, trials=active.filter(row=>row.numeric).length;
+  const others=active.length-agents-trials;
+  $('currentBreakdown').textContent=[
+    $('agentUnavailable').hidden?agents+' active agent'+(agents===1?'':'s'):'Workspace agent status unavailable',
+    trials+' numeric trial'+(trials===1?'':'s'),
+    others?others+' other task'+(others===1?'':'s'):''
+  ].filter(Boolean).join(' · ');
   $('workTable').hidden=view==='recent';
   $('workLanes').hidden=view!=='recent';
   if(view==='recent'){
-    const current=[...new Set([...attention,...active])];
+    const current=[...new Set([...active,...attention])];
     const recent=outputs.filter(item=>!current.includes(item)).slice(0,5);
     $('currentWork').replaceChildren(...current.map(workRow));
     $('recentOutputs').replaceChildren(...recent.map(workRow));
@@ -337,12 +353,12 @@ function renderWork(){
     $('workEmpty').hidden=true;
     return;
   }
-  const visible={active,attention,outputs}[view];
+  const visible={active,attention,outputs,history:work}[view];
   $('workRows').replaceChildren(...visible.map(workRow));
   $('workEmpty').hidden=visible.length>0;
   if(!visible.length)$('workEmpty').textContent={
     active:'Nothing is running.',
-    attention:'No work needs attention.',outputs:'No outputs are available yet.'
+    attention:'No work needs attention.',outputs:'No outputs are available yet.',history:'No recorded activity yet.'
   }[view];
 }
 
@@ -352,6 +368,7 @@ function workRow(item){
   const title=create('strong',undefined,'work-title');
   title.append(item.href?link(item.title,item.href):item.title);
   identity.append(title,create('small',item.kind));
+  if(view==='history'&&item.at)identity.append(create('small',new Date(item.at*1000).toLocaleString('en-CA')));
   status.append(stateLabel(item.state));
   if(item.phase?.total){
     const bar=create('progress');
@@ -361,7 +378,7 @@ function workRow(item){
     bar.setAttribute('aria-label',item.title+' '+label);
     status.append(create('small',label),bar);
   }
-  if(item.blocked)status.append(create('small',item.blocked+' blocked'));
+  if(item.blocked&&item.state!=='superseded')status.append(create('small',item.blocked+' blocked'));
   if(item.output){
     const {summary,comparison,href,label,id}=item.output;
     if(summary)output.append(create('strong',summary));

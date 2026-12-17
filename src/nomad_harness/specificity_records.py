@@ -90,7 +90,7 @@ def attach(root,program,topics,by_area,append):
                     or (PUBLIC/old/'results.json').exists()):
                 raise ValueError('Changed measurement revision or duplicate publication')
             reason = 'All fields were sealed. Aggregation lacked paired diagnostics for the original grid.'
-            topic.update(status='Blocked',decision=reason,next='Reuse the exact sealed predictions in '+name+'.')
+            topic.update(status='Superseded',decision=reason,next='Reuse the exact sealed predictions in '+name+'.')
             tags = [name,old,base,parent]
             for t in tags[1:]:
                 topics[t]['related'].append(name)
@@ -101,6 +101,7 @@ def attach(root,program,topics,by_area,append):
             topic = dict(topic,id=name,title=title,trial=name,prior=old,related=tags[1:],status='Registered',
                          registration=dict(design=d,identity=digest(reg)),effects=[],decision=v['reason'],
                          next='Verify exact agreement with the original pixel counts and omission lengths.')
+            topics[old]['superseded_by'] = name
             topics[name] = topic
             by_area[q['area']]['threads'].append(topic)
             append(job['created'],'Measurement revision',title,tags,[name],

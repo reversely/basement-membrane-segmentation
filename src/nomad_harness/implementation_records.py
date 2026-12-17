@@ -129,7 +129,8 @@ def attach(root,program,topics,by_area,append):
                     or new['registration']!=digest(next_reg) or name in topics or (PUBLIC/old/'results.json').exists()):
                 raise ValueError('Unbound model transport')
             reg = next_reg
-            row.update(status='Blocked',decision='Raw parent logits did not reproduce on '+proof['field']+'.',
+            row.update(status='Superseded',superseded_by=name,
+                       decision='Raw parent logits did not reproduce on '+proof['field']+'.',
                        next='Compare the corrected checkpoint layout in '+name+'.')
             row['related'].append(name)
             tags = [name,old,diagnostic,parent]

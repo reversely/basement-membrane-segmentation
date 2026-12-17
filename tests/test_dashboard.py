@@ -123,6 +123,28 @@ def test_preview_tracks_new_published_arms(name, field, arms):
         image_progress.trial_overlay(project,name,field,preview=True,arm='overlap-archive')
 
 
+def test_replaced_attempts_keep_their_ledger_status_and_link_to_the_correct_result():
+    from nomad_harness.desk import trial_status
+
+    attempts = {item['id']:item for item in trial_status()}
+    if not attempts:
+        pytest.skip('Needs local trial ledgers')
+    view = dashboard.overview()
+    displayed = {item['id']:item for item in view['trials']}
+    for original, revision in (
+        ('loss-five-nonlinear-head', 'loss-five-nonlinear-head-layout'),
+        ('foreground-five-nonlinear-head', 'foreground-five-nonlinear-head-grids'),
+    ):
+        if original not in attempts:
+            continue
+        item = displayed[original]
+        assert attempts[original]['status'] == item['ledger_status'] == 'blocked'
+        assert item['status'] == 'superseded'
+        assert item['superseded_by'] == revision
+        assert view['trial_topics'][original]['status'] == 'Superseded'
+        assert view['trial_topics'][revision]['published']
+
+
 def test_real_frozen_comparisons_include_only_unsealed_development_images():
     if not (dashboard.PROJECT/'.nomad/inner01/grid-actions/T28/overlap/results.json').is_file():
         pytest.skip('Needs a completed real map comparison')

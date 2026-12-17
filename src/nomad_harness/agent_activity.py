@@ -10,6 +10,8 @@ import sqlite3
 from threading import Lock
 import time
 
+import psutil
+
 
 LIFECYCLE = {'task_started': 'active', 'task_complete': 'finished', 'turn_aborted': 'interrupted'}
 EVENT_NAMES = tuple(json.dumps(kind).encode() for kind in LIFECYCLE)
@@ -87,18 +89,47 @@ def read_lifecycle(path):
     return event, seen or (event[1] if event else 0)
 
 
+def investigators(project):
+    """Include the harness's scoped CLI turns. Their temporary workspaces sit outside this repo."""
+    for path in (project/'.nomad'/'cycles').glob('*/state.json'):
+        try:
+            state = json.loads(path.read_text(encoding='utf-8'))
+            active = state.get('agent')
+            if not active or state['status']!='running' or 'pid' not in active:
+                continue
+            scope = active.get('allocation')
+            owner = state[scope] if scope else state
+            task = active['task']
+            lease = owner['attempts'][task][-1]
+            if (lease['status']!='leased' or lease['attempt']!=active['attempt']
+                    or lease['started']!=active['started'] or path.parent.name!=state['id']):
+                continue
+            process = psutil.Process(active['pid'])
+            if process.create_time()!=active['created'] or not process.is_running():
+                continue
+            started = datetime.fromisoformat(lease['started']).timestamp()
+            yield dict(id=active.get('thread') or lease['request'],name=task.replace('-',' '),
+                       kind='investigator',role=(scope or 'research').replace('-',' ')+' investigator',
+                       parent=state['id'],state='active',changed=started,seen=started,has_output=False)
+        except (psutil.Error, OSError, KeyError, TypeError, IndexError, ValueError):
+            continue
+
+
 def agent_activity(project, codex_home=None, output_for=None):
     home = Path(codex_home or os.environ.get('CODEX_HOME') or Path.home()/'.codex').resolve()
     databases = [(int(match[1]), path) for path in home.glob('state_*.sqlite')
                  if (match := re.fullmatch(r'state_(\d+)\.sqlite', path.name))]
+    leased = [] if output_for is not None else list(investigators(project))
     if not databases:
-        return {'available': False, 'agents': []}
+        return {'available': False, 'agents': leased}
     try:
         rows = scoped_threads(max(databases)[1], project)
     except (OSError, sqlite3.Error):
-        return {'available': False, 'agents': []}
+        return {'available': False, 'agents': leased}
     names = {row['id']: row['name'] or 'Workspace session' for row in rows}
-    directory = (home/'sessions').resolve()
+    # SQLite can return an extended Windows path for a resumed thread.
+    # Compare resolved paths with the same path namespace on both sides.
+    directory = Path(workspace_key(str((home/'sessions').resolve())))
     now = time.time()
     agents = []
     with _lock:
@@ -108,7 +139,7 @@ def agent_activity(project, codex_home=None, output_for=None):
             if not row['rollout_path']:
                 continue
             path = Path(row['rollout_path']).resolve()
-            if not path.is_relative_to(directory):
+            if not Path(workspace_key(str(path))).is_relative_to(directory):
                 continue
             try:
                 event, seen = read_lifecycle(path)
@@ -131,6 +162,10 @@ def agent_activity(project, codex_home=None, output_for=None):
                            'has_output': state=='finished' and bool(output)})
     if output_for is not None:
         return {}
+    # A CLI process can also be in the project-scoped thread set.
+    by_id = {a['id']:a for a in agents}
+    by_id.update({a['id']:a for a in leased})
+    agents = list(by_id.values())
     active = [agent for agent in agents if agent['state'] == 'active']
     recent = sorted((agent for agent in agents if agent['state'] != 'active'),
                     key=lambda agent: agent['changed'], reverse=True)

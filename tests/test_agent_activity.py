@@ -1,5 +1,6 @@
 from datetime import UTC, datetime
 import json
+import os
 import sqlite3
 
 from nomad_harness.agent_activity import QUIET_SECONDS, agent_activity
@@ -29,8 +30,11 @@ def test_agent_activity_scopes_turns_and_observes_completion(tmp_path, monkeypat
         ]:
             log = sessions/(thread+'.jsonl')
             log.write_text(event('task_started', start), encoding='utf-8')
+            rollout = str(log.resolve())
+            if os.name == 'nt' and thread == 'root' and not rollout.startswith('\\\\'):
+                rollout = '\\\\?\\' + rollout
             db.execute('INSERT INTO threads VALUES(?,?,?,?,?,?,?)',
-                       (thread, str(cwd), 0, str(log), name, nickname, role))
+                       (thread, str(cwd), 0, rollout, name, nickname, role))
         db.execute("INSERT INTO thread_spawn_edges VALUES('root','child','open')")
 
     result = agent_activity(project, home)

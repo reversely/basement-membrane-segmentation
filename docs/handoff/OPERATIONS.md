@@ -166,6 +166,14 @@ the command name, scope, times and status. Arguments and output stay on disk.
 The launcher only starts the command you supply. It never promotes a proposal
 or interprets a zero exit code as a research finding.
 
+The overview counts active workspace agents, numeric trials and other tasks
+separately. A scoped investigator appears during its matching cycle lease while
+the recorded process and creation time still agree. A turn without a recent
+signal or an end event moves to Activity history after 15 minutes. If a verified
+registration replaces a blocked trial, history links the original attempt to
+the replacement. The original ledger retains its failure. A blocker without a
+verified replacement stays under Needs attention.
+
 Reopening the desk does not dispatch any jobs. Use
 `.\nomad.cmd desk --refresh Monitor` after server code changes.
 `.\nomad.cmd check-ui` opens a visible Edge check and closes its own browser.

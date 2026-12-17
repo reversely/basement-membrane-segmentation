@@ -2,7 +2,7 @@
 
 [Research map](../research-map.md) · Classifier and optimization · [Open in the dashboard](http://127.0.0.1:8765/research?area=classifier&thread=foreground-five-nonlinear-head)
 
-**Blocked** · All fields were sealed. Aggregation lacked paired diagnostics for the original grid.
+**Superseded** · All fields were sealed. Aggregation lacked paired diagnostics for the original grid.
 
 ## What would distinguish the explanations?
 

@@ -39,10 +39,12 @@
         <button type="button" data-view="active" aria-pressed="false"><strong id="activeCount">&mdash;</strong>In progress</button>
         <button type="button" data-view="attention" aria-pressed="false"><strong id="attentionCount">&mdash;</strong>Needs attention</button>
         <button type="button" data-view="outputs" aria-pressed="false"><strong id="outputCount">&mdash;</strong>Outputs</button>
+        <button type="button" data-view="history" aria-pressed="false">Activity history</button>
       </div>
       <div id="workLanes" class="work-lanes" hidden>
         <section aria-labelledby="current-heading">
           <h3 id="current-heading">Current work</h3>
+          <p id="currentBreakdown"></p>
           <ul id="currentWork" class="work-rows"></ul>
           <p id="currentEmpty" hidden>Nothing is running or needs attention.</p>
         </section>

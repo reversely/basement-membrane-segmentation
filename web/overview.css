@@ -68,6 +68,7 @@ footer{padding:28px 0;margin:42px 0;border-top:1px solid var(--line);font-size:1
 .work-lanes[hidden]{display:none}
 .work-lanes h3{margin:0 0 8px}
 .work-lanes section>p{font-size:14px}
+#currentBreakdown{margin:0 0 10px;color:var(--muted)}
 .work-columns,.work-row{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:10px 24px;padding:10px 0}
 .work-columns{color:var(--muted);font-size:13px;font-weight:600}
 .work-rows{list-style:none;margin:0;padding:0}
@@ -85,7 +86,8 @@ footer{padding:28px 0;margin:42px 0;border-top:1px solid var(--line);font-size:1
 .task-state::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
 .task-state.active,.task-state.running,.task-state.starting,.task-state.analyzing{color:var(--accent)}
 .task-state.complete,.task-state.finished{color:#17604a}
-.task-state.blocked,.task-state.failed,.task-state.interrupted,.task-state.unconfirmed{color:#912e18}
+.task-state.blocked,.task-state.failed,.task-state.interrupted{color:#912e18}
+.task-state.unconfirmed,.task-state.superseded{color:var(--muted)}
 .work-row progress{display:block;max-width:150px;height:4px;margin-top:4px}
 #workEmpty,#agentUnavailable{font-size:14px}
 #outputDialog{width:min(650px,calc(100% - 32px));max-height:85vh;border:1px solid var(--line);padding:22px;color:var(--ink)}
