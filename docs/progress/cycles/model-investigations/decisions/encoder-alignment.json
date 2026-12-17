@@ -1,0 +1,85 @@
+{
+  "trial": "encoder-alignment",
+  "cycle": "model-investigations",
+  "controller": "fe277e64984dd6d029b260a4b71e766694e7b626cf52a03dbe4730c330f4b64a",
+  "history": [],
+  "options": {
+    "research": "Commission a focused Valency review addressing a distinct residual or failed mechanism, then design a controlled intervention. Supply the public query.",
+    "close": "Close this direction with the reason, including a condition to reopen it. Separate insufficient evidence, falsification and diminishing returns."
+  },
+  "registration": "a6dfe6d2ec9938d9c35f0749577e3895d69f5951776d396fbd7ba5e1e6d69076",
+  "outcome": "661c179573c2f2d1593a6c48859e441d72f72d67c7c47e71057d744fcc2755ca",
+  "decision": {
+    "action": "close",
+    "rationale": "Close global histogram alignment for this frozen encoder. The prespecified distribution-shape prediction failed against both comparators. Equal-region Dice fell 6.16 percentage points against W+E and 5.94 against affine scaling. Faint reach also fell 0.91 and 2.56 points, respectively. Recall declined more than precision, with recall losses in every region against W+E. Route preference and recovery worsened against both comparators, and profile error increased by 1.31 and 1.57 units. These development results falsify the tested prediction. They provide insufficient evidence to identify the physical cause of the losses or establish stability across training-pixel draws. Closure is justified by the failed prediction, rather than diminishing returns.",
+    "alternative": "Simple brightness and contrast differences are the closest rival explanation. Affine scaling retained nearly all parent Dice and exceeded histogram matching on faint reach. Region 2 illustrates why the control matters. Histogram matching gained 3.63 points of faint reach against W+E but lost 0.33 against affine, while losing 12.34 Dice points against W+E. Region 1 concealed a field reversal. Image 3 gained 7.04 Dice points against W+E while image 2 lost 7.40. The overall Q10 gain of 4.55 points against W+E was driven by region 4 and reversed to a 2.74-point loss against affine. Neither isolated benefit supports adopting the mapping. Clipping, merged gray levels and adjacent-tissue competition remain unmeasured explanations. Unmarked tissue cannot be assumed negative.",
+    "evidence": [
+      "vs.parent.delta.dice = -0.061571",
+      "vs.affine.delta.dice = -0.0594494",
+      "vs.parent.delta.F = -0.0090793",
+      "vs.affine.delta.F = -0.025618",
+      "vs.parent.delta.recall = -0.0768485",
+      "vs.affine.delta.Q10 = -0.027381",
+      "region1.image2.histogram.dice = 0.3195463",
+      "region1.image3.histogram.dice = 0.3223669"
+    ],
+    "sources": [
+      "2602.08505v2",
+      "2406.02077v3",
+      "2311.06552v1"
+    ],
+    "next_experiment": "Reopen only if an audit of the existing development images shows reproducible loss of local membrane contrast from clipping or merged gray levels at independently marked faint sites, concentrated in fields harmed by histogram matching. The reviewed EM feature-mismatch study does not establish brightness as the cause, and the histology normalization studies offer mixed evidence for transfer.",
+    "prediction": "If that evidence emerges, a mapping constrained to preserve local contrast should improve both equal-region Dice and faint reach over both original and affine inputs across fresh training-pixel draws.",
+    "matched_control": "Retain W+E, affine and the tested histogram mapping. Keep the training-only reference, encoder, sampling draws, head recipe and scoring matched. Evaluate competition only where tissue has been explicitly reviewed.",
+    "reject_if": "Keep the thread closed if the audit finds no association. If reopened, reject the constrained mapping if either primary endpoint fails to beat either original or affine input on the prespecified draw average. Report any route or profile deterioration as a cost.",
+    "query": ""
+  },
+  "evidence": {
+    "vs.parent.delta.dice": {
+      "path": "/results/comparisons/parent/metrics/dice",
+      "value": -0.061571030160781644
+    },
+    "vs.affine.delta.dice": {
+      "path": "/results/comparisons/affine/metrics/dice",
+      "value": -0.05944939812036825
+    },
+    "vs.parent.delta.F": {
+      "path": "/results/comparisons/parent/metrics/F",
+      "value": -0.009079260024998384
+    },
+    "vs.affine.delta.F": {
+      "path": "/results/comparisons/affine/metrics/F",
+      "value": -0.025617973295586797
+    },
+    "vs.parent.delta.recall": {
+      "path": "/results/comparisons/parent/metrics/recall",
+      "value": -0.07684845477015977
+    },
+    "vs.affine.delta.Q10": {
+      "path": "/results/comparisons/affine/metrics/Q10",
+      "value": -0.02738095238095238
+    },
+    "region1.image2.histogram.dice": {
+      "path": "/results/fields/T11/metrics/histogram/whole/dice",
+      "value": 0.3195462905603657
+    },
+    "region1.image3.histogram.dice": {
+      "path": "/results/fields/T17/metrics/histogram/whole/dice",
+      "value": 0.322366905448841
+    }
+  },
+  "turn": {
+    "started": "2026-12-17T05:34:38.564503+00:00",
+    "ended": "2026-12-17T05:34:56.668444+00:00",
+    "elapsed_seconds": 18.103968300041743,
+    "usage": {
+      "input_tokens": 12774,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 684,
+      "reasoning_output_tokens": 0
+    },
+    "request": "e6c8d6da0f964b50a237fcd229aa6fc78895bbd3328e7661d0a3d87a5f4109ad",
+    "response_digest": "b95ae5bfe40afae240ae56e5031db22fbd1a356bbbfc7924f2495c13770e361e"
+  }
+}

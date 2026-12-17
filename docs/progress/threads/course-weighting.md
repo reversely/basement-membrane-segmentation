@@ -87,6 +87,24 @@ Equal centreline weighting raised equal-region Dice by 0.425 percentage points o
 
 Course changed Dice by +0.161 pp against the parent (+0.41% relative) and +0.224 pp against permuted. Mean longest missed length changed by -23.0 nm against the parent and -6.9 nm against permutation.
 
+### Identify interactions · joint-t28-0
+
+2026-12-17 · 05:38 UTC · Interaction design · [Full entry](../cycles/journal.md#plan-joint-t28-0)
+
+Skeleton-location weighting and intermediate features are promising complements. Weighting primarily improves recall (+0.00719), while intermediate features primarily improve precision (+0.09691). In the region where intermediate features lose the most recall (−0.17222), weighting independently recovers recall (+0.01218). Their combination could preserve spatial coverage while improving discrimination.
+
+### Result · Five regions · Recover long missed stretches
+
+2026-12-17 · 05:43 UTC · Measured result · [Full entry](../cycles/journal.md#model-investigations-result-five-course-weighting)
+
+44.20% Dice across all five studied regions. +0.618 pp against archived overlap (+1.42% relative). Precision +0.370 pp, recall +0.617 pp. Dice increased in 4 of five regions.
+
+### Interpret · Five regions · Recover long missed stretches
+
+2026-12-17 · 05:43 UTC · Five-region interpretation · [Full entry](../cycles/journal.md#model-investigations-report-five-course-weighting)
+
+With equal region weights, overlap-course improved Dice from 0.435856 to 0.442036 versus archived overlap (+0.006180), with precision +0.003698 and recall +0.006165. Four of five regions improved, led by T28 (+0.012887) and T24 (+0.012695). Dice also improved against matched permuted (+0.009698) and linear refit (+0.005992). Against archive, route preference P fell 0.016825 and faint reach F fell 0.001030. Both also declined against permuted and refit. Omission length decreased in seven of nine fields.
+
 ## Related questions
 
 - [Overlapping encoder tiles](overlap.md)
@@ -95,3 +113,4 @@ Course changed Dice by +0.161 pp against the parent (+0.41% relative) and +0.224
 - [Which tile prediction is right?](contributors.md)
 - [Second draw · Recover long missed stretches](course-weighting-repeat.md)
 - [Five regions · Recover long missed stretches](five-course-weighting.md)
+- [Which changes work together? · T28 excluded](joint-t28-0.md)

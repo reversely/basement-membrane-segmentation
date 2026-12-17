@@ -1,0 +1,19 @@
+{
+  "registration": "08eb0747258bb9e6747e2f7f7aa15079e93b35dfba92504073343850ed439468",
+  "policy": "201915df51bfd2d304cbfc512d4bd91d8f572794497df17ff30333ada8141062",
+  "review": "c0d0802b1e9c1aa10e618b0c8eaacd869f4ad729a4abb20f762e8e102c09ceac",
+  "endpoint": "dice",
+  "unit": "acquisition region",
+  "average": "equal fields within region, equal regions",
+  "primary": "course-depth-examples-head",
+  "comparator": "head",
+  "grid": "original",
+  "accepted_if": "positive over the best single and every immediate subset",
+  "forecast": "Predict a negative intermediate-depth × tanh interaction on Dice. Both may preferentially retain high-confidence positives, compounding missed detections in region four. Predict a positive skeleton-weighting × intermediate-depth interaction if skeleton emphasis restores weak true positives while retaining discrimination. Hard-example sampling may attenuate that benefit by concentrating training on ambiguous pixels. Overall, I predict the full combination will fail to reliably beat tanh alone.",
+  "authority": "The measured eligibility criteria come from the registered combination policy. The investigator supplies a forecast, alternatives and paper readings only.",
+  "limitations": [
+    "The export groups overlapping acquisitions. Independent specimens are not established. Specimen-clustered intervals are unavailable and cannot be decision criteria.",
+    "Precision and recall use the registered training threshold. No matching or recalibration on validation labels is authorized.",
+    "The singles retain their matched controls. The complete factorial crosses the candidate changes and their absence, without additional control factors."
+  ]
+}

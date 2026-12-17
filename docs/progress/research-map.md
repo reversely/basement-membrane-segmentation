@@ -100,7 +100,7 @@ Which changes recover faint stretches across different brightness and sampling c
 | [Local brightness on native features](threads/brightness.md) | Mixed | Local scaling improved mean Dice over W in all five searches, with lower recall in every search. Faint-site retention varied by region. Keep the native result separate from its encoder extension. |
 | [Brightness with the encoder](threads/joint-brightness.md) | Discard | Local scaling lost to both W+E and the matched global addition. The native result did not transfer to this parent in the one eligible search. |
 | [Does the encoder change the brightness effect?](threads/interaction.md) | Mixed | With T40 excluded, the local gain shrank by 0.421 percentage points after adding the encoder. The global control reversed in the opposite direction. The local combination lost to W+E. This is a retrospective contrast in one search, with no causal claim. |
-| [Align intensity before encoding](threads/encoder-alignment.md) | Registered | With T40 excluded, reducing contrast lowered Dice and faint reach in T01 and T24. Compare eight fits on the four matched folds. The outcome remains sealed until all predictions are complete. |
+| [Align intensity before encoding](threads/encoder-alignment.md) | Discard | Histogram changed Dice by -6.157 pp against the parent (-16.55% relative) and -5.945 pp against affine. Faint reach changed by -0.908 pp against the parent and -2.562 pp against affine. |
 | [Pixel pitch versus information loss](threads/sampling.md) | Inconclusive | A grid-specific loss did not recur across two regions within a search. The probe did not authorize fixed-pitch training. |
 
 [Area review](literature/robustness/README.md) · 13 searches · 115 distinct IDs · 18 retained abstracts · [2 open proposals](literature/agenda.md#robustness)
@@ -119,7 +119,7 @@ When does a better mask preserve the same course and the image evidence a reader
 | [Smoothing and profile placement](threads/smoothing.md) | Discard | No region met the joint placement criteria. Three comparisons improved recovery or faint reach. Their shared-site error was unavailable and raw ten-slot retrieval was already zero. |
 | [Repeat-view stability](threads/repeats.md) | Inconclusive | Reach varied by pair. The original drawings do not independently mark the repeat images or supply true anatomical thickness. |
 | [Second draw · Recover long missed stretches](threads/course-weighting-repeat.md) | Supported | Course changed Dice by +0.161 pp against the parent (+0.41% relative) and +0.224 pp against permuted. Mean longest missed length changed by -23.0 nm against the parent and -6.9 nm against permutation. |
-| [Five regions · Recover long missed stretches](threads/five-course-weighting.md) | Registered | Compare both grids in all five folds against the archived overlap score, a fresh logistic fit and the matched active control. |
+| [Five regions · Recover long missed stretches](threads/five-course-weighting.md) | Supported | 44.20% Dice across all five studied regions. +0.618 pp against archived overlap (+1.42% relative). Precision +0.370 pp, recall +0.617 pp. Dice increased in 4 of five regions. |
 
 [Area review](literature/morphology/README.md) · 12 searches · 118 distinct IDs · 30 retained abstracts · [1 open proposals](literature/agenda.md#morphology)
 
@@ -134,6 +134,7 @@ Can a result lead to a distinct, controlled investigation without manual dispatc
 | [Controlled combinations](threads/interactions.md) | Measured | Brightness failed to add to the encoder. The Dice gain from course weighting was 0.074 points larger on overlapping tiles than on the original grid, or 0.173 points larger relative to shuffled weights. |
 | [Submitted code to measured results](threads/workers.md) | Verified | Eight isolated fits and twelve fresh predictions reproduced every score and threshold. This verifies built-in execution. The external coding adapter remains unproven. |
 | [Benchmark and training draws](threads/reproduction.md) | Verified | The four-method benchmark and its Windows reconstruction are recorded. The adaptive evaluation is still sealed. |
+| [Which changes work together? · T28 excluded](threads/joint-t28-0.md) | Registered | 44 additional fits. All four candidates improve aggregate Dice over both parent and matched control. The tanh head is the strongest observed single against the parent (+0.03201), although its advantage over identity is only +0.00488. Intermediate features and tanh both sacrifice recall in region four. Skeleton weighting improves recall there, while hard examples show mixed regional effects. |
 
 ## What runs today
 

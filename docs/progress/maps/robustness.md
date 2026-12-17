@@ -189,7 +189,7 @@ flowchart TD
 
 ## Changing the encoder input
 
-**Running at the 16 December 2026 launch checkpoint, 23:44 ET.** The [registered comparison](../experiments/encoder-alignment/registration.json) uses the seven original fields from the T40-excluded search. No changed-arm validation result is included in this checkpoint.
+**The prediction failed.** The [registered comparison](../experiments/encoder-alignment/registration.json) used the seven original fields from the T40-excluded search. Original W+E reached 37.211% Dice, affine scaling 36.999% and histogram alignment 31.054%. Histogram alignment lost 6.157 points against W+E and 5.945 against affine scaling. It lost against the parent in all four regions. Faint reach fell 0.908 and 2.562 points respectively. See the [field evidence](../threads/encoder-alignment.md) and [decision to close](../cycles/model-investigations/decisions/encoder-alignment.json).
 
 **Why test now?** On unchanged W+E, the frozen half-contrast probe reduced both Dice and faint reach in two of the four regions. T28's Dice gain masked a loss of faint reach. T32's two fields moved in opposite directions. The shared response in T01 and T24 motivates this test. Halving contrast changed both branches and cannot tell us which one caused the change.
 

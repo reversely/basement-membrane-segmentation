@@ -6,7 +6,7 @@ import re
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'src'))
-from nomad_harness.research_map import DOCS, REPORTS, research
+from nomad_harness.research_map import DOCS, REPORTS, research, source_link
 from observation_report import report as observation_report
 
 
@@ -272,6 +272,53 @@ def cycle_journal(data):
     return lines
 
 
+def matrix_report(item,topic):
+    group,review = item['matrix'],item['review']['findings']
+    h = item['authority']
+    cells = group['cells']
+    lines = ['# Which interventions work together?','',
+             '[Control policy](authority.json) · [Trial inputs](registration.json) · '
+             '[Investigator proposal](protocol.md) · [Decision thread](../../threads/'+item['id']+'.md)','',
+             topic['decision'],'',h['authority'],'',*h['limitations'],'','## Complete design','',
+             'The arrows connect cells differing by one factor. Each comparison uses the same omitted region, '
+             'sampled training pixels and original inference grid.','', '```mermaid','flowchart TD']
+    ids = {name:'m'+str(i) for i,name in enumerate(cells)}
+    for name,parts in cells.items():
+        label = ' + '.join(parts) or 'W+E'
+        lines.append(f'    {ids[name]}["{label}"]')
+    for name,parts in cells.items():
+        for part in parts:
+            prior = '-'.join(sorted(set(parts)-{part})) or 'parent'
+            lines.append(f'    {ids[prior]} --> {ids[name]}')
+    lines += ['    classDef measured fill:#e1f5ef,stroke:#196a57,color:#1d4b42',
+              '    class '+','.join(ids[k] for k,v in cells.items() if len(v)<2)+' measured',
+              '```','','The green cells reuse the original verified maps and training cutoffs. '
+              'Every other cell requires fresh fits.','']
+    if 'outcome' in topic:
+        r = topic['outcome']['results']
+        lines += ['## Measured effects','',
+                  *table(['Cell','Dice','vs parent','vs strongest single','Relative to strongest','Interaction'],
+                         [[name,percent(x['parent']['candidate']['dice']),change(x['parent']['delta']['dice']),
+                           change(x['best']['delta']['dice']),change(x['best']['relative'],'%'),
+                           change(r['interactions'][name]) if name in r['interactions'] else 'Single']
+                           for name,x in r['effects'].items()]),
+                  *table(['First','Second','Also enabled','Interaction'],
+                         [[v['first'],v['second'],v['condition'],change(v['interaction'])] for v in r['conditional']]),
+                  '[Full release and field-level outcomes](results.json)','']
+    lines += ['## Valency review','',review['finding'],'',review['limits'],'',review['prediction'],'']
+    papers = {p['id']:p for q in item['searches'] for p in q['papers']}
+    for q in item['searches']:
+        lines += ['- '+q['query']['arguments']['query']]
+    lines += ['']
+    def citation(k):
+        p = papers[k]
+        url = source_link(p)
+        return f"[{p['title']}]({url})" if url else p['title']
+    lines += table(['Work','Decision','Reason'],[[citation(s['id']),s['status'],s['reason']]
+                   for s in review['screening']])
+    return lines
+
+
 def publish(check=False):
     data = research()
     report = data['comparison']
@@ -280,6 +327,10 @@ def publish(check=False):
     pages[DOCS/'literature'/'agenda.md'] = agenda(data)
     pages[DOCS/'cycles'/'journal.md'] = cycle_journal(data)
     topics = {t['id']:t for a in data['areas'] for t in a['threads']}
+    for program in data['cycles']:
+        for record in program['matrices']:
+            path = DOCS/'experiments'/record['id']/'README.md'
+            pages[path] = matrix_report(record,topics[record['id']])
     for area in data['areas']:
         for topic in area['threads']:
             pages[DOCS/'threads'/(topic['id']+'.md')] = thread_page(data,area,topic,topics)
@@ -292,9 +343,12 @@ def publish(check=False):
         if check:
             if not path.is_file() or path.read_text(encoding='utf-8') != content:
                 raise ValueError('Republish changed evidence at '+str(path))
-        else:
+        elif not path.is_file() or path.read_text(encoding='utf-8')!=content:
             path.parent.mkdir(exist_ok=True, parents=True)
-            path.write_text(content,encoding='utf-8',newline='\n')
+            from tempfile import NamedTemporaryFile
+            with NamedTemporaryFile('w',dir=path.parent,delete=False,encoding='utf-8',newline='\n') as output:
+                output.write(content)
+            Path(output.name).replace(path)
     print('Checked' if check else 'Published',len(topics),'threads from',len(data['entries']),'journal entries.')
 
 

@@ -1,0 +1,105 @@
+{
+  "server": "valency",
+  "started": "2026-12-17T05:38:25.116798+00:00",
+  "query": {
+    "id": "search-2",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Do nonlinear classification heads and intermediate frozen vision transformer representations produce redundant discrimination or compounded recall loss in biomedical image segmentation under distribution shift?",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  "plan": "c5dd525ac5383ecdd49ab3b527e55eb73870ae9bf3d5670a74684ba9b5f2fdec",
+  "response_digest": "05f11a8ff304c9a5f6fafbac67412a21b245003f9a05a4e6b82399a053701e9c",
+  "papers": [
+    {
+      "id": "2304.04225v1",
+      "title": "Transformer Utilization in Medical Image Segmentation Networks",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2304.04225",
+      "first_author": "Saikat Roy",
+      "author_count": 7,
+      "first_available": {
+        "value": "2023-04-09",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2409.07960v1",
+      "title": "Do Vision Foundation Models Enhance Domain Generalization in Medical Image Segmentation?",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2409.07960",
+      "first_author": "Kerem Cekmeceli",
+      "author_count": 6,
+      "first_available": {
+        "value": "2024-09-12",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2305.18948v2",
+      "title": "Prompt-Based Tuning of Transformer Models for Multi-Center Medical Image Segmentation of Head and Neck Cancer",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2305.18948",
+      "first_author": "Numan Saeed",
+      "author_count": 4,
+      "first_available": {
+        "value": "2023-05-30",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2510.05971v4",
+      "title": "Shaken or Stirred? An Analysis of MetaFormer's Token Mixing for Medical Imaging",
+      "doi": "10.59275/j.melba.2026-28a3",
+      "source": "arxiv",
+      "base_id": "2510.05971",
+      "first_author": "Ron Keuth",
+      "author_count": 3,
+      "first_available": {
+        "value": "2025-10-07",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2605.16393v1",
+      "title": "Vision Transformer-Conditioned UNet for Domain-Adaptive Semantic Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2605.16393",
+      "first_author": "Joel Valdivia Ortega",
+      "author_count": 3,
+      "first_available": {
+        "value": "2026-05-12",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2307.02100v3",
+      "title": "MDViT: Multi-domain Vision Transformer for Small Medical Image Segmentation Datasets",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2307.02100",
+      "first_author": "Siyi Du",
+      "author_count": 4,
+      "first_available": {
+        "value": "2023-07-05",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    }
+  ]
+}

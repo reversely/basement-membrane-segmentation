@@ -16,8 +16,22 @@ The controller registered all four second draws and four five-region
 assignments. It has run numeric jobs without an investigator waiting on
 each fit. The independent [fixed comparison policy](../progress/cycles/model-investigations/five-region.md)
 applies to every qualifying result. Three results preceded this rule.
-The first five-region classifier and course comparisons have started.
-Check live status before assuming a result has been released.
+The first [five-region release](../progress/threads/five-course-weighting.md)
+reached **44.20% Dice**, up 0.618 points (1.42% relative) from the
+archived W+E overlap reference. It beat a fresh fit by 0.599 points
+and the shuffled control by 0.970. T40 lost 0.307 points and route
+preference declined by 1.683 points overall. The investigator's
+[interpretation](../progress/cycles/model-investigations/reports/course-weighting.json)
+separates overlap from recovery. Check live status for later releases.
+
+The [intensity comparison](../progress/threads/encoder-alignment.md) closed
+after losing 6.157 Dice points against the parent. No five-region assignment
+was authorized. The [interaction investigation](../progress/experiments/joint-t28-0/README.md)
+uses matching original-grid estimates for all four positive changes. Its
+two Valency queries and twelve screening decisions came from the supervised
+agent workflow. All sixteen subsets are registered. The five earlier cells
+are verified against the original receipts. The eleven new cells require
+44 fits and are not scored until the prediction barrier closes.
 
 **The fixed W+E overlap comparison reached 43.59% Dice.** On the same
 five previously studied regions this is a gain of 2.55 percentage points

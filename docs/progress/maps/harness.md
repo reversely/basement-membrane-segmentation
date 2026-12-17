@@ -40,10 +40,13 @@ An investigator still has to interpret new mechanisms and define new
 operators. The trial runner cannot grant itself permission to rewrite the
 sealed scientific procedure.
 
-## Evidence from the three areas
+## Evidence across the research areas
 
 | Observation | Alternative explanations | Discriminating comparison | Evidence record |
 |---|---|---|---|
+| Intermediate block 6 beat the final block on the original grid | A shared representation change, missing fine detail or selection of an unusually helpful depth | Hold feature width, input, downstream classifier and training pixels fixed. Compare against blocks 9 and 12 and recheck every coincident view. | [Depth](../threads/encoder-depth.md) and [all regions](../threads/five-encoder-depth.md) |
+| A nonlinear classifier gained much more against logistic regression than against identity | Activation or a shared effect of optimizer, parameterization and training schedule | Pair initialized identity and tanh networks, include a fresh logistic fit and cross each with grid spacing. | [Classifier](../threads/nonlinear-head.md) and [all regions](../threads/five-nonlinear-head.md) |
+| Difficult unmarked rows gained Dice but lost review targets | Better specificity, simple mask contraction or damage to unlabeled tissue | Keep the same training rows, class mass and active control with permuted weights. | [Examples](../threads/example-selection.md) and [all regions](../threads/five-example-selection.md) |
 | Better masks but worse seam routes | New discontinuities, smoothing everywhere, unreliable edges | Check all token phases, then match individual contributors at the same pixel | [Join profiles](../experiments/moving-seam/README.md) and [paired outcomes](../threads/contributors.md) |
 | Local brightness helps W but loses to W+E | Redundant native channel, missing information before encoding, tissue mixture | Hold the native branch fixed and compare histogram alignment, affine scaling and unchanged input | [Interaction](../threads/interaction.md) and [training design](../experiments/encoder-alignment/protocol.md) |
 | Higher Dice with longer omissions | Positive training rows concentrate on wide paint, location is irrelevant, grid alters continuity | Change only the positive weights and compare their within-field permutation on both grids | [Observed lengths](../literature/morphology/rounds/missed-course/README.md) and [training design](../experiments/course-weighting/protocol.md) |
@@ -144,6 +147,14 @@ with original and overlapping maps. The unmodified controls are verified
 against existing predictions. Reuse does not add an independent sample.
 
 ## What qualifies as a combination
+
+The [current matrix](../experiments/joint-t28-0/README.md) contains every subset
+of the four compatible positive changes. All four beat both controls together
+in three of the four development regions on the original grid. The controller
+reserved 44 new fits for the eleven missing combinations. One area investigator
+proposed two Valency queries and a second screened twelve source IDs. Three
+abstracts informed their forecast. The [binding policy](../experiments/joint-t28-0/authority.json)
+keeps suggestions about specimen-level inference outside the acceptance rule.
 
 ```mermaid
 flowchart LR

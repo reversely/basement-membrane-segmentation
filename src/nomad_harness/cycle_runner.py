@@ -1,8 +1,11 @@
 """Controller transitions from completed decisions to matched, finite jobs."""
 import time
+import subprocess
+import sys
 
-from . import desk, five_policy, repeat_trial, score_review
+from . import desk, five_policy, matrix_cycle, repeat_trial, score_review
 from .cycle import pin
+from .data import ROOT
 from .trial_control import PUBLIC, digest, read, slug
 
 
@@ -93,12 +96,32 @@ def active_trials():
             if r.get('trial_id') and r['status'] in ('running','starting')}
 
 
+def publish(cycle):
+    """Only the controller writes generated pages. A failed export does not invalidate a fit."""
+    state = cycle.state
+    allowed = ('decisions','successors','five','matrix','proposals','errors','trials')
+    public = {k:state[k] for k in allowed if k in state}
+    released = {f.parent.name:f.stat().st_mtime_ns for f in PUBLIC.glob('*/results.json')}
+    version = digest(dict(study=public,results=released))
+    if state.get('published')==version or state.get('publication_error',{}).get('version')==version:
+        return
+    try:
+        subprocess.run([sys.executable,'-X','utf8',str(ROOT/'scripts'/'publish_research.py')],
+                       cwd=ROOT,timeout=90,check=True)
+        state['published'] = version
+        state.pop('publication_error',None)
+        cycle.log('journal published',releases=len(released))
+    except (OSError,subprocess.SubprocessError) as error:
+        state['publication_error'] = dict(version=version,reason=str(error))
+        cycle.log('publication blocked',reason=str(error))
+
+
 def dispatch(cycle,running):
     room = cycle.limits['active_trials']-len(running)
     if room<=0:
         return
     state = cycle.state
-    targets = {**five_policy.pending(cycle),**state['trials']}
+    targets = {**matrix_cycle.pending(cycle),**five_policy.pending(cycle),**state['trials']}
     for name,expected in targets.items():
         if (name in state['errors'] or name in running or (PUBLIC/name/'results.json').exists()
                 or name in state['decisions']):
@@ -124,6 +147,7 @@ def advance(cycle):
     state = cycle.state
     state.setdefault('successors',{})
     state.pop('agent',None)
+    state.pop('publication_error',None)
     idle = None
     while cycle.limits_ok():
         if (cycle.local/'pause').exists():
@@ -140,6 +164,8 @@ def advance(cycle):
         five_policy.admit(cycle)
         if cycle.state.get('five'):
             five_policy.assess(cycle)
+        matrix_cycle.advance(cycle)
+        publish(cycle)
         running = active_trials()
         dispatch(cycle,running)
         ready = cycle.ready()
@@ -157,8 +183,10 @@ def advance(cycle):
             continue
         pending = sorted(set(state['trials'])-state['errors'].keys()-state['successors'].keys())
         pending += sorted(set(five_policy.pending(cycle))-state['errors'].keys())
+        pending += sorted(set(matrix_cycle.pending(cycle))-state['errors'].keys())
         if not pending:
-            blocked = {**state['errors'],**state.get('five',{}).get('errors',{})}
+            blocked = {**state['errors'],**state.get('five',{}).get('errors',{}),
+                       **state.get('matrix',{}).get('errors',{})}
             cycle.status('blocked' if blocked else 'complete',errors=blocked,used=cycle.used)
             return
         if pending!=idle:

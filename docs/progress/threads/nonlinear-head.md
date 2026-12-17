@@ -65,6 +65,12 @@ Tanh improved equal-region Dice from 37.28% to 40.48% against W+E, a gain of 3.2
 
 Tanh raised equal-region Dice from 37.28% to 40.48% against W+E (+3.201 percentage points, 8.59% relative), but only from 39.99% against identity (+0.488 points, 1.22% relative). It beat both comparators in three of four regions and six of eight fields. Against identity, precision gained 3.398 points while recall lost 1.032 points. Both region 4 fields reversed the Dice benefit. Image 8 fell from 42.53% to 38.48% against identity, with recall falling from 34.42% to 27.35%. This supports evaluating a precision-led trade-off. Unmarked tissue remains of unknown status.
 
+### Identify interactions · joint-t28-0
+
+2026-12-17 · 05:38 UTC · Interaction design · [Full entry](../cycles/journal.md#plan-joint-t28-0)
+
+Skeleton-location weighting and intermediate features are promising complements. Weighting primarily improves recall (+0.00719), while intermediate features primarily improve precision (+0.09691). In the region where intermediate features lose the most recall (−0.17222), weighting independently recovers recall (+0.01218). Their combination could preserve spatial coverage while improving discrimination.
+
 ## Related questions
 
 - [Which transformer block follows the drawing?](encoder-depth.md)
@@ -73,3 +79,4 @@ Tanh raised equal-region Dice from 37.28% to 40.48% against W+E (+3.201 percenta
 - [Controlled combinations](interactions.md)
 - [Five regions · Does nonlinear feature mixing help?](five-nonlinear-head.md)
 - [Second draw · Does nonlinear feature mixing help?](nonlinear-head-repeat.md)
+- [Which changes work together? · T28 excluded](joint-t28-0.md)

@@ -70,9 +70,22 @@ Commit e4d06d6 fixed two exploratory protocols before either trial started. With
 
 With T28 excluded, eight fits completed on the original training draw. On the overlapping grid, Dice rose from 39.354% to 39.780% (+0.425 points, +1.08% relative). The gain over the shuffled weights was 0.635 points. Versus uniform weights, precision fell 0.038 points and recall increased 0.879 points. Mean longest omission fell 15.4 nm relative to uniform weights and 23.1 nm relative to shuffled weights. Both registered checks passed.
 
+### Identify interactions · joint-t28-0
+
+2026-12-17 · 05:38 UTC · Interaction design · [Full entry](../cycles/journal.md#plan-joint-t28-0)
+
+Skeleton-location weighting and intermediate features are promising complements. Weighting primarily improves recall (+0.00719), while intermediate features primarily improve precision (+0.09691). In the region where intermediate features lose the most recall (−0.17222), weighting independently recovers recall (+0.01218). Their combination could preserve spatial coverage while improving discrimination.
+
+### Screen the interaction evidence · joint-t28-0
+
+2026-12-17 · 05:38 UTC · Valency review · [Full entry](../cycles/journal.md#evidence-joint-t28-0)
+
+All four candidates improve aggregate Dice over both parent and matched control. The tanh head is the strongest observed single against the parent (+0.03201), although its advantage over identity is only +0.00488. Intermediate features and tanh both sacrifice recall in region four. Skeleton weighting improves recall there, while hard examples show mixed regional effects.
+
 ## Related questions
 
 - [Overlapping encoder tiles](overlap.md)
 - [Does the encoder change the brightness effect?](interaction.md)
 - [Recover long missed stretches](course-weighting.md)
 - [Submitted code to measured results](workers.md)
+- [Which changes work together? · T28 excluded](joint-t28-0.md)

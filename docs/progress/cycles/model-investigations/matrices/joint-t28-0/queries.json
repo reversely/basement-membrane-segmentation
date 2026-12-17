@@ -1,0 +1,28 @@
+[
+  {
+    "id": "search-1",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "How does skeleton-based spatial reweighting interact with intermediate vision transformer features to improve recall and precision in sparsely annotated microscopy segmentation?",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  {
+    "id": "search-2",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Do nonlinear classification heads and intermediate frozen vision transformer representations produce redundant discrimination or compounded recall loss in biomedical image segmentation under distribution shift?",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  }
+]

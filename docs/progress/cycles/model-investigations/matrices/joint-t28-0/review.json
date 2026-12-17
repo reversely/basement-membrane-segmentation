@@ -1,0 +1,89 @@
+{
+  "plan": "c5dd525ac5383ecdd49ab3b527e55eb73870ae9bf3d5670a74684ba9b5f2fdec",
+  "records": 12,
+  "findings": {
+    "screening": [
+      {
+        "id": "2611.27796v1",
+        "status": "included",
+        "reason": "Sparse EM segmentation directly informs encoder context and compact token-head design through ablations."
+      },
+      {
+        "id": "41950615",
+        "status": "background",
+        "reason": "Skeleton-guided cell anchors provide a spatial supervision analogy, but target rotated instances."
+      },
+      {
+        "id": "2401.09895v3",
+        "status": "duplicate",
+        "reason": "Same A2B-IS method and title as 41950615. Count once."
+      },
+      {
+        "id": "2404.03010v2",
+        "status": "included",
+        "reason": "Skeleton recall supervision directly informs the proposed coverage mechanism for thin structures."
+      },
+      {
+        "id": "39796872",
+        "status": "background",
+        "reason": "Feature pyramids improve bone contours, offering an indirect analogy for representation depth."
+      },
+      {
+        "id": "2212.02019v5",
+        "status": "background",
+        "reason": "Sparse-label propagation through attention and affinity differs from skeleton-location weighting."
+      },
+      {
+        "id": "2304.04225v1",
+        "status": "background",
+        "reason": "Transformer replacement ablations motivate architectural controls but do not isolate frozen feature depth or classifier nonlinearity."
+      },
+      {
+        "id": "2409.07960v1",
+        "status": "background",
+        "reason": "Medical domain shifts inform regional robustness concerns without identifying the proposed interactions."
+      },
+      {
+        "id": "2305.18948v2",
+        "status": "excluded",
+        "reason": "Prompt-based adaptation across centers addresses a different intervention."
+      },
+      {
+        "id": "2510.05971v4",
+        "status": "background",
+        "reason": "Local token mixing informs spatial discrimination indirectly, without testing the candidate classifier heads."
+      },
+      {
+        "id": "2605.16393v1",
+        "status": "included",
+        "reason": "Frozen ViT representations paired with biomedical decoding directly inform representation–decoder complementarity for fine structures."
+      },
+      {
+        "id": "2307.02100v3",
+        "status": "excluded",
+        "reason": "Multi-domain knowledge transfer for skin lesions does not isolate any candidate factor."
+      }
+    ],
+    "sources": [
+      "2611.27796v1",
+      "2404.03010v2",
+      "2605.16393v1"
+    ],
+    "finding": "All four candidates improve aggregate Dice over both parent and matched control. The tanh head is the strongest observed single against the parent (+0.03201), although its advantage over identity is only +0.00488. Intermediate features and tanh both sacrifice recall in region four. Skeleton weighting improves recall there, while hard examples show mixed regional effects.",
+    "limits": "Screening uses only the supplied abstracts and excerpts. No included study establishes this lung TEM interaction. Single-factor results cannot establish joint effects, statistical reliability or recovery of the regional deficit. Literature scores are not transferable.",
+    "prediction": "Predict a negative intermediate-depth × tanh interaction on Dice. Both may preferentially retain high-confidence positives, compounding missed detections in region four. Predict a positive skeleton-weighting × intermediate-depth interaction if skeleton emphasis restores weak true positives while retaining discrimination. Hard-example sampling may attenuate that benefit by concentrating training on ambiguous pixels. Overall, I predict the full combination will fail to reliably beat tanh alone.",
+    "alternative": "The strongest contrary result would be a reproducible full-combination advantage over the best single, with positive depth × tanh interaction, restored region-four recall and sustained precision at matched recall. This would favor complementary discrimination. If differences disappear at matched recall, calibration shifts become the stronger explanation.",
+    "control": "Train and report all 16 subsets of skeleton weighting, hard examples, tanh and intermediate depth, including the parent and every leave-one-out model. Preserve matched permuted, identity and late-depth controls. Pair splits, seeds, training budgets and evaluation procedures. Select the best single on validation data and lock it before held-out testing. The registered primary contrast is full minus best-single Dice. Estimate secondary pairwise differences-in-differences across remaining factor settings, report regional precision and recall, and compare precision at matched recall. Use paired uncertainty intervals clustered by independent specimen. A positive primary contrast supports combination utility. Attribute synergy only where interaction contrasts support it.",
+    "reject_if": "Stop advancement if the lower bound of the paired 95% confidence interval for full-minus-best-single Dice is at or below zero. Report all outcomes regardless. Reject the predicted negative depth × tanh interaction if its interval lies entirely above zero. Treat an interval spanning zero as inconclusive.",
+    "next_question": "Does the density of skeleton annotations determine whether spatial weighting preserves thin-structure connectivity on independently acquired lung TEM specimens?"
+  },
+  "turn": "5b6249b528fbea16c117960740c58614bd655f53715eee84c636385f6e94ee82",
+  "usage": {
+    "input_tokens": 14042,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 899,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T05:38:54.444304+00:00"
+}

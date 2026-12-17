@@ -12,7 +12,7 @@ Each question follows a measured problem and a screened area review. The decisio
 | [Check whether the seam moves when cores overlap](#moving-seam) | Measured | The old jump fell and a new jump appeared halfway between the original joins. Their combined excess declined 12.98%. Every validation field showed partial redistribution. The simple seam-repair explanation failed. |
 | [Test the reliability of central versus peripheral core predictions](#core-weighting) | Withheld | With T28 excluded, central predictions lost 2.11 percentage points of marked coverage and removed 0.27 points of unmarked predictions. All four regions showed a trade-off, even without reflected inputs. The controller withheld both weighting arms. |
 | [Compare central and peripheral predictions before blending](#unblended-core-errors) | Measured | With T28 excluded, central predictions lost 2.11 percentage points of marked coverage and removed 0.27 points of unmarked predictions. All four regions showed a trade-off, even without reflected inputs. The controller withheld both weighting arms. |
-| [Test brightness alignment at the encoder input](#encoder-alignment) | Registered | The earlier local feature was added after encoding. That combination lost to W+E in the only complete search. It does not test input intensity alignment. |
+| [Test brightness alignment at the encoder input](#encoder-alignment) | Measured | Histogram changed Dice by -6.157 pp against the parent (-16.55% relative) and -5.945 pp against affine. Faint reach changed by -0.908 pp against the parent and -2.562 pp against affine. |
 | [Separate encoder working pitch from loss of fine detail](#encoder-pitch) | Trigger absent | The required grid-specific loss appeared in one fine-region comparison and did not recur within a search. |
 | [Does weighting gray levels by local gradient reduce sensitivity to tissue coverage?](#gradient-histogram) | Requires evidence | Ordinary histograms give large homogeneous interiors a large vote. A better distribution match can therefore suppress useful intensity differences. Gradient information helped under density changes in other microscopy, but strong edges can also belong to other structures. |
 | [Give represented centreline locations equal training weight](#course-weighting) | Measured | Course changed Dice by +0.425 pp against the parent (+1.08% relative) and +0.635 pp against permuted. Mean longest missed length changed by -15.4 nm against the parent and -23.1 nm against permutation. |
@@ -190,7 +190,7 @@ Test the existing encoder-alignment proposal on the four matched development fol
 
 [Brightness with the encoder](../threads/joint-brightness.md) · [Does the encoder change the brightness effect?](../threads/interaction.md) · [Local brightness on native features](../threads/brightness.md)
 
-**Registered** · Specify a training-only reference, verify an eligible acquisition-linked loss and register both transformations for the frozen encoder in a new protocol.
+**Measured** · Histogram changed Dice by -6.157 pp against the parent (-16.55% relative) and -5.945 pp against affine. Faint reach changed by -0.908 pp against the parent and -2.562 pp against affine.
 
 [Measured comparison](../threads/encoder-alignment.md)
 

@@ -65,6 +65,12 @@ Score-based weighting merits one independent training-pixel draw. Equal-region D
 
 Score-based weighting improved equal-region Dice by 0.279 percentage points over W+E and 0.779 points over permuted weights. Precision improved by 0.208 and 0.653 points respectively. Dice exceeded W+E in all four regions and six of eight fields. The strongest evidence supports a modest improvement in agreement with existing paint. Against W+E, recall barely changed, faint reach fell 0.362 points and Q10 fell 0.104 hits. Lower Err and displacement are encouraging auxiliary results. The fixed five-region comparison is warranted, with the development repeat kept separate.
 
+### Identify interactions · joint-t28-0
+
+2026-12-17 · 05:38 UTC · Interaction design · [Full entry](../cycles/journal.md#plan-joint-t28-0)
+
+Skeleton-location weighting and intermediate features are promising complements. Weighting primarily improves recall (+0.00719), while intermediate features primarily improve precision (+0.09691). In the region where intermediate features lose the most recall (−0.17222), weighting independently recovers recall (+0.01218). Their combination could preserve spatial coverage while improving discrimination.
+
 ## Related questions
 
 - [Recover long missed stretches](course-weighting.md)
@@ -72,3 +78,4 @@ Score-based weighting improved equal-region Dice by 0.279 percentage points over
 - [Finding faint stretches for review](retrieval.md)
 - [Second draw · Learning from difficult unmarked tissue](example-selection-repeat.md)
 - [Five regions · Learning from difficult unmarked tissue](five-example-selection.md)
+- [Which changes work together? · T28 excluded](joint-t28-0.md)

@@ -250,7 +250,12 @@ def main():
         from .trial_control import PUBLIC,read,slug
         design = read(PUBLIC/slug(args.id)/'design.json')
         operator = design['operator']
-        if operator=='five-region':
+        if operator=='matrix':
+            from .matrix_policy import verify
+            if args.action!='register':
+                verify(args.id)
+            from .matrix_trial import run as controlled
+        elif operator=='five-region':
             from .five_policy import operator as fixed_worker
             controlled = fixed_worker(design)
         elif 'repeat_of' in design:

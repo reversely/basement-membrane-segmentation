@@ -42,9 +42,9 @@ Keep the missing replications visible. A changed input to the encoder tests a di
 
 [Screened literature and proposals](../literature/robustness/README.md) · [Screening decisions](../literature/robustness/screening.json)
 
-**Registered** · [Test brightness alignment at the encoder input](../literature/agenda.md#encoder-alignment)
+**Measured** · [Test brightness alignment at the encoder input](../literature/agenda.md#encoder-alignment)
 
-Specify a training-only reference, verify an eligible acquisition-linked loss and register both transformations for the frozen encoder in a new protocol.
+Histogram changed Dice by -6.157 pp against the parent (-16.55% relative) and -5.945 pp against affine. Faint reach changed by -0.908 pp against the parent and -2.562 pp against affine.
 
 **Requires evidence** · [Does weighting gray levels by local gradient reduce sensitivity to tissue coverage?](../literature/agenda.md#gradient-histogram)
 

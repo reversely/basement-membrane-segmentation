@@ -1,0 +1,105 @@
+{
+  "server": "valency",
+  "started": "2026-12-17T05:38:21.855137+00:00",
+  "query": {
+    "id": "search-1",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "How does skeleton-based spatial reweighting interact with intermediate vision transformer features to improve recall and precision in sparsely annotated microscopy segmentation?",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  "plan": "c5dd525ac5383ecdd49ab3b527e55eb73870ae9bf3d5670a74684ba9b5f2fdec",
+  "response_digest": "91f7289defad16e82a7686e2d97d76e0d49d930c15a729582886ff4aa533d430",
+  "papers": [
+    {
+      "id": "2611.27796v1",
+      "title": "$\\varepsilon$-SegFormer: Multi-Resolution Vision Transformers for Sparsely Supervised Segmentation in Electron Microscopy",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2611.27796",
+      "first_author": "Erfan Amidi",
+      "author_count": 4,
+      "first_available": {
+        "value": "2026-11-20",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "41950615",
+      "title": "Skeleton-guided sparse anchors for rotated instance segmentation in cell microscopy.",
+      "doi": "10.1016/j.cmpb.2026.109363",
+      "source": "pubmed",
+      "base_id": "41950615",
+      "first_author": "Wang, Jun",
+      "author_count": 8,
+      "first_available": {
+        "value": "2026-04-06",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "2401.09895v3",
+      "title": "Skeleton-Guided Sparse Anchors for Rotated Instance Segmentation in Cell Microscopy",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2401.09895",
+      "first_author": "Jun Wang",
+      "author_count": 8,
+      "first_available": {
+        "value": "2024-01-18",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2404.03010v2",
+      "title": "Skeleton Recall Loss for Connectivity Conserving and Resource Efficient Segmentation of Thin Tubular Structures",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2404.03010",
+      "first_author": "Yannick Kirchhoff",
+      "author_count": 11,
+      "first_available": {
+        "value": "2024-04-03",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "39796872",
+      "title": "Data-Efficient Bone Segmentation Using Feature Pyramid- Based SegFormer.",
+      "doi": "10.3390/s25010081",
+      "source": "pubmed",
+      "base_id": "39796872",
+      "first_author": "Masuda, Naohiro",
+      "author_count": 5,
+      "first_available": {
+        "value": "2024-12-26",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "2212.02019v5",
+      "title": "SASFormer: Transformers for Sparsely Annotated Semantic Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2212.02019",
+      "first_author": "Hui Su",
+      "author_count": 5,
+      "first_available": {
+        "value": "2022-12-05",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    }
+  ]
+}

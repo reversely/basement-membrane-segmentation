@@ -213,3 +213,97 @@ Keep native channels, final normalization, linear-head capacity, estimator recip
 Overlapping block 6 will improve equal-region Dice over archived W+E overlap, fresh W+E overlap and block 9 overlap. The joint representation explanation additionally predicts improved marked-route preference over both fresh controls. Report original-grid effects, precision, recall, recovery, faint reach, review hits, error and displacement separately. Auxiliary gains cannot rescue a failed primary comparison.
 
 A nonpositive overlapping Dice delta against archived W+E fails the primary prediction. A tie or loss against either fresh overlap control withholds the block-specific claim even if the archive is beaten. Failure to improve route preference against either fresh control limits any surviving claim to mask performance. If image 8 again loses at least 13 Dice points against fresh W+E with lower recall, interpret an aggregate win as a selective tradeoff with a substantial field-level failure. Retain image 7's dual-control reversal and all other counterexamples regardless of the mean.
+
+<a id="model-investigations-result-encoder-alignment"></a>
+
+## 2026-12-17 · 05:34 UTC | Result · Align intensity before encoding
+
+Measured result · [encoder-alignment](../threads/encoder-alignment.md) · [Source](../experiments/encoder-alignment/results.json)
+
+Histogram changed Dice by -6.157 pp against the parent (-16.55% relative) and -5.945 pp against affine. Faint reach changed by -0.908 pp against the parent and -2.562 pp against affine.
+
+Regional Dice changes against the reference were T01 -0.090 pp, T24 -12.343 pp, T28 -6.082 pp, T32 -6.113 pp.
+
+49.7 minutes of recorded work across 92 job attempts. All controls completed before publication.
+
+<a id="model-investigations-decision-encoder-alignment"></a>
+
+## 2026-12-17 · 05:34 UTC | Close · Align intensity before encoding
+
+Investigator · [encoder-alignment](../threads/encoder-alignment.md) · [Source](../cycles/model-investigations/decisions/encoder-alignment.json)
+
+Close global histogram alignment for this frozen encoder. The prespecified distribution-shape prediction failed against both comparators. Equal-region Dice fell 6.16 percentage points against W+E and 5.94 against affine scaling. Faint reach also fell 0.91 and 2.56 points, respectively. Recall declined more than precision, with recall losses in every region against W+E. Route preference and recovery worsened against both comparators, and profile error increased by 1.31 and 1.57 units. These development results falsify the tested prediction. They provide insufficient evidence to identify the physical cause of the losses or establish stability across training-pixel draws. Closure is justified by the failed prediction, rather than diminishing returns.
+
+Simple brightness and contrast differences are the closest rival explanation. Affine scaling retained nearly all parent Dice and exceeded histogram matching on faint reach. Region 2 illustrates why the control matters. Histogram matching gained 3.63 points of faint reach against W+E but lost 0.33 against affine, while losing 12.34 Dice points against W+E. Region 1 concealed a field reversal. Image 3 gained 7.04 Dice points against W+E while image 2 lost 7.40. The overall Q10 gain of 4.55 points against W+E was driven by region 4 and reversed to a 2.74-point loss against affine. Neither isolated benefit supports adopting the mapping. Clipping, merged gray levels and adjacent-tissue competition remain unmeasured explanations. Unmarked tissue cannot be assumed negative.
+
+Reopen only if an audit of the existing development images shows reproducible loss of local membrane contrast from clipping or merged gray levels at independently marked faint sites, concentrated in fields harmed by histogram matching. The reviewed EM feature-mismatch study does not establish brightness as the cause, and the histology normalization studies offer mixed evidence for transfer.
+
+Retain W+E, affine and the tested histogram mapping. Keep the training-only reference, encoder, sampling draws, head recipe and scoring matched. Evaluate competition only where tissue has been explicitly reviewed.
+
+If that evidence emerges, a mapping constrained to preserve local contrast should improve both equal-region Dice and faint reach over both original and affine inputs across fresh training-pixel draws.
+
+Keep the thread closed if the audit finds no association. If reopened, reject the constrained mapping if either primary endpoint fails to beat either original or affine input on the prespecified draw average. Report any route or profile deterioration as a cost.
+
+<a id="plan-joint-t28-0"></a>
+
+## 2026-12-17 · 05:38 UTC | Identify interactions · joint-t28-0
+
+Interaction design · [joint-t28-0](../threads/joint-t28-0.md) · [interactions](../threads/interactions.md) · [course-weighting](../threads/course-weighting.md) · [example-selection](../threads/example-selection.md) · [nonlinear-head](../threads/nonlinear-head.md) · [encoder-depth](../threads/encoder-depth.md) · [Source](../cycles/model-investigations/matrices/joint-t28-0/proposal.json)
+
+Skeleton-location weighting and intermediate features are promising complements. Weighting primarily improves recall (+0.00719), while intermediate features primarily improve precision (+0.09691). In the region where intermediate features lose the most recall (−0.17222), weighting independently recovers recall (+0.01218). Their combination could preserve spatial coverage while improving discrimination.
+
+Intermediate features and the nonlinear classifier may reinforce excessive selectivity. Both predominantly improve precision, yet in the same region they increase precision (+0.21280 and +0.17057) while reducing recall (−0.17222 and −0.08165) and Dice. Combining them could compound missed detections or yield diminishing returns.
+
+The apparent complementarity could reflect opposing calibration shifts, while the apparent interference could reflect shared regional difficulty. Nonlinear classification also gains only +0.00488 Dice over its matched identity control, weakening attribution to nonlinearity. These marginal effects generate hypotheses only. The factorial analysis should examine interaction contrasts and regional precision–recall behavior, including matched-recall comparisons.
+
+<a id="evidence-joint-t28-0"></a>
+
+## 2026-12-17 · 05:38 UTC | Screen the interaction evidence · joint-t28-0
+
+Valency review · [joint-t28-0](../threads/joint-t28-0.md) · [interactions](../threads/interactions.md) · [Source](../cycles/model-investigations/matrices/joint-t28-0/review.json)
+
+All four candidates improve aggregate Dice over both parent and matched control. The tanh head is the strongest observed single against the parent (+0.03201), although its advantage over identity is only +0.00488. Intermediate features and tanh both sacrifice recall in region four. Skeleton weighting improves recall there, while hard examples show mixed regional effects.
+
+Screening uses only the supplied abstracts and excerpts. No included study establishes this lung TEM interaction. Single-factor results cannot establish joint effects, statistical reliability or recovery of the regional deficit. Literature scores are not transferable.
+
+Predict a negative intermediate-depth × tanh interaction on Dice. Both may preferentially retain high-confidence positives, compounding missed detections in region four. Predict a positive skeleton-weighting × intermediate-depth interaction if skeleton emphasis restores weak true positives while retaining discrimination. Hard-example sampling may attenuate that benefit by concentrating training on ambiguous pixels. Overall, I predict the full combination will fail to reliably beat tanh alone.
+
+The strongest contrary result would be a reproducible full-combination advantage over the best single, with positive depth × tanh interaction, restored region-four recall and sustained precision at matched recall. This would favor complementary discrimination. If differences disappear at matched recall, calibration shifts become the stronger explanation.
+
+The measured eligibility criteria come from the registered combination policy. The investigator supplies a forecast, alternatives and paper readings only.
+
+The export groups overlapping acquisitions. Independent specimens are not established. Specimen-clustered intervals are unavailable and cannot be decision criteria.
+
+Precision and recall use the registered training threshold. No matching or recalibration on validation labels is authorized.
+
+The singles retain their matched controls. The complete factorial crosses the candidate changes and their absence, without additional control factors.
+
+<a id="model-investigations-result-five-course-weighting"></a>
+
+## 2026-12-17 · 05:43 UTC | Result · Five regions · Recover long missed stretches
+
+Measured result · [five-course-weighting](../threads/five-course-weighting.md) · [course-weighting](../threads/course-weighting.md) · [Source](../experiments/five-course-weighting/results.json)
+
+44.20% Dice across all five studied regions. +0.618 pp against archived overlap (+1.42% relative). Precision +0.370 pp, recall +0.617 pp. Dice increased in 4 of five regions.
+
+Regional Dice changes against the reference were T01 +0.186 pp, T24 +1.269 pp, T28 +1.289 pp, T32 +0.653 pp, T40 -0.307 pp.
+
+18.4 minutes of recorded work across 75 job attempts. All controls completed before publication.
+
+<a id="model-investigations-report-five-course-weighting"></a>
+
+## 2026-12-17 · 05:43 UTC | Interpret · Five regions · Recover long missed stretches
+
+Five-region interpretation · [five-course-weighting](../threads/five-course-weighting.md) · [course-weighting](../threads/course-weighting.md) · [Source](../cycles/model-investigations/reports/course-weighting.json)
+
+With equal region weights, overlap-course improved Dice from 0.435856 to 0.442036 versus archived overlap (+0.006180), with precision +0.003698 and recall +0.006165. Four of five regions improved, led by T28 (+0.012887) and T24 (+0.012695). Dice also improved against matched permuted (+0.009698) and linear refit (+0.005992). Against archive, route preference P fell 0.016825 and faint reach F fell 0.001030. Both also declined against permuted and refit. Omission length decreased in seven of nine fields.
+
+T40 reversed against archive (Dice −0.003070, precision +0.001923, recall −0.008428), although its mean Dice improved against permuted (+0.001356). T44 omissions lengthened by 16.36 nm. T26 omissions also lengthened by 2.60 nm despite its Dice gain. T32 gained Dice while losing recall (−0.006684).
+
+The morphology candidate shows a modest overlap benefit that survives both active comparisons. The measurements do not establish better route selection or faint-structure recovery. Regional and omission reversals suggest that improved aggregate overlap can coexist with local coverage losses. This is exploratory evidence from a previously studied collection.
+
+Does correctly aligned morphology information improve Dice at matched precision while preserving route preference, faint reach and omission length, particularly in T40?
+
+Within this comparison only, pair course with repeated matched morphology permutations and the linear refit. Hold fields, fitting budget and evaluation rules fixed. Retain archived overlap as the primary reference and equal region weights. Report regional recall and field-level omissions alongside Dice, P and F.
+
+Reject a morphology-specific recovery explanation if the Dice advantage disappears against matched permutations or refit, or if recall gains fail to translate into preserved P and F and shorter omissions in the vulnerable fields.

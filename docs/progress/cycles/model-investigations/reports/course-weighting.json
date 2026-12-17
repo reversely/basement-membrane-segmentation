@@ -1,0 +1,131 @@
+{
+  "trial": "five-course-weighting",
+  "assignment": "3750d11cfa47965209246b69b1841d5f42b8ca86401ef60e9a4049361ead3d26",
+  "outcome": "2359f3dbabb4e6e21b0b5abb343f4af2316d7a2f4ce224b4c8f90dbfaf59691b",
+  "estimate": {
+    "parent": {
+      "dice": 0.4358563835809488,
+      "precision": 0.44641560358464144,
+      "recall": 0.5074072805216951
+    },
+    "candidate": {
+      "dice": 0.4420359451698571,
+      "precision": 0.45011391359987024,
+      "recall": 0.5135724285082457
+    },
+    "delta": {
+      "dice": 0.006179561588908311,
+      "precision": 0.0036983100152288007,
+      "recall": 0.006165147986550545
+    },
+    "regions": {
+      "T01": {
+        "parent": {
+          "dice": 0.3131000011587805,
+          "precision": 0.25909490528115303,
+          "recall": 0.43451253756590197
+        },
+        "candidate": {
+          "dice": 0.3149561477079065,
+          "precision": 0.25895682432688716,
+          "recall": 0.4474516571726293
+        },
+        "delta": {
+          "dice": 0.0018561465491259699,
+          "precision": -0.0001380809542658734,
+          "recall": 0.012939119606727334
+        }
+      },
+      "T24": {
+        "parent": {
+          "dice": 0.5792139936392549,
+          "precision": 0.6011127788823488,
+          "recall": 0.5588546879908819
+        },
+        "candidate": {
+          "dice": 0.591908926711184,
+          "precision": 0.6075728319652899,
+          "recall": 0.5770323881611152
+        },
+        "delta": {
+          "dice": 0.012694933071929149,
+          "precision": 0.006460053082941064,
+          "recall": 0.018177700170233346
+        }
+      },
+      "T28": {
+        "parent": {
+          "dice": 0.4965602279647828,
+          "precision": 0.6762091985092353,
+          "recall": 0.39232971759198754
+        },
+        "candidate": {
+          "dice": 0.509447285484926,
+          "precision": 0.6803958941370342,
+          "recall": 0.4071510888807043
+        },
+        "delta": {
+          "dice": 0.012887057520143241,
+          "precision": 0.004186695627798831,
+          "recall": 0.014821371288716745
+        }
+      },
+      "T32": {
+        "parent": {
+          "dice": 0.332898631331546,
+          "precision": 0.22881994613648138,
+          "recall": 0.70101685232446
+        },
+        "candidate": {
+          "dice": 0.33942816946097654,
+          "precision": 0.23487937053820557,
+          "recall": 0.694332809405612
+        },
+        "delta": {
+          "dice": 0.006529538129430523,
+          "precision": 0.006059424401724189,
+          "recall": -0.006684042918847943
+        }
+      },
+      "T40": {
+        "parent": {
+          "dice": 0.4575090638103798,
+          "precision": 0.4668411891139886,
+          "recall": 0.4503226071352444
+        },
+        "candidate": {
+          "dice": 0.45443919648429243,
+          "precision": 0.46876464703193443,
+          "recall": 0.44189419892116766
+        },
+        "delta": {
+          "dice": -0.0030698673260873832,
+          "precision": 0.0019234579179458478,
+          "recall": -0.008428408214076755
+        }
+      }
+    },
+    "fields": 9,
+    "relative": 0.014177976557639704,
+    "wins": 4
+  },
+  "meets_target": true,
+  "method_supported": true,
+  "review": {
+    "finding": "With equal region weights, overlap-course improved Dice from 0.435856 to 0.442036 versus archived overlap (+0.006180), with precision +0.003698 and recall +0.006165. Four of five regions improved, led by T28 (+0.012887) and T24 (+0.012695). Dice also improved against matched permuted (+0.009698) and linear refit (+0.005992). Against archive, route preference P fell 0.016825 and faint reach F fell 0.001030. Both also declined against permuted and refit. Omission length decreased in seven of nine fields.",
+    "counterexample": "T40 reversed against archive (Dice −0.003070, precision +0.001923, recall −0.008428), although its mean Dice improved against permuted (+0.001356). T44 omissions lengthened by 16.36 nm. T26 omissions also lengthened by 2.60 nm despite its Dice gain. T32 gained Dice while losing recall (−0.006684).",
+    "interpretation": "The morphology candidate shows a modest overlap benefit that survives both active comparisons. The measurements do not establish better route selection or faint-structure recovery. Regional and omission reversals suggest that improved aggregate overlap can coexist with local coverage losses. This is exploratory evidence from a previously studied collection.",
+    "next_experiment": "Does correctly aligned morphology information improve Dice at matched precision while preserving route preference, faint reach and omission length, particularly in T40?",
+    "control": "Within this comparison only, pair course with repeated matched morphology permutations and the linear refit. Hold fields, fitting budget and evaluation rules fixed. Retain archived overlap as the primary reference and equal region weights. Report regional recall and field-level omissions alongside Dice, P and F.",
+    "reject_if": "Reject a morphology-specific recovery explanation if the Dice advantage disappears against matched permutations or refit, or if recall gains fail to translate into preserved P and F and shorter omissions in the vulnerable fields."
+  },
+  "request": "1bd5c66983ff96d882da328a10e7d9be9bf2806543193e0cdf04052ae9ddcdaa",
+  "usage": {
+    "input_tokens": 12830,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 425,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T05:43:54.375469+00:00"
+}

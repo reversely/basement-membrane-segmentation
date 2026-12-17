@@ -65,6 +65,12 @@ Block 6 merits one independent training-pixel draw before combining intervention
 
 Block 6 reached 39.73% equal-region Dice, gaining 2.446 percentage points over block 12 and 3.865 over block 9. The broadest gain is measured precision, up 9.691 and 6.689 points respectively, with little aggregate recall change. Dice beat both comparators in three of four regions and four of eight fields. Route preference improved by only 0.257 points over block 12 and 1.925 over block 9. The mask result warrants the authorized exploratory evaluation. The route explanation remains fragile.
 
+### Identify interactions · joint-t28-0
+
+2026-12-17 · 05:38 UTC · Interaction design · [Full entry](../cycles/journal.md#plan-joint-t28-0)
+
+Skeleton-location weighting and intermediate features are promising complements. Weighting primarily improves recall (+0.00719), while intermediate features primarily improve precision (+0.09691). In the region where intermediate features lose the most recall (−0.17222), weighting independently recovers recall (+0.01218). Their combination could preserve spatial coverage while improving discrimination.
+
 ## Related questions
 
 - [Frozen features and local context](encoder.md)
@@ -73,3 +79,4 @@ Block 6 reached 39.73% equal-region Dice, gaining 2.446 percentage points over b
 - [Patch origin and seam errors](grid.md)
 - [Second draw · Which transformer block follows the drawing?](encoder-depth-repeat.md)
 - [Five regions · Which transformer block follows the drawing?](five-encoder-depth.md)
+- [Which changes work together? · T28 excluded](joint-t28-0.md)

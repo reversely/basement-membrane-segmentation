@@ -1,6 +1,5 @@
 """Build public hypothesis threads and a chronological record from durable research transitions."""
 from datetime import datetime, timezone
-from pathlib import Path
 
 from .data import ROOT
 from .trial_control import PUBLIC, digest, read, slug
@@ -35,6 +34,80 @@ def fixed(topic,result):
         f"Dice increased in {main['wins']} of five regions.")
 
 
+def matrices(root,program,topics,by_area,append):
+    from .matrix_policy import verify, verify_release
+    program['matrices'] = []
+    for folder in sorted((root/'matrices').glob('*')):
+        name = slug(folder.name)
+        if not (PUBLIC/name/'authority.json').is_file():
+            continue
+        authority = verify(name)
+        plan = read(PUBLIC/name/'registration.json')
+        d,matrix = plan['design'],plan['matrix']
+        review = read(folder/'review.json')
+        proposal = read(folder/'proposal.json')
+        if digest(proposal)!=review['plan']:
+            raise ValueError('Changed interaction literature assignment')
+        queries = read(folder/'queries.json')
+        readings = [read(folder/(slug(q['id'])+'.json')) for q in queries]
+        if any(r['query']!=q or r['plan']!=digest(proposal) for q,r in zip(queries,readings)):
+            raise ValueError('Changed interaction literature retrieval')
+        papers = {p['id']:p for r in readings for p in r['papers']}
+        findings = review['findings']
+        if set(papers)!={s['id'] for s in findings['screening']}:
+            raise ValueError('Incomplete interaction screening')
+        links = [r['trial'] for r in matrix['factors'].values()]
+        title = f"Which changes work together? · {matrix['search']} excluded"
+        t = dict(id=name,title=title,area=d['area'],method='Full factorial',status='Registered',
+                 trial=name,prior='interactions',related=['interactions',*links],prediction=authority['forecast'],
+                 control=f"Same original grid and training coordinates. Compare each of {len(matrix['cells'])} "
+                         f"cells with the parent, strongest single ({matrix['best_single']}) and every immediate subset.",
+                 decision=f"{matrix['fits']} additional fits. "+findings['finding'],
+                 next='Require a positive change over the strongest single and every single-factor removal.',
+                 registration=dict(design=d,identity=digest(plan)),effects=[],proposals=[])
+        for k in t['related']:
+            if name not in topics[k]['related']:
+                topics[k]['related'].append(name)
+        entry = dict(id=name,review=review,searches=readings,authority=authority,matrix=matrix)
+        program['matrices'].append(entry)
+        h = proposal['hypotheses']
+        append(proposal['completed'],'Interaction design','Identify interactions · '+name,
+               [name,'interactions',*links],[name],[h['complementarity'],h['interference'],h['alternative']],
+               'plan-'+name,folder/'proposal.json')
+        append(review['completed'],'Valency review','Screen the interaction evidence · '+name,
+               [name,'interactions'],[name],[findings['finding'],findings['limits'],findings['prediction'],
+               findings['alternative'],authority['authority'],*authority['limitations']],
+               'evidence-'+name,folder/'review.json')
+        release = checked_result(name,digest(plan))
+        if release:
+            r = release['results']
+            approved = verify_release(name,r)
+            t['outcome'] = release
+            for arm,row in sorted(r['effects'].items(),key=lambda pair:(pair[0]==r['candidate'],pair[0])):
+                for baseline,stats in [('parent',row['parent']),(r['control'],row['best'])]:
+                    if arm!=baseline:
+                        t['effects'].append(dict(name=arm+' vs '+baseline,scope=d['search']+' excluded · Original grid',
+                                        trial=name,run=name,evidence='results.json',**stats))
+            t['status'] = 'Supported' if r['prediction_met'] else 'Mixed' if approved else 'Discard'
+            estimate = r['comparisons'][r['control']]['estimate']
+            t['decision'] = (f"The full combination changed Dice by {points(estimate['delta']['dice'])} against "
+                             f"{r['control']}. {len(approved)} combinations beat the strongest single and every "
+                             'immediate subset.')
+            append(release['completed'],'Measured result','Result · '+title,[name,'interactions'],[name],
+                   [t['decision']],'result-'+name,PUBLIC/name/'results.json')
+        if (folder/'report.json').is_file():
+            report = read(folder/'report.json')
+            if report['outcome']!=release['result_digest']:
+                raise ValueError('Unmatched matrix interpretation')
+            entry['report'] = report
+            t['next'] = report['review']['next_experiment']
+            append(report['completed'],'Investigator','Interpret the interactions · '+name,
+                   [name,'interactions'],[name],[v for v in report['review'].values() if isinstance(v,str)],
+                   'report-'+name,folder/'report.json')
+        topics[name] = t
+        by_area[d['area']]['threads'].append(t)
+
+
 def attach(areas,topics):
     by_area = {a['id']:a for a in areas}
     timeline,programs = [],[]
@@ -55,7 +128,7 @@ def attach(areas,topics):
         for file in PUBLIC.glob('*/registration.json'):
             p = read(file)
             d = p['design']
-            if d.get('cycle')==root.name:
+            if d.get('cycle')==root.name and ('repeat_of' in d or d['operator']=='five-region'):
                 records.append((d['proposal'],p))
         for name,p in sorted(records):
             d = p['design']
@@ -137,6 +210,7 @@ def attach(areas,topics):
             append(item['completed'],'Valency review','Research · '+topic['title'],[topic['id']],[topic['id']],
                    [summary[k] for k in ('finding','limitation','method','control','prediction','reject_if')],
                    root.name+'-review-'+topic['id'],file)
+        matrices(root,program,topics,by_area,append)
         for name in list(plan['seeds'])+[k for k,_ in records]:
             topic = topics[name]
             if 'outcome' not in topic:
@@ -163,7 +237,8 @@ def local_status(programs):
             continue
         state = read(path)
         active = state.get('agent')
-        row = {k:state[k] for k in ('id','status','started','used','dispatches','successors','errors','five')
+        row = {k:state[k] for k in ('id','status','started','used','dispatches','successors','errors','five','matrix',
+                                  'publication_error')
                if k in state}
         row['limits'] = p['plan']['limits']
         row['investigator'] = {k:active[k] for k in ('task','started','attempt') if k in active} if active else None

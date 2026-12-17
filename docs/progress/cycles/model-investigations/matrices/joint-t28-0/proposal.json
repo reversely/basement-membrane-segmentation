@@ -1,0 +1,207 @@
+{
+  "evidence": {
+    "course": {
+      "arm": "course",
+      "control": "permuted",
+      "gains": {
+        "parent": 0.0035122611720488917,
+        "control": 0.004621767129867171
+      },
+      "parent": {
+        "dice": 0.37280148151970693,
+        "precision": 0.3376024807533158,
+        "recall": 0.46678711343430496
+      },
+      "candidate": {
+        "dice": 0.3763137426917558,
+        "precision": 0.3369342433286497,
+        "recall": 0.47397852065173585
+      },
+      "delta": {
+        "dice": 0.0035122611720488917,
+        "precision": -0.000668237424666096,
+        "recall": 0.00719140721743089
+      },
+      "relative": 0.00942126398675062,
+      "regions": [
+        {
+          "dice": 0.00030750026422654564,
+          "precision": 3.2543927212691504e-05,
+          "recall": 0.0005757514832558375
+        },
+        {
+          "dice": 0.010295440504518583,
+          "precision": 0.008587762208485394,
+          "recall": 0.012785761775686577
+        },
+        {
+          "dice": 0.0033123407381903114,
+          "precision": 0.002625331069734671,
+          "recall": 0.003219362543247284
+        },
+        {
+          "dice": 0.0001337631812601825,
+          "precision": -0.013918586904097086,
+          "recall": 0.012184753067533804
+        }
+      ]
+    },
+    "examples": {
+      "arm": "hard",
+      "control": "permuted",
+      "gains": {
+        "parent": 0.002789958520932001,
+        "control": 0.007794518289040764
+      },
+      "parent": {
+        "dice": 0.37280148151970693,
+        "precision": 0.3376024807533158,
+        "recall": 0.46678711343430496
+      },
+      "candidate": {
+        "dice": 0.37559144004063894,
+        "precision": 0.3396834726923113,
+        "recall": 0.46693016544731214
+      },
+      "delta": {
+        "dice": 0.002789958520932001,
+        "precision": 0.0020809919389955245,
+        "recall": 0.0001430520130071833
+      },
+      "relative": 0.0074837645750732325,
+      "regions": [
+        {
+          "dice": 0.00461242266320222,
+          "precision": 0.0004116849693635849,
+          "recall": 0.01432426497674244
+        },
+        {
+          "dice": 0.0019898880802167174,
+          "precision": 0.011642589903790856,
+          "recall": -0.015065280446551865
+        },
+        {
+          "dice": 0.003497264253840726,
+          "precision": 0.0034072114179534707,
+          "recall": -0.006403273617228145
+        },
+        {
+          "dice": 0.0010602590864684514,
+          "precision": -0.007137518535125731,
+          "recall": 0.007716497139066192
+        }
+      ]
+    },
+    "head": {
+      "arm": "tanh",
+      "control": "identity",
+      "gains": {
+        "parent": 0.03200504278061711,
+        "control": 0.0048790434300775565
+      },
+      "parent": {
+        "dice": 0.37280148151970693,
+        "precision": 0.3376024807533158,
+        "recall": 0.46678711343430496
+      },
+      "candidate": {
+        "dice": 0.40480652430032404,
+        "precision": 0.41256204976611854,
+        "recall": 0.471838470044432
+      },
+      "delta": {
+        "dice": 0.03200504278061711,
+        "precision": 0.07495956901280276,
+        "recall": 0.005051356610127067
+      },
+      "relative": 0.08585009547212667,
+      "regions": [
+        {
+          "dice": 0.06053619099415841,
+          "precision": 0.056038175499910914,
+          "recall": 0.05278718962900414
+        },
+        {
+          "dice": 0.02577665273848495,
+          "precision": 0.02026671191084839,
+          "recall": 0.0343242907555289
+        },
+        {
+          "dice": 0.048202020979437155,
+          "precision": 0.052963726613534934,
+          "recall": 0.014739146437172224
+        },
+        {
+          "dice": -0.006494693589612077,
+          "precision": 0.17056966202691687,
+          "recall": -0.08164520038119688
+        }
+      ]
+    },
+    "depth": {
+      "arm": "middle",
+      "control": "late",
+      "gains": {
+        "parent": 0.02446375321404448,
+        "control": 0.03864816485345468
+      },
+      "parent": {
+        "dice": 0.37280148151970693,
+        "precision": 0.3376024807533158,
+        "recall": 0.46678711343430496
+      },
+      "candidate": {
+        "dice": 0.3972652347337514,
+        "precision": 0.43451649491192285,
+        "recall": 0.46868875799082765
+      },
+      "delta": {
+        "dice": 0.02446375321404448,
+        "precision": 0.09691401415860706,
+        "recall": 0.001901644556522697
+      },
+      "relative": 0.06562139483544752,
+      "regions": [
+        {
+          "dice": 0.060444214132099605,
+          "precision": -0.0019519835357713344,
+          "recall": 0.1658877251513367
+        },
+        {
+          "dice": 0.06306902527977287,
+          "precision": 0.1259803878458669,
+          "recall": -0.025045480781173524
+        },
+        {
+          "dice": 0.06184134769219629,
+          "precision": 0.050832468640756356,
+          "recall": 0.03898755913454921
+        },
+        {
+          "dice": -0.08749957424789079,
+          "precision": 0.21279518368357647,
+          "recall": -0.17222322527862155
+        }
+      ]
+    }
+  },
+  "identity": "3bf09149f9543d79bfb5374418e63e831bb671370df1740acfe0014ec3f8a630",
+  "hypotheses": {
+    "complementarity": "Skeleton-location weighting and intermediate features are promising complements. Weighting primarily improves recall (+0.00719), while intermediate features primarily improve precision (+0.09691). In the region where intermediate features lose the most recall (−0.17222), weighting independently recovers recall (+0.01218). Their combination could preserve spatial coverage while improving discrimination.",
+    "interference": "Intermediate features and the nonlinear classifier may reinforce excessive selectivity. Both predominantly improve precision, yet in the same region they increase precision (+0.21280 and +0.17057) while reducing recall (−0.17222 and −0.08165) and Dice. Combining them could compound missed detections or yield diminishing returns.",
+    "alternative": "The apparent complementarity could reflect opposing calibration shifts, while the apparent interference could reflect shared regional difficulty. Nonlinear classification also gains only +0.00488 Dice over its matched identity control, weakening attribution to nonlinearity. These marginal effects generate hypotheses only. The factorial analysis should examine interaction contrasts and regional precision–recall behavior, including matched-recall comparisons.",
+    "queries": [
+      "How does skeleton-based spatial reweighting interact with intermediate vision transformer features to improve recall and precision in sparsely annotated microscopy segmentation?",
+      "Do nonlinear classification heads and intermediate frozen vision transformer representations produce redundant discrimination or compounded recall loss in biomedical image segmentation under distribution shift?"
+    ]
+  },
+  "turn": "fa94f0b49425c71366e5ad9d48c69841bad62d809f4ae5faf629037ceae28386",
+  "usage": {
+    "input_tokens": 11159,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 288,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T05:38:17.850244+00:00"
+}

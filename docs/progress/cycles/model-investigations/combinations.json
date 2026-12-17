@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "eligible_factors": [
+    "course",
+    "depth",
+    "examples",
+    "head"
+  ],
+  "minimum_regions": 2,
+  "grid": "original",
+  "required_contrasts": [
+    "parent",
+    "control"
+  ],
+  "order": "all-subsets",
+  "endpoint": "dice",
+  "searches_per_group": 2,
+  "hits_per_search": 6,
+  "limits": {
+    "max_cpu_hours": 18,
+    "max_seconds": 18000,
+    "max_gb": 20,
+    "max_attempts": 2
+  }
+}

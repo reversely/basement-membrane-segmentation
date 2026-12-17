@@ -1,0 +1,32 @@
+{
+  "proposal": "joint-t28-0",
+  "cycle": "model-investigations",
+  "area": "harness",
+  "operator": "matrix",
+  "study": "inner01",
+  "search": "T28",
+  "seed_offset": 0,
+  "parent": "W+E",
+  "group": "3bf09149f9543d79bfb5374418e63e831bb671370df1740acfe0014ec3f8a630",
+  "review": "c0d0802b1e9c1aa10e618b0c8eaacd869f4ad729a4abb20f762e8e102c09ceac",
+  "arms": [
+    "course-depth",
+    "course-examples",
+    "course-head",
+    "depth-examples",
+    "depth-head",
+    "examples-head",
+    "course-depth-examples",
+    "course-depth-head",
+    "course-examples-head",
+    "depth-examples-head",
+    "course-depth-examples-head"
+  ],
+  "limits": {
+    "max_cpu_hours": 18,
+    "max_seconds": 18000,
+    "max_gb": 20,
+    "max_attempts": 2,
+    "max_fits": 44
+  }
+}
