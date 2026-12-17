@@ -23,15 +23,57 @@ const methods=data.methods.length?data.methods:['L','W'],table=el('table'),head=
 for(const group of Object.keys(groups)){const row=el('tr');row.append(el('th',group));for(const method of methods){const job=data.jobs.find(j=>j.search===group&&j.method===method&&j.state==='committed'&&j.receipt);const scores=job?Object.values(job.receipt.fields).map(f=>f.dice):[];const mean=scores.length?scores.reduce((a,b)=>a+b,0)/scores.length:null;if(mean!==null)(values[method]??=[]).push(mean);row.append(el('td',mean===null?'Pending':pct(mean)))}body.append(row)}
 const meanRow=el('tr');meanRow.append(el('th','Mean Dice'));for(const method of methods){const scores=values[method]||[];meanRow.append(el('td',scores.length===5?pct(scores.reduce((a,b)=>a+b,0)/5):'Pending'))}body.append(meanRow);table.append(body);wrap.append(el('h2','Segmentation quality'));const panel=el('div',undefined,'panel table-wrap');panel.append(table);wrap.append(panel,el('p','Fields count equally within each region; the five regions count equally in the mean.'));
 }
-function render(data){quality(data);const changedProfile=current?.profile!==data.profile;current=data;if(changedProfile)$('phase').value=data.profile==='native-benchmark'?'native':'inner';$('data-label').textContent=data.profile==='native-benchmark'?'Audited lung TEM':'Lung TEM study';document.querySelector('footer').textContent=data.profile==='native-benchmark'?'Full-resolution scores against supplied drawings. Image previews are reduced to 512 pixels. Refreshes every 3 seconds.':'Scores measure agreement with supplied drawings. Refreshes every 3 seconds.';$('title').textContent=data.id;$('state').textContent=data.state;$('summary').textContent=data.reason||(data.profile==='native-benchmark'?'Fixed comparison across five held-out tissue regions':'Processing generated images across five independent searches');const committed=data.jobs.filter(j=>j.state==='committed').length,active=data.jobs.filter(j=>j.state==='leased'),blocked=data.jobs.filter(j=>j.state==='blocked').length;
+function render(data){quality(data);renderComparisons(data);const changedProfile=current?.profile!==data.profile;current=data;if(changedProfile)$('phase').value=data.profile==='native-benchmark'?'native':'inner';$('data-label').textContent=data.profile==='native-benchmark'?'Audited lung TEM':'Lung TEM study';document.querySelector('footer').textContent=data.profile==='native-benchmark'?'Full-resolution scores against supplied drawings. Image previews are reduced to 512 pixels. Refreshes every 3 seconds.':'Scores measure agreement with supplied drawings. Refreshes every 3 seconds.';$('title').textContent=data.id;$('state').textContent=data.state;$('summary').textContent=data.reason||(data.profile==='native-benchmark'?'Fixed comparison across five held-out tissue regions':'Human lung TEM ? Grouped development fits ? Outer results sealed');const committed=data.jobs.filter(j=>j.state==='committed').length,active=data.jobs.filter(j=>j.state==='leased'),blocked=data.jobs.filter(j=>j.state==='blocked').length;
 $('stats').replaceChildren(stat(data.reproduction?'Predictions restored':'Fits committed',committed),stat('Workers active',active.length),stat(data.profile==='native-benchmark'?'Regions evaluated':'Searches locked',data.profile==='native-benchmark'?`${Object.keys(groups).filter(g=>(data.methods.length?data.methods:['L','W']).every(m=>data.jobs.some(j=>j.search===g&&j.method===m&&j.state==='committed'))).length} / 5`:`${data.decisions.length} / 5`),stat('Blocked jobs',blocked));$('worker-count').textContent=data.reproduction?'Saved models ? '+data.reproduction:'Built-in backend';const workers=$('workers');workers.replaceChildren();if(!active.length)workers.append(el('div',data.state==='complete'?'All workers finished.':`No active worker. Run is ${data.state}.`,'empty'));for(const job of active){const row=el('div',undefined,'worker'),content=el('div');content.append(el('strong',`${job.method} / ${phaseNames[job.phase]}`),el('small',`Search ${job.search}, held-out ${job.fold}, attempt ${job.attempt}`));row.append(el('span',undefined,'dot'),content,el('span',`${Math.max(0,Math.floor(Date.now()/1000-job.leased_at))}s`,'time'));workers.append(row)}
 $('phases').replaceChildren(...Object.entries(phaseNames).filter(([p])=>data.profile==='native-benchmark'?p==='native':p!=='native').map(([p,name])=>{const jobs=data.jobs.filter(j=>j.phase===p),done=jobs.filter(j=>j.state==='committed').length;const cell=el('div'),label=el('div',undefined,'phase-label');label.append(el('span',name),el('span',jobs.length?`${done} / ${jobs.length}`:'Pending'));const progress=el('progress');progress.max=jobs.length||1;progress.value=done;progress.setAttribute('aria-label',name);cell.append(label,progress);return cell}));
-const events=$('events');events.replaceChildren();for(const d of data.decisions){const n=el('div',undefined,'event');n.append(el('strong',d.search),el('span',d.selected),el('p',d.reason));events.append(n)}for(const e of data.events.slice(0,5)){const detail=JSON.parse(e.detail);const n=el('div',undefined,'event');n.append(el('strong',e.kind.replaceAll('_',' ')),el('p',detail.reason||detail.key));events.append(n)}if(!events.children.length)events.append(el('div','No locked decisions or exceptions yet.','empty'));
+const events=$('events');events.replaceChildren();for(const d of data.decisions){const n=el('div',undefined,'event');n.append(el('strong',d.search),el('span',d.selected),el('p',d.reason));events.append(n)}for(const e of data.events.slice(-5)){const detail=JSON.parse(e.detail);const n=el('div',undefined,'event');n.append(el('strong',e.kind.replaceAll('_',' ')),el('p',detail.reason||detail.key));events.append(n)}if(!events.children.length)events.append(el('div','No locked decisions or exceptions yet.','empty'));
 const key=data.id+data.jobs.map(j=>j.state+j.key).join('|');if(key!==renderKey){renderKey=key;matrix()}}
 async function refreshAgents(){try{const agents=await get('/api/agents'),list=$('agent-list');list.replaceChildren();const labels={leased:'Implementing',submitted:'Awaiting validation',accepted:'Validated',blocked:'Blocked',expired:'Lease expired',ready:'Queued'};for(const agent of agents.slice(0,6)){const row=el('div',undefined,'event');row.append(el('strong',`${agent.run} / ${agent.experiment}`),el('span',labels[agent.state]||agent.state),el('p',agent.question));if(agent.reason)row.append(el('p',agent.reason));const details=[];if(agent.revision)details.push('Revision '+agent.revision.slice(0,10));if(agent.reported_tokens!=null)details.push(agent.reported_tokens.toLocaleString()+' tokens');if(agent.state==='leased'&&agent.started)details.push(Math.floor(Date.now()/1000-agent.started)+'s elapsed');if(details.length)row.append(el('p',details.join(', ')));list.append(row)}if(!agents.length)list.append(el('div','No implementation tasks have been issued.','empty'))}catch{ $('agent-list').textContent='Agent activity is unavailable.' }}
 async function refresh(){refreshAgents();try{const id=$('runs').value;if(!id)return;const data=await get('/api/runs/'+encodeURIComponent(id));if($('runs').value!==id)return;render(data);$('connection').textContent='Updated '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'});$('error').hidden=true}catch(e){$('error').hidden=false;$('error').textContent=e.message;$('connection').textContent='Connection interrupted'}}
 async function init(){try{const runs=await get('/api/runs');runs.sort((a,b)=>a.started-b.started);$('runs').replaceChildren(...runs.map(r=>option(r.id,r.id)));$('search').replaceChildren(...Object.keys(groups).map(g=>option(g,g)));if(!runs.length){$('title').textContent='No active run';$('summary').textContent='The archived comparisons are shown above.';$('connection').textContent='Connected';setTimeout(init,5000);return}const requested=new URLSearchParams(location.search).get('run');$('runs').value=runs.some(r=>r.id===requested)?requested:runs.at(-1).id;$('runs').onchange=()=>{selected=null;renderKey='';$('image-detail').hidden=true;$('image-empty').hidden=false;history.replaceState(null,'','?run='+encodeURIComponent($('runs').value));refresh()};for(const id of ['search','phase','metric'])$(id).onchange=matrix;await refresh();setInterval(refresh,3000);setInterval(async()=>{try{const runs=await get('/api/runs');const chosen=$('runs').value;runs.sort((a,b)=>a.started-b.started);$('runs').replaceChildren(...runs.map(r=>option(r.id,r.id)));$('runs').value=chosen}catch{}},15000)}catch(e){$('error').hidden=false;$('error').textContent=e.message}}
 
+function renderComparisons(data){
+  $('comparisons').hidden=data.profile!=='study';
+  if($('comparisons').hidden)return;
+  const metrics=['dice','precision','recall'];
+  const table=el('table'),head=el('tr');
+  for(const title of ['Sealed','Comparison','Dice','Precision','Recall'])head.append(el('th',title));
+  table.append(head);
+  for(const group of Object.keys(groups)){
+    const folds=Object.keys(groups).filter(f=>f!==group);
+    const jobs=data.jobs.filter(j=>j.search===group&&j.phase==='inner'&&j.state==='committed');
+    const lookup=(m,f)=>jobs.find(j=>j.method===m&&j.fold===f)?.receipt?.fields;
+    for(const [a,b] of [['W','L'],['W+E','W'],['W+E','E']]){
+      if(!folds.every(f=>groups[f].every(k=>lookup(a,f)?.[k]&&lookup(b,f)?.[k])))continue;
+      const row=el('tr'); row.append(el('th',group),el('td',a+' vs '+b));
+      for(const metric of metrics){
+        const effects=folds.map(f=>mean(groups[f].map(k=>{
+          const x=lookup(a,f)[k][metric],y=lookup(b,f)[k][metric];
+          return x==null||y==null?NaN:x-y;
+        })));
+        row.append(el('td',effects.every(Number.isFinite)?changeText(mean(effects)):'Unavailable'));
+      }
+      table.append(row)
+    }
+  }
+  $('paired').replaceChildren(table.rows.length>1?table:el('p','Waiting for four matched regions.'));
+  const results=$('smoothing');results.replaceChildren();
+  for(const c of data.comparisons||[]){
+    const article=el('article',undefined,'panel');
+    article.append(el('h3',c.search+' sealed ? '+c.parent+' parent'));
+    for(const [scale,value] of Object.entries(c.scales)){
+      const m=value.smoothing.mean;
+      const text=x=>x==null?'Unavailable':changeText(x);
+      article.append(el('strong',scale+' nm smoothing'),
+        el('p','Dice '+text(m.dice)+' ? Precision '+text(m.precision)+' ? Recall '+text(m.recall)),
+        el('p','Recovery '+text(m.R)+' ? Faint-site reach '+text(m.F)+' ? Route preference '+text(m.P)),
+        el('p',value.placement?'Placement tested ? '+value.triggering_regions.join(', ')+' triggered the test. Search metrics unchanged.':
+          'Placement test pending evidence ? '+value.triggering_regions.length+' of 4 regions met both conditions.'));
+    }
+    results.append(article)
+  }
+  if(!results.children.length)results.append(el('p','Waiting for calibrated map comparisons.'));
+}
 const mean=xs=>xs.reduce((a,b)=>a+b,0)/xs.length;
 async function journey(){
   try{

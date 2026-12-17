@@ -67,12 +67,18 @@ def read_run(study_id):
         for job in jobs:
             job['sealed'] = job['phase'] == 'outer' and not released
             job['receipt'] = json.loads(job['receipt']) if job['receipt'] and not job['sealed'] else None
+            if job['receipt']:
+                job['receipt'].pop('training_coordinates', None)
             job.pop('token', None)
             if job['sealed']:
                 job['artifact_hash'] = None
         events = [dict(r) for r in db.execute(
             "SELECT seq,at,kind,detail FROM events WHERE kind IN ('job_failure','stale_result') ORDER BY seq")]
-        return {'id': study_id, 'state': study['state'], 'reason': study['reason'],
+        comparisons = []
+        for path in sorted((root/'smoothing').glob('*/*/comparison.json'), key=lambda p: p.stat().st_mtime_ns):
+            result = json.loads(path.read_text())
+            comparisons.append({k: result[k] for k in ('search', 'parent', 'scales', 'wall_seconds')})
+        return {'comparisons': comparisons, 'id': study_id, 'state': study['state'], 'reason': study['reason'],
                 'profile': manifest['profile'], 'reproduction': manifest.get('reproduction'), 'methods': manifest.get('methods', []), 'started': study['started'],
                 'jobs': jobs, 'decisions': decisions, 'released': released, 'events': events}
     finally:

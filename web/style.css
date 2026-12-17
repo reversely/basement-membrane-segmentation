@@ -10,3 +10,4 @@
 #challenge a{color:var(--green)}.guide details{padding:10px 0;border-bottom:1px solid var(--line)}
 .guide summary{cursor:pointer;font-weight:600}.guide>a{display:block;margin-top:14px}
 #history article{margin:16px 0;overflow:auto}#history h3{margin:0}#extraction{padding:15px;background:#def3eb;border-radius:8px}#extraction:empty{display:none}
+#paired{overflow-x:auto}#smoothing article{margin:12px 0}#smoothing p{margin:5px 0 14px}
