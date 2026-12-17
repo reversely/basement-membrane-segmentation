@@ -1,0 +1,6 @@
+docs/NOMAD_Phase_*.md text eol=lf
+docs/reference/nomad_design_checks.py text eol=lf
+docs/reference/nomad_inputs.json text eol=lf
+docs/agent_log.md text eol=lf
+third_party/dinov2/** text eol=lf
+src/nomad_harness/encoder.py text eol=lf

@@ -33,30 +33,19 @@ Open `http://127.0.0.1:8765/?run=native02`. The monitor is read-only. Its proces
 is stopped at wind-down. No native fit, extraction, coding-agent turn or research
 supervisor should remain active.
 
-Fixture replay was verified for current-format fixtures. Do not use fixture
-replay output as proof of native/adaptive replay. `smoke` has old receipts without
-the later integrity fields; rejection is expected.
-
 ## Run inventory
 
 | Local run | State and meaning |
 |---|---|
 | `native02` | Complete, 20 real L/W/E/W+E fits; principal quality checkpoint |
 | `native01` | Complete, 10 real L/W fits; earlier baseline |
-| `monitored04` | Complete, 138 synthetic fits; saved state and interrupted-worker recovery |
-| `monitored03` | Complete, 138 synthetic fits |
-| `monitored02` | Complete, 147 synthetic fits; portable tracked checkpoint |
-| `reviewed01` | Complete historical fixture; confirmation sample issue later corrected |
-| `smoke` | Complete legacy fixture; do not treat its receipts as current |
-| `recovery` | Explicitly stopped disposable fixture; 3 committed, 77 queued |
 | `agentcheck01`–`04` | Blocked coding integration checks; no accepted candidate or scientific fit |
 
 ## What is in Git and what must move separately
 
 Git contains code, environment locks, original phases, handover, tests, fixed
 benchmark reports, fitted head states, receipts and the complete original
-`docs/agent_log.md` conversation. It also contains a portable
-`monitored02` fixture checkpoint with a verified restore script.
+`docs/agent_log.md` conversation.
 
 These paths are **local, not in Git**:
 
@@ -66,7 +55,6 @@ These paths are **local, not in Git**:
 | `.nomad/weights/` | Official encoder weights; copy or fetch from pinned config |
 | `.nomad/features/` | Frozen tokens; copy or regenerate with `prepare-encoder` |
 | `.nomad/native01/`, `.nomad/native02/` | Complete ledgers, score maps, detailed evidence and logs; copy to preserve the exact local runs |
-| `.nomad/monitored04/` | Latest fixture recovery evidence; copy if retaining full local fixture history |
 | `.nomad/agentcheck*/` | Private integration logs/workspaces; preserve for diagnosis, excluding `agent-runtime/` and temporary directories |
 
 Do not archive copied authentication/runtime directories. Zero copied `auth.json`
