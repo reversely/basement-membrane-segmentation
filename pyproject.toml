@@ -16,7 +16,10 @@ encoder = [
 ]
 
 [dependency-groups]
-dev = ["pytest==8.4.2"]
+dev = [
+    "pytest==8.4.2",
+    "pyyaml>=6.0.5",
+]
 
 [tool.uv]
 # The original tensor runtime includes the installed distribution manifests.

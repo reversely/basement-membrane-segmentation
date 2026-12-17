@@ -38,6 +38,13 @@ an installer upgrade, compare the full registered distribution files
 in a clean environment and run both verification targets. A changed
 runtime requires a separate scientific registration for new work.
 
+[Verify 189](https://github.com/reversely/basement-membrane-segmentation/actions/runs/50180187116)
+failed before creating a job. The installer option ended with a colon
+and a space in a plain YAML scalar. Use a block scalar for the command.
+[The workflow test](../../tests/test_workflows.py) now parses the actual
+workflow, checks both operating systems, verifies the installer arguments
+and checks that the hosted job calls the same release gate.
+
 Each system checks out the exact commit separately with its own Git
 index, line endings and dependencies. It verifies the original documents,
 checks Python's symbol tables for unbound global names even in code
