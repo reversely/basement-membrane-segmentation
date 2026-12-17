@@ -3,11 +3,12 @@ import json
 import os
 import sys
 import webbrowser
+import uuid
 from pathlib import Path
 
 from waitress import create_server
 
-from . import images, store, evidence, records, report, worker
+from . import images, store, evidence, records, report, worker, interplane, interplane_api
 from .nomad_data import PROJECT, lung
 from .server import create_app
 
@@ -27,7 +28,11 @@ def verify(root):
 def main():
     parser = argparse.ArgumentParser(prog="nomad microscopy")
     parser.add_argument("action", choices=["import-lung", "desk", "verify", "submit", "status",
-                                            "pause", "resume", "cancel", "replay", "export", "report"])
+                                            "pause", "resume", "cancel", "replay", "export", "report",
+                                            "predict", "audit-prediction", "export-prediction"])
+    parser.add_argument("--study")
+    parser.add_argument("--reference-study",help="Exploratory serial drawing selection on the same frozen sites")
+    parser.add_argument("--extent",type=int,choices=[80,90,100],default=100)
     parser.add_argument("--collection")
     parser.add_argument("--batch")
     parser.add_argument("--offline", action="store_true", help="Deterministic retrieval without VLM calls")
@@ -56,6 +61,22 @@ def main():
         if not args.collection:
             parser.error("Pass --collection with the ID returned by import-lung or verify")
         key = args.collection
+        if args.action=="predict":
+            study = interplane.commission(root,key,args.batch,args.extent,args.reference_study)
+            print(study,flush=True)
+            interplane.run(root,key,study)
+            return
+        if args.action in ("audit-prediction","export-prediction"):
+            if not args.study:
+                parser.error("Pass --study with the ID returned by predict")
+            if args.action=="audit-prediction":
+                print(json.dumps(interplane.verify(root,key,args.study)))
+            else:
+                target = args.output or root/("interplane-"+str(uuid.UUID(args.study))+".zip")
+                with target.open("xb") as out:
+                    interplane_api.archive(root,key,args.study,out)
+                print(target)
+            return
         if args.action=="submit":
             batch = worker.commission(root,key,dict(agent="offline" if args.offline else "qwen3-vl:2b",
                                                     portable=args.portable))

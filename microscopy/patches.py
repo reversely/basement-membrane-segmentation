@@ -50,7 +50,7 @@ def component(mask, previous=None):
     return labels==options[0][1]
 
 
-def sources(root, serial, receipts, z, limit=6):
+def sources(root, serial, receipts, z, limit=6, reference=None):
     failures = Counter()
     if len(serial)<3:
         return [],{"insufficient_depth":1}
@@ -69,6 +69,14 @@ def sources(root, serial, receipts, z, limit=6):
                 (np.array(a["frame"])[:,2]-frame[:,2])*anchor["pitch"]) < 500 for a in accepted):
             failures["overlapping neighbourhood"]+=1
             continue
+        if reference is not None:
+            index,mark = reference
+            point = np.rint(frame[:,2]-shifts[index]).astype(int)
+            rx,ry = np.ceil(600/np.array(anchor["pitch"])).astype(int)
+            x,y = point
+            if x<0 or y<0 or not mark[max(0,y-ry):y+ry+1,max(0,x-rx):x+rx+1].any():
+                failures["no nearby reference"]+=1
+                continue
         faces = []
         for r,mask,shift in zip(serial,masks,shifts):
             local = frame.copy()
@@ -99,6 +107,14 @@ def sources(root, serial, receipts, z, limit=6):
         if metric["flags"].count("measured")<17:
             failures["ambiguous anchor"]+=1
             continue
+        if reference is not None:
+            local = frame.copy()
+            local[:,2] -= shifts[index]
+            x,y = np.meshgrid(grid(500,STEP),grid(300,STEP))
+            contact = sample(mark,local,x,y)&tracked[index]
+            if contact[40:81:2,80:121].any(axis=1).sum()<4:
+                failures["insufficient contact with reference"]+=1
+                continue
         spacing = [z,STEP,STEP]
         field = reconstruct(tracked,spacing).astype("f")
         payload = product(root,field=field,masks=tracked,raw=np.array([r for r,_ in faces]))

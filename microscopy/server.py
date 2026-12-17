@@ -7,6 +7,7 @@ from werkzeug.exceptions import HTTPException
 from . import images, legacy, store
 from .nomad_data import PROJECT
 from .join_api import register_join
+from . import interplane_api
 from .surfaces import surface
 
 
@@ -15,6 +16,7 @@ def create_app(root):
     app.config.update(MAX_CONTENT_LENGTH=256*1024**2, MAX_FORM_PARTS=110)
 
     register_join(app, root)
+    interplane_api.register(app, root)
 
     @app.get("/api/<key>/join/surface/<identifier>")
     def geometry(key, identifier):

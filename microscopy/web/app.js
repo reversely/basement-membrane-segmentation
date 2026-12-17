@@ -3,6 +3,7 @@ import {Viewer, viewport, tileUrl} from './viewer.js'
 import {Workbench, results, button, selection, describe} from './workbench.js'
 import {inspectNative} from './native.js'
 import {profiles} from './profiles.js'
+import {prediction} from './prediction.js'
 
 const params = new URLSearchParams(location.search)
 const client = localStorage.nomadBrowser ||= crypto.randomUUID()
@@ -248,7 +249,9 @@ function updateURL() {
   if (state.batch) q.set('batch',state.batch)
   const mode = current()
   if (mode !== 'collection') q.set('view',mode)
-  if (mode === 'virtual') {
+  if (mode === 'prediction') {
+    for (const prop of ['study','site']) if (state[prop]) q.set(prop,state[prop])
+  } else if (mode === 'virtual') {
     if (state.cut?.trial) q.set('trial',state.cut.trial)
     else if (state.cut?.source) q.set('source',state.cut.source)
     else if (state.cut?.target) q.set('target',state.cut.target)
@@ -325,7 +328,10 @@ function showLibrary(mode) {
   if (mode === 'collection' && job.id) {
     const row = el('div','',body)
     row.className = 'row'
-    el('h2','Morphology',row)
+    if (job.state==='completed' && fields.length) {
+      button(row,'Predict hidden intervals',()=>navigate('prediction')).className='primary'
+    }
+    el('h2','Whole-profile matches',row)
     el('span',targets.length+' intervals · '+sources.length+' patches · '+summaries.length+' searches',row)
     button(row,'Run details',showRun)
     if (job.state==='completed' && targets.length) button(row,'Profile groups',discovery)
@@ -394,9 +400,15 @@ function layout() {
   const mode = current()
   for (const b of $('modes').children) pressed(b,b.id === mode)
   $('object').textContent = state.active || ''
-  $('library').hidden = mode === 'virtual' || !!state.active
+  $('library').hidden = mode === 'virtual' || mode === 'prediction' || !!state.active
+  $('conditional').hidden = mode !== 'prediction'
+  if (mode!=='prediction') $('conditional').replaceChildren()
   $('nativeView').hidden = !state.active
   $('bench').hidden = mode !== 'virtual'
+  if (mode === 'prediction') {
+    cleanup = prediction(context())
+    return
+  }
   if (mode === 'virtual') return bench.open(context())
   if (!state.active) return showLibrary(mode)
   $('tabs').replaceChildren()
@@ -652,7 +664,7 @@ async function refresh() {
 
 async function switchRun(id) {
   job = await api(jobURL(id))
-  Object.assign(state,{batch:job.id,cut:null,interval:null,patch:null,pins:{}})
+  Object.assign(state,{batch:job.id,cut:null,interval:null,patch:null,pins:{},study:null,site:null})
   $('panel').close()
   navigate('collection')
   await refresh()
@@ -676,6 +688,7 @@ async function commission(options={}) {
       if (current()==='collection' || !job.id) {
         job = latest
         state.batch = job.id
+        state.study=state.site=null
         changed()
         layout()
       }
@@ -804,6 +817,7 @@ async function open() {
     const batch = params.get('batch') || state.batch
     if (batch && batch!==state.batch) {
       state.cut=null
+      state.study=state.site=null
       state.pins={}
       state.patch=state.interval=null
     }
@@ -811,7 +825,14 @@ async function open() {
     state.batch = job.id
     progress()
     const mode = params.get('view')
-    if (mode && !['virtual','tem','serial'].includes(mode)) throw Error('Unknown view')
+    if (mode && !['virtual','tem','serial','prediction'].includes(mode)) throw Error('Unknown view')
+    if (mode==='prediction') {
+      if (params.has('study')) {
+        state.study=params.get('study')
+        state.site=params.get('site')
+      }
+      return navigate(mode)
+    }
     if (mode === 'virtual' || params.has('trial') || params.has('source') || params.has('target')) {
       state.environment = 'virtual'
       state.active = null
