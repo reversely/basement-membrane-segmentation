@@ -13,6 +13,30 @@ def matrices():
     return [read(r) for r in PUBLIC.glob('joint-*/registration.json')]
 
 
+def test_every_released_contrast_reconstructs_from_fields_on_both_grids():
+    from nomad_harness.fixed_board import paired
+    from nomad_harness.research_map import research
+    released = list(PUBLIC.glob('five-joint-*/results.json'))
+    if not released:
+        pytest.skip('No completed five-region interaction study')
+    data = research()
+    for path in released:
+        d = read(path.parent/'design.json')
+        v = read(path)['results']
+        rows = {r['arm']:r for r in data['fixed_results'] if r['trial']==d['proposal']}
+        assert set(rows)==set(v['cases'])=={'overlap-'+k for k in d['admitted']}
+        assert v['candidate']=='overlap-'+d['primary']
+        assert len(v['fits'])==len(GROUPS)
+        for arm,case in v['cases'].items():
+            for c in (case,case['original']):
+                effects = {k:paired(v['fields'],c['candidate'],k) for k in c['control']}
+                assert all(x==c['comparisons'][k]['estimate'] for k,x in effects.items())
+                assert (min(x['delta']['dice'] for x in effects.values())>0)==c['prediction_met']
+            assert rows[arm]['primary']==(arm==v['candidate'])
+            assert rows[arm]['supported']==case['prediction_met']==(arm in v['supported'])
+            assert rows[arm]['candidate']==case['comparisons'][case['reference']]['estimate']['candidate']
+
+
 def test_full_and_overlapping_subsets_share_one_reservation_each():
     for p in matrices():
         g = p['matrix']

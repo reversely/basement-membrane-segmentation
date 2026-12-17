@@ -1371,3 +1371,47 @@ Regional Dice against middle · T01 -1.879 pp, T24 -3.153 pp, T32 +1.932 pp, T40
 Adjusted to the training recall target · middle +0.271 pp, final +3.249 pp, uniform +0.014 pp, shuffled -0.136 pp, adjacent -1.331 pp
 
 Block 12 specificity failed.
+
+<a id="transfer-result-joint-t28-0"></a>
+
+## 2026-12-17 · 08:02 UTC | Results · Five regions · Which combinations transfer?
+
+Measured result · [five-joint-t28-0](../threads/five-joint-t28-0.md) · [joint-t28-0](../threads/joint-t28-0.md) · [Source](../experiments/five-joint-t28-0/results.json)
+
+Primary result · overlap-examples-head reached 45.58% Dice. +1.995 pp against archive (+4.58% relative). 4 regions improved. -0.210 pp against the strongest required comparison, overlap-head. 6 of 7 combinations supported. Best supported secondary · overlap-course-depth-examples-head at 48.40% Dice, 53.83% precision and 53.06% recall.
+
+overlap-course-depth-examples-head reached 48.40% Dice. +4.813 pp against archive (+11.04% relative). 4 regions improved. +0.157 pp against the strongest required comparison, overlap-depth-examples-head.
+
+overlap-course-depth-head reached 48.09% Dice. +4.500 pp against archive (+10.33% relative). 4 regions improved. +0.430 pp against the strongest required comparison, overlap-depth-head.
+
+overlap-course-examples-head reached 46.34% Dice. +2.759 pp against archive (+6.33% relative). 5 regions improved. +0.228 pp against the strongest required comparison, overlap-course-head.
+
+overlap-course-head reached 46.12% Dice. +2.532 pp against archive (+5.81% relative). 4 regions improved. +0.326 pp against the strongest required comparison, overlap-head.
+
+overlap-depth-examples-head reached 48.24% Dice. +4.655 pp against archive (+10.68% relative). 4 regions improved. +0.585 pp against the strongest required comparison, overlap-depth-head.
+
+overlap-depth-head reached 47.66% Dice. +4.070 pp against archive (+9.34% relative). 4 regions improved. +1.865 pp against the strongest required comparison, overlap-head.
+
+overlap-course-depth-examples-head against archived overlap · T01 Dice +8.332 pp, recall +14.099 pp, longest omission -301.8 nm, T24 Dice +7.036 pp, recall +8.964 pp, longest omission -185.4 nm, T28 Dice +7.535 pp, recall +7.317 pp, longest omission -1057.6 nm, T32 Dice +5.281 pp, recall -4.586 pp, longest omission -460.2 nm, T40 Dice -4.121 pp, recall -14.212 pp, longest omission -94.0 nm.
+
+overlap-course-depth-examples-head · R +9.461 pp, F +7.911 pp, P -1.863 pp, Q10 -0.619 pp. Original-grid gain +6.512 pp. Change in gain after overlap -1.699 pp.
+
+<a id="transfer-report-joint-t28-0"></a>
+
+## 2026-12-17 · 08:03 UTC | Interpret · Five regions · Which combinations transfer?
+
+Five-region interpretation · [five-joint-t28-0](../threads/five-joint-t28-0.md) · [joint-t28-0](../threads/joint-t28-0.md) · [Source](../cycles/model-investigations/transfers/joint-t28-0/report.json)
+
+The registered overlap-examples-head primary is unsupported. Dice reaches 0.4558 versus 0.4359 (+0.0200), but loses 0.0021 to head alone despite beating depth by 0.0029 and examples by 0.0204. Precision rises from 0.4464 to 0.5016 while recall falls from 0.5074 to 0.4915. Precision improves everywhere, recall only at T24. Dice improves in four regions, reversing at T28 (−0.0126). Missed stretches lengthen at T24 (+137 nm) and T32 (+134 nm).
+
+All six secondary combinations are supported. Dice is 0.4612 for course-head, 0.4634 for course-examples-head, 0.4766 for depth-head, 0.4809 for course-depth-head, 0.4824 for depth-examples-head and 0.4840 for the full combination. Examples lose against head alone but add 0.0023 with course, 0.0059 with depth and 0.0031 with both. Course adds only 0.0016 to depth-examples-head. The full model gains 0.0481 over reference, with precision 0.5383 and recall 0.5306. Depth-examples-head has higher precision (0.5400), course-depth-head higher recall (0.5366).
+
+All depth combinations shorten omissions everywhere and reverse the primary’s T28 loss, yet lose Dice at T40 (−0.0696 to −0.0412), where large precision gains accompany recall losses of 0.1421–0.1713. T32 also loses recall despite better Dice. Course-examples-head gains Dice everywhere, although omissions lengthen at T24 and T32. Course-head also lengthens omissions at T40 and loses Dice there.
+
+Faint reach F consistently improves, especially with depth (+0.0622 to +0.0791 versus +0.0144 to +0.0228 without). Route choice P is weakly positive without depth and for depth-head, then reverses in richer depth combinations (−0.0129 to −0.0186). Q10 also reverses with depth plus examples. Every grid interaction is negative. Original gains shrink by 0.0065–0.0084 without depth and 0.0170–0.0192 with depth, remaining positive. Reused fields make these exploratory comparisons.
+
+Does depth improve faint reach and continuity at matched precision across both grid spacings without sacrificing route choice or T40-like recall?
+
+Preregister paired head versus depth-head comparisons on previously unstudied fields, holding training, examples, course and evaluation fixed. Calibrate thresholds separately on development fields.
+
+Reject a spacing-robust depth benefit if F or omission improvements disappear at either spacing, or prespecified route-choice or recall safeguards fail.

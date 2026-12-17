@@ -1,6 +1,6 @@
 # Five regions, nine marked lung images
 
-**46.78% Dice** for [overlap-penalty](threads/loss-five-nonlinear-head-layout.md), +3.19 pp (+7.32% relative) over archived overlap. Precision changed by +5.94 pp, recall by +1.55 pp. 4 of 5 regions improved.
+**48.40% Dice** for [overlap-course-depth-examples-head](threads/five-joint-t28-0.md), +4.81 pp (+11.04% relative) over archived overlap. Precision changed by +9.19 pp, recall by +2.32 pp. 4 of 5 regions improved.
 
 [Research map](research-map.md) · [Controller journal](cycles/journal.md) · [Original and overlap reference](../../artifacts/reports/overlap01/report.md)
 
@@ -12,8 +12,15 @@ The leading candidate must improve on archived overlap and every registered matc
 
 | Candidate | Dice | vs archive | Relative | Precision | Recall | Regions improved | All controls beaten |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| [overlap-course-depth-examples-head](threads/five-joint-t28-0.md) | 48.40% | +4.81 pp | +11.04% | 53.83% | 53.06% | 4/5 | Yes |
+| [overlap-depth-examples-head](threads/five-joint-t28-0.md) | 48.24% | +4.66 pp | +10.68% | 54.00% | 53.18% | 4/5 | Yes |
+| [overlap-course-depth-head](threads/five-joint-t28-0.md) | 48.09% | +4.50 pp | +10.33% | 53.36% | 53.66% | 4/5 | Yes |
+| [overlap-depth-head](threads/five-joint-t28-0.md) | 47.66% | +4.07 pp | +9.34% | 53.17% | 53.47% | 4/5 | Yes |
 | [Skeleton recall · overlap-penalty](threads/loss-five-nonlinear-head-layout.md) | 46.78% | +3.19 pp | +7.32% | 50.59% | 52.29% | 4/5 | Yes |
+| [overlap-course-examples-head](threads/five-joint-t28-0.md) | 46.34% | +2.76 pp | +6.33% | 50.06% | 50.79% | 5/5 | Yes |
+| [overlap-course-head](threads/five-joint-t28-0.md) | 46.12% | +2.53 pp | +5.81% | 49.96% | 51.29% | 4/5 | Yes |
 | [overlap-tanh](threads/five-nonlinear-head.md) | 45.79% | +2.21 pp | +5.06% | 50.18% | 50.24% | 4/5 | Yes |
+| [overlap-examples-head](threads/five-joint-t28-0.md) | 45.58% | +2.00 pp | +4.58% | 50.16% | 49.15% | 4/5 | No |
 | [overlap-middle](threads/five-encoder-depth.md) | 45.29% | +1.70 pp | +3.90% | 48.80% | 52.49% | 4/5 | Yes |
 | [Weakest quarter · overlap-penalty](threads/loss-five-encoder-depth.md) | 44.69% | +1.11 pp | +2.54% | 47.62% | 53.54% | 3/5 | No |
 | [overlap-course](threads/five-course-weighting.md) | 44.20% | +0.62 pp | +1.42% | 45.01% | 51.36% | 4/5 | Yes |
@@ -25,8 +32,15 @@ Changes below use archived overlap on the same fields. Recovery measures coverag
 
 | Arm | Recovery | Faint reach | Route preference | Ten-slot retrieval | Placement error (nm) |
 | --- | --- | --- | --- | --- | --- |
+| overlap-course-depth-examples-head | +9.46 pp | +7.91 pp | -1.86 pp | -0.62 pp | -4.08 |
+| overlap-depth-examples-head | +9.39 pp | +7.78 pp | -1.29 pp | -3.45 pp | -4.08 |
+| overlap-course-depth-head | +9.63 pp | +7.08 pp | -1.36 pp | +3.35 pp | -3.65 |
+| overlap-depth-head | +9.37 pp | +6.22 pp | +0.67 pp | +11.68 pp | -3.74 |
 | Skeleton recall · overlap-penalty | +5.53 pp | +2.66 pp | +2.66 pp | +14.68 pp | -3.47 |
+| overlap-course-examples-head | +4.96 pp | +2.28 pp | +0.72 pp | +5.38 pp | -3.03 |
+| overlap-course-head | +4.44 pp | +1.44 pp | +1.51 pp | +10.94 pp | -3.58 |
 | overlap-tanh | +3.55 pp | +1.46 pp | +1.44 pp | +16.90 pp | -3.54 |
+| overlap-examples-head | +3.85 pp | +1.81 pp | +1.22 pp | +6.02 pp | -3.58 |
 | overlap-middle | +4.59 pp | +3.23 pp | +1.43 pp | +10.71 pp | -0.34 |
 | Weakest quarter · overlap-penalty | +6.11 pp | +5.66 pp | +0.65 pp | +4.74 pp | -1.78 |
 | overlap-course | +0.13 pp | -0.10 pp | -1.68 pp | +3.49 pp | -0.28 |
@@ -249,3 +263,289 @@ Direct centerline supervision should shorten mean omissions and improve faint re
 Positive omission changes mean longer missed stretches along the drawing. The microscope scale converts lengths to nanometres. These values do not measure membrane thickness.
 
 **Next question** · Compare the existing unit-weight skeleton penalty with a unit-weight penalty applied to an equal number of uniformly sampled foreground pixels per drawing, using existing training masks. Predefine mean omission change as the primary mechanistic endpoint and retain Dice, F, P and Q10 as secondary outcomes.
+
+## overlap-course-depth-examples-head
+
+2026-12-17 08:02:43 UTC · Additional registered candidate · [Protocol](experiments/five-joint-t28-0/protocol.md) · [All scores](experiments/five-joint-t28-0/results.json)
+
+I predict examples-head will retain a positive five-region overlap Dice gain over head and examples and has the best chance of clearing all controls. Its original-grid Dice was 0.410273, with gains of 0.005466 from adding examples last and 0.034682 from adding head last. Its minimum gain is the largest among admitted cells. The examples-head interaction remains positive across all four conditioning contexts (+0.001604 to +0.003204). I expect the incremental gains from course and depth to be less reproducible.
+
+| Control | Control Dice | Dice gain | Relative | Precision change | Recall change | Wins |
+| --- | --- | --- | --- | --- | --- | --- |
+| overlap-archive | 43.59% | +4.81 pp | +11.04% | +9.19 pp | +2.32 pp | 4 |
+| overlap-linear | 43.60% | +4.79 pp | +10.99% | +9.12 pp | +2.35 pp | 4 |
+| overlap-course | 44.20% | +4.19 pp | +9.49% | +8.82 pp | +1.70 pp | 4 |
+| overlap-course-depth-examples | 46.32% | +2.08 pp | +4.48% | +3.47 pp | +0.53 pp | 5 |
+| overlap-course-depth-head | 48.09% | +0.31 pp | +0.65% | +0.47 pp | -0.60 pp | 3 |
+| overlap-course-examples-head | 46.34% | +2.05 pp | +4.43% | +3.77 pp | +2.26 pp | 4 |
+| overlap-depth | 45.29% | +3.11 pp | +6.87% | +5.03 pp | +0.56 pp | 5 |
+| overlap-depth-examples-head | 48.24% | +0.16 pp | +0.33% | -0.17 pp | -0.13 pp | 3 |
+| overlap-examples | 43.54% | +4.85 pp | +11.15% | +8.84 pp | +2.68 pp | 4 |
+| overlap-head | 45.79% | +2.61 pp | +5.69% | +3.64 pp | +2.82 pp | 4 |
+
+| Region | Archive | Candidate | Dice change | Precision change | Recall change |
+| --- | --- | --- | --- | --- | --- |
+| T01 | 31.31% | 39.64% | +8.33 pp | +4.57 pp | +14.10 pp |
+| T24 | 57.92% | 64.96% | +7.04 pp | +4.95 pp | +8.96 pp |
+| T28 | 49.66% | 57.19% | +7.54 pp | +6.52 pp | +7.32 pp |
+| T32 | 33.29% | 38.57% | +5.28 pp | +4.88 pp | -4.59 pp |
+| T40 | 45.75% | 41.63% | -4.12 pp | +25.01 pp | -14.21 pp |
+
+| Field | Region | Archive | Candidate | Dice change | Precision | Recall | Longest omission change (nm) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| T05 | T01 | 19.10% | 29.60% | +10.50 pp | 21.31% | 48.50% | +140.3 |
+| T11 | T01 | 48.27% | 46.92% | -1.35 pp | 38.39% | 60.33% | -137.2 |
+| T17 | T01 | 26.55% | 42.40% | +15.85 pp | 31.74% | 63.83% | -908.4 |
+| T26 | T24 | 57.92% | 64.96% | +7.04 pp | 65.07% | 64.85% | -185.4 |
+| T28 | T28 | 49.66% | 57.19% | +7.54 pp | 74.14% | 46.55% | -1057.6 |
+| T38 | T32 | 30.65% | 36.39% | +5.75 pp | 24.31% | 72.38% | +119.8 |
+| T39 | T32 | 35.93% | 40.75% | +4.81 pp | 31.22% | 58.65% | -1040.2 |
+| T44 | T40 | 47.49% | 56.94% | +9.45 pp | 76.82% | 45.24% | -180.5 |
+| T46 | T40 | 44.01% | 26.32% | -17.69 pp | 66.57% | 16.40% | -7.5 |
+
+Positive omission changes mean longer missed stretches along the drawing. The microscope scale converts lengths to nanometres. These values do not measure membrane thickness.
+
+**Next question** · Does depth improve faint reach and continuity at matched precision across both grid spacings without sacrificing route choice or T40-like recall?
+
+## overlap-course-depth-head
+
+2026-12-17 08:02:43 UTC · Additional registered candidate · [Protocol](experiments/five-joint-t28-0/protocol.md) · [All scores](experiments/five-joint-t28-0/results.json)
+
+I predict examples-head will retain a positive five-region overlap Dice gain over head and examples and has the best chance of clearing all controls. Its original-grid Dice was 0.410273, with gains of 0.005466 from adding examples last and 0.034682 from adding head last. Its minimum gain is the largest among admitted cells. The examples-head interaction remains positive across all four conditioning contexts (+0.001604 to +0.003204). I expect the incremental gains from course and depth to be less reproducible.
+
+| Control | Control Dice | Dice gain | Relative | Precision change | Recall change | Wins |
+| --- | --- | --- | --- | --- | --- | --- |
+| overlap-archive | 43.59% | +4.50 pp | +10.33% | +8.72 pp | +2.92 pp | 4 |
+| overlap-linear | 43.60% | +4.48 pp | +10.28% | +8.65 pp | +2.95 pp | 4 |
+| overlap-course | 44.20% | +3.88 pp | +8.78% | +8.35 pp | +2.30 pp | 4 |
+| overlap-course-depth | 45.69% | +2.39 pp | +5.24% | +4.04 pp | +1.04 pp | 5 |
+| overlap-course-head | 46.12% | +1.97 pp | +4.27% | +3.40 pp | +2.37 pp | 4 |
+| overlap-depth | 45.29% | +2.80 pp | +6.18% | +4.56 pp | +1.16 pp | 5 |
+| overlap-depth-head | 47.66% | +0.43 pp | +0.90% | +0.20 pp | +0.19 pp | 4 |
+| overlap-examples | 43.54% | +4.54 pp | +10.43% | +8.38 pp | +3.28 pp | 4 |
+| overlap-head | 45.79% | +2.30 pp | +5.01% | +3.18 pp | +3.42 pp | 4 |
+
+| Region | Archive | Candidate | Dice change | Precision change | Recall change |
+| --- | --- | --- | --- | --- | --- |
+| T01 | 31.31% | 39.11% | +7.80 pp | +3.52 pp | +15.82 pp |
+| T24 | 57.92% | 63.91% | +5.99 pp | +3.19 pp | +8.65 pp |
+| T28 | 49.66% | 58.49% | +8.84 pp | +5.36 pp | +9.57 pp |
+| T32 | 33.29% | 39.01% | +5.72 pp | +5.25 pp | -3.35 pp |
+| T40 | 45.75% | 39.90% | -5.85 pp | +26.28 pp | -16.12 pp |
+
+| Field | Region | Archive | Candidate | Dice change | Precision | Recall | Longest omission change (nm) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| T05 | T01 | 19.10% | 28.69% | +9.59 pp | 20.17% | 49.71% | +164.1 |
+| T11 | T01 | 48.27% | 46.27% | -2.01 pp | 37.03% | 61.66% | -131.6 |
+| T17 | T01 | 26.55% | 42.37% | +15.82 pp | 31.09% | 66.46% | -916.2 |
+| T26 | T24 | 57.92% | 63.91% | +5.99 pp | 63.30% | 64.54% | -236.9 |
+| T28 | T28 | 49.66% | 58.49% | +8.84 pp | 72.98% | 48.80% | -1085.0 |
+| T38 | T32 | 30.65% | 36.39% | +5.74 pp | 24.06% | 74.65% | +44.8 |
+| T39 | T32 | 35.93% | 41.63% | +5.70 pp | 32.21% | 58.86% | -972.2 |
+| T44 | T40 | 47.49% | 54.85% | +7.36 pp | 77.03% | 42.59% | -139.2 |
+| T46 | T40 | 44.01% | 24.96% | -19.06 pp | 68.91% | 15.24% | -6.2 |
+
+Positive omission changes mean longer missed stretches along the drawing. The microscope scale converts lengths to nanometres. These values do not measure membrane thickness.
+
+**Next question** · Does depth improve faint reach and continuity at matched precision across both grid spacings without sacrificing route choice or T40-like recall?
+
+## overlap-course-examples-head
+
+2026-12-17 08:02:43 UTC · Additional registered candidate · [Protocol](experiments/five-joint-t28-0/protocol.md) · [All scores](experiments/five-joint-t28-0/results.json)
+
+I predict examples-head will retain a positive five-region overlap Dice gain over head and examples and has the best chance of clearing all controls. Its original-grid Dice was 0.410273, with gains of 0.005466 from adding examples last and 0.034682 from adding head last. Its minimum gain is the largest among admitted cells. The examples-head interaction remains positive across all four conditioning contexts (+0.001604 to +0.003204). I expect the incremental gains from course and depth to be less reproducible.
+
+| Control | Control Dice | Dice gain | Relative | Precision change | Recall change | Wins |
+| --- | --- | --- | --- | --- | --- | --- |
+| overlap-archive | 43.59% | +2.76 pp | +6.33% | +5.41 pp | +0.053 pp | 5 |
+| overlap-linear | 43.60% | +2.74 pp | +6.28% | +5.35 pp | +0.085 pp | 5 |
+| overlap-course | 44.20% | +2.14 pp | +4.84% | +5.04 pp | -0.56 pp | 4 |
+| overlap-course-examples | 44.09% | +2.25 pp | +5.10% | +4.56 pp | -0.069 pp | 5 |
+| overlap-course-head | 46.12% | +0.23 pp | +0.49% | +0.098 pp | -0.50 pp | 4 |
+| overlap-depth | 45.29% | +1.06 pp | +2.34% | +1.25 pp | -1.70 pp | 3 |
+| overlap-examples | 43.54% | +2.80 pp | +6.43% | +5.07 pp | +0.42 pp | 5 |
+| overlap-examples-head | 45.58% | +0.76 pp | +1.68% | -0.10 pp | +1.64 pp | 4 |
+| overlap-head | 45.79% | +0.55 pp | +1.21% | -0.13 pp | +0.56 pp | 3 |
+
+| Region | Archive | Candidate | Dice change | Precision change | Recall change |
+| --- | --- | --- | --- | --- | --- |
+| T01 | 31.31% | 34.45% | +3.14 pp | +5.03 pp | -2.51 pp |
+| T24 | 57.92% | 63.93% | +6.01 pp | +2.08 pp | +9.89 pp |
+| T28 | 49.66% | 49.95% | +0.29 pp | +6.75 pp | -1.63 pp |
+| T32 | 33.29% | 35.74% | +2.45 pp | +2.53 pp | -2.12 pp |
+| T40 | 45.75% | 47.65% | +1.90 pp | +10.68 pp | -3.37 pp |
+
+| Field | Region | Archive | Candidate | Dice change | Precision | Recall | Longest omission change (nm) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| T05 | T01 | 19.10% | 23.11% | +4.01 pp | 17.67% | 33.42% | -19.7 |
+| T11 | T01 | 48.27% | 50.09% | +1.81 pp | 42.18% | 61.64% | +54.3 |
+| T17 | T01 | 26.55% | 30.14% | +3.58 pp | 32.96% | 27.76% | -375.3 |
+| T26 | T24 | 57.92% | 63.93% | +6.01 pp | 62.19% | 65.78% | +102.2 |
+| T28 | T28 | 49.66% | 49.95% | +0.29 pp | 74.37% | 37.60% | -63.9 |
+| T38 | T32 | 30.65% | 33.00% | +2.36 pp | 20.59% | 83.08% | +165.6 |
+| T39 | T32 | 35.93% | 38.48% | +2.55 pp | 30.24% | 52.89% | -71.4 |
+| T44 | T40 | 47.49% | 51.02% | +3.53 pp | 53.73% | 48.56% | -9.3 |
+| T46 | T40 | 44.01% | 44.29% | +0.28 pp | 61.00% | 34.77% | -142.2 |
+
+Positive omission changes mean longer missed stretches along the drawing. The microscope scale converts lengths to nanometres. These values do not measure membrane thickness.
+
+**Next question** · Does depth improve faint reach and continuity at matched precision across both grid spacings without sacrificing route choice or T40-like recall?
+
+## overlap-course-head
+
+2026-12-17 08:02:43 UTC · Additional registered candidate · [Protocol](experiments/five-joint-t28-0/protocol.md) · [All scores](experiments/five-joint-t28-0/results.json)
+
+I predict examples-head will retain a positive five-region overlap Dice gain over head and examples and has the best chance of clearing all controls. Its original-grid Dice was 0.410273, with gains of 0.005466 from adding examples last and 0.034682 from adding head last. Its minimum gain is the largest among admitted cells. The examples-head interaction remains positive across all four conditioning contexts (+0.001604 to +0.003204). I expect the incremental gains from course and depth to be less reproducible.
+
+| Control | Control Dice | Dice gain | Relative | Precision change | Recall change | Wins |
+| --- | --- | --- | --- | --- | --- | --- |
+| overlap-archive | 43.59% | +2.53 pp | +5.81% | +5.32 pp | +0.55 pp | 4 |
+| overlap-linear | 43.60% | +2.51 pp | +5.76% | +5.25 pp | +0.58 pp | 4 |
+| overlap-course | 44.20% | +1.91 pp | +4.33% | +4.95 pp | -0.068 pp | 4 |
+| overlap-depth | 45.29% | +0.83 pp | +1.84% | +1.16 pp | -1.21 pp | 3 |
+| overlap-examples | 43.54% | +2.57 pp | +5.91% | +4.97 pp | +0.92 pp | 4 |
+| overlap-head | 45.79% | +0.33 pp | +0.71% | -0.23 pp | +1.05 pp | 3 |
+
+| Region | Archive | Candidate | Dice change | Precision change | Recall change |
+| --- | --- | --- | --- | --- | --- |
+| T01 | 31.31% | 34.43% | +3.12 pp | +4.56 pp | -0.36 pp |
+| T24 | 57.92% | 63.55% | +5.63 pp | -0.58 pp | +12.27 pp |
+| T28 | 49.66% | 51.68% | +2.02 pp | +7.52 pp | +0.15 pp |
+| T32 | 33.29% | 35.64% | +2.35 pp | +2.70 pp | -2.30 pp |
+| T40 | 45.75% | 45.29% | -0.47 pp | +12.38 pp | -7.01 pp |
+
+| Field | Region | Archive | Candidate | Dice change | Precision | Recall | Longest omission change (nm) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| T05 | T01 | 19.10% | 23.32% | +4.21 pp | 16.53% | 39.54% | -139.3 |
+| T11 | T01 | 48.27% | 49.96% | +1.69 pp | 41.70% | 62.32% | +55.5 |
+| T17 | T01 | 26.55% | 30.02% | +3.47 pp | 33.18% | 27.42% | -342.7 |
+| T26 | T24 | 57.92% | 63.55% | +5.63 pp | 59.53% | 68.16% | +84.1 |
+| T28 | T28 | 49.66% | 51.68% | +2.02 pp | 75.14% | 39.38% | -251.8 |
+| T38 | T32 | 30.65% | 33.15% | +2.50 pp | 20.59% | 84.97% | +65.5 |
+| T39 | T32 | 35.93% | 38.13% | +2.20 pp | 30.58% | 50.62% | +68.5 |
+| T44 | T40 | 47.49% | 48.34% | +0.85 pp | 52.28% | 44.95% | +94.3 |
+| T46 | T40 | 44.01% | 42.23% | -1.78 pp | 65.86% | 31.08% | +89.9 |
+
+Positive omission changes mean longer missed stretches along the drawing. The microscope scale converts lengths to nanometres. These values do not measure membrane thickness.
+
+**Next question** · Does depth improve faint reach and continuity at matched precision across both grid spacings without sacrificing route choice or T40-like recall?
+
+## overlap-depth-examples-head
+
+2026-12-17 08:02:43 UTC · Additional registered candidate · [Protocol](experiments/five-joint-t28-0/protocol.md) · [All scores](experiments/five-joint-t28-0/results.json)
+
+I predict examples-head will retain a positive five-region overlap Dice gain over head and examples and has the best chance of clearing all controls. Its original-grid Dice was 0.410273, with gains of 0.005466 from adding examples last and 0.034682 from adding head last. Its minimum gain is the largest among admitted cells. The examples-head interaction remains positive across all four conditioning contexts (+0.001604 to +0.003204). I expect the incremental gains from course and depth to be less reproducible.
+
+| Control | Control Dice | Dice gain | Relative | Precision change | Recall change | Wins |
+| --- | --- | --- | --- | --- | --- | --- |
+| overlap-archive | 43.59% | +4.66 pp | +10.68% | +9.36 pp | +2.44 pp | 4 |
+| overlap-linear | 43.60% | +4.64 pp | +10.63% | +9.30 pp | +2.47 pp | 4 |
+| overlap-course | 44.20% | +4.04 pp | +9.13% | +8.99 pp | +1.83 pp | 4 |
+| overlap-depth | 45.29% | +2.95 pp | +6.52% | +5.20 pp | +0.69 pp | 5 |
+| overlap-depth-examples | 45.88% | +2.36 pp | +5.14% | +3.80 pp | +1.09 pp | 5 |
+| overlap-depth-head | 47.66% | +0.59 pp | +1.23% | +0.84 pp | -0.29 pp | 4 |
+| overlap-examples | 43.54% | +4.70 pp | +10.79% | +9.02 pp | +2.81 pp | 4 |
+| overlap-examples-head | 45.58% | +2.66 pp | +5.84% | +3.85 pp | +4.03 pp | 4 |
+| overlap-head | 45.79% | +2.45 pp | +5.35% | +3.82 pp | +2.95 pp | 4 |
+
+| Region | Archive | Candidate | Dice change | Precision change | Recall change |
+| --- | --- | --- | --- | --- | --- |
+| T01 | 31.31% | 39.21% | +7.90 pp | +4.01 pp | +14.12 pp |
+| T24 | 57.92% | 65.58% | +7.66 pp | +4.34 pp | +10.86 pp |
+| T28 | 49.66% | 58.23% | +8.57 pp | +6.64 pp | +8.66 pp |
+| T32 | 33.29% | 37.97% | +4.68 pp | +4.55 pp | -5.78 pp |
+| T40 | 45.75% | 40.21% | -5.54 pp | +27.28 pp | -15.65 pp |
+
+| Field | Region | Archive | Candidate | Dice change | Precision | Recall | Longest omission change (nm) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| T05 | T01 | 19.10% | 29.56% | +10.45 pp | 21.41% | 47.71% | +160.0 |
+| T11 | T01 | 48.27% | 46.46% | -1.81 pp | 37.48% | 61.12% | -121.0 |
+| T17 | T01 | 26.55% | 41.62% | +15.07 pp | 30.87% | 63.89% | -902.9 |
+| T26 | T24 | 57.92% | 65.58% | +7.66 pp | 64.45% | 66.74% | -261.1 |
+| T28 | T28 | 49.66% | 58.23% | +8.57 pp | 74.26% | 47.89% | -1100.9 |
+| T38 | T32 | 30.65% | 35.86% | +5.21 pp | 23.89% | 71.84% | +57.6 |
+| T39 | T32 | 35.93% | 40.08% | +4.15 pp | 30.97% | 56.81% | -884.2 |
+| T44 | T40 | 47.49% | 56.59% | +9.10 pp | 78.05% | 44.38% | -164.5 |
+| T46 | T40 | 44.01% | 23.84% | -20.17 pp | 69.88% | 14.37% | -6.0 |
+
+Positive omission changes mean longer missed stretches along the drawing. The microscope scale converts lengths to nanometres. These values do not measure membrane thickness.
+
+**Next question** · Does depth improve faint reach and continuity at matched precision across both grid spacings without sacrificing route choice or T40-like recall?
+
+## overlap-depth-head
+
+2026-12-17 08:02:43 UTC · Additional registered candidate · [Protocol](experiments/five-joint-t28-0/protocol.md) · [All scores](experiments/five-joint-t28-0/results.json)
+
+I predict examples-head will retain a positive five-region overlap Dice gain over head and examples and has the best chance of clearing all controls. Its original-grid Dice was 0.410273, with gains of 0.005466 from adding examples last and 0.034682 from adding head last. Its minimum gain is the largest among admitted cells. The examples-head interaction remains positive across all four conditioning contexts (+0.001604 to +0.003204). I expect the incremental gains from course and depth to be less reproducible.
+
+| Control | Control Dice | Dice gain | Relative | Precision change | Recall change | Wins |
+| --- | --- | --- | --- | --- | --- | --- |
+| overlap-archive | 43.59% | +4.07 pp | +9.34% | +8.52 pp | +2.73 pp | 4 |
+| overlap-linear | 43.60% | +4.05 pp | +9.29% | +8.46 pp | +2.76 pp | 4 |
+| overlap-course | 44.20% | +3.45 pp | +7.81% | +8.15 pp | +2.11 pp | 4 |
+| overlap-depth | 45.29% | +2.37 pp | +5.23% | +4.36 pp | +0.98 pp | 5 |
+| overlap-examples | 43.54% | +4.11 pp | +9.44% | +8.18 pp | +3.10 pp | 4 |
+| overlap-head | 45.79% | +1.86 pp | +4.07% | +2.98 pp | +3.24 pp | 4 |
+
+| Region | Archive | Candidate | Dice change | Precision change | Recall change |
+| --- | --- | --- | --- | --- | --- |
+| T01 | 31.31% | 38.86% | +7.55 pp | +3.31 pp | +15.29 pp |
+| T24 | 57.92% | 64.29% | +6.37 pp | +2.03 pp | +10.70 pp |
+| T28 | 49.66% | 58.17% | +8.51 pp | +5.91 pp | +8.88 pp |
+| T32 | 33.29% | 38.17% | +4.88 pp | +4.55 pp | -4.08 pp |
+| T40 | 45.75% | 38.79% | -6.96 pp | +26.83 pp | -17.13 pp |
+
+| Field | Region | Archive | Candidate | Dice change | Precision | Recall | Longest omission change (nm) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| T05 | T01 | 19.10% | 28.92% | +9.81 pp | 20.59% | 48.53% | +232.6 |
+| T11 | T01 | 48.27% | 46.21% | -2.07 pp | 36.71% | 62.33% | -131.3 |
+| T17 | T01 | 26.55% | 41.45% | +14.90 pp | 30.35% | 65.34% | -907.3 |
+| T26 | T24 | 57.92% | 64.29% | +6.37 pp | 62.14% | 66.59% | -263.8 |
+| T28 | T28 | 49.66% | 58.17% | +8.51 pp | 73.53% | 48.12% | -1030.8 |
+| T38 | T32 | 30.65% | 35.73% | +5.08 pp | 23.51% | 74.37% | +45.9 |
+| T39 | T32 | 35.93% | 40.61% | +4.68 pp | 31.34% | 57.67% | -961.5 |
+| T44 | T40 | 47.49% | 54.33% | +6.84 pp | 77.44% | 41.84% | -122.5 |
+| T46 | T40 | 44.01% | 23.26% | -20.75 pp | 69.58% | 13.97% | +50.0 |
+
+Positive omission changes mean longer missed stretches along the drawing. The microscope scale converts lengths to nanometres. These values do not measure membrane thickness.
+
+**Next question** · Does depth improve faint reach and continuity at matched precision across both grid spacings without sacrificing route choice or T40-like recall?
+
+## overlap-examples-head
+
+2026-12-17 08:02:43 UTC · Primary candidate · [Protocol](experiments/five-joint-t28-0/protocol.md) · [All scores](experiments/five-joint-t28-0/results.json)
+
+I predict examples-head will retain a positive five-region overlap Dice gain over head and examples and has the best chance of clearing all controls. Its original-grid Dice was 0.410273, with gains of 0.005466 from adding examples last and 0.034682 from adding head last. Its minimum gain is the largest among admitted cells. The examples-head interaction remains positive across all four conditioning contexts (+0.001604 to +0.003204). I expect the incremental gains from course and depth to be less reproducible.
+
+| Control | Control Dice | Dice gain | Relative | Precision change | Recall change | Wins |
+| --- | --- | --- | --- | --- | --- | --- |
+| overlap-archive | 43.59% | +2.00 pp | +4.58% | +5.52 pp | -1.59 pp | 4 |
+| overlap-linear | 43.60% | +1.98 pp | +4.53% | +5.45 pp | -1.56 pp | 4 |
+| overlap-course | 44.20% | +1.38 pp | +3.12% | +5.15 pp | -2.21 pp | 4 |
+| overlap-depth | 45.29% | +0.29 pp | +0.65% | +1.36 pp | -3.34 pp | 2 |
+| overlap-examples | 43.54% | +2.04 pp | +4.68% | +5.17 pp | -1.22 pp | 4 |
+| overlap-head | 45.79% | -0.21 pp | -0.46% | -0.027 pp | -1.08 pp | 2 |
+
+| Region | Archive | Candidate | Dice change | Precision change | Recall change |
+| --- | --- | --- | --- | --- | --- |
+| T01 | 31.31% | 34.49% | +3.18 pp | +5.52 pp | -2.81 pp |
+| T24 | 57.92% | 63.62% | +5.70 pp | +3.35 pp | +7.89 pp |
+| T28 | 49.66% | 48.40% | -1.26 pp | +6.98 pp | -3.42 pp |
+| T32 | 33.29% | 34.22% | +0.93 pp | +1.84 pp | -6.31 pp |
+| T40 | 45.75% | 47.19% | +1.44 pp | +9.89 pp | -3.29 pp |
+
+| Field | Region | Archive | Candidate | Dice change | Precision | Recall | Longest omission change (nm) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| T05 | T01 | 19.10% | 23.30% | +4.19 pp | 17.81% | 33.68% | +35.3 |
+| T11 | T01 | 48.27% | 49.96% | +1.69 pp | 42.19% | 61.24% | +70.6 |
+| T17 | T01 | 26.55% | 30.20% | +3.65 pp | 34.29% | 26.98% | -373.5 |
+| T26 | T24 | 57.92% | 63.62% | +5.70 pp | 63.46% | 63.78% | +137.4 |
+| T28 | T28 | 49.66% | 48.40% | -1.26 pp | 74.60% | 35.81% | -49.5 |
+| T38 | T32 | 30.65% | 32.27% | +1.63 pp | 20.20% | 80.24% | +115.2 |
+| T39 | T32 | 35.93% | 36.16% | +0.23 pp | 29.25% | 47.35% | +153.0 |
+| T44 | T40 | 47.49% | 51.08% | +3.59 pp | 52.38% | 49.85% | -53.9 |
+| T46 | T40 | 44.01% | 43.29% | -0.72 pp | 60.77% | 33.62% | -29.4 |
+
+Positive omission changes mean longer missed stretches along the drawing. The microscope scale converts lengths to nanometres. These values do not measure membrane thickness.
+
+**Next question** · Does depth improve faint reach and continuity at matched precision across both grid spacings without sacrificing route choice or T40-like recall?

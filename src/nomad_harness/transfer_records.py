@@ -65,6 +65,10 @@ def attach(root,program,topics,by_area,append):
         packet = findings(s,r)
         t['outcome'] = release
         details = []
+        supported = [arm for arm,v in packet['cases'].items() if v['supported']]
+        if (set(supported)!=set(r['supported']) or len(supported)!=len(r['supported'])
+                or (r['candidate'] in supported)!=r['prediction_met']):
+            raise ValueError('Joint decisions differ from the registered comparisons')
         for arm,case in sorted(r['cases'].items(),key=lambda kv:(kv[0]==r['candidate'],kv[0])):
             for grid,v in [('Original',case['original']),('Overlap',case)]:
                 for other in sorted(v['control'],key=lambda k:(k==v['reference'],k)):
@@ -72,11 +76,26 @@ def attach(root,program,topics,by_area,append):
                     t['effects'].append(dict(name=v['candidate']+' vs '+other,scope='Fixed · Five regions · '+grid,
                         run=child,trial=child,evidence='results.json',diagnostic=contrast['metrics'],**contrast['estimate']))
             x = case['comparisons'][case['reference']]['estimate']
+            effects = packet['cases'][arm]
+            closest = min(effects['gains'],key=lambda k:(effects['gains'][k],k))
             details.append(f"{arm} reached {x['candidate']['dice']:.2%} Dice. "
                            f"{points(x['delta']['dice'])} against archive ({x['relative']:+.2%} relative). "
-                           f"{x['wins']} regions improved. "
-                           +('All controls beaten.' if case['prediction_met'] else 'At least one control tied or won.'))
+                           f"{x['wins']} regions improved. {points(effects['gains'][closest])} against "
+                           f"the strongest required comparison, {closest}.")
         t['decision'] = f"Primary result · {details[-1]} {len(r['supported'])} of {len(eligible)} combinations supported."
+        if supported:
+            top = min(supported,key=lambda a:(-packet['cases'][a]['scores']['dice'],a))
+            result = packet['cases'][top]
+            scores = result['scores']
+            if top!=r['candidate']:
+                t['decision'] += (f" Best supported secondary · {top} at {scores['dice']:.2%} Dice, "
+                                  f"{scores['precision']:.2%} precision and {scores['recall']:.2%} recall.")
+            details.insert(-1,top+' against archived overlap · '+', '.join(
+                f"{g} Dice {points(v['dice'])}, recall {points(v['recall'])}, "
+                f"longest omission {result['omission_change_nm'][g]:+.1f} nm" for g,v in result['regions'].items())+'.')
+            details.insert(-1,top+' · '+', '.join(f"{k} {points(result['diagnostics'][k])}"
+                for k in ('R','F','P','Q10'))+'. Original-grid gain '+points(result['original_gain'])+
+                '. Change in gain after overlap '+points(result['grid_interaction'])+'.')
         t['status'] = 'Supported' if r['prediction_met'] else 'Mixed' if r['supported'] or r['mask_gain'] else 'Discard'
         append(release['completed'],'Measured result','Results · '+title,[child,parent],[child],
                [t['decision'],*details[:-1]],'transfer-result-'+parent,folder/'results.json')

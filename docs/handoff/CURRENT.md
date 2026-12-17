@@ -2,7 +2,23 @@
 
 17 December 2026, Toronto
 
-**[Five-region score table](../progress/five-region.md)** · The
+**[Five-region score table](../progress/five-region.md)** · The best
+[four-way combination](../progress/threads/five-joint-t28-0.md) reached
+**48.40% Dice**, 53.83% precision and 53.06% recall. It gained 4.813 points
+(11.04% relative) over archived overlap. The full model uses course weights,
+middle-block features, difficult unmarked examples and the tanh classifier.
+It beat its closest three-way subset by 0.157 points. The registered primary
+combined difficult examples with tanh and lost 0.210 points to tanh alone.
+Six secondary combinations beat every required control.
+
+Relative to archive, the full model shortened the mean longest omission
+in every region, raised faint reach by 7.91 points and lost 1.86 points
+of route preference and 0.62 of ten-slot retrieval. T40 lost 4.12 Dice
+points and 14.21 recall points. The [investigator](../progress/cycles/model-investigations/transfers/joint-t28-0/report.json)
+requested a matched-precision test on previously unstudied fields.
+The same nine images cannot provide that independent test.
+
+The separate
 [centerline penalty](../progress/threads/loss-five-nonlinear-head-layout.md)
 reached **46.78% Dice**, 50.59% precision and 52.29% recall. It gained
 3.191 Dice points over the archive (7.32% relative) and 0.986 over
@@ -46,7 +62,10 @@ band. The [encoder investigator](../progress/cycles/model-investigations/refinem
 identified T44 and requested [contrast-weighted fusion](../progress/threads/fusion-encoder-depth.md).
 The controller registered 32 new classifier fits for the fusion arms.
 Both methods use the original fields and [two-draw rule](../progress/cycles/model-investigations/refinements.md).
-They have no measured effects yet. The example-selection proposal requires
+On draw one, block 6 and 12 fusion reached 40.35% Dice (+0.627 points
+over block 6) but fell below uniform mixing (40.41%), shuffled gating
+(40.62%) and blocks 6 and 9 together (41.39%). Its mechanism failed.
+The example-selection proposal requires
 independent adjudications of unmarked training locations and is deferred.
 
 Three positive fixed studies had recurring losses. The controller assigned
@@ -130,7 +149,7 @@ were verified against the original receipts. The eleven new cells used
 the full combination reached 41.43% Dice, up 0.947 points over the
 strongest single. Seven combinations improved on every immediate subset
 and the strongest single. The [five-region study](../progress/threads/five-joint-t28-0.md)
-reserves 55 fits, with examples plus classifier as its registered primary.
+completed 55 fits, 99 paired-grid predictions and 126 field evaluations.
 The investigator flagged dependence on T40. These are different cohorts
 and grids, so compare their effects within each design.
 

@@ -7,14 +7,19 @@ checks ask which stretches were missed and whether review positions are useful.
 
 **[Five-region results](docs/progress/five-region.md)** · Overlapping encoder tiles
 raised equal-region Dice from **41.04% to 43.59%** on the nine original images.
-A nonlinear classifier reached **45.79%**. Adding a [training penalty for missed
-centerlines](docs/progress/threads/loss-five-nonlinear-head-layout.md)
-raised Dice to **46.78%**, a gain of 3.19 percentage points over archived
-overlap and 0.99 over the unchanged classifier. Precision reached 50.59%
-and recall reached 52.29%. Four regions improved. T40 lost 0.72 Dice points
-and ten-slot retrieval fell 2.22 points overall against the classifier.
-This is an exploratory comparison on previously studied tissue. An external
-ranking and the adaptive procedure's final score are both unknown.
+The best [registered combination](docs/progress/threads/five-joint-t28-0.md)
+reached **48.40% Dice**, **53.83% precision** and **53.06% recall**. It uses
+block 6 of the frozen encoder, a nonlinear classifier, positive weights
+along the drawing and extra weight on difficult unmarked examples.
+It gained 4.81 Dice points (11.04% relative) over archived overlap.
+Four regions improved. T40 lost 4.12 points as recall fell 14.21 points.
+
+The prespecified primary, difficult examples plus the nonlinear classifier,
+lost 0.21 points to the classifier alone. Six secondary combinations passed
+every registered comparison. The [46.78% centerline result](docs/progress/threads/loss-five-nonlinear-head-layout.md)
+is a separate experiment. The four-way model does not use that penalty.
+All these scores are exploratory. An external ranking and the adaptive
+procedure's final score are both unknown.
 
 Start with the [research map](docs/progress/research-map.md) to follow a
 question, inspect the [field results](artifacts/reports/overlap01/report.md)

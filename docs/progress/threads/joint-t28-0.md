@@ -90,6 +90,18 @@ The primary course-depth-examples-head achieved the highest Dice (0.414277), bea
 
 7 candidates. The primary is examples-head. 55 fits are required after all single-factor results are released.
 
+### Results · Five regions · Which combinations transfer?
+
+2026-12-17 · 08:02 UTC · Measured result · [Full entry](../cycles/journal.md#transfer-result-joint-t28-0)
+
+Primary result · overlap-examples-head reached 45.58% Dice. +1.995 pp against archive (+4.58% relative). 4 regions improved. -0.210 pp against the strongest required comparison, overlap-head. 6 of 7 combinations supported. Best supported secondary · overlap-course-depth-examples-head at 48.40% Dice, 53.83% precision and 53.06% recall.
+
+### Interpret · Five regions · Which combinations transfer?
+
+2026-12-17 · 08:03 UTC · Five-region interpretation · [Full entry](../cycles/journal.md#transfer-report-joint-t28-0)
+
+The registered overlap-examples-head primary is unsupported. Dice reaches 0.4558 versus 0.4359 (+0.0200), but loses 0.0021 to head alone despite beating depth by 0.0029 and examples by 0.0204. Precision rises from 0.4464 to 0.5016 while recall falls from 0.5074 to 0.4915. Precision improves everywhere, recall only at T24. Dice improves in four regions, reversing at T28 (−0.0126). Missed stretches lengthen at T24 (+137 nm) and T32 (+134 nm).
+
 ## Related questions
 
 - [Controlled combinations](interactions.md)

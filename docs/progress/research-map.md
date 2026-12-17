@@ -4,7 +4,7 @@ The common question is how well a predicted lung basal lamina mask follows the s
 
 **41.04% → 43.59% Dice** (+2.55 pp, +6.20% relative) in the [five-region overlap comparison](../../artifacts/reports/overlap01/report.md). These fields already informed the design. The adaptive procedure has no released score.
 
-**46.78% Dice** for [overlap-penalty](threads/loss-five-nonlinear-head-layout.md), +3.19 pp (+7.32% relative) over archived overlap. Precision changed by +5.94 pp, recall by +1.55 pp. 4 of 5 regions improved. [Five-region comparison table](five-region.md)
+**48.40% Dice** for [overlap-course-depth-examples-head](threads/five-joint-t28-0.md), +4.81 pp (+11.04% relative) over archived overlap. Precision changed by +9.19 pp, recall by +2.32 pp. 4 of 5 regions improved. [Five-region comparison table](five-region.md)
 
 [All area diagrams](maps/README.md) · [Controller journal](cycles/journal.md) · [Open the map](http://127.0.0.1:8765/research) · [Chronological journal](research-journal.md) · [Experiment proposals](literature/agenda.md) · [Papers by area](literature/papers.md) · [Research API](../RESEARCH_API.md)
 
@@ -164,7 +164,7 @@ Can a result lead to a distinct, controlled investigation without manual dispatc
 | [Submitted code to measured results](threads/workers.md) | Verified | Eight isolated fits and twelve fresh predictions reproduced every score and threshold. This verifies built-in execution. The external coding adapter remains unproven. |
 | [Benchmark and training draws](threads/reproduction.md) | Verified | The four-method benchmark and its Windows reconstruction are recorded. The adaptive evaluation is still sealed. |
 | [Which changes work together? · T28 excluded](threads/joint-t28-0.md) | Supported | The full combination changed Dice by +0.947 pp against head. 7 combinations beat the strongest single and every immediate subset. |
-| [Five regions · Which combinations transfer?](threads/five-joint-t28-0.md) | Registered | 7 candidates. The primary is examples-head. 55 fits are required after all single-factor results are released. |
+| [Five regions · Which combinations transfer?](threads/five-joint-t28-0.md) | Mixed | Primary result · overlap-examples-head reached 45.58% Dice. +1.995 pp against archive (+4.58% relative). 4 regions improved. -0.210 pp against the strongest required comparison, overlap-head. 6 of 7 combinations supported. Best supported secondary · overlap-course-depth-examples-head at 48.40% Dice, 53.83% precision and 53.06% recall. |
 
 ## What runs today
 

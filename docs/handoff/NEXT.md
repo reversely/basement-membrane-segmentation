@@ -26,9 +26,11 @@ the center-weighting branch under the same hypothesis. The intensity
 alignment test closed after a loss. Track the [five-region queue](../progress/five-region.md)
 and [interaction matrix](../progress/experiments/joint-t28-0/README.md).
 Follow the [transfer contract](../progress/cycles/model-investigations/transfer.md)
-for seven jointly eligible changes. Registration and dispatch completed.
-The first common joint result remains pending. Retain the independent
-mechanism tests and the interaction with grid spacing.
+for seven jointly eligible changes. The [interpretation](../progress/cycles/model-investigations/transfers/joint-t28-0/report.json)
+requires unseen fields for an independent matched-precision test. Track
+that dependency. Keep new exploratory combinations on the present nine
+fields separate from that test. Condition each extension on the actual
+signed gain, complete immediate-subset controls and the grid interaction.
 The [context](../progress/literature/context/README.md) map distinguishes a
 moving score discontinuity from a wrong turn. The [robustness](../progress/literature/robustness/README.md)
 map distinguishes input alignment from a downstream feature. The
