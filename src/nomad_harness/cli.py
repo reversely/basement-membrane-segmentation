@@ -119,6 +119,9 @@ def main():
     observe = sub.add_parser("diagnose",help="Register or measure a reviewed question on saved maps")
     observe.add_argument("--id",required=True)
     observe.add_argument("action", choices=("register","execute","replay"))
+    trial = sub.add_parser("trial",help="Run a registered exploratory comparison through all matched stages")
+    trial.add_argument("--id", required=True)
+    trial.add_argument("action",choices=("register","execute","replay"))
     brief = sub.add_parser("research-brief", help="Prepare a bounded area review for a literature worker")
     brief.add_argument("--thread",required=True)
     brief.add_argument("--round",required=True)
@@ -237,6 +240,14 @@ def main():
     if args.command == "diagnose":
         from .diagnose import execute
         return execute(args.id,args.action)
+    if args.command == "trial":
+        from .trial_control import PUBLIC,read,slug
+        operator = read(PUBLIC/slug(args.id)/'design.json')['operator']
+        if operator=='contributors':
+            from .edge_trial import run as controlled
+        else:
+            raise ValueError('Unsupported trial operator')
+        return controlled(args.id,args.action)
     if args.id and not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", args.id):
         parser.error("ID must contain only letters, digits, _ or -")
     if args.command == "investigate":

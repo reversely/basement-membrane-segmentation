@@ -1,0 +1,157 @@
+{
+  "design": {
+    "area": "context",
+    "proposal": "unblended-core-errors",
+    "predecessor": "moving-seam",
+    "operator": "contributors",
+    "study": "inner01",
+    "search": "T28",
+    "parent": "W+E",
+    "seed_offset": 0,
+    "arms": [
+      "center",
+      "edge"
+    ],
+    "conditional": [
+      "central",
+      "reversed"
+    ],
+    "limits": {
+      "max_fits": 0,
+      "max_attempts": 2,
+      "max_cpu_hours": 2,
+      "max_seconds": 3600,
+      "max_gb": 6
+    }
+  },
+  "review": {
+    "proposal": "c5e5a0002eabd93fa14cb9c9707b669b5d2e20cb649cd207ab8aae1fd0ae0c82",
+    "papers": {
+      "2306.00823v2": "757a468d5951ee1533442e884cfde6bfe24d44b1dc0be560b6e93fd1517ad047",
+      "39015626": "33f248919826bbe399828fca55e513cc2458342252627024209d7ae3cf502c15",
+      "32116512": "abf7438579e677abcf55d83c8680042862d5ec41ecd46b267f4dbfb394b97953",
+      "2401.02957v2": "99dd00b1f6db3ea6b42539792bed57648ba55d0d2139caa883998518b4b35138",
+      "2606.08132v1": "90cae7c65857f5b23bf9480e73b27cef0b5cd30e122ce456e0fedb6b70308571",
+      "31595105": "982865bcb3f77f75ee12242e490746b38f9daa1e3970359e5c388e2b1f26b02e"
+    }
+  },
+  "protocol": "1a737635b92cac73e371de3dfef9f04996215e00f404789a05d291570bed28cd",
+  "controller": "e1f7905487c7a60373ddd962699d7fd8b2f3544084339c8ebca26a1650f24148",
+  "predecessor": "5656a9ff75ec0baf5d134aabe40c531e34eb1b64c04788e11a949405f7b36071",
+  "inputs": {
+    "grid": {
+      "core": 224,
+      "stride": 112,
+      "token": 14,
+      "phases": [
+        0,
+        14,
+        28,
+        42,
+        56,
+        70,
+        84,
+        98,
+        112,
+        126,
+        140,
+        154,
+        168,
+        182,
+        196,
+        210
+      ],
+      "shape": [
+        2048,
+        2048
+      ],
+      "periods": [
+        8,
+        8
+      ]
+    },
+    "fields": {
+      "T05": {
+        "group": "T01",
+        "head": "cf6ec9a62db5beb99ba7893c54d9d9004f2ab11d146fdc348196654162790c67",
+        "training": "62b5899af8e7c90d277f2a2287cfafae8bb67c3ea05c662daf828d97af59c0ec",
+        "parent": "9ffd7c9e3dd483c0a19b969a98bbc2174b0ae4a759ac39ce5d69b766f8848363",
+        "overlap": "93ebe879135b77ffd362cb3a7e3b9d81543d95d52ddc065e225dc410f42d1b52",
+        "values": "00d2b11fac77537b430c9d822cec6c05eb55b8a5fab6d6791065f36dfcc95550",
+        "clean": "79add3c74679b9c391161ae226c3ad1022a2b4b055a5f0aa92bdb01ca0ba19dd"
+      },
+      "T11": {
+        "group": "T01",
+        "head": "cf6ec9a62db5beb99ba7893c54d9d9004f2ab11d146fdc348196654162790c67",
+        "training": "62b5899af8e7c90d277f2a2287cfafae8bb67c3ea05c662daf828d97af59c0ec",
+        "parent": "9ffd7c9e3dd483c0a19b969a98bbc2174b0ae4a759ac39ce5d69b766f8848363",
+        "overlap": "0e367729f584a65c541b2eb13a03b3ef09597d1902e3df08967c0ea8b298e3c7",
+        "values": "e61290f3bf52986fc69b02727f9d92ec62227b5b70202722432f5245b683ae5c",
+        "clean": "3f45278efdd73edf4f12c36eda934e30c54f3b46647ed6ac2c3cba5197a10bd6"
+      },
+      "T17": {
+        "group": "T01",
+        "head": "cf6ec9a62db5beb99ba7893c54d9d9004f2ab11d146fdc348196654162790c67",
+        "training": "62b5899af8e7c90d277f2a2287cfafae8bb67c3ea05c662daf828d97af59c0ec",
+        "parent": "9ffd7c9e3dd483c0a19b969a98bbc2174b0ae4a759ac39ce5d69b766f8848363",
+        "overlap": "4c705363b21efffb3a54f970baf99e470594238603c367b56a729b3e9a46dc6c",
+        "values": "19b41e4e751797e34c347ea8f176f317d6f70370350829058306f379a4bed2c0",
+        "clean": "cdd886eb2e73bc8c86b4cef11a8f458e862defe108f765b1345f66236b988cb9"
+      },
+      "T26": {
+        "group": "T24",
+        "head": "cef2ede03b0f81bf5ca953a7f7e8e29174f577950beb1439505083c5a6c885eb",
+        "training": "a1aa5a90cacf3052ee2fc7535e7b0871f546852fadec6fe2c7b9dcb484266441",
+        "parent": "9e3aa73c42d6597323b458a792a53c08cda3588b242c4f3fb925570819abf99d",
+        "overlap": "e2c99f8177da3c671567acc9f30c953349f01596a9ecf4dd581d22790776ab8f",
+        "values": "58cca53cff7665fe0d7272e8395b2e00d777831be87ca7765608a1715391d789",
+        "clean": "90ca33623347c55e5f9d890bc68de67842954c96cdaee9edbda30868c96a70a2"
+      },
+      "T38": {
+        "group": "T32",
+        "head": "2571fe68f32b032c63b01bed62b5059d23bd3630cbd159e2c26ddb073d970a85",
+        "training": "d59b49f48ebe9c84df9f95a9e3caa9618ace0c71fc82869606e893af4e3ed12f",
+        "parent": "894357e253e052fefbda807d5bec7c400d61be932dc22cae0e09bf41e590f092",
+        "overlap": "ff46452c2d041531c97f5e868a10da89fbf43afe9f6516f8151af86c2d48befe",
+        "values": "4c89c92118841bc04f527697312f8aafde5b972ac18e165266774259750ffd3f",
+        "clean": "f7be7115872e246005d1221416244863b625ee4087bb4d07b9a6e1d30b3cf4f2"
+      },
+      "T39": {
+        "group": "T32",
+        "head": "2571fe68f32b032c63b01bed62b5059d23bd3630cbd159e2c26ddb073d970a85",
+        "training": "d59b49f48ebe9c84df9f95a9e3caa9618ace0c71fc82869606e893af4e3ed12f",
+        "parent": "894357e253e052fefbda807d5bec7c400d61be932dc22cae0e09bf41e590f092",
+        "overlap": "484ebc668881a56541320916ecae46638d0b6aadfc21103f97ad428565785188",
+        "values": "348094e59c30f8d8326f0d49b409e963d16fcfa4a3e65fccd152f2093570aa14",
+        "clean": "4ebb41024e0935cf43883178af5ce645459a49390ac5a33e524c567c365813f3"
+      },
+      "T44": {
+        "group": "T40",
+        "head": "7bbc2abc3738400fd8f4b6f45dd519baa6835d038994634a7691ddacbf36b103",
+        "training": "2972f8cc4ac0fac4e4c153bda22bec180b9d0f9908c7e77a6d2a3a039efcd104",
+        "parent": "ce422073fe887978c8d559cb4caa642beaad5daea63994776172ca7831ec19f6",
+        "overlap": "e1f752fc3f7e40cfbce76e18eba2426bd3a38d603323415b8d9739dbf2939224",
+        "values": "56ee203cba4f1f90cab2e7f5f0264af7a1aa1e8208fadda1049298e565d0aa09",
+        "clean": "f3ad9e2b7c94e63eeadf0cdffe32da32a82d8f9dc106d6b9f9fb0da08cea94f1"
+      },
+      "T46": {
+        "group": "T40",
+        "head": "7bbc2abc3738400fd8f4b6f45dd519baa6835d038994634a7691ddacbf36b103",
+        "training": "2972f8cc4ac0fac4e4c153bda22bec180b9d0f9908c7e77a6d2a3a039efcd104",
+        "parent": "ce422073fe887978c8d559cb4caa642beaad5daea63994776172ca7831ec19f6",
+        "overlap": "44c78645cf0901bb2860f3bbea58b9a4db2c07da9acd2d5c84079b3b9b8bad40",
+        "values": "700b8cbfcb91973f53dfe6e213e62ebcba0c533a63505bfae710fd11d1c6057b",
+        "clean": "a3754c33a4856b2dd58d8abb39e0170b21f467acb46561c3a942ae4d18be3c94"
+      }
+    },
+    "search": "T28",
+    "parent": "W+E"
+  },
+  "original_plan": "112834aefcdcada45cdb709fdeaf64efe59a311c35e552e155fa57d4e18a4316",
+  "sources": {
+    "edge_trial.py": "013c3363f3324d354d68aa4e4e52b61b37943e3a1f07cdbd28426e7a6e0c5d9a",
+    "core_views.py": "0569505b3fa915c684cf8a6f36614dec7648df98c2d971ec6d53462d4243f46a",
+    "grid_inference.py": "02690c6bafa362e1a8c3b05a7feaf0cb4c4a7ee9bcac4f2ac3588dae0113c5ed",
+    "trial_measure.py": "92423e3f4f2960c336740b8f015ee3e9b11e55f1a2bb6a4a4034cff45f641436"
+  }
+}

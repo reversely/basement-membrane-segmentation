@@ -1,0 +1,19 @@
+{
+  "area": "context",
+  "proposal": "unblended-core-errors",
+  "predecessor": "moving-seam",
+  "operator": "contributors",
+  "study": "inner01",
+  "search": "T28",
+  "parent": "W+E",
+  "seed_offset": 0,
+  "arms": ["center", "edge"],
+  "conditional": ["central", "reversed"],
+  "limits": {
+    "max_fits": 0,
+    "max_attempts": 2,
+    "max_cpu_hours": 2,
+    "max_seconds": 3600,
+    "max_gb": 6
+  }
+}
