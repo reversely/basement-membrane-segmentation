@@ -46,6 +46,14 @@ if __name__ == '__main__':
         del sys.argv[1]
         runpy.run_path(str(Path(__file__).resolve().parents[2]/'scripts/verify_release.py'),
                        run_name='__main__')
+    elif sys.argv[1:] == ['profile-journal']:
+        from cProfile import Profile
+        from pstats import Stats
+        from .research_map import research
+        with Profile() as profile:
+            publication = research()
+        print(f"Verified {len(publication['entries'])} journal entries")
+        Stats(profile).strip_dirs().sort_stats('cumulative').print_stats(28)
     elif sys.argv[1:2] == ['test']:
         raise SystemExit(subprocess.call([sys.executable,'-X','utf8','-m','pytest',*sys.argv[2:]]))
     elif sys.argv[1:2] == ['cofi']:

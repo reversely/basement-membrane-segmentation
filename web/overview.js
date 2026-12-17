@@ -185,6 +185,7 @@ const attentionStates=new Set(['blocked','failed','interrupted','paused']);
 let work=[], previousWork='', view='recent', selectedOutput;
 let imageData, imageSignature='', lastImageCheck=0;
 let profileTopic;
+let workspace, activity, verified, verifying=false;
 
 function profileLink(){
   const anchor=$('openProfiles');
@@ -267,13 +268,14 @@ function showImagePreviews(){
   }));
 }
 
-async function refreshImagePreviews(){
+async function refreshImagePreviews(revision){
   if(Date.now()-lastImageCheck<15000)return;
   lastImageCheck=Date.now();
   try{
     const response=await fetch('/api/image-overview',{cache:'no-store'});
     if(!response.ok)throw Error();
     const next=await response.json();
+    if(next.revision!==revision||workspace?.revision!==revision)return;
     const signature=JSON.stringify(next);
     if(signature===imageSignature)return;
     const fields=Object.keys(next.fixed);
@@ -290,11 +292,16 @@ async function refreshImagePreviews(){
     $('imagePreviews').hidden=false;
     showImagePreviews();
   }catch{
-    if(!imageData)$('imageShelfStatus').textContent='Image results are unavailable.';
+    if(!imageData&&workspace?.revision===revision)$('imageShelfStatus').textContent='Image results are unavailable.';
   }
 }
 
-function collectWork({runs,trials=[],trial_topics:trialTopics={},trial_queue:queue=[],commands=[],comparison},agents){
+function collectWork({runs,trials,trial_queue:queue,commands},agents,results){
+  const {trial_topics:trialTopics={},comparison}=results||{};
+  const matchingTopic=item=>{
+    const topic=trialTopics[item.id];
+    return topic&&topic.registration===item.registration?topic:null;
+  };
   const rows=agents.map(agent=>({
     title:agent.name, kind:agent.role?'Agent · '+agent.role:'Workspace session', agent:true,
     state:agent.state, at:agent.seen||agent.changed,
@@ -302,34 +309,37 @@ function collectWork({runs,trials=[],trial_topics:trialTopics={},trial_queue:que
   }));
   const trialIds=new Set(trials.map(trial=>trial.id));
   for(const item of queue){
-    const topic=trialTopics[item.id];
-    if(!topic||trialIds.has(item.id))continue;
-    rows.push({title:topic.title,kind:'Registered study',state:'queued',
-      href:topicURL({area:topic.area,id:topic.thread}),
+    const topic=matchingTopic(item);
+    if(trialIds.has(item.id))continue;
+    rows.push({title:topic?.title||item.id.replaceAll('-',' '),kind:'Registered study',state:'queued',
+      href:topic?topicURL({area:topic.area,id:topic.thread}):null,
       plan:item.occupied>=item.capacity?item.occupied+' of '+item.capacity+' numeric slots in use. Starts when a slot opens.':
         'Waiting for the supervisor to start the study.'});
   }
   for(const trial of trials){
-    const topic=trialTopics[trial.id];
+    const topic=matchingTopic(trial);
     const href=topic?'/research?'+new URLSearchParams({area:topic.area,thread:topic.thread}):null;
     const phase=trial.stages?.find(step=>step.phase===trial.current?.phase)||trial.stages?.at(-1);
-    const blocked=trial.stages?.reduce((sum,step)=>sum+(step.blocked||0),0)||0;
+    // A freshly verified journal may resolve the previous live poll's pending failures.
+    const successor=trial.superseded_by||topic?.superseded_by;
+    const state=trial.status==='verifying'&&topic?(successor?'superseded':'blocked'):trial.status;
+    const blocked=state==='blocked'?trial.stages.reduce((sum,step)=>sum+(step.blocked||0),0):0;
     const published=topic?.published;
     const deltas=topic?.effect;
-    const replacement=trialTopics[trial.superseded_by];
+    const replacement=state==='superseded'?trialTopics[successor]:null;
     const output=replacement?{href:topicURL({area:replacement.area,id:replacement.thread})+
       (replacement.published?'#outcomes':''),label:replacement.published?'View corrected result':'Open replacement',
       summary:'Original attempt stopped',comparison:replacement.title}:published?{href:href+(deltas?'#outcomes':''),label:'View result',
       summary:Number.isFinite(deltas?.dice)?'Dice '+changes(deltas.dice):topic.status,
       comparison:topic.comparison}:null;
-    const state=topic?.status==='Interrupted'?'interrupted':trial.status;
     rows.push({title:topic?.title||trial.id.replaceAll('-',' '),kind:'Numeric trial',numeric:true,href,state,
       plan:activeStates.has(state)?topic?.test:null,
       at:trial.updated,phase:activeStates.has(state)?phase:null,blocked,output});
   }
   for(const run of runs){
     if(run.adaptive_study){
-      const {current,opened}=run.adaptive_study;
+      const {current}=run.adaptive_study;
+      const opened=results?.runs.find(r=>r.id===run.id&&r.started===run.started)?.adaptive_study?.opened;
       const href=inspect(run.id), live=activeStates.has(run.state);
       const stage=current&&live?{phase:current.stage,done:current.done,total:current.total}:null;
       const scope=current?(current.phase==='outer'?'Test '+current.search:current.search+' excluded'):'';
@@ -345,12 +355,12 @@ function collectWork({runs,trials=[],trial_topics:trialTopics={},trial_queue:que
           at:step.started,phase:{phase:run.id,done:step.done,total:step.total}});
       }
     }
-    if(run.active.length||run.state!=='complete'||run.counts.committed){
+    if(run.counts.leased||run.state!=='complete'||run.counts.committed){
       const href=inspect(run.id);
       rows.push({title:run.id,kind:run.scope.replaceAll('-',' '),href,state:run.state,at:run.latest||run.started,
         phase:activeStates.has(run.state)?{phase:'jobs',done:run.counts.committed||0,
           total:Object.values(run.counts).reduce((sum,count)=>sum+count,0)}:null,
-        output:run.counts.committed?{href:href+'#scores',label:'Image scores'}:null});
+        output:results&&run.counts.committed?{href:href+'#scores',label:'Image scores'}:null});
     }
   }
   for(const command of commands){
@@ -368,6 +378,7 @@ function collectWork({runs,trials=[],trial_topics:trialTopics={},trial_queue:que
 }
 
 function renderWork(){
+  if(!workspace)return;
   const active=work.filter(row=>activeStates.has(row.state)).sort((a,b)=>
     Number(!!b.agent)-Number(!!a.agent)||Number(!!b.numeric)-Number(!!a.numeric));
   const attention=work.filter(row=>attentionStates.has(row.state)||(row.blocked&&row.state!=='superseded'));
@@ -380,7 +391,7 @@ function renderWork(){
   const studies=active.filter(row=>row.study).length;
   const others=active.length-agents-trials-studies;
   $('currentBreakdown').textContent=[
-    $('agentUnavailable').hidden?agents+' active agent'+(agents===1?'':'s'):'Workspace agent status unavailable',
+    !activity?'Checking agents':activity.available?agents+' active agent'+(agents===1?'':'s'):'Workspace agent status unavailable',
     trials+' numeric trial'+(trials===1?'':'s'),
     queue.length?queue.length+' queued':'',
     studies?studies+' adaptive stud'+(studies===1?'y':'ies'):'',
@@ -394,7 +405,9 @@ function renderWork(){
     $('currentWork').replaceChildren(...current.map(workRow));
     $('recentOutputs').replaceChildren(...recent.map(workRow));
     $('currentEmpty').hidden=current.length>0;
+    $('currentEmpty').textContent=verified?'Nothing is running or needs attention.':'No current tasks reported.';
     $('outputsEmpty').hidden=recent.length>0;
+    $('outputsEmpty').textContent=verified?'No outputs are available yet.':'Waiting for verified results.';
     $('workEmpty').hidden=true;
     return;
   }
@@ -403,7 +416,8 @@ function renderWork(){
   $('workEmpty').hidden=visible.length>0;
   if(!visible.length)$('workEmpty').textContent={
     active:'Nothing is running.',
-    attention:'No work needs attention.',outputs:'No outputs are available yet.',history:'No recorded activity yet.'
+    attention:verified?'No work needs attention.':'Previous attempts are awaiting verification.',
+    outputs:verified?'No outputs are available yet.':'Waiting for verified results.',history:'No recorded activity yet.'
   }[view];
 }
 
@@ -482,32 +496,92 @@ async function getActivity(){
   }catch{}
   return {available:false,agents:[]};
 }
+function updateWork(){
+  if(!workspace)return;
+  const next=collectWork(workspace,activity?.agents||[],verified);
+  const signature=JSON.stringify([next,activity?.available,!!verified]);
+  if(signature===previousWork)return;
+  work=next;
+  previousWork=signature;
+  renderWork();
+}
+
+async function refreshAgents(){
+  activity=await getActivity();
+  $('agentUnavailable').hidden=activity.available;
+  updateWork();
+  setTimeout(refreshAgents,5000);
+}
+
+function clearResults(){
+  verified=profileTopic=imageData=undefined;
+  imageSignature='';
+  lastImageCheck=0;
+  $('verification').textContent='Verifying research results and previous attempts…';
+  $('verification').hidden=false;
+  $('imageShelfStatus').hidden=false;
+  $('imageShelfStatus').textContent='Verifying image results…';
+  $('imageField').disabled=true;
+  $('fixedSummary').hidden=$('imagePreviews').hidden=$('openProfiles').hidden=true;
+  $('openOverlap').href='/research?area=context&thread=overlap#fields';
+  $('openOverlap').textContent='Compare overlap fields';
+}
+
+async function verifyResults(){
+  if(verifying)return;
+  verifying=true;
+  try{
+    const response=await fetch('/api/overview',{cache:'no-store'});
+    if(!response.ok)throw Error();
+    const data=await response.json();
+    // A result may have been published while the journal was being replayed.
+    if(!workspace||data.revision!==workspace.revision)return;
+    verified=data;
+    $('verification').hidden=true;
+    profileTopic=Object.values(data.trial_topics).filter(t=>t.profiles?.length)
+      .sort((a,b)=>b.released.localeCompare(a.released))[0];
+    profileLink();
+    updateWork();
+    refreshImagePreviews(data.revision);
+  }catch{
+    if(workspace){
+      $('verification').textContent='Research results could not be verified. Live counts continue to update.';
+      $('verification').hidden=false;
+      $('imageShelfStatus').textContent='Image results await verification.';
+    }
+  }finally{
+    verifying=false;
+  }
+}
+
 async function refresh(){
   try{
-    const [response,activity]=await Promise.all([
-      fetch('/api/overview',{cache:'no-store'}),
-      journal?null:getActivity()
-    ]);
-    if(!response.ok)throw Error('The monitor could not load the research record.');
+    const response=await fetch(journal?'/api/overview':'/api/live-work',{cache:'no-store'});
+    if(!response.ok)throw Error(journal?'Could not load the research record.':'Live activity is unavailable.');
     const data=await response.json();
+    if(!data.revision)throw Error('The record changed during verification. Checking again.');
     if(journal)readJournal(data);
     else{
-      $('agentUnavailable').hidden=activity.available;
-      profileTopic=Object.values(data.trial_topics||{}).filter(t=>t.profiles?.length)
-        .sort((a,b)=>b.released.localeCompare(a.released))[0];
-      profileLink();
-      refreshImagePreviews();
-      const next=collectWork(data,activity.agents);
-      const signature=JSON.stringify(next);
-      if(signature!==previousWork){
-        work=next;
-        previousWork=signature;
-        renderWork();
-      }
+      if(workspace?.revision!==data.revision)clearResults();
+      workspace=data;
+      updateWork();
+      if(!verified||data.runs.some(run=>run.adaptive_study&&
+        !verified.runs.some(r=>r.id===run.id&&r.started===run.started&&r.latest===run.latest&&r.state===run.state))){
+        verifyResults();
+      }else refreshImagePreviews(data.revision);
     }
-    $('connection').textContent='Updated '+clock(Date.now()/1000);
+    $('connection').textContent=(journal?'Updated ':'Activity ')+clock(Date.now()/1000);
     $('alert').hidden=true;
   }catch(error){
+    if(!journal){
+      workspace=undefined;
+      work=[];
+      previousWork='';
+      clearResults();
+      $('workLanes').hidden=$('workTable').hidden=$('workEmpty').hidden=$('verification').hidden=true;
+      $('imageShelfStatus').textContent='Waiting for the monitor.';
+      for(const id of ['activeCount','attentionCount','outputCount'])$(id).textContent='—';
+    }
     $('alert').textContent=error.message;
     $('alert').hidden=false;
     $('connection').textContent='Disconnected';
@@ -515,3 +589,4 @@ async function refresh(){
   setTimeout(refresh,5000);
 }
 refresh();
+if(!journal)refreshAgents();

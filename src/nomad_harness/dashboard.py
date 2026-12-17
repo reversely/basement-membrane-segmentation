@@ -16,12 +16,13 @@ from urllib.parse import parse_qs, urlparse
 import numpy as np
 import psutil
 
-from . import adaptive_progress, challenge
+from . import adaptive_progress, challenge, trial_records
+from .cycle_records import local_status
 from .data import GROUPS, MARKED, study_field
 from .progress import latest_event
-from .research_map import research
+from .research_map import publication_version, research
 from .trial_records import live as live_trials
-from .desk import Commands, show_progress
+from .desk import Commands, show_progress, trial_status
 
 PROJECT = Path(__file__).resolve().parents[2]
 METHOD_PAGES = {
@@ -321,9 +322,15 @@ def overlap_image(field, layer, preview=False):
     return png(rgb)
 
 
+def _revision():
+    """Use the journal's own invalidation boundary without acquiring its rebuild lock."""
+    return hashlib.sha256(json.dumps(publication_version()).encode()).hexdigest()
+
+
 def image_overview():
     from .image_progress import fixed_preview_fields, trial_previews
 
+    revision = _revision()
     record = research()
     comparison = record['comparison']
     best = record.get('best_fixed')
@@ -338,12 +345,14 @@ def image_overview():
             continue
         for field,metrics in job['receipt']['fields'].items():
             development[field] = dict(run=run,job=job['key'],search=job['search'],dice=metrics['dice'])
-    return dict(fixed=fixed,fixed_available=available,development=development,trials=trial_previews(PROJECT),
+    data = dict(fixed=fixed,fixed_available=available,development=development,trials=trial_previews(PROJECT),
                 strongest_readout_control=record.get('strongest_readout_control'),
                 archive=comparison['estimate'],best_fixed=best,best_fixed_images=fixed_preview_fields(PROJECT,best))
+    data['revision'] = revision if revision==_revision() else None
+    return data
 
 
-def overview():
+def _runs(*, live=False):
     """Read counts without moving source coordinates or sealed scores into the browser."""
     runs = []
     for path in sorted((PROJECT/'.nomad').glob('*/ledger.sqlite')):
@@ -360,8 +369,18 @@ def overview():
                 if manifest['profile'] not in ('study', 'native-benchmark'):
                     continue
                 counts = dict(db.execute('SELECT state,count(*) FROM jobs GROUP BY state'))
-                active = [r[0] for r in db.execute("SELECT key FROM jobs WHERE state='leased' ORDER BY key")]
                 latest = db.execute("SELECT max(at) FROM events WHERE kind='committed'").fetchone()[0]
+                common = dict(id=root.name, started=row['started'], state=row['state'], counts=counts,
+                              latest=latest, scope=manifest.get('scope',manifest['profile']))
+                if live:
+                    # Output links require full assessment checks. Here only read the current lease.
+                    program = (dict(current=adaptive_progress.current(root))
+                               if manifest.get('scope')=='adaptive' else None)
+                    tasks = [{k:task[k] for k in ('title','started','done','total','status')}
+                             for task in operations(root) if task['status']=='running']
+                    runs.append(dict(common,operations=tasks,adaptive_study=program))
+                    continue
+                active = [r[0] for r in db.execute("SELECT key FROM jobs WHERE state='leased' ORDER BY key")]
                 groups = [dict(r) for r in db.execute("""
                     SELECT search, count(*) AS total, sum(state='committed') AS done
                     FROM jobs WHERE phase='inner' GROUP BY search ORDER BY search""")]
@@ -377,18 +396,54 @@ def overview():
                     FROM jobs WHERE phase='adaptive'""").fetchone())
                 program = (adaptive_progress.snapshot(db,root,row,manifest,summary=True)
                            if manifest.get('scope')=='adaptive' else None)
-                runs.append(dict(id=root.name, started=row['started'], state=row['state'],
-                                 reason=row['reason'], scope=manifest.get('scope',manifest['profile']),
-                                 counts=counts, active=active, latest=latest, groups=groups, adaptive=adaptive,
+                runs.append(dict(common,reason=row['reason'],active=active,groups=groups,adaptive=adaptive,
                                  operations=operations(root), reviews=reviews, tasks=counts_by_task,
                                  confirmations=confirmations,adaptive_study=program))
             finally:
                 db.close()
         except (sqlite3.Error, ValueError, KeyError):
             continue
+    return sorted(runs,key=lambda r:r['started'])
+
+
+# Replace this pair together only after a complete, stable verification. A cold
+# request cannot distinguish an outstanding failure from a retired attempt.
+_verified_replacements = (None, {})
+
+
+def live_work():
+    """Read active desk owners, numeric counts and capacity without replaying publications."""
+    commands = [item for item in COMMANDS.read() if item['status'] in ('starting','running')]
+    trials = trial_status(timings=False)
+    plans = []
+    for path in sorted((PROJECT/'docs/progress/cycles').glob('*/plan.json')):
+        plan = trial_records.read(path)
+        if plan['id']!=path.parent.name:
+            raise ValueError('Mismatched research cycle')
+        plans.append(dict(id=plan['id'],plan=plan))
+    queue = trial_records.capacity_queue(plans,local_status(plans),commands,trials)
+    runs = _runs(live=True)
+    revision = _revision()
+    verified,successors = _verified_replacements
+    running = {item['trial_id'] for item in commands if item.get('trial_id')}
+    trial_records.classify(trials,running,successors if revision==verified else {})
+    if revision!=verified:
+        for item in trials:
+            if item['status']=='blocked':
+                item.update(ledger_status='blocked',status='verifying')
+    return dict(revision=revision,runs=runs,commands=show_progress(commands,trials),
+                trials=trials,trial_queue=queue)
+
+
+def overview():
+    global _verified_replacements
+    revision = _revision()
     text = (PROJECT/'docs/progress/research-journal.md').read_text(encoding='utf-8')
+    published = research()
+    runs = _runs()
     commands = COMMANDS.read()
-    record = live_trials(research(),commands=commands)
+    record = live_trials(published,commands=commands)
+    successors = trial_records.replacements(published)
     trial_topics = {}
     for area in record['areas']:
         for topic in area['threads']:
@@ -396,7 +451,9 @@ def overview():
                 continue
             effects = [effect for effect in topic['effects'] if effect.get('trial')==name]
             result = effects[-1] if effects else {}
+            identity = topic['registration']['identity']
             trial_topics[name] = dict(area=area['id'], thread=topic['id'], title=topic['title'], status=topic['status'],
+                                      registration=identity, superseded_by=successors.get((name,identity)),
                                       published=bool(topic.get('outcome')), effect=result.get('delta'),
                                       comparison=result.get('name'))
             if (topic.get('trigger') or topic.get('criterion')) and not topic.get('outcome'):
@@ -408,7 +465,11 @@ def overview():
                   threads=[{k:t[k] for k in ('id','title','status','entries')} for t in a['threads']],
                   included=a['literature']['counts'].get('included',0) if a['literature'] else None,
                   proposals=len(a['literature']['proposals']) if a['literature'] else 0) for a in record['areas']]
-    return dict(runs=sorted(runs,key=lambda r:r['started']), journal=text, entries=record['entries'],
+    if revision==_revision():
+        _verified_replacements = (revision,successors)
+    else:
+        revision = None
+    return dict(revision=revision,runs=runs, journal=text, entries=record['entries'],
                 commands=show_progress(commands,record['trials']),trials=record['trials'],trial_topics=trial_topics,
                 trial_queue=record['trial_queue'],
                 strongest_readout_control=record.get('strongest_readout_control'),
@@ -525,6 +586,8 @@ class Handler(BaseHTTPRequestHandler):
                               '<link rel="stylesheet" href="/overview.css"><main class="shell">'
                               '<h1>Microscopy</h1>'+info+'<p><a href="/">Research dashboard</a></p></main>').encode(),
                              'text/html',200 if targets else 503)
+            elif request.path == '/api/live-work':
+                self.respond(json.dumps(live_work()).encode(), 'application/json')
             elif request.path == '/api/overview':
                 self.respond(json.dumps(overview()).encode(), 'application/json')
             elif request.path.removeprefix('/api') in METHOD_PAGES and request.path.startswith('/api/'):

@@ -30,6 +30,18 @@ all epoch permutations on both systems. The Windows wheel that produced
 the signed initialization must reproduce it exactly. A foreign wheel
 must fail the parent runtime check before any byte replay.
 
+## Diagnose a slow dashboard
+
+Compare the [current leases](http://127.0.0.1:8765/api/live-work) with
+[verified outcomes](http://127.0.0.1:8765/api/overview). The first request
+keeps updating while the journal rebuilds. The second adds the decisions,
+scores and verified replacements for stopped jobs. Use
+`./interplane.cmd submit profile-journal` to see which functions account
+for the reconstruction time. The headed `submit check-ui` check holds
+the real journal request, inspects live counts, selects Outputs, resumes
+the request and checks that both the result revision and control position
+remain correct.
+
 ## Inspect the registered interruption comparison
 
 The [study](../progress/cycles/late-correction/protocol.md) follows the

@@ -166,6 +166,15 @@ Where available, `first_available`
 includes the date, precision and basis reported by Valency. `also_included`
 identifies another area that selected the same paper.
 
+The [live work feed](http://127.0.0.1:8765/api/live-work) reads active
+commands, leases, registered queue positions and stage counts independently
+of the journal. Use [agent activity](http://127.0.0.1:8765/api/agent-activity)
+to distinguish an investigator turn from a numerical run. Historical
+stops awaiting a successor check have the status `verifying`. Display
+published findings only after the overview and live work agree on
+`revision` and the trial registration matches the ledger. A null revision
+means the publication changed during the read.
+
 The [overview record](http://127.0.0.1:8765/api/overview) includes
 `commands` with local job ID, scoped label, timestamps, status and exit
 code. The local command history and the scientific ledger answer different

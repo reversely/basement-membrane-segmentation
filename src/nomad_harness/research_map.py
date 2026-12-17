@@ -664,11 +664,19 @@ def _files(folder, suffixes, recursive=True):
 
 
 def publication_version():
-    files = list(_files(DOCS,('research-areas.json','research-journal.md'),False))
+    files = list(_files(DOCS,('research-areas.json','research-journal.md','microscopy-interplane.json',
+                              'microscopy-interplane-reference.json','microscopy-join.json'),False))
+    files.extend(_files(DOCS/'maps',('.md',)))
+    method = DOCS.parent/'INTERPLANE.md'
+    info = method.stat()
+    files.append((str(method),info.st_mtime_ns,info.st_size))
     for folder in (DOCS/'literature',DOCS/'experiments',DOCS/'cycles',REPORTS):
         if folder.is_dir():
             files.extend(_files(folder,('.json','.md') if folder.name=='cycles' else ('.json','protocol.md')))
-    return tuple(sorted(files))
+    # The publisher renders this index from the records above. Rebuilding
+    # it must not invalidate the just-verified edition a second time.
+    generated = str(DOCS/'cycles'/'journal.md')
+    return tuple(sorted(row for row in files if row[0]!=generated))
 
 
 _publication_lock = Lock()

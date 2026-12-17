@@ -32,9 +32,37 @@ def inspect(url, output):
             print(name, page.title(), flush=True)
 
         try:
-            page.goto(url+'/')
+            # Hold the real journal request while the live ledger and agent
+            # channels render. Continue the same request, without mocking data.
+            pending = []
+            def hold(request):
+                pending.append(request)
+            page.route('**/api/overview',hold)
+            with page.expect_request('**/api/overview'):
+                page.goto(url+'/')
             page.wait_for_selector('#workLanes')
+            page.wait_for_selector('#verification')
+            page.wait_for_function('() => !!activity')
+            assert page.evaluate("""() => workspace && !verified &&
+                work.filter(row=>activeStates.has(row.state)).length===Number(document.querySelector('#activeCount').textContent)
+                && work.filter(row=>row.state==='queued').length===workspace.trial_queue.length
+                && !document.querySelector('#currentWork .superseded')""")
+            snapshot('live-before-journal')
+            outputs = page.locator('#workFilters [data-view="outputs"]')
+            before = outputs.bounding_box()
+            outputs.click()
+            assert len(pending)==1
+            pending[0].continue_()
+            page.unroute('**/api/overview',hold)
             page.wait_for_selector('#imagePreviews img')
+            assert page.evaluate('() => verified.revision===workspace.revision && imageData.revision===workspace.revision')
+            assert outputs.get_attribute('aria-pressed')=='true'
+            after = outputs.bounding_box()
+            for axis,size in [('x','width'),('y','height')]:
+                centre = before[axis]+before[size]/2
+                assert after[axis]<=centre<=after[axis]+after[size], (before,after)
+            page.get_by_role('link', name='Masks and differences for Fixed W+E overlap comparison').wait_for()
+            page.locator('#workFilters [data-view="recent"]').click()
             page.wait_for_function("""Array.from(document.querySelectorAll('#imagePreviews img'))
                 .every(image=>image.complete && image.naturalWidth>0)""")
             assert not page.locator('#currentWork .unconfirmed, #currentWork .superseded').count()

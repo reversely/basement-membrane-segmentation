@@ -33,9 +33,11 @@
           <a id="openProfiles" hidden>Compare profile placement</a>
         </div>
       </div>
-      <p id="imageShelfStatus" role="status">Loading image results</p>
-      <div id="fixedSummary" class="fixed-summary" hidden></div>
-      <div id="imagePreviews" class="image-previews" hidden></div>
+      <div class="image-results">
+        <p id="imageShelfStatus" role="status">Loading image results</p>
+        <div id="fixedSummary" class="fixed-summary" hidden></div>
+        <div id="imagePreviews" class="image-previews" hidden></div>
+      </div>
     </section>
     <section class="workboard" aria-labelledby="work-heading">
       <h2 id="work-heading">Activity and outputs</h2>
@@ -46,6 +48,7 @@
         <button type="button" data-view="outputs" aria-pressed="false"><strong id="outputCount">&mdash;</strong>Outputs</button>
         <button type="button" data-view="history" aria-pressed="false">Activity history</button>
       </div>
+      <p id="verification" role="status">Verifying research results and previous attempts…</p>
       <div id="workLanes" class="work-lanes" hidden>
         <section aria-labelledby="current-heading">
           <h3 id="current-heading">Current work</h3>
