@@ -73,12 +73,15 @@ export class Viewer {
       const [x, y] = start
       if (x < 0 || y < 0 || x >= record.width || y >= record.height) return
       const draw = canvas.classList.contains('draw')
-      this.drag = {draw, start, x: view.x, y: view.y, px: event.clientX, py: event.clientY}
-      if (draw && view.line) {
-        const [a, b, c, d] = view.line
+      const property = canvas.classList.contains('region') ? 'region' : 'line'
+      this.drag = {draw, property, start, x: view.x, y: view.y, px: event.clientX, py: event.clientY}
+      if (draw && view[property]) {
+        const [a, b, c, d] = view[property]
         const near = (u, v) => Math.hypot(u-x, v-y) * view.zoom < 10
         if (near(a, b)) this.drag.start = [c, d]
         else if (near(c, d)) this.drag.start = [a, b]
+        else if (property==='region' && near(a,d)) this.drag.start=[c,b]
+        else if (property==='region' && near(c,b)) this.drag.start=[a,d]
       }
     }
     canvas.onpointermove = event => {
@@ -97,8 +100,10 @@ export class Viewer {
     canvas.onpointerup = () => {
       if (!this.drag) return
       const line = this.preview
+      const {property}=this.drag
       this.drag = this.preview = null
-      if (line && (line[0] !== line[2] || line[1] !== line[3])) events.profile(line)
+      if (line && (property==='region' ? line[0]!==line[2] && line[1]!==line[3] :
+          line[0] !== line[2] || line[1] !== line[3])) events.profile(line,property)
       else events.changed()
       this.invalidate()
     }
@@ -196,7 +201,23 @@ export class Viewer {
     canvas.nextElementSibling.textContent = [...visible].some(url => failed.has(url))
       ? 'Missing tiles · Reload to retry' : !this.hidePixels && !overview ? 'Loading…' : ''
     if (!this.raw) this.events.paint?.(ctx, left, top, z)
-    const line = this.preview || v.line
+    const region=this.drag?.property==='region' && this.preview || v.region
+    if(region && !this.raw) {
+      const [x,y,u,t]=region.map((n,i)=>(i%2?top:left)+(n+.5)*z)
+      ctx.save()
+      ctx.strokeStyle='#a3beff'
+      ctx.fillStyle='#8ca6ff18'
+      ctx.fillRect(x,y,u-x,t-y)
+      ctx.lineWidth=1.5
+      ctx.strokeRect(x,y,u-x,t-y)
+      ctx.fillStyle='#cbd9ff'
+      for(const a of [x,u]) for(const b of [y,t]) ctx.fillRect(a-3,b-3,6,6)
+      ctx.font='13px Instrument'
+      const lengths=[0,1].map(i=>distance(Math.abs(region[i]-region[i+2])*r.pitch[i]))
+      ctx.fillText(lengths.join(' × '),Math.min(x,u),Math.max(16,Math.min(y,t)-9))
+      ctx.restore()
+    }
+    const line = this.drag?.property==='line' && this.preview || v.line
     if (line && !this.raw) {
       const [x, y, u, t] = line.map((value, index) => (index%2 ? top : left) + (value+.5)*z)
       ctx.save()

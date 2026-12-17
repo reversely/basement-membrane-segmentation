@@ -111,7 +111,8 @@ function controls() {
   if (!selected) return
   for (const viewer of viewers) {
     viewer.canvas.closest('.pane').classList.toggle('active',viewer === selected)
-    viewer.canvas.classList.toggle('draw',drawing)
+    viewer.canvas.classList.toggle('draw',Boolean(drawing))
+    viewer.canvas.classList.toggle('region',drawing==='roi')
     viewer.raw = state.raw
     viewer.hidePixels = !state.raw && state.layers?.pixels === false
     viewer.overlay = state.overlay && !state.raw
@@ -124,25 +125,27 @@ function controls() {
   for (const button of $('tabs').children) pressed(button, button.dataset.name === state.active)
   for (const button of $('layouts').children) pressed(button, single === (button.dataset.mode === 'single'))
   pressed($('pan'), !drawing)
-  pressed($('line'),drawing)
+  pressed($('line'),drawing==='line')
+  pressed($('roi'),drawing==='roi')
+  $('dropRegion').disabled=!selected.view.region
   pressed($('raw'),Boolean(state.raw))
   pressed($('drawing'),state.overlay && !state.raw)
   $('drawing').disabled = !names().some(name => records[name].drawing)
   $('zoom').textContent = +(selected.view.zoom*devicePixelRatio*100).toFixed(1)+'%'
   $('undo').disabled = !undo.length
   $('clear').disabled = !selected.view.line
-  $('instruction').textContent = drawing ? 'Drag a line or move an endpoint' : 'Drag to pan · Scroll to zoom'
+  $('instruction').textContent = drawing==='roi' ? 'Drag a rectangle or move a corner' : drawing ? 'Drag a line or move an endpoint' : 'Drag to pan · Scroll to zoom'
 }
 
 function refreshProfiles() {
   profiles(key,viewers)
 }
 
-function setLine(name, line, remember = true) {
+function setLine(name, line, remember = true, property='line') {
   const view = state.views[name]
-  if (remember) undo.push({name,line:view.line})
-  if (line) view.line = line
-  else delete view.line
+  if (remember) undo.push({name,property,line:view[property]})
+  if (line) view[property] = line
+  else delete view[property]
   changed()
   refreshProfiles()
 }
@@ -231,7 +234,7 @@ function pane(name, index) {
   const viewer = new Viewer(canvas,key,r,view,tone,{
     step:serial ? step : null, activate:() => activate(name), expand:() => expand(name), changed,
     coordinate:(x,y) => position.textContent = x>=0 && y>=0 && x<r.width && y<r.height ? `x ${x}  y ${y}` : 'Outside',
-    profile:line => setLine(name,line)
+    profile:(line,property) => setLine(name,line,true,property)
   })
   canvas.onpointerleave = () => position.textContent = serial ? 'Independent stack' : 'Acquired'
   header.onclick = event => {
@@ -266,6 +269,19 @@ function navigate(mode, name, id) {
   if (mode === 'tem' && name) {
     state.pair = [name]
     state.interval = id || null
+  }
+  const last=current()
+  if (last==='serial' || last==='tem') {
+    const saved=state.display ||= {}
+    saved[last]={layers:state.layers,overlay:state.overlay,raw:state.raw,single}
+  }
+  if ((mode==='serial' || mode==='tem') && last!==mode) {
+    const settings=state.display?.[mode]
+    state.layers=settings?.layers
+    state.overlay=settings?.overlay || false
+    state.raw=settings?.raw || false
+    single=settings?.single || false
+    drawing=false
   }
   state.environment = mode
   state.active = mode === 'serial' ? state.plane : mode === 'tem' ? state.pair[0] || null : null
@@ -317,13 +333,28 @@ function showLibrary(mode) {
     if (summaries.length) {
       const tray = el('div','',body)
       tray.className = 'results'
+      const kinds = [...new Set(summaries.map(s=>s.kind))]
+      const filter=selection(row,'Interval type',kinds.map(id=>({id,name:id==='gap'?'Gaps':'Widths'})),state.filter,'All intervals')
+      filter.onchange=()=>{
+        state.filter=filter.value
+        state.offset=0
+        showLibrary(mode)
+        changed()
+      }
+      for(const [direction,label] of [[-1,'left'],[1,'right']]) {
+        const arrow=button(row,'',()=>tray.scrollBy({left:direction*tray.clientWidth*.8,behavior:'smooth'}))
+        arrow.title=direction<0?'Previous intervals':'Next intervals'
+        icon(arrow,label)
+      }
+      tray.onscrollend=()=>{state.offset=tray.scrollLeft;changed()}
       const ordered = result().review_order?.map(id=>summaries.find(s=>s.search===id)) || summaries
       for (const s of ordered) {
-        const t = targets.find(r=>r.id===s.target)
-        const item = button(tray,s.name,()=>bench.selectTarget(t.id))
+        if(state.filter && kinds.includes(state.filter) && state.filter!==s.kind)continue
+        const item = button(tray,s.name,()=>bench.selectTarget(s.target))
         item.title = s.search
         el('small',s.eligible+' eligible'+(s.positions?' · review '+s.positions.TEM+' → '+s.positions.refined:''),item)
       }
+      tray.scrollLeft=state.offset || 0
     }
     if (job.state === 'failed') el('p',job.stage,body).className = 'error'
     if (job.state === 'completed' && !summaries.length) el('p','No comparisons · Inspect exclusions in Run details.',body)
@@ -346,7 +377,7 @@ function showLibrary(mode) {
       const linked = group === 'serial' ? sources.filter(s=>s.faces.some(f=>f.name===r.name && f.supported)) :
         targets.filter(t=>t.field===r.name)
       el('small',r.source,cell)
-      if (linked.length) el('small',linked.length+(group==='serial'?' tracked patches':' intervals'),cell)
+      if (linked.length) el('small',linked.length+(group==='serial'?(linked.length===1?' tracked patch':' tracked patches'):(linked.length===1?' interval':' intervals')),cell)
       if (state.views[r.name]?.line) el('small','Saved profile',cell)
     }
   }
@@ -358,7 +389,7 @@ function layout() {
   cleanup = null
   viewers.forEach(v => v.destroy())
   viewers = []
-  bench?.detach()
+  bench.detach()
   bench.ctx = context()
   const mode = current()
   for (const b of $('modes').children) pressed(b,b.id === mode)
@@ -473,7 +504,7 @@ function relationship() {
   } else {
     el('p','The displayed views have independent native coordinates. A missing registration prevents linked navigation.',body)
   }
-  const other = selection(body,'Compare field',fields.filter(n => n !== state.active).map(id => ({id,name:id+' · '+pitch(records[id])})),null,'Choose an acquisition')
+  const other = selection(body,'Compare field',fields.filter(n => n !== state.active && records[n].kind===records[state.active].kind).map(id => ({id,name:id+' · '+pitch(records[id])})),null,'Choose an acquisition')
   other.onchange = () => {
     if (!other.value) return
     state.pair = [state.active, other.value]
@@ -563,15 +594,16 @@ $('native').onclick = () => active().zoom(1/devicePixelRatio)
 $('in').onclick = () => active().zoom(active().view.zoom*1.4)
 $('out').onclick = () => active().zoom(active().view.zoom/1.4)
 $('pan').onclick = () => { drawing = false; controls() }
-$('line').onclick = () => {
-  drawing = true
+for (const tool of ['line','roi']) $(tool).onclick = () => {
+  drawing = tool
   if (state.raw) $('raw').click()
   controls()
 }
+$('dropRegion').onclick = () => setLine(state.active,null,true,'region')
 $('clear').onclick = () => setLine(state.active,null)
 $('undo').onclick = () => {
   const item = undo.pop()
-  setLine(item.name,item.line,false)
+  setLine(item.name,item.line,false,item.property)
 
 }
 for (const button of $('layouts').children) button.onclick = () => {
@@ -583,7 +615,7 @@ mobile.onchange = () => { if (viewers.length) layout() }
 window.addEventListener('keydown', event => {
   if (!state || !viewers.length || $('panel').open || event.ctrlKey || event.metaKey || event.altKey ||
       event.target.matches('input,textarea,select')) return
-  const id = {ArrowLeft:'prev',ArrowRight:'next',v:'pan',l:'line',d:'drawing',r:'raw',f:'fit','+':'in','-':'out'}[event.key]
+  const id = {ArrowLeft:'prev',ArrowRight:'next',v:'pan',b:'roi',l:'line',d:'drawing',r:'raw',f:'fit','+':'in','-':'out'}[event.key]
   if (id) { event.preventDefault(); $(id).click() }
 })
 
@@ -620,7 +652,7 @@ async function refresh() {
 
 async function switchRun(id) {
   job = await api(jobURL(id))
-  Object.assign(state,{batch:job.id,cut:null,interval:null,patch:null})
+  Object.assign(state,{batch:job.id,cut:null,interval:null,patch:null,pins:{}})
   $('panel').close()
   navigate('collection')
   await refresh()
@@ -704,10 +736,15 @@ async function upgrade(collection) {
   for (const suffix of ['','.pending']) {
     const old = 'nomad.draft.'+collection+suffix
     if (!localStorage.getItem(old)) continue
-    const data = JSON.parse(localStorage.getItem(old))
+    let data
+    try { data = JSON.parse(localStorage.getItem(old)) }
+    catch { data = {unreadable:localStorage.getItem(old)} }
     const {state:clean} = await api('/api/'+collection+'/upgrade',data)
-    const next = 'microscopy.v3.'+collection+suffix
-    if (clean && !localStorage.getItem(next)) localStorage.setItem(next,JSON.stringify({...data,state:clean}))
+    const next = 'microscopy.v3.'+collection
+    if (clean && !localStorage.getItem(next)) {
+      const {stamp,base,client}=data
+      localStorage.setItem(next,JSON.stringify({stamp,base,client,state:clean}))
+    }
     localStorage.removeItem(old)
   }
 }
@@ -740,10 +777,9 @@ async function open() {
   base = data.base
   draftKey = 'microscopy.v3.'+key
   const local = JSON.parse(localStorage.getItem(draftKey))
-  const draft = local && (!data.draft || local.stamp >= data.draft.stamp) ? local : data.draft
+  const draft = local?.state?.version===3 && (!data.draft || local.stamp >= data.draft.stamp) ? local : data.draft
   state = initial()
   bench = new Workbench()
-  bench.navigate = navigate
   document.querySelector('main').hidden = false
   for (const b of $('modes').children) b.onclick = () => navigate(b.id)
   $('commission').onclick = () => commission()
@@ -766,12 +802,17 @@ async function open() {
     single = Boolean(state.single)
     latest = await api(jobURL())
     const batch = params.get('batch') || state.batch
+    if (batch && batch!==state.batch) {
+      state.cut=null
+      state.pins={}
+      state.patch=state.interval=null
+    }
     job = !batch || latest.id === batch ? latest : await api(jobURL(batch))
     state.batch = job.id
     progress()
     const mode = params.get('view')
     if (mode && !['virtual','tem','serial'].includes(mode)) throw Error('Unknown view')
-    if (mode === 'virtual' || params.has('trial')) {
+    if (mode === 'virtual' || params.has('trial') || params.has('source') || params.has('target')) {
       state.environment = 'virtual'
       state.active = null
       for (const prop of ['trial','source','target']) if (params.has(prop)) {
@@ -787,6 +828,10 @@ async function open() {
         return navigate(planes.includes(name)?'serial':'tem',name,id)
       }
     } else if (mode) return navigate(mode)
+    else if (params.has('batch') && !params.has('revision')) {
+      state.environment='collection'
+      state.active=null
+    }
     if (state.active && !records[state.active]) throw Error('Acquisition unavailable')
     layout()
     status(dirty ? 'Draft restored' : '')

@@ -89,6 +89,10 @@ def validate(manifest, state):
         record = records[name]
         if "example" in view:
             raise ValueError("Obsolete draft.")
+        if "region" in view:
+            x, y, u, v = checked_line(record, view["region"])
+            if x == u or y == v:
+                raise ValueError("Choose a region with positive area.")
         if "line" in view:
             line = checked_line(record, view["line"])
             if max(abs(line[0]-line[2]), abs(line[1]-line[3])) > 65535:

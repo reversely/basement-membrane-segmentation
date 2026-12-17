@@ -21,6 +21,7 @@ export class Workbench {
     })
   }
   detach() {
+    this.controller?.abort()
     this.active=false
     this.geometry?.destroy()
     this.geometry=null
@@ -41,10 +42,10 @@ export class Workbench {
     return this.objects.get(path)
   }
   selectTarget(id) {
-    const state=this.ctx?.state || this.state
+    const {state}=this.ctx
     const trial=state.pins?.[id]
     state.cut=trial?{trial,target:id}:{target:id}
-    this.navigate('virtual')
+    this.ctx.navigate('virtual')
   }
   selectTrial(trial) {
     this.ctx.state.cut={trial}
@@ -82,7 +83,8 @@ export class Workbench {
     this.status=el('span','',bar)
     if(!ref.target && !ref.trial && !ref.source) {
       this.loading=false
-      this.status.textContent=job.id?'Select an interval or surface':'Run morphology analysis to extract surfaces and intervals.'
+      this.status.textContent=!job.id?'Run morphology analysis to extract surfaces and intervals.' :
+        !sources.length?'No supported surface · See run details':!targets.length?'No TEM intervals · Select a surface':'Select an interval or surface'
       const grid=el('div','',this.host)
       grid.className='gallery'
       for (const obj of [...sources,...targets]) {
@@ -126,6 +128,8 @@ export class Workbench {
       summary=summaries.find(s=>s.search===trial.run)
       if ((id && (!summary || summary.target!==target.id)) || !sources.some(s=>s.id===source.id))
         throw Error('Trial unavailable in this run')
+      if (!source.faces.every(f=>ctx.records[f.name]?.array===f.input) ||
+          (target && ctx.records[target.field]?.array!==target.input)) throw Error('Source hash mismatch')
       const [mesh,serial,acquired,search]=await Promise.all([
         this.object('surface',source.id),this.object('object',source.id),
         target && this.object('object',target.id), id && this.fetch('search/'+trial.run)])
@@ -195,6 +199,13 @@ export class Workbench {
       el('strong','Acquired · '+target.name,head)
       button(head,'Open TEM',()=>selectObject(target))
       this.tem=canvas(side,'Acquired TEM')
+      const contact=target.drawing_contact
+      if(contact) {
+        const text='Mask overlaps drawing at '+contact.common_rows+'/'+stations.length+' stations · '+contact.marked_rows+' marked'
+        const audit=el('small',text,side)
+        audit.title='Audit of the acquired mask only · independent of the virtual width score'
+        if(contact.common_rows===0) audit.className='caution'
+      } else if(target.drawing_unavailable) el('small','Drawing check unavailable',side).className='caution'
       const layers=row(side)
       for(const [k,title] of Object.entries({raw:'Raw',mask:'Mask',edges:'Edges',ray:'Ray'}))
         toggle(layers,title,this.layers[k],v=>{this.layers[k]=v;this.draw();changed()})
@@ -274,13 +285,16 @@ export class Workbench {
     this.readout.textContent='Computing…'
     this.pred.style.visibility=this.plot.style.visibility='hidden'
     this.metrics.textContent=this.sample.textContent=''
+    this.geometry.row=null
     this.geometry.pose=this.pose
     this.geometry.matrix=null
     this.geometry.paint()
+    this.controller?.abort()
+    this.controller=new AbortController()
     this.timer=setTimeout(async()=>{
       const {trial,source}=this.ctx.state.cut
       try {
-        const data=await this.fetch('preview',{trial,source,pose:{...this.pose}})
+        const data=await api('/api/'+this.ctx.key+'/join/preview',{trial,source,pose:{...this.pose}},this.controller.signal)
         if (version!==this.generation) return
         if (data.source.id!==source || data.target?.id!==this.base.target?.id || data.trial.run!==this.base.trial.run)
           throw Error('Preview revision mismatch')
@@ -292,6 +306,7 @@ export class Workbench {
   restore() {
     ++this.generation
     clearTimeout(this.timer)
+    this.controller?.abort()
     this.geometry.drag=null
     this.data=this.base
     this.pose={...this.base.trial.pose}
@@ -425,12 +440,17 @@ export class Workbench {
       b.title=t.id
       return b
     }
+    if(job.parent) button(list,'Compare revisions',()=>this.compareRevisions())
     if(latest.id!==job.id && latest.parent===job.id)
       el('p','Earlier evidence · review against the revised run',list).className='caution'
     if(tab==='Candidates') {
       const explain=row(list)
       button(explain,'Why this match?',()=>this.why())
       button(explain,'What changed?',()=>this.effect())
+      const linked=links.find(l=>l.source===trial.source)
+      if(linked && linked.best!==trial.id) {
+        reopen(explain,byId.get(linked.best),'Restore '+linked.name+' best')
+      }
       for(const l of links) {
         const t=byId.get(l.best)
         const line=row(list)
@@ -448,18 +468,26 @@ export class Workbench {
         const b=reopen(line,t,(l.baseline?'#'+l.baseline:'×')+' '+l.name+' · '+pose(t)+' · '+score(t))
         if(l.source===trial.source) b.className='mint'
         const j=judgments.filter(j=>j.trials.includes(t.id)).at(-1)
-        el('small','Learned '+(l.learned || '—')+' · '+(j?.disposition || l.serial),line)
+        el('small',(l.previous?'Previously '+(l.previous_rank || '×')+' · ':'')+'Learned '+(l.learned || '—')+' · '+(j?.disposition || l.serial),line)
         const variants=l.trials.map(id=>byId.get(id))
         const select=selection(line,'Poses '+l.name,variants.map(v=>({id:v.id,name:pose(v)+' · '+score(v)+(l.ties.includes(v.id)?' · tied best':'')})),l.trials.includes(trial.id)?trial.id:null,variants.length+' poses')
         select.onchange=()=>{if(select.value)this.selectTrial(select.value)}
       }
     } else if(tab==='Experiments') {
+      const filter=row(list)
+      const actors=[...new Set(trials.map(t=>t.actor))].map(id=>({id,name:id}))
+      const actor=selection(filter,'Trial actor',actors,actors.some(a=>a.id===state.actor)?state.actor:null,'All actors')
+      actor.onchange=()=>{state.actor=actor.value;this.list();this.ctx.changed()}
+      const source=selection(filter,'Trial patch',links.map(l=>({id:l.name,name:l.name})),links.some(l=>l.name===state.trialPatch)?state.trialPatch:null,'All patches')
+      source.onchange=()=>{state.trialPatch=source.value;this.list();this.ctx.changed()}
       for(const t of trials) {
+        if ((actor.value && actor.value!==t.actor) || (source.value && source.value!==t.name)) continue
         const line=row(list)
         reopen(line,t,t.name+' · '+pose(t)+' · '+score(t))
         el('small',t.actor+' · '+short(t.id),line)
       }
-      list.querySelector('[aria-current=true]')?.scrollIntoView({block:'nearest'})
+      const selected=list.querySelector('[aria-current=true]')
+      if (selected) list.scrollTop=selected.offsetTop-list.offsetTop-45
     } else {
       for(const j of judgments) {
         const item=el('article','',list)
@@ -469,6 +497,45 @@ export class Workbench {
         if(prior)el('small','Previous · '+prior.disposition+' · '+prior.reason,item)
         for(const id of j.trials) if(byId.has(id)) reopen(item,byId.get(id),'Open '+short(id))
         describe(item,'Evidence · '+new Date(j.created*1000).toLocaleString(),j)
+      }
+    }
+  }
+  async compareRevisions() {
+    const {job,key}=this.ctx
+    const body=panel('Compare revisions · '+this.summary.name)
+    const previous=await api('/api/'+key+'/join?batch='+job.parent)
+    const prior=previous.result.summaries.find(s=>s.name===this.summary.name)
+    if(!prior) return el('p','Earlier target unavailable',body)
+    const before=await this.fetch('search/'+prior.search)
+    const edit=job.plan.edit
+    if(edit) describe(body,'Source correction',edit,true)
+    if(job.plan.withhold) el('p','Withheld patch · '+job.plan.withhold,body)
+    const pairs=el('div','',body)
+    pairs.className='comparison'
+    for(const [label,run,item,search] of [['Earlier',previous,prior,before],['Current',job,this.summary,this.search]]) {
+      const col=el('div','',pairs)
+      el('strong',label+' · '+short(run.id),col)
+      const id=item.trial
+      if (id) {
+        const data=await this.fetch('trial/'+id)
+        const image=canvas(col,'Projection · '+label)
+        const object=await this.object('object',data.target.id)
+        crop(image,object,{...data,threshold:run.plan.threshold},this.layers,this.index,'Occupancy')
+        const link=el('a',data.source.name+' · '+pose(data.trial),col)
+        link.href='/?'+new URLSearchParams({collection:key,batch:run.id,view:'virtual',trial:id})
+        el('p',score(data.trial),col)
+      } else el('p','No eligible cut',col)
+      el('p','Review position · '+(item.positions?.refined ?? '—'),col)
+      for(const l of search.links) {
+        el('div',(l.baseline || '×')+' · '+l.name+' · '+l.serial,col)
+      }
+      for (const j of search.judgments) {
+        el('p',j.actor+' · '+j.disposition+' · '+j.reason,col)
+        if (j.actor==='researcher' && j.trials.length) {
+          const link=el('a','Open cited trial',col)
+          link.href='/?'+new URLSearchParams({collection:key,batch:run.id,view:'virtual',trial:j.trials[0]})
+          if(run===previous) el('small','Earlier evidence · needs review',col)
+        }
       }
     }
   }
@@ -487,7 +554,10 @@ export class Workbench {
     }
     if(followup) {
       const t=trials.find(t=>t.id===followup)
+      const parent=trials.find(t=>t.id===decision.parent)
       el('p',decision.distinction+' · '+decision.choice.expected,body)
+      el('p','Parent '+score(parent)+' → '+score(t),body)
+      button(body,'Open parent',()=>{$('panel').close();this.selectTrial(parent.id)})
       button(body,'Agent · '+t.name+' · '+score(t),()=>{$('panel').close();this.selectTrial(t.id)})
     }
     describe(body,'Agent request',decision)
@@ -504,38 +574,72 @@ export class Workbench {
       const l=this.search.links.find(l=>l.name===name)
       button(body,name+' · '+l.serial,()=>{$('panel').close();this.selectTrial(l.best)})
     }
+    if(this.summary.followup) button(body,'Agent follow-up',()=>{$('panel').close();this.selectTrial(this.summary.followup)})
     describe(body,'Support votes',votes,true)
     describe(body,'Effects',this.search.effects)
   }
   async activity() {
     const body=panel('Search activity')
     const {summary}=this
-    if(summary) {
-      if(summary.followup) button(body,'Follow agent',()=>{
-        this.returnView=structuredClone(this.ctx.state.cut)
-        $('panel').close()
-        this.selectTrial(summary.followup)
-      })
-      if(this.returnView) button(body,'Return to my view',()=>{
-        this.ctx.state.cut=this.returnView
-        this.returnView=null
-        $('panel').close()
-        this.ctx.navigate('virtual')
-      })
-      describe(body,summary.name+' · '+summary.decision.status,summary.decision)
-    }
-    button(body,'Run controls',this.ctx.showRun)
-    let cursor=0
+    const controls=row(body)
+    const live=el('div','',body)
     const feed=el('div','',body)
+    const job=this.ctx.job
+    let cursor=0,following=false,shown
+    const refresh=async()=>{
+      if(!following || !live.isConnected) return
+      // This second view never binds to the researcher's cut, camera or drafts.
+      const current=await api('/api/'+this.ctx.key+'/join?batch='+job.id)
+      if(!following || !live.isConnected) return
+      const searches=results(current).summaries
+      const last=searches.findLast(s=>s.followup)
+      const selected=current.state==='completed' && summary ? summary : last
+      live.querySelector('p').textContent=current.state+' · '+current.stage
+      if(!selected || selected.followup===shown) return
+      const data=await this.fetch('trial/'+selected.followup)
+      const observation=await this.object('object',data.target.id)
+      if(!following || !live.isConnected) return
+      shown=selected.followup
+      const old=live.querySelector('article')
+      old?.remove()
+      const card=el('article','',live)
+      el('strong',data.trial.actor+' · '+selected.name+' / '+data.source.name,card)
+      const pair=el('div','',card)
+      pair.className='comparison'
+      const layers={raw:true,mask:true,edges:true}
+      crop(canvas(pair,'Agent target'),observation,null,layers)
+      crop(canvas(pair,'Agent projection'),observation,{...data,threshold:current.plan.threshold},layers,null,'Occupancy')
+      el('p',pose(data.trial)+' · '+score(data.trial),card)
+      el('p',selected.decision.distinction,card)
+      button(card,'Open agent trial',()=>{
+        $('panel').close()
+        this.selectTrial(selected.followup)
+      })
+    }
+    if(job.id && (job.state!=='completed' || (summary ? summary.followup : results(job).summaries.some(s=>s.followup)))) {
+      const follow=button(controls,'Follow agent',async()=>{
+        following=!following
+        follow.textContent=following?'Return to my view':'Follow agent'
+        if(!following) {
+          $('panel').close()
+          return
+        }
+        el('p','Waiting for a recorded follow-up…',live)
+        await refresh()
+      })
+    }
+    button(controls,'Run controls',this.ctx.showRun)
+    if(summary) describe(live,summary.name+' · '+summary.decision.status,summary.decision)
     const update=async()=>{
       const events=await this.fetch('events?after='+cursor)
       if(!feed.isConnected || !$('panel').open) return
       for(const event of events) {
         cursor=event.sequence
-        if(event.payload.batch!==this.ctx.job.id) continue
+        if(event.payload.batch!==job.id) continue
         const item=describe(feed,event.actor+' · '+event.kind,event.payload)
         feed.prepend(item)
       }
+      if(following && events.length) await refresh()
       this.eventTimer=setTimeout(()=>update().catch(e=>notify(e.message)),2000)
     }
     await update()

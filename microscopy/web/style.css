@@ -164,7 +164,7 @@ header{min-height:52px}
 .gallery small{grid-column:1/-1;text-overflow:ellipsis;overflow:hidden;color:var(--muted)}
 .gallery button:hover{border-color:var(--mint)}
 .results{display:flex;overflow:auto;gap:6px;padding:4px 0 9px;scrollbar-width:thin}
-.results button{background:#1b2928;border:1px solid #304942;flex-direction:column;align-items:flex-start;color:var(--mint);gap:2px}
+.results button{flex:none;min-width:96px;background:#1b2928;border:1px solid #304942;flex-direction:column;align-items:flex-start;color:var(--mint);gap:2px}
 small,#calibration,.row label,#objects label,.row>span{font-size:12px;color:var(--muted)}
 #objects,.chooser,#viewActions{flex-wrap:wrap;gap:6px;margin:3px 0 8px}
 #objects select,.chooser select,.instrument select,.ledger select{background:var(--soft);border:1px solid #38424b}
@@ -249,3 +249,10 @@ pre{font:12px/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;color
   .row>span{overflow-wrap:anywhere}
   #inspector{max-height:none}
 }
+
+.comparison{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.comparison>div{min-width:0}
+.comparison a{display:block;padding:0!important}
+.evidence .row .caution{color:var(--amber)}
+.ledger:has(select[aria-label="Trial actor"]) .row:first-child{position:sticky;top:0;background:var(--panel)}
+.ledger select[aria-label^="Trial"]{width:auto;max-width:48%}

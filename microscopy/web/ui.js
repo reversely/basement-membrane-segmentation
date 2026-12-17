@@ -48,10 +48,10 @@ export function notify(message) {
   timer = setTimeout(() => $('message').hidden = true, 5500)
 }
 
-export async function api(url, body) {
+export async function api(url, body, signal) {
   const form = body instanceof FormData
   const response = await fetch(url, body ? {
-    method: 'POST', headers: {'X-NOMAD':'microscopy', ...(!form && {'Content-Type':'application/json'})},
+    signal, method: 'POST', headers: {'X-NOMAD':'microscopy', ...(!form && {'Content-Type':'application/json'})},
     body: form ? body : JSON.stringify(body)
   } : {cache:'no-store'})
   const result = await response.json()

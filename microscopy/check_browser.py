@@ -59,6 +59,9 @@ def inspect(page, root, key, batch, out):
         expect(page.locator(".stage")).to_have_count(0)
         page.wait_for_load_state("networkidle")
         snap("collection")
+        assert page.locator(".results button").evaluate_all("all=>all.every(b=>b.clientWidth>=b.scrollWidth)")
+        page.get_by_label("Interval type").select_option(index=1)
+        page.get_by_label("Interval type").select_option(index=0)
         page.click("#validate")
         press("Verify stored pixels")
         expect(page.get_by_text("acquisitions passed",exact=False)).to_be_visible(timeout=30000)
@@ -76,6 +79,15 @@ def inspect(page, root, key, batch, out):
         angle.press("Tab")
         expect(page.locator(".cutControls p")).to_contain_text("Preview")
         assert signature()!=original_pixels
+        snap("tilt")
+        press("Search activity")
+        if page.get_by_text("Follow agent",exact=True).count():
+            press("Follow agent")
+            page.get_by_label("Agent projection").wait_for()
+            press("Return to my view")
+        else:
+            page.click("#close")
+        expect(page.locator(".cutControls p")).to_contain_text("Preview")
         page.keyboard.press("Escape")
         assert signature()==original_pixels
         # A late preview must not overwrite another patch or its ranking.
@@ -125,12 +137,15 @@ def inspect(page, root, key, batch, out):
         page.get_by_text("Segmentation",exact=True).click()
         page.wait_for_load_state("networkidle")
         snap("tem")
+        page.click("#roi")
+        drag(page.locator(".stage canvas").first)
         page.click("#line")
         drag(page.locator(".stage canvas").first)
         expect(page.locator("#legend span")).to_have_count(1)
         page.click("#save")
         expect(page.locator("#status")).to_contain_text("Saved")
         exported=page.request.get(f"{base}/api/{key}/revision/1?export").json()
+        assert "region" in exported["state"]["views"][exported["state"]["active"]]
         assert len(exported["profiles"])==1 and "question" not in exported["state"]
         press("Return to trial")
         expect(page.locator(".ledger")).to_contain_text("Check support")
@@ -149,6 +164,11 @@ def inspect(page, root, key, batch, out):
         page.goto(original)
         expect(page.locator(".cutControls p")).to_contain_text("Saved")
         assert signature()==original_pixels
+        press("Candidates")
+        page.wait_for_load_state("networkidle")
+        snap("original")
+        press("Experiments")
+        page.get_by_label("Trial patch").select_option(index=1)
         press("Candidates")
         press("Why this match?")
         expect(page.locator("#content")).to_contain_text("Score contributions")
@@ -179,6 +199,88 @@ def inspect(page, root, key, batch, out):
         page.goto("about:blank")
 
 
+def check_startup(page, root, out):
+    """Start empty, import unrelated data and upgrade the old browser cache twice."""
+    from uuid import uuid4
+    from io import BytesIO
+    import numpy as np
+    from PIL import Image
+
+    with serve(root, 0) as port:
+        url = f"http://127.0.0.1:{port}"
+        page.goto(url)
+        expect(page.locator("#empty")).to_be_visible()
+        if out:
+            page.screenshot(path=out/"empty.png")
+        files = []
+        for i in range(4):
+            buf = BytesIO()
+            Image.fromarray(np.arange(96*128,dtype=np.uint8).reshape(96,128)+i).save(buf,format="PNG")
+            files.append({"name":str(uuid4())+".png","mimeType":"image/png","buffer":buf.getvalue()})
+        def upload(kind, images):
+            response = page.request.post(url+"/api/collections",multipart={
+                "title":str(uuid4()),"kind":kind,"x":"4.7","y":"8.9","step":"43","files":images},
+                headers={"X-NOMAD":"microscopy"})
+            assert response.ok
+            return response.json()["id"]
+        key = upload("TEM",files[0])
+        page.goto(url+"/?collection="+key)
+        expect(page.locator(".gallery button")).to_have_count(1)
+        page.locator(".gallery button").click()
+        expect(page.locator(".pane .row span")).to_have_text("4.7 × 8.9 nm/px")
+        page.click("#virtual")
+        expect(page.locator(".volume")).to_have_count(0)
+        page.click("#collection")
+        page.click("#import")
+        page.fill('input[name="title"]',str(uuid4()))
+        page.select_option('select[name="kind"]',"SBF-SEM")
+        page.fill('input[name="x"]',"2.77")
+        page.fill('input[name="y"]',"8.3")
+        page.fill('input[name="step"]',"42")
+        page.set_input_files('input[type=file]',files[::-1])
+        page.locator("#content form button").click()
+        expect(page.locator(".gallery button")).to_have_count(len(files))
+        page.locator(".gallery button").first.click()
+        page.keyboard.press("ArrowRight")
+        expect(page.locator("#depth")).to_contain_text("42 nm")
+        expect(page.locator("#legend span")).to_have_count(0)
+
+        # Browser snapshot of a pre-upgrade imported project with an authored profile.
+        record = store.catalog(root,key)
+        name = record["records"][0]["name"]
+        view = dict(x=10,y=15,zoom=1,contrast=1,brightness=1,line=[2,3,22,23])
+        state = dict(question="Inspect "+record["title"],notes="Keep my note",pair=[name],plane=None,
+                     active=name,views={name:view},overlay=False)
+        page.evaluate("""([key,state])=>{
+          localStorage.removeItem('microscopy.v3.'+key)
+          localStorage.nomadCollection=key
+          const data=JSON.stringify({base:0,stamp:Date.now()+10000,client:localStorage.nomadBrowser,state})
+          localStorage.setItem('nomad.draft.'+key,data)
+          localStorage.setItem('nomad.draft.'+key+'.pending',data)
+        }""",[key,state])
+        for _ in range(2):
+            page.goto(url+"/?collection="+key)
+            expect(page.locator(".gallery button")).to_have_count(1)
+            expect(page.locator(".stage")).to_have_count(0)
+            expect(page.get_by_text("Saved profile")).to_be_visible()
+            cache = page.evaluate("JSON.stringify(localStorage)")
+            assert "nomad.draft." not in cache and state["question"] not in cache
+            assert "Keep my note" in cache
+        if out:
+            page.screenshot(path=out/"upgraded.png")
+        page.locator(".gallery button").click()
+        expect(page.locator("#legend span")).to_have_count(1)
+        page.click("#notes")
+        expect(page.locator("dialog textarea")).to_have_value("Keep my note")
+        page.click("#close")
+        page.route("**/join",lambda route:route.fulfill(status=503,json={"error":"Request failed"}))
+        page.reload()
+        expect(page.locator("#library")).to_contain_text("Request failed")
+        expect(page.locator(".volume")).to_have_count(0)
+        page.unroute("**/join")
+        page.goto("about:blank")
+
+
 def main():
     source = Path(os.getenv("MICROSCOPY_ROOT", PROJECT / ".nomad/microscopy"))
     out = os.getenv("MICROSCOPY_CAPTURES")
@@ -202,6 +304,7 @@ def main():
         browser = api.chromium.launch(channel="msedge" if sys.platform == "win32" else None)
         try:
             page=browser.new_page(device_scale_factor=1.25)
+            check_startup(page,root/'fresh',out)
             inspect(page,root,key,batch,out)
         finally:
             browser.close()
