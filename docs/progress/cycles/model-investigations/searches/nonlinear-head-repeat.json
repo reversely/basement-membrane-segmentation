@@ -1,0 +1,127 @@
+{
+  "server": "valency",
+  "query": {
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Sparse annotation biomedical image segmentation decision threshold calibration precision recall tradeoffs heterogeneous confidence frozen classifier probes thin membrane structures cross-validation",
+      "limit": 8,
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ]
+    }
+  },
+  "decision": "d4cb7af5bb2af15cd2dc81d2eba33b13db94773403cd41a775c09d39d224cd1a",
+  "started": "2026-12-17T06:17:57.779430+00:00",
+  "response_digest": "12e24a12ed9d59c2fa221c1d766346dba2c0c6b42d6719fd6ffddee2a26a0c1a",
+  "papers": [
+    {
+      "id": "2007.06364v1",
+      "title": "On uncertainty estimation in active learning for image segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2007.06364",
+      "first_author": "Bo Li",
+      "author_count": 2,
+      "first_available": {
+        "value": "2020-07-13",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2307.08163v1",
+      "title": "Boundary-weighted logit consistency improves calibration of segmentation networks",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2307.08163",
+      "first_author": "Neerav Karani",
+      "author_count": 3,
+      "first_available": {
+        "value": "2023-07-16",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2605.02437v1",
+      "title": "Multi-Rater Calibrated Segmentation Models",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2605.02437",
+      "first_author": "Meritxell Riera-Mar'in",
+      "author_count": 5,
+      "first_available": {
+        "value": "2026-05-04",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "42959760",
+      "title": "Boundary-weighted logit consistency improves calibration of segmentation networks.",
+      "doi": "10.1007/978-3-031-43898-1_36",
+      "source": "pubmed",
+      "base_id": "42959760",
+      "first_author": "Karani, Neerav",
+      "author_count": 3
+    },
+    {
+      "id": "2402.10665v6",
+      "title": "Soft Dice Confidence: A Near-Optimal Confidence Estimator for Selective Prediction in Semantic Segmentation",
+      "doi": "10.1007/s10994-026-07096-w",
+      "source": "arxiv",
+      "base_id": "2402.10665",
+      "first_author": "Bruno Laboissiere Camargos Borges",
+      "author_count": 3,
+      "first_available": {
+        "value": "2024-02-16",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "37302375",
+      "title": "Calibrating ensembles for scalable uncertainty quantification in deep learning-based medical image segmentation.",
+      "doi": "10.1016/j.compbiomed.2023.107096",
+      "source": "pubmed",
+      "base_id": "37302375",
+      "first_author": "Buddenkotte, Thomas",
+      "author_count": 9,
+      "first_available": {
+        "value": "2023-06-01",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "36113320",
+      "title": "Deep active learning for suggestive segmentation of biomedical image stacks via optimisation of Dice scores and traced boundary length.",
+      "doi": "10.1016/j.media.2022.102549",
+      "source": "pubmed",
+      "base_id": "36113320",
+      "first_author": "Atzeni, Alessia",
+      "author_count": 7,
+      "first_available": {
+        "value": "2022-07-24",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "2609.12892v2",
+      "title": "Beyond Accuracy: Uncertainty-Guided Boundary Refinement for Reliable Biomedical Image Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2609.12892",
+      "first_author": "Anima Kujur",
+      "author_count": 1,
+      "first_available": {
+        "value": "2026-09-11",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    }
+  ]
+}

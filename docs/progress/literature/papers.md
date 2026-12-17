@@ -1,6 +1,6 @@
 # Reviewed papers by area
 
-50 Valency searches returned 469 records and 365 distinct source IDs. The workers retained 103 distinct IDs for 112 readings across areas. These counts use source IDs, so two versions of a study need separate screening.
+51 Valency searches returned 477 records and 372 distinct source IDs. The workers retained 106 distinct IDs for 115 readings across areas. These counts use source IDs, so two versions of a study need separate screening.
 
 Dates refer to the first availability reported by Valency. Month and year precision are preserved. These readings cover the abstracts. Follow the linked titles for the primary sources.
 
@@ -222,7 +222,7 @@ Screened for the overlap-middle follow-up. Hierarchical experts directly motivat
 
 Does nonlinear mixing of frozen encoder and native features improve segmentation?
 
-Training recall matching tests whether an operating-point difference explains the advantage. It cannot uniquely separate calibration from ranking because validation recall can drift and one matched point cannot establish global ranking or probability calibration. Equal-area R, F and P are invariant to threshold changes alone. All twelve supplied records describe distinct studies with substantive abstracts. No duplicate was apparent. None establishes the result in these five reused regions.
+No included abstract establishes that spatial threshold adaptation improves sparsely annotated lung TEM membranes. Boundary-weighted training, ensemble calibration and learned microscopy refinement differ from frozen classifier probes. Repeated draws from the same images establish limited replication. The existing results cannot distinguish threshold effects from discrimination changes.
 
 [Review](classifier/README.md) · [Queries](classifier/queries.json) · [All screening decisions](classifier/screening.json)
 
@@ -285,6 +285,30 @@ Screened for the overlap-tanh follow-up. Improved within-ROI segmentation transf
 **Transfer limit** · Training recall matching tests whether an operating-point difference explains the advantage. It cannot uniquely separate calibration from ranking because validation recall can drift and one matched point cannot establish global ranking or probability calibration. Equal-area R, F and P are invariant to threshold changes alone. All twelve supplied records describe distinct studies with substantive abstracts. No duplicate was apparent. None establishes the result in these five reused regions.
 
 [biorxiv 10.1101/2022.06.01.494316v1](../cycles/model-investigations/continuations/five-nonlinear-head/search-1.json)
+
+<a id="classifier-37302375"></a>
+
+### Buddenkotte, Thomas et al. · 2023-06-01 · electronic publication
+
+[Calibrating ensembles for scalable uncertainty quantification in deep learning-based medical image segmentation.](https://pubmed.ncbi.nlm.nih.gov/37302375/)
+
+Screened for nonlinear-head-repeat. Supports cross-validation for medical segmentation calibration when dedicated calibration data are scarce.
+
+**Transfer limit** · No included abstract establishes that spatial threshold adaptation improves sparsely annotated lung TEM membranes. Boundary-weighted training, ensemble calibration and learned microscopy refinement differ from frozen classifier probes. Repeated draws from the same images establish limited replication. The existing results cannot distinguish threshold effects from discrimination changes.
+
+[pubmed 37302375](../cycles/model-investigations/searches/nonlinear-head-repeat.json) · [Development proposal · nonlinear-head-repeat](agenda.md#method-nonlinear-head-repeat)
+
+<a id="classifier-2307-08163v1"></a>
+
+### Neerav Karani et al. · 2023-07-16 · preprint posted
+
+[Boundary-weighted logit consistency improves calibration of segmentation networks](https://arxiv.org/abs/2307.08163v1)
+
+Screened for nonlinear-head-repeat. Identifies spatially heterogeneous overconfidence at ambiguous boundaries and evaluates boundary-weighted calibration in MRI.
+
+**Transfer limit** · No included abstract establishes that spatial threshold adaptation improves sparsely annotated lung TEM membranes. Boundary-weighted training, ensemble calibration and learned microscopy refinement differ from frozen classifier probes. Repeated draws from the same images establish limited replication. The existing results cannot distinguish threshold effects from discrimination changes.
+
+[arxiv 2307.08163v1](../cycles/model-investigations/searches/nonlinear-head-repeat.json) · [Development proposal · nonlinear-head-repeat](agenda.md#method-nonlinear-head-repeat)
 
 <a id="classifier-2404-03010v2"></a>
 
@@ -393,6 +417,18 @@ Jiang and colleagues fitted lightweight MLP probes on three frozen DINOv3 blocks
 **Transfer limit** · The abstract bundles readout and inference changes. It gives no isolated nonlinear benefit in TEM.
 
 [arxiv 2605.07221v1](classifier/searches/frozen-dense-probes.json) · [Can a shallow nonlinear classifier recover more membrane from the same features?](agenda.md#nonlinear-head)
+
+<a id="classifier-2609-12892v2"></a>
+
+### Anima Kujur · 2026-09-11 · preprint posted
+
+[Beyond Accuracy: Uncertainty-Guided Boundary Refinement for Reliable Biomedical Image Segmentation](https://arxiv.org/abs/2609.12892v2)
+
+Screened for nonlinear-head-repeat. Proposes selective boundary correction using uncertainty and spatial probability cues in microscopy. The abstract reports no comparative outcome.
+
+**Transfer limit** · No included abstract establishes that spatial threshold adaptation improves sparsely annotated lung TEM membranes. Boundary-weighted training, ensemble calibration and learned microscopy refinement differ from frozen classifier probes. Repeated draws from the same images establish limited replication. The existing results cannot distinguish threshold effects from discrimination changes.
+
+[arxiv 2609.12892v2](../cycles/model-investigations/searches/nonlinear-head-repeat.json) · [Development proposal · nonlinear-head-repeat](agenda.md#method-nonlinear-head-repeat)
 
 <a id="classifier-2610-22210v1"></a>
 

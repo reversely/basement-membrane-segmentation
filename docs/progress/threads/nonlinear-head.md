@@ -83,6 +83,12 @@ Skeleton-location weighting and intermediate features are promising complements.
 
 Across five equally weighted regions, overlap-tanh improved Dice from 0.43586 to 0.45791 (+0.02205), winning four regions. Precision rose 0.05543 and recall fell 0.00505. Route preference P rose 0.01441 and faint reach F rose 0.01462. Against the linear refit, Dice improved 0.02187. Against matched identity, the gain narrowed to 0.00578, with precision +0.03544, recall −0.01267, P +0.01625 and F +0.00205. Omission length increased in six of nine fields, averaging approximately +17.1 nm with equal region weights.
 
+### Result · Second draw · Does nonlinear feature mixing help?
+
+2026-12-17 · 06:17 UTC · Measured result · [Full entry](../cycles/journal.md#model-investigations-result-nonlinear-head-repeat)
+
+Tanh changed Dice by +2.320 pp against the parent (+6.26% relative) and +0.979 pp against identity. Dice increased in 3 of 4 regions versus the original classifier. Recall changed by -1.600 pp.
+
 ## Related questions
 
 - [Which transformer block follows the drawing?](encoder-depth.md)

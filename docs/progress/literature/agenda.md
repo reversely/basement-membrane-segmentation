@@ -10,6 +10,7 @@ Each question follows a measured problem and a screened area review. The decisio
 | [Development proposal · encoder-depth-repeat](#method-encoder-depth-repeat) | Future protocol | Test a parameter-free spatial gate distinct from uniform averaging. Separately normalize and align frozen blocks 6 and 12. Compute each block's local feature contrast as the Euclidean distance between its feature vector and the mean of its eight neighboring vectors. Convert contrasts to percentiles using training-pixel distributions. Weight block 12 by its percentile divided by the sum of both percentiles, using equal weights when both vanish. Fuse at native width and train the unchanged linear head. Freeze the rule before evaluation. |
 | [Training proposal · overlap-middle](#method-five-encoder-depth) | Future protocol | Train the middle model with one additional skeleton-weighted positive loss. Skeletonize training drawings, select the lowest-scoring quarter of annotated skeleton pixels per batch using detached current probabilities, and add their mean negative log probability with fixed coefficient one. Skip empty batches for this term. |
 | [Can a shallow nonlinear classifier recover more membrane from the same features?](#nonlinear-head) | Measured | Tanh changed Dice by +3.201 pp against the parent (+8.59% relative) and +0.488 pp against identity. Dice increased in 3 of 4 regions versus the original classifier. Recall changed by +0.505 pp. |
+| [Development proposal · nonlinear-head-repeat](#method-nonlinear-head-repeat) | Future protocol | Test a two-threshold decision rule using frozen score maps. Define candidate boundary neighborhoods from a fixed-width dilation of each head's original predicted contour, without annotations. Allow a lower threshold inside that neighborhood and a separate threshold elsewhere. With each region held out, select the threshold pair on the remaining annotated regions to maximize equal-region Dice subject to reaching the identity head's original calibration recall. Prespecify neighborhood width, threshold grid and tie-breaking. Apply the selected pair unchanged to the held-out region. Report both region 4 fields separately. |
 | [Training proposal · overlap-tanh](#method-five-nonlinear-head) | Future protocol | In a separate prospective training experiment, add one skeleton recall penalty to the existing tanh objective. For each training drawing skeleton S and predicted foreground probabilities p, add 1 − mean(p over S), with unit weight fixed beforehand. Skip empty skeletons. |
 | [Emphasize high-scoring unmarked training pixels](#example-selection) | Measured | Hard changed Dice by +0.279 pp against the parent (+0.75% relative) and +0.779 pp against permuted. Precision changed by +0.208 pp against the parent and +0.653 pp against permuted. |
 | [Development proposal · example-selection-repeat](#method-example-selection-repeat) | Future protocol | Test nonnegative PU risk in the frozen segmentation classifier. Estimate positive loss from painted pixels and subtract the prior-scaled positive contribution from negative loss estimated over the full training pixel population, clipping the corrected negative risk at zero. Account for pixel sampling probabilities. Prespecify an audit-supported prior range and evaluate its endpoints and central estimate separately. Freeze representation, coordinates, fitting budget, threshold and evaluation procedure. |
@@ -95,7 +96,7 @@ SAFViT reports that spatially selective fusion improves nucleus segmentation, wi
 
 ## Classifier and optimization
 
-Tanh gained 0.00578 mean Dice against identity, winning three regions, with precision up 0.03544 and recall down 0.01267. Omissions increased in T24, T28, T32 and T40 by approximately 141, 28, 118 and 121 nm. Increased selectivity remains plausible.
+The replicated tanh advantage is precision-led, with reduced recall and recurrent region 4 losses. The relevant literature motivates spatially selective calibration and cross-validation. A single recall-targeted threshold could conceal differences between ambiguous membrane neighborhoods and confident predictions.
 
 <a id="nonlinear-head"></a>
 
@@ -118,6 +119,26 @@ Tanh gained 0.00578 mean Dice against identity, winning three regions, with prec
 **Cost and data** · Eight fits, 48 training calibration maps and 16 validation maps. Reuse the original cached encoder and four verified parent fits. No new labels or encoder passes.
 
 [Wei Jiang et al.](papers.md#classifier-2605-07221v1) · [Tommie Kerssies et al.](papers.md#classifier-2404-12172v2) · [Dietlmeier, Julia et al.](papers.md#classifier-32863491) · [Erfan Amidi et al.](papers.md#classifier-2611-27796v1) · [Zice Wang et al.](papers.md#classifier-2603-02293v3)
+
+<a id="method-nonlinear-head-repeat"></a>
+
+### Development proposal · nonlinear-head-repeat
+
+[Second draw · Does nonlinear feature mixing help?](../threads/nonlinear-head-repeat.md)
+
+**Future protocol** · Use only existing annotation-aware scoring domains. Exclude evaluated-region annotations from threshold selection. Leave unmarked tissue unknown throughout. Region exclusion applies to calibration and does not establish independent model-training validation.
+
+**Prediction** · Boundary-localized calibration will recover missed membrane pixels more selectively than global calibration, improving tanh region 4 Dice and narrowing its recall deficit while retaining a positive equal-region Dice advantage over equally calibrated identity.
+
+**Matched comparison** · Compare both heads under original thresholds, the proposed global recall-targeted calibration and the two-threshold rule. Use identical folds, recall targets, search grids, scoring masks and selection criteria. Include a spatially shuffled neighborhood mask matched in area to test whether boundary localization matters. Freeze features, weights and training pixels.
+
+**Measurement** · Test a two-threshold decision rule using frozen score maps. Define candidate boundary neighborhoods from a fixed-width dilation of each head's original predicted contour, without annotations. Allow a lower threshold inside that neighborhood and a separate threshold elsewhere. With each region held out, select the threshold pair on the remaining annotated regions to maximize equal-region Dice subject to reaching the identity head's original calibration recall. Prespecify neighborhood width, threshold grid and tie-breaking. Apply the selected pair unchanged to the held-out region. Report both region 4 fields separately.
+
+**When to reject** · Reject spatial calibration if tanh fails to improve equal-region and region 4 Dice over globally calibrated tanh, fails to narrow the original recall deficit, ties or loses against spatially calibrated identity, or fails to outperform the shuffled-mask control on equal-region Dice. Report precision, route preference, profile error and Q10 alongside recall. Treat deterioration in structural metrics as an unresolved cost.
+
+**Cost and data** · Use only existing annotation-aware scoring domains. Exclude evaluated-region annotations from threshold selection. Leave unmarked tissue unknown throughout. Region exclusion applies to calibration and does not establish independent model-training validation. No new annotations or head fitting. Requires contour-mask construction, paired threshold searches across four regional folds and shuffled-mask evaluations. Runtime is unmeasured.
+
+[Neerav Karani et al.](papers.md#classifier-2307-08163v1) · [Buddenkotte, Thomas et al.](papers.md#classifier-37302375) · [Anima Kujur](papers.md#classifier-2609-12892v2)
 
 <a id="method-five-nonlinear-head"></a>
 

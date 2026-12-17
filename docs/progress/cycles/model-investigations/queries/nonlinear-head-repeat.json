@@ -1,0 +1,15 @@
+{
+  "query": {
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Sparse annotation biomedical image segmentation decision threshold calibration precision recall tradeoffs heterogeneous confidence frozen classifier probes thin membrane structures cross-validation",
+      "limit": 8,
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ]
+    }
+  },
+  "decision": "d4cb7af5bb2af15cd2dc81d2eba33b13db94773403cd41a775c09d39d224cd1a"
+}

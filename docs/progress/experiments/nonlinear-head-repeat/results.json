@@ -1,0 +1,2562 @@
+{
+  "registration": "63a02c697202f1088bdc91c25900aa8be2a180bf1f23d62e1f0e2d6c237ae1bb",
+  "completed": "2026-12-17T06:17:31.513593+00:00",
+  "cost": {
+    "cpu_seconds": 482.65625,
+    "elapsed_seconds": 479.86526840005536,
+    "storage": 414673205,
+    "attempts": 40,
+    "jobs": {
+      "committed": 40
+    }
+  },
+  "result_digest": "f3ffbb779ab69f6fcb54cd39a749776cc6729fbbaea5175839694b607a6e5ec5",
+  "results": {
+    "candidate": "tanh",
+    "control": "identity",
+    "comparisons": {
+      "parent": {
+        "estimate": {
+          "parent": {
+            "dice": 0.37045664331628114,
+            "precision": 0.3220027733878513,
+            "recall": 0.4971703585245485
+          },
+          "candidate": {
+            "dice": 0.39366047054579484,
+            "precision": 0.39837325279613844,
+            "recall": 0.48117511250833483
+          },
+          "delta": {
+            "dice": 0.023203827229513696,
+            "precision": 0.07637047940828712,
+            "recall": -0.01599524601621366
+          },
+          "regions": {
+            "T01": {
+              "parent": {
+                "dice": 0.2698021320800895,
+                "precision": 0.2518809930111792,
+                "recall": 0.32487254190952203
+              },
+              "candidate": {
+                "dice": 0.3031946967986247,
+                "precision": 0.3003761902229959,
+                "recall": 0.33545790428098055
+              },
+              "delta": {
+                "dice": 0.03339256471853519,
+                "precision": 0.048495197211816665,
+                "recall": 0.010585362371458518
+              }
+            },
+            "T24": {
+              "parent": {
+                "dice": 0.5382048955382436,
+                "precision": 0.43309246174326915,
+                "recall": 0.7106910886893498
+              },
+              "candidate": {
+                "dice": 0.5742569206701884,
+                "precision": 0.46908350116906267,
+                "recall": 0.7402225453163928
+              },
+              "delta": {
+                "dice": 0.03605202513194483,
+                "precision": 0.035991039425793514,
+                "recall": 0.02953145662704293
+              }
+            },
+            "T32": {
+              "parent": {
+                "dice": 0.2751876422089264,
+                "precision": 0.1864712102185051,
+                "recall": 0.5679569258225727
+              },
+              "candidate": {
+                "dice": 0.3324624087740353,
+                "precision": 0.24563831426900476,
+                "recall": 0.5818660671111585
+              },
+              "delta": {
+                "dice": 0.05727476656510894,
+                "precision": 0.05916710405049966,
+                "recall": 0.01390914128858578
+              }
+            },
+            "T40": {
+              "parent": {
+                "dice": 0.3986319034378652,
+                "precision": 0.4165664285784517,
+                "recall": 0.3851608776767495
+              },
+              "candidate": {
+                "dice": 0.36472785594033097,
+                "precision": 0.5783950055234905,
+                "recall": 0.26715393332480747
+              },
+              "delta": {
+                "dice": -0.03390404749753423,
+                "precision": 0.16182857694503883,
+                "recall": -0.11800694435194203
+              }
+            }
+          },
+          "fields": 8,
+          "relative": 0.0626357433404243,
+          "wins": 3
+        },
+        "metrics": {
+          "Err": 0.4860786613392462,
+          "F": 0.012675858803476697,
+          "P": 0.007853835978835988,
+          "Q10": 0.13541666666666666,
+          "Q20": 0.17291666666666666,
+          "Q5": 0.16666666666666666,
+          "R": 0.06975811968247096,
+          "dice": 0.023203827229513682,
+          "displacement_nm": -0.9702137049316664,
+          "precision": 0.07637047940828715,
+          "recall": -0.015995246016213705
+        },
+        "regions": {
+          "T01": {
+            "Err": -0.2160460964906766,
+            "F": 0.07395812830198113,
+            "P": -0.05787037037037035,
+            "Q10": 0.16666666666666666,
+            "Q20": 0.2333333333333333,
+            "Q5": 0.16666666666666666,
+            "R": 0.0428683857123057,
+            "dice": 0.03339256471853518,
+            "displacement_nm": -1.1256831840000803,
+            "precision": 0.04849519721181667,
+            "recall": 0.010585362371458518
+          },
+          "T24": {
+            "Err": -0.27946951959242483,
+            "F": -0.04290429042904298,
+            "P": 0.0,
+            "Q10": 0.25,
+            "Q20": 0.25,
+            "Q5": 0.25,
+            "R": 0.11626031994819641,
+            "dice": 0.03605202513194483,
+            "displacement_nm": -3.3770495520002406,
+            "precision": 0.035991039425793514,
+            "recall": 0.02953145662704293
+          },
+          "T32": {
+            "Err": -0.4914974117758035,
+            "F": -0.015717581668501956,
+            "P": 0.0892857142857143,
+            "Q10": -0.125,
+            "Q20": -0.04166666666666666,
+            "Q5": -0.25,
+            "R": 0.06200891733169556,
+            "dice": 0.05727476656510891,
+            "displacement_nm": -2.755171635726585,
+            "precision": 0.059167104050499644,
+            "recall": 0.01390914128858578
+          },
+          "T40": {
+            "Err": 2.9313276732158897,
+            "F": 0.03536717900947059,
+            "P": 0.0,
+            "Q10": 0.25,
+            "Q20": 0.25,
+            "Q5": 0.5,
+            "R": 0.05789485573768616,
+            "dice": -0.0339040474975342,
+            "displacement_nm": 3.3770495520002406,
+            "precision": 0.16182857694503874,
+            "recall": -0.11800694435194205
+          }
+        },
+        "zones": {
+          "seam": {
+            "dice": 0.023860525486068568,
+            "precision": 0.06283594365277402,
+            "recall": -0.01768642203319777,
+            "R": 0.06834760432442029,
+            "F": 0.023364201860549792,
+            "P": 0.014066043083900234
+          },
+          "interior": {
+            "dice": 0.0241352072993802,
+            "precision": 0.08867760106887229,
+            "recall": -0.012893790635549476,
+            "R": 0.07511729622880618,
+            "F": 0.014278271591607949,
+            "P": 0.002740839243498827
+          }
+        },
+        "signs": {
+          "dice": {
+            "support": [
+              "T01",
+              "T24",
+              "T32"
+            ],
+            "contradiction": [
+              "T40"
+            ],
+            "tie": [],
+            "unavailable": [],
+            "result": "mixed"
+          },
+          "precision": {
+            "support": [
+              "T01",
+              "T24",
+              "T32",
+              "T40"
+            ],
+            "contradiction": [],
+            "tie": [],
+            "unavailable": [],
+            "result": "recurring support"
+          },
+          "recall": {
+            "support": [
+              "T01",
+              "T24",
+              "T32"
+            ],
+            "contradiction": [
+              "T40"
+            ],
+            "tie": [],
+            "unavailable": [],
+            "result": "mixed"
+          },
+          "R": {
+            "support": [
+              "T01",
+              "T24",
+              "T32",
+              "T40"
+            ],
+            "contradiction": [],
+            "tie": [],
+            "unavailable": [],
+            "result": "recurring support"
+          },
+          "F": {
+            "support": [
+              "T01",
+              "T40"
+            ],
+            "contradiction": [
+              "T24",
+              "T32"
+            ],
+            "tie": [],
+            "unavailable": [],
+            "result": "mixed"
+          },
+          "P": {
+            "support": [
+              "T32"
+            ],
+            "contradiction": [
+              "T01"
+            ],
+            "tie": [
+              "T24",
+              "T40"
+            ],
+            "unavailable": [],
+            "result": "mixed"
+          },
+          "Err": {
+            "support": [
+              "T01",
+              "T24",
+              "T32"
+            ],
+            "contradiction": [
+              "T40"
+            ],
+            "tie": [],
+            "unavailable": [],
+            "result": "mixed"
+          },
+          "displacement_nm": {
+            "support": [
+              "T01",
+              "T24",
+              "T32"
+            ],
+            "contradiction": [
+              "T40"
+            ],
+            "tie": [],
+            "unavailable": [],
+            "result": "mixed"
+          },
+          "Q5": {
+            "support": [
+              "T01",
+              "T24",
+              "T40"
+            ],
+            "contradiction": [
+              "T32"
+            ],
+            "tie": [],
+            "unavailable": [],
+            "result": "mixed"
+          },
+          "Q10": {
+            "support": [
+              "T01",
+              "T24",
+              "T40"
+            ],
+            "contradiction": [
+              "T32"
+            ],
+            "tie": [],
+            "unavailable": [],
+            "result": "mixed"
+          },
+          "Q20": {
+            "support": [
+              "T01",
+              "T24",
+              "T40"
+            ],
+            "contradiction": [
+              "T32"
+            ],
+            "tie": [],
+            "unavailable": [],
+            "result": "mixed"
+          }
+        }
+      },
+      "identity": {
+        "estimate": {
+          "parent": {
+            "dice": 0.3838683020373562,
+            "precision": 0.36736336371226747,
+            "recall": 0.4914753239861379
+          },
+          "candidate": {
+            "dice": 0.39366047054579484,
+            "precision": 0.39837325279613844,
+            "recall": 0.48117511250833483
+          },
+          "delta": {
+            "dice": 0.009792168508438615,
+            "precision": 0.03100988908387098,
+            "recall": -0.010300211477803078
+          },
+          "regions": {
+            "T01": {
+              "parent": {
+                "dice": 0.26830748382809244,
+                "precision": 0.2583537149849935,
+                "recall": 0.31989600382485667
+              },
+              "candidate": {
+                "dice": 0.3031946967986247,
+                "precision": 0.3003761902229959,
+                "recall": 0.33545790428098055
+              },
+              "delta": {
+                "dice": 0.034887212970532266,
+                "precision": 0.0420224752380024,
+                "recall": 0.015561900456123878
+              }
+            },
+            "T24": {
+              "parent": {
+                "dice": 0.5697943039323496,
+                "precision": 0.4662181013317461,
+                "recall": 0.7325364759518086
+              },
+              "candidate": {
+                "dice": 0.5742569206701884,
+                "precision": 0.46908350116906267,
+                "recall": 0.7402225453163928
+              },
+              "delta": {
+                "dice": 0.004462616737838765,
+                "precision": 0.00286539983731654,
+                "recall": 0.007686069364584158
+              }
+            },
+            "T32": {
+              "parent": {
+                "dice": 0.30413502708594653,
+                "precision": 0.21299405474581268,
+                "recall": 0.6008782251893761
+              },
+              "candidate": {
+                "dice": 0.3324624087740353,
+                "precision": 0.24563831426900476,
+                "recall": 0.5818660671111585
+              },
+              "delta": {
+                "dice": 0.028327381688088793,
+                "precision": 0.03264425952319208,
+                "recall": -0.019012158078217545
+              }
+            },
+            "T40": {
+              "parent": {
+                "dice": 0.3932363933030362,
+                "precision": 0.5318875837865176,
+                "recall": 0.3125905909785102
+              },
+              "candidate": {
+                "dice": 0.36472785594033097,
+                "precision": 0.5783950055234905,
+                "recall": 0.26715393332480747
+              },
+              "delta": {
+                "dice": -0.028508537362705255,
+                "precision": 0.046507421736972976,
+                "recall": -0.04543665765370275
+              }
+            }
+          },
+          "fields": 8,
+          "relative": 0.025509187542882058,
+          "wins": 3
+        },
+        "metrics": {
+          "Err": 0.30665021942576065,
+          "F": 0.0053920508637896394,
+          "P": -0.011134453781512607,
+          "Q10": -0.0625,
+          "Q20": 0.02708333333333332,
+          "Q5": -0.11041666666666666,
+          "R": 0.03596253444751104,
+          "dice": 0.009792168508438651,
+          "displacement_nm": -0.26666171493161617,
+          "precision": 0.031009889083871006,
+          "recall": -0.010300211477803054
+        },
+        "regions": {
+          "T01": {
+            "Err": -0.6254212308684094,
+            "F": 0.05020021474267855,
+            "P": 0.0,
+            "Q10": 0.0,
+            "Q20": 0.06666666666666665,
+            "Q5": -0.06666666666666667,
+            "R": 0.049347316225369774,
+            "dice": 0.03488721297053227,
+            "displacement_nm": 0.0,
+            "precision": 0.04202247523800242,
+            "recall": 0.01556190045612385
+          },
+          "T24": {
+            "Err": -0.4624272326439538,
+            "F": -0.06930693069306937,
+            "P": -0.05882352941176472,
+            "Q10": 0.0,
+            "Q20": -0.25,
+            "Q5": -0.25,
+            "R": 0.05339512228965759,
+            "dice": 0.004462616737838765,
+            "displacement_nm": 0.0,
+            "precision": 0.00286539983731654,
+            "recall": 0.007686069364584158
+          },
+          "T32": {
+            "Err": -0.35541301981182016,
+            "F": 0.03298201457710659,
+            "P": 0.01428571428571429,
+            "Q10": -0.125,
+            "Q20": 0.29166666666666663,
+            "Q5": -0.125,
+            "R": 0.04504422843456268,
+            "dice": 0.028327381688088793,
+            "displacement_nm": -2.755171635726585,
+            "precision": 0.032644259523192096,
+            "recall": -0.01901215807821746
+          },
+          "T40": {
+            "Err": 2.669862361027226,
+            "F": 0.007692904828442787,
+            "P": 0.0,
+            "Q10": -0.125,
+            "Q20": 0.0,
+            "Q5": 0.0,
+            "R": -0.0039365291595458984,
+            "dice": -0.028508537362705227,
+            "displacement_nm": 1.6885247760001203,
+            "precision": 0.046507421736972976,
+            "recall": -0.045436657653702764
+          }
+        },
+        "zones": {
+          "seam": {
+            "dice": 0.015274932371300657,
+            "precision": 0.031034175522053058,
+            "recall": -0.005161736432690897,
+            "R": 0.035721601297458015,
+            "F": 0.0021601001065104566,
+            "P": -0.0010416666666666534
+          },
+          "interior": {
+            "dice": 0.007137809340616218,
+            "precision": 0.033306760732796786,
+            "recall": -0.012914716897700206,
+            "R": 0.03640912969907125,
+            "F": 0.0047509104109497765,
+            "P": -0.0111111111111111
+          }
+        },
+        "signs": {
+          "dice": {
+            "support": [
+              "T01",
+              "T24",
+              "T32"
+            ],
+            "contradiction": [
+              "T40"
+            ],
+            "tie": [],
+            "unavailable": [],
+            "result": "mixed"
+          },
+          "precision": {
+            "support": [
+              "T01",
+              "T24",
+              "T32",
+              "T40"
+            ],
+            "contradiction": [],
+            "tie": [],
+            "unavailable": [],
+            "result": "recurring support"
+          },
+          "recall": {
+            "support": [
+              "T01",
+              "T24"
+            ],
+            "contradiction": [
+              "T32",
+              "T40"
+            ],
+            "tie": [],
+            "unavailable": [],
+            "result": "mixed"
+          },
+          "R": {
+            "support": [
+              "T01",
+              "T24",
+              "T32"
+            ],
+            "contradiction": [
+              "T40"
+            ],
+            "tie": [],
+            "unavailable": [],
+            "result": "mixed"
+          },
+          "F": {
+            "support": [
+              "T01",
+              "T32",
+              "T40"
+            ],
+            "contradiction": [
+              "T24"
+            ],
+            "tie": [],
+            "unavailable": [],
+            "result": "mixed"
+          },
+          "P": {
+            "support": [
+              "T32"
+            ],
+            "contradiction": [
+              "T24"
+            ],
+            "tie": [
+              "T01",
+              "T40"
+            ],
+            "unavailable": [],
+            "result": "mixed"
+          },
+          "Err": {
+            "support": [
+              "T01",
+              "T24",
+              "T32"
+            ],
+            "contradiction": [
+              "T40"
+            ],
+            "tie": [],
+            "unavailable": [],
+            "result": "mixed"
+          },
+          "displacement_nm": {
+            "support": [
+              "T32"
+            ],
+            "contradiction": [
+              "T40"
+            ],
+            "tie": [
+              "T01",
+              "T24"
+            ],
+            "unavailable": [],
+            "result": "mixed"
+          },
+          "Q5": {
+            "support": [],
+            "contradiction": [
+              "T01",
+              "T24",
+              "T32"
+            ],
+            "tie": [
+              "T40"
+            ],
+            "unavailable": [],
+            "result": "recurring contradiction"
+          },
+          "Q10": {
+            "support": [],
+            "contradiction": [
+              "T32",
+              "T40"
+            ],
+            "tie": [
+              "T01",
+              "T24"
+            ],
+            "unavailable": [],
+            "result": "recurring contradiction"
+          },
+          "Q20": {
+            "support": [
+              "T01",
+              "T32"
+            ],
+            "contradiction": [
+              "T24"
+            ],
+            "tie": [
+              "T40"
+            ],
+            "unavailable": [],
+            "result": "mixed"
+          }
+        }
+      }
+    },
+    "fits": {
+      "T01": {
+        "identity": {
+          "coordinate_digest": "e8d12df23605e1043bde7606498b07de63eaebc7a3aa66cc8530b300ddd80c1c",
+          "feature_cache_hashes": {
+            "T26": "d451ef053b0a854a251dac8a6c29d9356df88ff49b720a26b1fdf9a6070f294c",
+            "T38": "ff951893be73812e4b71501b0ea8b0e2865ba1b2396bddb41f20c98926552ff5",
+            "T39": "21ca029ece984470ff3325409eee13514256c639b3a5984efa839928488f4f17",
+            "T44": "88f02a26fb36c73d520adb34ad19186e645ded965978248f06ebfcc8cf1913ca",
+            "T46": "074c9ea70b5bed4547bc47d77e82cf2d1aee2a4d43ae7714b8b39e527b349f7d"
+          },
+          "fitted_state_hash": "54ee952bcce324d91b1a53ba2bbd56871bced951d9d4421c833a324a856d901e",
+          "fold": "T01",
+          "initialization": "ce978aa86166f347eb8c03c758041a93ce3e603f008275522628baf752672598",
+          "iterations": 480,
+          "method": "W+E",
+          "permutations": [
+            "b3941345b06f33cb7fb705df4c5597a3a84ee9e47481f28162f80e190221a3f7",
+            "0dbc1c3f3413ed93017aedf7c0c2c910e72198dda3c77ba97abdc4e2cee1b168",
+            "2f90c9361fb1c41a4a1e2936964e74f4386488de279371b4c3e2e6f6e23f8fbe",
+            "7c913920d463a28b7fbb8eb3483193d3bd1ed6a2715d08957fb24984ded50944",
+            "96bca56b3c8d082e9a78b52921ea16edb917963f735a5eae5fdad5ad7f395915",
+            "03e1032e79fcaeaeb319140f5a00c5bc667ad4a51ad21021b27ba65e6e604aa8",
+            "f5383c62ad50813baea31c102828e5e9cf251c1d640be96abc502dce816187af",
+            "4e679f2e97c7480e8668cef21802ec12c60ddad2bfa6d240b1d0ce987ac8b75c",
+            "145c91dd4cd561c5254695d25f06ec3e02f5d616cf674daece06463d179863a7",
+            "dd3bddbccfa798fdfbc6a1046ad43f735f2adff0fc5c9e62fb305e2040840ba4",
+            "68a280e006e981a42f07b09664a380051de2a42e2d0d28d9c9ff51303b6d0e95",
+            "3c2e3d464ddf8a86f257fbe04bc891b0173fa298cf7b4a8246a321876f27ec09"
+          ],
+          "projection_max_error": {
+            "T26": 1.9073486328125e-06,
+            "T38": 1.9073486328125e-06,
+            "T39": 1.9073486328125e-06,
+            "T44": 1.9073486328125e-06,
+            "T46": 1.9073486328125e-06
+          },
+          "recipe": {
+            "head": "identity"
+          },
+          "search": "T28",
+          "seed": 0,
+          "seed_offset": 10000,
+          "threshold": 2.767653703689575,
+          "train_fields": [
+            "T26",
+            "T38",
+            "T39",
+            "T44",
+            "T46"
+          ],
+          "training_loss": [
+            0.29404087252914907,
+            0.17580836080014706,
+            0.1454882813617587,
+            0.12878503743559122,
+            0.11805191934108734,
+            0.11033425051718951,
+            0.10464296601712704,
+            0.10018153674900532,
+            0.09661348033696412,
+            0.09421994229778648,
+            0.09200608003884554,
+            0.09028997495770455
+          ],
+          "validation_fields": [
+            "T05",
+            "T11",
+            "T17"
+          ],
+          "variant": "identity"
+        },
+        "tanh": {
+          "coordinate_digest": "e8d12df23605e1043bde7606498b07de63eaebc7a3aa66cc8530b300ddd80c1c",
+          "feature_cache_hashes": {
+            "T26": "d451ef053b0a854a251dac8a6c29d9356df88ff49b720a26b1fdf9a6070f294c",
+            "T38": "ff951893be73812e4b71501b0ea8b0e2865ba1b2396bddb41f20c98926552ff5",
+            "T39": "21ca029ece984470ff3325409eee13514256c639b3a5984efa839928488f4f17",
+            "T44": "88f02a26fb36c73d520adb34ad19186e645ded965978248f06ebfcc8cf1913ca",
+            "T46": "074c9ea70b5bed4547bc47d77e82cf2d1aee2a4d43ae7714b8b39e527b349f7d"
+          },
+          "fitted_state_hash": "1a7fe07708bbcab6ce83482e6a49a3af8f045c83b1e0362242fd4972139ecb3e",
+          "fold": "T01",
+          "initialization": "ce978aa86166f347eb8c03c758041a93ce3e603f008275522628baf752672598",
+          "iterations": 480,
+          "method": "W+E",
+          "permutations": [
+            "b3941345b06f33cb7fb705df4c5597a3a84ee9e47481f28162f80e190221a3f7",
+            "0dbc1c3f3413ed93017aedf7c0c2c910e72198dda3c77ba97abdc4e2cee1b168",
+            "2f90c9361fb1c41a4a1e2936964e74f4386488de279371b4c3e2e6f6e23f8fbe",
+            "7c913920d463a28b7fbb8eb3483193d3bd1ed6a2715d08957fb24984ded50944",
+            "96bca56b3c8d082e9a78b52921ea16edb917963f735a5eae5fdad5ad7f395915",
+            "03e1032e79fcaeaeb319140f5a00c5bc667ad4a51ad21021b27ba65e6e604aa8",
+            "f5383c62ad50813baea31c102828e5e9cf251c1d640be96abc502dce816187af",
+            "4e679f2e97c7480e8668cef21802ec12c60ddad2bfa6d240b1d0ce987ac8b75c",
+            "145c91dd4cd561c5254695d25f06ec3e02f5d616cf674daece06463d179863a7",
+            "dd3bddbccfa798fdfbc6a1046ad43f735f2adff0fc5c9e62fb305e2040840ba4",
+            "68a280e006e981a42f07b09664a380051de2a42e2d0d28d9c9ff51303b6d0e95",
+            "3c2e3d464ddf8a86f257fbe04bc891b0173fa298cf7b4a8246a321876f27ec09"
+          ],
+          "projection_max_error": {
+            "T26": 5.960464477539062e-07,
+            "T38": 5.960464477539062e-07,
+            "T39": 7.152557373046875e-07,
+            "T44": 7.152557373046875e-07,
+            "T46": 4.76837158203125e-07
+          },
+          "recipe": {
+            "head": "tanh"
+          },
+          "search": "T28",
+          "seed": 0,
+          "seed_offset": 10000,
+          "threshold": 2.811016082763672,
+          "train_fields": [
+            "T26",
+            "T38",
+            "T39",
+            "T44",
+            "T46"
+          ],
+          "training_loss": [
+            0.33538748770952226,
+            0.20467727519571782,
+            0.1630806155502796,
+            0.14008954539895058,
+            0.1255249770358205,
+            0.11501260921359062,
+            0.10692834220826626,
+            0.10059544462710619,
+            0.09504496213048697,
+            0.0907210411503911,
+            0.08675112798810006,
+            0.08323039021342993
+          ],
+          "validation_fields": [
+            "T05",
+            "T11",
+            "T17"
+          ],
+          "variant": "tanh"
+        }
+      },
+      "T24": {
+        "identity": {
+          "coordinate_digest": "3c7436d271c1f3feda3dd2dd5b512b0014973347b8b6ddd9f64150451d529f2d",
+          "feature_cache_hashes": {
+            "T05": "ab02c09b38eb194237a6748e70ef083780196406610b053e1b8521a3f5ed4f44",
+            "T11": "bb01f5ecf32c022d5a9ecdb946902d042c1ab371befa5a7c3f6ccc71afe5a809",
+            "T17": "264b68ad58c8a901bd23685040dc098a7295bee8b1475ac79e1804fecfeb39c2",
+            "T38": "ff951893be73812e4b71501b0ea8b0e2865ba1b2396bddb41f20c98926552ff5",
+            "T39": "21ca029ece984470ff3325409eee13514256c639b3a5984efa839928488f4f17",
+            "T44": "88f02a26fb36c73d520adb34ad19186e645ded965978248f06ebfcc8cf1913ca",
+            "T46": "074c9ea70b5bed4547bc47d77e82cf2d1aee2a4d43ae7714b8b39e527b349f7d"
+          },
+          "fitted_state_hash": "b1a40ed147c1ef5302aa2df3f108367d7544c20d9a1e5ffdf67746a11bfecb0a",
+          "fold": "T24",
+          "initialization": "ce978aa86166f347eb8c03c758041a93ce3e603f008275522628baf752672598",
+          "iterations": 672,
+          "method": "W+E",
+          "permutations": [
+            "925226fcbb1bd796b2e15e905294fcf5e508bf86909fdb67562af1d47f121278",
+            "58fc565ff9dc34b16437aaa12ab63825427fc759a21c5f9ee07f8760e99ea7b7",
+            "01537ccfc17a422657f7ec19d327b3936db52957d9dec35248f2d2963d9bf743",
+            "ed7af3309b7aad8ae065b01c8f536685544c5959d1bc92359d0c13dd625bb657",
+            "b34a97d70edd99de0341eda4acec394f6435e5e106e26664062acc32bffd3cc3",
+            "c10e4444d36b427dd1110e9f0ed8f9e5a1d83d6efc504d46807b5e37f22691fb",
+            "dd5a523b8594542ae60ed62cc05839a95bea0eb642573d514b98e85eaac94fa2",
+            "993ede8d3bcdc7ca5858fc329977add85063216ebd47fac783a5fb59f1bdad81",
+            "1a2df460e2b46dd0062b05bb772a2150b7713157ff3029efdf73b3bb28c5894e",
+            "84b61b05c4b3ce1325a6862ab43f290154cbcb74705e4ff5a9fd530ff80094b2",
+            "1531baec62c176dd5b1d690f49f55e34b45e5e60be17b8365489c29a7eec3423",
+            "344459f04c6bf7f3ac4d4325219a46fcd8e908ec68fb15c0d95b9d69d42d3db7"
+          ],
+          "projection_max_error": {
+            "T05": 1.9073486328125e-06,
+            "T11": 1.9073486328125e-06,
+            "T17": 1.9073486328125e-06,
+            "T38": 1.9073486328125e-06,
+            "T39": 1.9073486328125e-06,
+            "T44": 1.9073486328125e-06,
+            "T46": 1.9073486328125e-06
+          },
+          "recipe": {
+            "head": "identity"
+          },
+          "search": "T28",
+          "seed": 0,
+          "seed_offset": 10000,
+          "threshold": 2.8533244132995605,
+          "train_fields": [
+            "T05",
+            "T11",
+            "T17",
+            "T38",
+            "T39",
+            "T44",
+            "T46"
+          ],
+          "training_loss": [
+            0.2735489026776382,
+            0.17619051864104612,
+            0.15365203230508737,
+            0.14168905160788978,
+            0.1344966280407139,
+            0.1291731647881014,
+            0.12522779990519797,
+            0.12222030186759573,
+            0.11985025022711072,
+            0.11805835459381342,
+            0.11634085194340774,
+            0.1146197695551174
+          ],
+          "validation_fields": [
+            "T26"
+          ],
+          "variant": "identity"
+        },
+        "tanh": {
+          "coordinate_digest": "3c7436d271c1f3feda3dd2dd5b512b0014973347b8b6ddd9f64150451d529f2d",
+          "feature_cache_hashes": {
+            "T05": "ab02c09b38eb194237a6748e70ef083780196406610b053e1b8521a3f5ed4f44",
+            "T11": "bb01f5ecf32c022d5a9ecdb946902d042c1ab371befa5a7c3f6ccc71afe5a809",
+            "T17": "264b68ad58c8a901bd23685040dc098a7295bee8b1475ac79e1804fecfeb39c2",
+            "T38": "ff951893be73812e4b71501b0ea8b0e2865ba1b2396bddb41f20c98926552ff5",
+            "T39": "21ca029ece984470ff3325409eee13514256c639b3a5984efa839928488f4f17",
+            "T44": "88f02a26fb36c73d520adb34ad19186e645ded965978248f06ebfcc8cf1913ca",
+            "T46": "074c9ea70b5bed4547bc47d77e82cf2d1aee2a4d43ae7714b8b39e527b349f7d"
+          },
+          "fitted_state_hash": "5b0dd6256ab07706e72609332b7c3fdba4b86775726f2632bab96c82722ba997",
+          "fold": "T24",
+          "initialization": "ce978aa86166f347eb8c03c758041a93ce3e603f008275522628baf752672598",
+          "iterations": 672,
+          "method": "W+E",
+          "permutations": [
+            "925226fcbb1bd796b2e15e905294fcf5e508bf86909fdb67562af1d47f121278",
+            "58fc565ff9dc34b16437aaa12ab63825427fc759a21c5f9ee07f8760e99ea7b7",
+            "01537ccfc17a422657f7ec19d327b3936db52957d9dec35248f2d2963d9bf743",
+            "ed7af3309b7aad8ae065b01c8f536685544c5959d1bc92359d0c13dd625bb657",
+            "b34a97d70edd99de0341eda4acec394f6435e5e106e26664062acc32bffd3cc3",
+            "c10e4444d36b427dd1110e9f0ed8f9e5a1d83d6efc504d46807b5e37f22691fb",
+            "dd5a523b8594542ae60ed62cc05839a95bea0eb642573d514b98e85eaac94fa2",
+            "993ede8d3bcdc7ca5858fc329977add85063216ebd47fac783a5fb59f1bdad81",
+            "1a2df460e2b46dd0062b05bb772a2150b7713157ff3029efdf73b3bb28c5894e",
+            "84b61b05c4b3ce1325a6862ab43f290154cbcb74705e4ff5a9fd530ff80094b2",
+            "1531baec62c176dd5b1d690f49f55e34b45e5e60be17b8365489c29a7eec3423",
+            "344459f04c6bf7f3ac4d4325219a46fcd8e908ec68fb15c0d95b9d69d42d3db7"
+          ],
+          "projection_max_error": {
+            "T05": 7.152557373046875e-07,
+            "T11": 7.152557373046875e-07,
+            "T17": 9.5367431640625e-07,
+            "T38": 7.152557373046875e-07,
+            "T39": 8.344650268554688e-07,
+            "T44": 7.152557373046875e-07,
+            "T46": 5.960464477539062e-07
+          },
+          "recipe": {
+            "head": "tanh"
+          },
+          "search": "T28",
+          "seed": 0,
+          "seed_offset": 10000,
+          "threshold": 2.7858166694641113,
+          "train_fields": [
+            "T05",
+            "T11",
+            "T17",
+            "T38",
+            "T39",
+            "T44",
+            "T46"
+          ],
+          "training_loss": [
+            0.3076612002083233,
+            0.19307430806968892,
+            0.16136949522686855,
+            0.14443964205150092,
+            0.13353746544037545,
+            0.12497613871736186,
+            0.11780221148261003,
+            0.11164242095713105,
+            0.10613987634756736,
+            0.10137116709457976,
+            0.09695616018559251,
+            0.09283902748887028
+          ],
+          "validation_fields": [
+            "T26"
+          ],
+          "variant": "tanh"
+        }
+      },
+      "T32": {
+        "identity": {
+          "coordinate_digest": "57ace20a3244568e09fd70762b6040352ea56dc86d2c8015cffc966eadf424a9",
+          "feature_cache_hashes": {
+            "T05": "ab02c09b38eb194237a6748e70ef083780196406610b053e1b8521a3f5ed4f44",
+            "T11": "bb01f5ecf32c022d5a9ecdb946902d042c1ab371befa5a7c3f6ccc71afe5a809",
+            "T17": "264b68ad58c8a901bd23685040dc098a7295bee8b1475ac79e1804fecfeb39c2",
+            "T26": "d451ef053b0a854a251dac8a6c29d9356df88ff49b720a26b1fdf9a6070f294c",
+            "T44": "88f02a26fb36c73d520adb34ad19186e645ded965978248f06ebfcc8cf1913ca",
+            "T46": "074c9ea70b5bed4547bc47d77e82cf2d1aee2a4d43ae7714b8b39e527b349f7d"
+          },
+          "fitted_state_hash": "3997ee2a4d8b883cf9ac6f46706cc8b9d856e5a90d3389f279b46b45f9ad0081",
+          "fold": "T32",
+          "initialization": "ce978aa86166f347eb8c03c758041a93ce3e603f008275522628baf752672598",
+          "iterations": 576,
+          "method": "W+E",
+          "permutations": [
+            "254cf578b9237e9b1e56e438b3f10cd855173d66353de89609fca2bc7590f416",
+            "e022b9ce55f0c82a321462e2ffffd237daa1845c561aa56ab73bcbb279e686c5",
+            "d8099e2406d0641ac6942715de158a9f89a8eb1a0c0c63bcbb2ec71d73b7709a",
+            "1435963c725a5479f233dcbe12b9c175461fd220fb0005c7a9f12273b4d34506",
+            "e630000d7a0c7aa53a779cc68eaa2dce41147336b46357b33aab8113d5fa8b73",
+            "1c7d93ab13f04e17c99b979ef240dce94ee660ba38f94952e8c7cbf192a05d04",
+            "303957ee871320f89bba77879f75b8e9c0b1551f3e5ee1163d0bf3b1b0e285b7",
+            "9766139a6a8bb3bc6f0b2aa9d951579140d58468f4683c0def7d570cc0b1241b",
+            "e74ccc4350bb5c51f0b20832f797eb3086e8ba8f937c8b6a8e8314c7a20a44a6",
+            "2237cb1c1dc5f5f335aafc54731fe7ac50ddc80d3ecd8243a5b38b57b17b991c",
+            "ca64da0753108b74ca23a01282c7a0a25ee277645cbe26c940649662bd53f73e",
+            "9ffa0a507d19f34e3b80202913646b95d408e0ecb20b6e589d7abaa7f0628b1e"
+          ],
+          "projection_max_error": {
+            "T05": 1.9073486328125e-06,
+            "T11": 1.9073486328125e-06,
+            "T17": 9.5367431640625e-07,
+            "T26": 1.9073486328125e-06,
+            "T44": 1.9073486328125e-06,
+            "T46": 9.5367431640625e-07
+          },
+          "recipe": {
+            "head": "identity"
+          },
+          "search": "T28",
+          "seed": 0,
+          "seed_offset": 10000,
+          "threshold": 2.665247917175293,
+          "train_fields": [
+            "T05",
+            "T11",
+            "T17",
+            "T26",
+            "T44",
+            "T46"
+          ],
+          "training_loss": [
+            0.29546952433884144,
+            0.19362985404829183,
+            0.1660235639040669,
+            0.15196504397317767,
+            0.14291175516943136,
+            0.13623444782570004,
+            0.13156168644006053,
+            0.12797288224101067,
+            0.12469294760376215,
+            0.1222390211187303,
+            0.12085264905666311,
+            0.1185714543486635
+          ],
+          "validation_fields": [
+            "T38",
+            "T39"
+          ],
+          "variant": "identity"
+        },
+        "tanh": {
+          "coordinate_digest": "57ace20a3244568e09fd70762b6040352ea56dc86d2c8015cffc966eadf424a9",
+          "feature_cache_hashes": {
+            "T05": "ab02c09b38eb194237a6748e70ef083780196406610b053e1b8521a3f5ed4f44",
+            "T11": "bb01f5ecf32c022d5a9ecdb946902d042c1ab371befa5a7c3f6ccc71afe5a809",
+            "T17": "264b68ad58c8a901bd23685040dc098a7295bee8b1475ac79e1804fecfeb39c2",
+            "T26": "d451ef053b0a854a251dac8a6c29d9356df88ff49b720a26b1fdf9a6070f294c",
+            "T44": "88f02a26fb36c73d520adb34ad19186e645ded965978248f06ebfcc8cf1913ca",
+            "T46": "074c9ea70b5bed4547bc47d77e82cf2d1aee2a4d43ae7714b8b39e527b349f7d"
+          },
+          "fitted_state_hash": "d11cad632be40d89e5b68b2dac78c637a2eecd31402583869158d549528f1fd0",
+          "fold": "T32",
+          "initialization": "ce978aa86166f347eb8c03c758041a93ce3e603f008275522628baf752672598",
+          "iterations": 576,
+          "method": "W+E",
+          "permutations": [
+            "254cf578b9237e9b1e56e438b3f10cd855173d66353de89609fca2bc7590f416",
+            "e022b9ce55f0c82a321462e2ffffd237daa1845c561aa56ab73bcbb279e686c5",
+            "d8099e2406d0641ac6942715de158a9f89a8eb1a0c0c63bcbb2ec71d73b7709a",
+            "1435963c725a5479f233dcbe12b9c175461fd220fb0005c7a9f12273b4d34506",
+            "e630000d7a0c7aa53a779cc68eaa2dce41147336b46357b33aab8113d5fa8b73",
+            "1c7d93ab13f04e17c99b979ef240dce94ee660ba38f94952e8c7cbf192a05d04",
+            "303957ee871320f89bba77879f75b8e9c0b1551f3e5ee1163d0bf3b1b0e285b7",
+            "9766139a6a8bb3bc6f0b2aa9d951579140d58468f4683c0def7d570cc0b1241b",
+            "e74ccc4350bb5c51f0b20832f797eb3086e8ba8f937c8b6a8e8314c7a20a44a6",
+            "2237cb1c1dc5f5f335aafc54731fe7ac50ddc80d3ecd8243a5b38b57b17b991c",
+            "ca64da0753108b74ca23a01282c7a0a25ee277645cbe26c940649662bd53f73e",
+            "9ffa0a507d19f34e3b80202913646b95d408e0ecb20b6e589d7abaa7f0628b1e"
+          ],
+          "projection_max_error": {
+            "T05": 7.152557373046875e-07,
+            "T11": 5.960464477539062e-07,
+            "T17": 7.152557373046875e-07,
+            "T26": 4.76837158203125e-07,
+            "T44": 7.152557373046875e-07,
+            "T46": 5.066394805908203e-07
+          },
+          "recipe": {
+            "head": "tanh"
+          },
+          "search": "T28",
+          "seed": 0,
+          "seed_offset": 10000,
+          "threshold": 2.6387712955474854,
+          "train_fields": [
+            "T05",
+            "T11",
+            "T17",
+            "T26",
+            "T44",
+            "T46"
+          ],
+          "training_loss": [
+            0.33077320239196223,
+            0.2139265195777019,
+            0.1770231407135725,
+            0.15738841673980156,
+            0.14452317000056306,
+            0.1349695585668087,
+            0.12719194466869035,
+            0.1205966427611808,
+            0.11473438159252207,
+            0.10953921529774864,
+            0.10492460227881868,
+            0.10034356794009607
+          ],
+          "validation_fields": [
+            "T38",
+            "T39"
+          ],
+          "variant": "tanh"
+        }
+      },
+      "T40": {
+        "identity": {
+          "coordinate_digest": "3f9095e0f04eaacf25df2f9e1487402e8b2e1eb1891b59cec38268cf3d92ba38",
+          "feature_cache_hashes": {
+            "T05": "ab02c09b38eb194237a6748e70ef083780196406610b053e1b8521a3f5ed4f44",
+            "T11": "bb01f5ecf32c022d5a9ecdb946902d042c1ab371befa5a7c3f6ccc71afe5a809",
+            "T17": "264b68ad58c8a901bd23685040dc098a7295bee8b1475ac79e1804fecfeb39c2",
+            "T26": "d451ef053b0a854a251dac8a6c29d9356df88ff49b720a26b1fdf9a6070f294c",
+            "T38": "ff951893be73812e4b71501b0ea8b0e2865ba1b2396bddb41f20c98926552ff5",
+            "T39": "21ca029ece984470ff3325409eee13514256c639b3a5984efa839928488f4f17"
+          },
+          "fitted_state_hash": "25c2bb95f885bd9ad077d13889749ff940b66892c7ea25f06bc91dc7c8d927fd",
+          "fold": "T40",
+          "initialization": "ce978aa86166f347eb8c03c758041a93ce3e603f008275522628baf752672598",
+          "iterations": 576,
+          "method": "W+E",
+          "permutations": [
+            "254cf578b9237e9b1e56e438b3f10cd855173d66353de89609fca2bc7590f416",
+            "e022b9ce55f0c82a321462e2ffffd237daa1845c561aa56ab73bcbb279e686c5",
+            "d8099e2406d0641ac6942715de158a9f89a8eb1a0c0c63bcbb2ec71d73b7709a",
+            "1435963c725a5479f233dcbe12b9c175461fd220fb0005c7a9f12273b4d34506",
+            "e630000d7a0c7aa53a779cc68eaa2dce41147336b46357b33aab8113d5fa8b73",
+            "1c7d93ab13f04e17c99b979ef240dce94ee660ba38f94952e8c7cbf192a05d04",
+            "303957ee871320f89bba77879f75b8e9c0b1551f3e5ee1163d0bf3b1b0e285b7",
+            "9766139a6a8bb3bc6f0b2aa9d951579140d58468f4683c0def7d570cc0b1241b",
+            "e74ccc4350bb5c51f0b20832f797eb3086e8ba8f937c8b6a8e8314c7a20a44a6",
+            "2237cb1c1dc5f5f335aafc54731fe7ac50ddc80d3ecd8243a5b38b57b17b991c",
+            "ca64da0753108b74ca23a01282c7a0a25ee277645cbe26c940649662bd53f73e",
+            "9ffa0a507d19f34e3b80202913646b95d408e0ecb20b6e589d7abaa7f0628b1e"
+          ],
+          "projection_max_error": {
+            "T05": 1.9073486328125e-06,
+            "T11": 1.9073486328125e-06,
+            "T17": 1.9073486328125e-06,
+            "T26": 1.9073486328125e-06,
+            "T38": 1.9073486328125e-06,
+            "T39": 1.9073486328125e-06
+          },
+          "recipe": {
+            "head": "identity"
+          },
+          "search": "T28",
+          "seed": 0,
+          "seed_offset": 10000,
+          "threshold": 2.969850540161133,
+          "train_fields": [
+            "T05",
+            "T11",
+            "T17",
+            "T26",
+            "T38",
+            "T39"
+          ],
+          "training_loss": [
+            0.25886704710622627,
+            0.17228470804790655,
+            0.15058834323038658,
+            0.13858118715385595,
+            0.13074021196613708,
+            0.12498903134837747,
+            0.12073593415940802,
+            0.11708709706241886,
+            0.11420785620187719,
+            0.11166785098612309,
+            0.10993264041220148,
+            0.10824581095948815
+          ],
+          "validation_fields": [
+            "T44",
+            "T46"
+          ],
+          "variant": "identity"
+        },
+        "tanh": {
+          "coordinate_digest": "3f9095e0f04eaacf25df2f9e1487402e8b2e1eb1891b59cec38268cf3d92ba38",
+          "feature_cache_hashes": {
+            "T05": "ab02c09b38eb194237a6748e70ef083780196406610b053e1b8521a3f5ed4f44",
+            "T11": "bb01f5ecf32c022d5a9ecdb946902d042c1ab371befa5a7c3f6ccc71afe5a809",
+            "T17": "264b68ad58c8a901bd23685040dc098a7295bee8b1475ac79e1804fecfeb39c2",
+            "T26": "d451ef053b0a854a251dac8a6c29d9356df88ff49b720a26b1fdf9a6070f294c",
+            "T38": "ff951893be73812e4b71501b0ea8b0e2865ba1b2396bddb41f20c98926552ff5",
+            "T39": "21ca029ece984470ff3325409eee13514256c639b3a5984efa839928488f4f17"
+          },
+          "fitted_state_hash": "b50c52844f72185060050e81546ce9630a385e0b2389712834036ab05b222ef4",
+          "fold": "T40",
+          "initialization": "ce978aa86166f347eb8c03c758041a93ce3e603f008275522628baf752672598",
+          "iterations": 576,
+          "method": "W+E",
+          "permutations": [
+            "254cf578b9237e9b1e56e438b3f10cd855173d66353de89609fca2bc7590f416",
+            "e022b9ce55f0c82a321462e2ffffd237daa1845c561aa56ab73bcbb279e686c5",
+            "d8099e2406d0641ac6942715de158a9f89a8eb1a0c0c63bcbb2ec71d73b7709a",
+            "1435963c725a5479f233dcbe12b9c175461fd220fb0005c7a9f12273b4d34506",
+            "e630000d7a0c7aa53a779cc68eaa2dce41147336b46357b33aab8113d5fa8b73",
+            "1c7d93ab13f04e17c99b979ef240dce94ee660ba38f94952e8c7cbf192a05d04",
+            "303957ee871320f89bba77879f75b8e9c0b1551f3e5ee1163d0bf3b1b0e285b7",
+            "9766139a6a8bb3bc6f0b2aa9d951579140d58468f4683c0def7d570cc0b1241b",
+            "e74ccc4350bb5c51f0b20832f797eb3086e8ba8f937c8b6a8e8314c7a20a44a6",
+            "2237cb1c1dc5f5f335aafc54731fe7ac50ddc80d3ecd8243a5b38b57b17b991c",
+            "ca64da0753108b74ca23a01282c7a0a25ee277645cbe26c940649662bd53f73e",
+            "9ffa0a507d19f34e3b80202913646b95d408e0ecb20b6e589d7abaa7f0628b1e"
+          ],
+          "projection_max_error": {
+            "T05": 5.364418029785156e-07,
+            "T11": 5.364418029785156e-07,
+            "T17": 7.152557373046875e-07,
+            "T26": 4.76837158203125e-07,
+            "T38": 7.152557373046875e-07,
+            "T39": 4.76837158203125e-07
+          },
+          "recipe": {
+            "head": "tanh"
+          },
+          "search": "T28",
+          "seed": 0,
+          "seed_offset": 10000,
+          "threshold": 2.990936040878296,
+          "train_fields": [
+            "T05",
+            "T11",
+            "T17",
+            "T26",
+            "T38",
+            "T39"
+          ],
+          "training_loss": [
+            0.2961553543185194,
+            0.19155265359828869,
+            0.16091923881322145,
+            0.14377156551927328,
+            0.13286409744371971,
+            0.12473504881684978,
+            0.11819162266328931,
+            0.11251371772959828,
+            0.1076291158484916,
+            0.1030645091086626,
+            0.0990795303756992,
+            0.09561821073293686
+          ],
+          "validation_fields": [
+            "T44",
+            "T46"
+          ],
+          "variant": "tanh"
+        }
+      }
+    },
+    "control_effect": {
+      "parent": {
+        "dice": 0.37045664331628114,
+        "precision": 0.3220027733878513,
+        "recall": 0.4971703585245485
+      },
+      "candidate": {
+        "dice": 0.3838683020373562,
+        "precision": 0.36736336371226747,
+        "recall": 0.4914753239861379
+      },
+      "delta": {
+        "dice": 0.013411658721075082,
+        "precision": 0.04536059032441614,
+        "recall": -0.005695034538410582
+      },
+      "regions": {
+        "T01": {
+          "parent": {
+            "dice": 0.2698021320800895,
+            "precision": 0.2518809930111792,
+            "recall": 0.32487254190952203
+          },
+          "candidate": {
+            "dice": 0.26830748382809244,
+            "precision": 0.2583537149849935,
+            "recall": 0.31989600382485667
+          },
+          "delta": {
+            "dice": -0.0014946482519970772,
+            "precision": 0.006472721973814266,
+            "recall": -0.004976538084665361
+          }
+        },
+        "T24": {
+          "parent": {
+            "dice": 0.5382048955382436,
+            "precision": 0.43309246174326915,
+            "recall": 0.7106910886893498
+          },
+          "candidate": {
+            "dice": 0.5697943039323496,
+            "precision": 0.4662181013317461,
+            "recall": 0.7325364759518086
+          },
+          "delta": {
+            "dice": 0.03158940839410607,
+            "precision": 0.033125639588476974,
+            "recall": 0.02184538726245877
+          }
+        },
+        "T32": {
+          "parent": {
+            "dice": 0.2751876422089264,
+            "precision": 0.1864712102185051,
+            "recall": 0.5679569258225727
+          },
+          "candidate": {
+            "dice": 0.30413502708594653,
+            "precision": 0.21299405474581268,
+            "recall": 0.6008782251893761
+          },
+          "delta": {
+            "dice": 0.028947384877020144,
+            "precision": 0.026522844527307576,
+            "recall": 0.032921299366803325
+          }
+        },
+        "T40": {
+          "parent": {
+            "dice": 0.3986319034378652,
+            "precision": 0.4165664285784517,
+            "recall": 0.3851608776767495
+          },
+          "candidate": {
+            "dice": 0.3932363933030362,
+            "precision": 0.5318875837865176,
+            "recall": 0.3125905909785102
+          },
+          "delta": {
+            "dice": -0.005395510134828974,
+            "precision": 0.11532115520806585,
+            "recall": -0.07257028669823928
+          }
+        }
+      },
+      "fields": 8,
+      "relative": 0.036203045519755304,
+      "wins": 2
+    },
+    "fields": {
+      "T05": {
+        "thresholds": {
+          "identity": 2.767653703689575,
+          "parent": 2.9807701110839844,
+          "tanh": 2.811016082763672
+        },
+        "metrics": {
+          "identity": {
+            "whole": {
+              "F": 0.35543766578249336,
+              "P": 0.6302083333333334,
+              "R": 0.2420932501554489,
+              "dice": 0.188803727735923,
+              "intersection": 17342,
+              "painted": 61658,
+              "pixels": 4194304,
+              "precision": 0.14209396457073561,
+              "predicted": 122046,
+              "recall": 0.28126115021570597,
+              "routes": 96,
+              "sites": 377,
+              "skeleton": 6134
+            },
+            "seam": {
+              "F": 0.40625,
+              "P": 0.6326530612244898,
+              "R": 0.3017479181289673,
+              "dice": 0.20847095963286663,
+              "intersection": 7132,
+              "painted": 20399,
+              "pixels": 1498140,
+              "precision": 0.14851217125127544,
+              "predicted": 48023,
+              "recall": 0.34962498161674593,
+              "routes": 49,
+              "sites": 128,
+              "skeleton": 2174
+            },
+            "interior": {
+              "F": 0.3293172690763052,
+              "P": 0.6276595744680851,
+              "R": 0.20934343338012695,
+              "dice": 0.17713086171301679,
+              "intersection": 10210,
+              "painted": 41259,
+              "pixels": 2696164,
+              "precision": 0.13793010280588466,
+              "predicted": 74023,
+              "recall": 0.24746115998933566,
+              "routes": 47,
+              "sites": 249,
+              "skeleton": 3960
+            }
+          },
+          "parent": {
+            "whole": {
+              "F": 0.2838196286472148,
+              "P": 0.6927083333333334,
+              "R": 0.20720574259757996,
+              "dice": 0.16698663199955657,
+              "intersection": 16570,
+              "painted": 61658,
+              "pixels": 4194304,
+              "precision": 0.1211248455786142,
+              "predicted": 136801,
+              "recall": 0.26874047163385123,
+              "routes": 96,
+              "sites": 377,
+              "skeleton": 6134
+            },
+            "seam": {
+              "F": 0.2890625,
+              "P": 0.7346938775510204,
+              "R": 0.21251149475574493,
+              "dice": 0.16432122204669633,
+              "intersection": 5669,
+              "painted": 20399,
+              "pixels": 1498140,
+              "precision": 0.11664609053497943,
+              "predicted": 48600,
+              "recall": 0.27790577969508307,
+              "routes": 49,
+              "sites": 128,
+              "skeleton": 2174
+            },
+            "interior": {
+              "F": 0.28112449799196787,
+              "P": 0.648936170212766,
+              "R": 0.2042929232120514,
+              "dice": 0.16840723003244246,
+              "intersection": 10901,
+              "painted": 41259,
+              "pixels": 2696164,
+              "precision": 0.12359270303057789,
+              "predicted": 88201,
+              "recall": 0.2642090210620713,
+              "routes": 47,
+              "sites": 249,
+              "skeleton": 3960
+            }
+          },
+          "tanh": {
+            "whole": {
+              "F": 0.3687002652519894,
+              "P": 0.6302083333333334,
+              "R": 0.2631235718727112,
+              "dice": 0.2059814353885817,
+              "intersection": 18496,
+              "painted": 61658,
+              "pixels": 4194304,
+              "precision": 0.15683747275949497,
+              "predicted": 117931,
+              "recall": 0.2999772941061987,
+              "routes": 96,
+              "sites": 377,
+              "skeleton": 6134
+            },
+            "seam": {
+              "F": 0.421875,
+              "P": 0.6326530612244898,
+              "R": 0.34360626339912415,
+              "dice": 0.23377284224074713,
+              "intersection": 7810,
+              "painted": 20399,
+              "pixels": 1498140,
+              "precision": 0.16825369468740575,
+              "predicted": 46418,
+              "recall": 0.3828619049953429,
+              "routes": 49,
+              "sites": 128,
+              "skeleton": 2174
+            },
+            "interior": {
+              "F": 0.3413654618473896,
+              "P": 0.6276595744680851,
+              "R": 0.2189393937587738,
+              "dice": 0.18951512786861988,
+              "intersection": 10686,
+              "painted": 41259,
+              "pixels": 2696164,
+              "precision": 0.14942737684057444,
+              "predicted": 71513,
+              "recall": 0.25899803679197264,
+              "routes": 47,
+              "sites": 249,
+              "skeleton": 3960
+            }
+          }
+        },
+        "extra": {},
+        "details": "e681fd4c755061af790d5c6a40590d4b88389ded1af7e01e9ac8ea9b6331cea6"
+      },
+      "T11": {
+        "thresholds": {
+          "identity": 2.767653703689575,
+          "parent": 2.9807701110839844,
+          "tanh": 2.811016082763672
+        },
+        "metrics": {
+          "identity": {
+            "whole": {
+              "F": 0.5901060070671378,
+              "P": 0.7272727272727273,
+              "R": 0.431023508310318,
+              "dice": 0.35192109105152586,
+              "intersection": 29649,
+              "painted": 63571,
+              "pixels": 4194304,
+              "precision": 0.28256788052646126,
+              "predicted": 104927,
+              "recall": 0.46639190826005567,
+              "routes": 22,
+              "sites": 283,
+              "skeleton": 4719
+            },
+            "seam": {
+              "F": 0.6271186440677966,
+              "P": 0.75,
+              "R": 0.46538081765174866,
+              "dice": 0.39346271705822267,
+              "intersection": 13482,
+              "painted": 26999,
+              "pixels": 1498140,
+              "precision": 0.32462497893140063,
+              "predicted": 41531,
+              "recall": 0.49935182784547577,
+              "routes": 16,
+              "sites": 118,
+              "skeleton": 2022
+            },
+            "interior": {
+              "F": 0.5636363636363636,
+              "P": 0.6666666666666666,
+              "R": 0.40526512265205383,
+              "dice": 0.3234435019206146,
+              "intersection": 16167,
+              "painted": 36572,
+              "pixels": 2696164,
+              "precision": 0.2550160893431762,
+              "predicted": 63396,
+              "recall": 0.44205949907032704,
+              "routes": 6,
+              "sites": 165,
+              "skeleton": 2697
+            }
+          },
+          "parent": {
+            "whole": {
+              "F": 0.6007067137809188,
+              "P": 0.7272727272727273,
+              "R": 0.5159991383552551,
+              "dice": 0.40088474563562976,
+              "intersection": 32080,
+              "painted": 63571,
+              "pixels": 4194304,
+              "precision": 0.3325213785954911,
+              "predicted": 96475,
+              "recall": 0.5046326155007786,
+              "routes": 22,
+              "sites": 283,
+              "skeleton": 4719
+            },
+            "seam": {
+              "F": 0.7288135593220338,
+              "P": 0.75,
+              "R": 0.6295746564865112,
+              "dice": 0.4882850535540409,
+              "intersection": 16047,
+              "painted": 26999,
+              "pixels": 1498140,
+              "precision": 0.41434067494642257,
+              "predicted": 38729,
+              "recall": 0.5943553464943147,
+              "routes": 16,
+              "sites": 118,
+              "skeleton": 2022
+            },
+            "interior": {
+              "F": 0.509090909090909,
+              "P": 0.6666666666666666,
+              "R": 0.4308491051197052,
+              "dice": 0.3399775228482368,
+              "intersection": 16033,
+              "painted": 36572,
+              "pixels": 2696164,
+              "precision": 0.2776469365843522,
+              "predicted": 57746,
+              "recall": 0.43839549382040904,
+              "routes": 6,
+              "sites": 165,
+              "skeleton": 2697
+            }
+          },
+          "tanh": {
+            "whole": {
+              "F": 0.6607773851590106,
+              "P": 0.7272727272727273,
+              "R": 0.4929010272026062,
+              "dice": 0.40340325858564985,
+              "intersection": 29278,
+              "painted": 63571,
+              "pixels": 4194304,
+              "precision": 0.3588693861541479,
+              "predicted": 81584,
+              "recall": 0.4605559138600934,
+              "routes": 22,
+              "sites": 283,
+              "skeleton": 4719
+            },
+            "seam": {
+              "F": 0.7033898305084746,
+              "P": 0.6875,
+              "R": 0.5197823643684387,
+              "dice": 0.45614397657797295,
+              "intersection": 13243,
+              "painted": 26999,
+              "pixels": 1498140,
+              "precision": 0.42628597180197,
+              "predicted": 31066,
+              "recall": 0.4904996481351161,
+              "routes": 16,
+              "sites": 118,
+              "skeleton": 2022
+            },
+            "interior": {
+              "F": 0.6303030303030303,
+              "P": 0.8333333333333334,
+              "R": 0.4727475047111511,
+              "dice": 0.36823975198070963,
+              "intersection": 16035,
+              "painted": 36572,
+              "pixels": 2696164,
+              "precision": 0.3174116156617443,
+              "predicted": 50518,
+              "recall": 0.4384501804659302,
+              "routes": 6,
+              "sites": 165,
+              "skeleton": 2697
+            }
+          }
+        },
+        "extra": {},
+        "details": "fb51b213bc2ce04239ad02f2ec710c41ac588ef1a0426f0bcdffe4271e547528"
+      },
+      "T17": {
+        "thresholds": {
+          "identity": 2.767653703689575,
+          "parent": 2.9807701110839844,
+          "tanh": 2.811016082763672
+        },
+        "metrics": {
+          "identity": {
+            "whole": {
+              "F": 0.6717948717948717,
+              "P": 0.7777777777777778,
+              "R": 0.5118135213851929,
+              "dice": 0.2641976326968285,
+              "intersection": 9609,
+              "painted": 45318,
+              "pixels": 4194304,
+              "precision": 0.3503992998577836,
+              "predicted": 27423,
+              "recall": 0.21203495299880842,
+              "routes": 9,
+              "sites": 195,
+              "skeleton": 3132
+            },
+            "seam": {
+              "F": 0.8208955223880597,
+              "P": 0.8333333333333334,
+              "R": 0.5145711898803711,
+              "dice": 0.3055504938226612,
+              "intersection": 4192,
+              "painted": 17733,
+              "pixels": 1498140,
+              "precision": 0.4318977951782403,
+              "predicted": 9706,
+              "recall": 0.23639542096655952,
+              "routes": 6,
+              "sites": 67,
+              "skeleton": 1201
+            },
+            "interior": {
+              "F": 0.59375,
+              "P": 0.6666666666666666,
+              "R": 0.510098397731781,
+              "dice": 0.23915058937795242,
+              "intersection": 5417,
+              "painted": 27585,
+              "pixels": 2696164,
+              "precision": 0.3057515380707795,
+              "predicted": 17717,
+              "recall": 0.19637484139931122,
+              "routes": 3,
+              "sites": 128,
+              "skeleton": 1931
+            }
+          },
+          "parent": {
+            "whole": {
+              "F": 0.6615384615384615,
+              "P": 0.8888888888888888,
+              "R": 0.4811621904373169,
+              "dice": 0.2415350186050823,
+              "intersection": 9120,
+              "painted": 45318,
+              "pixels": 4194304,
+              "precision": 0.30199675485943245,
+              "predicted": 30199,
+              "recall": 0.20124453859393618,
+              "routes": 9,
+              "sites": 195,
+              "skeleton": 3132
+            },
+            "seam": {
+              "F": 0.8507462686567164,
+              "P": 1.0,
+              "R": 0.5420482754707336,
+              "dice": 0.30647852078409565,
+              "intersection": 4409,
+              "painted": 17733,
+              "pixels": 1498140,
+              "precision": 0.3994021197572244,
+              "predicted": 11039,
+              "recall": 0.2486324930919754,
+              "routes": 6,
+              "sites": 67,
+              "skeleton": 1201
+            },
+            "interior": {
+              "F": 0.5625,
+              "P": 0.6666666666666666,
+              "R": 0.44329363107681274,
+              "dice": 0.20156166434912826,
+              "intersection": 4711,
+              "painted": 27585,
+              "pixels": 2696164,
+              "precision": 0.2458768267223382,
+              "predicted": 19160,
+              "recall": 0.17078122167844842,
+              "routes": 3,
+              "sites": 128,
+              "skeleton": 1931
+            }
+          },
+          "tanh": {
+            "whole": {
+              "F": 0.7384615384615385,
+              "P": 0.7777777777777778,
+              "R": 0.5769476294517517,
+              "dice": 0.3001993964216426,
+              "intersection": 11141,
+              "painted": 45318,
+              "pixels": 4194304,
+              "precision": 0.3854217117553449,
+              "predicted": 28906,
+              "recall": 0.24584050487664946,
+              "routes": 9,
+              "sites": 195,
+              "skeleton": 3132
+            },
+            "seam": {
+              "F": 0.8656716417910447,
+              "P": 0.8333333333333334,
+              "R": 0.5653622150421143,
+              "dice": 0.33781013642468366,
+              "intersection": 4779,
+              "painted": 17733,
+              "pixels": 1498140,
+              "precision": 0.45251396648044695,
+              "predicted": 10561,
+              "recall": 0.2694975469463712,
+              "routes": 6,
+              "sites": 67,
+              "skeleton": 1201
+            },
+            "interior": {
+              "F": 0.671875,
+              "P": 0.6666666666666666,
+              "R": 0.5841532945632935,
+              "dice": 0.27703026344437187,
+              "intersection": 6362,
+              "painted": 27585,
+              "pixels": 2696164,
+              "precision": 0.3467974925047697,
+              "predicted": 18345,
+              "recall": 0.2306325901758202,
+              "routes": 3,
+              "sites": 128,
+              "skeleton": 1931
+            }
+          }
+        },
+        "extra": {},
+        "details": "df206081e6b036a4bdff13c58e4ccb5e6ca6d07831de38294d4cf2b4c05c60f4"
+      },
+      "T26": {
+        "thresholds": {
+          "identity": 2.8533244132995605,
+          "parent": 2.9253244400024414,
+          "tanh": 2.7858166694641113
+        },
+        "metrics": {
+          "identity": {
+            "whole": {
+              "F": 0.7623762376237624,
+              "P": 0.9411764705882353,
+              "R": 0.44509369134902954,
+              "dice": 0.5697943039323496,
+              "intersection": 100263,
+              "painted": 136871,
+              "pixels": 4194304,
+              "precision": 0.4662181013317461,
+              "predicted": 215056,
+              "recall": 0.7325364759518086,
+              "routes": 17,
+              "sites": 303,
+              "skeleton": 4963
+            },
+            "seam": {
+              "F": 0.8380952380952381,
+              "P": 0.9333333333333333,
+              "R": 0.3862546682357788,
+              "dice": 0.5707100317832567,
+              "intersection": 36990,
+              "painted": 51357,
+              "pixels": 1498140,
+              "precision": 0.4725888260019675,
+              "predicted": 78271,
+              "recall": 0.7202523511887376,
+              "routes": 15,
+              "sites": 105,
+              "skeleton": 1877
+            },
+            "interior": {
+              "F": 0.7222222222222222,
+              "P": 1.0,
+              "R": 0.48088139295578003,
+              "dice": 0.5692603205592468,
+              "intersection": 63273,
+              "painted": 85514,
+              "pixels": 2696164,
+              "precision": 0.46257265050992435,
+              "predicted": 136785,
+              "recall": 0.7399139322216245,
+              "routes": 2,
+              "sites": 198,
+              "skeleton": 3086
+            }
+          },
+          "parent": {
+            "whole": {
+              "F": 0.735973597359736,
+              "P": 0.8823529411764706,
+              "R": 0.3822284936904907,
+              "dice": 0.5382048955382436,
+              "intersection": 97273,
+              "painted": 136871,
+              "pixels": 4194304,
+              "precision": 0.43309246174326915,
+              "predicted": 224601,
+              "recall": 0.7106910886893498,
+              "routes": 17,
+              "sites": 303,
+              "skeleton": 4963
+            },
+            "seam": {
+              "F": 0.780952380952381,
+              "P": 0.8666666666666667,
+              "R": 0.34256792068481445,
+              "dice": 0.551207084426846,
+              "intersection": 35915,
+              "painted": 51357,
+              "pixels": 1498140,
+              "precision": 0.4548678394569196,
+              "predicted": 78957,
+              "recall": 0.6993204431723037,
+              "routes": 15,
+              "sites": 105,
+              "skeleton": 1877
+            },
+            "interior": {
+              "F": 0.7121212121212122,
+              "P": 1.0,
+              "R": 0.4063512682914734,
+              "dice": 0.5308749859403525,
+              "intersection": 61358,
+              "painted": 85514,
+              "pixels": 2696164,
+              "precision": 0.4212875230012908,
+              "predicted": 145644,
+              "recall": 0.7175199382557242,
+              "routes": 2,
+              "sites": 198,
+              "skeleton": 3086
+            }
+          },
+          "tanh": {
+            "whole": {
+              "F": 0.693069306930693,
+              "P": 0.8823529411764706,
+              "R": 0.49848881363868713,
+              "dice": 0.5742569206701884,
+              "intersection": 101315,
+              "painted": 136871,
+              "pixels": 4194304,
+              "precision": 0.46908350116906267,
+              "predicted": 215985,
+              "recall": 0.7402225453163928,
+              "routes": 17,
+              "sites": 303,
+              "skeleton": 4963
+            },
+            "seam": {
+              "F": 0.7523809523809524,
+              "P": 0.8666666666666667,
+              "R": 0.46776771545410156,
+              "dice": 0.5886479059280796,
+              "intersection": 38771,
+              "painted": 51357,
+              "pixels": 1498140,
+              "precision": 0.4823943661971831,
+              "predicted": 80372,
+              "recall": 0.754931168097825,
+              "routes": 15,
+              "sites": 105,
+              "skeleton": 1877
+            },
+            "interior": {
+              "F": 0.6616161616161617,
+              "P": 1.0,
+              "R": 0.5171743631362915,
+              "dice": 0.5656839734632134,
+              "intersection": 62544,
+              "painted": 85514,
+              "pixels": 2696164,
+              "precision": 0.4611947232197503,
+              "predicted": 135613,
+              "recall": 0.7313890123254672,
+              "routes": 2,
+              "sites": 198,
+              "skeleton": 3086
+            }
+          }
+        },
+        "extra": {},
+        "details": "347f56bfbbb6d8525f514da3543e67ab225a697e7b15cda4d205c33771e3f3aa"
+      },
+      "T38": {
+        "thresholds": {
+          "identity": 2.665247917175293,
+          "parent": 2.8054847717285156,
+          "tanh": 2.6387712955474854
+        },
+        "metrics": {
+          "identity": {
+            "whole": {
+              "F": 0.7116564417177914,
+              "P": 0.7857142857142857,
+              "R": 0.565153181552887,
+              "dice": 0.2932119921121176,
+              "intersection": 27805,
+              "painted": 36682,
+              "pixels": 4194304,
+              "precision": 0.18176053760066938,
+              "predicted": 152976,
+              "recall": 0.7580011994983916,
+              "routes": 14,
+              "sites": 163,
+              "skeleton": 2709
+            },
+            "seam": {
+              "F": 0.7446808510638298,
+              "P": 0.6666666666666666,
+              "R": 0.570270299911499,
+              "dice": 0.2593807961192752,
+              "intersection": 7272,
+              "painted": 9838,
+              "pixels": 1498140,
+              "precision": 0.1572868451788727,
+              "predicted": 46234,
+              "recall": 0.739174628989632,
+              "routes": 9,
+              "sites": 47,
+              "skeleton": 740
+            },
+            "interior": {
+              "F": 0.6982758620689655,
+              "P": 1.0,
+              "R": 0.563230037689209,
+              "dice": 0.3074124534008055,
+              "intersection": 20533,
+              "painted": 26844,
+              "pixels": 2696164,
+              "precision": 0.1923610200296041,
+              "predicted": 106742,
+              "recall": 0.7649009089554463,
+              "routes": 5,
+              "sites": 116,
+              "skeleton": 1969
+            }
+          },
+          "parent": {
+            "whole": {
+              "F": 0.7791411042944786,
+              "P": 0.7857142857142857,
+              "R": 0.5994831919670105,
+              "dice": 0.2934025051310239,
+              "intersection": 27090,
+              "painted": 36682,
+              "pixels": 4194304,
+              "precision": 0.1830665161948655,
+              "predicted": 147979,
+              "recall": 0.738509350635189,
+              "routes": 14,
+              "sites": 163,
+              "skeleton": 2709
+            },
+            "seam": {
+              "F": 0.723404255319149,
+              "P": 0.6666666666666666,
+              "R": 0.49459460377693176,
+              "dice": 0.23038805370475776,
+              "intersection": 6881,
+              "painted": 9838,
+              "pixels": 1498140,
+              "precision": 0.13790684624017957,
+              "predicted": 49896,
+              "recall": 0.6994307786135393,
+              "routes": 9,
+              "sites": 47,
+              "skeleton": 740
+            },
+            "interior": {
+              "F": 0.8017241379310345,
+              "P": 1.0,
+              "R": 0.638903021812439,
+              "dice": 0.3235329432388515,
+              "intersection": 20209,
+              "painted": 26844,
+              "pixels": 2696164,
+              "precision": 0.20603978263307607,
+              "predicted": 98083,
+              "recall": 0.7528311727015348,
+              "routes": 5,
+              "sites": 116,
+              "skeleton": 1969
+            }
+          },
+          "tanh": {
+            "whole": {
+              "F": 0.7177914110429447,
+              "P": 0.7142857142857143,
+              "R": 0.5662606358528137,
+              "dice": 0.28530123257689205,
+              "intersection": 24767,
+              "painted": 36682,
+              "pixels": 4194304,
+              "precision": 0.1808628722487549,
+              "predicted": 136938,
+              "recall": 0.6751812878250913,
+              "routes": 14,
+              "sites": 163,
+              "skeleton": 2709
+            },
+            "seam": {
+              "F": 0.7446808510638298,
+              "P": 0.6666666666666666,
+              "R": 0.5851351618766785,
+              "dice": 0.2692505641553506,
+              "intersection": 6801,
+              "painted": 9838,
+              "pixels": 1498140,
+              "precision": 0.16718289085545723,
+              "predicted": 40680,
+              "recall": 0.6912990445212441,
+              "routes": 9,
+              "sites": 47,
+              "skeleton": 740
+            },
+            "interior": {
+              "F": 0.7068965517241379,
+              "P": 0.8,
+              "R": 0.5591670870780945,
+              "dice": 0.2918880278143328,
+              "intersection": 17966,
+              "painted": 26844,
+              "pixels": 2696164,
+              "precision": 0.1866442269733425,
+              "predicted": 96258,
+              "recall": 0.6692743257338698,
+              "routes": 5,
+              "sites": 116,
+              "skeleton": 1969
+            }
+          }
+        },
+        "extra": {},
+        "details": "c90cb976d9730cb46edeffaa329dbf4c48c25c2f1246f059dbfb3c88d1c8be7d"
+      },
+      "T39": {
+        "thresholds": {
+          "identity": 2.665247917175293,
+          "parent": 2.8054847717285156,
+          "tanh": 2.6387712955474854
+        },
+        "metrics": {
+          "identity": {
+            "whole": {
+              "F": 0.6324786324786325,
+              "P": 0.8,
+              "R": 0.42637738585472107,
+              "dice": 0.3150580620597754,
+              "intersection": 24825,
+              "painted": 55943,
+              "pixels": 4194304,
+              "precision": 0.24422757189095595,
+              "predicted": 101647,
+              "recall": 0.4437552508803604,
+              "routes": 20,
+              "sites": 234,
+              "skeleton": 4102
+            },
+            "seam": {
+              "F": 0.6333333333333333,
+              "P": 0.6666666666666666,
+              "R": 0.45325541496276855,
+              "dice": 0.29999609938760385,
+              "intersection": 7691,
+              "painted": 16375,
+              "pixels": 1498140,
+              "precision": 0.22037880741568527,
+              "predicted": 34899,
+              "recall": 0.4696793893129771,
+              "routes": 12,
+              "sites": 60,
+              "skeleton": 1198
+            },
+            "interior": {
+              "F": 0.632183908045977,
+              "P": 1.0,
+              "R": 0.4152892529964447,
+              "dice": 0.3223221340155762,
+              "intersection": 17134,
+              "painted": 39568,
+              "pixels": 2696164,
+              "precision": 0.2566968298675616,
+              "predicted": 66748,
+              "recall": 0.4330266882329155,
+              "routes": 8,
+              "sites": 174,
+              "skeleton": 2904
+            }
+          },
+          "parent": {
+            "whole": {
+              "F": 0.6623931623931624,
+              "P": 0.65,
+              "R": 0.3581179976463318,
+              "dice": 0.2569727792868289,
+              "intersection": 22232,
+              "painted": 55943,
+              "pixels": 4194304,
+              "precision": 0.18987590424214473,
+              "predicted": 117087,
+              "recall": 0.39740450100995656,
+              "routes": 20,
+              "sites": 234,
+              "skeleton": 4102
+            },
+            "seam": {
+              "F": 0.6,
+              "P": 0.5,
+              "R": 0.38564273715019226,
+              "dice": 0.22971132014271814,
+              "intersection": 7082,
+              "painted": 16375,
+              "pixels": 1498140,
+              "precision": 0.1563873247212101,
+              "predicted": 45285,
+              "recall": 0.4324885496183206,
+              "routes": 12,
+              "sites": 60,
+              "skeleton": 1198
+            },
+            "interior": {
+              "F": 0.6839080459770115,
+              "P": 0.875,
+              "R": 0.34676307439804077,
+              "dice": 0.2720660860195744,
+              "intersection": 15150,
+              "painted": 39568,
+              "pixels": 2696164,
+              "precision": 0.21099690816411798,
+              "predicted": 71802,
+              "recall": 0.38288515972503034,
+              "routes": 8,
+              "sites": 174,
+              "skeleton": 2904
+            }
+          },
+          "tanh": {
+            "whole": {
+              "F": 0.6923076923076923,
+              "P": 0.9,
+              "R": 0.5153583884239197,
+              "dice": 0.37962358497117854,
+              "intersection": 27331,
+              "painted": 55943,
+              "pixels": 4194304,
+              "precision": 0.3104137562892546,
+              "predicted": 88047,
+              "recall": 0.48855084639722574,
+              "routes": 20,
+              "sites": 234,
+              "skeleton": 4102
+            },
+            "seam": {
+              "F": 0.65,
+              "P": 0.8333333333333334,
+              "R": 0.4916527569293976,
+              "dice": 0.36040551315639596,
+              "intersection": 7910,
+              "painted": 16375,
+              "pixels": 1498140,
+              "precision": 0.28742732558139533,
+              "predicted": 27520,
+              "recall": 0.4830534351145038,
+              "routes": 12,
+              "sites": 60,
+              "skeleton": 1198
+            },
+            "interior": {
+              "F": 0.7068965517241379,
+              "P": 1.0,
+              "R": 0.525137722492218,
+              "dice": 0.3880513512163445,
+              "intersection": 19421,
+              "painted": 39568,
+              "pixels": 2696164,
+              "precision": 0.32086506848183455,
+              "predicted": 60527,
+              "recall": 0.4908259199353013,
+              "routes": 8,
+              "sites": 174,
+              "skeleton": 2904
+            }
+          }
+        },
+        "extra": {},
+        "details": "68032a0b246a896646f7c0968f624d185ae34e77a1aa61299931f0a7e4cd5121"
+      },
+      "T44": {
+        "thresholds": {
+          "identity": 2.969850540161133,
+          "parent": 3.094083786010742,
+          "tanh": 2.990936040878296
+        },
+        "metrics": {
+          "identity": {
+            "whole": {
+              "F": 0.3746312684365782,
+              "P": 0.7368421052631579,
+              "R": 0.3756336271762848,
+              "dice": 0.4011988461281697,
+              "intersection": 57092,
+              "painted": 174224,
+              "pixels": 4194304,
+              "precision": 0.5172173251315872,
+              "predicted": 110383,
+              "recall": 0.3276930847644412,
+              "routes": 19,
+              "sites": 339,
+              "skeleton": 5721
+            },
+            "seam": {
+              "F": 0.5666666666666667,
+              "P": 0.7692307692307693,
+              "R": 0.43659526109695435,
+              "dice": 0.4185331394140869,
+              "intersection": 20144,
+              "painted": 54759,
+              "pixels": 1498140,
+              "precision": 0.4853858943157996,
+              "predicted": 41501,
+              "recall": 0.36786646943881374,
+              "routes": 13,
+              "sites": 60,
+              "skeleton": 1727
+            },
+            "interior": {
+              "F": 0.3333333333333333,
+              "P": 0.6666666666666666,
+              "R": 0.3492739200592041,
+              "dice": 0.39233967092653455,
+              "intersection": 36948,
+              "painted": 119465,
+              "pixels": 2696164,
+              "precision": 0.5363955750413751,
+              "predicted": 68882,
+              "recall": 0.30927886828778306,
+              "routes": 6,
+              "sites": 279,
+              "skeleton": 3994
+            }
+          },
+          "parent": {
+            "whole": {
+              "F": 0.39823008849557523,
+              "P": 0.7368421052631579,
+              "R": 0.33368292450904846,
+              "dice": 0.416811824699586,
+              "intersection": 66043,
+              "painted": 174224,
+              "pixels": 4194304,
+              "precision": 0.46290091959179097,
+              "predicted": 142672,
+              "recall": 0.3790694737808798,
+              "routes": 19,
+              "sites": 339,
+              "skeleton": 5721
+            },
+            "seam": {
+              "F": 0.5666666666666667,
+              "P": 0.7692307692307693,
+              "R": 0.40995946526527405,
+              "dice": 0.42217555336666235,
+              "intersection": 22716,
+              "painted": 54759,
+              "pixels": 1498140,
+              "precision": 0.4297795856588781,
+              "predicted": 52855,
+              "recall": 0.41483591738344383,
+              "routes": 13,
+              "sites": 60,
+              "skeleton": 1727
+            },
+            "interior": {
+              "F": 0.36200716845878134,
+              "P": 0.6666666666666666,
+              "R": 0.3007010519504547,
+              "dice": 0.41405376477671274,
+              "intersection": 43327,
+              "painted": 119465,
+              "pixels": 2696164,
+              "precision": 0.4823919747931906,
+              "predicted": 89817,
+              "recall": 0.36267526053655885,
+              "routes": 6,
+              "sites": 279,
+              "skeleton": 3994
+            }
+          },
+          "tanh": {
+            "whole": {
+              "F": 0.3952802359882006,
+              "P": 0.7368421052631579,
+              "R": 0.405698299407959,
+              "dice": 0.3822517544260249,
+              "intersection": 50221,
+              "painted": 174224,
+              "pixels": 4194304,
+              "precision": 0.5672125592952338,
+              "predicted": 88540,
+              "recall": 0.28825534943520986,
+              "routes": 19,
+              "sites": 339,
+              "skeleton": 5721
+            },
+            "seam": {
+              "F": 0.6166666666666667,
+              "P": 0.7692307692307693,
+              "R": 0.4904458522796631,
+              "dice": 0.41120417782902097,
+              "intersection": 18189,
+              "painted": 54759,
+              "pixels": 1498140,
+              "precision": 0.5396048415806337,
+              "predicted": 33708,
+              "recall": 0.33216457568618857,
+              "routes": 13,
+              "sites": 60,
+              "skeleton": 1727
+            },
+            "interior": {
+              "F": 0.34767025089605735,
+              "P": 0.6666666666666666,
+              "R": 0.36905357241630554,
+              "dice": 0.367556527077345,
+              "intersection": 32032,
+              "painted": 119465,
+              "pixels": 2696164,
+              "precision": 0.584184417858185,
+              "predicted": 54832,
+              "recall": 0.26812874063533254,
+              "routes": 6,
+              "sites": 279,
+              "skeleton": 3994
+            }
+          }
+        },
+        "extra": {},
+        "details": "f6245becbebb7db61a64ca57ff7a7a75ff04f992da80b11196cb49443020d728"
+      },
+      "T46": {
+        "thresholds": {
+          "identity": 2.969850540161133,
+          "parent": 3.094083786010742,
+          "tanh": 2.990936040878296
+        },
+        "metrics": {
+          "identity": {
+            "whole": {
+              "F": 0.6,
+              "P": 0.8,
+              "R": 0.484760046005249,
+              "dice": 0.38527394047790275,
+              "intersection": 30804,
+              "painted": 103547,
+              "pixels": 4194304,
+              "precision": 0.5465578424414478,
+              "predicted": 56360,
+              "recall": 0.29748809719257924,
+              "routes": 10,
+              "sites": 190,
+              "skeleton": 3084
+            },
+            "seam": {
+              "F": 0.8041237113402062,
+              "P": 0.8888888888888888,
+              "R": 0.6096000075340271,
+              "dice": 0.44875764670342116,
+              "intersection": 14855,
+              "painted": 38262,
+              "pixels": 1498140,
+              "precision": 0.531617936513617,
+              "predicted": 27943,
+              "recall": 0.3882442109664942,
+              "routes": 9,
+              "sites": 97,
+              "skeleton": 1250
+            },
+            "interior": {
+              "F": 0.3870967741935484,
+              "P": 0.0,
+              "R": 0.39967283606529236,
+              "dice": 0.340419628182963,
+              "intersection": 15949,
+              "painted": 65285,
+              "pixels": 2696164,
+              "precision": 0.5612485484041243,
+              "predicted": 28417,
+              "recall": 0.244298077659493,
+              "routes": 1,
+              "sites": 93,
+              "skeleton": 1834
+            }
+          },
+          "parent": {
+            "whole": {
+              "F": 0.5210526315789473,
+              "P": 0.8,
+              "R": 0.40304797887802124,
+              "dice": 0.3804519821761444,
+              "intersection": 40513,
+              "painted": 103547,
+              "pixels": 4194304,
+              "precision": 0.3702319375651125,
+              "predicted": 109426,
+              "recall": 0.3912522815726192,
+              "routes": 10,
+              "sites": 190,
+              "skeleton": 3084
+            },
+            "seam": {
+              "F": 0.7938144329896907,
+              "P": 0.8888888888888888,
+              "R": 0.5375999808311462,
+              "dice": 0.4803134869575389,
+              "intersection": 20531,
+              "painted": 38262,
+              "pixels": 1498140,
+              "precision": 0.4347209282628949,
+              "predicted": 47228,
+              "recall": 0.5365898280278083,
+              "routes": 9,
+              "sites": 97,
+              "skeleton": 1250
+            },
+            "interior": {
+              "F": 0.23655913978494625,
+              "P": 0.0,
+              "R": 0.3113413453102112,
+              "dice": 0.31348493524626814,
+              "intersection": 19982,
+              "painted": 65285,
+              "pixels": 2696164,
+              "precision": 0.3212643493359915,
+              "predicted": 62198,
+              "recall": 0.3060733706058053,
+              "routes": 1,
+              "sites": 93,
+              "skeleton": 1834
+            }
+          },
+          "tanh": {
+            "whole": {
+              "F": 0.5947368421052631,
+              "P": 0.8,
+              "R": 0.44682231545448303,
+              "dice": 0.3472039574546371,
+              "intersection": 25478,
+              "painted": 103547,
+              "pixels": 4194304,
+              "precision": 0.5895774517517471,
+              "predicted": 43214,
+              "recall": 0.24605251721440505,
+              "routes": 10,
+              "sites": 190,
+              "skeleton": 3084
+            },
+            "seam": {
+              "F": 0.8350515463917526,
+              "P": 0.8888888888888888,
+              "R": 0.5271999835968018,
+              "dice": 0.3919692806779437,
+              "intersection": 11841,
+              "painted": 38262,
+              "pixels": 1498140,
+              "precision": 0.5344376241198773,
+              "predicted": 22156,
+              "recall": 0.3094715383409127,
+              "routes": 9,
+              "sites": 97,
+              "skeleton": 1250
+            },
+            "interior": {
+              "F": 0.34408602150537637,
+              "P": 0.0,
+              "R": 0.3920392692089081,
+              "dice": 0.31587968914677506,
+              "intersection": 13637,
+              "painted": 65285,
+              "pixels": 2696164,
+              "precision": 0.6475923639471934,
+              "predicted": 21058,
+              "recall": 0.20888412345868115,
+              "routes": 1,
+              "sites": 93,
+              "skeleton": 1834
+            }
+          }
+        },
+        "extra": {},
+        "details": "92012199410116311d0d1bbf12f69669e3a74fad6c23c60bd9add4530dffe75c"
+      }
+    },
+    "mask_gain": true,
+    "mechanism_gain": null,
+    "prediction_met": true
+  }
+}

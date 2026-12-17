@@ -57,10 +57,10 @@ Is the linear readout limiting the usefulness of existing features?
 | --- | --- | --- |
 | [Does nonlinear feature mixing help?](threads/nonlinear-head.md) | Supported | Tanh changed Dice by +3.201 pp against the parent (+8.59% relative) and +0.488 pp against identity. Dice increased in 3 of 4 regions versus the original classifier. Recall changed by +0.505 pp. |
 | [Five regions · Does nonlinear feature mixing help?](threads/five-nonlinear-head.md) | Supported | 45.79% Dice across all five studied regions. +2.205 pp against archived overlap (+5.06% relative). Precision +5.543 pp, recall -0.505 pp. Dice increased in 4 of five regions. |
-| [Second draw · Does nonlinear feature mixing help?](threads/nonlinear-head-repeat.md) | Registered | Repeat the same intervention and controls with new training pixels in every fold. |
+| [Second draw · Does nonlinear feature mixing help?](threads/nonlinear-head-repeat.md) | Supported | Tanh changed Dice by +2.320 pp against the parent (+6.26% relative) and +0.979 pp against identity. Dice increased in 3 of 4 regions versus the original classifier. Recall changed by -1.600 pp. |
 | [Match training recall · overlap-tanh](threads/match-five-nonlinear-head.md) | Registered | Tanh gained 0.00578 mean Dice against identity, winning three regions, with precision up 0.03544 and recall down 0.01267. Omissions increased in T24, T28, T32 and T40 by approximately 141, 28, 118 and 121 nm. Increased selectivity remains plausible. |
 
-[Area review](literature/classifier/README.md) · 5 searches · 36 distinct IDs · 17 retained abstracts · [1 open proposals](literature/agenda.md#classifier)
+[Area review](literature/classifier/README.md) · 6 searches · 44 distinct IDs · 20 retained abstracts · [2 open proposals](literature/agenda.md#classifier)
 
 ## Supervision and example selection
 

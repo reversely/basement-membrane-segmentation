@@ -701,3 +701,51 @@ Compare single blocks 6 and 12, uniform 6+12 averaging, identically gated 6+9, a
 Spatial gating improves equal-region Dice over both single blocks and uniform averaging, recovers region 4 recall and field 7 Dice versus block 6, and preserves block 6 route preference. Its Dice advantage persists at matched recall and exceeds shuffled gating.
 
 Reject the proposed spatial-selection mechanism if any primary Dice comparison fails, region 4 recall or field 7 Dice fails to improve, route preference declines, or matched-recall or shuffled-gate comparisons erase the advantage. Reject block 12 specificity if gated 6+9 matches the gains.
+
+<a id="model-investigations-result-nonlinear-head-repeat"></a>
+
+## 2026-12-17 · 06:17 UTC | Result · Second draw · Does nonlinear feature mixing help?
+
+Measured result · [nonlinear-head-repeat](../threads/nonlinear-head-repeat.md) · [nonlinear-head](../threads/nonlinear-head.md) · [Source](../experiments/nonlinear-head-repeat/results.json)
+
+Tanh changed Dice by +2.320 pp against the parent (+6.26% relative) and +0.979 pp against identity. Dice increased in 3 of 4 regions versus the original classifier. Recall changed by -1.600 pp.
+
+Regional Dice changes against the reference were T01 +3.339 pp, T24 +3.605 pp, T32 +5.727 pp, T40 -3.390 pp.
+
+8.0 minutes of recorded work across 40 job attempts. All controls completed before publication.
+
+<a id="model-investigations-decision-nonlinear-head-repeat"></a>
+
+## 2026-12-17 · 06:17 UTC | Research · Second draw · Does nonlinear feature mixing help?
+
+Investigator · [nonlinear-head-repeat](../threads/nonlinear-head-repeat.md) · [Source](../cycles/model-investigations/decisions/nonlinear-head-repeat.json)
+
+The nonlinear Dice advantage replicated on a new training-pixel draw from the same images. Equal-region Dice reached 39.366%, gaining 2.320 percentage points over W+E (6.26% relative) and 0.979 points over matched identity (2.55% relative). Tanh beat both controls in three of four regions and five of eight fields. Against identity, precision rose 3.101 points, recovery rose 3.596 points and faint reach rose 0.539 points. However, recall fell 1.030 points, route preference fell 1.113 points, profile error increased 0.307 and Q10 fell 0.0625 hits. Both region 4 fields reversed again, with regional Dice down 2.851 points despite precision rising 4.651 points. Field 5 also reversed, while field 6 gained 6.457 Dice points against identity. The replicated precision-led trade-off warrants a focused Valency review of decision-threshold calibration for heterogeneous membrane confidence. Unmarked tissue remains of unknown status.
+
+The matched identity head accounts for 1.341 points of the 2.320-point improvement over W+E. Shared fitting changes therefore explain most of the apparent gain. The remaining advantage replicated, but a different operating point could explain the precision gain and recall loss without better membrane discrimination. The repeated region 4 reversal makes this explanation particularly important to test.
+
+Freeze both fitted heads and compare their existing calibration with a cross-fitted, recall-targeted threshold rule. Select thresholds using calibration annotations excluding the evaluated region, targeting the identity head's original calibration recall. Evaluate equal-region Dice, precision, recall, route preference, profile error and Q10 on held-out regions. Report both region 4 fields separately. Preserve the existing annotation-aware scoring domain and leave unknown tissue unlabeled.
+
+Apply exactly the same calibration splits, recall target, threshold search and scoring procedure to identity and tanh. Retain both original operating points as paired baselines. Keep features, fitted weights and training pixels fixed.
+
+Recall-targeted tanh will retain a positive equal-region Dice advantage over equally calibrated identity while reducing the original tanh recall deficit and improving region 4 Dice over original tanh.
+
+Stop this calibration direction if tanh ties or loses equal-region Dice against recalibrated identity, fails to narrow its recall deficit, or fails to improve region 4 Dice over original tanh. Treat worsening route preference or profile error as an unresolved cost.
+
+<a id="model-investigations-review-nonlinear-head-repeat"></a>
+
+## 2026-12-17 · 06:18 UTC | Research · Second draw · Does nonlinear feature mixing help?
+
+Valency review · [nonlinear-head-repeat](../threads/nonlinear-head-repeat.md) · [Source](../cycles/model-investigations/reviews/nonlinear-head-repeat.json)
+
+The replicated tanh advantage is precision-led, with reduced recall and recurrent region 4 losses. The relevant literature motivates spatially selective calibration and cross-validation. A single recall-targeted threshold could conceal differences between ambiguous membrane neighborhoods and confident predictions.
+
+No included abstract establishes that spatial threshold adaptation improves sparsely annotated lung TEM membranes. Boundary-weighted training, ensemble calibration and learned microscopy refinement differ from frozen classifier probes. Repeated draws from the same images establish limited replication. The existing results cannot distinguish threshold effects from discrimination changes.
+
+Test a two-threshold decision rule using frozen score maps. Define candidate boundary neighborhoods from a fixed-width dilation of each head's original predicted contour, without annotations. Allow a lower threshold inside that neighborhood and a separate threshold elsewhere. With each region held out, select the threshold pair on the remaining annotated regions to maximize equal-region Dice subject to reaching the identity head's original calibration recall. Prespecify neighborhood width, threshold grid and tie-breaking. Apply the selected pair unchanged to the held-out region. Report both region 4 fields separately.
+
+Compare both heads under original thresholds, the proposed global recall-targeted calibration and the two-threshold rule. Use identical folds, recall targets, search grids, scoring masks and selection criteria. Include a spatially shuffled neighborhood mask matched in area to test whether boundary localization matters. Freeze features, weights and training pixels.
+
+Boundary-localized calibration will recover missed membrane pixels more selectively than global calibration, improving tanh region 4 Dice and narrowing its recall deficit while retaining a positive equal-region Dice advantage over equally calibrated identity.
+
+Reject spatial calibration if tanh fails to improve equal-region and region 4 Dice over globally calibrated tanh, fails to narrow the original recall deficit, ties or loses against spatially calibrated identity, or fails to outperform the shuffled-mask control on equal-region Dice. Report precision, route preference, profile error and Q10 alongside recall. Treat deterioration in structural metrics as an unresolved cost.
