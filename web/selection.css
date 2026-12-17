@@ -1,0 +1,15 @@
+#selectionEvidence #selectionGallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+#selectionEvidence #selectionGallery button{display:grid;gap:5px;padding:7px;background:var(--paper);border:1px solid var(--line);color:var(--ink);font-size:14px;text-align:left}
+#selectionEvidence #selectionGallery button:hover{border-color:var(--accent)}
+#selectionEvidence #selectionGallery button[aria-pressed=true]{background:var(--tint);box-shadow:inset 0 0 0 2px var(--accent)}
+#selectionEvidence #selectionGallery span{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+#selectionEvidence #selectionGallery small{font-size:12px;font-weight:600}
+#selectionEvidence canvas{image-rendering:pixelated}
+#selectionEvidence #selectionDetail{margin-top:20px;min-width:0}
+#selectionEvidence .chosenRank{background:var(--tint)}
+#selectionEvidence details{overflow-wrap:anywhere}
+#selectionEvidence details small{font-family:monospace}
+#selectionEvidence .instrumentNotice:empty{display:none}
+@media(max-width:700px){
+  #selectionEvidence #selectionGallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

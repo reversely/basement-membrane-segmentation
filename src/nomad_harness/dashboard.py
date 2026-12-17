@@ -638,6 +638,13 @@ class Handler(BaseHTTPRequestHandler):
                 self.respond(overlap_image(q['field'][0], q['layer'][0], preview=q.get('preview')==['1']), 'image/png')
             elif request.path == '/api/image-overview':
                 self.respond(json.dumps(image_overview()).encode(), 'application/json')
+            elif request.path=='/api/ranking-windows':
+                from interplane.selector_inspector import windows
+                q = parse_qs(request.query,keep_blank_values=True,strict_parsing=True)
+                if set(q)!={'trial','field'} or any(len(v)!=1 or not v[0] for v in q.values()):
+                    raise ValueError('Choose one ranking comparison and one acquisition')
+                result = windows(PROJECT,q['trial'][0],q['field'][0])
+                self.respond(json.dumps(result,allow_nan=False).encode(),'application/json')
             elif request.path=='/api/serial-face':
                 from interplane.serial_inspector import inspect_face
                 q = parse_qs(request.query,keep_blank_values=True,strict_parsing=True)
@@ -705,7 +712,7 @@ class Handler(BaseHTTPRequestHandler):
                          '/method.js':'method.js', '/method.css':'method.css',
                          '/interplane.svg':'interplane.svg',
                          '/research': 'research.html', '/research.js': 'research.js','/evidence.js':'evidence.js',
-                         '/research.css': 'research.css',
+                         '/research.css': 'research.css','/selection.js':'selection.js','/selection.css':'selection.css',
                          '/overview.js': 'overview.js', '/overview.css': 'overview.css',
                          '/app.js': 'app.js', '/style.css': 'style.css',
                          '/instrument-sans.woff2': 'instrument-sans.woff2'}

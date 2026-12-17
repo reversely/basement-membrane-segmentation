@@ -500,7 +500,7 @@ No paper was treated as authorization to change an active search.
 | Question | Current answer |
 |---|---|
 | Can a worker submit a change and get a measured result? | Yes. The built-in brightness worker completed independent acceptance, eight isolated fits, 12 predictions, scoring and a contrast probe. Read the [API walkthrough](../RESEARCH_API.md). |
-| Can a coding agent run the entire investigation alone? | The external adapter has no successful submission. The complete study scheduler and final release remain open. |
+| What runs unattended? | The supervisor commissions bounded investigator turns, dispatches numeric trials and interprets releases. Two fixed-study code submissions passed the independent checks. The adaptive scheduler uses built-in operators. The [private adapter](../progress/maps/study-backend.md) has no accepted submission. |
 | What is the reference result? | 41.04% equal-region mean Dice for W+E on nine annotated fields in five groups. [Windows reproduction](../progress/windows-reproduction.md) regenerated all 36 field-method outputs. |
 | What remains unresolved? | Overlap improved Dice on two training draws and on the fixed comparison. Preference for the marked route near seams fell. The earlier explanation failed. |
 | Has the adaptive procedure won? | No adaptive outer decisions or scores have been released. There is no external leaderboard comparison. |

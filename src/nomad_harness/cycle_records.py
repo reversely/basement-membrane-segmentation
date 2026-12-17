@@ -130,6 +130,14 @@ def ordered_programs():
 def attach(areas,topics):
     by_area = {a['id']:a for a in areas}
     timeline,programs = [],[]
+    # A registration has one cycle. Read the immutable panel once per
+    # publication, before following the dependency order of its owners.
+    registrations = {}
+    for file in PUBLIC.glob('*/registration.json'):
+        registration = read(file)
+        design = registration['design']
+        if 'repeat_of' in design or design['operator']=='five-region':
+            registrations.setdefault(design.get('cycle'),[]).append((design['proposal'],registration))
     def append(at,kind,label,threads,runs,blocks,identifier,path):
         when = datetime.fromisoformat(at).astimezone(timezone.utc)
         timeline.append(dict(timestamp=at,date=when.strftime('%Y-%m-%d · %H:%M UTC'),
@@ -139,12 +147,7 @@ def attach(areas,topics):
         program = dict(id=plan['id'],plan=plan,decisions=[],assignments=[],reports=[],reviews=[])
         programs.append(program)
         # Repeated and fixed trials are new questions attached to the same scientific area.
-        records = []
-        for file in PUBLIC.glob('*/registration.json'):
-            p = read(file)
-            d = p['design']
-            if d.get('cycle')==root.name and ('repeat_of' in d or d['operator']=='five-region'):
-                records.append((d['proposal'],p))
+        records = registrations.get(root.name,[])
         for name,p in sorted(records):
             d = p['design']
             all_regions = d['operator']=='five-region'

@@ -53,6 +53,31 @@ Only the [evaluator](../src/interplane/selector_assessment.py) opens new
 outcomes, once every ordering is sealed. The resulting hit rate has a
 different denominator from the five-region segmentation score.
 
+### Which evidence can I inspect?
+
+| Read-only request | Response |
+|---|---|
+| [Live work](http://127.0.0.1:8765/api/live-work) | Active steps, queued assignments, available slots and revision. Live counts remain available while the scientific record rebuilds. |
+| [Verified overview](http://127.0.0.1:8765/api/overview) | Journal entries, linked topics and released scores. Match its revision to live work before showing a decision. |
+| [Agent activity](http://127.0.0.1:8765/api/agent-activity) | Workspace turns, including finished turns. An agent waiting for a numeric comparison occupies no training slot. |
+| [Native T26 gap overlay](http://127.0.0.1:8765/api/trial-image?trial=five-directional-gaps&field=T26&arm=overlap-directional) | The deployed score map at its training cutoff. Use `overlap-intensity` and `overlap-late` to see the two controls. |
+| [Review windows in T26](http://127.0.0.1:8765/api/ranking-windows?trial=censored-tem-ranking&field=T26) | After release, the 16 original crops and four orderings for this field. Before release, the server returns HTTP 403. |
+
+The [ranking inspector](../src/interplane/selector_inspector.py) verifies
+the full prediction and evaluation lock, reranks the requested field from
+the four local maps and checks the native measurements. Every window
+retains its original coordinates, visible and censored rows, exact target
+columns, equal-score ties and selection under each method. A repeat-only
+acquisition has no drawing, target hit or role in the efficacy denominator.
+The [dashboard](http://127.0.0.1:8765/research?area=representation&thread=censored-tem-ranking#selectionEvidence)
+uses the same response for inspection and export.
+
+The [orientation decision](progress/cycles/axis-exchange/orientation/assignment.json)
+is a five-region localization comparison. The [curved-route decision](progress/cycles/route-opportunity/opportunity/assignment.json)
+is a prerequisite check. Reaching a missing mark with one candidate
+leaves the question of which candidate to choose open. Its measurement
+cannot promote a model.
+
 ## How does the common score change?
 
 The controller screens each first draw against both controls. A positive
@@ -65,8 +90,9 @@ report, including regional losses and longer omissions.
 The [comparison table](progress/five-region.md) and live API share one
 calculation. `fixed_results` contains each completed registered overlap
 candidate. `controls` gives its unrounded Dice change against each required
-arm. `best_fixed` is the highest-scoring row above every control, or null
-until a candidate qualifies. Each row identifies its `trial` and exact
+arm. `best_fixed` is the highest-scoring eligible row that passed its
+registered criteria, or null until a candidate qualifies. A comparison
+can beat its Dice controls and fail a coverage guard. Each row identifies its `trial` and exact
 `arm`, as well as reference, candidate, differences, diagnostic changes,
 region scores, wins and completion time. All rates are fractions. Only
 display values are rounded. The original grid remains a separate comparison.

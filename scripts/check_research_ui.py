@@ -1,5 +1,6 @@
 """Inspect real research records in one visible browser tab on desktop and phone widths."""
 import argparse
+import json
 from pathlib import Path
 import re
 import sys
@@ -17,6 +18,21 @@ def inspect(url, output):
         page.on('response', lambda r: errors.append(f'{r.status} {r.url}')
                 if r.status >= 400 and '/api/' in r.url else None)
         page.set_default_timeout(12000)
+
+        def research_page(destination):
+            # A publication requires a complete reconstruction of historical
+            # scores. Check the data response and the DOM separately.
+            with page.expect_response(url+'/api/research',timeout=60000) as received:
+                if isinstance(destination,str):
+                    page.goto(url+destination)
+                else:
+                    destination.click()
+            response = received.value
+            assert response.ok,(response.status,response.text())
+            assert response.finished() is None
+            page.wait_for_function("""() => !document.querySelector('#alert').hidden ||
+                document.querySelector('#workspace')?.childElementCount>0""")
+            assert page.locator('#alert').is_hidden(),page.locator('#alert').inner_text()
 
         def snapshot(name):
             text = page.locator('body').inner_text()
@@ -54,6 +70,8 @@ def inspect(url, output):
             assert len(pending)==1
             pending[0].continue_()
             page.unroute('**/api/overview',hold)
+            page.wait_for_function("""() => !!workspace?.revision && verified?.revision===workspace.revision
+                && imageData?.revision===workspace.revision""",timeout=60000)
             page.wait_for_selector('#imagePreviews img')
             assert page.evaluate('() => verified.revision===workspace.revision && imageData.revision===workspace.revision')
             assert outputs.get_attribute('aria-pressed')=='true'
@@ -153,13 +171,13 @@ def inspect(url, output):
                 page.wait_for_selector('#workLanes')
             page.locator('#workFilters [data-view="outputs"]').click()
             page.get_by_role('link', name='Masks and differences for Fixed W+E overlap comparison').wait_for()
-            page.get_by_role('link', name='Research map', exact=True).click()
+            research_page(page.get_by_role('link', name='Research map', exact=True))
             page.wait_for_selector('.reading .resultCard')
             snapshot('context')
             questions=page.evaluate("""() => Object.values(topics).filter(t=>t.trigger)
                 .map(t=>[t.id,t.area,t.trigger.branch])""")
             for name,area,branch in questions:
-                page.goto(url+'/research?area='+area+'&thread='+name+'#scoredQuestion')
+                research_page('/research?area='+area+'&thread='+name+'#scoredQuestion')
                 page.wait_for_selector('#scoredQuestion')
                 assert page.evaluate("""() => {
                     const q=thread.trigger;
@@ -181,7 +199,7 @@ def inspect(url, output):
             transfers=page.evaluate("""() => Object.values(topics)
                 .filter(t=>t.registration?.design?.operator==='serial-transfer').map(t=>[t.id,t.area])""")
             for name,area in transfers:
-                page.goto(url+'/research?area='+area+'&thread='+name+'#serialQuestion')
+                research_page('/research?area='+area+'&thread='+name+'#serialQuestion')
                 page.wait_for_selector('#serialQuestion')
                 assert page.evaluate("""() => {
                     const d=thread.registration.design;
@@ -233,7 +251,7 @@ def inspect(url, output):
             evidence=page.evaluate("""() => Object.values(topics).filter(t=>t.criterion)
                 .map(t=>[t.id,t.area])""")
             for name,area in evidence:
-                page.goto(url+'/research?area='+area+'&thread='+name+'#evidenceQuestion')
+                research_page('/research?area='+area+'&thread='+name+'#evidenceQuestion')
                 page.wait_for_selector('#evidenceQuestion')
                 assert page.evaluate("""() => {
                     const panel=document.querySelector('#evidenceQuestion');
@@ -252,6 +270,50 @@ def inspect(url, output):
                     return bar?.value===step.done&&bar.max===step.total&&panel.innerText.includes(record.current.fold);
                 }""")
                 snapshot('evidence-'+name)
+                if page.evaluate("thread.registration?.design?.operator==='censored-ranking' && data.images"):
+                    panel=page.locator('#selectionEvidence')
+                    panel.wait_for()
+                    if not page.evaluate('!!thread.outcome'):
+                        assert not panel.locator('canvas').count() and 'sealed' in panel.inner_text()
+                        field=page.evaluate('Object.keys(data.comparison.fields)[0]')
+                        response=page.request.get(url+'/api/ranking-windows',params={'trial':name,'field':field})
+                        assert response.status==403
+                    else:
+                        panel.locator('#selectionDetail canvas').wait_for(timeout=30000)
+                        panel.scroll_into_view_if_needed()
+                        gallery=panel.locator('#selectionGallery button')
+                        assert gallery.count()==16
+                        for arm in page.evaluate('thread.registration.design.arms'):
+                            page.select_option('#selectionArm',arm)
+                            assert panel.evaluate("""p=>{
+                              const {field,arm}=p.dataset;
+                              const k=thread.outcome.results.predictions[field].rankings[arm];
+                              return Array.from(p.querySelectorAll('#selectionGallery button'))
+                                .every((b,i)=>b.dataset.window===k.order[i]);
+                            }""")
+                        gallery.last.click()
+                        page.select_option('#selectionLayer','drawing')
+                        assert panel.evaluate("""p=>{
+                          const {field,window:id}=p.dataset;
+                          const s=thread.outcome.results.samples[field][id];
+                          return p.querySelector('#selectionDetail h3').textContent.includes(
+                            s.marked+' of '+s.pixels+' target pixels painted') &&
+                            p.querySelector('#selectionGallery [aria-pressed=true]').dataset.window===id &&
+                            new URL(location.href).searchParams.get('window')===id;
+                        }""")
+                        panel.locator('#selectionDetail').scroll_into_view_if_needed()
+                        snapshot('ranking-drawing')
+                        unscored=page.evaluate("""() => {
+                          const r=thread.outcome.results;
+                          return Object.keys(r.predictions).find(f=>!r.samples[f]);
+                        }""")
+                        page.select_option('#selectionField',unscored)
+                        panel.locator('#selectionDetail canvas').wait_for(timeout=30000)
+                        assert panel.get_attribute('data-field')==unscored
+                        assert panel.locator('#selectionLayer option[value=drawing]').is_disabled()
+                        assert 'Unscored' in panel.inner_text()
+                        panel.scroll_into_view_if_needed()
+                        snapshot('ranking-unscored')
                 if page.evaluate("thread.registration?.design?.operator==='directional-gaps' && !!thread.outcome"):
                     panel=page.locator('#gapEvidence')
                     panel.scroll_into_view_if_needed()
@@ -330,6 +392,8 @@ def inspect(url, output):
                 routes=page.locator('#evidenceQuestion a[href^="/method/"]').evaluate_all(
                     "links=>links.map(a=>a.getAttribute('href'))")
                 assert len(routes)==2
+                review=page.evaluate("""() => thread.registration?.design?.operator==='route-census'
+                    ? thread.registration.design.source_trial : null""")
                 for route in routes:
                     doc=page.request.get(url+'/api'+route).json()
                     assert doc['pages'][route]==doc['source']
@@ -350,9 +414,18 @@ def inspect(url, output):
                         assert diagrams>0 and page.locator('#brief .diagram svg .node').count()>0
                         snapshot('protocol-'+name)
                     else:
-                        assert page.locator('#brief table').count()>0 and 'Valency' in page.locator('#brief').inner_text()
+                        assert page.locator('#brief table').count()>0
+                        if review:
+                            base=Path(__file__).resolve().parents[1]/'docs/progress'
+                            spec=json.loads((base/'experiments'/review/'design.json').read_text(encoding='utf-8'))
+                            source=base/'cycles'/spec['cycle']/spec['branch']/'followup/review.json'
+                            papers=json.loads(source.read_text(encoding='utf-8'))['review']['sources']
+                            assert papers and all(page.locator('#brief a[href*="/'+p+'/"]').count()
+                                                  for p in papers)
+                        else:
+                            assert 'Valency' in page.locator('#brief').inner_text()
                         snapshot('literature-'+name)
-            page.goto(url+'/research?area=context&thread=overlap#fields')
+            research_page('/research?area=context&thread=overlap#fields')
             page.wait_for_selector('.field-matrix tbody tr')
             page.get_by_label('Field', exact=True).select_option('T17')
             assert page.locator('.field-matrix tbody tr').count() == 2
@@ -371,12 +444,12 @@ def inspect(url, output):
             if profiles:
                 page.goto(url+'/')
                 page.locator('#imageField').select_option('T26')
-                page.locator('#openProfiles').click()
+                research_page(page.locator('#openProfiles'))
                 assert 'field=T26' in page.url
                 assert any('thread='+name+'&' in page.url for name,_ in profiles),page.url
             for name,area in sorted(profiles,key=lambda item:'thread='+item[0]+'&' not in page.url):
                 if 'thread='+name+'&' not in page.url:
-                    page.goto(url+'/research?area='+area+'&thread='+name+'#profiles')
+                    research_page('/research?area='+area+'&thread='+name+'#profiles')
                 page.wait_for_selector('#profiles img, #alert:not([hidden]), #profiles .image-missing')
                 assert page.locator('#profiles img').count()==2,(page.url,errors,page.locator('#alert').inner_text())
                 page.get_by_label('Training draw').select_option(index=1)
@@ -397,32 +470,32 @@ def inspect(url, output):
                 }""")
                 page.locator('#profiles').evaluate("(card)=>card.scrollIntoView({block:'start'})")
                 snapshot('profile-comparison')
-            page.goto(url+'/research?area=robustness&thread=interaction')
+            research_page('/research?area=robustness&thread=interaction')
             page.wait_for_selector('.factorCard')
             assert page.locator('.factorLine').count() == 4
             page.locator('.factorCard').first.scroll_into_view_if_needed()
             snapshot('interaction')
-            page.goto(url+'/research?area=prompting&thread=cofi')
+            research_page('/research?area=prompting&thread=cofi')
             page.wait_for_selector('.reading .resultCard')
             assert page.locator('.reading').get_by_text(re.compile('CoFi',re.IGNORECASE)).count()
             snapshot('cofi')
-            page.goto(url+'/research?area=prompting&view=papers')
+            research_page('/research?area=prompting&view=papers')
             page.wait_for_selector('.paper')
             snapshot('prompting-papers')
             for area in ('context', 'robustness', 'morphology'):
-                page.goto(url+'/research?area='+area+'&view=papers')
+                research_page('/research?area='+area+'&view=papers')
                 page.wait_for_selector('.paper')
                 page.get_by_label('Screening decision').select_option('excluded')
                 assert page.locator('.paper').count()
                 page.get_by_label('Screening decision').select_option('included')
                 snapshot(area+'-papers')
-                page.locator('#tabs').get_by_text('Proposals').click()
+                research_page(page.locator('#tabs').get_by_text('Proposals'))
                 page.wait_for_selector('.paper-links a, .empty-proposals')
                 snapshot(area+'-ideas')
                 if page.locator('.paper-links a').count():
-                    page.locator('.paper-links a').first.click()
+                    research_page(page.locator('.paper-links a').first)
                     page.wait_for_function('document.getElementById(location.hash.slice(1))!==null')
-            page.locator('#loopLink').click()
+            research_page(page.locator('#loopLink'))
             page.wait_for_selector('.flow .resultCard')
             snapshot('loop')
             page.goto(url+'/journal')

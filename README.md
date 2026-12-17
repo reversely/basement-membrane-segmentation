@@ -61,9 +61,18 @@ all five regions with a split 16-unit head, reaching **51.77% Dice**.
 The split lost to its strongest control, an equal average of two existing
 heads at **52.30%**. Against the 48.81% parent, the split gained 2.97
 points (+6.08% relative) and increased the longest missed length by
-131 nm on average. The [next comparison](docs/progress/threads/five-local-ranking.md)
-tests where difficult unmarked examples receive weight. The split and
-sampling changes cannot be combined under the [registered rule](docs/progress/cycles/shared-readouts/protocol.md).
+131 nm on average. [Spatial ranking](docs/progress/maps/ranking-result.md)
+fell to **48.55%**. Neither change qualified for a combination under the
+[registered rule](docs/progress/cycles/shared-readouts/protocol.md).
+
+The [straight-path correction](docs/progress/maps/directional-gaps-result.md)
+reached 52.30432%, just 0.00047 points above the frozen average on
+overlap. Intensity alone recovered the same two chain pixels. No region
+had a shorter omission. The latest [orientation test](docs/progress/threads/five-axis-exchange.md)
+asks whether averaging two views of the same tissue improves recognition.
+The [route census](docs/progress/threads/curved-route-opportunity.md)
+asks whether a choice of bends can reach different missing marks.
+Follow the [live queue](http://127.0.0.1:8765/) for progress.
 All these scores are exploratory. An external ranking and the adaptive
 procedure's final score are both unknown.
 

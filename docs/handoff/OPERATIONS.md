@@ -40,7 +40,20 @@ scores and verified replacements for stopped jobs. Use
 for the reconstruction time. The headed `submit check-ui` check holds
 the real journal request, inspects live counts, selects Outputs, resumes
 the request and checks that both the result revision and control position
-remain correct.
+remain correct. Research page checks wait for the actual HTTP response
+and verify its status before checking the rendered document. A slow
+publication and a missing UI control now fail at distinct steps.
+
+## Inspect censored windows
+
+Open the [window gallery](http://127.0.0.1:8765/research?area=representation&thread=censored-tem-ranking#selectionEvidence).
+Before publication, verify that the panel is sealed. After publication,
+select a field, then change the ranking. The selected window keeps its
+location while its rank changes. Switch between raw pixels, sampling
+geometry and the drawing. Only marked fields offer the last option.
+Expand the sampling bounds to download that field's evidence. The
+[API record](../RESEARCH_API.md#which-evidence-can-i-inspect) describes
+the verification and the two denominators.
 
 ## Inspect the orientation and curved-route decisions
 

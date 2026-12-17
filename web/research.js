@@ -607,6 +607,8 @@ function findings(){
     summary.append(el('small',top.scope+' · '+top.name+' · '+top.fields+' images'),points);
   }
   main.append(summary);
+  if(thread.registration?.design?.operator==='censored-ranking'&&data.images)
+    main.append(window.selectionEvidence(thread));
   if(thread.outcome){
     const op=thread.registration?.design?.operator;
     if(op==='native-boundary')main.append(evidenceViews.profiles(thread));
