@@ -10,6 +10,7 @@ third_party/mermaid/** text eol=lf
 third_party/*/*.min.js binary !eol
 interplane text eol=lf
 interplane.cmd text eol=crlf
+/uv.lock text eol=lf
 *.py text eol=lf
 # Published byte hashes include the original final CRLF on these operators.
 # No conversion on checkout, staging or cross-platform replay.

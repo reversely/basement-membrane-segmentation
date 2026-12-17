@@ -41,7 +41,8 @@ runtime requires a separate scientific registration for new work.
 [Verify 189](https://github.com/reversely/basement-membrane-segmentation/actions/runs/50180187116)
 failed before creating a job. The installer option ended with a colon
 and a space in a plain YAML scalar. Use a block scalar for the command.
-[The workflow test](../../tests/test_workflows.py) now parses the actual
+[The workflow check](../../scripts/verification/check_workflows.py) uses its own
+locked project to preserve the study's original `uv.lock`. It parses the actual
 workflow, checks both operating systems, verifies the installer arguments
 and checks that the hosted job calls the same release gate.
 

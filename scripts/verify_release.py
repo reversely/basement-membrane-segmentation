@@ -58,6 +58,8 @@ def locked_tests():
     print(installed,flush=True)
     if installed.split()[:2]!=['uv',installer_version()]:
         raise RuntimeError('Install the version in scripts/verify-installer.txt before verification')
+    subprocess.run([uv,'run','--project','scripts/verification','--locked','--python','3.13',
+                    'python','scripts/verification/check_workflows.py'],check=True,env=env,cwd=ROOT)
     subprocess.run([uv,'run','--locked','--python','3.13','--extra','encoder',
                     'python','scripts/check_names.py'],check=True,env=env,cwd=ROOT)
     subprocess.run([uv,'run','--locked','--python','3.13','--extra','encoder',
