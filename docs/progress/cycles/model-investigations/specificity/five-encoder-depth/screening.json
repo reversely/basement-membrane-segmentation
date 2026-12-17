@@ -1,0 +1,91 @@
+{
+  "question": {
+    "implementation": "five-encoder-depth",
+    "source": "loss-five-encoder-depth",
+    "registration": "e44b555c2720327fc4744de5946705b2bb8e9ad4a874500258db79a66c8ca803",
+    "outcome": "150d3bf5cd7c476355df5f8765981834090621dde99a3a429904a123baa2869f",
+    "review": "53002dcf46a96274f2e4fe0175c3739ea01c8345829bfe06e7bb3a88555f72e5",
+    "policy": "f4c0aa9e3caab026853ade71878390fddc65353a330366487a4f1472cab65696",
+    "revision": "ef60bb7fd8960404005afe7ed02433cd9b01fd913adf41e470e750b3c0b32e2f",
+    "area": "representation",
+    "flags": {
+      "dice": false,
+      "mechanism": false,
+      "shorter": true,
+      "reach": true,
+      "preference": false
+    },
+    "eligible": false,
+    "reason": "Failed original checks · dice, mechanism, preference.",
+    "prior": {
+      "finding": "The weakest-quarter loss achieved mean five-region Dice 0.44694, precision 0.47625 and recall 0.53535. Against the archive (Dice 0.43586), Dice gained 0.01108 (+2.54% relative), precision gained 0.02983 and recall gained 0.02795. Against the fresh logistic refit (0.43604), Dice gained 0.01090 (+2.50%), precision gained 0.02917 and recall gained 0.02826. Against both the parent and zero-weight control (0.45286), Dice fell 0.00592 (−1.31%), precision fell 0.01176 and recall gained 0.01040. Parent and zero-weight results agree exactly. The candidate won three of five regions against archive and refit, but only one against the matched control.",
+      "regional_risk": "Against the matched control, T28 gained 0.01836 Dice and 0.03062 recall. T32 gained 0.05931 recall but lost 0.02470 Dice and 0.03151 precision. T40 lost 0.00340 Dice and 0.03114 precision against the parent. Against archive, T40 lost 0.07299 Dice and 0.16900 recall despite gaining 0.14636 precision. False bridges remain unconfirmed.",
+      "mechanism": "rejected",
+      "reasoning": "The preregistered overall rejection rule fired because mean Dice declined against the active control, despite improvement against the refit and a mean omission reduction of 69.94 nm against the active control. The narrower recurrent-loss explanation survived its recall rejection criterion because both T28 and T32 improved. Equal-area course recovery R gained 0.01523 and faint reach F gained 0.02426, while route preference P fell 0.00784 and Q10 retrieval fell 0.05976 against the parent. These results suggest improved reach with impaired selectivity. They do not establish a net benefit from weakest-quarter selection.",
+      "next_experiment": "Compare the weakest-quarter loss with a uniformly random quarter of annotated skeleton pixels at coefficient one. This isolates whether difficulty-based selection adds value beyond increased positive weighting. Retain the zero-weight parent and fresh refit as references.",
+      "control": "Match skeleton masks, selected pixel count, initialization, folds, features, batches, optimizer, convergence requirements, update budget, calibration and threshold protocol. Use existing drawings only.",
+      "reject_if": "Reject the difficulty-selection explanation if weakest-quarter selection fails to improve equally weighted mean Dice over the random-quarter control while reducing mean omission length."
+    },
+    "metrics": {
+      "Err": -0.24373538059642239,
+      "F": 0.024263588638696536,
+      "P": -0.007840501792114693,
+      "Q10": -0.059761904761904766,
+      "Q20": -0.03555555555555555,
+      "Q5": 0.011666666666666667,
+      "R": 0.015225106477737426,
+      "dice": -0.0059204433427962255,
+      "displacement_nm": -1.013114865600072,
+      "precision": -0.011759623733840523,
+      "recall": 0.01040418591554471
+    },
+    "changes": {
+      "overlap-archive": 0.011084683631438885,
+      "overlap-linear": 0.010897356700963645,
+      "overlap-parent": -0.005920443342796233,
+      "overlap-unchanged": -0.005920443342796233
+    },
+    "omissions": {
+      "fields": {
+        "T05": -349.07168075827167,
+        "T11": -32.41011852949896,
+        "T17": -79.61237969965725,
+        "T26": 15.373291174993653,
+        "T28": -27.708359572837708,
+        "T38": -20.204591995328258,
+        "T39": -105.3096571564555,
+        "T44": -31.955696825401787,
+        "T46": 1.4667018411024628
+      },
+      "regions": {
+        "T01": -153.69805966247597,
+        "T24": 15.373291174993653,
+        "T28": -27.708359572837708,
+        "T32": -62.75712457589188,
+        "T40": -15.244497492149662
+      },
+      "field_mean": -69.93694350237278,
+      "region_mean": -48.806950025672315
+    },
+    "controls": [
+      "archive",
+      "linear",
+      "unchanged",
+      "centerline"
+    ],
+    "sample": {
+      "population": "training-painted",
+      "replacement": false,
+      "count": "one-per-thinned-site",
+      "order": "row-major",
+      "generator": "PCG64",
+      "seed": "field-plus-training-offset"
+    },
+    "original_sources": [
+      "2404.18539v2",
+      "2101.02877v1",
+      "2109.12363v1"
+    ]
+  },
+  "completed": "2026-12-17T07:59:02.674262+00:00"
+}

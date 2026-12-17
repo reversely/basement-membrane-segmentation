@@ -134,6 +134,12 @@ Targeted positive gradients should shorten omissions and improve faint reach, es
 
 Longest omission against zero weight · -48.81 nm with equal region weights. The simple mean across nine fields is -69.94 nm. Negative changes mean shorter omissions.
 
+### Which training sites mattered? · loss-five-encoder-depth
+
+2026-12-17 · 07:59 UTC · Eligibility · [Full entry](../cycles/journal.md#model-investigations-sites-five-encoder-depth-eligibility)
+
+Compare the weakest-quarter loss with a uniformly random quarter of annotated skeleton pixels at coefficient one. This isolates whether difficulty-based selection adds value beyond increased positive weighting. Retain the zero-weight parent and fresh refit as references.
+
 ## Related questions
 
 - [Which transformer block follows the drawing?](encoder-depth.md)

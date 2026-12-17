@@ -1,6 +1,6 @@
 # Reviewed papers by area
 
-53 Valency searches returned 489 records and 380 distinct source IDs. The workers retained 108 distinct IDs for 118 readings across areas. These counts use source IDs, so two versions of a study need separate screening.
+55 Valency searches returned 501 records and 384 distinct source IDs. The workers retained 109 distinct IDs for 119 readings across areas. These counts use source IDs, so two versions of a study need separate screening.
 
 Dates refer to the first availability reported by Valency. Month and year precision are preserved. These readings cover the abstracts. Follow the linked titles for the primary sources.
 
@@ -222,7 +222,7 @@ Screened for the overlap-middle follow-up. Hierarchical experts directly motivat
 
 Does nonlinear mixing of frozen encoder and native features improve segmentation?
 
-No included abstract establishes that spatial threshold adaptation improves sparsely annotated lung TEM membranes. Boundary-weighted training, ensemble calibration and learned microscopy refinement differ from frozen classifier probes. Repeated draws from the same images establish limited replication. The existing results cannot distinguish threshold effects from discrimination changes.
+The prior 158.48 nm reduction used equal field weighting. T39 contributed disproportionately, while T11, T44 and T46 worsened. T40 lost 0.00719 Dice and omissions lengthened 37.85 nm. Q10 fell 0.02222 overall. Several abstracts are truncated. The reused fields provide exploratory evidence only, without independent validation. A positive result would establish an advantage over this particular cached foreground sample within this implementation.
 
 [Review](classifier/README.md) · [Queries](classifier/queries.json) · [All screening decisions](classifier/screening.json)
 
@@ -369,6 +369,18 @@ Screened for the overlap-tanh follow-up. Contextual critical-pixel supervision t
 **Transfer limit** · Training recall matching tests whether an operating-point difference explains the advantage. It cannot uniquely separate calibration from ranking because validation recall can drift and one matched point cannot establish global ranking or probability calibration. Equal-area R, F and P are invariant to threshold changes alone. All twelve supplied records describe distinct studies with substantive abstracts. No duplicate was apparent. None establishes the result in these five reused regions.
 
 [arxiv 2506.11134v1](../cycles/model-investigations/continuations/five-nonlinear-head/search-2.json)
+
+<a id="classifier-2508-11374v2"></a>
+
+### Devansh Arora et al. · 2025-08-15 · preprint posted
+
+[Does the Skeleton-Recall Loss Really Work?](https://arxiv.org/abs/2508.11374v2)
+
+Screened for the foreground follow-up. Directly examines skeleton recall gradients and finds limited advantages over conventional baselines, motivating scrutiny of the mechanism without isolating pixel selection.
+
+**Transfer limit** · The prior 158.48 nm reduction used equal field weighting. T39 contributed disproportionately, while T11, T44 and T46 worsened. T40 lost 0.00719 Dice and omissions lengthened 37.85 nm. Q10 fell 0.02222 overall. Several abstracts are truncated. The reused fields provide exploratory evidence only, without independent validation. A positive result would establish an advantage over this particular cached foreground sample within this implementation.
+
+[arxiv 2508.11374v2](../cycles/model-investigations/specificity/five-nonlinear-head/search-1.json)
 
 <a id="classifier-2509-03154v1"></a>
 

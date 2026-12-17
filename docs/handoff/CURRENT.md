@@ -15,6 +15,11 @@ proposed a count-matched foreground control. Its 158.48 nm estimate
 weights all nine fields equally. The five-region estimate weights
 the mean within each region equally.
 
+The [foreground control](../progress/threads/foreground-five-nonlinear-head.md)
+is registered after the investigator screened nine unique works and retained
+two. Only the support of the extra loss changes. The [decision tree](../progress/maps/classifier.md)
+separates centerline specificity from leaderboard eligibility.
+
 The nonlinear
 classifier reached **45.79% Dice** with 50.18% precision and 50.24% recall.
 It beat archived overlap by 2.205 points (5.06% relative), a local

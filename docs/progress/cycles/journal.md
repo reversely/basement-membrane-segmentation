@@ -1279,3 +1279,95 @@ Compare the existing unit-weight skeleton penalty with a unit-weight penalty app
 Cache matched foreground samples per drawing. Keep penalty normalization, eligible drawings, clean inputs, folds, initialization, sampling, optimizer, updates, calibration and decision rules identical. Retain zero-weight tanh as the baseline.
 
 Reject the centerline-specific explanation if skeleton supervision fails to shorten mean omissions relative to the count-matched foreground control, even if both improve Dice over zero-weight tanh.
+
+<a id="model-investigations-sites-five-encoder-depth-eligibility"></a>
+
+## 2026-12-17 · 07:59 UTC | Which training sites mattered? · loss-five-encoder-depth
+
+Eligibility · [loss-five-encoder-depth](../threads/loss-five-encoder-depth.md) · [five-encoder-depth](../threads/five-encoder-depth.md) · [Source](../cycles/model-investigations/specificity/five-encoder-depth/screening.json)
+
+Compare the weakest-quarter loss with a uniformly random quarter of annotated skeleton pixels at coefficient one. This isolates whether difficulty-based selection adds value beyond increased positive weighting. Retain the zero-weight parent and fresh refit as references.
+
+Failed original checks · dice, mechanism, preference.
+
+Dice changes · overlap-archive +1.108 pp, overlap-linear +1.090 pp, overlap-parent -0.592 pp, overlap-unchanged -0.592 pp
+
+<a id="model-investigations-sites-five-nonlinear-head-eligibility"></a>
+
+## 2026-12-17 · 07:59 UTC | Which training sites mattered? · loss-five-nonlinear-head-layout
+
+Eligibility · [loss-five-nonlinear-head-layout](../threads/loss-five-nonlinear-head-layout.md) · [five-nonlinear-head](../threads/five-nonlinear-head.md) · [Source](../cycles/model-investigations/specificity/five-nonlinear-head/screening.json)
+
+Compare the existing unit-weight skeleton penalty with a unit-weight penalty applied to an equal number of uniformly sampled foreground pixels per drawing, using existing training masks. Predefine mean omission change as the primary mechanistic endpoint and retain Dice, F, P and Q10 as secondary outcomes.
+
+Every Dice and structural condition passed. Test whether the choice of training sites mattered.
+
+Dice changes · overlap-archive +3.191 pp, overlap-linear +3.172 pp, overlap-parent +0.986 pp, overlap-unchanged +0.986 pp
+
+<a id="model-investigations-sites-five-nonlinear-head-plan"></a>
+
+## 2026-12-17 · 07:59 UTC | Compare centerline and uniform foreground supervision
+
+Investigator · [foreground-five-nonlinear-head](../threads/foreground-five-nonlinear-head.md) · [loss-five-nonlinear-head-layout](../threads/loss-five-nonlinear-head-layout.md) · [five-nonlinear-head](../threads/five-nonlinear-head.md) · [Source](../cycles/model-investigations/specificity/five-nonlinear-head/proposal.json)
+
+Does centerline supervision shorten the equal-region mean longest omission more than an equally weighted penalty on the same number of uniformly sampled foreground pixels per drawing, with all other training and evaluation conditions fixed?
+
+Centerline supervision may preferentially recover thin, faint connections. Dice increased by 0.03191 against archive, 0.03172 against linear refit and 0.00986 against both parent and zero-weight controls. Against zero weight, longest omission changed by −148.17 nm with equal region weighting and −158.48 nm with equal field weighting. The previous narrative reported the latter. Improved faint reach and route preference support continuity recovery.
+
+Additional positive supervision anywhere in the foreground may explain the gain. Compare cached, count-matched foreground samples drawn uniformly without replacement per drawing, preserving penalty normalization and the zero-weight baseline. Reject centerline specificity if centerline supervision fails to shorten equal-region mean omissions relative to this control, even if both improve Dice.
+
+One field contributed disproportionately to omission shortening, while three fields worsened. One region lost 0.00719 Dice and its omissions lengthened by 37.85 nm. A matched foreground penalty could outperform centerline supervision if broader coverage improves recovery in these weaker regions.
+
+Biomedical image segmentation centerline skeleton recall loss versus equal count uniformly sampled foreground pixels continuity longest gap ablation matched supervision
+
+Thin structure segmentation auxiliary foreground recall loss uniform positive pixel sampling without replacement matched sample count and loss weight versus skeleton supervision
+
+<a id="model-investigations-sites-five-nonlinear-head-review"></a>
+
+## 2026-12-17 · 07:59 UTC | Compare centerline and uniform foreground supervision · compare
+
+Valency review · [foreground-five-nonlinear-head](../threads/foreground-five-nonlinear-head.md) · [loss-five-nonlinear-head-layout](../threads/loss-five-nonlinear-head-layout.md) · [five-nonlinear-head](../threads/five-nonlinear-head.md) · [Source](../cycles/model-investigations/specificity/five-nonlinear-head/review.json)
+
+The included abstracts directly inform skeleton recall performance but provide only indirect support for the proposed causal comparison. Neither establishes centerline specificity. The original investigator supported the mechanism and requested this control. Mean Dice reached 0.46777, exceeding archive by 0.03191, fresh logistic refit by 0.03172 and both parent and zero-weight tanh by 0.00986. Against zero weight, equal-region mean longest omission fell 148.17 nm, faint reach rose 0.01202 and route preference rose 0.01221. All commissioning criteria are met.
+
+The prior 158.48 nm reduction used equal field weighting. T39 contributed disproportionately, while T11, T44 and T46 worsened. T40 lost 0.00719 Dice and omissions lengthened 37.85 nm. Q10 fell 0.02222 overall. Several abstracts are truncated. The reused fields provide exploratory evidence only, without independent validation. A positive result would establish an advantage over this particular cached foreground sample within this implementation.
+
+The existing binary training drawings supply both thinned counts and painted populations. The registered recipe implements the investigator's proposed location-only intervention exactly. The registered equal-region endpoint resolves the original unspecified averaging convention. The investigator's proposal and observed effects warrant the comparison independently of literature precedent.
+
+Centerline minus matched-foreground mean longest omission will be strictly negative on the overlap grid, averaging paired field differences within regions and then weighting all five regions equally. General positive supervision could instead produce equivalent or better foreground recovery.
+
+Commission the registered five fits. Per training drawing, uniformly sample distinct painted positions without replacement equal to its thinned count, allowing chance centerline overlap. Use registered PCG64 seeds, row-major sorting, caching and digest checks. Hold inputs, features, folds, coordinates, eligible drawings, unit weight, normalization, binary cross-entropy, scaler, initialization, permutations, batches, optimizer, updates, calibration and decision rules fixed. Preserve zero-weight tanh and all reference maps and cutoffs. Seal predictions before scoring. Report nine paired changes, field mean, leave-one-region-out effects, secondary grid and all registered secondary metrics separately.
+
+Reject centerline specificity if the primary equal-region omission difference is zero or positive, even if both penalties improve Dice over zero weight. Secondary outcomes, favorable subsets and the separate Dice ranking cannot override this refutation.
+
+9 works screened. Included IDs · 2404.03010v2, 2508.11374v2.
+
+<a id="model-investigations-sites-five-nonlinear-head-registered"></a>
+
+## 2026-12-17 · 07:59 UTC | Compare centerline and uniform foreground supervision
+
+Controlled comparison · [foreground-five-nonlinear-head](../threads/foreground-five-nonlinear-head.md) · [loss-five-nonlinear-head-layout](../threads/loss-five-nonlinear-head-layout.md) · [five-nonlinear-head](../threads/five-nonlinear-head.md) · [Source](../cycles/model-investigations/specificity/five-nonlinear-head/job.json)
+
+Commission the registered five fits. Per training drawing, uniformly sample distinct painted positions without replacement equal to its thinned count, allowing chance centerline overlap. Use registered PCG64 seeds, row-major sorting, caching and digest checks. Hold inputs, features, folds, coordinates, eligible drawings, unit weight, normalization, binary cross-entropy, scaler, initialization, permutations, batches, optimizer, updates, calibration and decision rules fixed. Preserve zero-weight tanh and all reference maps and cutoffs. Seal predictions before scoring. Report nine paired changes, field mean, leave-one-region-out effects, secondary grid and all registered secondary metrics separately.
+
+Reserve 5 new fits. Use the same trained objective revision (e92bd0b376a2f0d775ed00f9efc4daab63c7d31e880dd3203c45dea1605cf0a2) on distinct, uniformly sampled painted sites. Cache one index set per drawing.
+
+Report centerline minus foreground longest omission in nm. Require a negative equal-region mean on the overlap grid. Report all leave-one-region-out means and the secondary original grid.
+
+<a id="model-investigations-paired-encoder-depth-repeat-result-fusion-encoder-depth"></a>
+
+## 2026-12-17 · 08:00 UTC | Local contrast fusion · offset 0
+
+Measured result · [fusion-encoder-depth](../threads/fusion-encoder-depth.md) · [encoder-depth](../threads/encoder-depth.md) · [Source](../experiments/fusion-encoder-depth/results.json)
+
+40.35% Dice, +0.627 pp versus middle (+1.58% relative). Precision -4.600 pp, recall +3.599 pp. 2 of 4 regions improved. Failed the registered mechanism test. Worse on F, P, Q10, Err.
+
+Required Dice changes · middle +0.627 pp, final +3.073 pp, uniform -0.054 pp, shuffled -0.262 pp, adjacent -1.034 pp
+
+Mechanism checks · native_dice failed, recall_matched failed, regional_recall passed, field_dice passed, route failed
+
+Regional Dice against middle · T01 -1.879 pp, T24 -3.153 pp, T32 +1.932 pp, T40 +5.608 pp
+
+Adjusted to the training recall target · middle +0.271 pp, final +3.249 pp, uniform +0.014 pp, shuffled -0.136 pp, adjacent -1.331 pp
+
+Block 12 specificity failed.

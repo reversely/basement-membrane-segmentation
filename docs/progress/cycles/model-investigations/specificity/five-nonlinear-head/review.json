@@ -1,0 +1,79 @@
+{
+  "response_digest": "000cfb10d29397fef113b4a66a5998a2d898cf9d118cb01565158db4721e6894",
+  "turn": "646a4804d2e72bf5e899c63490a1de7da44f88cb98be7becff67e2e3eec6bf38",
+  "usage": {
+    "input_tokens": 14114,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 903,
+    "reasoning_output_tokens": 25
+  },
+  "completed": "2026-12-17T07:59:52.266952+00:00",
+  "review": {
+    "screening": [
+      {
+        "id": "2404.03010v2",
+        "status": "included",
+        "reason": "Introduces the exact skeleton recall objective and reports connectivity benefits across five datasets. The excerpt supplies no count-matched foreground comparison."
+      },
+      {
+        "id": "2508.11374v2",
+        "status": "included",
+        "reason": "Directly examines skeleton recall gradients and finds limited advantages over conventional baselines, motivating scrutiny of the mechanism without isolating pixel selection."
+      },
+      {
+        "id": "2407.01517v1",
+        "status": "background",
+        "reason": "Radius and boundary information modify centerline Dice to address vessel diameter imbalance, introducing different supervision."
+      },
+      {
+        "id": "2509.03154v1",
+        "status": "background",
+        "reason": "Reports fewer discontinuities under signal dropout using two different connectivity losses. This supports the continuity hypothesis indirectly."
+      },
+      {
+        "id": "2003.07311v7",
+        "status": "background",
+        "reason": "Soft-clDice improves graph connectivity through mask and skeleton intersections but uses a different objective."
+      },
+      {
+        "id": "2610.22210v1",
+        "status": "background",
+        "reason": "Prediction-adaptive reconnection supervises bottlenecks alongside skeleton points, addressing alternative routes through a different mechanism."
+      },
+      {
+        "id": "2505.08525v2",
+        "status": "excluded",
+        "reason": "Combines adaptive upsampling with distance-dependent boundary and skeleton weighting, which does not isolate supervision location."
+      },
+      {
+        "id": "2506.12395v1",
+        "status": "excluded",
+        "reason": "Changes patch allocation and skeleton extraction together. Its sampling concerns shape complexity and skeletal representation."
+      },
+      {
+        "id": "35320091",
+        "status": "excluded",
+        "reason": "Combines skeleton fitting, contrastive loss and augmentation in a retinal network without the proposed matched penalty comparison."
+      }
+    ],
+    "sources": [
+      "2404.03010v2",
+      "2508.11374v2"
+    ],
+    "finding": "The included abstracts directly inform skeleton recall performance but provide only indirect support for the proposed causal comparison. Neither establishes centerline specificity. The original investigator supported the mechanism and requested this control. Mean Dice reached 0.46777, exceeding archive by 0.03191, fresh logistic refit by 0.03172 and both parent and zero-weight tanh by 0.00986. Against zero weight, equal-region mean longest omission fell 148.17 nm, faint reach rose 0.01202 and route preference rose 0.01221. All commissioning criteria are met.",
+    "limitation": "The prior 158.48 nm reduction used equal field weighting. T39 contributed disproportionately, while T11, T44 and T46 worsened. T40 lost 0.00719 Dice and omissions lengthened 37.85 nm. Q10 fell 0.02222 overall. Several abstracts are truncated. The reused fields provide exploratory evidence only, without independent validation. A positive result would establish an advantage over this particular cached foreground sample within this implementation.",
+    "action": "compare",
+    "fit": "exact",
+    "data": "available",
+    "reason": "The existing binary training drawings supply both thinned counts and painted populations. The registered recipe implements the investigator's proposed location-only intervention exactly. The registered equal-region endpoint resolves the original unspecified averaging convention. The investigator's proposal and observed effects warrant the comparison independently of literature precedent.",
+    "prediction": "Centerline minus matched-foreground mean longest omission will be strictly negative on the overlap grid, averaging paired field differences within regions and then weighting all five regions equally. General positive supervision could instead produce equivalent or better foreground recovery.",
+    "control": "Commission the registered five fits. Per training drawing, uniformly sample distinct painted positions without replacement equal to its thinned count, allowing chance centerline overlap. Use registered PCG64 seeds, row-major sorting, caching and digest checks. Hold inputs, features, folds, coordinates, eligible drawings, unit weight, normalization, binary cross-entropy, scaler, initialization, permutations, batches, optimizer, updates, calibration and decision rules fixed. Preserve zero-weight tanh and all reference maps and cutoffs. Seal predictions before scoring. Report nine paired changes, field mean, leave-one-region-out effects, secondary grid and all registered secondary metrics separately.",
+    "reject_if": "Reject centerline specificity if the primary equal-region omission difference is zero or positive, even if both penalties improve Dice over zero weight. Secondary outcomes, favorable subsets and the separate Dice ranking cannot override this refutation."
+  },
+  "proposal": "baeda582038628378f67b4a1ea9012cc565bd066c682802f05d183bcbbba31cb",
+  "searches": [
+    "ef034946fd4c8893435815d9ce7eefa46794c08bf2a85ad801d30bd4e3b2ce8a",
+    "85b8fbbefe88dff70a7cc9cff4baedac8de95b19d3009cba70bbc24fd3eb91e5"
+  ]
+}

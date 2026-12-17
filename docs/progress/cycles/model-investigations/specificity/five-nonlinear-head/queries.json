@@ -1,0 +1,28 @@
+[
+  {
+    "id": "search-1",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Biomedical image segmentation centerline skeleton recall loss versus equal count uniformly sampled foreground pixels continuity longest gap ablation matched supervision",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  {
+    "id": "search-2",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Thin structure segmentation auxiliary foreground recall loss uniform positive pixel sampling without replacement matched sample count and loss weight versus skeleton supervision",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  }
+]

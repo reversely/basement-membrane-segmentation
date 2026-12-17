@@ -1,0 +1,105 @@
+{
+  "server": "valency",
+  "started": "2026-12-17T07:59:20.629669+00:00",
+  "query": {
+    "id": "search-1",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Biomedical image segmentation centerline skeleton recall loss versus equal count uniformly sampled foreground pixels continuity longest gap ablation matched supervision",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  "plan": "baeda582038628378f67b4a1ea9012cc565bd066c682802f05d183bcbbba31cb",
+  "response_digest": "6e074ecf8f4352da833041c9475a712cac72175f494bd2412a32a75136aec13a",
+  "papers": [
+    {
+      "id": "2404.03010v2",
+      "title": "Skeleton Recall Loss for Connectivity Conserving and Resource Efficient Segmentation of Thin Tubular Structures",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2404.03010",
+      "first_author": "Yannick Kirchhoff",
+      "author_count": 11,
+      "first_available": {
+        "value": "2024-04-03",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2508.11374v2",
+      "title": "Does the Skeleton-Recall Loss Really Work?",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2508.11374",
+      "first_author": "Devansh Arora",
+      "author_count": 3,
+      "first_available": {
+        "value": "2025-08-15",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2407.01517v1",
+      "title": "Centerline Boundary Dice Loss for Vascular Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2407.01517",
+      "first_author": "Pengcheng Shi",
+      "author_count": 6,
+      "first_available": {
+        "value": "2024-07-01",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2509.03154v1",
+      "title": "Preserving instance continuity and length in segmentation through connectivity-aware loss computation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2509.03154",
+      "first_author": "Karol Szustakowski",
+      "author_count": 5,
+      "first_available": {
+        "value": "2025-09-03",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2003.07311v7",
+      "title": "clDice -- A Novel Topology-Preserving Loss Function for Tubular Structure Segmentation",
+      "doi": "10.1109/CVPR46437.2021.01629",
+      "source": "arxiv",
+      "base_id": "2003.07311",
+      "first_author": "Suprosanna Shit",
+      "author_count": 9,
+      "first_available": {
+        "value": "2020-03-16",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2610.22210v1",
+      "title": "TRACE: Topology-Aware Reconnection via Prediction-Adaptive Connectivity Enforcement for Thin-Structure Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2610.22210",
+      "first_author": "Junho Moon",
+      "author_count": 2,
+      "first_available": {
+        "value": "2026-10-15",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    }
+  ]
+}

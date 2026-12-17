@@ -96,7 +96,7 @@ SAFViT reports that spatially selective fusion improves nucleus segmentation, wi
 
 ## Classifier and optimization
 
-The replicated tanh advantage is precision-led, with reduced recall and recurrent region 4 losses. The relevant literature motivates spatially selective calibration and cross-validation. A single recall-targeted threshold could conceal differences between ambiguous membrane neighborhoods and confident predictions.
+The included abstracts directly inform skeleton recall performance but provide only indirect support for the proposed causal comparison. Neither establishes centerline specificity. The original investigator supported the mechanism and requested this control. Mean Dice reached 0.46777, exceeding archive by 0.03191, fresh logistic refit by 0.03172 and both parent and zero-weight tanh by 0.00986. Against zero weight, equal-region mean longest omission fell 148.17 nm, faint reach rose 0.01202 and route preference rose 0.01221. All commissioning criteria are met.
 
 <a id="nonlinear-head"></a>
 

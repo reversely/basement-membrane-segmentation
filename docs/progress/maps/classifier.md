@@ -55,3 +55,37 @@ flowchart TD
 The [boundary test](../threads/contour-nonlinear-head.md) asks whether existing scores suffice. The [repeat](../threads/contour-nonlinear-head-repeat.md) uses a second training draw. Both exclude T28. The [common transfer](../cycles/model-investigations/spatial-transfer.md) only opens after strictly positive matched gains on both.
 
 The [training objective](../threads/loss-five-nonlinear-head-layout.md) changes the weights. It improved mean Dice by 0.986 percentage points (2.15% relative) over zero weight with the same seed and updates. Ten-slot retrieval fell by 2.22 points. Mean longest omission fell by 148.17 nm across regions. T39 contributed a 1,041.39 nm reduction, and T40 experienced a 37.85 nm increase. The [failure receipt](../experiments/loss-five-nonlinear-head-layout/transport.json) explains why the first attempt was blocked. The controls had to reproduce every original logit before any evaluation.
+
+## Does the choice of sites explain the gain?
+
+The [investigator](../cycles/model-investigations/specificity/five-nonlinear-head/review.json)
+screened nine distinct abstracts from [two searches](../cycles/model-investigations/specificity/five-nonlinear-head/queries.json).
+The two directly relevant papers discuss skeleton recall. Neither establishes
+that training on centerlines outperforms training on the same number of
+uniformly sampled painted sites on these drawings. The [registered test](../threads/foreground-five-nonlinear-head.md)
+changes only the sites. A sampled pixel may coincide with the centerline.
+
+```mermaid
+flowchart TD
+    C["Each training drawing"] --> S["Thinned sites · keep previous fit"]
+    C --> P["All painted positions"]
+    S --> N["Count sites per drawing"]
+    P --> U["Uniform sample without replacement"]
+    N --> U
+    U --> F["Five new fits · unit weight and matched updates"]
+    F --> X["Seal original and overlap predictions"]
+    S --> X
+    X --> M{"Centerline minus foreground<br/>mean omission below zero?"}
+    X --> D{"Foreground Dice beats all four<br/>overlap references?"}
+    M -->|Yes| Y["Shorter omissions than this sample"]
+    M -->|No| R["Reject centerline specificity"]
+    D -->|Yes| B["Eligible in the five-region table"]
+    D -->|No| L["Show the failed contrasts"]
+    Y --> H["Check every field and leave out one region at a time"]
+    R --> H
+```
+
+The omission test averages fields within each region before weighting the
+five regions equally. Its sign is the opposite of the foreground arm's
+Dice comparison. Leaving out a region checks sensitivity. It cannot
+change either primary decision.

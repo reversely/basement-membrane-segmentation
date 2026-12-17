@@ -1,0 +1,92 @@
+{
+  "question": {
+    "implementation": "five-nonlinear-head",
+    "source": "loss-five-nonlinear-head-layout",
+    "registration": "a1db3c458c67a30c9b7e23f2cc272793c2e7074a94bee9d18be3f11a918e8f6f",
+    "outcome": "18f6cedb5157920b748f587a3fdd508e04f6f9fa4a3af4795bf367e7f462a797",
+    "review": "0533f91efca2e365aef7b95c0a5a949878092275428128107a41f7f3b7f1470b",
+    "policy": "f4c0aa9e3caab026853ade71878390fddc65353a330366487a4f1472cab65696",
+    "revision": "e92bd0b376a2f0d775ed00f9efc4daab63c7d31e880dd3203c45dea1605cf0a2",
+    "area": "classifier",
+    "flags": {
+      "dice": true,
+      "mechanism": true,
+      "shorter": true,
+      "reach": true,
+      "preference": true
+    },
+    "eligible": true,
+    "reason": "Every Dice and structural condition passed. Test whether the choice of training sites mattered.",
+    "prior": {
+      "finding": "Unit-weight skeleton recall achieved mean Dice 0.46777, precision 0.50586 and recall 0.52290. Dice improved in 4/5 regions against every comparator. Against archive (0.43586), Dice gained 0.03191 (+7.32% relative), precision 0.05945 and recall 0.01550. Against fresh logistic refit (0.43604), Dice gained 0.03172 (+7.28%), precision 0.05879 and recall 0.01581. Against both parent and zero-weight tanh (0.45791 each), Dice gained 0.00986 (+2.15%), precision 0.00402 and recall 0.02055. Parent and zero-weight results agree exactly.",
+      "regional_risk": "T40 lost 0.00719 Dice and 0.01297 recall against zero-weight tanh despite gaining 0.02081 precision. T28 gained 0.03008 Dice. Mean omission improvement was concentrated in T39 (−1041.39 nm), while omissions lengthened in three of nine fields, including T46 (+64.11 nm).",
+      "mechanism": "supported",
+      "reasoning": "The method-specific mechanism survived every preregistered rejection criterion. Against zero-weight tanh, mean omission length decreased 158.48 nm, equal-area faint reach F increased 0.01202 and route preference P increased 0.01221. Mean Dice improved strictly against both required controls. Course recovery R also increased 0.01988, although Q10 retrieval declined 0.02222. Excluding T39 descriptively still leaves a mean omission decrease of 48.11 nm. These results support the predicted continuity benefit within this scored implementation. They do not establish independent replication or isolate centerline specificity from general foreground supervision.",
+      "next_experiment": "Compare the existing unit-weight skeleton penalty with a unit-weight penalty applied to an equal number of uniformly sampled foreground pixels per drawing, using existing training masks. Predefine mean omission change as the primary mechanistic endpoint and retain Dice, F, P and Q10 as secondary outcomes.",
+      "control": "Cache matched foreground samples per drawing. Keep penalty normalization, eligible drawings, clean inputs, folds, initialization, sampling, optimizer, updates, calibration and decision rules identical. Retain zero-weight tanh as the baseline.",
+      "reject_if": "Reject the centerline-specific explanation if skeleton supervision fails to shorten mean omissions relative to the count-matched foreground control, even if both improve Dice over zero-weight tanh."
+    },
+    "metrics": {
+      "Err": -0.1402734459638649,
+      "F": 0.012016107823934618,
+      "P": 0.012214405964405957,
+      "Q10": -0.022222222222222223,
+      "Q20": 0.01611111111111111,
+      "Q5": -0.02857142857142857,
+      "R": 0.0198814590771993,
+      "dice": 0.0098561742518537,
+      "displacement_nm": -0.4523704622746044,
+      "precision": 0.004019380053071265,
+      "recall": 0.02054917125761566
+    },
+    "changes": {
+      "overlap-archive": 0.03190951380713669,
+      "overlap-linear": 0.03172218687666145,
+      "overlap-parent": 0.0098561742518537,
+      "overlap-unchanged": 0.0098561742518537
+    },
+    "omissions": {
+      "fields": {
+        "T05": -44.87526062813254,
+        "T11": 17.233324865549378,
+        "T17": -233.48328107362272,
+        "T26": -9.951737758193076,
+        "T28": -132.52908307384928,
+        "T38": -56.97844691802783,
+        "T39": -1041.3911473467333,
+        "T44": 11.58653681112662,
+        "T46": 64.10841259457209
+      },
+      "regions": {
+        "T01": -87.04173894540196,
+        "T24": -9.951737758193076,
+        "T28": -132.52908307384928,
+        "T32": -549.1847971323806,
+        "T40": 37.847474702849354
+      },
+      "field_mean": -158.4756313919234,
+      "region_mean": -148.17197644139512
+    },
+    "controls": [
+      "archive",
+      "linear",
+      "unchanged",
+      "centerline"
+    ],
+    "sample": {
+      "population": "training-painted",
+      "replacement": false,
+      "count": "one-per-thinned-site",
+      "order": "row-major",
+      "generator": "PCG64",
+      "seed": "field-plus-training-offset"
+    },
+    "original_sources": [
+      "2404.03010v2",
+      "2404.18539v2",
+      "2610.22210v1",
+      "2509.03154v1"
+    ]
+  },
+  "completed": "2026-12-17T07:59:02.718026+00:00"
+}
