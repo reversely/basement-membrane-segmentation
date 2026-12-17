@@ -29,7 +29,8 @@ METHOD_PAGES = {
     '/method/literature': 'docs/progress/maps/interplane-literature.md',
 }
 RENDERERS = {'/markdown-it.umd.min.js': 'markdown-it', '/katex.min.js': 'katex',
-             '/mermaid.min.js': 'mermaid'}
+             '/mermaid.min.js': 'mermaid', '/three.module.min.js': 'three',
+             '/three.core.min.js': 'three'}
 COMMANDS = Commands(PROJECT/'.nomad'/'desk')
 REGIONS = {g:sorted(f for f,v in MARKED.items() if v['group']==g) for g in GROUPS}
 
@@ -488,7 +489,7 @@ class Handler(BaseHTTPRequestHandler):
             if request.path == '/api/health':
                 from .desk import SESSION
                 import os
-                self.respond(json.dumps(dict(service='nomad',session=SESSION if os.getenv('NOMAD_DESK_MEMBER')
+                self.respond(json.dumps(dict(service='interplane',session=SESSION if os.getenv('INTERPLANE_DESK_MEMBER')
                                              else None)).encode(), 'application/json')
             elif request.path == '/microscopy':
                 from .desk import microscopy_urls
@@ -521,6 +522,13 @@ class Handler(BaseHTTPRequestHandler):
                     self.respond(json.dumps(payload).encode(),'application/json',503)
                     return
                 self.respond(json.dumps(payload,allow_nan=False).encode(),'application/json')
+            elif request.path in ('/presentation', '/presentation/'):
+                self.respond((PROJECT/'web/presentation/index.html').read_bytes(), 'text/html')
+            elif re.fullmatch(r'/presentation/(?:[a-z]+\.(?:css|js)|data/[a-z0-9-]+\.(?:png|json))', request.path):
+                path = PROJECT/'web'/request.path[1:]
+                mime = {'.js': 'text/javascript', '.css': 'text/css',
+                        '.png': 'image/png', '.json': 'application/json'}
+                self.respond(path.read_bytes(), mime[path.suffix])
             elif request.path in RENDERERS:
                 directory = PROJECT/'third_party'/RENDERERS[request.path]
                 self.respond((directory/request.path[1:]).read_bytes(),

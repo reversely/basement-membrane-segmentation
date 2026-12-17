@@ -139,15 +139,15 @@ def screen(view, data, width, height, port, online):
     areas, entries = data.get('areas', ()), data.get('entries', ())
     jobs = data.get('jobs', ())
     active = [j for j in jobs if j['status'] in ('starting','running')]
-    row('NOMAD     /     LUNG TEM     /     '+view.upper(), MINT, True, HEADER,
+    row('INTERPLANE   /   LUNG TEM     /     '+view.upper(), MINT, True, HEADER,
         datetime.now().astimezone().strftime('%a %d %b  ·  %H:%M %Z'))
     url = f'http://127.0.0.1:{port}'
-    row('Basement membrane segmentation and quantification', INK, True, HEADER,
+    row('Basal lamina localization and cross-modal morphometry', INK, True, HEADER,
         url if online else 'Monitor reconnecting')
     if 'issue' in data:
         label('Research update unavailable')
         paragraph(data['issue'])
-        paragraph(r'Checking for new records. After a code update, reload with .\nomad.cmd desk --refresh '+view)
+        paragraph(r'Checking for new records. After a code update, reload with .\interplane.cmd desk --refresh '+view)
     if view == 'Overview':
         running = data['running']
         counts = f"{data['threads']} threads   /   {len(entries)} entries" if 'threads' in data else ''
@@ -291,7 +291,7 @@ def screen(view, data, width, height, port, online):
     lines = lines[:height-1]
     while len(lines) < height-1:
         row()
-    row('Ctrl+B  w   Windows      Ctrl+B  d   Detach', MINT, False, HEADER, 'nomad desk   Reconnect')
+    row('Ctrl+B  w   Windows      Ctrl+B  d   Detach', MINT, False, HEADER, 'interplane desk   Reconnect')
     return '\033[H' + '\r\n'.join(lines)
 
 
@@ -315,7 +315,7 @@ def show(view, port):
             if time.monotonic()-last > 12:
                 try:
                     with urlopen(f'http://127.0.0.1:{port}/api/health', timeout=1) as response:
-                        online = json.load(response).get('service') == 'nomad'
+                        online = json.load(response).get('service') == 'interplane'
                 except (OSError, ValueError):
                     online = False
                 last = time.monotonic()

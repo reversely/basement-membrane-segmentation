@@ -9,7 +9,7 @@ if __name__ == '__main__':
     os.chdir(root)
     sys.path.insert(0, str(root/'src'))
     os.environ['PYTHONPATH'] = str(root/'src')
-    os.environ['NOMAD_DESK_MEMBER'] = '1'
+    os.environ['INTERPLANE_DESK_MEMBER'] = '1'
     view, argument = sys.argv[1:]
     if view == 'Monitor':
         from nomad_harness.dashboard import main

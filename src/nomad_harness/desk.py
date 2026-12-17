@@ -24,8 +24,8 @@ from .smoothing import write_record
 
 
 STATE = ROOT / '.nomad' / 'desk'
-SESSION = 'nomad-lung-' + hashlib.sha256(os.path.normcase(str(ROOT)).encode()).hexdigest()[:6]
-PANE = ROOT / 'scripts' / 'nomad_pane.py'
+SESSION = 'interplane-' + hashlib.sha256(os.path.normcase(str(ROOT)).encode()).hexdigest()[:6]
+PANE = ROOT / 'scripts' / 'workspace_pane.py'
 VIEWS = ('Overview', 'Research', 'Journal', 'Monitor', 'Jobs', 'Trials')
 
 
@@ -252,7 +252,7 @@ class Workspace:
             wt = shutil.which('wt.exe')
             if not wt:
                 raise RuntimeError('Windows Terminal is required to attach the headed research workspace')
-            subprocess.run([wt, '-w', SESSION, 'new-tab', '--title', 'NOMAD 1.12  |  Lung TEM',
+            subprocess.run([wt, '-w', SESSION, 'new-tab', '--title', 'INTERPLANE  |  Research',
                             '--tabColor', '#247C69', '--suppressApplicationTitle', '-d', str(ROOT),
                             *command], cwd=ROOT, check=True, timeout=12)
         elif create:
@@ -281,7 +281,7 @@ class Workspace:
     def theme(self):
         for option, value in (
                 ('status-style', 'bg=#163D39,fg=#B1CDC5'),
-                ('status-left-length', '20'), ('status-left', '  NOMAD  1.12    '),
+                ('status-left-length', '20'), ('status-left', '  INTERPLANE    '),
                 ('status-right-length', '28'), ('status-right', '  #S   %H:%M  '),
                 ('window-status-format', ' #I  #W '),
                 ('window-status-current-format', ' #I  #W '),
@@ -293,7 +293,7 @@ class Workspace:
         try:
             with urlopen(self.url+'/api/health', timeout=1) as response:
                 state = json.load(response)
-            return state.get('service') == 'nomad' and state.get('session') == SESSION
+            return state.get('service') == 'interplane' and state.get('session') == SESSION
         except (OSError, ValueError):
             return False
 
@@ -418,7 +418,7 @@ def dispatch(arguments, port=8765, wait=True):
 
 
 def main():
-    parser = argparse.ArgumentParser(prog='nomad desk')
+    parser = argparse.ArgumentParser(prog='interplane desk')
     parser.add_argument('--port', type=int, default=8765)
     parser.add_argument('--open', action='store_true')
     parser.add_argument('--jobs', action='store_true',help='Read the durable command history as JSON')

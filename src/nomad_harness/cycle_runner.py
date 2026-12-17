@@ -160,6 +160,20 @@ def dispatch(cycle,running,*,only=None):
             return
 
 
+def completed_parent(cycle):
+    """A finished allocation can still supervise independently funded child studies."""
+    state = cycle.state
+    closed = next((row for row in reversed(state['events']) if row['event']=='complete'), None)
+    if (not closed or closed.get('errors')!={} or closed.get('used')!=cycle.used
+            or state['errors'] or any(state.get(scope,{}).get('errors') for scope in SCOPES)
+            or state.get('agent') or state.get('publication_error') or cycle.ready()):
+        return False
+    settled = state.get('successors',{})
+    if set(state['decisions'])!=set(settled) or loss_cycle.waiting_decode(cycle):
+        return False
+    return set(targets(cycle))<=settled.keys()
+
+
 def advance(cycle,*,resume=False):
     """One workspace lock and investigator slot across independently funded questions."""
     from . import directional_cycle, frontier_cycle, replication_cycle
@@ -200,7 +214,12 @@ def advance(cycle,*,resume=False):
                 pending = True
         return pending
 
-    _advance(cycle,step_children)
+    if resume and not cycle.limits_ok() and completed_parent(cycle):
+        # Reconnecting to pending children must not spend or renew the
+        # parent's allocation, or report its earlier completion as a failure.
+        cycle.status('complete',errors={},used=cycle.used,reason='Resuming child studies only')
+    else:
+        _advance(cycle,step_children)
     if cycle.state['status'] in ('complete','exhausted'):
         while step_children():
             time.sleep(3)

@@ -7,7 +7,7 @@ from pathlib import Path
 
 
 def headed(arguments):
-    if os.name != 'nt' or os.getenv('NOMAD_DESK_MEMBER') or {'-h','--help'}.intersection(arguments):
+    if os.name != 'nt' or os.getenv('INTERPLANE_DESK_MEMBER') or {'-h','--help'}.intersection(arguments):
         return False
     return bool(arguments and arguments[0] not in {
         'desk','monitor','paths','plan','preflight','status','logs','pause','stop','_supervise'})

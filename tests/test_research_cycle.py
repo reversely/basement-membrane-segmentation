@@ -16,6 +16,32 @@ def decisions():
     return sorted(PLANS.glob('*/decisions/*.json'))
 
 
+def test_reconnecting_to_the_study_preserves_a_finished_predecessor():
+    from nomad_harness.cycle import Cycle, WORK
+    from nomad_harness.cycle_runner import completed_parent, targets
+    checked = 0
+    for path in PLANS.glob('*/plan.json'):
+        parent = read(path)['policy'].get('predecessor')
+        if not parent or not (WORK/parent/'state.json').is_file():
+            continue
+        cycle = Cycle(parent)
+        if not any(row['event']=='complete' for row in cycle.state['events']):
+            continue
+        if cycle.limits_ok() or cycle.ready():
+            continue
+        before = digest(cycle.state)
+        assert completed_parent(cycle)
+        assert set(targets(cycle))<=cycle.state['successors'].keys()
+        assert digest(cycle.state)==before
+        # Withhold a genuine transition in memory. Reconnection must then
+        # decline to treat the partial history as complete.
+        cycle.state['successors'].pop(next(iter(cycle.state['decisions'])))
+        assert not completed_parent(cycle)
+        checked += 1
+    if not checked:
+        pytest.skip('Requires a completed predecessor outside its original budget window')
+
+
 @pytest.mark.skipif(os.name!='nt',reason='Windows file sharing semantics')
 def test_publish_preserves_a_complete_receipt_while_a_reader_holds_it(tmp_path):
     first,last = decisions()[0],decisions()[-1]
