@@ -1,0 +1,110 @@
+{
+  "query": {
+    "id": "tem-contrast",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Electron microscopy membrane segmentation across acquisitions local contrast normalization histogram matching preprocessing comparison intensity variation",
+      "limit": 12,
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ]
+    }
+  },
+  "started": "2026-12-17T03:41:19.601931+00:00",
+  "protocol_digest": "3bce541cc8d5f5db0e7aba8a386eb020d6e3de593b2b2347213e05d7d714b949",
+  "server": "valency",
+  "version": "0.12.6",
+  "response_digest": "d297210d7ad921de389c7602b84ff1bcd08003ab860b6112f68c5ff713d7a62a",
+  "warnings": [
+    "Multiple similar results - top match may not be definitive",
+    "58% of results lack DOI. Use filter_papers_with_doi to restrict to papers with DOI identifiers."
+  ],
+  "papers": [
+    {
+      "id": "23285567",
+      "title": "Anisotropic ssTEM image segmentation using dense correspondence across sections.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "23285567"
+    },
+    {
+      "id": "41550775",
+      "title": "A distribution-aware semi-supervised pipeline for cost-effective neuron segmentation.",
+      "doi": "10.1016/j.isci.2025.114507",
+      "source": "pubmed",
+      "base_id": "41550775"
+    },
+    {
+      "id": "10.1101/2023.09.14.557785v1",
+      "title": "High-fidelity Image Restoration of Large 3D Electron Microscopy Volume",
+      "doi": "10.1101/2023.09.14.557785",
+      "source": "biorxiv",
+      "base_id": "10.1101/2023.09.14.557785"
+    },
+    {
+      "id": "31603817",
+      "title": "Visual Correspondences for Unsupervised Domain Adaptation on Electron Microscopy Images.",
+      "doi": "10.1109/TMI.2019.2946462",
+      "source": "pubmed",
+      "base_id": "31603817"
+    },
+    {
+      "id": "1810.09734v2",
+      "title": "Domain Adaptive Segmentation in Volume Electron Microscopy Imaging",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "1810.09734"
+    },
+    {
+      "id": "39423020",
+      "title": "High-fidelity Image Restoration of Large 3D Electron Microscopy Volume.",
+      "doi": "10.1093/mam/ozae098",
+      "source": "pubmed",
+      "base_id": "39423020"
+    },
+    {
+      "id": "19169423",
+      "title": "ENHANCEMENT OF CELL BOUNDARIES IN TRANSMISSION ELECTRON MICROSCOPY IMAGES.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "19169423"
+    },
+    {
+      "id": "10.1101/2024.05.26.595303v3",
+      "title": "A Distribution-aware Semi-Supervised Pipeline for Cost-effective Neuron Segmentation in Volume Electron Microscopy",
+      "doi": "10.1101/2024.05.26.595303",
+      "source": "biorxiv",
+      "base_id": "10.1101/2024.05.26.595303"
+    },
+    {
+      "id": "2505.14105v3",
+      "title": "Mitigating Pretraining-Induced Attention Asymmetry in 2D+ Electron Microscopy Image Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2505.14105"
+    },
+    {
+      "id": "25485310",
+      "title": "Watershed Merge Tree Classification for Electron Microscopy Image Segmentation.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "25485310"
+    },
+    {
+      "id": "25143802",
+      "title": "Neuron Segmentation in Electron Microscopy Images Using Partial Differential Equations.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "25143802"
+    },
+    {
+      "id": "2305.02569v1",
+      "title": "Unsupervised Domain Adaptation for Neuron Membrane Segmentation based on Structural Features",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2305.02569"
+    }
+  ]
+}

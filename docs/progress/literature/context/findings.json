@@ -1,0 +1,81 @@
+{
+  "question": "Does overlap reduce discontinuities at tile edges, and would trusting the central part of each core preserve more of the drawn route?",
+  "conclusion": "The first development draw gained almost the same Dice at the registered seams and in the interior. Route preference fell at the seams. Separate a seam in the score map from a wrong turn in the drawing before proposing any change to core weights.",
+  "limitations": "Only Valency metadata and abstracts were available. No retained paper validates this change on human lung basal lamina TEM using a frozen ViT with an existing halo. The directions and costs below are proposals for review. No new experiment was run.",
+  "papers": [
+    {
+      "query": "patch-blending",
+      "id": "32163435",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32163435/",
+      "evidence": "abstract",
+      "method": "Pielawski and Wählby compared uniform patch averaging with four two-dimensional weighting windows for CNN predictions.",
+      "finding": "Hann gave the largest structural similarity improvement. The authors also reported fewer classification errors near patch boundaries using Dice.",
+      "limits": "The abstract does not rank the windows by whole-field Dice or measure route choice. A cropped encoder core already has surrounding context."
+    },
+    {
+      "query": "patch-blending",
+      "id": "2607.18990v1",
+      "url": "https://arxiv.org/abs/2607.18990v1",
+      "evidence": "abstract",
+      "method": "Carrara and colleagues used shifted overlap and compared gradient distributions at tile seams against surrounding content using permutation tests.",
+      "finding": "The preprint reports weaker seams and improved reconstruction on fluorescence image splitting datasets.",
+      "limits": "The applications include posterior samples. A deterministic TEM segmentation score is a different quantity. A seam-gradient check here would be an adaptation."
+    },
+    {
+      "query": "patch-blending",
+      "id": "2503.19545v1",
+      "url": "https://arxiv.org/abs/2503.19545v1",
+      "evidence": "abstract",
+      "method": "Buglakova and colleagues examined the influence of feature normalization on sliding-window segmentation in three microscopy datasets.",
+      "finding": "The preprint attributes artifacts in the investigated pipelines to normalization and reports encouraging results for BatchRenorm.",
+      "limits": "The frozen ViT uses LayerNorm. The abstract does not implicate its normalization or justify replacing it."
+    },
+    {
+      "query": "em-context",
+      "id": "22003676",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22003676/",
+      "evidence": "abstract",
+      "method": "Seyedhosseini and colleagues combined Radon-like features and a multiscale representation of predictions from earlier neuron membrane classifiers.",
+      "finding": "The EM study reports improved membrane detection with the full pipeline and describes how a larger neighborhood informs later classifiers.",
+      "limits": "A staged neuron detector does not isolate the effect of overlap, the size of its contribution or a gain in lung tissue."
+    },
+    {
+      "query": "em-context",
+      "id": "37505461",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37505461/",
+      "evidence": "abstract",
+      "method": "Shi and colleagues compared human judgments of EM membrane structure with automated criteria and combined a multiscale model with a perceptual loss.",
+      "finding": "Observers were sensitive to structural changes while tolerating some misalignment. This motivates keeping localization and course measurements separate.",
+      "limits": "Changes to loss and architecture were bundled. Clinical adjudication of the present drawings and the cause of the route errors are still unknown."
+    },
+    {
+      "query": "thin-routes",
+      "id": "2412.14619v1",
+      "url": "https://arxiv.org/abs/2412.14619v1",
+      "evidence": "abstract",
+      "method": "Berger and colleagues examined choices of connectivity, reference artifacts and evaluation metrics in topology-aware segmentation.",
+      "finding": "The preprint reports that these choices can change model rankings.",
+      "limits": "It does not establish that any particular route in the present dataset is wrongly annotated. A continuous predicted path might still follow the wrong interface."
+    }
+  ],
+  "proposals": [
+    {
+      "title": "Check whether the seam moves when cores overlap",
+      "prediction": "If equal averaging repairs true stitching jumps, excess score gradients at old core boundaries should fall without an offsetting rise at the new half-stride boundaries.",
+      "control": "Use the same saved logits under both grids. For each axis compare one-pixel normal jumps at phases 0 and 112 of each complete 224-pixel period with all other 14-pixel-aligned phases. Match the same positions across maps and inspect the corresponding clean-image jumps.",
+      "measure": "Keep the existing whole-field Dice as the segmentation endpoint. Report differences in mean absolute normal score jumps by phase, axis, field and region alongside the existing seam and interior route preferences. Describe this as a diagnostic.",
+      "reject": "If the old jump excess is absent, does not fall, or shifts to the new boundaries, withhold the seam-repair explanation. If jumps fall while route preference worsens, keep that disagreement visible.",
+      "cost": "Read the 16 parent and overlap maps from the eight first-draw validation fields and the eight clean images. Zero fits, zero encoder passes and no additional drawing access for the gradient comparison.",
+      "sources": ["2607.18990v1", "2503.19545v1", "37505461"]
+    },
+    {
+      "title": "Test the reliability of central versus peripheral core predictions",
+      "prediction": "If central context is more reliable, weighting central contributions should improve equal-region Dice over uniform and reversed weighting, with better preference on the same seam routes.",
+      "control": "Keep the same cores, token arrays, frozen heads and native term. Compare normalized separable Hann weights with the existing uniform blend and a reversed assignment that swaps weights across covered positions on each axis. Reuse the parent threshold protocol independently for each arm.",
+      "measure": "Use equal-region Dice across all four development folds, followed by precision, recall and changes in seam and interior route preference, faint reach, displacement and retrieval. Compare both changed maps with the uniform parent and with each other.",
+      "reject": "A tie or loss against reversed weights weakens the central-context explanation. If only Dice improves, record the route cost and decline a claim of better morphology.",
+      "cost": "Two new map-only arms in four folds using cached encoder tokens, with zero new fits. Per arm project 24 training and eight validation field appearances. Use the existing training drawings for calibration and reserve validation drawings for the evaluator.",
+      "sources": ["32163435", "22003676", "37505461", "2412.14619v1"]
+    }
+  ]
+}

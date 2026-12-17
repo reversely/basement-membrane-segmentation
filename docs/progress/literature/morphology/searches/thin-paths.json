@@ -1,0 +1,110 @@
+{
+  "query": {
+    "id": "thin-paths",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Thin curvilinear structure image segmentation improve centerline connectivity preserve topology Dice false connections path continuity breaks ablation comparison",
+      "limit": 12,
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "enrich_citations": false
+    }
+  },
+  "started": "2026-12-17T03:41:21.552521+00:00",
+  "protocol_digest": "da411dd4afce4e13649bfa2ff7e0e38b0c8dd8577b15829ccee935578eab2297",
+  "server": "valency",
+  "version": "0.12.6",
+  "response_digest": "9a2e2e7c400f82e8c3df2814bb8a7d4f575f266dad751881a13a4179658f5c04",
+  "warnings": [
+    "75% of results lack DOI. Use filter_papers_with_doi to restrict to papers with DOI identifiers."
+  ],
+  "papers": [
+    {
+      "id": "2504.00753v2",
+      "title": "CAPE: Connectivity-Aware Path Enforcement Loss for Curvilinear Structure Delineation",
+      "doi": "10.1007/978-3-032-05162-2_18",
+      "source": "arxiv",
+      "base_id": "2504.00753"
+    },
+    {
+      "id": "2610.22210v1",
+      "title": "TRACE: Topology-Aware Reconnection via Prediction-Adaptive Connectivity Enforcement for Thin-Structure Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2610.22210"
+    },
+    {
+      "id": "2003.07311v7",
+      "title": "clDice -- A Novel Topology-Preserving Loss Function for Tubular Structure Segmentation",
+      "doi": "10.1109/CVPR46437.2021.01629",
+      "source": "arxiv",
+      "base_id": "2003.07311"
+    },
+    {
+      "id": "2607.07123v1",
+      "title": "Widest-Path Reachability Fields for Connectivity-Preserving Slender Structure Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2607.07123"
+    },
+    {
+      "id": "2407.01517v1",
+      "title": "Centerline Boundary Dice Loss for Vascular Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2407.01517"
+    },
+    {
+      "id": "2404.03010v2",
+      "title": "Skeleton Recall Loss for Connectivity Conserving and Resource Efficient Segmentation of Thin Tubular Structures",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2404.03010"
+    },
+    {
+      "id": "2611.13511v1",
+      "title": "TMAL: Topology-preserving Multi-offset Affinity Learning for Curvilinear Structure Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2611.13511"
+    },
+    {
+      "id": "2205.11115v2",
+      "title": "DTU-Net: Learning Topological Similarity for Curvilinear Structure Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2205.11115"
+    },
+    {
+      "id": "2503.05541v2",
+      "title": "Disconnect to Connect: A Data Augmentation Method for Improving Topology Accuracy in Image Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2503.05541"
+    },
+    {
+      "id": "2507.21328v1",
+      "title": "GLCP: Global-to-Local Connectivity Preservation for Tubular Structure Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2507.21328"
+    },
+    {
+      "id": "2204.00944v2",
+      "title": "Progressive Minimal Path Method with Embedded CNN",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2204.00944"
+    },
+    {
+      "id": "42341831",
+      "title": "Topology-aware segmentation for tubular structure in 3D microscopy.",
+      "doi": "10.1088/1361-6560/ae8216",
+      "source": "pubmed",
+      "base_id": "42341831"
+    }
+  ]
+}

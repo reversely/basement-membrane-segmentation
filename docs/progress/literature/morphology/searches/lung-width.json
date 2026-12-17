@@ -1,0 +1,109 @@
+{
+  "query": {
+    "id": "lung-width",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Human lung alveolar basement membrane basal lamina thickness and discontinuities quantitative morphometry transmission electron microscopy image analysis",
+      "limit": 12,
+      "sources": [
+        "pubmed",
+        "biorxiv"
+      ],
+      "enrich_citations": false
+    }
+  },
+  "started": "2026-12-17T03:41:01.618802+00:00",
+  "protocol_digest": "da411dd4afce4e13649bfa2ff7e0e38b0c8dd8577b15829ccee935578eab2297",
+  "server": "valency",
+  "version": "0.12.6",
+  "response_digest": "d4a1d24d78f09c33d68f73cedcca7679e4d92ec3fd3fdc47263e7d3d3cd8c193",
+  "warnings": [
+    "92% of results lack DOI. Use filter_papers_with_doi to restrict to papers with DOI identifiers."
+  ],
+  "papers": [
+    {
+      "id": "362944",
+      "title": "Composite epithelial and endothelial basal laminas in human lungs. A structural basis for their separation and apposition in reaction to injury.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "362944"
+    },
+    {
+      "id": "3158699",
+      "title": "Localization and quantitation of anionic charge sites in fetal and neonatal alveolar basement membranes.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "3158699"
+    },
+    {
+      "id": "7198126",
+      "title": "Structural features of alveolar wall basement membrane in the adult rat lung.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "7198126"
+    },
+    {
+      "id": "7142296",
+      "title": "Alterations in alveolar basement membranes during postnatal lung growth.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "7142296"
+    },
+    {
+      "id": "16415275",
+      "title": "Alteration of fibroblast architecture and loss of Basal lamina apertures in human emphysematous lung.",
+      "doi": "10.1164/rccm.200509-1434OC",
+      "source": "pubmed",
+      "base_id": "16415275"
+    },
+    {
+      "id": "14551162",
+      "title": "Human alveolar wall fibroblasts directly link epithelial type 2 cells to capillary endothelium.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "14551162"
+    },
+    {
+      "id": "507532",
+      "title": "Basal lamina of alveolar epithelium and capillaries: quantitative changes with aging and in diabetes mellitus.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "507532"
+    },
+    {
+      "id": "11159204",
+      "title": "Basement membrane pores in human bronchial epithelium: a conduit for infiltrating cells?",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "11159204"
+    },
+    {
+      "id": "2413792",
+      "title": "Alveolar wall basement membranes in bleomycin-induced pulmonary fibrosis.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "2413792"
+    },
+    {
+      "id": "6840397",
+      "title": "Alterations in lung basement membrane during fetal growth and type 2 cell development.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "6840397"
+    },
+    {
+      "id": "7103257",
+      "title": "Thin alveolar epithelial partitions across connective tissue gaps in the alveolar wall of the human lung: ultrastructural observations.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "7103257"
+    },
+    {
+      "id": "2625041",
+      "title": "A new computer method for the measurement of the thickness of basement membranes.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "2625041"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+[
+  {
+    "id": "tem-basement",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Transmission electron microscopy basement membrane segmentation basal lamina kidney glomerular or lung low contrast staining variation normalization",
+      "limit": 12,
+      "sources": ["pubmed", "arxiv", "biorxiv"]
+    }
+  },
+  {
+    "id": "tem-contrast",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Electron microscopy membrane segmentation across acquisitions local contrast normalization histogram matching preprocessing comparison intensity variation",
+      "limit": 12,
+      "sources": ["pubmed", "arxiv", "biorxiv"]
+    }
+  },
+  {
+    "id": "em-transfer",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Cross dataset electron microscopy segmentation domain shift contrast stain variability image normalization versus feature adaptation ablation unseen acquisition",
+      "limit": 12,
+      "sources": ["pubmed", "arxiv", "biorxiv"]
+    }
+  },
+  {
+    "id": "em-pitch",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Electron microscopy segmentation changing magnification pixel size resolution resampling physical scale normalization generalization across datasets",
+      "limit": 12,
+      "sources": ["pubmed", "arxiv", "biorxiv"]
+    }
+  },
+  {
+    "id": "em-encoder",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Electron microscopy segmentation frozen foundation model representations comparison image preprocessing contrast normalization performance domain generalization",
+      "limit": 12,
+      "sources": ["pubmed", "arxiv", "biorxiv"]
+    }
+  },
+  {
+    "id": "basement-titles",
+    "tool": "search_by_title",
+    "arguments": {
+      "query": "basement membrane segmentation",
+      "semantic_fallback": false,
+      "limit": 12,
+      "sources": ["pubmed", "arxiv", "biorxiv"]
+    }
+  },
+  {
+    "id": "em-histogram",
+    "tool": "search_by_abstract",
+    "arguments": {
+      "query": "electron microscopy segmentation histogram matching",
+      "semantic_fallback": false,
+      "limit": 12,
+      "sources": ["pubmed", "arxiv", "biorxiv"]
+    }
+  },
+  {
+    "id": "em-normalization",
+    "tool": "search_by_abstract",
+    "arguments": {
+      "query": "electron microscopy segmentation intensity normalization",
+      "semantic_fallback": false,
+      "limit": 12,
+      "sources": ["pubmed", "arxiv", "biorxiv"]
+    }
+  },
+  {
+    "id": "microscopy-intensity",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Intensity harmonization preprocessing across imaging sites for microscopy cell segmentation. Comparing histogram matching, intensity percentile normalization, stain normalization and contrast enhancement on unseen datasets.",
+      "limit": 12,
+      "sources": ["pubmed", "arxiv", "biorxiv"]
+    }
+  }
+]

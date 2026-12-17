@@ -1,0 +1,52 @@
+{
+  "query": {
+    "id": "window-control",
+    "tool": "search_by_title",
+    "arguments": {
+      "query": "Hann window segmentation",
+      "limit": 4,
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ]
+    }
+  },
+  "started": "2026-12-17T03:41:35.873444+00:00",
+  "protocol_digest": "b5595641ded5ded4bfd99b8667d6dd1688fa0e01ee92d797d93747675dddb23b",
+  "server": "valency",
+  "version": "0.12.6",
+  "response_digest": "24272c97738be32bc35f3e9caf6ae8eddaf821ed5c5532185040cbbf845b3198",
+  "warnings": [
+    "Semantic fallback used - keyword search returned insufficient results",
+    "No strong matches found. Consider semantic_search_papers for conceptual queries."
+  ],
+  "papers": [
+    {
+      "id": "32163435",
+      "title": "Introducing Hann windows for reducing edge-effects in patch-based image segmentation.",
+      "doi": "10.1371/journal.pone.0229839",
+      "source": "pubmed"
+    },
+    {
+      "id": "1910.07831v1",
+      "title": "Introducing Hann windows for reducing edge-effects in patch-based image segmentation",
+      "doi": "10.1371/journal.pone.0229839",
+      "source": "arxiv"
+    },
+    {
+      "id": "1902.01053v1",
+      "title": "Overlap-Add Windows with Maximum Energy Concentration for Speech and Audio Processing",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "1902.01053"
+    },
+    {
+      "id": "2203.01819v1",
+      "title": "Speech segmentation using multilevel hybrid filters",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2203.01819"
+    }
+  ]
+}

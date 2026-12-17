@@ -1,0 +1,65 @@
+{
+  "query": {
+    "id": "patch-blending",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Controlled comparisons of overlap averaging and spatial weighting to reduce edge artifacts in patch-based microscopy image segmentation",
+      "limit": 6,
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ]
+    }
+  },
+  "started": "2026-12-17T03:41:00.873806+00:00",
+  "protocol_digest": "b5595641ded5ded4bfd99b8667d6dd1688fa0e01ee92d797d93747675dddb23b",
+  "server": "valency",
+  "version": "0.12.6",
+  "response_digest": "a0af2ae0b25551a475d6e683f635195c915aa477303f003655109d752ea508fc",
+  "warnings": [],
+  "papers": [
+    {
+      "id": "1910.07831v1",
+      "title": "Introducing Hann windows for reducing edge-effects in patch-based image segmentation",
+      "doi": "10.1371/journal.pone.0229839",
+      "source": "arxiv",
+      "base_id": "1910.07831"
+    },
+    {
+      "id": "32163435",
+      "title": "Introducing Hann windows for reducing edge-effects in patch-based image segmentation.",
+      "doi": "10.1371/journal.pone.0229839",
+      "source": "pubmed",
+      "base_id": "32163435"
+    },
+    {
+      "id": "2607.18990v1",
+      "title": "SWITi: Quantifying and Reducing Tiling Artifacts with Sliding Window Inner Tiling",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2607.18990"
+    },
+    {
+      "id": "2503.19545v1",
+      "title": "Tiling artifacts and trade-offs of feature normalization in the segmentation of large biological images",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2503.19545"
+    },
+    {
+      "id": "35988009",
+      "title": "Weighted average ensemble-based semantic segmentation in biological electron microscopy images.",
+      "doi": "10.1007/s00418-022-02148-3",
+      "source": "pubmed",
+      "base_id": "35988009"
+    },
+    {
+      "id": "2610.12216v2",
+      "title": "Stride Independent Patching for Deep Learning",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2610.12216"
+    }
+  ]
+}

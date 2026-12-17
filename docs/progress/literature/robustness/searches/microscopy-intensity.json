@@ -1,0 +1,107 @@
+{
+  "query": {
+    "id": "microscopy-intensity",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Intensity harmonization preprocessing across imaging sites for microscopy cell segmentation. Comparing histogram matching, intensity percentile normalization, stain normalization and contrast enhancement on unseen datasets.",
+      "limit": 12,
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ]
+    }
+  },
+  "started": "2026-12-17T03:42:57.729643+00:00",
+  "protocol_digest": "3bce541cc8d5f5db0e7aba8a386eb020d6e3de593b2b2347213e05d7d714b949",
+  "server": "valency",
+  "version": "0.12.6",
+  "response_digest": "8299a4aed30d8d9b425306f99206ee26fa36760c011362060c9991805b510533",
+  "warnings": [],
+  "papers": [
+    {
+      "id": "2209.00585v2",
+      "title": "Adversarial Stain Transfer to Study the Effect of Color Variation on Cell Instance Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2209.00585"
+    },
+    {
+      "id": "2406.02077v3",
+      "title": "Multi-target stain normalization for histology slides",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2406.02077"
+    },
+    {
+      "id": "35877646",
+      "title": "StainCUT: Stain Normalization with Contrastive Learning.",
+      "doi": "10.3390/jimaging8070202",
+      "source": "pubmed",
+      "base_id": "35877646"
+    },
+    {
+      "id": "2506.19106v1",
+      "title": "Staining normalization in histopathology: Method benchmarking using multicenter dataset",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2506.19106"
+    },
+    {
+      "id": "21077885",
+      "title": "Gradient based intensity normalization.",
+      "doi": "10.1111/j.1365-2818.2010.03415.x",
+      "source": "pubmed",
+      "base_id": "21077885"
+    },
+    {
+      "id": "41748767",
+      "title": "Staining normalization in histopathology: Method benchmarking using multicenter dataset.",
+      "doi": "10.1038/s41598-026-40943-3",
+      "source": "pubmed",
+      "base_id": "41748767"
+    },
+    {
+      "id": "2309.06143v2",
+      "title": "Improving Generalization Capability of Deep Learning-Based Nuclei Instance Segmentation by Non-deterministic Train Time and Deterministic Test Time Stain Normalization",
+      "doi": "10.1016/j.csbj.2023.12.042",
+      "source": "arxiv",
+      "base_id": "2309.06143"
+    },
+    {
+      "id": "2503.08603v2",
+      "title": "CellStyle: Improved Zero-Shot Cell Segmentation via Style Transfer",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2503.08603"
+    },
+    {
+      "id": "2411.15213v1",
+      "title": "Image Harmonization using Robust Restricted CDF Matching",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2411.15213"
+    },
+    {
+      "id": "26745946",
+      "title": "A method for normalizing pathology images to improve feature extraction for quantitative pathology.",
+      "doi": "10.1118/1.4939130",
+      "source": "pubmed",
+      "base_id": "26745946"
+    },
+    {
+      "id": "2311.06552v1",
+      "title": "Stain Consistency Learning: Handling Stain Variation for Automatic Digital Pathology Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2311.06552"
+    },
+    {
+      "id": "2402.04426v1",
+      "title": "Quantitative Metrics for Benchmarking Medical Image Harmonization",
+      "doi": "10.1109/ISBI56570.2024.10635289",
+      "source": "arxiv",
+      "base_id": "2402.04426"
+    }
+  ]
+}

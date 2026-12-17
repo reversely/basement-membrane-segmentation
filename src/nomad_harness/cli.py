@@ -111,6 +111,8 @@ def launch(study_id, config, foreground):
 def main():
     parser = argparse.ArgumentParser(prog="nomad")
     sub = parser.add_subparsers(dest="command", required=True)
+    literature = sub.add_parser("literature", help="Collect a research area's registered Valency queries")
+    literature.add_argument("--area", required=True)
     for name in ("start", "preflight", "plan"):
         p = sub.add_parser(name)
         p.add_argument("--profile", choices=("study",), required=True)
@@ -214,6 +216,9 @@ def main():
     native.add_argument('--encoder-cache')
     native.add_argument('--encoder-checkpoint')
     args = parser.parse_args()
+    if args.command == "literature":
+        from .valency import collect
+        return collect(args.area)
     if args.id and not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", args.id):
         parser.error("ID must contain only letters, digits, _ or -")
     if args.command == "investigate":

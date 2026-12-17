@@ -1,0 +1,111 @@
+{
+  "query": {
+    "id": "em-continuity",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Electron microscopy membrane segmentation topology preserving correction false merges membrane gaps continuity connectivity errors",
+      "limit": 12,
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "enrich_citations": false
+    }
+  },
+  "started": "2026-12-17T03:41:17.098882+00:00",
+  "protocol_digest": "da411dd4afce4e13649bfa2ff7e0e38b0c8dd8577b15829ccee935578eab2297",
+  "server": "valency",
+  "version": "0.12.6",
+  "response_digest": "de1319ba197f771b740829b55fcd811d69be347129567e5dff8cec6cc2ad5476",
+  "warnings": [
+    "Multiple similar results - top match may not be definitive",
+    "67% of results lack DOI. Use filter_papers_with_doi to restrict to papers with DOI identifiers."
+  ],
+  "papers": [
+    {
+      "id": "2609.29717v1",
+      "title": "TopoFuse: Topology-Aware Tri-Planar Fusion for 3D Cryo-Electron Tomography Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2609.29717"
+    },
+    {
+      "id": "2002.01036v1",
+      "title": "Efficient 2D neuron boundary segmentation with local topological constraints",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2002.01036"
+    },
+    {
+      "id": "1708.02599v2",
+      "title": "An Error Detection and Correction Framework for Connectomics",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "1708.02599"
+    },
+    {
+      "id": "25143802",
+      "title": "Neuron Segmentation in Electron Microscopy Images Using Partial Differential Equations.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "25143802"
+    },
+    {
+      "id": "37961670",
+      "title": "A Novel Semi-automated Proofreading and Mesh Error Detection Pipeline for Neuron Extension.",
+      "doi": "10.1101/2023.10.20.563359",
+      "source": "pubmed",
+      "base_id": "37961670"
+    },
+    {
+      "id": "1704.00848v1",
+      "title": "Guided Proofreading of Automatic Segmentations for Connectomics",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "1704.00848"
+    },
+    {
+      "id": "2404.18539v2",
+      "title": "Enhancing Boundary Segmentation for Topological Accuracy with Skeleton-based Methods",
+      "doi": "10.24963/ijcai.2024/121",
+      "source": "arxiv",
+      "base_id": "2404.18539"
+    },
+    {
+      "id": "25769273",
+      "title": "Efficient semi-automatic 3D segmentation for neuron tracing in electron microscopy images.",
+      "doi": "10.1016/j.jneumeth.2015.03.005",
+      "source": "pubmed",
+      "base_id": "25769273"
+    },
+    {
+      "id": "2509.26585v1",
+      "title": "Autoproof: Automated Segmentation Proofreading for Connectomics",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2509.26585"
+    },
+    {
+      "id": "1506.05849v1",
+      "title": "An Iterative Convolutional Neural Network Algorithm Improves Electron Microscopy Image Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "1506.05849"
+    },
+    {
+      "id": "21616152",
+      "title": "A differential structure approach to membrane segmentation in electron tomography.",
+      "doi": "10.1016/j.jsb.2011.05.010",
+      "source": "pubmed",
+      "base_id": "21616152"
+    },
+    {
+      "id": "25485310",
+      "title": "Watershed Merge Tree Classification for Electron Microscopy Image Segmentation.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "25485310"
+    }
+  ]
+}

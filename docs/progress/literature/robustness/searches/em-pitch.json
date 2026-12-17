@@ -1,0 +1,109 @@
+{
+  "query": {
+    "id": "em-pitch",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Electron microscopy segmentation changing magnification pixel size resolution resampling physical scale normalization generalization across datasets",
+      "limit": 12,
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ]
+    }
+  },
+  "started": "2026-12-17T03:41:28.628116+00:00",
+  "protocol_digest": "3bce541cc8d5f5db0e7aba8a386eb020d6e3de593b2b2347213e05d7d714b949",
+  "server": "valency",
+  "version": "0.12.6",
+  "response_digest": "eaa027368798a87f67a815e9fc5ac3a903e28af55f6ea0c26b7829cedeb497ba",
+  "warnings": [
+    "Multiple similar results - top match may not be definitive"
+  ],
+  "papers": [
+    {
+      "id": "10.1101/2025.04.09.647871v1",
+      "title": "ReScale4DL: Balancing Pixel and Contextual Information for Enhanced Bioimage Segmentation",
+      "doi": "10.1101/2025.04.09.647871",
+      "source": "biorxiv",
+      "base_id": "10.1101/2025.04.09.647871"
+    },
+    {
+      "id": "42897196",
+      "title": "ReScale4DL: balancing pixel and contextual information for enhanced bioimage segmentation.",
+      "doi": "10.1038/s41467-026-77930-1",
+      "source": "pubmed",
+      "base_id": "42897196"
+    },
+    {
+      "id": "2308.09917v3",
+      "title": "Learning Multiscale Consistency for Self-supervised Electron Microscopy Instance Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2308.09917"
+    },
+    {
+      "id": "2505.14105v3",
+      "title": "Mitigating Pretraining-Induced Attention Asymmetry in 2D+ Electron Microscopy Image Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2505.14105"
+    },
+    {
+      "id": "2004.02134v1",
+      "title": "Adversarial-Prediction Guided Multi-task Adaptation for Semantic Segmentation of Electron Microscopy Images",
+      "doi": "10.1109/JSTSP.2020.3005317",
+      "source": "arxiv",
+      "base_id": "2004.02134"
+    },
+    {
+      "id": "39405188",
+      "title": "Enhancing Semantic Segmentation in High-Resolution TEM Images: A Comparative Study of Batch Normalization and Instance Normalization.",
+      "doi": "10.1093/mam/ozae093",
+      "source": "pubmed",
+      "base_id": "39405188"
+    },
+    {
+      "id": "40030457",
+      "title": "Re-Isotropic Segmentation for Subcellular Ultrastructure in Anisotropic EM Images.",
+      "doi": "10.1109/TMI.2024.3511599",
+      "source": "pubmed",
+      "base_id": "40030457"
+    },
+    {
+      "id": "2206.07171v3",
+      "title": "Segmentation in large-scale cellular electron microscopy with deep learning: A literature survey",
+      "doi": "10.1016/j.media.2023.102920",
+      "source": "arxiv",
+      "base_id": "2206.07171"
+    },
+    {
+      "id": "2503.19545v1",
+      "title": "Tiling artifacts and trade-offs of feature normalization in the segmentation of large biological images",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2503.19545"
+    },
+    {
+      "id": "38076794",
+      "title": "Towards Generalizability and Robustness in Biological Object Detection in Electron Microscopy Images.",
+      "doi": "10.1101/2023.11.27.568889",
+      "source": "pubmed",
+      "base_id": "38076794"
+    },
+    {
+      "id": "2402.18286v2",
+      "title": "Self-Supervised Learning with Generative Adversarial Networks for Electron Microscopy",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2402.18286"
+    },
+    {
+      "id": "1810.09734v2",
+      "title": "Domain Adaptive Segmentation in Volume Electron Microscopy Imaging",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "1810.09734"
+    }
+  ]
+}

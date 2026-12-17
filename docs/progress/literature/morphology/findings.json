@@ -1,0 +1,183 @@
+{
+  "question": "Can a change that improves membrane overlap also preserve the drawn course and the original image evidence used for measurement?",
+  "conclusion": "Test whether redistributing existing training weight along the drawn course reduces contiguous omissions. Retain the original segmentation for a separate orientation study of apparent edge spacing. Never assume every gap should be closed.",
+  "limitations": "Eight Valency searches provided 96 hits and 83 unique IDs. The synthesis uses 16 abstracts. No retrieved record demonstrated automated human alveolar width or interruption accuracy transferable to these fields. The drawings localize the course and lack independent anatomical edge or interruption labels.",
+  "papers": [
+    {
+      "query": "lung-width",
+      "id": "7103257",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/7103257/",
+      "evidence": "abstract",
+      "method": "Takaro and colleagues examined human alveolar walls by serial electron microscopy.",
+      "finding": "In 17 of 25 specimens, some localized partitions lacked basal lamina even though an epithelial layer continued across the gap.",
+      "limits": "These observations caution against forced reconnection. They supply no event labels for the current fields."
+    },
+    {
+      "query": "basement-segmentation",
+      "id": "19225841",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19225841/",
+      "evidence": "abstract",
+      "method": "Rangayyan and colleagues combined edge processing, active contours and skeleton-based width analysis on 34 renal TEM images from six patients.",
+      "finding": "The pilot reports a width error of 36 ± 11 nm against pathologist measurements.",
+      "limits": "The abstract does not describe an independent held-out split or isolate the active contour contribution."
+    },
+    {
+      "query": "renal-agreement",
+      "id": "19760293",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19760293/",
+      "evidence": "abstract",
+      "method": "Kamenetsky and colleagues combined semiautomatic split-and-merge segmentation, morphology and skeleton width analysis on 34 renal TEM images from six patients.",
+      "finding": "The reported error against a pathologist was 12 ± 9 nm.",
+      "limits": "The authors and sample sizes overlap the active contour study. A paired head-to-head comparison cannot be inferred. The conference version has the same results."
+    },
+    {
+      "query": "renal-agreement",
+      "id": "19646774",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19646774/",
+      "evidence": "abstract",
+      "method": "Wu and colleagues straightened a manually indicated renal membrane centreline and fitted separate edge envelopes on its two sides.",
+      "finding": "The method estimated mean width from enclosed area divided by centreline length.",
+      "limits": "Reference points are human supplied. The abstract reports no numeric comparison or automatic localization performance."
+    },
+    {
+      "query": "membrane-edges",
+      "id": "20675608",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20675608/",
+      "evidence": "abstract",
+      "method": "Wu and colleagues constrained local circles by image edges, extracted a centreline from radius peaks and averaged diameters in renal electron micrographs.",
+      "finding": "The authors compared widths with manual tracing and examined boundaries visually.",
+      "limits": "The abstract provides no paired numerical error. Kidney-specific exclusion rules cannot be assumed to identify lung edges."
+    },
+    {
+      "query": "renal-agreement",
+      "id": "35012461",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35012461/",
+      "evidence": "abstract",
+      "method": "Viana and colleagues compared direct and orthogonal-intercept width estimates in 38 kidney biopsy patients.",
+      "finding": "Direct estimates were higher before correction. Correcting for non-perpendicular sectioning gave mean values of 289 nm versus 287 nm by orthogonal intercepts.",
+      "limits": "A two-dimensional image-plane normal does not recover the section angle. The renal correction factor is not established for lung."
+    },
+    {
+      "query": "renal-agreement",
+      "id": "40223818",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40223818/",
+      "evidence": "abstract",
+      "method": "Laudon and colleagues compared segmentation and downstream measurements in four-fold cross-validation of paired mouse kidney TEM data.",
+      "finding": "Mean membrane Jaccard was 0.73 in controls and 0.85 in knockout specimens. In the latter group automated and manual foot process widths differed despite higher membrane overlap.",
+      "limits": "Different tissues and targets limit transfer. A non-significant group difference does not prove individual agreement."
+    },
+    {
+      "query": "renal-agreement",
+      "id": "34387014",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34387014/",
+      "evidence": "abstract",
+      "method": "Uner and colleagues compared five microscope and software measurement approaches on 14 human renal biopsies.",
+      "finding": "Three paired comparisons showed significant differences in measured width.",
+      "limits": "The abstract does not isolate a particular segmentation method or a transferable correction."
+    },
+    {
+      "query": "intercept-bias",
+      "id": "8672019",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8672019/",
+      "evidence": "abstract",
+      "method": "Das and colleagues compared 16 selected measurements on one glomerulus with orthogonal intercepts on the same ultrathin sections in 31 biopsies.",
+      "finding": "Means were 202 nm versus 282 nm, with agreement limits of −131 to −30 nm. Measuring two glomeruli improved repeatability while bias persisted.",
+      "limits": "Sampling and estimator changed together. The magnitude of the bias cannot be transferred to a lung band."
+    },
+    {
+      "query": "em-continuity",
+      "id": "2002.01036v1",
+      "url": "https://arxiv.org/abs/2002.01036",
+      "evidence": "abstract",
+      "method": "Ambegoda and Cook constrained neuronal boundaries to be continuous when refining probability maps from 2D electron microscopy.",
+      "finding": "The authors report fewer topology errors by completing gaps.",
+      "limits": "The intended neuronal boundary has an explicit continuity assumption. Real lung apertures make that assumption unsafe here."
+    },
+    {
+      "query": "em-continuity",
+      "id": "2404.18539v2",
+      "url": "https://arxiv.org/abs/2404.18539",
+      "evidence": "abstract",
+      "method": "Liu and colleagues combined skeleton-derived weighting and a boundary correction term for reticular segmentations including neuronal electron microscopy.",
+      "finding": "They report improved topological consistency across three datasets against 13 methods.",
+      "limits": "The abstract cannot attribute the improvement to weighting alone and does not establish a lung Dice effect."
+    },
+    {
+      "query": "thin-paths",
+      "id": "2003.07311v7",
+      "url": "https://arxiv.org/abs/2003.07311",
+      "evidence": "abstract",
+      "method": "Shit and colleagues evaluated a skeleton and mask overlap objective on five public thin-structure datasets.",
+      "finding": "They report improvements in graph similarity, connectivity and volumetric scores when training with soft-clDice.",
+      "limits": "The results concern neural networks and tubular targets. A high score alone cannot certify a particular course in these fields."
+    },
+    {
+      "query": "thin-paths",
+      "id": "2404.03010v2",
+      "url": "https://arxiv.org/abs/2404.03010",
+      "evidence": "abstract",
+      "method": "Kirchhoff and colleagues targeted skeleton recall in thin-structure training on five public datasets.",
+      "finding": "The authors report improved topology preservation at lower computational cost than other topology losses.",
+      "limits": "This is a motivation for testing training emphasis. It does not establish the proposed weighting effect with a linear classifier."
+    },
+    {
+      "query": "topology-failures",
+      "id": "2412.14619v1",
+      "url": "https://arxiv.org/abs/2412.14619",
+      "evidence": "abstract",
+      "method": "Berger and colleagues examined the effect of connectivity conventions, annotated topology and metrics on evaluation.",
+      "finding": "The authors report changes to method rankings from these choices.",
+      "limits": "The abstract supplies no numerical correction and does not establish which gaps in a particular drawing are anatomical."
+    },
+    {
+      "query": "topology-failures",
+      "id": "43083645",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43083645/",
+      "evidence": "abstract",
+      "method": "Adhikary and colleagues compared Dice, clDice and connected components on 235 held-out pancreatic duct CT model predictions.",
+      "finding": "Of 81 masks with both overlap scores above 0.85, 51 still disagreed with the reference component count. Cleanup conventions changed the disagreement frequency.",
+      "limits": "The reference masks were generated algorithmically. This measures disagreement in CT, with no independent anatomical adjudication."
+    },
+    {
+      "query": "topology-failures",
+      "id": "2609.04454v1",
+      "url": "https://arxiv.org/abs/2609.04454",
+      "evidence": "abstract",
+      "method": "Romero Avila and Bintsi compared four segmentation objectives with a frozen DINOv3 encoder in macaque tracer histology.",
+      "finding": "BCE-Dice led on Dice and clDice training led on bundle recall. In a separate validation comparison, combining two topology models raised sparse-bundle sensitivity from 0.818 to 0.933 and false discovery rate from 0.296 to 0.509.",
+      "limits": "This preprint concerns axon bundles, a different encoder and different labels. The union comparison cannot be attributed to clDice alone."
+    }
+  ],
+  "proposals": [
+    {
+      "title": "Give represented centreline locations equal training weight",
+      "prediction": "Where calibrated masks repeatedly omit long stretches, equalizing the contribution of sampled centreline locations will reduce missed length and raise mean Dice relative to the same model with unchanged or randomly reassigned weights.",
+      "control": "Use the accepted W+E overlap parent only in a search where it qualifies. Keep the training rows, classifier, scaling, features and tile geometry fixed. Compare uniform weights with inverse occupancy per represented training skeleton point and a seeded within-field permutation of those positive weights. Keep the total class weights identical.",
+      "measure": "Report equal-region mean Dice, precision and recall, then the longest missed run per reference chain in nm, skeleton recovery, route preference and profile error on shared sites. Inspect gains on actual bends and changes in predictions outside the drawing.",
+      "reject": "A gain confined to recall or matched by the shuffled weights fails the geometry prediction. A positive Dice difference with no reduction in missed length leaves the proposed mechanism unsupported.",
+      "cost": "Eight additional fits per eligible search for two arms over four splits, plus four parent evaluations from committed maps. Requires a prospective training-policy change.",
+      "sources": [
+        "2404.18539v2",
+        "2404.03010v2",
+        "2609.04454v1",
+        "43083645",
+        "7103257"
+      ]
+    },
+    {
+      "title": "Measure how normal direction affects apparent edge spacing",
+      "prediction": "At the same predicted centres, choosing the normal from the image structure tensor instead of the predicted chain tangent will reduce repeat-view disagreement in apparent paired-edge spacing without losing usable profiles.",
+      "control": "Freeze the mask, chain proposals and their centres. Apply the same signed-gradient edge detector along both normal directions on the original images. Use the calibrated, registered repeat pairs from the current evaluation group. Carry the original centre into the second image, then estimate each direction on that view. Keep the reference normal confined to evaluator diagnostics.",
+      "measure": "Dice, precision and recall are identical by construction. Report the fraction of proposed sites with two unambiguous edges, signed and absolute spacing differences in nm on paired sites, and profile losses per view. Separate the direction effect from a one-pixel centre perturbation.",
+      "reject": "Do not promote a narrower error obtained by dropping more sites. Opposite effects across groups, absent paired sites or changes within placement sensitivity leave the benefit unresolved. No outcome validates anatomical thickness.",
+      "cost": "Zero new fits. Two direction measurements per saved placement on each eligible view plus evaluator controls. Requires a prospective measurement specification and repeat maps for the same frozen parent.",
+      "sources": [
+        "19646774",
+        "20675608",
+        "35012461",
+        "8672019",
+        "34387014"
+      ]
+    }
+  ]
+}

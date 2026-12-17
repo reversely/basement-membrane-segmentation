@@ -1,0 +1,117 @@
+{
+  "question": "Why does local brightness scaling help native statistics but fail to add value beside a frozen encoder? Can the effects of acquisition appearance and digital sampling be separated?",
+  "conclusion": "The existing brightness experiment changed the native features and left the encoder input untouched. No retrieved study isolates that contrast in lung TEM. Cross-site microscopy studies disagree on normalization, which makes a comparison of two encoder input mappings informative. The sampling evidence gives no current reason to refit at a different pitch.",
+  "limitations": "All Valency evidence comes from abstracts. The three directly relevant studies concern kidney TEM. Other targets, modalities, supervision and metrics differ. Only one development search tested brightness alongside the frozen encoder. Both proposals require a new scientific decision before training.",
+  "papers": [
+    {
+      "query": "tem-basement",
+      "id": "31019546",
+      "url": "https://doi.org/10.1155/2019/1684218",
+      "evidence": "abstract",
+      "method": "Cao and colleagues pooled renal TEM examples from different gray ranges and combined predictions from intensity-specific forests.",
+      "finding": "The authors report segmentation across varied membrane appearances. The two approaches change how training examples and specialist predictions are combined.",
+      "limits": "The abstract gives no effect of changing a frozen encoder input. Phase 2 already covers this work and the expert choice between candidate masks."
+    },
+    {
+      "query": "tem-basement",
+      "id": "40233733",
+      "url": "https://doi.org/10.1159/000542658",
+      "evidence": "abstract",
+      "method": "Curti and colleagues applied active semi-supervised segmentation and a separate thickness measurement pipeline to renal TEM.",
+      "finding": "The study evaluated 42 biopsies. It reports robustness across contrast and magnification and an R² of 0.85 for thickness against manual measurements.",
+      "limits": "A thickness association cannot quantify segmentation performance at low contrast. The abstract gives no controlled per-magnification Dice effect."
+    },
+    {
+      "query": "tem-basement",
+      "id": "42039458",
+      "url": "https://doi.org/10.1101/2025.11.05.686793",
+      "evidence": "abstract",
+      "method": "The TEAMKidney preprint combines self-training with panoptic segmentation across species, instruments and magnifications in a collection of 12,991 renal TEM images.",
+      "finding": "The authors report improved segmentation and agreement with expert measurements for glomerular structures.",
+      "limits": "The dataset, supervision and model all differ from the small lung collection. The listed DOI identifies a preprint. Its PubMed and bioRxiv records describe the same work."
+    },
+    {
+      "query": "em-encoder",
+      "id": "2602.08505v2",
+      "url": "https://arxiv.org/abs/2602.08505v2",
+      "evidence": "abstract",
+      "method": "Fuster-Barceló and Uhlmann compared frozen and low-rank-adapted backbones under separate and joint training on two EM mitochondria datasets.",
+      "finding": "Low-rank updates helped within datasets, yet joint training substantially degraded segmentation across the evaluated backbones. The authors observed a persistent feature mismatch.",
+      "limits": "This preprint does not assign the mismatch to brightness. Dataset identity can also capture tissue, preparation and sampling. Phase 2 cites the earlier version."
+    },
+    {
+      "query": "em-transfer",
+      "id": "35753105",
+      "url": "https://doi.org/10.1016/j.cmpb.2022.106949",
+      "evidence": "abstract",
+      "method": "Franco-Barranco and colleagues tested image style transfer, self-supervised pretraining and multitask learning across three mitochondrial EM datasets.",
+      "finding": "The authors report better cross-dataset segmentation than baseline approaches and study a stopping rule based on source morphology.",
+      "limits": "The methods can use unlabelled target data. Fitting on a held-out acquisition is outside the lung protocol. The abstract does not rank simple input mappings."
+    },
+    {
+      "query": "tem-contrast",
+      "id": "2305.02569v1",
+      "url": "https://arxiv.org/abs/2305.02569v1",
+      "evidence": "abstract",
+      "method": "An and colleagues combined structural feature weighting, resolution adjustment by super-resolution and feature decomposition for neuron membrane transfer.",
+      "finding": "The preprint reports effective adaptation in two neuronal membrane applications.",
+      "limits": "Three changes make a resolution-only effect unidentified from the abstract. Neuronal boundaries differ from lung basal lamina. Generating high-frequency structure would compromise the interpretation of a tissue profile."
+    },
+    {
+      "query": "em-pitch",
+      "id": "42897196",
+      "url": "https://doi.org/10.1038/s41467-026-77930-1",
+      "evidence": "abstract",
+      "method": "Ferreira and colleagues trained segmentation architectures on microscopy datasets resampled to different resolutions and compared them with training at native resolution.",
+      "finding": "Some lower-resolution settings improved segmentation while others lost accuracy. Training resolution and context both matter to the comparison.",
+      "limits": "The endpoint is mean IoU on other microscopy tasks. A benefit after retraining does not predict a benefit from changing only inference resolution in lung TEM."
+    },
+    {
+      "query": "microscopy-intensity",
+      "id": "2406.02077v3",
+      "url": "https://arxiv.org/abs/2406.02077v3",
+      "evidence": "abstract",
+      "method": "Ivanov and colleagues used multiple reference images for stain normalization before colorectal nuclei segmentation.",
+      "finding": "The preprint reports better generalization on external data when multiple references represent different appearances.",
+      "limits": "The experiment concerns color histology. An equal-region gray-level reference for TEM would be a new adaptation."
+    },
+    {
+      "query": "microscopy-intensity",
+      "id": "35877646",
+      "url": "https://doi.org/10.3390/jimaging8070202",
+      "evidence": "abstract",
+      "method": "StainCUT trains a contrastive style mapping. The authors tested laboratory transfer for lymph-node metastasis segmentation and examined normalization at training and inference.",
+      "finding": "Normalization helped segmentation in the reported cross-laboratory comparison.",
+      "limits": "The learned color transformation and histology target differ from a deterministic gray-level transformation. The abstract does not identify the better application stage."
+    },
+    {
+      "query": "microscopy-intensity",
+      "id": "2311.06552v1",
+      "url": "https://arxiv.org/abs/2311.06552v1",
+      "evidence": "abstract",
+      "method": "Yeung and colleagues compared ten strategies for stain variation across two cell and nuclei segmentation tasks.",
+      "finding": "Conventional normalization performed similarly or worse, whereas the authors reported gains under augmentation or adversarial approaches.",
+      "limits": "This is conflicting evidence in stained light microscopy. It supports retaining an unchanged comparator and supplies no expected TEM effect size."
+    }
+  ],
+  "proposals": [
+    {
+      "title": "Test brightness alignment at the encoder input",
+      "prediction": "If differences in the shape of the gray-level distribution mask useful features, matching the encoder input to the training-region distribution will improve clean-image Dice and faint-site reach over both unchanged W+E and linear intensity scaling.",
+      "control": "Change only the frozen encoder input. Compare a monotone histogram mapping with a mean-and-standard-deviation mapping to the same reference and with the original input. Keep W, sampling, grid, encoder weights, head recipe and scoring fixed. Build the reference from the training regions only.",
+      "measure": "Compare equal-region Dice, precision and recall on untouched validation fields. Then compare faint-site reach at 2% area, route preference and profile error on the original pixels. Record clipping, merged gray levels and competition from adjacent tissue.",
+      "reject": "Reject the distribution-shape explanation if the histogram mapping fails to beat either comparator on mean Dice or faint-site reach. Report any segmentation gain with worse route or profile measures as a trade-off.",
+      "cost": "Proposed for a future protocol. Two new arms across four development splits require eight fits, 48 to 64 whole-image encoder passes when the reference changes by split, and no new labels. Time a real field before reservation. Confirmation and repeat views are additional.",
+      "sources": ["31019546", "2602.08505v2", "2406.02077v3", "35877646", "2311.06552v1"]
+    },
+    {
+      "title": "Separate encoder working pitch from loss of fine detail",
+      "prediction": "If the encoder's physical support limits recognition on fine fields, coarser encoder input during fitting and prediction will outperform an equally degraded image returned to its original grid while the native W features remain at their original pitch.",
+      "control": "Keep the original W+E parent. On 3.377 nm fields compare the encoder at the realized coarse pitch with the same area-averaged input interpolated back to its native grid before encoding. Keep other fields unchanged. Sample each branch at the same original physical locations and recalibrate on the training fields.",
+      "measure": "Lead with equal-region whole-field Dice, precision and recall. Show the fine-field subset, faint reach, displacement and lost stretches in nanometres. Keep original coordinates and contrasts throughout measurement.",
+      "reject": "Defer until grid-specific loss recurs in two development regions of a single search and the new branch-specific protocol is approved. Reject a benefit of coarser encoder support if the coarse arm fails to beat both the round-trip arm and original parent on mean Dice.",
+      "cost": "Eight fits per eligible search and no new labels. At most two changed encoder extractions per authorized fine field, four to eight in total before reuse of identity-matched frozen features. Charge calibration, scoring and any later confirmation separately.",
+      "sources": ["42897196", "2305.02569v1", "42039458"]
+    }
+  ]
+}

@@ -1,0 +1,417 @@
+[
+  {
+    "id": "362944",
+    "status": "background",
+    "reason": "Human alveolar layers can sit close together. Tissue treatment differs from the current images."
+  },
+  {
+    "id": "3158699",
+    "status": "excluded",
+    "reason": "Quantifies charge sites in developing lung tissue."
+  },
+  {
+    "id": "7198126",
+    "status": "background",
+    "reason": "Original challenge reference on rat alveolar membranes. No automated measurement comparison."
+  },
+  {
+    "id": "7142296",
+    "status": "excluded",
+    "reason": "Study of postnatal lung development without an algorithm comparison."
+  },
+  {
+    "id": "16415275",
+    "status": "background",
+    "reason": "Human serial-section aperture counts already covered by Phase 2."
+  },
+  {
+    "id": "14551162",
+    "status": "background",
+    "reason": "Lung aperture anatomy already reviewed in Phase 2."
+  },
+  {
+    "id": "507532",
+    "status": "background",
+    "reason": "Describes organ-specific basal lamina differences but lacks a segmentation intervention."
+  },
+  {
+    "id": "11159204",
+    "status": "background",
+    "reason": "Bronchial pores are relevant to continuity assumptions. The tissue compartment differs from alveolar septa."
+  },
+  {
+    "id": "2413792",
+    "status": "excluded",
+    "reason": "Animal fibrosis observations without a matched measurement method."
+  },
+  {
+    "id": "6840397",
+    "status": "excluded",
+    "reason": "Fetal lung developmental observations without an image analysis comparison."
+  },
+  {
+    "id": "7103257",
+    "status": "included",
+    "reason": "Human serial sections distinguish epithelial continuity from actual presence of basal lamina."
+  },
+  {
+    "id": "2625041",
+    "status": "background",
+    "reason": "Basement membrane measurement abstract omits the method and numerical comparison needed for transfer."
+  },
+  {
+    "id": "17942953",
+    "status": "excluded",
+    "reason": "Mutations and renal outcomes. Segmental disease name matched the search."
+  },
+  {
+    "id": "16159887",
+    "status": "excluded",
+    "reason": "Mouse genetic and developmental defects without a segmentation comparison."
+  },
+  {
+    "id": "26201269",
+    "status": "excluded",
+    "reason": "Familial renal disease classification, unrelated to automated segmentation."
+  },
+  {
+    "id": "6430279",
+    "status": "excluded",
+    "reason": "Collagen sequence segments are molecular measurements."
+  },
+  {
+    "id": "18661361",
+    "status": "excluded",
+    "reason": "Genetic disease mechanism without image analysis."
+  },
+  {
+    "id": "6766860",
+    "status": "excluded",
+    "reason": "Collagen organization study using molecular segments."
+  },
+  {
+    "id": "18439107",
+    "status": "excluded",
+    "reason": "Founder mutation study without a measurement method comparison."
+  },
+  {
+    "id": "620813",
+    "status": "excluded",
+    "reason": "Title describes collagen crystallites. No abstract was returned."
+  },
+  {
+    "id": "31019546",
+    "status": "background",
+    "reason": "The forest comparison is already in Phase 2. Thickness estimation is identified as future work."
+  },
+  {
+    "id": "19225841",
+    "status": "included",
+    "reason": "Active contours and skeleton width compared with pathologist measurements in renal TEM."
+  },
+  {
+    "id": "9603244",
+    "status": "excluded",
+    "reason": "Testis development with segmental localization of tissue constituents."
+  },
+  {
+    "id": "2406.16271v1",
+    "status": "background",
+    "reason": "GBMSeg prompting study already covered by Phase 2."
+  },
+  {
+    "id": "40233733",
+    "status": "background",
+    "reason": "Curti segmentation and distance-based thickness pipeline already covered by Phase 2."
+  },
+  {
+    "id": "40354728",
+    "status": "background",
+    "reason": "Yamashita mask substitution and agreement analysis already covered by Phase 2."
+  },
+  {
+    "id": "19760293",
+    "status": "included",
+    "reason": "Split-and-merge renal TEM measurement pilot reports numerical error relative to a pathologist."
+  },
+  {
+    "id": "19163353",
+    "status": "duplicate",
+    "reason": "Conference report with the same method, authors, sample counts and numerical results as 19760293. Count once."
+  },
+  {
+    "id": "19646774",
+    "status": "included",
+    "reason": "Bilateral edge envelopes following a manually supplied centreline expose dependence on placement."
+  },
+  {
+    "id": "20675608",
+    "status": "included",
+    "reason": "Kidney EM method limits local radii by image barriers before tracing and width measurement."
+  },
+  {
+    "id": "35012461",
+    "status": "included",
+    "reason": "Direct and orthogonal estimates are compared with and without correction for sectioning."
+  },
+  {
+    "id": "37774924",
+    "status": "excluded",
+    "reason": "Prediction target is foot process width rather than the membrane course."
+  },
+  {
+    "id": "40223818",
+    "status": "included",
+    "reason": "Four-fold mouse kidney TEM study reports mask overlap and separate measurements downstream."
+  },
+  {
+    "id": "34387014",
+    "status": "included",
+    "reason": "Five measurement approaches across equipment and software test calibration sensitivity."
+  },
+  {
+    "id": "423237",
+    "status": "background",
+    "reason": "Analytical inversion of intercept distributions assumes random sections."
+  },
+  {
+    "id": "10871206",
+    "status": "excluded",
+    "reason": "Endothelin intervention in experimental disease without paired algorithm comparison."
+  },
+  {
+    "id": "8986297",
+    "status": "excluded",
+    "reason": "Experimental mouse nephropathy study without a segmentation intervention."
+  },
+  {
+    "id": "8591814",
+    "status": "excluded",
+    "reason": "Study of graft efficacy rather than a measurement algorithm."
+  },
+  {
+    "id": "2312748",
+    "status": "excluded",
+    "reason": "Clinical pattern in minimally abnormal glomeruli without matched algorithms."
+  },
+  {
+    "id": "8672019",
+    "status": "included",
+    "reason": "Two sampling methods on the same ultrathin sections show large measurement bias."
+  },
+  {
+    "id": "33352010",
+    "status": "excluded",
+    "reason": "Prognostic associations using renal widths."
+  },
+  {
+    "id": "12164871",
+    "status": "background",
+    "reason": "Stereology study of estimator variance without membrane segmentation."
+  },
+  {
+    "id": "12629676",
+    "status": "excluded",
+    "reason": "Tissue changes in diabetic mice without matched segmentation methods."
+  },
+  {
+    "id": "16366093",
+    "status": "excluded",
+    "reason": "Reference ranges and disease classification without paired algorithms."
+  },
+  {
+    "id": "7453942",
+    "status": "excluded",
+    "reason": "Rat capillary physiology and thickness without algorithm comparison."
+  },
+  {
+    "id": "2609.29717v1",
+    "status": "background",
+    "reason": "Cryo-tomography results depend on multiple planes unavailable in the TEM study."
+  },
+  {
+    "id": "2002.01036v1",
+    "status": "included",
+    "reason": "Forced gap closure in 2D neuronal EM offers an explicit counterexample to transferring continuity assumptions."
+  },
+  {
+    "id": "1708.02599v2",
+    "status": "background",
+    "reason": "Connectomics error detection targets reconstruction edits rather than local membrane width."
+  },
+  {
+    "id": "25143802",
+    "status": "background",
+    "reason": "Neuronal EM gap closing bundles map growth and threshold changes."
+  },
+  {
+    "id": "37961670",
+    "status": "excluded",
+    "reason": "Connectomics proofreading of mesh extension requires additional review."
+  },
+  {
+    "id": "1704.00848v1",
+    "status": "background",
+    "reason": "Guided proofreading requires a different human intervention and evaluation budget."
+  },
+  {
+    "id": "2404.18539v2",
+    "status": "included",
+    "reason": "Skeleton weighting and prediction correction applied to boundary segmentation including neuronal EM."
+  },
+  {
+    "id": "25769273",
+    "status": "excluded",
+    "reason": "Human-guided 3D neuron tracing is outside the unprompted 2D comparison."
+  },
+  {
+    "id": "2509.26585v1",
+    "status": "excluded",
+    "reason": "Connectome fragment proofreading and reconstruction depend on 3D information."
+  },
+  {
+    "id": "1506.05849v1",
+    "status": "background",
+    "reason": "Trained probability-map refinement with no paired morphology readout in the abstract."
+  },
+  {
+    "id": "21616152",
+    "status": "background",
+    "reason": "Gaussian model for membrane-like responses in tomography, with no direct location error comparison."
+  },
+  {
+    "id": "25485310",
+    "status": "background",
+    "reason": "Consistent region merging for neuronal boundaries assumes closed compartments."
+  },
+  {
+    "id": "2504.00753v2",
+    "status": "background",
+    "reason": "Path optimization penalizes missed and erroneous connections but needs a reliable graph reference."
+  },
+  {
+    "id": "2610.22210v1",
+    "status": "background",
+    "reason": "Reconnection loss assumes centreline adjacency indicates a desired connection."
+  },
+  {
+    "id": "2003.07311v7",
+    "status": "included",
+    "reason": "Centreline overlap objective motivates paired comparison with direct connectivity."
+  },
+  {
+    "id": "2607.07123v1",
+    "status": "background",
+    "reason": "Reachability training depends on a graph objective and a topology label."
+  },
+  {
+    "id": "2407.01517v1",
+    "status": "background",
+    "reason": "Vessel radius loss relies on meaningful target widths. The lung drawing has brush widths."
+  },
+  {
+    "id": "2404.03010v2",
+    "status": "included",
+    "reason": "Skeleton recall is a distinct targeted objective for thin structures."
+  },
+  {
+    "id": "2611.13511v1",
+    "status": "background",
+    "reason": "Affinity learning tested on retina and cracks requires a different output head."
+  },
+  {
+    "id": "2205.11115v2",
+    "status": "background",
+    "reason": "Paired texture and topology networks change more than a single training objective."
+  },
+  {
+    "id": "2503.05541v2",
+    "status": "excluded",
+    "reason": "Artificial disconnections are incompatible with the current image protocol."
+  },
+  {
+    "id": "2507.21328v1",
+    "status": "background",
+    "reason": "Multi-head segmentation and attention refinement do not isolate a weighting effect."
+  },
+  {
+    "id": "2204.00944v2",
+    "status": "background",
+    "reason": "The combined path method and CNN lack an isolated comparison of local measurement errors in the abstract."
+  },
+  {
+    "id": "42341831",
+    "status": "background",
+    "reason": "Three-dimensional radius supervision needs volumetric trajectories and valid widths."
+  },
+  {
+    "id": "3499284",
+    "status": "background",
+    "reason": "Computerized measurement summary lacks quantitative details for a controlled transfer."
+  },
+  {
+    "id": "2048778",
+    "status": "background",
+    "reason": "Apparent thickness correction assumes uniformly thick circular capillaries."
+  },
+  {
+    "id": "691043",
+    "status": "background",
+    "reason": "Geometric thickness model assumes known sampling geometry."
+  },
+  {
+    "id": "7323424",
+    "status": "background",
+    "reason": "Quantitative methods overview without a specific paired segmentation intervention."
+  },
+  {
+    "id": "2412.14619v1",
+    "status": "included",
+    "reason": "Empirical critique identifies connectivity and annotation conventions as sources of rank changes."
+  },
+  {
+    "id": "2503.03365v2",
+    "status": "background",
+    "reason": "Brick wall benchmark distinguishes label quality and training conditions outside medical imaging."
+  },
+  {
+    "id": "2506.11134v1",
+    "status": "background",
+    "reason": "Predicted connection repair requires an adjudicated target for genuinely missing links."
+  },
+  {
+    "id": "1906.05404v1",
+    "status": "background",
+    "reason": "Global topology matching requires reference topology reliability beyond a brush trace."
+  },
+  {
+    "id": "43083645",
+    "status": "included",
+    "reason": "High centreline and mask overlap can coexist with component-count disagreement in held-out CT."
+  },
+  {
+    "id": "2411.03228v2",
+    "status": "background",
+    "reason": "Strict topological matching assumes reliable ground-truth connectivity."
+  },
+  {
+    "id": "2403.11001v2",
+    "status": "background",
+    "reason": "Multiclass topology constraints need labels absent from the binary drawings."
+  },
+  {
+    "id": "2609.04454v1",
+    "status": "included",
+    "reason": "Fixed learned representation in histology exposes opposite trends in recall, overlap and off-target area."
+  },
+  {
+    "id": "2609.31740v1",
+    "status": "background",
+    "reason": "Matched surface loss comparison relies on reliable vessel boundaries unavailable here."
+  },
+  {
+    "id": "42479323",
+    "status": "background",
+    "reason": "Cross-dataset liver vessel loss study changes data composition and lacks local width measurement."
+  }
+]

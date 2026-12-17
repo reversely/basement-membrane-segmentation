@@ -1,0 +1,412 @@
+[
+  {
+    "id": "31019546",
+    "status": "included",
+    "reason": "Renal TEM segmentation addresses brightness range through pooled and specialized forests. Known prior."
+  },
+  {
+    "id": "35753105",
+    "status": "included",
+    "reason": "Mitochondrial EM segmentation compares image-style transfer with feature adaptation approaches across datasets."
+  },
+  {
+    "id": "35877646",
+    "status": "included",
+    "reason": "Stain transfer tested in cross-laboratory segmentation with normalization at training or inference."
+  },
+  {
+    "id": "40233733",
+    "status": "included",
+    "reason": "Renal TEM segmentation reports robustness across contrast and magnification, with a downstream measurement endpoint."
+  },
+  {
+    "id": "42039458",
+    "status": "included",
+    "reason": "Kidney TEM pipeline spans imaging platforms and magnifications. The DOI identifies a preprint."
+  },
+  {
+    "id": "42897196",
+    "status": "included",
+    "reason": "Controlled change of image resolution with retraining on microscopy segmentation tasks."
+  },
+  {
+    "id": "2305.02569v1",
+    "status": "included",
+    "reason": "Neuron membrane transfer includes explicit image-resolution adjustment within a multi-part method."
+  },
+  {
+    "id": "2602.08505v2",
+    "status": "included",
+    "reason": "Tests separate and joint EM datasets with frozen encoders and low-rank adaptation. Negative evidence on pooling."
+  },
+  {
+    "id": "2406.02077v3",
+    "status": "included",
+    "reason": "Multiple stain references evaluated for nuclei segmentation on external histology data."
+  },
+  {
+    "id": "2311.06552v1",
+    "status": "included",
+    "reason": "Comparative segmentation study finds equal or worse results after stain normalization."
+  },
+  {
+    "id": "19163353",
+    "status": "duplicate",
+    "reason": "Likely the same split-and-merge experiment as 19760293. The authors, sample counts and reported width results coincide."
+  },
+  {
+    "id": "10.1101/2025.11.05.686793v2",
+    "status": "duplicate",
+    "reason": "Same DOI, authors and TEAMKidney work as 42039458."
+  },
+  {
+    "id": "10.1101/2023.09.14.557785v1",
+    "status": "duplicate",
+    "reason": "Earlier version of the microwasp restoration study 39423020."
+  },
+  {
+    "id": "10.1101/2024.05.26.595303v3",
+    "status": "duplicate",
+    "reason": "Earlier version of the neuron distribution study 41550775, with matching authors and intervention."
+  },
+  {
+    "id": "2202.10773v2",
+    "status": "duplicate",
+    "reason": "Preprint of the mitochondria transfer study 35753105."
+  },
+  {
+    "id": "2510.16450v2",
+    "status": "duplicate",
+    "reason": "Preprint of the instance-aware adaptation study 42113097."
+  },
+  {
+    "id": "10.1101/2025.04.09.647871v1",
+    "status": "duplicate",
+    "reason": "Preprint of the ReScale4DL experiment 42897196."
+  },
+  {
+    "id": "10.1101/2023.11.27.568889v1",
+    "status": "duplicate",
+    "reason": "Same DOI and detection study as 38076794."
+  },
+  {
+    "id": "2506.19106v1",
+    "status": "duplicate",
+    "reason": "Preprint of the multicentre stain benchmark 41748767."
+  },
+  {
+    "id": "20675608",
+    "status": "background",
+    "reason": "Intensity exclusion and edge barriers in renal TEM provide a mechanism without a contrast transfer comparison."
+  },
+  {
+    "id": "21077885",
+    "status": "background",
+    "reason": "Changing object density can bias histogram matching. The normalization study supplies a design caution only."
+  },
+  {
+    "id": "25474809",
+    "status": "background",
+    "reason": "Nonlinear adaptation across acquisitions motivates separation of domains but does not isolate input intensity."
+  },
+  {
+    "id": "31603817",
+    "status": "background",
+    "reason": "Reference-to-target motif transfer uses new target volumes for adaptation, beyond a fixed single-image mapping."
+  },
+  {
+    "id": "38076794",
+    "status": "background",
+    "reason": "Compares normalization and augmentation in detection. Average precision cannot establish segmentation efficacy."
+  },
+  {
+    "id": "39423020",
+    "status": "background",
+    "reason": "Contrast equalization may alter relative tissue contrast. The restoration study contributes a caution only."
+  },
+  {
+    "id": "40292949",
+    "status": "background",
+    "reason": "Existing strip-pooling evidence changes spatial support. The abstract does not isolate acquisition effects."
+  },
+  {
+    "id": "41550775",
+    "status": "background",
+    "reason": "Mixes example selection and consistency learning for neuron segmentation. Cannot separate acquisition from label coverage."
+  },
+  {
+    "id": "41748767",
+    "status": "background",
+    "reason": "Multicentre staining benchmark controls tissue appearance without reporting a segmentation outcome in the abstract."
+  },
+  {
+    "id": "42113097",
+    "status": "background",
+    "reason": "Domain transfer via instance-aware labels and features. No isolated intensity or resolution test in the abstract."
+  },
+  {
+    "id": "2406.16271v1",
+    "status": "background",
+    "reason": "Existing one-shot reference method changes prompting and model choice together."
+  },
+  {
+    "id": "1810.09734v2",
+    "status": "background",
+    "reason": "Reconstruction-based feature alignment changes model training and target exposure together."
+  },
+  {
+    "id": "2004.02134v1",
+    "status": "background",
+    "reason": "Tests adversarial and multitask adaptation. No input-normalization comparison in the abstract."
+  },
+  {
+    "id": "2210.13109v4",
+    "status": "background",
+    "reason": "Changes target annotation and adaptation in a mitochondria model."
+  },
+  {
+    "id": "2403.07951v1",
+    "status": "background",
+    "reason": "Few-shot annotated target data change the evidence available to the model."
+  },
+  {
+    "id": "2503.06196v1",
+    "status": "background",
+    "reason": "Studies acquired datasets and domain distances in connectomics. Species and acquisition vary together."
+  },
+  {
+    "id": "2308.09917v3",
+    "status": "background",
+    "reason": "Multiscale EM pretraining combines several alignment mechanisms without an isolated pitch effect."
+  },
+  {
+    "id": "2206.07171v3",
+    "status": "background",
+    "reason": "Review of cellular EM segmentation. Secondary evidence only."
+  },
+  {
+    "id": "2503.19545v1",
+    "status": "background",
+    "reason": "Tiling and network normalization concern spatial artifacts. The context review covers this mechanism."
+  },
+  {
+    "id": "2402.18286v2",
+    "status": "background",
+    "reason": "Compares pretraining and model complexity across EM tasks. No isolated acquisition contrast test."
+  },
+  {
+    "id": "2606.21605v1",
+    "status": "background",
+    "reason": "Student-teacher adaptation and multiple foundation models involve different training roles."
+  },
+  {
+    "id": "10.1101/2025.04.13.648639v5",
+    "status": "background",
+    "reason": "EM-specific pretraining and a new decoder jointly change the representation and resolution mapping."
+  },
+  {
+    "id": "2209.00585v2",
+    "status": "background",
+    "reason": "Tests recolored cell instances. Color perturbations cannot establish behavior on unedited TEM images."
+  },
+  {
+    "id": "2309.06143v2",
+    "status": "background",
+    "reason": "Bundled training, test normalization and ensembling prevent attributing the reported gain to one step."
+  },
+  {
+    "id": "2503.08603v2",
+    "status": "background",
+    "reason": "Uses target-driven style transfer and fine-tuning. Its data and adaptation policy differ from fixed inference."
+  },
+  {
+    "id": "620813",
+    "status": "excluded",
+    "reason": "Biochemical characterization of lens-capsule collagen."
+  },
+  {
+    "id": "1640495",
+    "status": "excluded",
+    "reason": "Protein localization in brain tissue."
+  },
+  {
+    "id": "3534448",
+    "status": "excluded",
+    "reason": "Renal basement membrane pathology without a segmentation comparison."
+  },
+  {
+    "id": "6394876",
+    "status": "excluded",
+    "reason": "Rabbit glomerulonephritis pathology."
+  },
+  {
+    "id": "6430279",
+    "status": "excluded",
+    "reason": "Collagen sequence analysis."
+  },
+  {
+    "id": "6766860",
+    "status": "excluded",
+    "reason": "Biochemical study of lens-capsule collagen."
+  },
+  {
+    "id": "8344788",
+    "status": "excluded",
+    "reason": "Nutritional effects on corneal adhesion."
+  },
+  {
+    "id": "8843911",
+    "status": "excluded",
+    "reason": "Retinal injury study."
+  },
+  {
+    "id": "8898022",
+    "status": "excluded",
+    "reason": "Renal membrane protein physiology."
+  },
+  {
+    "id": "9219682",
+    "status": "excluded",
+    "reason": "Protein localization in canine cartilage."
+  },
+  {
+    "id": "9502381",
+    "status": "excluded",
+    "reason": "Anatomical description of the kidney and urinary tract."
+  },
+  {
+    "id": "9603244",
+    "status": "excluded",
+    "reason": "Developmental localization of tissue proteins."
+  },
+  {
+    "id": "9724423",
+    "status": "excluded",
+    "reason": "MRI and histology correlation in cartilage."
+  },
+  {
+    "id": "16052170",
+    "status": "excluded",
+    "reason": "Retinal degeneration."
+  },
+  {
+    "id": "16159887",
+    "status": "excluded",
+    "reason": "Mouse collagen genetics. No image-analysis comparison."
+  },
+  {
+    "id": "17389511",
+    "status": "excluded",
+    "reason": "Rabbit eye treatment safety study."
+  },
+  {
+    "id": "17942953",
+    "status": "excluded",
+    "reason": "Renal mutation study. No computational segmentation."
+  },
+  {
+    "id": "18439107",
+    "status": "excluded",
+    "reason": "Familial nephropathy mutation study."
+  },
+  {
+    "id": "18661361",
+    "status": "excluded",
+    "reason": "Familial renal disease and genetics."
+  },
+  {
+    "id": "19169423",
+    "status": "excluded",
+    "reason": "Enhancement of TEM boundaries without a reported downstream segmentation comparison."
+  },
+  {
+    "id": "19225841",
+    "status": "excluded",
+    "reason": "Active contour pilot measures renal thickness without varying image normalization."
+  },
+  {
+    "id": "19646774",
+    "status": "excluded",
+    "reason": "Manually placed centerline and thickness measurement without an acquisition comparison."
+  },
+  {
+    "id": "19760293",
+    "status": "excluded",
+    "reason": "Split-and-merge thickness pilot does not test contrast or magnification robustness."
+  },
+  {
+    "id": "20854911",
+    "status": "excluded",
+    "reason": "Registration of volumetric structural densities. No tissue segmentation."
+  },
+  {
+    "id": "22206455",
+    "status": "excluded",
+    "reason": "Protein localization and sperm parameters."
+  },
+  {
+    "id": "23285567",
+    "status": "excluded",
+    "reason": "Uses neighboring serial sections to supply missing context."
+  },
+  {
+    "id": "25143802",
+    "status": "excluded",
+    "reason": "Closes gaps in existing neuronal masks. No acquisition robustness test."
+  },
+  {
+    "id": "25485310",
+    "status": "excluded",
+    "reason": "Watershed merging changes output grouping rather than acquisition handling."
+  },
+  {
+    "id": "26201269",
+    "status": "excluded",
+    "reason": "Clinical genetics of renal disease. No segmentation comparison."
+  },
+  {
+    "id": "26745946",
+    "status": "excluded",
+    "reason": "Quantitative pathology features and diagnosis without an isolated segmentation result."
+  },
+  {
+    "id": "29714917",
+    "status": "excluded",
+    "reason": "Stitching and distortion correction without a segmentation endpoint."
+  },
+  {
+    "id": "39405188",
+    "status": "excluded",
+    "reason": "High-resolution TEM of materials. Different target and imaging task."
+  },
+  {
+    "id": "40030457",
+    "status": "excluded",
+    "reason": "Anisotropy across serial sections concerns depth sampling in volumes."
+  },
+  {
+    "id": "2505.14105v3",
+    "status": "excluded",
+    "reason": "Input channel order of adjacent serial sections is absent from the single-image task."
+  },
+  {
+    "id": "10.1101/2025.06.25.661425v1",
+    "status": "excluded",
+    "reason": "Prompted volumetric cryo-tomography segmentation without an isolated acquisition change."
+  },
+  {
+    "id": "2611.35228v1",
+    "status": "excluded",
+    "reason": "Cryo-tomography pretraining and structural biology targets without a matched preprocessing test."
+  },
+  {
+    "id": "2411.15213v1",
+    "status": "excluded",
+    "reason": "CDF matching illustrated on MRI without a microscopy segmentation outcome."
+  },
+  {
+    "id": "2402.04426v1",
+    "status": "excluded",
+    "reason": "Medical image harmonization metrics without a microscopy segmentation outcome."
+  }
+]

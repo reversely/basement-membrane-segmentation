@@ -1,0 +1,109 @@
+{
+  "query": {
+    "id": "em-encoder",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Electron microscopy segmentation frozen foundation model representations comparison image preprocessing contrast normalization performance domain generalization",
+      "limit": 12,
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ]
+    }
+  },
+  "started": "2026-12-17T03:41:31.992821+00:00",
+  "protocol_digest": "3bce541cc8d5f5db0e7aba8a386eb020d6e3de593b2b2347213e05d7d714b949",
+  "server": "valency",
+  "version": "0.12.6",
+  "response_digest": "a93d1b7269bec3f082ff8d3facc95f98fe0cd067ac7919bed87ef03499fce971",
+  "warnings": [
+    "58% of results lack DOI. Use filter_papers_with_doi to restrict to papers with DOI identifiers."
+  ],
+  "papers": [
+    {
+      "id": "2602.08505v2",
+      "title": "Are Vision Foundation Models Foundational for Electron Microscopy Image Segmentation?",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2602.08505"
+    },
+    {
+      "id": "2606.21605v1",
+      "title": "$\\mu$Match: Foundation Models for Semi-supervised Learning and Domain Adaptation in EM",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2606.21605"
+    },
+    {
+      "id": "10.1101/2025.04.13.648639v5",
+      "title": "Unifying the Electron Microscopy Multiverse through a Large-scale Foundation Model",
+      "doi": "10.1101/2025.04.13.648639",
+      "source": "biorxiv",
+      "base_id": "10.1101/2025.04.13.648639"
+    },
+    {
+      "id": "2505.14105v3",
+      "title": "Mitigating Pretraining-Induced Attention Asymmetry in 2D+ Electron Microscopy Image Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2505.14105"
+    },
+    {
+      "id": "38076794",
+      "title": "Towards Generalizability and Robustness in Biological Object Detection in Electron Microscopy Images.",
+      "doi": "10.1101/2023.11.27.568889",
+      "source": "pubmed",
+      "base_id": "38076794"
+    },
+    {
+      "id": "2403.07951v1",
+      "title": "SAMDA: Leveraging SAM on Few-Shot Domain Adaptation for Electronic Microscopy Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2403.07951"
+    },
+    {
+      "id": "10.1101/2023.11.27.568889v1",
+      "title": "Towards Generalizability and Robustness in Biological Object Detection in Electron Microscopy Images",
+      "doi": "10.1101/2023.11.27.568889",
+      "source": "biorxiv",
+      "base_id": "10.1101/2023.11.27.568889"
+    },
+    {
+      "id": "2004.02134v1",
+      "title": "Adversarial-Prediction Guided Multi-task Adaptation for Semantic Segmentation of Electron Microscopy Images",
+      "doi": "10.1109/JSTSP.2020.3005317",
+      "source": "arxiv",
+      "base_id": "2004.02134"
+    },
+    {
+      "id": "2308.09917v3",
+      "title": "Learning Multiscale Consistency for Self-supervised Electron Microscopy Instance Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2308.09917"
+    },
+    {
+      "id": "10.1101/2025.06.25.661425v1",
+      "title": "Unsupervised Multi-scale Segmentation of Cellular Cryo-electron Tomograms with Stable Diffusion Foundation Model",
+      "doi": "10.1101/2025.06.25.661425",
+      "source": "biorxiv",
+      "base_id": "10.1101/2025.06.25.661425"
+    },
+    {
+      "id": "2611.35228v1",
+      "title": "CryoDINO: A generalizable 3D foundation model for cryo-electron tomography",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2611.35228"
+    },
+    {
+      "id": "1810.09734v2",
+      "title": "Domain Adaptive Segmentation in Volume Electron Microscopy Imaging",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "1810.09734"
+    }
+  ]
+}

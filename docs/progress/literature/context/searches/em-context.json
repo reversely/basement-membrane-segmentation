@@ -1,0 +1,95 @@
+{
+  "query": {
+    "id": "em-context",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "How does the spatial context of image patches affect membrane segmentation errors and boundary continuity in electron microscopy?",
+      "limit": 10,
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ]
+    }
+  },
+  "started": "2026-12-17T03:40:53.043931+00:00",
+  "protocol_digest": "b5595641ded5ded4bfd99b8667d6dd1688fa0e01ee92d797d93747675dddb23b",
+  "server": "valency",
+  "version": "0.12.6",
+  "response_digest": "95fd92c48f428a0cb4b060db86001efe224e00e1ac1ff71d092456a40c65ec9e",
+  "warnings": [
+    "Multiple similar results - top match may not be definitive"
+  ],
+  "papers": [
+    {
+      "id": "23771317",
+      "title": "Learning context cues for synapse segmentation.",
+      "doi": "10.1109/TMI.2013.2267747",
+      "source": "pubmed",
+      "base_id": "23771317"
+    },
+    {
+      "id": "40853789",
+      "title": "Glancing Beyond Patch: Spatial Contextual Cues for 3D Neuron Segmentation.",
+      "doi": "10.1109/TMI.2025.3602097",
+      "source": "pubmed",
+      "base_id": "40853789"
+    },
+    {
+      "id": "25333102",
+      "title": "Exploiting enclosing membranes and contextual cues for mitochondria segmentation.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "25333102"
+    },
+    {
+      "id": "23285599",
+      "title": "Learning context cues for synapse segmentation in EM volumes.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "23285599"
+    },
+    {
+      "id": "31871001",
+      "title": "Mitochondria Segmentation From EM Images via Hierarchical Structured Contextual Forest.",
+      "doi": "10.1109/JBHI.2019.2961792",
+      "source": "pubmed",
+      "base_id": "31871001"
+    },
+    {
+      "id": "24579168",
+      "title": "Learning to segment neurons with non-local quality measures.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "24579168"
+    },
+    {
+      "id": "22003676",
+      "title": "Detection of neuron membranes in electron microscopy images using multi-scale context and radon-like features.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "22003676"
+    },
+    {
+      "id": "1506.05849v1",
+      "title": "An Iterative Convolutional Neural Network Algorithm Improves Electron Microscopy Image Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "1506.05849"
+    },
+    {
+      "id": "2206.02392v1",
+      "title": "Semi-Supervised Segmentation of Mitochondria from Electron Microscopy Images Using Spatial Continuity",
+      "doi": "10.1109/ISBI52829.2022.9761519",
+      "source": "arxiv",
+      "base_id": "2206.02392"
+    },
+    {
+      "id": "37505461",
+      "title": "PS-Net: human perception-guided segmentation network for EM cell membrane.",
+      "doi": "10.1093/bioinformatics/btad464",
+      "source": "pubmed",
+      "base_id": "37505461"
+    }
+  ]
+}

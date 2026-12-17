@@ -1,0 +1,98 @@
+{
+  "query": {
+    "id": "em-normalization",
+    "tool": "search_by_abstract",
+    "arguments": {
+      "query": "electron microscopy segmentation intensity normalization",
+      "semantic_fallback": false,
+      "limit": 12,
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ]
+    }
+  },
+  "started": "2026-12-17T03:42:41.382231+00:00",
+  "protocol_digest": "3bce541cc8d5f5db0e7aba8a386eb020d6e3de593b2b2347213e05d7d714b949",
+  "server": "valency",
+  "version": "0.12.6",
+  "response_digest": "07998ab41168b3fe0c1223a24839b2a017864b81f999a5f77fb9fab7218e2ac9",
+  "warnings": [
+    "92% of results lack DOI. Use filter_papers_with_doi to restrict to papers with DOI identifiers."
+  ],
+  "papers": [
+    {
+      "id": "17389511",
+      "title": "Preclinical safety evaluation of intravitreal injection of full-length humanized vascular endothelial growth factor antibody in rabbit eyes.",
+      "doi": "",
+      "source": "pubmed"
+    },
+    {
+      "id": "1640495",
+      "title": "Immunohistochemical localization of beta-amyloid precursor protein sequences in Alzheimer and normal brain tissue by light and electron microscopy.",
+      "doi": "",
+      "source": "pubmed"
+    },
+    {
+      "id": "9219682",
+      "title": "Immunolocalization of type IX collagen in normal and spontaneously osteoarthritic canine tibial cartilage and isolated chondrons.",
+      "doi": "",
+      "source": "pubmed"
+    },
+    {
+      "id": "9502381",
+      "title": "Normal ultrastructure of the kidney and lower urinary tract.",
+      "doi": "",
+      "source": "pubmed"
+    },
+    {
+      "id": "9724423",
+      "title": "Human articular cartilage: in vitro correlation of MRI and histologic findings.",
+      "doi": "",
+      "source": "pubmed"
+    },
+    {
+      "id": "8843911",
+      "title": "Retinal light damage in rats with altered levels of rod outer segment docosahexaenoate.",
+      "doi": "",
+      "source": "pubmed"
+    },
+    {
+      "id": "6394876",
+      "title": "Spontaneous glomerulonephritis in rabbits: role of a glomerular capillary antigen.",
+      "doi": "",
+      "source": "pubmed"
+    },
+    {
+      "id": "3534448",
+      "title": "Nephronophthisis. A primary tubular basement membrane defect.",
+      "doi": "",
+      "source": "pubmed"
+    },
+    {
+      "id": "8344788",
+      "title": "Effect of vitamin A deficiency on the adhesion of rat corneal epithelium and the basement membrane complex.",
+      "doi": "",
+      "source": "pubmed"
+    },
+    {
+      "id": "8898022",
+      "title": "Specific effect of maleate on an apical membrane glycoprotein (gp330) in proximal tubule of rat kidneys.",
+      "doi": "",
+      "source": "pubmed"
+    },
+    {
+      "id": "16052170",
+      "title": "Predominant rod photoreceptor degeneration in Leber congenital amaurosis.",
+      "doi": "",
+      "source": "pubmed"
+    },
+    {
+      "id": "22206455",
+      "title": "Immunolocalization of aquaporin 7 in human sperm and its relationship with semen parameters.",
+      "doi": "10.3109/19396368.2011.644385",
+      "source": "pubmed"
+    }
+  ]
+}

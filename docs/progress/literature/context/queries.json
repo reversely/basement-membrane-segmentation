@@ -1,0 +1,38 @@
+[
+  {
+    "id": "em-context",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "How does the spatial context of image patches affect membrane segmentation errors and boundary continuity in electron microscopy?",
+      "limit": 10,
+      "sources": ["pubmed", "arxiv", "biorxiv"]
+    }
+  },
+  {
+    "id": "patch-blending",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Controlled comparisons of overlap averaging and spatial weighting to reduce edge artifacts in patch-based microscopy image segmentation",
+      "limit": 6,
+      "sources": ["pubmed", "arxiv", "biorxiv"]
+    }
+  },
+  {
+    "id": "window-control",
+    "tool": "search_by_title",
+    "arguments": {
+      "query": "Hann window segmentation",
+      "limit": 4,
+      "sources": ["pubmed", "arxiv", "biorxiv"]
+    }
+  },
+  {
+    "id": "thin-routes",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "When do learned image representations improve Dice overlap but miss narrow structures, introduce shortcuts or disrupt connectivity in biomedical segmentation?",
+      "limit": 10,
+      "sources": ["pubmed", "arxiv", "biorxiv"]
+    }
+  }
+]

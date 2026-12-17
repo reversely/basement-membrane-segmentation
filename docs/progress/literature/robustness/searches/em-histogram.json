@@ -1,0 +1,32 @@
+{
+  "query": {
+    "id": "em-histogram",
+    "tool": "search_by_abstract",
+    "arguments": {
+      "query": "electron microscopy segmentation histogram matching",
+      "semantic_fallback": false,
+      "limit": 12,
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ]
+    }
+  },
+  "started": "2026-12-17T03:42:39.801392+00:00",
+  "protocol_digest": "3bce541cc8d5f5db0e7aba8a386eb020d6e3de593b2b2347213e05d7d714b949",
+  "server": "valency",
+  "version": "0.12.6",
+  "response_digest": "be2194ef4e7989077bfae50065c3e7915907a40ebe93930186446bb998c56754",
+  "warnings": [
+    "No strong matches found. Consider semantic_search_papers for conceptual queries."
+  ],
+  "papers": [
+    {
+      "id": "20854911",
+      "title": "Matching structural densities from different biophysical origins with gain and bias.",
+      "doi": "10.1016/j.jsb.2010.09.012",
+      "source": "pubmed"
+    }
+  ]
+}

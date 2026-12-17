@@ -1,0 +1,99 @@
+{
+  "query": {
+    "id": "basement-segmentation",
+    "tool": "search_by_title",
+    "arguments": {
+      "query": "basement membrane segmentation",
+      "limit": 12,
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "enrich_citations": false
+    }
+  },
+  "started": "2026-12-17T03:41:07.115522+00:00",
+  "protocol_digest": "da411dd4afce4e13649bfa2ff7e0e38b0c8dd8577b15829ccee935578eab2297",
+  "server": "valency",
+  "version": "0.12.6",
+  "response_digest": "8f936654ce4fa0468d98dbd091f0ee658f8ae3bbd4938d51149159d775e8acbc",
+  "warnings": [
+    "No strong matches found. Consider semantic_search_papers for conceptual queries.",
+    "58% of results lack DOI. Use filter_papers_with_doi to restrict to papers with DOI identifiers."
+  ],
+  "papers": [
+    {
+      "id": "17942953",
+      "title": "COL4A3/COL4A4 mutations producing focal segmental glomerulosclerosis and renal failure in thin basement membrane nephropathy.",
+      "doi": "",
+      "source": "pubmed"
+    },
+    {
+      "id": "16159887",
+      "title": "Dominant mutations of Col4a1 result in basement membrane defects which lead to anterior segment dysgenesis and glomerulopathy.",
+      "doi": "",
+      "source": "pubmed"
+    },
+    {
+      "id": "26201269",
+      "title": "Carriers of Autosomal Recessive Alport Syndrome with Thin Basement Membrane Nephropathy Presenting as Focal Segmental Glomerulosclerosis in Later Life.",
+      "doi": "10.1159/000435789",
+      "source": "pubmed"
+    },
+    {
+      "id": "6430279",
+      "title": "Sequence comparison of pepsin-resistant segments of basement-membrane collagen alpha 1(IV) chains from bovine lens capsule and mouse tumour.",
+      "doi": "",
+      "source": "pubmed"
+    },
+    {
+      "id": "18661361",
+      "title": "COL4A3/COL4A4 mutations link familial hematuria and focal segmental glomerulosclerosis. glomerular epithelium destruction via basement membrane thinning?",
+      "doi": "10.1080/03008200802148280",
+      "source": "pubmed"
+    },
+    {
+      "id": "6766860",
+      "title": "Characterization of bovine anterior-lens-capsule basement-membrane collagen. 2. Segment-long-spacing precipitates: further evidence for large N-terminal and C-terminal extensions.",
+      "doi": "",
+      "source": "pubmed"
+    },
+    {
+      "id": "18439107",
+      "title": "COL4A3 founder mutations in Greek-Cypriot families with thin basement membrane nephropathy and focal segmental glomerulosclerosis dating from around 18th century.",
+      "doi": "10.1089/gte.2007.0110",
+      "source": "pubmed"
+    },
+    {
+      "id": "620813",
+      "title": "Characterization of basement membrane collagen of bovine anterior lens capsule via segment-long-spacing crystallites and the specific cleavage of the collagen by pepsin.",
+      "doi": "",
+      "source": "pubmed"
+    },
+    {
+      "id": "31019546",
+      "title": "Automatic Segmentation of Pathological Glomerular Basement Membrane in Transmission Electron Microscopy Images with Random Forest Stacks.",
+      "doi": "10.1155/2019/1684218",
+      "source": "pubmed"
+    },
+    {
+      "id": "19225841",
+      "title": "Segmentation and analysis of the glomerular basement membrane in renal biopsy samples using active contours: a pilot study.",
+      "doi": "10.1007/s10278-009-9188-6",
+      "source": "pubmed"
+    },
+    {
+      "id": "9603244",
+      "title": "Developmental changes in the basement membrane of the normal and hypothyroid postnatal rat testis: segmental localization of fibulin-2 and fibronectin.",
+      "doi": "",
+      "source": "pubmed"
+    },
+    {
+      "id": "2406.16271v1",
+      "title": "Feature-prompting GBMSeg: One-Shot Reference Guided Training-Free Prompt Engineering for Glomerular Basement Membrane Segmentation",
+      "doi": "",
+      "source": "arxiv"
+    }
+  ]
+}

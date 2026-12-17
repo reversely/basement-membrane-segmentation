@@ -1,0 +1,107 @@
+{
+  "query": {
+    "id": "tem-basement",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Transmission electron microscopy basement membrane segmentation basal lamina kidney glomerular or lung low contrast staining variation normalization",
+      "limit": 12,
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ]
+    }
+  },
+  "started": "2026-12-17T03:41:15.394786+00:00",
+  "protocol_digest": "3bce541cc8d5f5db0e7aba8a386eb020d6e3de593b2b2347213e05d7d714b949",
+  "server": "valency",
+  "version": "0.12.6",
+  "response_digest": "c3dc4a773a8ddf74b9d89191912f2f49d9fb37fe3cb7b1ba761d9c01bc22883a",
+  "warnings": [],
+  "papers": [
+    {
+      "id": "19646774",
+      "title": "A semi-automatic algorithm for measurement of basement membrane thickness in kidneys in electron microscopy images.",
+      "doi": "10.1016/j.cmpb.2009.07.002",
+      "source": "pubmed",
+      "base_id": "19646774"
+    },
+    {
+      "id": "20675608",
+      "title": "Segmentation and thickness measurement of glomerular basement membranes from electron microscopy images.",
+      "doi": "10.1093/jmicro/dfq060",
+      "source": "pubmed",
+      "base_id": "20675608"
+    },
+    {
+      "id": "19163353",
+      "title": "Segmentation and analysis of the glomerular basement membrane using the split and merge method.",
+      "doi": "10.1109/IEMBS.2008.4649850",
+      "source": "pubmed",
+      "base_id": "19163353"
+    },
+    {
+      "id": "19225841",
+      "title": "Segmentation and analysis of the glomerular basement membrane in renal biopsy samples using active contours: a pilot study.",
+      "doi": "10.1007/s10278-009-9188-6",
+      "source": "pubmed",
+      "base_id": "19225841"
+    },
+    {
+      "id": "31019546",
+      "title": "Automatic Segmentation of Pathological Glomerular Basement Membrane in Transmission Electron Microscopy Images with Random Forest Stacks.",
+      "doi": "10.1155/2019/1684218",
+      "source": "pubmed",
+      "base_id": "31019546"
+    },
+    {
+      "id": "40292949",
+      "title": "A Self-Adaptive Strip Pooling Network for Segmenting the Kidney Glomerular Basement Membrane.",
+      "doi": "10.3390/s25061829",
+      "source": "pubmed",
+      "base_id": "40292949"
+    },
+    {
+      "id": "19760293",
+      "title": "Analysis of the glomerular basement membrane in images of renal biopsies using the split-and-merge method: a pilot study.",
+      "doi": "10.1007/s10278-009-9233-5",
+      "source": "pubmed",
+      "base_id": "19760293"
+    },
+    {
+      "id": "40233733",
+      "title": "Glomerular Basement Membrane Thickness Estimation and Stratification via Active Semi-Supervised Learning Model.",
+      "doi": "10.1159/000542658",
+      "source": "pubmed",
+      "base_id": "40233733"
+    },
+    {
+      "id": "10.1101/2025.11.05.686793v2",
+      "title": "Deep Learning Enables Automated Segmentation and Quantification of Ultrastructure from Transmission Electron Microscopy Images",
+      "doi": "10.1101/2025.11.05.686793",
+      "source": "biorxiv",
+      "base_id": "10.1101/2025.11.05.686793"
+    },
+    {
+      "id": "42039458",
+      "title": "Deep Learning Enables Automated Segmentation and Quantification of Ultrastructure from Transmission Electron Microscopy Images.",
+      "doi": "10.1101/2025.11.05.686793",
+      "source": "pubmed",
+      "base_id": "42039458"
+    },
+    {
+      "id": "2406.16271v1",
+      "title": "Feature-prompting GBMSeg: One-Shot Reference Guided Training-Free Prompt Engineering for Glomerular Basement Membrane Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2406.16271"
+    },
+    {
+      "id": "29714917",
+      "title": "[Distortion Correction and Intensity Inhomogeneity Correction of Glomerulus Transmission Electron Microscope Image].",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "29714917"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "lung-width",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Human lung alveolar basement membrane basal lamina thickness and discontinuities quantitative morphometry transmission electron microscopy image analysis",
+      "limit": 12,
+      "sources": ["pubmed", "biorxiv"],
+      "enrich_citations": false
+    }
+  },
+  {
+    "id": "basement-segmentation",
+    "tool": "search_by_title",
+    "arguments": {
+      "query": "basement membrane segmentation",
+      "limit": 12,
+      "sources": ["pubmed", "arxiv", "biorxiv"],
+      "enrich_citations": false
+    }
+  },
+  {
+    "id": "renal-agreement",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Glomerular basement membrane transmission electron microscopy automated segmentation thickness measurements compared to expert manual measurements bias agreement",
+      "limit": 12,
+      "sources": ["pubmed", "arxiv", "biorxiv"],
+      "enrich_citations": false
+    }
+  },
+  {
+    "id": "intercept-bias",
+    "tool": "search_by_abstract",
+    "arguments": {
+      "query": "basement membrane orthogonal intercept thickness",
+      "limit": 12,
+      "sources": ["pubmed", "biorxiv"],
+      "enrich_citations": false
+    }
+  },
+  {
+    "id": "em-continuity",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Electron microscopy membrane segmentation topology preserving correction false merges membrane gaps continuity connectivity errors",
+      "limit": 12,
+      "sources": ["pubmed", "arxiv", "biorxiv"],
+      "enrich_citations": false
+    }
+  },
+  {
+    "id": "thin-paths",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Thin curvilinear structure image segmentation improve centerline connectivity preserve topology Dice false connections path continuity breaks ablation comparison",
+      "limit": 12,
+      "sources": ["pubmed", "arxiv", "biorxiv"],
+      "enrich_citations": false
+    }
+  },
+  {
+    "id": "membrane-edges",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Quantitative image analysis electron micrographs basal lamina automated membrane thickness boundary detection profiles gradient edges orthogonal width sampling validation",
+      "limit": 12,
+      "sources": ["pubmed", "arxiv", "biorxiv"],
+      "enrich_citations": false
+    }
+  },
+  {
+    "id": "topology-failures",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Limitations pitfalls evaluation of topology preserving losses clDice segmentation annotation errors false connections disconnections benchmark comparison",
+      "limit": 12,
+      "sources": ["pubmed", "arxiv", "biorxiv"],
+      "enrich_citations": false
+    }
+  }
+]

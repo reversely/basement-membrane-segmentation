@@ -1,0 +1,108 @@
+{
+  "query": {
+    "id": "renal-agreement",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Glomerular basement membrane transmission electron microscopy automated segmentation thickness measurements compared to expert manual measurements bias agreement",
+      "limit": 12,
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "enrich_citations": false
+    }
+  },
+  "started": "2026-12-17T03:41:07.420988+00:00",
+  "protocol_digest": "da411dd4afce4e13649bfa2ff7e0e38b0c8dd8577b15829ccee935578eab2297",
+  "server": "valency",
+  "version": "0.12.6",
+  "response_digest": "9fa611d1d4be83c359c3572689f8673f6f6fd957b5a1078aeccd520b690f6892",
+  "warnings": [],
+  "papers": [
+    {
+      "id": "40233733",
+      "title": "Glomerular Basement Membrane Thickness Estimation and Stratification via Active Semi-Supervised Learning Model.",
+      "doi": "10.1159/000542658",
+      "source": "pubmed",
+      "base_id": "40233733"
+    },
+    {
+      "id": "40354728",
+      "title": "AI-driven glomerular morphology quantification: a novel pipeline for assessing basement membrane thickness and podocyte foot process effacement in kidney diseases.",
+      "doi": "10.1016/j.cmpb.2025.108842",
+      "source": "pubmed",
+      "base_id": "40354728"
+    },
+    {
+      "id": "19225841",
+      "title": "Segmentation and analysis of the glomerular basement membrane in renal biopsy samples using active contours: a pilot study.",
+      "doi": "10.1007/s10278-009-9188-6",
+      "source": "pubmed",
+      "base_id": "19225841"
+    },
+    {
+      "id": "19760293",
+      "title": "Analysis of the glomerular basement membrane in images of renal biopsies using the split-and-merge method: a pilot study.",
+      "doi": "10.1007/s10278-009-9233-5",
+      "source": "pubmed",
+      "base_id": "19760293"
+    },
+    {
+      "id": "19163353",
+      "title": "Segmentation and analysis of the glomerular basement membrane using the split and merge method.",
+      "doi": "10.1109/IEMBS.2008.4649850",
+      "source": "pubmed",
+      "base_id": "19163353"
+    },
+    {
+      "id": "19646774",
+      "title": "A semi-automatic algorithm for measurement of basement membrane thickness in kidneys in electron microscopy images.",
+      "doi": "10.1016/j.cmpb.2009.07.002",
+      "source": "pubmed",
+      "base_id": "19646774"
+    },
+    {
+      "id": "20675608",
+      "title": "Segmentation and thickness measurement of glomerular basement membranes from electron microscopy images.",
+      "doi": "10.1093/jmicro/dfq060",
+      "source": "pubmed",
+      "base_id": "20675608"
+    },
+    {
+      "id": "31019546",
+      "title": "Automatic Segmentation of Pathological Glomerular Basement Membrane in Transmission Electron Microscopy Images with Random Forest Stacks.",
+      "doi": "10.1155/2019/1684218",
+      "source": "pubmed",
+      "base_id": "31019546"
+    },
+    {
+      "id": "35012461",
+      "title": "A comparative study of human glomerular basement membrane thickness using direct measurement and orthogonal intercept methods.",
+      "doi": "10.1186/s12882-021-02634-1",
+      "source": "pubmed",
+      "base_id": "35012461"
+    },
+    {
+      "id": "37774924",
+      "title": "Development of an automated estimation of foot process width using deep learning in kidney biopsies from patients with Fabry, minimal change, and diabetic kidney diseases.",
+      "doi": "10.1016/j.kint.2023.09.011",
+      "source": "pubmed",
+      "base_id": "37774924"
+    },
+    {
+      "id": "40223818",
+      "title": "Digital pathology assessment of kidney glomerular filtration barrier ultrastructure in an animal model of podocytopathy.",
+      "doi": "10.1093/biomethods/bpaf024",
+      "source": "pubmed",
+      "base_id": "40223818"
+    },
+    {
+      "id": "34387014",
+      "title": "Quality assurance: Evaluation and comparison of methods for electron microscopic measurement of GBM width and the effect of in-lab calibration in diagnostic renal pathology.",
+      "doi": "10.1002/jemt.23904",
+      "source": "pubmed",
+      "base_id": "34387014"
+    }
+  ]
+}
