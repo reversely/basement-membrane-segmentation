@@ -6,6 +6,12 @@ The [v3 brief](../NOMAD_Complete_Implementation_Brief_v3.md) sets the design que
 
 The [join investigation](microscopy-join.md) owns the experimental protocol and worker results. This record covers the existing Flask application, migration, native viewers, calibrated geometry and the browser client of that API. The segmentation study on port 8765 remains separate.
 
+## Two runs verified in Edge
+
+The [current offline run](http://127.0.0.1:8766/?collection=2b46778b35936775efa4d2d1&view=virtual&batch=f92c6294-c852-4e3d-9cee-ee2cf1802e95&trial=0a3abcf7-55e7-4585-b6e1-68722fa1fd5d) completed with 24 intervals and six patches. The browser suite passed again on a disposable copy of this run. The [T05-width cut](microscopy-ui/offline-cut.png) shows a 46.83 nm median absolute width residual over 20 jointly measured stations for S05. The mask touches an expert mark at all 21 stations. This is a row contact check, with no estimate of boundary accuracy. The [replayed branch](microscopy-ui/offline-replay.png) contains a test decision.
+
+The earlier VLM run (`d85f6da1`) used different masks. The remaining captures and the intervention results below refer to that earlier run. The 13 storage, geometry and scientific checks passed with `python -m pytest microscopy/checks.py microscopy/check_science.py -q` in the locked microscopy environment. Node syntax checks passed on all eight browser modules.
+
 ## What opens
 
 The [collection](microscopy-ui/collection.png) resolves images from the registered manifest and intervals and patches from the explicitly commissioned run. The tested project contained 13 TEM fields, seven serial planes, 23 measured TEM intervals and six candidate surfaces. Select a measured interval to see its saved comparisons or choose a raw field. No acquisition is selected on first open.
