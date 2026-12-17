@@ -31,3 +31,17 @@ def test_dashboard_hides_outer_receipt_and_denies_image(tmp_path, monkeypatch):
 def test_dashboard_rejects_path_traversal():
     with pytest.raises(ValueError):
         dashboard.read_run('../config')
+
+
+def test_progress_reader_ignores_only_unfinished_last_line(tmp_path):
+    from nomad_harness.progress import latest_event, progress
+    log = tmp_path/'operations'/'analysis.jsonl'
+    with progress(tmp_path,'analysis','Analysis',3) as update:
+        update(2,'Evaluating')
+        assert dashboard.operations(tmp_path)[0]['status']=='running'
+    with log.open('ab') as f:
+        f.write(b'{"detail":"'+b'x'*6000)
+    assert latest_event(log)['status']=='complete'
+    with progress(tmp_path,'analysis','Analysis',3):
+        assert latest_event(log)['status']=='running'
+    assert dashboard.operations(tmp_path)[0]['done']==3

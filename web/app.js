@@ -14,7 +14,7 @@ let reviewToken=0;
 async function loadReview(run,job,field){
   const token=++reviewToken;
   $('review').hidden=true;
-  if(!['inner','native'].includes(job.phase))return;
+  if(!['inner','native','adaptive'].includes(job.phase))return;
   try{
     const data=await get('/api/review?'+new URLSearchParams({run,job:job.key,field}));
     if(token!==reviewToken||data.pending)return;

@@ -15,14 +15,17 @@ import numpy as np
 import psutil
 
 from .data import MARKED, study_field
+from .progress import latest_event
 
 PROJECT = Path(__file__).resolve().parents[2]
 
 
 def operations(root):
     rows = []
-    for path in (root/'operations').glob('*.json'):
-        task = json.loads(path.read_text(encoding='utf-8'))
+    for path in (root/'operations').glob('*.jsonl'):
+        task = latest_event(path)
+        if not task:
+            continue
         if task['status']=='running':
             try:
                 process = psutil.Process(task['pid'])
@@ -199,7 +202,7 @@ def review_detail(study_id, key, field):
     run = read_run(study_id)
     job = next((j for j in run['jobs'] if j['key']==key), None)
     if (not job or job['sealed'] or not job['receipt'] or field not in MARKED
-            or field not in job['receipt']['fields'] or job['phase'] not in ('inner','native')):
+            or field not in job['receipt']['fields'] or job['phase'] not in ('inner','native','adaptive')):
         raise PermissionError('Review unavailable for this result')
     parts = [job['search'], job['fold'], job['method']]
     if not all(re.fullmatch(r'[A-Za-z0-9_+-]+',p) for p in parts):
@@ -219,10 +222,11 @@ def review_detail(study_id, key, field):
     receipt_hash = hashlib.sha256(path.read_bytes()).hexdigest()
     if trace.exists():
         key_path = path.relative_to(root/'review').as_posix()
-        item = json.loads(trace.read_text())[key_path]
-        if item['receipt_hash']!=receipt_hash:
-            raise ValueError('Retrieval trace failed verification')
-        result['targets'] = item['targets']
+        item = json.loads(trace.read_text()).get(key_path)
+        if item:
+            if item['receipt_hash']!=receipt_hash:
+                raise ValueError('Retrieval trace failed verification')
+            result['targets'] = item['targets']
     trial = root.joinpath('tangents',*parts,field+'.json')
     if trial.exists():
         item = json.loads(trial.read_text())

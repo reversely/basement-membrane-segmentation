@@ -4,8 +4,21 @@ import json
 import os
 import time
 
-from .smoothing import write_record
 from .supervision import lock_controller
+
+
+def latest_event(path):
+    """Only publish newline-terminated records, including during concurrent appends."""
+    with path.open('rb') as stream:
+        stream.seek(0,os.SEEK_END)
+        end = stream.tell()
+        window = 4096
+        while True:
+            stream.seek(max(0,end-window))
+            rows = stream.read(end-stream.tell()).split(b'\n')
+            if len(rows)>=3 or window>=end:
+                return json.loads(rows[-2]) if len(rows)>1 else None
+            window *= 2
 
 
 @contextmanager
@@ -14,8 +27,12 @@ def progress(root, name, title, total):
     directory.mkdir(exist_ok=True)
     with (directory/(name+'.lock')).open('a+b') as handle:
         lock_controller(handle)
-        path = directory/(name+'.json')
         history = directory/(name+'.jsonl')
+        if history.exists():
+            with history.open('r+b') as stream:
+                tail = stream.read()
+                if not tail.endswith(b'\n'):
+                    stream.truncate(tail.rfind(b'\n')+1)
         start = time.monotonic()
         cpu = time.process_time()
         state = dict(name=name,title=title,total=total,done=0,status='running',started=time.time(),
@@ -26,7 +43,6 @@ def progress(root, name, title, total):
                          cpu_seconds=time.process_time()-cpu,**changes)
             with history.open('a',encoding='utf-8') as log:
                 log.write(json.dumps(state,allow_nan=False)+'\n')
-            write_record(path,state)
             print(f"{title} [{done}/{total}] {detail}",flush=True)
 
         update(0,'Starting')

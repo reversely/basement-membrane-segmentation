@@ -88,7 +88,13 @@ def assign(worklist,intervals,pitch,smooth):
     return dict(matches=matches,summary=summary)
 
 
-def evaluate(study_id):
+def review_jobs(ledger,config):
+    if config['profile']=='native-benchmark':
+        return ledger.rows('native')
+    return [*ledger.rows('inner'),*ledger.rows('adaptive')]
+
+
+def evaluate(study_id, update=None):
     root = root_for(study_id)
     config = json.loads((root/'config.json').read_text())
     if config['profile'] not in ('native-benchmark','study'):
@@ -100,25 +106,30 @@ def evaluate(study_id):
         ledger = Ledger(root/'ledger.sqlite')
         try:
             while True:
-                jobs = ledger.rows('native' if config['profile']=='native-benchmark' else 'inner')
+                jobs = review_jobs(ledger,config)
+                done = 0
                 for job in jobs:
                     if job['state']!='committed':
                         continue
                     search,fold,method = job['search'],job['fold'],job['method']
-                    if job['phase']=='inner' and search==fold:
+                    if job['phase']!='native' and search==fold:
                         raise ValueError('Invalid inner partition')
                     path = directory/search/fold/method
                     path.mkdir(parents=True,exist_ok=True)
                     obj = root/'objects'/(job['artifact_hash']+'.npz')
                     fields = sorted(f for f,v in MARKED.items() if v['group']==fold)
                     if all((path/(f+'.json')).exists() for f in fields):
+                        done += len(fields)
                         continue
                     if sha256(obj)!=obj.stem:
                         raise ValueError('Corrupt parent score')
                     for field in fields:
                         output = path/(field+'.json')
                         if output.exists():
+                            done += 1
                             continue
+                        if update:
+                            update(done,f'{search} sealed, {method} on {field}')
                         print('Review',job['key'],field,flush=True)
                         started,cpu = time.monotonic(),time.process_time()
                         data = Path(config['data_root'])
@@ -140,6 +151,7 @@ def evaluate(study_id):
                                      pool_hash=digest,pool_size=len(proposals['pool']),eligible=len(intervals),
                                      exclusions=exclusions,boundary_tie=tie,results=results,
                                      wall_seconds=time.monotonic()-started,cpu_seconds=time.process_time()-cpu))
+                        done += 1
                 if all(j['state']=='committed' for j in jobs) and jobs:
                     return
                 if ledger.state()['state']!='running':

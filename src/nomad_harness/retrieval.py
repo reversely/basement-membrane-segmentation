@@ -11,7 +11,8 @@ from .engine import root_for
 from .evidence import area_cutoff
 from .ledger import Ledger
 from .proposals import ordered
-from .review import distances, targets
+from .review import distances, targets, review_jobs
+from .progress import progress
 from .smoothing import write_record
 from .supervision import lock_controller
 
@@ -94,7 +95,25 @@ def classify(score, pitch, intervals, proposals, results):
     return records
 
 
-def trace(study_id):
+def refresh(study_id):
+    from .review import evaluate
+    root = root_for(study_id)
+    config = json.loads((root/'config.json').read_text())
+    ledger = Ledger(root/'ledger.sqlite')
+    try:
+        jobs = review_jobs(ledger,config)
+        if not jobs or any(j['state']!='committed' for j in jobs):
+            raise ValueError('Requires completed matched comparisons')
+        count = sum(len(json.loads(j['receipt'])['fields']) for j in jobs)
+    finally:
+        ledger.close()
+    with progress(root,'review','Scoring review positions',count) as update:
+        evaluate(study_id,update)
+    with progress(root,'retrieval','Checking losses by review stage',count) as update:
+        trace(study_id,update)
+
+
+def trace(study_id,update=None):
     root = root_for(study_id)
     config = json.loads((root/'config.json').read_text())
     review = root/'review'
@@ -102,7 +121,7 @@ def trace(study_id):
         lock_controller(lock)
         ledger = Ledger(root/'ledger.sqlite')
         try:
-            jobs = ledger.rows('native' if config['profile']=='native-benchmark' else 'inner')
+            jobs = review_jobs(ledger,config)
         finally:
             ledger.close()
         if not jobs or any(j['state']!='committed' for j in jobs):
@@ -126,6 +145,8 @@ def trace(study_id):
                         image,mask,_ = study_field(field,Path(config['data_root']))
                         cache[field] = targets(image,mask,pitch)[0]
                     print('Tracing',job['key'],field,flush=True)
+                    if update:
+                        update(len(report),f"{job['method']} on {field}, validating {job['fold']}")
                     records = classify(maps[field],pitch,cache[field],json.loads(sealed.read_text()),
                                        info['results'])
                     report[result.relative_to(review).as_posix()] = dict(

@@ -141,6 +141,7 @@ def main():
     confirm.add_argument("--id", required=True)
     review = sub.add_parser("review", help="Score label-free review lists")
     review.add_argument("--id", required=True)
+    review.add_argument("--trace",action="store_true",help="Recompute interval loss stages after scoring")
     trace = sub.add_parser("trace", help="Locate losses in sealed review worklists")
     trace.add_argument("--id", required=True)
     tangent = sub.add_parser("tangents", help="Test image orientation on short predicted chains")
@@ -162,6 +163,8 @@ def main():
     brightness.add_argument("--parent", choices=('W','W+E'), default='W')
     contrast = sub.add_parser("contrast", help="Evaluate paired native and half-contrast predictions")
     contrast.add_argument("--id", required=True)
+    grid = sub.add_parser("grid-features", help="Prepare aligned half-token and whole-token trials")
+    grid.add_argument("--id",required=True)
     smoothing = sub.add_parser("smoothing", help="Evaluate calibrated smoothing and conditional placement")
     smoothing.add_argument("--id", required=True)
     development = sub.add_parser("develop", help="Run the real inner comparisons with sealed outer groups")
@@ -192,10 +195,16 @@ def main():
     if args.command == "contrast":
         from .contrast_probe import investigate
         return investigate(args.id)
+    if args.command == "grid-features":
+        from .grid_plan import prepare
+        return prepare(args.id)
     if args.command == "confirm":
         from .confirmation import confirm
         return confirm(args.id)
     if args.command == "review":
+        if args.trace:
+            from .retrieval import refresh
+            return refresh(args.id)
         from .review import evaluate
         return evaluate(args.id)
     if args.command == "trace":

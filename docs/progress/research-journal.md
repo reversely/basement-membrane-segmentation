@@ -323,3 +323,39 @@ All eight fits committed. The fit process standardized training rows and calibra
 ### Remaining uncertainty
 
 The observed differences could reflect calibration or the training draw. The same tissue appears in multiple splits. This one development comparison gives no independent evidence of a new benchmark. The original W+E confirmation used a different training draw from these new arms. Keep its outcome separate. The robustness test next reloads the original and changed models, requires exact predictions on the unedited fields and then measures the effect of halving image contrast with all thresholds frozen.
+
+## 2026-12-16 · 21:25 ET | The brightness effect depends on the parent
+
+All 43 field comparisons completed. On the native model, local scaling reached more faint sites than global scaling on untouched images in every search. The advantage under reduced contrast varied. With encoder features, the local channel gave no mean gain in faint reach or retention.
+
+### What the contrast check measured
+
+Every saved head had to reproduce its native score array exactly. The evaluator halved contrast about 127.5 grey levels, rounded to the closest 8-bit level, then reused the training threshold and the original reference sites and strata. It re-extracted the frozen encoder features for each changed image. For retention it subtracted the local-versus-global difference on the original from the same difference on the edited image. A positive value means the local method lost less reach or gained more under the edit.
+
+### Results
+
+For W, the local advantage in faint reach was 2.02, 1.45, 3.96, 2.03 and 2.21 percentage points with T01, T24, T28, T32 and T40 sealed. The retention differences were +3.11, −2.15, +3.66, +5.26 and +3.22 points. The T24 case challenges an explanation based solely on improved resistance to contrast changes.
+
+For W+E with T40 sealed, local versus global gave −0.016 points of native faint reach and −0.844 points of retention. Against W+E itself, local scaling lost 0.429 points of native faint reach while global scaling lost 0.413. The small Dice gain for global scaling therefore came with both a recall cost and a loss in this local measurement. Replay reconstructed all six paired plans and their effects.
+
+## 2026-12-16 · 21:28 ET | Did improved reach help a reader?
+
+The review evaluator scored 86 additional field and method combinations. Across the five overlapping searches W retrieved one faint interval appearance in ten slots per field, local scaling two and global scaling four. With the encoder and T40 sealed the corresponding counts were nine, eight and ten. An improvement in reach with a supplied normal does not guarantee a useful review position.
+
+### Failure and recovery
+
+Scoring finished, then Windows denied replacement of the progress file during concurrent reading. The status history had retained the failure. The monitor now reads only complete lines in the append-only event log. The retry checked the existing sealed proposal pools and completed all 230 development traces. No fitting or regeneration of the accepted worklists was necessary.
+
+## 2026-12-16 · 21:29 ET | Separating token alignment from tile context
+
+With T01 sealed, W+E gained recovery and faint reach in T40 while retrieval in ten slots fell 12.5 points against W. With T28 sealed, W+E gained both coverage measures in T40 while route preference fell 2.37 points. These are two separate one-region signals. Each permits a frozen within-image probe.
+
+### Why the grid test opened
+
+Both searches lost the coverage advantage when the encoder channels were moved by half a field. The earlier alignment check had considered route loss alone. Including retrieval adds the T01 search. Displacement erased both gains in both searches, leaving no surviving gain to justify the extra-capacity refit there.
+
+### Decision before scoring
+
+Move the core grid forward by seven and fourteen native pixels in both axes. The partial leading core must also use reflection about the original image boundary. Keep the heads, training thresholds and native branch unchanged. Use the union of one-token bands along the internal boundaries of all three grids. A route counts as interior only if both middle sections used for scoring lie wholly outside those bands, including bilinear sampling support.
+
+Compare joint route preference with W within each region. Opposite nonzero signs for the original and seven-pixel interior effects, together with the original sign at fourteen pixels, open averaging of the original and seven-pixel predictions. Lower seam preference than the original at both shifts opens overlapping inference with a 112-pixel stride. Preserve missing subsets. The shifts also change image context, so even a positive result cannot establish token alignment as the sole cause.
