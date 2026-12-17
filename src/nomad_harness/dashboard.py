@@ -471,7 +471,7 @@ def overview():
         revision = None
     return dict(revision=revision,runs=runs, journal=text, entries=record['entries'],
                 commands=show_progress(commands,record['trials']),trials=record['trials'],trial_topics=trial_topics,
-                trial_queue=record['trial_queue'],
+                trial_queue=record['trial_queue'],waiting_studies=record['waiting_studies'],
                 strongest_readout_control=record.get('strongest_readout_control'),
                 areas=areas, comparison=record['comparison']['estimate'],best_fixed=record.get('best_fixed'), **journey())
 

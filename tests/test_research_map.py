@@ -120,6 +120,17 @@ def test_every_screened_id_and_journal_thread_is_reachable():
     data = research()
     json.dumps(data,allow_nan=False)
     topics = {t['id']:t for a in data['areas'] for t in a['threads']}
+    for study in data['waiting_studies']:
+        plan = read(DOCS/'cycles'/study['cycle']/'plan.json')
+        missing = [k for k in plan['seeds'] if not (DOCS/'experiments'/k/'results.json').exists()]
+        assert missing and [v['trial'] for v in study['needs']]==missing
+        assert study['id'] not in topics
+        for v in study['needs']:
+            if v['thread']:
+                assert topics[v['thread']]['area']==v['area']
+            else:
+                supplier = read(DOCS/'cycles'/v['cycle']/'plan.json')
+                assert v['trial'] in [s['trial'] for s in supplier['policy']['experiments'].values()]
     assert all(e['threads'] for e in data['entries'])
     for e in data['entries']:
         assert all(e['slug'] in topics[k]['entries'] for k in e['threads'])

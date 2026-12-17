@@ -321,6 +321,13 @@ function collectWork({runs,trials,trial_queue:queue,commands},agents,results){
     output:agent.has_output?{id:agent.id,label:'Read output'}:null
   }));
   const trialIds=new Set(trials.map(trial=>trial.id));
+  for(const item of results?.waiting_studies||[]){
+    if(trialIds.has(item.id)||queue.some(t=>t.id===item.id))continue;
+    rows.push({title:item.title,kind:'Before admission',state:'planned',at:0,
+      href:'/research?'+new URLSearchParams({area:item.area,view:'proposals'})+'#plan-'+item.id,
+      plan:'Needs '+item.needs.map(t=>t.trial.replaceAll('-',' ')+' ('+
+        (trialTopics[t.trial]?.status||t.status).toLowerCase()+')').join(' and ')+'.'});
+  }
   for(const item of queue){
     const topic=matchingTopic(item);
     if(trialIds.has(item.id))continue;
@@ -352,13 +359,16 @@ function collectWork({runs,trials,trial_queue:queue,commands},agents,results){
   for(const run of runs){
     if(run.adaptive_study){
       const {current}=run.adaptive_study;
-      const opened=results?.runs.find(r=>r.id===run.id&&r.started===run.started)?.adaptive_study?.opened;
+      const study=results?.runs.find(r=>r.id===run.id&&r.started===run.started)?.adaptive_study;
       const href=inspect(run.id), live=activeStates.has(run.state);
       const stage=current&&live?{phase:current.stage,done:current.done,total:current.total}:null;
       const scope=current?(current.phase==='outer'?'Test '+current.search:current.search+' excluded'):'';
+      const locked=study&&!study.released&&study.budget?.locked?
+        study.locks+' of '+study.budget.locked+' choices locked · Outer scores sealed':null;
       rows.push({title:'Adaptive study · '+run.id,kind:current?[scope,current.detail].join(' · '):'Five-region study',
+        plan:locked,
         study:true,href,state:run.state,at:current?.started||run.latest||run.started,phase:stage,
-        output:opened?{href:href+'#scores',label:'View released scores'}:null});
+        output:study?.opened?{href:href+'#scores',label:study.released?'View released scores':'View development scores'}:null});
       continue;
     }
     const operations=(run.operations||[]).filter(step=>activeStates.has(step.status));
@@ -396,6 +406,7 @@ function renderWork(){
     Number(!!b.agent)-Number(!!a.agent)||Number(!!b.numeric)-Number(!!a.numeric));
   const attention=work.filter(row=>attentionStates.has(row.state)||(row.blocked&&row.state!=='superseded'));
   const queue=work.filter(row=>row.state==='queued');
+  const planned=work.filter(row=>row.state==='planned');
   const outputs=work.filter(row=>row.output&&row.state!=='superseded');
   $('activeCount').textContent=active.length;
   $('attentionCount').textContent=attention.length;
@@ -407,13 +418,14 @@ function renderWork(){
     !activity?'Checking agents':activity.available?agents+' active agent'+(agents===1?'':'s'):'Workspace agent status unavailable',
     trials+' numeric trial'+(trials===1?'':'s'),
     queue.length?queue.length+' queued':'',
+    planned.length?planned.length+' awaiting evidence':'',
     studies?studies+' adaptive stud'+(studies===1?'y':'ies'):'',
     others?others+' other task'+(others===1?'':'s'):''
   ].filter(Boolean).join(' · ');
   $('workTable').hidden=view==='recent';
   $('workLanes').hidden=view!=='recent';
   if(view==='recent'){
-    const current=[...new Set([...active,...queue,...attention])];
+    const current=[...new Set([...active,...queue,...attention,...planned])];
     const recent=outputs.filter(item=>!current.includes(item)).slice(0,5);
     $('currentWork').replaceChildren(...current.map(workRow));
     $('recentOutputs').replaceChildren(...recent.map(workRow));

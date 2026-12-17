@@ -79,6 +79,9 @@ def inspect(url, output):
             page.unroute('**/api/overview',hold)
             verified_images()
             assert page.evaluate('() => verified.revision===workspace.revision && imageData.revision===workspace.revision')
+            assert page.evaluate("""() => verified.waiting_studies.every(study=>
+                work.some(row=>row.state==='planned'&&row.href.endsWith('#plan-'+study.id)
+                  && !activeStates.has(row.state)) && !workspace.trial_queue.some(t=>t.id===study.id))""")
             assert outputs.get_attribute('aria-pressed')=='true'
             after = outputs.bounding_box()
             for axis,size in [('x','width'),('y','height')]:
@@ -564,7 +567,13 @@ def inspect(url, output):
                 page.get_by_label('Screening decision').select_option('included')
                 snapshot(area+'-papers')
                 research_page(page.locator('#tabs').get_by_text('Proposals'))
-                page.wait_for_selector('.paper-links a, .empty-proposals')
+                page.wait_for_selector('.paper-links a, .empty-proposals, .pending-plan')
+                assert page.evaluate("""() => data.waiting_studies.filter(p=>p.area===area.id).every(p=>{
+                    const panel=document.getElementById('plan-'+p.id);
+                    return panel&&panel.querySelectorAll('li').length===p.needs.length &&
+                       p.needs.every(n=>panel.innerText.includes(n.title)&&
+                           panel.innerText.includes(topics[n.thread]?.status||n.status));
+                })""")
                 snapshot(area+'-ideas')
                 if page.locator('.paper-links a').count():
                     research_page(page.locator('.paper-links a').first)

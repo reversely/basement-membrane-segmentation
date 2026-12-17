@@ -743,7 +743,23 @@ function literature(){
 
 function proposals(){
   const node=el('div'),lit=area.literature;
-  if(!lit.proposals.length){
+  const plans=data.waiting_studies.filter(p=>p.area===area.id);
+  for(const plan of plans){
+    const card=el('article',null,'resultCard pending-plan');
+    card.id='plan-'+plan.id;
+    card.append(title(plan.title,'Planned'),el('p','The supervisor waits for these releases before asking for an independent admission decision.'));
+    const list=el('ul');
+    for(const need of plan.needs){
+      const item=el('li');
+      item.append(link(need.title,need.thread?route(need.area,'findings',need.thread):'/method/studies/'+need.cycle),
+        document.createTextNode(' · '+(topics[need.thread]?.status||need.status)));
+      list.append(item);
+    }
+    card.append(list,link('Evidence map','/method/maps/'+plan.evidence),document.createTextNode(' · '),
+      link('Study protocol','/method/studies/'+plan.cycle));
+    node.append(card);
+  }
+  if(!lit.proposals.length&&!plans.length){
     node.append(el('p','No open proposals in this area.','empty-proposals'));
     return node;
   }

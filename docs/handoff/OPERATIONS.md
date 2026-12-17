@@ -91,6 +91,25 @@ published results and local ledgers.
 .\interplane.cmd submit trial --id five-spatial-head replay
 ```
 
+## Distinguish a planned method from queued work
+
+The home page lists questions waiting for scientific evidence as
+**Planned**. Follow one to the corresponding proposals page to inspect
+the upstream studies, their protocols and the evidence map. These
+questions have no running job or reserved trial slot. A **Queued**
+experiment already holds an individual registration and waits for
+capacity. Active numeric jobs report their current stage separately.
+
+The [field calibration question](http://127.0.0.1:8765/research?area=robustness&view=proposals#plan-five-field-centering)
+requires both releases from the spatial study. The supervisor obtains
+an independent decision only when the projection bank is available.
+If admitted, the comparison runs 40 training sweeps, 9 predictions
+and 18 evaluations. After publication, verify it in the attached desk.
+
+```powershell
+.\interplane.cmd submit trial --id five-field-centering replay
+```
+
 ## Recover a journal export after a completed decision
 
 Open the [route provenance record](http://127.0.0.1:8765/research?area=representation&thread=route-provenance)

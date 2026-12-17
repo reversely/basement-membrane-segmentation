@@ -538,6 +538,32 @@ def diagnostics(studies, topics):
           'Verification against existing predictions. The same fields do not add independent scientific evidence.')
 
 
+def waiting_studies(cycles,topics):
+    """Expose upstream evidence requirements without making a plan look like a registered job."""
+    from interplane import evidence_design
+    suppliers = {s['trial']:dict(title=s['title'],cycle=c['id'],area=s['area'])
+                 for c in cycles for s in c['plan']['policy'].get('experiments',{}).values()
+                 if 'trial' in s and 'title' in s and 'area' in s}
+    waiting = []
+    for c in cycles:
+        plan = c['plan']
+        if plan['policy'].get('kind')!=evidence_design.KIND or c.get('evidence'):
+            continue
+        spec, = plan['policy']['experiments'].values()
+        needs = []
+        for trial in plan['seeds']:
+            if (DOCS/'experiments'/slug(trial)/'results.json').is_file():
+                continue
+            info = suppliers[trial]
+            t = topics.get(trial)
+            needs.append(dict(info,trial=trial,thread=t['id'] if t else None,
+                              status=t['status'] if t else 'Awaiting review'))
+        if needs:
+            waiting.append(dict(id=spec['trial'],title=spec['title'],area=spec['area'],cycle=c['id'],
+                                evidence=spec['evidence'].removesuffix('.md'),needs=needs))
+    return waiting
+
+
 def append_investigator_proposals(areas,topics,cycles,index):
     by_area = {a['id']:a for a in areas}
     def include(area,entry):
@@ -742,5 +768,6 @@ def _research(version):
                 for row in t.get('arm_scores',[]) if row['role']=='Control']
     controls.sort(key=lambda row:(-row['scores']['dice'],row['trial'],row['arm']))
     return dict(config,entries=entries,comparison=comparison,review=review,cycles=cycles,
+                waiting_studies=waiting_studies(cycles,topics),
                 strongest_readout_control=next(iter(controls),None),
                 fixed_results=scores,best_fixed=next((r for r in scores if r['supported']),None))
