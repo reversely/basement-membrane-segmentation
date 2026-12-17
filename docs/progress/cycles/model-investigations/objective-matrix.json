@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "scope": "fixed-exploratory",
+  "admit": "strictly-positive-against-all-matched-controls",
+  "common": "head",
+  "factors": [
+    "course",
+    "depth",
+    "examples"
+  ],
+  "sites": [
+    "centerline",
+    "foreground"
+  ],
+  "grids": [
+    "original",
+    "overlap"
+  ],
+  "primary_grid": "overlap",
+  "selection": "highest-supported-unchanged-parent",
+  "max_fits": 70,
+  "limits": {
+    "max_cpu_hours": 60,
+    "max_seconds": 21600,
+    "max_gb": 64,
+    "max_attempts": 2,
+    "fit_seconds": 1800
+  },
+  "review": {
+    "turns": 12,
+    "attempts_per_review": 2,
+    "max_output_tokens": 2800,
+    "max_input_tokens": 22500,
+    "max_response_chars": 11500,
+    "turn_seconds": 210,
+    "output_tokens": 33600,
+    "input_tokens": 270000,
+    "max_seconds": 43200,
+    "searches": 4,
+    "hits_per_search": 6
+  }
+}
