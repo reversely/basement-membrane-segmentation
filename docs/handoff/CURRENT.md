@@ -18,7 +18,11 @@ The review trace now covers 230 image worklists. Replay reconstructed the two
 eligible grid probes from paired coverage, route and retrieval evidence.
 [Grid evidence](../../artifacts/reports/inner01/grid-evidence.json) records
 all 14 validation appearances. Only T32 with T28 sealed lost seam preference
-at both grid shifts. This opens an overlapping inference comparison.
+at both grid shifts. [Overlapping inference](../../artifacts/reports/inner01/grid-interventions.json)
+improved four-region Dice from 37.28% to 39.35% with T28 sealed. Seam preference
+declined in T01 and T32 and tied elsewhere. The original prediction failed.
+Neither result changes the fixed confirmation. The [brightness diagnoses](../../artifacts/reports/inner01/assessment-evidence.json)
+cover 43 appearances. Both new measurement branches passed replay.
 The full agent-directed research loop remains incomplete.
 
 ## Results that actually ran

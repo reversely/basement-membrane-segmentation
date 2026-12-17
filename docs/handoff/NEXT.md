@@ -46,7 +46,7 @@ follow-ups from the already released `native02` outer scores.
 | D: directional support | Native W-no500; specific no-500 build contract | Tensor orientation, along/transverse ellipse controls, staged trigger tests |
 | B: brightness | Local/global channels, matched W and W+E refits and frozen half-contrast probes | Integrate eligible follow-ups into the study scheduler |
 | S: sampling | Area averaging, identity and round-trip probes | Complete controlled fixed-pitch refits |
-| G: encoder grid | 7/14-pixel shifts, seam/interior evidence, replay and conditional extraction | Score the released overlap intervention, integrate actions into scheduling |
+| G: encoder grid | 7/14-pixel shifts, replay, conditional extraction and calibrated overlap evaluation | Integrate actions and finalist selection into isolated prospective searches |
 | N: feature count | Alignment discriminator | Real 384-channel matched expansion and its prerequisite tests |
 | M: placement | Training-calibrated smoothing and conditional placement checks | Full Q10, controls and integrated scheduling |
 | T: tracing | Label-free proposals, per-interval loss stages and conditional tensor orientation for sparse chains | Add the relative F and Q10 trigger alongside the strong-stretch test and replay eligibility |

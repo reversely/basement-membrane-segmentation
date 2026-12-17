@@ -391,3 +391,35 @@ Compare local scaling with global scaling and the unmodified parent. In the join
 ### Verification while extraction runs
 
 For T05, all encoder cores shared with the original 224-pixel grid had identical feature arrays. Directly interpolating the feature channels and applying the saved classifier at corner, edge and interior locations agreed with projecting the channels first and averaging the coincident predictions. On T26, independent evaluation reproduced the W and W+E binary scores and assignments for all three worklist orders.
+
+## 2026-12-16 · 21:55 ET | What happened to the faint sites that left the mask?
+
+All 43 field comparisons finished in 156 seconds. Across seven native region comparisons with increased Dice and decreased recall, 91 low-contrast site appearances left the calibrated mask. At both 1% and 2% area, neither W nor the new method had reached any of those sites. At 4%, local scaling reached two. The other 89 stayed outside both methods’ reach.
+
+### How to interpret this
+
+The calibrated masks and the highest-ranked 2% of pixels cover different amounts of tissue. A site leaving the mask need not have lost a previously high-ranking response. The 91 observations do not distinguish a threshold effect from a change in ranking. No additional direction or brightness refit follows from that subset.
+
+### Region-specific failures
+
+With T01 sealed, local scaling improved Dice by 0.72 points, recovered 1.92 more points of faint sites and lost 3.40 points of route preference against W. T32 was the only region with a directional trigger. With T24 sealed only T01 triggered. A single localized observation in each of two separate searches cannot be pooled into a recurring trigger. The joint brightness experiment still showed the original rank problem against W in T24 and T28. The authorized local and global test already addressed it.
+
+## 2026-12-16 · 21:57 ET | Overlapping tiles lifted Dice while losing routes at seams
+
+With T28 sealed, overlapping W+E cores increased four-region mean Dice from 37.28% to 39.35%, precision from 33.76% to 36.48% and recall from 46.68% to 47.97%. The gain in Dice was 2.07 percentage points. This is a development finding on eight images in inner01. No adaptive outer score has been released.
+
+### Where the gains came from
+
+The Dice changes against the same heads at their original stride were −2.00 points in T01, +2.10 in T24, +3.99 in T32 and +4.21 in T40. Recovery increased 4.01 points and low-contrast reach increased 2.66. Whole-route preference fell 1.18 points. On jointly reached sites, the difference in median absolute contrast error averaged +0.159 grey levels across regions. These summaries retain equal weight per field within region and equal weight per region.
+
+### The proposed explanation failed
+
+The prediction was better route preference at seams. T32, the triggering region, lost 1.39 points there. T01 lost 4.88 points. T24 and T40 tied. No region improved at seams. The segmentation gain could instead reflect altered context or calibration. Keep the candidate in the Dice comparison while closing the seam-repair explanation. The strongest counterexample to a general Dice gain is T01.
+
+### Why review got worse
+
+The ten-slot score fell from 35.63% to 32.50%. In T40, T44 gained one target out of four while T46 lost one out of two to suppression. Equal field weighting produces a 12.50-point regional loss. T17 swapped one target for another. Giving each chain a first turn in the ranking changed no five- or ten-slot counts. It lost one hit each in T26 and T38 at twenty slots.
+
+### Cost and decision
+
+Extracting eight overlapping feature sets took 792 seconds. Training-only recalibration, prediction and worklist generation took 57 seconds. Evaluation took 34 seconds. No head was refitted. Replay reconstructed the effects, and the monitor opened T38’s mask and review list directly from the grid comparison. The original second-draw check concerned the fixed methods only. A prospective adaptive study must compare all eligible candidates before its single confirmation.

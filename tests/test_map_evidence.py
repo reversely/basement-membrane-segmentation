@@ -16,6 +16,30 @@ from nomad_harness.ledger import Ledger
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def test_archived_grid_improves_dice_and_contradicts_its_mechanism():
+    from nomad_harness.grid_scoring import summarize
+    archive = ROOT/'artifacts/reports/inner01/grid-interventions.json'
+    report = json.loads(archive.read_text())['T28/overlap/results.json']
+    result = summarize(report['fields'],report['plan'],report['action'])
+    assert result==report['summary']
+    assert result['interpretation']['result']=='recurring contradiction'
+    assert result['comparisons']['W+E']['mean']['dice']>0
+    assert result['comparisons']['W+E']['mean']['Q10']<0
+    del report['fields']['T40']['T46']
+    with pytest.raises(ValueError,match='Missing or foreign'):
+        summarize(report['fields'],report['plan'],report['action'])
+
+
+def test_archived_brightness_diagnoses_replay_against_parent_and_w():
+    archive = ROOT/'artifacts/reports/inner01/assessment-evidence.json'
+    for record in json.loads(archive.read_text()).values():
+        plan = record['plan']
+        assert {plan['parent'],'W'}<=set(plan['comparators'])
+        result = map_evidence.summarize(record['fields'],plan['search'],plan['candidate'],
+                                        plan['comparators'],parent=plan['parent'])
+        assert result==record['summary']
+
+
 def test_sign_classification_uses_regions_and_preserves_missing():
     report = json.loads((ROOT/'artifacts/reports/inner01/grid-evidence.json').read_text())
     regions = report['T28/results.json']['evidence']['regions']

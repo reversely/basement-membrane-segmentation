@@ -33,6 +33,22 @@ def test_dashboard_rejects_path_traversal():
         dashboard.read_run('../config')
 
 
+def test_real_frozen_comparisons_include_only_unsealed_development_images():
+    if not (dashboard.PROJECT/'.nomad/inner01/grid-actions/T28/overlap/results.json').is_file():
+        pytest.skip('Needs a completed real map comparison')
+    run = dashboard.read_run('inner01')
+    assert not run['released']
+    assert len(run['maps'])==sum(len(v) for k,v in run['regions'].items() if k!='T28')
+    assert all(r['search']!=r['fold'] and r['phase']=='maps' for r in run['maps'])
+    first = run['maps'][0]
+    field = next(iter(first['receipt']['fields']))
+    assert dashboard.image_bytes('inner01',first['key'],field,'errors').startswith(b'\x89PNG')
+    review = dashboard.review_detail('inner01',first['key'],field)
+    assert review['results']['contrast']['summary']['Q10']['value']==first['receipt']['fields'][field]['Q10']
+    with pytest.raises(PermissionError):
+        dashboard.review_detail('inner01',first['key'],'T28')
+
+
 def test_progress_reader_ignores_only_unfinished_last_line(tmp_path):
     from nomad_harness.progress import latest_event, progress
     log = tmp_path/'operations'/'analysis.jsonl'
