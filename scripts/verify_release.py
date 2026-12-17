@@ -45,6 +45,8 @@ def locked_tests():
         raise RuntimeError('Install uv on this platform before verification')
     subprocess.run([uv,'--version'],check=True,env=env,cwd=ROOT)
     subprocess.run([uv,'run','--locked','--python','3.13','--extra','encoder',
+                    'python','scripts/check_names.py'],check=True,env=env,cwd=ROOT)
+    subprocess.run([uv,'run','--locked','--python','3.13','--extra','encoder',
                     'python','-m','pytest','-q'],check=True,env=env,cwd=ROOT)
 
 

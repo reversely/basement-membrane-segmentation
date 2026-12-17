@@ -81,6 +81,14 @@ def test_common_ranking_retains_every_control_and_ignores_secondary_grids():
                 design['baseline'],design['alternate'],'archive','late',
                 *(set(design['arms'])-{design['primary']})}
             assert set(r['controls'])==set(result['comparisons'])
+        elif design['operator'] in ('axis-exchange','spatial-head','field-centering'):
+            assert r['arm']==result['candidate']=='overlap-'+design['primary']
+            assert result['reference']=='overlap-archive'
+            assert set(design['arms'])=={design['primary'],*design['controls']}
+            assert set(r['controls'])==set(result['comparisons'])=={
+                result['reference'],*('overlap-'+k for k in design['controls'])}
+            assert result['control'] in r['controls']
+            assert result['comparisons']==result['grids']['overlap']['comparisons']
         else:
             assert r['arm'].startswith('overlap-')
             assert {'overlap-archive','overlap-linear'} < set(r['controls'])
@@ -91,6 +99,13 @@ def test_common_ranking_retains_every_control_and_ignores_secondary_grids():
             assert pair['candidate']==r['candidate']
             assert pair['delta']['dice']==gain
         supported = min(r['controls'].values())>0
+        if design['operator'] in ('axis-exchange','spatial-head','field-centering'):
+            checks = result['checks']
+            assert checks and set(result['failed'])=={k for k,v in checks.items() if not v}
+            for arm in design['controls']:
+                assert checks['better_'+arm]==(r['controls']['overlap-'+arm]>0)
+            assert result['prediction_met']==all(checks.values())
+            supported = result['prediction_met']
         if design['operator']=='reference-recognition':
             verdict = result['decision']
             recovered = [g for g in design['targets'] if verdict['regions'][g]['recall']>0
