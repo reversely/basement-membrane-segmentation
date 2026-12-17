@@ -4,6 +4,7 @@ from copy import deepcopy
 import pytest
 
 from nomad_harness import reference_cycle as ref
+from nomad_harness import prompt_design
 from nomad_harness.cycle import PLANS
 from nomad_harness.research_map import research
 from nomad_harness.trial_control import digest, read
@@ -50,3 +51,20 @@ def test_original_rules_and_actual_receipts(path):
         assert reviewed['proposal']==digest(read(folder/'proposal.json'))
         assert len(reviewed['searches'])==spec['searches']
         assert digest(ref.brief(spec,plan,audit))==read(folder/'proposal.json')['packet']
+
+
+@pytest.mark.parametrize('path',sorted(PLANS.glob('*/prompt-transfer.json')))
+def test_three_image_transfer_preserves_the_group_barrier(path):
+    root = path.parent
+    d = prompt_design.design(root)
+    seen = []
+    assert d['review']==digest(read(root/'references/cofi/review.json'))
+    assert d['folds']==prompt_design.folds(read(path)['support'])
+    for group,fold in d['folds'].items():
+        assert len(fold['train'])==len({ref.MARKED[f]['group'] for f in fold['train']})==3
+        assert all(ref.MARKED[f]['group']!=group for f in fold['train'])
+        assert all(ref.MARKED[f]['group']==group for f in fold['test'])
+        assert set(fold['point_seeds'])==set(fold['test'])
+        assert not set(fold['train'])&set(fold['test'])
+        seen.extend(fold['test'])
+    assert sorted(seen)==sorted(ref.MARKED)

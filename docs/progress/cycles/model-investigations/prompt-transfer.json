@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "scope": "fixed-exploratory",
+  "source": "cofi",
+  "admit": "reviewed-upstream-compare",
+  "trial": "cofi-lung",
+  "area": "prompting",
+  "support": {"images": 3, "draws": 1, "distinct_training_groups": true, "seed": 0},
+  "training": {
+    "model": "DeepLabV3Wrapper",
+    "input_channels": 1,
+    "output_channels": 1,
+    "size": [512, 512],
+    "epochs": 60,
+    "batch_size": 1,
+    "optimizer": "Adam",
+    "learning_rate": 0.0001,
+    "bce": 0.7,
+    "soft_dice": 0.3,
+    "freeze_batchnorm": true
+  },
+  "decoder": {"model": "vit_h", "multimask_output": false, "foreground": 0.9, "count": 20, "pool_factor": 10},
+  "native_masks": ["coarse","area","extent","unpruned","source","protected"],
+  "primary": "protected",
+  "control": "source",
+  "safeguards": ["source","unpruned"],
+  "threads": 4,
+  "limits": {"max_fits": 5, "max_cpu_hours": 36, "max_seconds": 28800, "max_gb": 24, "max_attempts": 2, "fit_seconds": 4200, "predict_seconds": 1200},
+  "review": {
+    "turns": 6, "attempts_per_review": 2,
+    "max_output_tokens": 2800, "max_input_tokens": 19000,
+    "max_response_chars": 10800, "turn_seconds": 180,
+    "output_tokens": 16800, "input_tokens": 114000, "max_seconds": 43200,
+    "searches": 2, "hits_per_search": 6
+  }
+}
