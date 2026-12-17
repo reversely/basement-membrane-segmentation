@@ -44,8 +44,37 @@ def development_trials(root):
     for path in sorted((root/'trials').glob('*-brightness.json'), key=lambda p:p.stat().st_mtime_ns):
         for plan in json.loads(path.read_text()):
             if plan['trigger']:
-                trials.append({k:plan[k] for k in ('search','family','parent','backend','trigger','methods','check')})
+                row = {k:plan[k] for k in ('search','family','parent','backend','trigger','methods','check')}
+                report = root/'contrast'/plan['search']/plan['parent']/'results.json'
+                if report.exists():
+                    result = json.loads(report.read_text())
+                    if result['plan']!=plan:
+                        raise ValueError('Contrast plan changed')
+                    key = ' vs '.join(plan['methods'])
+                    row['contrast'] = result['evidence'][key]['mean']
+                trials.append(row)
     return trials
+
+
+def grid_comparisons(root):
+    rows = []
+    for path in sorted((root/'grid').glob('*.plan.json'),key=lambda p:p.stat().st_mtime_ns):
+        plan = json.loads(path.read_text())
+        if not plan['grid']:
+            continue
+        row = dict(search=plan['search'],trigger=plan['grid'],regions=[])
+        result = path.parent/plan['search']/'results.json'
+        if result.is_file():
+            report = json.loads(result.read_text())
+            if report['plan']!=hashlib.sha256(path.read_bytes()).hexdigest():
+                raise ValueError('Grid plan changed')
+            for fold,summary in report['evidence']['regions'].items():
+                fields = report['fields'][fold]
+                counts = {zone:[item['scores']['W'][zone]['routes'] for item in fields.values()]
+                          for zone in ('interior','seam')}
+                row['regions'].append(dict(fold=fold,fields=sorted(fields),counts=counts,**summary))
+        rows.append(row)
+    return rows
 
 
 def read_agents():
@@ -109,6 +138,7 @@ def read_run(study_id):
             result = json.loads(path.read_text())
             comparisons.append({k: result[k] for k in ('search', 'parent', 'scales', 'wall_seconds')})
         return {'comparisons': comparisons, 'operations':operations(root), 'trials':development_trials(root),
+                'grid':grid_comparisons(root),
                 'id': study_id, 'state': study['state'], 'reason': study['reason'],
                 'profile': manifest['profile'], 'reproduction': manifest.get('reproduction'), 'methods': manifest.get('methods', []), 'started': study['started'],
                 'jobs': jobs, 'decisions': decisions, 'released': released, 'events': events}

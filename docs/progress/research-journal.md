@@ -359,3 +359,19 @@ Both searches lost the coverage advantage when the encoder channels were moved b
 Move the core grid forward by seven and fourteen native pixels in both axes. The partial leading core must also use reflection about the original image boundary. Keep the heads, training thresholds and native branch unchanged. Use the union of one-token bands along the internal boundaries of all three grids. A route counts as interior only if both middle sections used for scoring lie wholly outside those bands, including bilinear sampling support.
 
 Compare joint route preference with W within each region. Opposite nonzero signs for the original and seven-pixel interior effects, together with the original sign at fourteen pixels, open averaging of the original and seven-pixel predictions. Lower seam preference than the original at both shifts opens overlapping inference with a 112-pixel stride. Preserve missing subsets. The shifts also change image context, so even a positive result cannot establish token alignment as the sole cause.
+
+## 2026-12-16 · 21:40 ET | Both tile shifts lost seam routes in T32
+
+With T28 sealed, the seven-pixel shift reduced route preference along seams by 5.56 percentage points in T32. The fourteen-pixel shift reduced it by 1.39 points. This was the only region in either search with losses at both shifts. Neither search produced the interior sign reversal needed to authorize averaging shifted maps.
+
+### What was compared
+
+The inner01 run extracted 18 shifted feature sets in 580 seconds. With T01 and T28 separately sealed, the evaluator tested 14 image appearances in 60 seconds. All 28 unshifted encoder and joint predictions reproduced their original score maps exactly. The evaluator also rechecked the original Dice, precision, recall, recovery, faint reach and route preference before accepting each comparison.
+
+### How much evidence supports the signal
+
+In T32 the drawings supplied nine seam routes in T38 and twelve in T39. The joint advantage over W on the five and eight interior routes was 35.00 points originally, then 22.50 and 28.75 points. With T01 sealed the same images lost 4.17 points at seven pixels and tied at fourteen. A different training partition can change the answer. The observations do not replicate across independent regions.
+
+### Test authorized before scoring
+
+For the T28 search only, keep each original W+E head and use a 112-pixel stride between 224-pixel cores. Average coincident scores on the original image grid. Recalibrate the threshold on that fold’s training fields. Test the frozen intervention across all four validation regions, including the three that did not trigger it. Compare with W+E and with W. Look first for improved seam preference on exactly the original routes in T32, then inspect interior preference, Dice, precision, recall, recovery, faint reach, placement and retrieval. A seam gain with a loss elsewhere would be a trade-off. The shared feature cache may reuse identical inputs across training splits. No T28 image enters this comparison.

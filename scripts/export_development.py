@@ -20,6 +20,14 @@ def export(run_id):
     ledger = Ledger(root/'ledger.sqlite')
     try:
         verify_committed_artifacts(ledger)
+        if (root/'grid').exists():
+            from nomad_harness.grid_evaluation import replay
+            if not replay(root,ledger)[0]:
+                raise ValueError('Finish the grid comparison before exporting it')
+            grid = {p.relative_to(root/'grid').as_posix():json.loads(p.read_text())
+                    for pattern in ('*.plan.json','*/results.json')
+                    for p in sorted((root/'grid').glob(pattern))}
+            save(target/'grid-evidence.json',grid)
         for phase in ('inner','confirmation','native','adaptive'):
             rows = ledger.rows(phase)
             if not rows or any(row['state']!='committed' for row in rows):

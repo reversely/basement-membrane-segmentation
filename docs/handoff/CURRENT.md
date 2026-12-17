@@ -14,6 +14,11 @@ against W+E. All 168 fits are committed. The local brightness channel improved
 native Dice in all five searches and fell 0.036 percentage points short of
 W+E in its one qualifying joint search. The paired global control gained 0.066
 points with lower recall. All 43 field comparisons in the contrast probe ran.
+The review trace now covers 230 image worklists. Replay reconstructed the two
+eligible grid probes from paired coverage, route and retrieval evidence.
+[Grid evidence](../../artifacts/reports/inner01/grid-evidence.json) records
+all 14 validation appearances. Only T32 with T28 sealed lost seam preference
+at both grid shifts. This opens an overlapping inference comparison.
 The full agent-directed research loop remains incomplete.
 
 ## Results that actually ran

@@ -43,11 +43,19 @@ one attempt each. A new ID running the whole sequence from scratch is untested.
 .\nomad.cmd contrast --id inner01
 .\nomad.cmd review --id inner01
 .\nomad.cmd trace --id inner01
+.\nomad.cmd grid-features --id inner01
+.\nomad.cmd grid --id inner01
+.\nomad.cmd grid-prepare --id inner01
 .\nomad.cmd tangents --id inner01
 .\nomad.cmd confirm --id inner01
 .\nomad.cmd replay --id inner01
 .\nomad.cmd status --id inner01 --json
 ```
+
+The grid commands read the original review records. Run them in the listed
+order. They record split eligibility, frozen shift results, and the released
+map experiments in grid and grid-actions. The monitor lists every compared
+region, the route denominators by image and both signed tests.
 
 Select a development score under Image scores. Review positions shows where
 faint intervals were lost for the chosen order and budget. For a field included

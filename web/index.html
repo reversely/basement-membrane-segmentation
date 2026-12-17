@@ -30,6 +30,16 @@
 <p>Each row requires four matched regions. Local scaling uses a 500 nm neighborhood. Global scaling uses the entire field. Both add one channel to the same parent.</p>
 <div class="panel table-wrap" id="trial-plan"></div>
 <div class="panel table-wrap" id="adaptive-effects"></div>
+<div id="contrast-probe" hidden>
+<h3>Does local scaling help on faint sites?</h3>
+<p>Local minus global scaling, averaged across four regions. Retention compares that difference at half contrast with the original difference. Positive retention favors local scaling.</p>
+<div class="panel table-wrap" id="contrast-table"></div>
+</div>
+</div>
+<div id="grid-probe" hidden>
+<h3>Does shifting the encoder grid change route preference?</h3>
+<p>Each region uses the same marked routes at all three offsets. Interior scores compare W+E with W. Seam scores compare shifted W+E with the original W+E. Counts show the eligible routes in each image.</p>
+<div id="grid-tables"></div>
 </div>
 <h3>Does smoothing recover more membrane?</h3>
 <p>Thresholds are recalibrated on training images. A placement test runs when recovery or faint-site reach improves and profile error rises in at least two regions.</p>

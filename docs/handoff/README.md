@@ -6,8 +6,9 @@ It is a navigation layer, not another research specification or conversation dum
 **Status:** the real four-method benchmark is complete. The requested autonomous
 research harness is **not complete**. The [transfer report](../progress/windows-reproduction.md)
 covers native Windows reproduction. The [journal](../progress/research-journal.md)
-records 80 development fits and 40 second-draw fits. All five challengers beat
-W in confirmation. An improvement over the strongest fixed baseline remains unproven.
+records 80 first-draw fits, 40 second-draw fits, 48 further brightness fits
+and the frozen grid tests. All five original challengers beat W in confirmation.
+An improvement over the strongest fixed baseline remains unproven.
 
 **Intent:** improve one segmentation objective through complementary work on
 robust recognition and morphological usefulness. Dice, precision and recall are

@@ -20,3 +20,5 @@
 #positions button.chosen,.pin.chosen{background:var(--mint);outline:2px solid var(--green);z-index:2}
 #position-info{font-variant-numeric:tabular-nums;margin-top:18px}
 @media(max-width:740px){.review-grid{grid-template-columns:1fr}}
+#grid-tables article + article{margin-top:1rem}
+#grid-tables h4,#grid-tables article>p{margin-inline:1.25rem}

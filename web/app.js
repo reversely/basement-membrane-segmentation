@@ -5,7 +5,11 @@ const groups={T01:['T05','T11','T17'],T24:['T26'],T28:['T28'],T32:['T38','T39'],
 const pct=x=>x==null?'Undefined':(100*x).toFixed(1)+'%';
 function parentOf(job,field){const phase=job.phase==='adaptive'?'inner':job.phase;return current.jobs.find(j=>j.search===job.search&&j.phase===phase&&j.seed_offset===job.seed_offset&&j.method==='W'&&j.receipt?.fields[field]);}
 function delta(job,field){const parent=parentOf(job,field);return parent?job.receipt.fields[field].dice-parent.receipt.fields[field].dice:null;}
-const changeText=x=>x==null?'Pending':(x>0?'+':'')+(100*x).toFixed(1)+' pp';
+function changeText(x){
+  if(x==null)return 'Pending';
+  if(x!==0&&Math.abs(x)<0.0001)return x>0?'Gain <0.01 pp':'Loss <0.01 pp';
+  return (x>0?'+':'')+(100*x).toFixed(2)+' pp';
+}
 const phaseNames={native:'Native benchmark',inner:'Benchmark',adaptive:'Adaptive',confirmation:'Confirmation',outer:'Outer scoring'};
 async function get(url){const response=await fetch(url);const value=await response.json();if(!response.ok)throw Error(value.error||'Unable to load run');return value}
 function stat(label,value){const n=el('div',undefined,'stat');n.append(el('strong',value),el('span',label));return n}
@@ -82,7 +86,14 @@ const methods=data.methods.length?data.methods:['L','W'],table=el('table'),head=
 for(const group of Object.keys(groups)){const row=el('tr');row.append(el('th',group));for(const method of methods){const job=data.jobs.find(j=>j.search===group&&j.method===method&&j.state==='committed'&&j.receipt);const scores=job?Object.values(job.receipt.fields).map(f=>f.dice):[];const mean=scores.length?scores.reduce((a,b)=>a+b,0)/scores.length:null;if(mean!==null)(values[method]??=[]).push(mean);row.append(el('td',mean===null?'Pending':pct(mean)))}body.append(row)}
 const meanRow=el('tr');meanRow.append(el('th','Mean Dice'));for(const method of methods){const scores=values[method]||[];meanRow.append(el('td',scores.length===5?pct(scores.reduce((a,b)=>a+b,0)/5):'Pending'))}body.append(meanRow);table.append(body);wrap.append(el('h2','Segmentation quality'));const panel=el('div',undefined,'panel table-wrap');panel.append(table);wrap.append(panel,el('p','Fields count equally within each region; the five regions count equally in the mean.'));
 }
-function render(data){quality(data);renderComparisons(data);const changedProfile=current?.profile!==data.profile;current=data;if(changedProfile)$('phase').value=data.profile==='native-benchmark'?'native':'inner';$('data-label').textContent=data.profile==='native-benchmark'?'Audited lung TEM':'Lung TEM study';document.querySelector('footer').textContent=data.profile==='native-benchmark'?'Full-resolution scores against supplied drawings. Image previews are reduced to 512 pixels. Refreshes every 3 seconds.':'Scores measure agreement with supplied drawings. Refreshes every 3 seconds.';$('title').textContent=data.id;$('state').textContent=data.state;$('summary').textContent=data.reason||(data.profile==='native-benchmark'?'Fixed comparison across five held-out tissue regions':'Human lung TEM\u00a0\u00b7 Grouped development fits\u00a0\u00b7 Outer results sealed');const committed=data.jobs.filter(j=>j.state==='committed').length,active=data.jobs.filter(j=>j.state==='leased'),blocked=data.jobs.filter(j=>j.state==='blocked').length;
+function render(data){quality(data);renderComparisons(data);const changedProfile=current?.profile!==data.profile;current=data;if(changedProfile)$('phase').value=data.profile==='native-benchmark'?'native':'inner';$('data-label').textContent=data.profile==='native-benchmark'?'Audited lung TEM':'Lung TEM study';document.querySelector('footer').textContent=data.profile==='native-benchmark'?'Full-resolution scores against supplied drawings. Image previews are reduced to 512 pixels. Refreshes every 3 seconds.':'Scores measure agreement with supplied drawings. Refreshes every 3 seconds.';$('title').textContent=data.id;
+  const tasks=(data.operations||[]).filter(task=>task.status==='running');
+  $('state').textContent=tasks.length?'Analyzing':
+    data.profile==='study'&&data.state==='complete'&&!data.released?'Fits verified':data.state;
+  $('summary').textContent=tasks.length?tasks.map(task=>task.title+' ('+task.done+'/'+task.total+') '+task.detail).join(' \u00b7 '):
+    data.reason||(data.profile==='native-benchmark'?'Fixed comparison across five held-out tissue regions':
+    data.released?'Grouped lung TEM results released':'Lung TEM \u00b7 Grouped development fits \u00b7 Outer results sealed');
+  const committed=data.jobs.filter(j=>j.state==='committed').length,active=data.jobs.filter(j=>j.state==='leased'),blocked=data.jobs.filter(j=>j.state==='blocked').length;
 $('stats').replaceChildren(stat(data.reproduction?'Predictions restored':'Fits committed',committed),stat('Workers active',active.length),stat(data.profile==='native-benchmark'?'Regions evaluated':'Searches locked',data.profile==='native-benchmark'?`${Object.keys(groups).filter(g=>(data.methods.length?data.methods:['L','W']).every(m=>data.jobs.some(j=>j.search===g&&j.method===m&&j.state==='committed'))).length} / 5`:`${data.decisions.length} / 5`),stat('Blocked jobs',blocked));$('worker-count').textContent=data.reproduction?'Saved models\u00a0\u00b7 '+data.reproduction:'Built-in backend';const workers=$('workers');workers.replaceChildren();if(!active.length)workers.append(el('div',data.state==='complete'?'All workers finished.':`No active worker. Run is ${data.state}.`,'empty'));for(const job of active){const row=el('div',undefined,'worker'),content=el('div');content.append(el('strong',`${job.method} / ${phaseNames[job.phase]}`),el('small',`Search ${job.search}, held-out ${job.fold}, attempt ${job.attempt}`));row.append(el('span',undefined,'dot'),content,el('span',`${Math.max(0,Math.floor(Date.now()/1000-job.leased_at))}s`,'time'));workers.append(row)}
 $('phases').replaceChildren(...Object.entries(phaseNames).filter(([p])=>data.profile==='native-benchmark'?p==='native':p!=='native').map(([p,name])=>{const jobs=data.jobs.filter(j=>j.phase===p),done=jobs.filter(j=>j.state==='committed').length;const cell=el('div'),label=el('div',undefined,'phase-label');label.append(el('span',name),el('span',jobs.length?`${done} / ${jobs.length}`:'Pending'));const progress=el('progress');progress.max=jobs.length||1;progress.value=done;progress.setAttribute('aria-label',name);cell.append(label,progress);return cell}));
 const events=$('events');events.replaceChildren();for(const d of data.decisions){const n=el('div',undefined,'event');n.append(el('strong',d.search),el('span',d.selected),el('p',d.reason));events.append(n)}for(const e of data.events.slice(-5)){const detail=JSON.parse(e.detail);const n=el('div',undefined,'event');n.append(el('strong',e.kind.replaceAll('_',' ')),el('p',detail.reason||detail.key));events.append(n)}if(!events.children.length)events.append(el('div','No locked decisions or exceptions yet.','empty'));
@@ -128,7 +139,46 @@ function renderComparisons(data){
     $('trial-plan').replaceChildren(table);
     pairedTable(data,'adaptive','adaptive-effects');
   }
+  renderProbes(data);
   renderSmoothing(data);
+}
+function renderProbes(data){
+  const pp=x=>x==null?'Unavailable':changeText(x);
+  function tableWithHead(titles){
+    const table=el('table'),header=el('tr');
+    for(const title of titles)header.append(el('th',title));
+    table.append(header);
+    return table;
+  }
+  function appendRow(table,values){
+    const row=el('tr');
+    for(const v of values)row.append(el('td',v));
+    table.append(row);
+  }
+  const contrast=(data.trials||[]).filter(t=>t.contrast);
+  $('contrast-probe').hidden=!contrast.length;
+  const table=tableWithHead(['Sealed','Parent','Faint reach','Half contrast','Retention','Recovery','Half contrast','Retention']);
+  for(const {search,parent,contrast:c} of contrast){
+    appendRow(table,[search,parent,...[c.original.F,c.half.F,c.F_retention,c.original.R,c.half.R,c.R_retention].map(pp)]);
+  }
+  $('contrast-table').replaceChildren(table);
+  $('grid-probe').hidden=!data.grid?.length;
+  $('grid-tables').replaceChildren(...(data.grid||[]).map(probe=>{
+    const card=el('article',undefined,'panel table-wrap');
+    card.append(el('h4',probe.search+' sealed · Triggered in '+probe.trigger.join(', ')));
+    if(!probe.regions.length){
+      card.append(el('p','Awaiting all four regions.'));
+      return card;
+    }
+    const t=tableWithHead(['Region','Images','Interior routes','Original','7 px','14 px','Seam routes','7 px','14 px','Follow-up']);
+    for(const {fold,fields,counts,comparisons:c,actions} of probe.regions){
+      const interior=['W+E vs W','W+E@7 vs W','W+E@14 vs W'].map(k=>pp(c[k].interior.P));
+      const seam=['W+E@7 vs W+E','W+E@14 vs W+E'].map(k=>pp(c[k].seam.P));
+      appendRow(t,[fold,fields.join(', '),counts.interior.join(' / '),...interior,counts.seam.join(' / '),...seam,actions.join(', ')||'None']);
+    }
+    card.append(t);
+    return card;
+  }));
 }
 function pairedTable(data,phase,target){
   const metrics=['dice','precision','recall'];

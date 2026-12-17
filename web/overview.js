@@ -21,9 +21,10 @@ $('journal').hidden=!journal;
 document.querySelector('nav a[href="'+location.pathname+'"]').setAttribute('aria-current','page');
 if(journal) document.title='Research worklog · NOMAD 1.12';
 
-function readJournal(text){
-  if(text===previousJournal)return;
-  previousJournal=text;
+function readJournal(text,ids){
+  const signature=JSON.stringify([text,ids]);
+  if(signature===previousJournal)return;
+  previousJournal=signature;
   entries=text.replaceAll('\r','').split(/^## /m).slice(1).map(entry=>{
     const [heading,...blocks]=entry.trim().split(/\n\n+/);
     const [date,title]=heading.split(' | ');
@@ -47,8 +48,8 @@ function readJournal(text){
         const title=block.startsWith('### ');
         panel.append(create(title?'h3':'p',title?block.slice(4):block));
       }
-      for(const id of ['transfer01','inner01']){
-        if(item.blocks.join(' ').includes(id))panel.append(link('Inspect '+id+' →',inspect(id)));
+      for(const id of ids){
+        if(item.blocks.join(' ').split(/[^a-zA-Z0-9_-]+/).includes(id))panel.append(link('Inspect '+id+' →',inspect(id)));
       }
       panel.open=opened.has(panel.id)||location.hash==='#'+panel.id;
       return panel;
@@ -112,11 +113,11 @@ function live(runs){
   const finished=latest.state==='complete';
   const adapting=latest.adaptive?.total>0&&(latest.active.some(k=>k.startsWith('adaptive/'))||
     latest.adaptive.done<latest.adaptive.total||finished);
-  const heading=adapting?(finished?'Adaptive comparisons complete':'Testing segmentation changes'):
+  const heading=adapting?(finished?'Adaptive fits verified':'Testing segmentation changes'):
     confirming?(finished?'Second training draw verified':'Checking the second training draw'):
     development?(finished?'First training draw complete':'Testing how well each method transfers'):
     (finished?'Native predictions complete':'Regenerating native predictions');
-  text.append(create('div',latest.id+' · '+latest.state,'eyebrow'),
+  text.append(create('div',latest.id+' · '+(development?'Fitting':'Prediction')+' · '+latest.state,'eyebrow'),
     create('h3',heading),
     create('p',latest.reason||(development?groups+' of '+latest.groups.length+' searches have all four methods across all four validation regions.':'Restoring saved models and thresholds.')));
   if(latest.active.length){
@@ -152,7 +153,8 @@ function live(runs){
   $('runs').replaceChildren(...runs.map(r=>{
     const row=create('div',undefined,'run');
     row.append(link(r.id+' ↗',inspect(r.id)),create('small',new Date(r.started*1000).toLocaleString()),
-               create('span',r.scope),create('strong',r.state));
+               create('span',r.scope),create('strong',r.operations?.some(task=>task.status==='running')?'Analyzing':
+                 r.scope==='development'&&r.state==='complete'?'Fits verified':r.state));
     return row;
   }));
 }
@@ -161,7 +163,7 @@ async function refresh(){
     const response=await fetch('/api/overview',{cache:'no-store'});
     if(!response.ok)throw Error('The monitor could not load the research record.');
     const data=await response.json();
-    readJournal(data.journal);
+    readJournal(data.journal,[...new Set([...data.runs,...data.archives].map(run=>run.id).filter(Boolean))]);
     if(!journal){
       live(data.runs);
       if(data.figure&&$('micrograph').hidden){

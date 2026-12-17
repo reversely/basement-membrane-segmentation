@@ -165,6 +165,10 @@ def main():
     contrast.add_argument("--id", required=True)
     grid = sub.add_parser("grid-features", help="Prepare aligned half-token and whole-token trials")
     grid.add_argument("--id",required=True)
+    probe = sub.add_parser("grid", help="Evaluate tile effects in the interior and at seams")
+    probe.add_argument("--id",required=True)
+    overlap = sub.add_parser("grid-prepare",help="Prepare overlapping cores if both seam shifts lost preference")
+    overlap.add_argument("--id",required=True)
     smoothing = sub.add_parser("smoothing", help="Evaluate calibrated smoothing and conditional placement")
     smoothing.add_argument("--id", required=True)
     development = sub.add_parser("develop", help="Run the real inner comparisons with sealed outer groups")
@@ -197,6 +201,12 @@ def main():
         return investigate(args.id)
     if args.command == "grid-features":
         from .grid_plan import prepare
+        return prepare(args.id)
+    if args.command == "grid":
+        from .grid_evaluation import investigate
+        return investigate(args.id)
+    if args.command == "grid-prepare":
+        from .grid_interventions import prepare
         return prepare(args.id)
     if args.command == "confirm":
         from .confirmation import confirm

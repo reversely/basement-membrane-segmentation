@@ -78,6 +78,7 @@ def replay_trials(root,ledger):
 
 
 def replay_development(root, ledger):
+    from .grid_evaluation import replay as replay_grid
     from .confirmation import plan, decision, replay_head
     from .mechanisms import summarize
     from .sampling import effects, questions
@@ -123,8 +124,9 @@ def replay_development(root, ledger):
                 raise ValueError('Confirmation replay mismatch')
             rebuilt[search] = outcome
     trials_complete,summaries = replay_trials(root,ledger)
-    return dict(complete=trials_complete and set(rebuilt)==set(recorded)==set(GROUPS),
-                decisions=rebuilt,brightness=summaries,
+    grid_complete,grids = replay_grid(root,ledger)
+    return dict(complete=trials_complete and grid_complete and set(rebuilt)==set(recorded)==set(GROUPS),
+                decisions=rebuilt,brightness=summaries,grid=grids,
                 scope='Development evidence and second draw. Outer scores remain sealed.')
 
 
