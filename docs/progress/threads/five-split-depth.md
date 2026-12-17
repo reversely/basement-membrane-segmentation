@@ -277,10 +277,29 @@ Admit the controlled exploratory comparison. Endpoint direction adds a distinct 
 
 Opposing aligned tips will preferentially recover marked internal gaps beyond intensity alone, strictly shortening mean regional, T28 and every leave-one-region-out mean longest omission against both controls on both grids, while preserving overlap Dice and matched-training-recall held recall.
 
+### Can visible flanks rank hidden TEM windows that contain a marked course?
+
+2026-12-17 · 20:13 UTC · Evidence review · [Full entry](../cycles/journal.md#censored-tem-ranking-screening)
+
+W reached 5 of 36 slots (13.89% pooled, 17.50% with equal region weights).
+
+### Assess Can visible flanks rank hidden TEM windows that contain a marked course?
+
+2026-12-17 · 20:13 UTC · Investigator · [Full entry](../cycles/journal.md#censored-tem-ranking-assignment)
+
+Admit the controlled exploratory comparison. The distinct question is whether reranking improves access to drawn marks under the unchanged review budget. The verified depth comparison meets eligibility. Late Dice was 0.5230, with gains of 0.0350 over middle, 0.0491 over final, 0.0053 over split, 0.0042 over reversed and 0.0096 over early. T01, T24 and T32 met the common regional criterion. W reached only 5/36 slots (13.89% pooled, 17.50% equal-region), with 521/15,660 marked pixels and no hits in T01 or T28. Replay recovered all 52 selections and censored hashes. The 144 drawn opportunities support paired comparison. Keep the 64 repeat opportunities descriptive. W remains the active control, middle and final diagnostic controls, and late versus W the sole primary.
+
+### Rank censored TEM windows using opposing flanks
+
+2026-12-17 · 20:13 UTC · Registration · [Full entry](../cycles/journal.md#censored-tem-ranking-registration)
+
+At four slots per field, late will gain more hits than it loses against W, improve the equal-region mean, improve at least three regions and retain positive means after omitting each region, even under adverse cutoff ties.
+
 ## Related questions
 
 - [Can centerline supervision improve the joint classifier?](centerline-joint-t28-0.md)
 - [Do separate depth projections and local ranks reinforce each other?](five-split-ranking.md)
+- [Can visible flanks rank hidden TEM windows that contain a marked course?](censored-tem-ranking.md)
 - [How much work does an independent pairing cost?](depth-pair-cost.md)
 - [Does averaging two depths beat two heads at one depth?](five-depth-pairing.md)
 - [Do the same two frozen heads produce measurable internal omissions in both training and held fields?](late-gap-inventory.md)

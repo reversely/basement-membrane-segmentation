@@ -1,0 +1,158 @@
+{
+  "question": {
+    "name": "censored-tem-ranking",
+    "branch": "selection",
+    "source_trial": "five-split-depth",
+    "panel": "c48f6ad2f58b724a6262a6da0f94bdf18c2e38599f6c86e3cf0352cf9ee06dd2",
+    "outcome": "7673fe15641eb3a4642fa50713bb462ce75c0367db303a73a1bc4976cc5900cb",
+    "models": "centerline-joint-t28-0",
+    "heads": {
+      "6": "centerline-course-depth-examples-head",
+      "12": "centerline-course-examples-head"
+    },
+    "baseline": {
+      "slots": 36,
+      "hits": 5,
+      "marked": 521,
+      "pixels": 15660,
+      "pooled": 0.1388888888888889,
+      "region_mean": 0.175,
+      "regions": {
+        "T01": 0.0,
+        "T24": 0.5,
+        "T28": 0.0,
+        "T32": 0.25,
+        "T40": 0.125
+      },
+      "fields": {
+        "T05": {
+          "hits": 0,
+          "slots": 4,
+          "marked": 0,
+          "pixels": 300
+        },
+        "T11": {
+          "hits": 0,
+          "slots": 4,
+          "marked": 0,
+          "pixels": 1460
+        },
+        "T17": {
+          "hits": 0,
+          "slots": 4,
+          "marked": 0,
+          "pixels": 2380
+        },
+        "T26": {
+          "hits": 2,
+          "slots": 4,
+          "marked": 241,
+          "pixels": 2380
+        },
+        "T28": {
+          "hits": 0,
+          "slots": 4,
+          "marked": 0,
+          "pixels": 1460
+        },
+        "T38": {
+          "hits": 1,
+          "slots": 4,
+          "marked": 74,
+          "pixels": 1460
+        },
+        "T39": {
+          "hits": 1,
+          "slots": 4,
+          "marked": 7,
+          "pixels": 1460
+        },
+        "T44": {
+          "hits": 0,
+          "slots": 4,
+          "marked": 0,
+          "pixels": 2380
+        },
+        "T46": {
+          "hits": 1,
+          "slots": 4,
+          "marked": 199,
+          "pixels": 2380
+        }
+      },
+      "unscored": 16
+    },
+    "prior": {
+      "late": {
+        "dice": 0.5230384784945923,
+        "precision": 0.6056023376211526,
+        "recall": 0.5417513105016476
+      },
+      "delta": {
+        "centerline-course-depth-examples-head": 0.03497006100864364,
+        "centerline-course-examples-head": 0.049137618009192474,
+        "split": 0.005310861524540522,
+        "reversed": 0.0042024318273412575,
+        "early": 0.009592961780688358
+      },
+      "regions": {
+        "T01": {
+          "m": 0.04813640762428445,
+          "f": 0.0846333644979308,
+          "omission_nm": -4.632083293816588
+        },
+        "T24": {
+          "m": 0.040392498749539096,
+          "f": 0.03993047552925855,
+          "omission_nm": 41.464004008847155
+        },
+        "T28": {
+          "m": -0.0017637184356101843,
+          "f": 0.04290800906890235,
+          "omission_nm": 174.79929997582394
+        },
+        "T32": {
+          "m": 0.050398930715431,
+          "f": 0.07031184461388196,
+          "omission_nm": 99.09005267489212
+        },
+        "T40": {
+          "m": 0.03768618638957377,
+          "f": 0.007904396335988606,
+          "omission_nm": 45.956133735574895
+        }
+      }
+    },
+    "common": [
+      "T01",
+      "T24",
+      "T32"
+    ],
+    "eligible": true,
+    "archive": {
+      "archive": "22a5428fd45dfc67eff3516cda6fb7f456a8d96d3cacb328a6088b9cfcc7895f",
+      "study": "fe6bf521-70cb-46d5-8cd3-721ff23631f4",
+      "lock": "5429714d56f2c9f07d612fbc7d0f62bad0af11313492e545094bee98f4c5842a",
+      "original": "244040d17e6b9d9ec3d9bf097447193732ad03698df2049fbd4a47d2111eaedb",
+      "replay": "dd0e0712-6041-4b42-a5da-2ef5852d2d29",
+      "operators": {
+        "interplane_inputs": "50e5a00080c26a270c3f421e5e4cba77b7d399a676c8479184a26887be585e46",
+        "acquire": "ab108b28f486d3ec477b551e018a3e6e6e1a6a08b5abc6f3572587a62a3c0ae2",
+        "conditional": "1fba30c326944c8f10619587105cbabd8b9310b1b59d8aed8fc0f3729dcd4e58",
+        "sectioning": "f0af08fd11376e9364fd816b21dbb3c130761cba14cb7782345a9f633b680362",
+        "interplane_eval": "b30998180a17362c817972dec8efb0d539270cc19112f5383d31aa806a6c0968",
+        "patches": "18a6f81dfc34448059b29f07fb566612ffe867c1db937e13c5641d6e2974eff5"
+      },
+      "weights": "83f150b8716086f9d47f068473ee71acb9604bd47c1e9c7b34b2a29e0a202009"
+    },
+    "receipt": "f9d088799a0c82d2f44612d9fbf8d80346ee35bd8689102fefa28d39da75879e",
+    "plan": "655ff3c5eb987d17453bbfb8c11d4d5c867026baa75ad5fdc0811fa4deceb826",
+    "protocol": "5d4f366c7d9b8816219f2a46cc70b80bff2c957b054177ba4c4f2b2206ab83b5",
+    "method": "360a1c252375bb050066bbbc769f886c8c3c566e0a1a49b9f5d7e71545fc51bb",
+    "evidence": "e31078250011f7f1d7406bf65786ee578239acb645ac4e42463e75980fa7dea3",
+    "study": "overlap01",
+    "search": "all",
+    "seed_offset": 0
+  },
+  "completed": "2026-12-17T20:13:28.216762+00:00"
+}

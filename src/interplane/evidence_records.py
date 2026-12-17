@@ -7,6 +7,15 @@ from . import boundary, evidence_design as design, evidence_cycle
 
 
 def statement(q):
+    if q['branch']=='selection':
+        w = q['baseline']
+        return ('Rank censored TEM windows using opposing flanks',
+                'Late averaging should reach more drawn courses under the same four-slot budget.',
+                'Keep each W winner fixed. Compare late averaging with W, middle and final rankings.',
+                [f"W reached {w['hits']} of {w['slots']} slots ({w['pooled']:.2%} pooled, {w['region_mean']:.2%} with equal region weights).",
+                 'No marked windows in '+', '.join(g for g,v in w['regions'].items() if not v)+'.',
+                 f"Late averaging scored {q['prior']['late']['dice']:.2%} Dice on whole images. The hidden-window result is separate.",
+                 'Censor all target bands together. Seal every ordering before reading any new outcome.'])
     if q['branch']=='interruptions':
         prior = q['proposed']
         counts = q['counts'][q['target']]['evaluation']
@@ -151,6 +160,39 @@ def measured_interruptions(t,reg,r):
     return lines
 
 
+def measured_selection(t,reg,result):
+    from . import selector_assessment as assessment
+    s = assessment.summarize(result['predictions'],result['samples'])
+    if (result['seal']!=digest(result['predictions']) or s!=result['summary']
+            or set(reg['inputs'])!=set(result['predictions']) or s['prediction_met']!=result['prediction_met']):
+        raise ValueError('The hidden-window decision disagrees with the sealed review slots')
+    w,c = (s['scores'][a] for a in ('w','late'))
+    actual = s['effects']['late']['actual']
+    status = dict(support='Supported',unresolved='Unresolved',reject='Discard')[s['decision']]
+    relative = f"{actual['relative']:+.2%} relative" if actual['relative'] is not None else 'relative change unavailable'
+    lines = [f"Late reached {c['hits']} of {c['slots']} slots against {w['hits']} for W. "
+             f"Equal-region hit rate {w['region_mean']:.2%} → {c['region_mean']:.2%} "
+             f"({points(actual['region_mean'])}, {relative}).",
+             f"Pool ceiling {s['ceiling']} of {w['slots']} slots. {s['available']} of {s['opportunities']} scored windows contain marks. "
+             f"The other {s['unscored']} windows have no drawing.",
+             f"Strict regional gains in {actual['wins']} groups. Decision under cutoff ties · {s['decision']}."]
+    for a in reg['design']['arms']:
+        x = s['scores'][a]
+        lines.append(f"{a} · {x['hits']}/{x['slots']} · {x['pooled']:.2%} pooled · {x['region_mean']:.2%} equal regions · "
+                     f"{x['marked']:,} marked of {x['pixels']:,} pixels.")
+    rows = []
+    for f,r in sorted(s['fields'].items()):
+        v = r['arms']['late']
+        rows.append([r['group'],f,*[str(r['arms'][a]['hits']) for a in reg['design']['arms']],
+                     str(len(v['gained'])),str(len(v['lost'])),str(r['ceiling'])])
+    t.update(status=status,decision=lines[0]+' '+lines[2],
+             observations=dict(run=t['id'],source='experiments/'+t['id']+'/results.json',
+                               columns=['Region','Field','W','Middle','Final','Late','Gains','Losses','Ceiling'],
+                               rows=rows,note='Hits per four review slots. Gains and losses compare late with W. '
+                                              'The ceiling counts the most hits possible in the available pool.'))
+    return lines
+
+
 def attach(root,program,topics,by_area,append):
     if program['plan']['policy'].get('kind')!=design.KIND:
         return False
@@ -210,7 +252,8 @@ def attach(root,program,topics,by_area,append):
     if not release:
         return True
     t['outcome'] = release
-    measure = dict(boundaries=measured_boundary,references=measured_reference,interruptions=measured_interruptions)[branch]
+    measure = dict(boundaries=measured_boundary,references=measured_reference,
+                   interruptions=measured_interruptions,selection=measured_selection)[branch]
     lines = measure(t,reg,release['results'])
     cost = release['cost']
     fits = d['limits']['max_fits']

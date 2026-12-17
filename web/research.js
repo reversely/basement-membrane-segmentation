@@ -543,6 +543,11 @@ function evidenceQuestion(summary){
     row.append(metric('Training cutoffs',measurement.timing.units.matched_arm_grids),
       metric('Fits projected',forecast.fits),metric('Time with margin',(forecast.request.wall_seconds/3600).toFixed(2)+' h'),
       metric('Storage with margin',(forecast.request.bytes/1e9).toFixed(2)+' GB'));
+  }else if(result&&design?.operator==='censored-ranking'){
+    const {scores,effects,ceiling}=result.summary;
+    row.append(metric('W · marks reached',pct(scores.w.region_mean)),metric('Late · marks reached',pct(scores.late.region_mean)),
+      metric('Region change',delta(effects.late.actual.region_mean),tone(effects.late.actual.region_mean)),
+      metric('Hits / ceiling',scores.late.hits+' / '+ceiling));
   }else if(result&&design?.operator==='native-boundary'){
     const v=result.metrics[result.candidate];
     row.append(metric('Common sites',result.common+' / '+result.total),

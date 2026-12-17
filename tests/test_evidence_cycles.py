@@ -3,14 +3,16 @@ from statistics import mean
 
 import pytest
 
-from interplane import boundary, evidence_cycle, evidence_design as design, evidence_records, interruption_design
+from interplane import (boundary, evidence_cycle, evidence_design as design, evidence_records,
+                        interruption_design, selector_design)
 from nomad_harness.cycle_records import PROGRAMS, checked_result, ordered_programs
 from nomad_harness.data import GROUPS, MARKED
 from nomad_harness.trial_control import PUBLIC, digest, read, source
 
 
 PLANS = [p for p,plan in ordered_programs() if plan['policy'].get('kind')==design.KIND]
-OPERATORS = {**design.OPERATORS,interruption_design.BRANCH:interruption_design.OPERATOR}
+OPERATORS = {**design.OPERATORS,interruption_design.BRANCH:interruption_design.OPERATOR,
+             selector_design.BRANCH:selector_design.OPERATOR}
 
 
 def controller(folder):
@@ -43,6 +45,14 @@ def test_reconstruct_condition_from_published_counts(folder):
     assert all(evidence_records.statement(q))
     seed = plan['seeds'][0]
     r = read(PUBLIC/seed/'results.json')['results']
+    if branch==selector_design.BRANCH:
+        assert q['source_trial']==seed and q['outcome']==digest(r)
+        assert set(q['prior']['regions'])==set(GROUPS)
+        assert q['baseline']['slots']==4*len(MARKED)
+        assert q['baseline']['hits']==5 and min(q['baseline']['regions'].values())==0
+        assert q['archive']['lock']==read(selector_design.selector_sources.RELEASE)['lock']
+        assert min(q['prior']['delta'].values())>0
+        return
     if branch==interruption_design.BRANCH:
         assert q['outcome']==digest(r) and q['source_trial']==seed
         assert q['inventory']==plan['seeds'][1]
@@ -103,6 +113,12 @@ def test_registered_decision_and_independent_release(folder):
         lines = evidence_records.measured_reference(t,reg,r)
         assert len(t['effects'])==len(d['controls'])==len(packet['effect'])
         assert set(r['queries'])==set(MARKED)
+    elif branch==selector_design.BRANCH:
+        lines = evidence_records.measured_selection(t,reg,r)
+        assert not t['effects'] and r['seal']==digest(r['predictions'])
+        assert set(packet['fields'])==set(r['samples'])==set(MARKED)
+        assert set(packet['scores'])==set(d['arms'])
+        assert packet['scores']['w']['hits']==d['baseline']['hits']
     elif branch==interruption_design.BRANCH:
         lines = evidence_records.measured_interruptions(t,reg,r)
         assert len(t['effects'])==len(d['controls'])*len(d['grids'])

@@ -7,13 +7,21 @@ import time
 import pytest
 
 from nomad_harness import score_review
-from nomad_harness.cycle import PLANS, digest, read
+from nomad_harness.cycle import PLANS, digest, read, validate_plan
 from nomad_harness.trial_control import PUBLIC
 from nomad_harness.valency import write
 
 
 def decisions():
     return sorted(PLANS.glob('*/decisions/*.json'))
+
+
+def test_all_cycle_plans_can_enter_the_supervisor_with_their_actual_limits():
+    for path in PLANS.glob('*/plan.json'):
+        plan = read(path)
+        validate_plan(path.parent.name,plan)
+        if plan['limits'].get('additional_fits')==0:
+            assert all(v['limits']['max_fits']==0 for v in plan['policy']['experiments'].values())
 
 
 def test_reconnecting_to_the_study_preserves_a_finished_predecessor():

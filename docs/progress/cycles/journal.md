@@ -3044,3 +3044,45 @@ Middle-block mean average precision will be within 0.02 absolute units of final-
 Reject comparable ranking if the upper endpoint of a one-sided 95% specimen-bootstrap confidence interval for mean middle-minus-final average precision is below −0.02. Reject useful middle-block discrimination if the corresponding upper bound for middle-block average precision minus prevalence is at most zero. Otherwise require lower bounds above both respective margins to support the hypothesis, leaving intermediate results inconclusive. Comparable ranking alone cannot establish calibration.
 
 Existing clean images support score extraction and distribution checks only. Obtain frozen continuous-score access, independently sampled held-out lung specimens with serial faces, exhaustive blinded positive and negative adjudication within predefined evaluation regions, and specimen identifiers. Prespecify a specimen count adequate for the decision margin using independent pilot variance. Defer confirmatory testing until these requirements are met.
+
+<a id="censored-tem-ranking-screening"></a>
+
+## 2026-12-17 · 20:13 UTC | Can visible flanks rank hidden TEM windows that contain a marked course?
+
+Evidence review · [censored-tem-ranking](../threads/censored-tem-ranking.md) · [five-split-depth](../threads/five-split-depth.md) · [Source](../cycles/context-ranking/selection/screening.json)
+
+W reached 5 of 36 slots (13.89% pooled, 17.50% with equal region weights).
+
+No marked windows in T01, T28.
+
+Late averaging scored 52.30% Dice on whole images. The hidden-window result is separate.
+
+Censor all target bands together. Seal every ordering before reading any new outcome.
+
+<a id="censored-tem-ranking-assignment"></a>
+
+## 2026-12-17 · 20:13 UTC | Assess Can visible flanks rank hidden TEM windows that contain a marked course?
+
+Investigator · [censored-tem-ranking](../threads/censored-tem-ranking.md) · [five-split-depth](../threads/five-split-depth.md) · [Source](../cycles/context-ranking/selection/assignment.json)
+
+Admit the controlled exploratory comparison. The distinct question is whether reranking improves access to drawn marks under the unchanged review budget. The verified depth comparison meets eligibility. Late Dice was 0.5230, with gains of 0.0350 over middle, 0.0491 over final, 0.0053 over split, 0.0042 over reversed and 0.0096 over early. T01, T24 and T32 met the common regional criterion. W reached only 5/36 slots (13.89% pooled, 17.50% equal-region), with 521/15,660 marked pixels and no hits in T01 or T28. Replay recovered all 52 selections and censored hashes. The 144 drawn opportunities support paired comparison. Keep the 64 repeat opportunities descriptive. W remains the active control, middle and final diagnostic controls, and late versus W the sole primary.
+
+At four slots per field, late will gain more hits than it loses against W, improve the equal-region mean, improve at least three regions and retain positive means after omitting each region, even under adverse cutoff ties.
+
+T28 had no W hits, yet late lost 0.00176 Dice against middle and omission worsened by 174.8 nm. Censoring may remove the useful signal entirely. Even T32 showed 99.1 nm worse omission despite Dice gains against both heads. Late could discard existing hits while favoring easy regions. Report retained, lost and gained hits alongside each field’s retrospective opportunity ceiling.
+
+Reject if any of the four strict conditions fails even with favorable per-field ties. Support only if all pass under adverse ties. Otherwise record unresolved tie sensitivity. Missing evidence or a broken lock leaves the comparison unresolved.
+
+Whole-image Dice with visible targets cannot establish censored ranking performance. The reused drawings permit exploratory assessment of mark availability only. Empty windows cannot establish anatomical absence, and gains cannot demonstrate generalization, true boundaries or cross-modal advantage.
+
+<a id="censored-tem-ranking-registration"></a>
+
+## 2026-12-17 · 20:13 UTC | Rank censored TEM windows using opposing flanks
+
+Registration · [censored-tem-ranking](../threads/censored-tem-ranking.md) · [five-split-depth](../threads/five-split-depth.md) · [Source](../cycles/context-ranking/selection/registration.json)
+
+At four slots per field, late will gain more hits than it loses against W, improve the equal-region mean, improve at least three regions and retain positive means after omitting each region, even under adverse cutoff ties.
+
+Keep each W winner fixed. Compare late averaging with W, middle and final rankings.
+
+Reject if any of the four strict conditions fails even with favorable per-field ties. Support only if all pass under adverse ties. Otherwise record unresolved tie sensitivity. Missing evidence or a broken lock leaves the comparison unresolved.

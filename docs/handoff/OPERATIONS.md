@@ -343,6 +343,21 @@ The read-only `/api/serial-face` validates all seven receipts, the
 published evaluation, the requested native image, fold votes and mask.
 Use `trial`, `plane`, `arm` and optionally `x` and `y` together.
 
+### Context ranking
+
+For the [context comparison](../progress/cycles/context-ranking/protocol.md),
+follow `./interplane.cmd cycle --id context-ranking status`. The shared
+supervisor owns its admission, dispatch, interpretation and literature
+review. An explicit zero fit allowance is valid for frozen comparisons.
+The scoring environment and the microscopy environment use separate locks.
+The latter returns only censored pixels, W scores and candidate geometry.
+Its CPU time is charged separately from the in-process projection.
+After release, `./interplane.cmd submit trial --id censored-tem-ranking replay`
+recomputes each order from the four saved score maps, reopens the original
+drawings once the full barrier passes and verifies the paired decision.
+Use `./interplane.cmd submit test -q -s tests/test_selector_sources.py` to
+reproduce all historical review slots and check training exclusions.
+
 ### Returning after an interrupted Windows session
 
 If `psmux list-sessions` has no server and localhost is down, use

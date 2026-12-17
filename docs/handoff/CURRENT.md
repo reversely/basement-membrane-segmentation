@@ -96,6 +96,13 @@ At 20:02 UTC the supervisor automatically dispatched [the directional
 comparison](../progress/threads/five-directional-gaps.md) as the serial
 job released its slot. Separately the [context replay](../progress/maps/context-selection.md)
 recovered the 52 original review selections among 208 candidate bands.
+At 20:11 UTC all 100 paired fits had committed. Their 25 calibration
+blocks precede the 45 paired field predictions and 90 grid assessments.
+The [context investigator](../progress/cycles/context-ranking/selection/assignment.json)
+admitted a new [ranking comparison](../progress/threads/censored-tem-ranking.md)
+at 20:13 UTC. It entered the numeric queue at 20:14 with no training
+allowance. A low slot yield can result from poor ordering or an empty
+candidate pool. This study distinguishes the two.
 
 The [prospective study](../progress/maps/live-study.md) began in the
 attached workspace at 15:22 UTC with the built-in backend. The controller

@@ -277,6 +277,8 @@ def main():
             from interplane.prerequisites import run as controlled
         elif operator=='directional-gaps':
             from interplane.interruption_trial import run as controlled
+        elif operator=='censored-ranking':
+            from interplane.selector_trial import run as controlled
         elif operator in ('native-boundary','reference-recognition'):
             from interplane.evidence_trial import run as controlled
         elif operator=='serial-transfer':

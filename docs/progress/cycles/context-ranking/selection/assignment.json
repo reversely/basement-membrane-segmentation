@@ -1,0 +1,23 @@
+{
+  "response_digest": "f5d68ccd9ca8905923e758dd61b65fb8f725f2abdd82f1b42b47779794b36162",
+  "turn": "fa899f2a868c0c5be2ae8a784cd5a73375e7628bc84fb8e09876c1ca45a021c5",
+  "usage": {
+    "input_tokens": 15394,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 455,
+    "reasoning_output_tokens": 13
+  },
+  "completed": "2026-12-17T20:13:40.501824+00:00",
+  "screening": "2cfec59c02d7f43e5aca632ca617f357b6a10893feed7717fcbd0b25133a21b2",
+  "review": {
+    "action": "compare",
+    "fit": "exact",
+    "data": "available",
+    "reason": "Admit the controlled exploratory comparison. The distinct question is whether reranking improves access to drawn marks under the unchanged review budget. The verified depth comparison meets eligibility. Late Dice was 0.5230, with gains of 0.0350 over middle, 0.0491 over final, 0.0053 over split, 0.0042 over reversed and 0.0096 over early. T01, T24 and T32 met the common regional criterion. W reached only 5/36 slots (13.89% pooled, 17.50% equal-region), with 521/15,660 marked pixels and no hits in T01 or T28. Replay recovered all 52 selections and censored hashes. The 144 drawn opportunities support paired comparison. Keep the 64 repeat opportunities descriptive. W remains the active control, middle and final diagnostic controls, and late versus W the sole primary.",
+    "prediction": "At four slots per field, late will gain more hits than it loses against W, improve the equal-region mean, improve at least three regions and retain positive means after omitting each region, even under adverse cutoff ties.",
+    "counterexample": "T28 had no W hits, yet late lost 0.00176 Dice against middle and omission worsened by 174.8 nm. Censoring may remove the useful signal entirely. Even T32 showed 99.1 nm worse omission despite Dice gains against both heads. Late could discard existing hits while favoring easy regions. Report retained, lost and gained hits alongside each field’s retrospective opportunity ceiling.",
+    "falsifier": "Reject if any of the four strict conditions fails even with favorable per-field ties. Support only if all pass under adverse ties. Otherwise record unresolved tie sensitivity. Missing evidence or a broken lock leaves the comparison unresolved.",
+    "limitation": "Whole-image Dice with visible targets cannot establish censored ranking performance. The reused drawings permit exploratory assessment of mark availability only. Empty windows cannot establish anatomical absence, and gains cannot demonstrate generalization, true boundaries or cross-modal advantage."
+  }
+}

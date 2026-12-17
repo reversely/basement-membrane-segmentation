@@ -40,6 +40,16 @@ def eligible(plan,design,result,used):
     return options
 
 
+def validate_plan(name,plan):
+    """Zero training allowance is explicit for comparisons of frozen models."""
+    limits = plan['limits']
+    seeds = plan['seeds']
+    if (plan['id']!=name or not seeds or len(set(seeds))!=len(seeds)
+            or any(type(value) is not int or value<(0 if key=='additional_fits' else 1)
+                   for key,value in limits.items()) or limits['active_investigators']!=1):
+        raise ValueError('Invalid finite research plan '+name)
+
+
 class Cycle:
     def __init__(self,name):
         self.name = slug(name)
@@ -48,10 +58,7 @@ class Cycle:
         self.plan = read(self.public/'plan.json')
         self.limits = self.plan['limits']
         seeds = self.plan['seeds']
-        if (self.plan['id']!=name or not seeds or len(set(seeds))!=len(seeds) or
-                any(type(n) is not int or n<1 for n in self.limits.values())
-                or self.limits['active_investigators']!=1):
-            raise ValueError('Invalid finite research plan')
+        validate_plan(name,self.plan)
         self.file = self.local/'state.json'
         original = {t:digest(read(PUBLIC/slug(t)/'registration.json')) for t in seeds}
         self.identity = digest(dict(plan=self.plan,registrations=original))

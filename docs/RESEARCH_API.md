@@ -43,6 +43,16 @@ investigator and budgets, and `trials` with numeric stage counts. Follow
 `areas[].threads[].prior` from a repeat or fixed comparison back to its
 source. The same records generate the [controller journal](progress/cycles/journal.md).
 
+The [censored-ranking example](progress/cycles/context-ranking/protocol.md)
+uses this contract without any fit. The [screening](progress/cycles/context-ranking/selection/screening.json)
+reproduces both the whole-image gain and the sparse window yield. An
+[investigator](progress/cycles/context-ranking/selection/assignment.json)
+records a counterexample and a rejection rule. The controller binds that
+decision to the [model identities, censored sites and group partitions](progress/experiments/censored-tem-ranking/registration.json).
+Only the [evaluator](../src/interplane/selector_assessment.py) opens new
+outcomes, once every ordering is sealed. The resulting hit rate has a
+different denominator from the five-region segmentation score.
+
 ## How does the common score change?
 
 The controller screens each first draw against both controls. A positive

@@ -44,9 +44,12 @@ when evaluating the held predictions.
    has a different target. Keep drawing-guided tracking separate.
 3. The [masked study](../progress/microscopy-interplane.md) reproduced
    all 52 predictions after changing hidden pixels. Only five scored sites
-   contained marks. Test a context-only selector that increases informative
-   coverage. Preserve the same censoring, interpolation, other-region TEM
-   and source-identity controls. Freeze selection before looking at U.
+   contained marks. The [registered test](../progress/cycles/context-ranking/protocol.md)
+   changes only the order of the 16 W candidates per field. Compare the
+   four offered slots with the opportunity ceiling. Retain losses and
+   changes under adverse cutoff ties. Keep the revealed windows out of
+   future confirmatory site selection. Interpolation, other-region TEM
+   and source identity belong to the separate conditional comparison.
 4. Measure paired localization and availability on identical sites.
    Retain disputed gaps, native edge evidence, distinct output masks and the
    decisions that led to each revision. Report negative and unresolved results.

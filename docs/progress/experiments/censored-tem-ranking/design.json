@@ -1,0 +1,133 @@
+{
+  "operator": "censored-ranking",
+  "cycle": "context-ranking",
+  "branch": "selection",
+  "assignment": "8483e4b67f99cc0c577d7633345787be99bf88ca2439373c7e6b539ba0f0f5c8",
+  "screening": "2cfec59c02d7f43e5aca632ca617f357b6a10893feed7717fcbd0b25133a21b2",
+  "area": "representation",
+  "proposal": "censored-tem-ranking",
+  "primary": "late",
+  "controls": [
+    "w",
+    "middle",
+    "final"
+  ],
+  "arms": [
+    "w",
+    "middle",
+    "final",
+    "late"
+  ],
+  "limits": {
+    "max_attempts": 2,
+    "max_fits": 0,
+    "max_cpu_hours": 12,
+    "max_seconds": 14400,
+    "max_gb": 8
+  },
+  "fits": 0,
+  "settings": {
+    "view_batch": 1,
+    "report_views": 50
+  },
+  "source_trial": "five-split-depth",
+  "panel": "c48f6ad2f58b724a6262a6da0f94bdf18c2e38599f6c86e3cf0352cf9ee06dd2",
+  "outcome": "7673fe15641eb3a4642fa50713bb462ce75c0367db303a73a1bc4976cc5900cb",
+  "models": "centerline-joint-t28-0",
+  "heads": {
+    "6": "centerline-course-depth-examples-head",
+    "12": "centerline-course-examples-head"
+  },
+  "archive": {
+    "archive": "22a5428fd45dfc67eff3516cda6fb7f456a8d96d3cacb328a6088b9cfcc7895f",
+    "study": "fe6bf521-70cb-46d5-8cd3-721ff23631f4",
+    "lock": "5429714d56f2c9f07d612fbc7d0f62bad0af11313492e545094bee98f4c5842a",
+    "original": "244040d17e6b9d9ec3d9bf097447193732ad03698df2049fbd4a47d2111eaedb",
+    "replay": "dd0e0712-6041-4b42-a5da-2ef5852d2d29",
+    "operators": {
+      "interplane_inputs": "50e5a00080c26a270c3f421e5e4cba77b7d399a676c8479184a26887be585e46",
+      "acquire": "ab108b28f486d3ec477b551e018a3e6e6e1a6a08b5abc6f3572587a62a3c0ae2",
+      "conditional": "1fba30c326944c8f10619587105cbabd8b9310b1b59d8aed8fc0f3729dcd4e58",
+      "sectioning": "f0af08fd11376e9364fd816b21dbb3c130761cba14cb7782345a9f633b680362",
+      "interplane_eval": "b30998180a17362c817972dec8efb0d539270cc19112f5383d31aa806a6c0968",
+      "patches": "18a6f81dfc34448059b29f07fb566612ffe867c1db937e13c5641d6e2974eff5"
+    },
+    "weights": "83f150b8716086f9d47f068473ee71acb9604bd47c1e9c7b34b2a29e0a202009"
+  },
+  "receipt": "f9d088799a0c82d2f44612d9fbf8d80346ee35bd8689102fefa28d39da75879e",
+  "baseline": {
+    "slots": 36,
+    "hits": 5,
+    "marked": 521,
+    "pixels": 15660,
+    "pooled": 0.1388888888888889,
+    "region_mean": 0.175,
+    "regions": {
+      "T01": 0.0,
+      "T24": 0.5,
+      "T28": 0.0,
+      "T32": 0.25,
+      "T40": 0.125
+    },
+    "fields": {
+      "T05": {
+        "hits": 0,
+        "slots": 4,
+        "marked": 0,
+        "pixels": 300
+      },
+      "T11": {
+        "hits": 0,
+        "slots": 4,
+        "marked": 0,
+        "pixels": 1460
+      },
+      "T17": {
+        "hits": 0,
+        "slots": 4,
+        "marked": 0,
+        "pixels": 2380
+      },
+      "T26": {
+        "hits": 2,
+        "slots": 4,
+        "marked": 241,
+        "pixels": 2380
+      },
+      "T28": {
+        "hits": 0,
+        "slots": 4,
+        "marked": 0,
+        "pixels": 1460
+      },
+      "T38": {
+        "hits": 1,
+        "slots": 4,
+        "marked": 74,
+        "pixels": 1460
+      },
+      "T39": {
+        "hits": 1,
+        "slots": 4,
+        "marked": 7,
+        "pixels": 1460
+      },
+      "T44": {
+        "hits": 0,
+        "slots": 4,
+        "marked": 0,
+        "pixels": 2380
+      },
+      "T46": {
+        "hits": 1,
+        "slots": 4,
+        "marked": 199,
+        "pixels": 2380
+      }
+    },
+    "unscored": 16
+  },
+  "study": "overlap01",
+  "search": "all",
+  "seed_offset": 0
+}

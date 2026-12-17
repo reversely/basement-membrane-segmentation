@@ -7,6 +7,7 @@ from io import BytesIO
 import json
 from pathlib import Path
 import sys
+import time
 
 import numpy as np
 
@@ -37,14 +38,18 @@ def generate(root, request):
                 or not hidden[np.asarray(site['rows'])[conditional.U]].all()
                 or any(site['context'][i] is not None for i in conditional.U)):
             raise ValueError('The ranking inputs would identify a target row')
-    return safe,dict(sites=sites,footprint=footprint)
+    # Preserve the full W map for the same independent flank calculation as the
+    # depth readouts. contexts returns just each winning scalar.
+    scores = acquire.predict(safe,pitch[0],[request['fold']])
+    return safe,scores,dict(sites=sites,footprint=footprint)
 
 
 if __name__=='__main__':
     root = Path(sys.argv[1]).resolve(strict=True)
-    safe,record = generate(root,json.load(sys.stdin))
+    safe,scores,record = generate(root,json.load(sys.stdin))
     # The pipe has no stable seek position. Finalize the ZIP directory before
     # transferring the binary packet to the scoring environment.
     with BytesIO() as packet:
-        np.savez(packet,image=safe,record=json.dumps(record,allow_nan=False))
+        np.savez(packet,image=safe,scores=scores,record=json.dumps(record,allow_nan=False),
+                 cpu_seconds=time.process_time())
         sys.stdout.buffer.write(packet.getbuffer())

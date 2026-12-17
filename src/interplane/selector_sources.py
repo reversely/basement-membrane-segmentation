@@ -92,7 +92,7 @@ def published():
     return result
 
 
-def candidates(record):
+def candidates(record,charge=None):
     """Run the unmodified W selector using the locked microscopy dependencies."""
     request = record['request']
     process = subprocess.run(['uv','run','--locked','--project',str(MICROSCOPY),'python','-m',
@@ -100,15 +100,23 @@ def candidates(record):
                              cwd=ROOT,input=json.dumps(request).encode(),stdout=subprocess.PIPE,check=True,
                              env={k:v for k,v in os.environ.items() if k!='VIRTUAL_ENV'})
     with np.load(BytesIO(process.stdout),allow_pickle=False) as result:
+        seconds = float(result['cpu_seconds'])
+        if not np.isfinite(seconds) or seconds<0:
+            raise ValueError('Invalid microscopy CPU charge')
+        if charge is not None:
+            charge(seconds)
         raster = result['image']
+        w = result['scores']
         response = json.loads(str(result['record']))
     sites = response['sites']
     footprint = response['footprint']
     selected = record['footprint']['selected']
     if (raster.dtype!=np.uint8 or list(raster.shape)!=request['shape']
+            or w.dtype!=np.float32 or w.shape!=raster.shape or not np.isfinite(w).all()
             or sha256(raster).hexdigest()!=record['footprint']['censored']
             or dict(footprint,selected=selected)!=record['footprint']
             or len(sites)!=footprint['eligible'] or sites[:selected]!=record['sites']):
         raise ValueError('Earlier context selection did not reproduce for '+request['field'])
     raster.flags.writeable = False
-    return raster,sites
+    w.flags.writeable = False
+    return raster,sites,w

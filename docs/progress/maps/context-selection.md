@@ -1,8 +1,8 @@
 # Which four hidden windows should a reviewer see?
 
-17 December 2026 · [INTERPLANE §§3–6](../../INTERPLANE.md) · [Original study](../microscopy-interplane.md) · [Selection receipt](../microscopy-interplane.json) · [Literature and limits](../literature/context-selection/README.md)
+17 December 2026 · [INTERPLANE §§3–6](../../INTERPLANE.md) · [Original study](../microscopy-interplane.md) · [Selection receipt](../microscopy-interplane.json) · [Valency review and limits](../literature/context-selection/README.md)
 
-**Proposed comparison, awaiting registration.** Can the frozen late depth average rank the original W candidates so that more of the four windows offered per field contain a drawn course? The existing selector reached **5 of 36 slots (13.89%)** across nine drawn TEM fields. Giving each of the five tissue regions equal weight gives **17.50%**. These are the two baselines. No new inference or ranking has been performed.
+**Question before admission.** Can the frozen late depth average rank the original W candidates so that more of the four windows offered per field contain a drawn course? The existing selector reached **5 of 36 slots (13.89%)** across nine drawn TEM fields. Giving each of the five tissue regions equal weight gives **17.50%**. These are the two baselines. The [protocol](../cycles/context-ranking/protocol.md) fixes the outcome rules.
 
 ## What the archive establishes
 
