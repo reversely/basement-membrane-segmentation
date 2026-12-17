@@ -83,6 +83,29 @@ never earns a zero score. A failed implementation retains its failure reason.
 | 15:43:09 | The T01 benchmark assessment committed with zero failures. The only successor was a W+E sampling identity timing on T26 in T24. | All four procedures in four folds, followed by the six field observations and one assessment |
 | 15:44–15:52 | The controller measured operation costs before funding the comparison. Sampling and smoothing were timed separately. | Timing grants do not count as scientific improvements |
 | 15:53:00 | The controller granted the first 18 sampling calls and leased the coarse encoder check on T26. | First adaptive experiment, no ranking claim |
+| 15:58:15 | The six sampling arms finished with zero failed steps. The assessment authorized a smoothing comparison. | First complete adaptive decision in the live study |
+| 16:02–16:03 | The attached Overview and visible browser both showed T01 smoothing, training draw 5 and directional prediction. Both earlier failed trial registrations had verified successors. | Two active numerical trials, one adaptive study, zero items needing attention |
+
+## Why an earlier failed attempt can still be visible
+
+The worker ledger retains each failed attempt. The [web activity feed](http://127.0.0.1:8765/)
+and the attached Trials pane check the trial name **and** registration
+digest against the published replacement chain. The [classifier layout repair](../threads/loss-five-nonlinear-head-layout.md)
+and [grid measurement repair](../threads/foreground-five-nonlinear-head-grids.md)
+supersede the original attempts. A failure without that evidence still
+requires attention. Agent activity uses separate turn lifecycle records
+and live investigator leases. A launch command for a running study
+does not count as another study.
+
+Three attached panes retained old code that could not read the updated
+site-control result. Their two-second redraws repeatedly opened the
+full research history and every trial ledger. Refreshing the managed
+views restored the missing records. They now read only relevant inputs,
+reuse publication revisions and recheck live process identity. Over a
+40-second observation during a browser check, the Journal and Research
+panes each used about 0.7% of one CPU core. These are workstation
+observations under concurrent load. The experiment budget comes from
+isolated process receipts.
 
 The [study monitor](http://127.0.0.1:8765/monitor?run=lung01) counts
 fitting, recalibration, prediction, scoring, field measurement and assessment

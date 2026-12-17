@@ -1,6 +1,8 @@
 """Read a consistent, public view of role leases and released comparisons."""
 from collections import Counter
+from contextlib import closing
 import json
+import sqlite3
 
 from .data import GROUPS, MANIFEST, MARKED
 from .research import digest
@@ -68,6 +70,20 @@ def _active(db, row):
         parts += ['in',fold]
     return dict(value,role=role,detail=' '.join(x for x in parts if x),attempt=attempt,started=started,
                 heartbeat=heartbeat,method=method,field=field,fold=fold)
+
+
+def current(root):
+    """Lightweight terminal projection of the same lease shown by the web monitor."""
+    path = root/'ledger.sqlite'
+    if not path.is_file():
+        return None
+    with closing(sqlite3.connect(path.as_uri()+'?mode=ro',uri=True,timeout=.3)) as db:
+        db.row_factory = sqlite3.Row
+        db.execute('BEGIN')
+        if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='comparisons'").fetchone():
+            return None
+        row = db.execute("SELECT * FROM comparisons WHERE state IN ('running','assessing') ORDER BY rowid LIMIT 1").fetchone()
+        return _active(db,row) if row else None
 
 
 def _release(db, root, study):

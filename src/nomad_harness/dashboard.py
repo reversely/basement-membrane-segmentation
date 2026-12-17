@@ -20,8 +20,10 @@ from .data import GROUPS, MARKED, study_field
 from .progress import latest_event
 from .research_map import research
 from .trial_records import live as live_trials
+from .desk import Commands, show_progress
 
 PROJECT = Path(__file__).resolve().parents[2]
+COMMANDS = Commands(PROJECT/'.nomad'/'desk')
 REGIONS = {g:sorted(f for f,v in MARKED.items() if v['group']==g) for g in GROUPS}
 
 
@@ -308,7 +310,7 @@ def overlap_image(field, layer, preview=False):
 def image_overview():
     from .image_progress import fixed_preview_fields, trial_previews
 
-    record = live_trials(research())
+    record = research()
     comparison = record['comparison']
     best = record.get('best_fixed')
     fixed = {field: {key: value[key]['dice'] for key in ('parent','changed','delta')}
@@ -370,7 +372,8 @@ def overview():
         except (sqlite3.Error, ValueError, KeyError):
             continue
     text = (PROJECT/'docs/progress/research-journal.md').read_text(encoding='utf-8')
-    record = live_trials(research())
+    commands = COMMANDS.read()
+    record = live_trials(research(),commands=commands)
     trial_topics = {}
     for area in record['areas']:
         for topic in area['threads']:
@@ -385,9 +388,8 @@ def overview():
                   threads=[{k:t[k] for k in ('id','title','status','entries')} for t in a['threads']],
                   included=a['literature']['counts'].get('included',0) if a['literature'] else None,
                   proposals=len(a['literature']['proposals']) if a['literature'] else 0) for a in record['areas']]
-    from .desk import command_history
     return dict(runs=sorted(runs,key=lambda r:r['started']), journal=text, entries=record['entries'],
-                commands=command_history(PROJECT/'.nomad'/'desk'),trials=record['trials'],trial_topics=trial_topics,
+                commands=show_progress(commands,record['trials']),trials=record['trials'],trial_topics=trial_topics,
                 areas=areas, comparison=record['comparison']['estimate'],best_fixed=record.get('best_fixed'), **journey())
 
 
@@ -480,7 +482,7 @@ class Handler(BaseHTTPRequestHandler):
                 self.respond(json.dumps(overview()).encode(), 'application/json')
             elif request.path == '/api/research':
                 from .image_progress import fixed_preview_fields
-                payload = live_trials(research())
+                payload = live_trials(research(),commands=COMMANDS.read())
                 available = (PROJECT/'.nomad'/payload['comparison']['run']/'objects').is_dir()
                 fields = fixed_preview_fields(PROJECT,payload.get('best_fixed'))
                 self.respond(json.dumps(dict(payload,images=available,best_fixed_images=fields),allow_nan=False).encode(),

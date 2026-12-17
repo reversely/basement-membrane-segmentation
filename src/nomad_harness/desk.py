@@ -9,6 +9,7 @@ import shutil
 import sqlite3
 import subprocess
 import sys
+import threading
 import time
 from urllib.request import urlopen
 import uuid
@@ -41,10 +42,12 @@ def _timings(db, root, identity):
             time.sleep(0.025)
 
 
-def trial_status(root=STATE.parent/'trials', *, timings=True):
+def trial_status(root=STATE.parent/'trials', *, timings=True, only=None):
     """Only disclose coverage and timing while a comparison is still in progress."""
     records = []
     for path in sorted(root.glob('*/ledger.sqlite')):
+        if only is not None and path.parent.name not in only:
+            continue
         try:
             db = sqlite3.connect(path.as_uri()+'?mode=ro',uri=True,timeout=.3)
             try:
@@ -69,10 +72,20 @@ def trial_status(root=STATE.parent/'trials', *, timings=True):
     return sorted(records,key=lambda r:r['started'])
 
 
+def show_progress(records,trials):
+    by_name = {t['id']:t for t in trials}
+    for row in records:
+        name = row.get('trial_id')
+        if row['status']=='running' and name in by_name and by_name[name]['stages']:
+            phase = by_name[name]['stages'][-1]
+            row['label'] = f"{name} · {phase['phase']} {phase['done']}/{phase['total']}"
+            row['progress'] = phase
+    return records
+
+
 def command_history(state=STATE, *, progress=True):
     """Expose command names, scope and status while keeping raw arguments and stdout local."""
     records = []
-    trials = {t['id']:t for t in trial_status(state.parent/'trials',timings=False)} if progress else {}
     for source in (state/'commands').glob('*/request.json'):
         request = json.loads(source.read_text(encoding='utf-8'))
         args = request['arguments']
@@ -106,14 +119,51 @@ def command_history(state=STATE, *, progress=True):
         if args[0] in ('start','resume') and '--id' in args and args.index('--id')+1<len(args):
             row['study_id'] = args[args.index('--id')+1]
         if args[0]=='trial' and '--id' in args and args.index('--id')+1<len(args):
-            name = args[args.index('--id')+1]
-            row['trial_id'] = name
-            if status=='running' and name in trials and trials[name]['stages']:
-                phase = trials[name]['stages'][-1]
-                row['label'] = f"{name} · {phase['phase']} {phase['done']}/{phase['total']}"
-                row['progress'] = phase
+            row['trial_id'] = args[args.index('--id')+1]
         records.append(row)
+    if progress:
+        active = {r['trial_id'] for r in records if r.get('trial_id') and r['status']=='running'}
+        if active:
+            show_progress(records,trial_status(state.parent/'trials',timings=False,only=active))
     return sorted(records,key=lambda row: row['started'])
+
+
+class Commands:
+    """Share read-only command history between display requests. Admission uses a fresh scan."""
+    def __init__(self, state=STATE):
+        self.state = state
+        self.lock = threading.Lock()
+        self.version = None
+        self.workers = []
+        self.jobs = []
+
+    def read(self):
+        with self.lock:
+            root = self.state/'commands'
+            # Lifecycle files are atomically published in their command directory.
+            version = ()
+            if root.is_dir():
+                with os.scandir(root) as entries:
+                    version = tuple(sorted((e.name,e.stat().st_mtime_ns) for e in entries
+                                           if e.is_dir(follow_symlinks=False)))
+            if self.version != version or any(not p.is_running() for p in self.workers):
+                jobs = command_history(self.state,progress=False)
+                workers = []
+                for job in jobs:
+                    if job['status']=='starting':
+                        version = None
+                    elif job['status']=='running':
+                        row = json.loads((root/job['id']/'running.json').read_text(encoding='utf-8'))
+                        try:
+                            process = psutil.Process(row['pid'])
+                            if process.create_time()==row['created']:
+                                workers.append(process)
+                            else:
+                                version = None
+                        except psutil.NoSuchProcess:
+                            version = None
+                self.version, self.jobs, self.workers = version, jobs, workers
+            return [dict(j) for j in self.jobs]
 
 
 def executable():

@@ -3,6 +3,7 @@ from collections import Counter
 from functools import lru_cache
 from graphlib import TopologicalSorter
 import json
+import os
 import re
 from urllib.parse import quote, urlparse
 
@@ -616,15 +617,28 @@ def append_investigator_proposals(areas,topics,cycles,index):
             include(s['area'],entry)
 
 
+def _files(folder, suffixes, recursive=True):
+    """Collect revision metadata from directory entries without reading the publications."""
+    with os.scandir(folder) as entries:
+        for entry in entries:
+            if entry.is_dir(follow_symlinks=False):
+                if recursive:
+                    yield from _files(entry.path,suffixes)
+            elif entry.name.endswith(suffixes):
+                info = entry.stat()
+                yield entry.path,info.st_mtime_ns,info.st_size
+
+
+def publication_version():
+    files = list(_files(DOCS,('research-areas.json','research-journal.md'),False))
+    for folder in (DOCS/'literature',DOCS/'experiments',DOCS/'cycles',REPORTS):
+        if folder.is_dir():
+            files.extend(_files(folder,('.json','.md') if folder.name=='cycles' else ('.json','protocol.md')))
+    return tuple(sorted(files))
+
+
 def research():
-    paths = [DOCS/'research-areas.json', DOCS/'research-journal.md']
-    paths.extend(sorted((DOCS/'literature').glob('**/*.json')))
-    paths.extend(sorted((DOCS/'literature').glob('**/protocol.md')))
-    paths.extend(sorted((DOCS/'experiments').glob('*/*.json')))
-    paths.extend(sorted((DOCS/'experiments').glob('*/protocol.md')))
-    paths.extend(sorted((DOCS/'cycles').glob('**/*.json')))
-    paths.extend(sorted(REPORTS.glob('*/*.json')))
-    return _research(tuple((str(p), p.stat().st_mtime_ns) for p in paths))
+    return _research(publication_version())
 
 
 @lru_cache(maxsize=1)

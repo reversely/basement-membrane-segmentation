@@ -1,18 +1,21 @@
 """Live terminal views for the research workspace. Read from the same records as the UI."""
 from datetime import datetime
+from functools import lru_cache
 import json
 import os
 import re
 import shutil
+import sqlite3
 import sys
 import textwrap
 import time
 from urllib.request import urlopen
 
+from . import adaptive_progress, trial_records
 from .data import ROOT
 from .dashboard import operations
-from .desk import command_history, trial_status
-from .research_map import research
+from .desk import Commands, show_progress, trial_status
+from .research_map import research, publication_version
 from .cycle_records import local_status
 
 PROGRESS = ROOT / 'docs' / 'progress'
@@ -35,8 +38,13 @@ def safe(text):
     return re.sub(r'[\x00-\x1f\x7f-\x9f]', ' ', str(text)).strip()
 
 
-def collect():
-    catalog = research()
+@lru_cache(maxsize=1)
+def _published(version):
+    """Remember invalid records too. Otherwise each display tick repeats the same failed full build."""
+    try:
+        catalog = research()
+    except (ValueError, KeyError, TypeError) as exc:
+        return dict(issue=safe(exc))
     areas = []
     for area in catalog['areas']:
         lit = area.get('literature')
@@ -47,22 +55,62 @@ def collect():
                           selected=lit['counts'].get('included',0),proposals=len(lit['proposals']),
                           rounds=lit['rounds'],completed=lit['completed'],ideas=lit['registered']+lit['proposals'],
                           conclusion=lit['conclusion']))
-    running = []
-    for db in STATE.glob('*/ledger.sqlite'):
-        running.extend((db.parent.name, op) for op in operations(db.parent) if op['status'] == 'running')
-    entries = [dict(date=e['date'].split(' · ')[-1],title=e['title'],text=e['blocks'][0],stage=e['stage'])
+    entries = [dict(date=e['date'],title=e['title'],text=e['blocks'][0],stage=e['stage'])
                for e in catalog['entries']]
     results = REPORTS/catalog['studies']['overlap']/'comparison.json'
-    jobs = command_history()
-    trials = trial_status()
-    live = {j.get('trial_id') for j in jobs if j['status'] in ('starting','running')}
-    for t in trials:
-        if t['status']=='running' and t['id'] not in live:
-            t['status']='interrupted'
-    return dict(areas=areas, entries=entries, running=running, jobs=jobs,review=catalog['review'],trials=trials,
-                threads=sum(len(a['threads']) for a in catalog['areas']),
-                cycles=local_status(catalog['cycles']), best_fixed=catalog['best_fixed'],
+    return dict(areas=areas, entries=entries, review=catalog['review'],replacements=trial_records.replacements(catalog),
+                threads=sum(len(a['threads']) for a in catalog['areas']), best_fixed=catalog['best_fixed'],
                 scope=catalog['studies']['overlap'], comparison=load(results)['results'] if results.exists() else None)
+
+
+def collect(view, commands):
+    """Poll only the live sources shown by this pane. Never join a job view to a literature rebuild."""
+    data = {}
+    if view in ('Overview', 'Research', 'Journal'):
+        report = _published(publication_version())
+        if 'issue' in report:
+            data.update(report)
+        elif view == 'Journal':
+            data['entries'] = report['entries']
+        elif view == 'Research':
+            data.update(areas=report['areas'], review=report['review'])
+        else:
+            data.update(report)
+    if view == 'Overview':
+        data['running'] = [(db.parent.name, op) for db in STATE.glob('*/ledger.sqlite')
+                           for op in operations(db.parent) if op['status'] == 'running']
+    if view in ('Overview', 'Jobs', 'Trials'):
+        jobs = commands.read()
+        live = {j['trial_id']:j for j in jobs if 'trial_id' in j and j['status'] in ('starting','running')}
+        if view == 'Trials':
+            trials = trial_status()
+            successors = {}
+            if any(t['status']=='blocked' for t in trials):
+                report = _published(publication_version())
+                successors = report.get('replacements',{})
+                if 'issue' in report:
+                    data['issue'] = report['issue']
+            trial_records.classify(trials,live,successors)
+            plans = []
+            for path in sorted((PROGRESS/'cycles').glob('*/plan.json')):
+                plan = load(path)
+                if plan['id'] != path.parent.name:
+                    raise ValueError('Mismatched research cycle')
+                plans.append(dict(id=plan['id'], plan=plan))
+            data.update(trials=trials, cycles=local_status(plans))
+        else:
+            if live:
+                show_progress(jobs,trial_status(timings=False,only=live))
+            if view=='Overview':
+                for job in jobs:
+                    study = job.get('study_id')
+                    if job['status']=='running' and study and re.fullmatch('[A-Za-z0-9_-]+',study):
+                        task = adaptive_progress.current(STATE/study)
+                        if task:
+                            job.update(progress=task,label=f"{study} · {task['search']} · {task['stage']}",
+                                       detail=task['detail'])
+            data['jobs'] = jobs
+    return data
 
 
 def screen(view, data, width, height, port, online):
@@ -88,34 +136,40 @@ def screen(view, data, width, height, port, online):
         row()
         row(text.upper(), MINT, True, right=right)
 
-    areas, entries = data['areas'], data['entries']
-    jobs = data['jobs']
+    areas, entries = data.get('areas', ()), data.get('entries', ())
+    jobs = data.get('jobs', ())
     active = [j for j in jobs if j['status'] in ('starting','running')]
     row('NOMAD     /     LUNG TEM     /     '+view.upper(), MINT, True, HEADER,
         datetime.now().astimezone().strftime('%a %d %b  ·  %H:%M %Z'))
     url = f'http://127.0.0.1:{port}'
     row('Basement membrane segmentation and quantification', INK, True, HEADER,
         url if online else 'Monitor reconnecting')
+    if 'issue' in data:
+        label('Research update unavailable')
+        paragraph(data['issue'])
+        paragraph(r'Checking for new records. After a code update, reload with .\nomad.cmd desk --refresh '+view)
     if view == 'Overview':
         running = data['running']
-        label('In progress' if running or active else 'Current state', f"{data['threads']} threads   /   {len(entries)} entries")
-        if running:
-            for name, task in running[:2]:
-                row(name+'    '+task['title'], SKY, True, right=f"{task['done']} / {task['total']}")
-                row(task['detail'], MUTED)
-        elif active:
-            for job in active[:2]:
-                row(job['label'],SKY,True,right=job['status'])
-                if 'progress' in job:
-                    p = job['progress']
-                    size = min(52,body//2)
-                    filled = p['done']*size//p['total']
-                    row('━'*filled+'·'*(size-filled),MINT,right='Ctrl+B  w    /    Trials')
-        elif entries:
+        counts = f"{data['threads']} threads   /   {len(entries)} entries" if 'threads' in data else ''
+        label('In progress' if running or active else 'Current state', counts)
+        for name, task in running:
+            row(name+'    '+task['title'], SKY, True, right=f"{task['done']} / {task['total']}")
+            row(task['detail'], MUTED)
+        for job in sorted(active,key=lambda j:'progress' not in j):
+            row(job['label'],SKY,True,right=job['status'])
+            if 'progress' in job:
+                p = job['progress']
+                size = min(36,body//3)
+                filled = p['done']*size//p['total']
+                text = '━'*filled+'·'*(size-filled)
+                if 'study_id' in job:
+                    text += f"   {p['done']} / {p['total']}"
+                row(text,MINT,right=job.get('detail','Ctrl+B  w    /    Trials'))
+        if not active and not running and entries:
             row('No active jobs', INK, True, right='See Research for decisions and open questions')
             if jobs:
                 row('Last command    '+jobs[-1]['label'], MUTED, right=jobs[-1]['status'])
-        if data['comparison']:
+        if data.get('comparison'):
             best = data.get('best_fixed')
             result = best or data['comparison']
             totals = dict(parent=best['reference'],changed=best['candidate']) if best else result['means']
@@ -133,12 +187,15 @@ def screen(view, data, width, height, port, online):
                     INK if key != 'dice' else MINT, key == 'dice')
             if body >= 65:
                 row('  ·  '.join(f"{g} {r['delta']['dice']*100:+.2f}" for g, r in result['regions'].items()), MUTED)
-        label('Research areas', 'Valency   /   records by area')
+        if areas:
+            label('Research areas', 'Valency   /   records by area')
         for a in areas:
             row(a['title'], SKY, right=f"{a['screened']}/{a['papers']} screened    {a['proposals']} proposed")
-        if height-len(lines) >= 5:
+        if entries and height-len(lines) >= 5:
             label('Latest journal entry', entries[-1]['date'])
             paragraph(entries[-1]['text'])
+    elif 'issue' in data:
+        pass
     elif view == 'Research':
         total = data['review']
         row(f"{total['queries']} searches    {total['hits']} hits    {total['distinct']} distinct sources    "
@@ -164,21 +221,17 @@ def screen(view, data, width, height, port, online):
             note = f"  ·  {lost} incomplete timing" if lost else ''
             return f"{t['cpu_seconds']/60:.1f} CPU min"+note
         label('Controlled comparisons',f"{len(trials)} registered ledgers")
-        for cycle in data.get('cycles',[]):
+        cycles = sorted(data.get('cycles',[]),key=lambda c:c['status']!='running')
+        for cycle in cycles:
             budget,used,who = cycle['limits'],cycle['used'],cycle['investigator']
             row(cycle['id']+'    '+cycle['status'],INK,True,
                 right=f"{used['turns']}/{budget['turns']} turns  ·  {used['output_tokens']:,} generated tokens")
             event = cycle['last_event']
-            row('Investigator    '+(who['task'] if who else event['event']),SKY,
-                right=f"{len(cycle.get('five',{}).get('assignments',{}))} five-region assignments")
-            for name,allocation in cycle.get('allocations',{}).items():
-                current,limit = allocation['used'],allocation['limits']
-                suffix = (f"  ·  {current['searches']}/{limit['searches']} searches" if 'searches' in limit
-                          else f"  ·  {current['output_tokens']:,} generated tokens")
-                row(name.capitalize()+'    '+str(len(allocation['entries']))+' investigations',
-                    AMBER if allocation['errors'] else MUTED,
-                    right=f"{current['turns']}/{limit['turns']} turns"+suffix)
-        unfinished = sorted([t for t in trials if t['status']!='complete'],
+            row('Investigator    '+who['task'] if who else 'Latest    '+event['event'],SKY,
+                right=f"{len(cycle['five']['assignments'])} five-region assignments" if cycle.get('five',{}).get('assignments')
+                else f"{used['searches']}/{budget['searches']} searches")
+        superseded = [t for t in trials if t['status']=='superseded']
+        unfinished = sorted([t for t in trials if t['status'] not in ('complete','superseded')],
                             key=lambda t:(t['status']!='running',-t['started']))
         for trial in unfinished:
             state = trial['status']
@@ -195,7 +248,15 @@ def screen(view, data, width, height, port, online):
                 row('  Working on '+c['fold']+'   /   '+c['method'],INK,True,
                     right=f"{time.time()-c['since']:.0f} s this job")
         completed = [t for t in trials if t['status']=='complete']
-        label('Released results',url+'/research')
+        for cycle in cycles:
+            for name,allocation in cycle.get('allocations',{}).items():
+                current,limit = allocation['used'],allocation['limits']
+                suffix = (f"  ·  {current['searches']}/{limit['searches']} searches" if 'searches' in limit
+                          else f"  ·  {current['output_tokens']:,} generated tokens")
+                row(name.capitalize()+'    '+str(len(allocation['entries']))+' investigations',
+                    AMBER if allocation['errors'] else MUTED,
+                    right=f"{current['turns']}/{limit['turns']} turns"+suffix)
+        label('Released results',f'{len(superseded)} superseded attempts    ·    '+url+'/research')
         for t in sorted(completed,key=lambda x:-x['updated'])[:max(0,height-len(lines)-1)]:
             row(t['id'].replace('-',' ').title(),MUTED,right=cost(t))
     elif view == 'Jobs':
@@ -219,7 +280,7 @@ def screen(view, data, width, height, port, online):
                 for line in text.splitlines()[-max(1,height-len(lines)-2):]:
                     row(line, MUTED)
     elif view == 'Journal':
-        label('Recent entries    /    Toronto time', url+'/journal')
+        label('Recent entries', url+'/journal')
         count = max(1, (height-6)//4)
         for entry in entries[-count:]:
             row()
@@ -246,6 +307,7 @@ def show(view, port):
             kernel.SetConsoleMode(handle, mode.value | 4)
     sys.stdout.reconfigure(encoding='utf-8', newline='\n')
     previous, last, online = '', 0., False
+    commands = Commands()
     print('\033[?25l\033[2J', end='')
     try:
         while True:
@@ -258,8 +320,8 @@ def show(view, port):
                     online = False
                 last = time.monotonic()
             try:
-                frame = screen(view, collect(), cols, rows, port, online)
-            except (OSError, ValueError, KeyError, TypeError) as exc:
+                frame = screen(view, collect(view, commands), cols, rows, port, online)
+            except (OSError, ValueError, KeyError, TypeError, sqlite3.Error) as exc:
                 frame = '\033[H\033[2JResearch record unavailable. ' + safe(exc)
             if frame != previous:
                 print(frame, end='', flush=True)

@@ -1,5 +1,4 @@
 """Published comparison decisions and a separate read-only view of local progress."""
-from copy import deepcopy
 import json
 
 from .valency import AREAS, digest, slug
@@ -103,13 +102,32 @@ def training(topic,design,result):
                        if result['mask_gain'] or result['mechanism_gain'] or benefit>0 else 'Discard')
 
 
-def live(record):
+def replacements(record):
+    """Only a verified successor to this exact registration can retire an earlier failure."""
+    return {(t['trial'],t['registration']['identity']):t['superseded_by']
+            for a in record['areas'] for t in a['threads'] if t.get('superseded_by') and 'outcome' not in t}
+
+
+def classify(trials,running,successors):
+    for task in trials:
+        successor = successors.get((task['id'],task['registration']))
+        if task['status']=='blocked' and successor:
+            task.update(ledger_status='blocked',status='superseded',superseded_by=successor)
+        elif task['status']=='running' and task['id'] not in running:
+            task.update(ledger_status='running',status='interrupted')
+
+
+def live(record, *, commands=None):
     """Show live stage counts without writing workstation state into the published map."""
     from .desk import command_history,trial_status
     trials = trial_status()
-    running = {r['trial_id'] for r in command_history(progress=False)
+    if commands is None:
+        commands = command_history(progress=False)
+    running = {r['trial_id'] for r in commands
                if 'trial_id' in r and r['status'] in ('starting','running')}
-    output = deepcopy(record)
+    classify(trials,running,replacements(record))
+    # Overlay only live fields. Published papers and numeric receipts stay read-only.
+    output = dict(record,areas=[dict(a,threads=[dict(t) for t in a['threads']]) for a in record['areas']])
     output['trials'] = trials
     from .cycle_records import local_status
     output['cycle_status'] = local_status(output['cycles'])
@@ -120,12 +138,8 @@ def live(record):
             if not task or 'outcome' in topic or task['registration']!=topic['registration']['identity']:
                 continue
             state = task['status']
-            if state=='blocked' and topic.get('superseded_by'):
-                task.update(ledger_status=state,status='superseded',superseded_by=topic['superseded_by'])
+            if state=='superseded':
                 continue
-            if state=='running' and task['id'] not in running:
-                state='interrupted'
-                task.update(ledger_status='running',status=state)
             topic['status'] = state.capitalize()
             if task['stages']:
                 last = task['stages'][-1]
