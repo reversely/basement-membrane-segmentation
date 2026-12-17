@@ -269,7 +269,9 @@ def main():
         from .trial_control import PUBLIC,read,slug
         design = read(PUBLIC/slug(args.id)/'design.json')
         operator = design['operator']
-        if operator=='matrix':
+        if operator=='serial-transfer':
+            from interplane.serial_trial import run as controlled
+        elif operator=='matrix':
             from .matrix_policy import verify
             if args.action!='register':
                 verify(args.id)

@@ -226,7 +226,8 @@ def attach(areas,topics):
         fusion_records.attach(root,program,topics,by_area,append)
         spatial_records.attach(root,program,topics,by_area,append)
         from . import directional_records, frontier_records, replication_records
-        owners = (replication_records,directional_records,frontier_records)
+        from interplane import serial_records
+        owners = (replication_records,directional_records,frontier_records,serial_records)
         if any(m.attach(root,program,topics,by_area,append) for m in owners):
             continue
         for name in list(plan['seeds'])+[k for k,_ in records]:
@@ -256,7 +257,7 @@ def local_status(programs):
         state = read(path)
         active = state.get('agent')
         row = {k:state[k] for k in ('id','status','started','used','dispatches','successors','errors','five','matrix',
-                                  'transfer','publication_error','readouts')
+                                  'transfer','publication_error','readouts','recognition')
                if k in state}
         row['limits'] = p['plan']['limits']
         row['allocations'] = {name:{k:state[name][k] for k in ('limits','used','entries','errors')}

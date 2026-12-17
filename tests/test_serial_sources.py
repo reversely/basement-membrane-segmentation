@@ -10,6 +10,7 @@ import numpy as np
 import pytest
 
 from interplane import serial_sources as sources
+from interplane import serial_evaluation as evaluation
 from interplane.paths import locations
 
 
@@ -77,3 +78,13 @@ def test_post_lock_evaluation_reproduces_the_released_prior(acquisition):
     assert 2*intersection/(painted+predicted) == expected['dice']
     assert intersection/predicted == expected['precision']
     assert intersection/painted == expected['recall']
+    verified = evaluation.scores(drawing,prior)
+    assert verified['tp']==intersection and verified['fp']==predicted-intersection
+    assert verified['fn']==painted-intersection
+    assert all(verified[k]==expected[k] for k in ('dice','precision','recall'))
+
+
+def test_no_unsealed_evaluation(acquisition):
+    root, _, records = acquisition
+    with pytest.raises(ValueError, match='before revealing'):
+        evaluation.evaluate(root,records,{'held':records['held']['name']},{},{})

@@ -391,7 +391,11 @@ function trialProgress(summary){
     track.setAttribute('aria-label',title);
     row.append(el('strong',title),el('span',step.done+' / '+step.total));
     live.append(row,track);
-    if(info.current)live.append(el('small',[info.current.fold+' held out',info.current.method].join(' · ')));
+    if(info.current){
+      const location=thread.registration?.design?.operator==='serial-transfer'
+        ? 'Serial face '+info.current.fold : info.current.fold+' held out';
+      live.append(el('small',[location,info.current.method].join(' · ')));
+    }
     if(step.blocked)live.append(el('small',step.blocked+' jobs require attention.'));
   }
   render(data.trials||[]);

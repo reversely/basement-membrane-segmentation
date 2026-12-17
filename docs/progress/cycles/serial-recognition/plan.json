@@ -1,0 +1,58 @@
+{
+  "id": "serial-recognition",
+  "purpose": "Can a middle encoder readout that improved five-region TEM localization identify marked basal lamina in serial block-face images without using a serial drawing?",
+  "seeds": [
+    "centerline-joint-t28-0"
+  ],
+  "policy": {
+    "kind": "serial-transfer",
+    "predecessor": "model-investigations",
+    "scope": "single-serial-face",
+    "experiments": {
+      "recognition": {
+        "trial": "serial-frozen-depth",
+        "area": "representation",
+        "primary": "block-6-overlap",
+        "title": "Do the TEM localization gains transfer to the marked serial face?"
+      }
+    },
+    "heads": {
+      "6": "centerline-course-depth-examples-head",
+      "12": "centerline-course-examples-head"
+    },
+    "baseline_batch": "f92c6294-c852-4e3d-9cee-ee2cf1802e95",
+    "blocks": [
+      6,
+      12
+    ],
+    "grids": [
+      "original",
+      "overlap"
+    ],
+    "view_batch": 1,
+    "report_views": 50,
+    "trial_limits": {
+      "max_attempts": 2,
+      "max_fits": 0,
+      "max_seconds": 21600,
+      "max_cpu_hours": 22,
+      "max_gb": 40
+    }
+  },
+  "limits": {
+    "active_investigators": 1,
+    "active_trials": 3,
+    "turns": 6,
+    "attempts_per_review": 2,
+    "max_output_tokens": 3500,
+    "max_input_tokens": 24000,
+    "max_response_chars": 14500,
+    "turn_seconds": 240,
+    "output_tokens": 21000,
+    "input_tokens": 144000,
+    "max_seconds": 43200,
+    "searches": 2,
+    "hits_per_search": 6,
+    "dispatch_attempts": 2
+  }
+}

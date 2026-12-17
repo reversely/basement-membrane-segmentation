@@ -177,7 +177,8 @@ def completed_parent(cycle):
 def advance(cycle,*,resume=False):
     """One workspace lock and investigator slot across independently funded questions."""
     from . import directional_cycle, frontier_cycle, replication_cycle
-    owners = {m.design.KIND:m for m in (replication_cycle,directional_cycle,frontier_cycle)}
+    from interplane import serial_cycle
+    owners = {m.design.KIND:m for m in (replication_cycle,directional_cycle,frontier_cycle,serial_cycle)}
     own = owners.get(cycle.plan['policy'].get('kind'))
     if own:
         while own.step(cycle):
