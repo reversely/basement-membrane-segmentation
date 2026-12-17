@@ -14,6 +14,7 @@ The [private selection and confirmation map](finalist.md) covers the
 separate question of which procedure to carry into a sealed region.
 It traces the two training draws, paired evidence, ties, replay and
 fallback decisions.
+The [timing study](study-timing.md) records real operation costs.
 The [private dispatch map](study-policy.md) explains whole-comparison
 reservations. Follow an [isolated fit and prediction](study-roles.md),
 [worker recovery](study-execution.md) and [matched assessment](study-assessment.md)

@@ -38,9 +38,15 @@ def profile_config(args):
 
 
 def readiness(config):
-    issues = preflight(config["profile"], Path(config["data_root"]) if config.get("data_root") else None,
-                       Path(config["encoder_checkpoint"]) if config.get("encoder_checkpoint") else None,
-                       config.get("encoder_sha256"))
+    from . import study_meter
+    issues, projection = [], None
+    try:
+        config.update(study_meter.prepare(config))
+        projection = study_meter.project(config)
+        if projection['shortfall']:
+            issues.append("Protected resource shortfall " + json.dumps(projection['shortfall'],sort_keys=True))
+    except (OSError,RuntimeError,ValueError) as exc:
+        issues.append(str(exc))
     backend = config.get("agent_backend")
     if config["profile"] == "study" or backend == "codex":
         try:
@@ -54,11 +60,11 @@ def readiness(config):
         issues.append(f"Unknown agent backend {backend!r}. Choose builtin or codex.")
     if config["profile"] == "study":
         issues.append("Full adaptive study isolation and policy are incomplete. The fixed real-data benchmark supports L, W, E and W+E; see ./nomad benchmark --help.")
-    if config["max_successful_fits"] < 100:
-        issues.append("Set max_successful_fits to at least 100 for 80 inner and 20 fixed outer benchmark fits.")
+    if config["max_successful_fits"] < 145:
+        issues.append("Reserve 80 inner, 40 confirmation, 20 fixed outer and 5 locked fits.")
     if config["max_concurrency"] != 1:
         issues.append("This controller supports max_concurrency=1; set it to 1.")
-    return issues
+    return issues, projection
 
 
 def show_status(study_id, as_json=False):
@@ -131,7 +137,7 @@ def main():
     brief.add_argument("--observation")
     brief.add_argument("--max-searches",type=int,required=True)
     brief.add_argument("--max-hits",type=int,required=True)
-    for name in ("start", "preflight", "plan"):
+    for name in ("start", "preflight", "plan", "measure"):
         p = sub.add_parser(name)
         p.add_argument("--profile", choices=("study",), required=True)
         p.add_argument("--data-root")
@@ -414,9 +420,12 @@ def main():
         return subprocess.call(command)
     if args.command == "_supervise":
         return run(args.id, json.loads((root_for(args.id) / "config.json").read_text()))
+    if args.command == "measure":
+        from .study_meter import measure
+        return measure(profile_config(args))
     if args.command in ("start", "preflight", "plan"):
         config = profile_config(args)
-        problems = readiness(config)
+        problems, projection = readiness(config)
         if args.command == "plan":
             print(json.dumps({"profile": args.profile, "inner_benchmark_fits": 80,
                               "outer_benchmark_fits": 20, "adaptive_cap": 120,
@@ -424,7 +433,7 @@ def main():
                               "successful_fit_ceiling": config["max_successful_fits"],
                               "outer_release_barrier": "five immutable decisions",
                               "limits": {k: config[k] for k in config if k.startswith("max_")},
-                              "prerequisites": problems}, indent=2))
+                              "projection": projection, "prerequisites": problems}, indent=2))
             return 0 if not problems else 2
         if args.command == "preflight":
             print("Preflight passed" if not problems else "Preflight blocked:\n- " + "\n- ".join(problems))

@@ -277,6 +277,24 @@ Each plan retains its own start time, resource limits and attempt counts.
 An explicit pause on the second plan stays in force. Once the first plan
 finishes, the same controller follows the remaining draws to assessment.
 
+## Measure the protected study roles
+
+Use the extracted NOMAD root and pinned encoder from this workspace.
+
+```powershell
+.\nomad.cmd submit measure --profile study --data-root .nomad/inputs/nomad
+.\nomad.cmd plan --profile study --data-root .nomad/inputs/nomad
+```
+
+The first command fits four benchmarks in an independent timing scope,
+measures repeat-view and review work, and stores a receipt in
+`.nomad/measurements/<identity>/timing.json`. A second invocation on a
+completed identical build verifies its existing evidence. The plan command
+lists 100 fixed jobs, 45 protected conditional fits, the per-search
+allocation and any unresolved prerequisites without fitting. See the
+[resource projection](../progress/maps/study-timing.md) before interpreting
+the estimated costs.
+
 ## Observe existing measurements
 
 The [moving seam protocol](../progress/experiments/moving-seam/protocol.md)

@@ -83,7 +83,10 @@ method.
 The [scheduling replay](../progress/maps/study-policy.md) reserved all
 eight brightness fits together. It withheld the complete comparison
 when the private allowance fell one fit short. The replay used measured
-development costs. The launch forecast must still cover each phase.
+development costs. The first [resource measurement](../progress/maps/study-timing.md)
+timed all 17 roles for a real T24 pair with T28 excluded. The 145-fit
+reserve projected 21.39 elapsed hours, 51.04 CPU hours and 53.06 GB on
+that build. An updated runtime requires a matching local timing receipt.
 
 **[Five-region score table](../progress/five-region.md)** · The best
 [four-way combination](../progress/threads/five-joint-t28-0.md) reached
