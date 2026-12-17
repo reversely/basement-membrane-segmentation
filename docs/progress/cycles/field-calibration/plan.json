@@ -1,0 +1,62 @@
+{
+  "id": "field-calibration",
+  "purpose": "Can a cutoff travel between acquisitions after centering each score field?",
+  "seeds": [
+    "five-split-depth",
+    "spatial-head-cost",
+    "five-spatial-head"
+  ],
+  "policy": {
+    "kind": "paired-evidence",
+    "predecessor": "model-investigations",
+    "experiments": {
+      "centering": {
+        "trial": "five-field-centering",
+        "operator": "field-centering",
+        "title": "Can a cutoff travel between acquisitions after centering each score field?",
+        "area": "robustness",
+        "evidence": "field-calibration.md",
+        "projections": "spatial-readout",
+        "primary": "centered",
+        "controls": [
+          "late",
+          "opposite",
+          "midrank"
+        ],
+        "settings": {
+          "statistic": "median",
+          "areas": [
+            0.01,
+            0.02,
+            0.04
+          ],
+          "policy": "training-dice"
+        },
+        "limits": {
+          "max_attempts": 2,
+          "max_fits": 0,
+          "max_cpu_hours": 3,
+          "max_seconds": 7200,
+          "max_gb": 4
+        }
+      }
+    }
+  },
+  "limits": {
+    "active_investigators": 1,
+    "active_trials": 3,
+    "turns": 6,
+    "attempts_per_review": 2,
+    "max_output_tokens": 3500,
+    "max_input_tokens": 24000,
+    "max_response_chars": 14500,
+    "turn_seconds": 240,
+    "output_tokens": 21000,
+    "input_tokens": 144000,
+    "max_seconds": 86400,
+    "searches": 2,
+    "hits_per_search": 6,
+    "dispatch_attempts": 2,
+    "additional_fits": 0
+  }
+}

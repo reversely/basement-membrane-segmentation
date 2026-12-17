@@ -167,6 +167,15 @@ At 21:39:45 the supervisor recovered a journal publication failure
 without repeating the review. The retained history shows the original
 deferral and the new evidence separately.
 
+The [field-calibration plan](../progress/cycles/field-calibration/protocol.md)
+addresses a different failure. On both grids T05 and T38 selected at
+least 1.5 times the marked area. T28, T44 and T46 selected at most
+two thirds. T28 and T38 have identical pitch. The screen passed on
+the published counts. Admission awaits the 36 training projections
+from both stages of the spatial study. This dependency and the
+[Valency review](../progress/literature/field-calibration/README.md)
+are separate from the scientific outcome of either study.
+
 The [prospective study](../progress/maps/live-study.md) began in the
 attached workspace at 15:22 UTC with the built-in backend. The controller
 assessed all 16 T01-excluded benchmark jobs at 15:43 UTC. It measured

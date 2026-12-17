@@ -1,0 +1,252 @@
+{
+  "area": "field-calibration",
+  "date_utc": "2026-12-17",
+  "scope": "Could an offset computed on a single field improve transfer of one training cutoff? Could abundance and tissue mixture account for the same pattern?",
+  "inspection": "Two Valency searches. Metadata and returned abstracts only, at most two authors per record.",
+  "policy": "Include methodological evidence on transfer, background estimation and density. Separate metric or local-filter context from supporting evidence. Group duplicate methods and exclude assumptions unavailable here.",
+  "counts": {
+    "queries": 2,
+    "records": 12,
+    "identifiers": 10,
+    "include": 3,
+    "duplicate": 5,
+    "exclude": 2,
+    "background": 2
+  },
+  "searches": [
+    {
+      "role": "benefit",
+      "server": "valency",
+      "tool": "semantic_search_papers",
+      "version": "0.12.6",
+      "request_id": "e18bf160502f45d88bd0c7c30af97832",
+      "arguments": {
+        "query": "Does robust per-image background median centering or intensity normalization improve global threshold transfer in sparse bioimage segmentation across microscopy fields with varying background?",
+        "limit": 6,
+        "include_abstract": true,
+        "max_authors": 2
+      },
+      "count": 6,
+      "confidence": "ambiguous_match",
+      "warnings": [
+        "Multiple similar results - top match may not be definitive"
+      ],
+      "papers": [
+        {
+          "rank": 1,
+          "id": "37132946",
+          "source": "pubmed",
+          "title": "Robust and unbiased estimation of the background distribution for automated quantitative imaging.",
+          "authors": [
+            "Silberberg, Mauro",
+            "Grecco, Hernán E"
+          ],
+          "first_available": "2023-04-01",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37132946/",
+          "relevance_score": 0.8363,
+          "decision": "include",
+          "relevance": "Direct challenge to treating a single median as an adequate background estimate.",
+          "limit": "The proposed estimator assumes spatially uncorrelated background. Frozen EM logits can be strongly correlated."
+        },
+        {
+          "rank": 2,
+          "id": "10.1101/2021.11.09.467975v1",
+          "source": "biorxiv",
+          "title": "Robust and unbiased estimation of the background distribution for automated quantitative imaging",
+          "authors": [
+            "Silberberg, M.",
+            "Grecco, H. E."
+          ],
+          "first_available": "2021-11-11",
+          "url": "https://doi.org/10.1101/2021.11.09.467975",
+          "relevance_score": 0.8356,
+          "decision": "duplicate",
+          "relevance": "Preprint of A1.",
+          "limit": "Count the background estimator once."
+        },
+        {
+          "rank": 3,
+          "id": "26800009",
+          "source": "pubmed",
+          "title": "Global gray-level thresholding based on object size.",
+          "authors": [
+            "Ranefall, Petter",
+            "Wählby, Carolina"
+          ],
+          "first_available": "2016-01-22",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26800009/",
+          "relevance_score": 0.8345,
+          "decision": "exclude",
+          "relevance": "Object-size constraints can inform a global cutoff.",
+          "limit": "Requires a reliable size interval, unavailable for variable painted courses."
+        },
+        {
+          "rank": 4,
+          "id": "39386682",
+          "source": "pubmed",
+          "title": "Local Mean Suppression Filter for Effective Background Identification in Fluorescence Images.",
+          "authors": [
+            "Kochetov, Bogdan",
+            "Uttam, Shikhar"
+          ],
+          "first_available": "2024-09-26",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39386682/",
+          "relevance_score": 0.8235,
+          "decision": "duplicate",
+          "relevance": "Same local mean suppression method and nearly identical abstract as A6.",
+          "limit": "Count this method once, using A6."
+        },
+        {
+          "rank": 5,
+          "id": "10.1101/2024.09.25.614955v1",
+          "source": "biorxiv",
+          "title": "Local Mean Suppression Filter for Effective Background Identification in Fluorescence Images",
+          "authors": [
+            "Uttam, S.",
+            "Kochetov, B."
+          ],
+          "first_available": "2024-09-26",
+          "url": "https://doi.org/10.1101/2024.09.25.614955",
+          "relevance_score": 0.8225,
+          "decision": "duplicate",
+          "relevance": "Preprint with the same local suppression method as A6.",
+          "limit": "No additional independent evidence."
+        },
+        {
+          "rank": 6,
+          "id": "40375425",
+          "source": "pubmed",
+          "title": "Local mean suppression filter for effective background identification in fluorescence images.",
+          "authors": [
+            "Kochetov, Bogdan",
+            "Uttam, Shikhar"
+          ],
+          "first_available": "2025-05-14",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40375425/",
+          "relevance_score": 0.8222,
+          "decision": "background",
+          "relevance": "Multiple neighborhood means support separating fluorescence from background.",
+          "limit": "The filter can reorder pixels. The proposed comparison isolates a field-wide offset."
+        }
+      ]
+    },
+    {
+      "role": "confound",
+      "server": "valency",
+      "tool": "semantic_search_papers",
+      "version": "0.12.6",
+      "request_id": "047f4788e6d443e1b8ceaa764b032d76",
+      "arguments": {
+        "query": "Can per-image intensity normalization or percentile thresholding in quantitative microscopy segmentation cause artifacts by removing true biological variation with foreground prevalence and cell density?",
+        "limit": 6,
+        "include_abstract": true,
+        "max_authors": 2
+      },
+      "count": 6,
+      "confidence": "good_match",
+      "warnings": [],
+      "papers": [
+        {
+          "rank": 1,
+          "id": "21077885",
+          "source": "pubmed",
+          "title": "Gradient based intensity normalization.",
+          "authors": [
+            "Sintorn, I-M",
+            "Bischof, L"
+          ],
+          "authors_truncated": true,
+          "first_available": "2010-12",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21077885/",
+          "relevance_score": 0.8422,
+          "decision": "include",
+          "relevance": "Object density alters global grayscale distributions and can confound alignment.",
+          "limit": "Raw microscopy intensities differ from network logits. Density remains a live confound here."
+        },
+        {
+          "rank": 2,
+          "id": "10.1101/2021.11.09.467975v1",
+          "source": "biorxiv",
+          "title": "Robust and unbiased estimation of the background distribution for automated quantitative imaging",
+          "authors": [
+            "Silberberg, M.",
+            "Grecco, H. E."
+          ],
+          "first_available": "2021-11-11",
+          "url": "https://doi.org/10.1101/2021.11.09.467975",
+          "relevance_score": 0.8216,
+          "decision": "duplicate",
+          "relevance": "Repeat of A2, the preprint of A1.",
+          "limit": "One background estimation study."
+        },
+        {
+          "rank": 3,
+          "id": "22914219",
+          "source": "pubmed",
+          "title": "Intensity quantile estimation and mapping--a novel algorithm for the correction of image non-uniformity bias in HCS data.",
+          "authors": [
+            "Lo, Ernest",
+            "Soleilhac, Emmanuelle"
+          ],
+          "authors_truncated": true,
+          "first_available": "2012-08-22",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22914219/",
+          "relevance_score": 0.8187,
+          "decision": "exclude",
+          "relevance": "Quantile transfer can address acquisition bias under explicit spatial sampling assumptions.",
+          "limit": "Many comparable acquisitions with no within-image spatial preference are needed."
+        },
+        {
+          "rank": 4,
+          "id": "37132946",
+          "source": "pubmed",
+          "title": "Robust and unbiased estimation of the background distribution for automated quantitative imaging.",
+          "authors": [
+            "Silberberg, Mauro",
+            "Grecco, Hernán E"
+          ],
+          "first_available": "2023-04-01",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37132946/",
+          "relevance_score": 0.8145,
+          "decision": "duplicate",
+          "relevance": "Repeat of A1.",
+          "limit": "One background estimation study."
+        },
+        {
+          "rank": 5,
+          "id": "37500758",
+          "source": "pubmed",
+          "title": "Segmentation metric misinterpretations in bioimage analysis.",
+          "authors": [
+            "Hirling, Dominik",
+            "Tasnadi, Ervin"
+          ],
+          "authors_truncated": true,
+          "first_available": "2023-07-27",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37500758/",
+          "relevance_score": 0.8123,
+          "decision": "background",
+          "relevance": "Segmentation rankings depend on metric definitions and reporting.",
+          "limit": "Informs denominators only."
+        },
+        {
+          "rank": 6,
+          "id": "26046924",
+          "source": "pubmed",
+          "title": "Empirical gradient threshold technique for automated segmentation across image modalities and cell lines.",
+          "authors": [
+            "Chalfoun, J",
+            "Majurski, M"
+          ],
+          "authors_truncated": true,
+          "first_available": "2015-06-05",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26046924/",
+          "relevance_score": 0.8107,
+          "decision": "include",
+          "relevance": "An image-derived gradient statistic can transfer a segmentation rule across microscopy contexts.",
+          "limit": "Large empirical reference set and different modalities. No median-logit evidence."
+        }
+      ]
+    }
+  ]
+}

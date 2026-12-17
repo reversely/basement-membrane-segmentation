@@ -15,8 +15,10 @@ def ready(parent,plan):
 
 def definition(plan):
     """Every experiment has one owner for both its screening and registered design."""
-    from . import alignment_design, interruption_design, orientation_design, route_design, selector_design
+    from . import alignment_design, field_design, interruption_design, orientation_design, route_design, selector_design
     branch, = plan['policy']['experiments']
+    if branch==field_design.BRANCH:
+        return field_design
     if branch==alignment_design.BRANCH:
         return alignment_design
     if branch==route_design.BRANCH:
@@ -58,7 +60,7 @@ def admit(cycle,folder,spec,screen):
 
 def register(cycle,folder,entry,item):
     from nomad_harness.cycle_runner import freeze_text
-    from . import alignment_design, interruption_design, orientation_design, route_design, selector_design
+    from . import alignment_design, field_design, interruption_design, orientation_design, route_design, selector_design
     controller = definition(cycle.plan)
     d = controller.authorized(cycle.public)
     fits = d['limits']['max_fits']
@@ -80,6 +82,9 @@ def register(cycle,folder,entry,item):
     elif controller is alignment_design:
         from . import alignment_trial
         alignment_trial.run(trial,'register')
+    elif controller is field_design:
+        from . import field_trial
+        field_trial.run(trial,'register')
     elif controller is orientation_design:
         from . import orientation_trial
         orientation_trial.run(trial,'register')
@@ -99,6 +104,9 @@ def register(cycle,folder,entry,item):
 
 
 def measurement(branch,r):
+    if branch=='centering':
+        from .field_assessment import evidence
+        return evidence(r)
     if branch=='neighborhood':
         from . import spatial_assessment
         packet = spatial_assessment.evidence(r)
@@ -223,6 +231,7 @@ def advance(cycle):
                                opportunity='choice between equal-area curved continuations of interrupted membranes',
                                orientation='axis sensitivity and complementary recognition under frozen test-time views',
                                alignment='agreement across upper and lower profiles in censored TEM review windows',
+                               centering='transfer of field-wide output cutoffs under varying membrane prevalence',
                                selection='ranking hidden membrane windows by visible flanks under a fixed review budget',
                                interruptions='directional recovery of marked omissions against intensity alone')[branch]
     report = refinement_cycle.review(cycle,folder,dict(parent=name),item,subject=subject)

@@ -38,6 +38,12 @@ comparison needs its own allowance.
   Compare both learned arms with the frozen average and three fixed
   filters. Require improvement over each alternative on overlap and
   shorter omissions against the average. Inspect T01 and T28 separately.
+- [Field calibration](../progress/maps/field-calibration.md) uses the
+  unmodified projections made for that study. Reproduce all ten
+  original training cutoffs before judging the centered response, the
+  opposite adjustment and whole-field midranks. Every held method must
+  keep its original training exclusion. Include T38 precision, T46
+  recall, selected-to-painted area and the effects of score rounding.
 
 The [difficulty review](../progress/cycles/difficulty-check/assessment.json)
 closed the 105-fit comparison as infeasible. Retain the bound alongside

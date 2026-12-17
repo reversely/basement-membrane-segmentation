@@ -4,7 +4,7 @@ from statistics import mean
 import pytest
 
 from interplane import (alignment_design, boundary, evidence_cycle, evidence_design as design, evidence_records,
-                        interruption_design, orientation_design, route_design, selector_design)
+                        field_design, interruption_design, orientation_design, route_design, selector_design)
 from nomad_harness.cycle_records import PROGRAMS, checked_result, ordered_programs
 from nomad_harness.data import GROUPS, MARKED
 from nomad_harness.trial_control import PUBLIC, digest, read, source
@@ -13,6 +13,7 @@ from nomad_harness.trial_control import PUBLIC, digest, read, source
 PLANS = [p for p,plan in ordered_programs() if plan['policy'].get('kind')==design.KIND]
 OPERATORS = {**design.OPERATORS,interruption_design.BRANCH:interruption_design.OPERATOR,
              alignment_design.BRANCH:alignment_design.OPERATOR,
+             field_design.BRANCH:field_design.OPERATOR,
              orientation_design.BRANCH:orientation_design.OPERATOR,
              route_design.BRANCH:route_design.OPERATOR,
              selector_design.BRANCH:selector_design.OPERATOR}
@@ -32,8 +33,16 @@ def test_predecessor_and_measured_trigger_order():
         assert evidence_cycle.ready(PROGRAMS/predecessor,plan)
         assert order.index(predecessor)<order.index(p.name)
         for name in plan['seeds']:
-            trial = read(PUBLIC/name/'design.json')
-            assert order.index(trial['cycle'])<order.index(p.name)
+            path = PUBLIC/name/'design.json'
+            if path.exists():
+                assert order.index(read(path)['cycle'])<order.index(p.name)
+            else:
+                # A later stage can await a not-yet-authorized member of a signed two-stage plan.
+                supplier = spec['projections']
+                stages = read(PROGRAMS/supplier/'plan.json')['policy']['experiments']
+                assert name in {v['trial'] for v in stages.values()}
+                assert order.index(supplier)<order.index(p.name)
+                assert not (p/branch/'screening.json').exists()
         needed = len(GROUPS) if branch==interruption_design.BRANCH else 0
         assert spec['limits']['max_fits']==needed==plan['limits'].get('additional_fits',0)
 
@@ -48,6 +57,18 @@ def test_reconstruct_condition_from_published_counts(folder):
     assert all(evidence_records.statement(q))
     seed = plan['seeds'][0]
     r = read(PUBLIC/seed/'results.json')['results']
+    if branch==field_design.BRANCH:
+        assert q['outcome']==digest(r) and q['sources']==plan['seeds'][1:]
+        assert q['opposing_pitch'] and all(q['checks'].values())
+        for f,row in q['fields'].items():
+            for grid in ('original','overlap'):
+                old = r['fields'][f]['metrics'][grid+'-late']['whole']
+                assert row[grid]['ratio']==old['predicted']/old['painted']
+        if all((PUBLIC/t/'results.json').exists() for t in q['sources']):
+            cache,bank = field_design.bank(q)
+            assert sum(len(x['projections']) for x in bank.values())==len(MARKED)*(len(GROUPS)-1)
+            assert set(cache['sources'])==set(q['sources'])
+        return
     if branch==alignment_design.BRANCH:
         assert q['outcome']==digest(r) and q['review']==spec['source_review']
         assert q['prior']['late']['hits']<q['prior']['final']['hits']<q['ceiling']
@@ -159,6 +180,12 @@ def test_registered_decision_and_independent_release(folder):
         assert all(packet['checks'].values())==r['prediction_met']
         assert packet['pooled']['slots']==4*len(MARKED)
         assert packet['pooled']['final_hits']==read(PUBLIC/d['source_trial']/'results.json')['results']['summary']['scores']['final']['hits']
+    elif branch==field_design.BRANCH:
+        lines = evidence_records.measured_centering(t,reg,r)
+        assert len(t['effects'])==(len(d['controls'])+1)*len(d['grids'])
+        assert packet['prediction_met']==all(r['checks'].values())
+        assert r['barrier']==digest(r['predictions'])
+        assert set(packet['grids']['overlap']['sentinels'])=={'T38','T46'}
     elif branch==route_design.BRANCH:
         lines = evidence_records.measured_opportunity(t,reg,r)
         assert not t['effects'] and packet['eligible']==r['prediction_met']

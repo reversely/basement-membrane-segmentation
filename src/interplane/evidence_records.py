@@ -7,6 +7,17 @@ from . import boundary, evidence_design as design, evidence_cycle
 
 
 def statement(q):
+    if q['branch']=='centering':
+        lines = []
+        for category,label in (('high','excess'),('low','shortfall')):
+            group = [f"{f} {v['overlap']['ratio']:.2f}×" for f,v in q['fields'].items() if v[category]]
+            lines.append(f"Repeated {label} on both grids. Area ratios on overlap · "+', '.join(group)+'.')
+        lines += [f"{pair['high']} and {pair['low']} differ in direction at {pair['pitch_nm']:.3f} nm per pixel."
+                  for pair in q['opposing_pitch']]
+        lines.append('Compare every transformation on the same stored native score. Keep each group out of calibration.')
+        return ('Transfer a training cutoff between acquisitions',
+                'Subtracting the field median should improve Dice without losing recall, precision or course coverage.',
+                'Compare the original response, adding the median and a tied midrank on the whole field.',lines)
     if q['branch']=='alignment':
         final,late = (q['prior'][k] for k in ('final','late'))
         shifts = q['offsets'].values()
@@ -226,6 +237,45 @@ def measured_selection(t,reg,result):
     return lines
 
 
+def measured_centering(t,reg,r):
+    from nomad_harness.five_trial import key
+    from . import field_design, field_trial, field_assessment
+    d = reg['design']
+    _,previous = design.parent(d['source_trial'])
+    cache,bank = field_design.bank(d)
+    if (cache!=d['cache'] or r!=field_trial.release(bank,previous,r['training'],r['predictions'],
+                                                  r['barrier'],r['evaluations'])):
+        raise ValueError('The centering evidence must reproduce from the published projection bank')
+    lines,rows = [],[]
+    for grid in d['grids']:
+        report = r['grids'][grid]
+        for arm in reversed(field_assessment.REFERENCES):
+            stats = report['comparisons'][key(arm,grid)]
+            x = stats['estimate']
+            t['effects'].append(dict(name='Centered vs '+arm,scope='Five regions · '+grid.capitalize(),
+                trial=t['id'],run=t['id'],evidence='results.json',diagnostic=stats['metrics'],**x))
+            lines.append(f"{grid.capitalize()} vs {arm} · Dice {x['candidate']['dice']:.4%} · "
+                         f"{points(x['delta']['dice'])} ({x['relative']:+.3%} relative) · "
+                         f"Longest miss {report['omissions'][arm]['mean']:+.2f} nm.")
+        for f,v in sorted(r['fields'].items()):
+            ratio = v['ratios'][grid]
+            changed = v['transitions'][grid]['vs_late'][d['primary']]
+            delta = report['effects']['late']['fields'][f]['points']
+            rows.append([grid,f,f"{ratio['late']:.3f}",f"{ratio[d['primary']]:.3f}",
+                         '—' if delta['dice'] is None else f"{delta['dice']:+.3f}",
+                         str(changed['recovered']),str(changed['lost']),str(changed['new_unmarked']),
+                         str(v['audit'][grid][d['primary']]['rounding']['changed'])])
+    verdict = 'Failed · '+', '.join(r['failed'])+'.' if r['failed'] else 'All registered conditions passed.'
+    t.update(status='Supported' if r['prediction_met'] else 'Discard',decision=lines[-1]+' '+verdict,
+             observations=dict(run=t['id'],source='experiments/'+t['id']+'/results.json',
+                columns=['Grid','Field','Raw area','Centered area','Dice Δ (pp)','Recovered','Lost','New unmarked','Rounded'],
+                rows=rows,note='Area is selected divided by painted pixels. Changes compare centering against '
+                               'unchanged scores. Rounded counts binary decisions affected by float32 conversion.'))
+    for f,v in r['grids']['overlap']['sentinels'].items():
+        lines.append(f"{f} · {v['metric']} changed by {points(v['delta'])} on overlap.")
+    return [*lines,verdict]
+
+
 def measured_alignment(t,reg,r):
     from . import alignment_design, alignment_trial
     s = alignment_trial.validate(reg,r,*alignment_design.released())
@@ -331,13 +381,14 @@ def attach(root,program,topics,by_area,append):
         return True
     if program['plan']['policy'].get('kind')!=design.KIND:
         return False
-    controller = evidence_cycle.definition(program['plan'])
-    plan,branch,spec = controller.specification(root)
+    branch, = program['plan']['policy']['experiments']
     folder = root/branch
     if not (folder/'screening.json').is_file():
         return True
+    controller = evidence_cycle.definition(program['plan'])
+    plan,branch,spec = controller.specification(root)
     measure = dict(boundaries=measured_boundary,references=measured_reference,orientation=measured_orientation,
-                   opportunity=measured_opportunity,alignment=measured_alignment,
+                   opportunity=measured_opportunity,alignment=measured_alignment,centering=measured_centering,
                    interruptions=measured_interruptions,selection=measured_selection)[branch]
     return _attach(root,program,topics,by_area,append,branch,spec,controller.question(root),
                    lambda:controller.authorized(root),measure)
@@ -434,11 +485,11 @@ def _attach(root,program,topics,by_area,append,branch,spec,q,authorize,measure):
 def ranked(topics,archive):
     for t in topics.values():
         if 'outcome' not in t or t.get('registration',{}).get('design',{}).get('operator') not in (
-                'reference-recognition','axis-exchange','spatial-head'):
+                'reference-recognition','axis-exchange','spatial-head','field-centering'):
             continue
         d = t['registration']['design']
         r = t['outcome']['results']
-        exchange = d['operator'] in ('axis-exchange','spatial-head')
+        exchange = d['operator'] in ('axis-exchange','spatial-head','field-centering')
         _,precedent = design.parent(d['source_trial'] if exchange else d['latest'])
         controls = ({r['reference']:r['reference'],r['control']:'overlap-late'} if exchange else
                     {k:k for k in (r['reference'],r['control'],'overlap-'+d['alternate'],'overlap-late')})

@@ -54,6 +54,12 @@ tests whether sampling the neighboring responses adds anything beyond
 the same number of center-only weights, averaging and fixed smoothing.
 The first admission is for cost measurement on the largest fold.
 
+The [field-calibration map](field-calibration.md) examines opposite
+errors in predicted area at the same pixel pitch. The [protocol](../cycles/field-calibration/protocol.md)
+reuses the frozen parent projections from the two training stages.
+It compares centering with the raw response, adding the same offset
+and a per-field rank transformation. No additional fit is planned.
+
 Three investigations follow the results on 17 December.
 
 - [Encoder depths and longer omissions](depth-readouts-result.md) checks
