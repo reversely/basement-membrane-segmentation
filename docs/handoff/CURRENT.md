@@ -39,6 +39,11 @@ The [matched encoder comparison](../progress/threads/match-five-encoder-depth.md
 also released. Middle features gained 1.609 points over late features
 and 2.104 over the fresh refit. The investigator retained a separate
 hypothesis that upweights the weakest quarter of training skeleton sites.
+The [result](../progress/threads/loss-five-encoder-depth.md) is **44.69%**
+Dice, up 1.108 points from the archive and down 0.592 points (−1.31%
+relative) from the middle-block parent. Only T28 improved against the
+parent. Mean omissions fell by 69.94 nm, but the decrease in Dice rejects
+the overall hypothesis.
 
 **[CoFi and automatic prompts](../progress/maps/prompting.md)** now have
 four separate threads. The [upstream component tests](../progress/threads/cofi.md)
@@ -46,7 +51,9 @@ removed 17.82%, 17.56% and 37.71% of the T05, T11 and T17 drawings. No
 marked pixels were removed in the other six images. The concentration
 in T01 does not by itself establish that pitch caused the difference.
 The released inference code uses original SAM ViT-H. The README refers to
-SAM 2. The full network still needs a controlled lung comparison.
+SAM 2. The [registered transfer](../progress/threads/cofi-lung.md) has
+started. Its support draws, six native masks and decision rules were
+fixed before fitting. Results remain pending.
 
 **Scored investigations now run in the harness.** The [controller journal](../progress/cycles/journal.md)
 tracks each numeric release and bounded Codex decision. Four interventions

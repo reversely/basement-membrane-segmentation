@@ -35,10 +35,16 @@ def test_common_ranking_retains_every_control_and_ignores_secondary_grids():
     assert rows==sorted(rows,key=lambda r:(-r['candidate']['dice'],r['trial'],r['arm']))
     for r in rows:
         result = read(DOCS/'experiments'/r['trial']/'results.json')['results']
-        assert r['arm'].startswith('overlap-')
+        design = read(DOCS/'experiments'/r['trial']/'design.json')
+        native = design['operator']=='prompt-transfer'
+        if native:
+            assert r['arm']==design['primary']=='protected'
+            assert set(r['controls'])=={'overlap-archive',design['motivation']['arm'],'coarse','source','unpruned'}
+        else:
+            assert r['arm'].startswith('overlap-')
+            assert {'overlap-archive','overlap-linear'} < set(r['controls'])
+            assert all(k.startswith('overlap-') for k in r['controls'])
         assert r['reference']==data['comparison']['estimate']['candidate']
-        assert {'overlap-archive','overlap-linear'} < set(r['controls'])
-        assert all(k.startswith('overlap-') for k in r['controls'])
         for k,gain in r['controls'].items():
             pair = field_counts(result['fields'],r['arm'],k)
             assert pair['candidate']==r['candidate']

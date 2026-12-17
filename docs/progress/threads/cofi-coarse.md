@@ -42,9 +42,16 @@ The investigator included local observations and the repository URL in a list re
 
 Authorize a controlled transfer experiment. Phase 2 already established CoFi’s renal Dice increase from 56.30% to 74.54%, GBMSeg’s sensitivity to prompt selection and the physical-scale concern. New implementation evidence identifies original SAM ViT-H despite the SAM 2 description, native-resolution filtering, width OR height eligibility and rejected pixels becoming negative candidates. The drawing audit removed 17.6–37.7% in T01 images and nothing in the other four groups. Against identity, tanh gained 0.00578 Dice while longest omissions increased by 28–141 nm in those four groups. This motivates a continuity test without establishing filter causation.
 
+### CoFi · register three prompt policies and six masks
+
+2026-12-17 · 07:02 UTC · Controlled fit · [Full entry](../cycles/journal.md#model-investigations-transfer-cofi-lung)
+
+Protecting rejected foreground from negative sampling will shorten final longest missed lengths versus source filtering, especially where source negatives occupy missed intervals. Lower intermediate coverage can still produce better final masks.
+
 ## Related questions
 
 - [Five regions · Does nonlinear feature mixing help?](five-nonlinear-head.md)
 - [What does CoFi remove before prompting?](cofi.md)
 - [Where do the positive and negative points land?](cofi-prompts.md)
 - [Does the prompted decoder improve the coarse mask?](cofi-decoder.md)
+- [Can protecting rejected foreground shorten missed stretches?](cofi-lung.md)

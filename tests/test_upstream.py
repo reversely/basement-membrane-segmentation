@@ -4,7 +4,7 @@ from copy import deepcopy
 import pytest
 
 from nomad_harness import reference_cycle as ref
-from nomad_harness import prompt_design
+from nomad_harness import prompt_design, prompt_trial
 from nomad_harness.cycle import PLANS
 from nomad_harness.research_map import research
 from nomad_harness.trial_control import digest, read
@@ -68,3 +68,29 @@ def test_three_image_transfer_preserves_the_group_barrier(path):
         assert not set(fold['train'])&set(fold['test'])
         seen.extend(fold['test'])
     assert sorted(seen)==sorted(ref.MARKED)
+
+
+@pytest.mark.parametrize('path',sorted(PLANS.glob('*/references/*/transfer.json')))
+def test_bound_prompt_study_and_release(path):
+    from nomad_harness.fixed_board import paired
+    order = read(path)
+    name = order['name']
+    registration = prompt_trial.registration(name)
+    assert digest(registration)==order['registration']
+    data = research()
+    topic, = [t for a in data['areas'] for t in a['threads'] if t['id']==name]
+    assert topic['registration']['identity']==order['registration']
+    rows = [r for r in data['fixed_results'] if r['trial']==name]
+    if 'outcome' not in topic:
+        assert not rows and not topic['effects']
+        return
+    result = topic['outcome']['results']
+    assert len(rows)==1 and rows[0]['arm']==result['candidate']
+    assert set(result['fields'])==set(ref.MARKED)
+    for arm,summary in result['stage_scores'].items():
+        assert paired(result['fields'],arm,result['reference'])==summary
+    for f,row in result['fields'].items():
+        s = row['stages']
+        assert s['absent']+s['lost_area']+s['lost_extent']+s['retained']==s['sites']
+        assert s['signed']['protected']['negative_rejected']==0
+        assert s['signed']['source']['positive']==s['signed']['protected']['positive']

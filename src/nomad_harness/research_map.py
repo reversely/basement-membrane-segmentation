@@ -547,6 +547,9 @@ def _research(version):
     entries = journal((DOCS/'research-journal.md').read_text(encoding='utf-8'),topics)
     from .cycle_records import attach
     cycles,timeline = attach(config['areas'],topics)
+    for area in config['areas']:
+        if area['threads'] and area['lead'] not in {t['id'] for t in area['threads']}:
+            raise ValueError('The area lead must identify one of its threads: '+area['id'])
     append_investigator_proposals(config['areas'],topics,cycles,review)
     manual_results = {run for entry in entries if entry['stage']=='Result' for run in entry['runs']}
     entries.extend(event for event in timeline if event['stage']!='Measured result'
@@ -558,8 +561,10 @@ def _research(version):
     comparison = measured(config['studies'],topics)
     diagnostics(config['studies'],topics)
     from .implementation_records import ranked
+    from .prompt_records import ranked as native_ranked
     scores = board(topics,comparison)['fixed_results']
     scores.extend(ranked(topics,comparison))
+    scores.extend(native_ranked(topics,comparison))
     scores.sort(key=lambda r:(-r['candidate']['dice'],r['trial'],r['arm']))
     return dict(config,entries=entries,comparison=comparison,review=review,cycles=cycles,
                 fixed_results=scores,best_fixed=next((r for r in scores if r['supported']),None))

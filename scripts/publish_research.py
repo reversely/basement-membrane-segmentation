@@ -296,20 +296,29 @@ def five_region(data,topics):
     from nomad_harness.data import MARKED
     baseline = data['comparison']
     rows = data['fixed_results']
+    def label(row):
+        design = topics[row['trial']]['registration']['design']
+        if design['operator']=='fixed-loss':
+            return design['objective'].replace('-',' ').capitalize()+' · '+row['arm']
+        if design['operator']=='prompt-transfer':
+            return 'CoFi · '+row['arm']
+        return row['arm']
     lines = ['# Five regions, nine marked lung images','',lead(data),'',
              '[Research map](research-map.md) · [Controller journal](cycles/journal.md) · '
              f"[Original and overlap reference](../../artifacts/reports/{baseline['run']}/report.md)",'',
-             'Train on four acquisition regions and test on the fifth, rotating all five. Average fields within each '
-             'region, then weight the five regions equally. Thresholds come from training fields. The unit of '
+             'Hold out one acquisition region and rotate through all five. Average fields within each '
+             'region, then weight the five regions equally. Feature readouts train on the other four regions '
+             'with training-only cutoffs. CoFi draws three support images outside the held-out region and '
+             'uses the published decoder threshold. The unit of '
              'comparison is an acquisition region. These images already informed model design. There is no '
              'external ranking or independent thickness assessment here.','',
              '## Registered candidates','',
-             'The leading candidate must improve on the archived overlap mask and every matched overlap control. '
+             'The leading candidate must improve on archived overlap and every registered matched control. '
              'Rank supported candidates by unrounded Dice, breaking ties by study and arm name. Keep all '
              'measured losses. Percentage points (pp) are absolute differences. Relative gains divide the '
              'difference by the reference score.','']
-    lines += table(['Overlap candidate','Dice','vs archive','Relative','Precision','Recall','Regions improved','All controls beaten'],
-                   [[f"[{r['arm']}](threads/{r['trial']}.md)",percent(r['candidate']['dice']),change(r['delta']['dice']),
+    lines += table(['Candidate','Dice','vs archive','Relative','Precision','Recall','Regions improved','All controls beaten'],
+                   [[f"[{label(r)}](threads/{r['trial']}.md)",percent(r['candidate']['dice']),change(r['delta']['dice']),
                      change(r['relative'],'%'),percent(r['candidate']['precision']),percent(r['candidate']['recall']),
                      f"{r['wins']}/{len(r['regions'])}",'Yes' if r['supported'] else 'No'] for r in rows])
     lines += ['## Where gains came from','',
@@ -317,7 +326,7 @@ def five_region(data,topics):
               'drawing. Faint reach concerns weak sites, route preference compares marked and competing routes, '
               'and ten-slot retrieval counts targets reached within the review budget. None is a Dice score.','']
     lines += table(['Arm','Recovery','Faint reach','Route preference','Ten-slot retrieval','Placement error (nm)'],
-                   [[r['arm'],*[change(r['diagnostics'][k]) for k in ('R','F','P','Q10')],
+                   [[label(r),*[change(r['diagnostics'][k]) for k in ('R','F','P','Q10')],
                      f"{r['diagnostics']['displacement_nm']:+.2f}" if r['diagnostics']['displacement_nm'] is not None
                      else 'Unavailable'] for r in rows])
     for x in sorted(rows,key=lambda item:(item['completed'],item['arm'])):
@@ -326,7 +335,7 @@ def five_region(data,topics):
         result = topic['outcome']['results']
         case = result['cases'][arm] if 'cases' in result else result
         ref = case['reference']
-        lines += ['## '+arm,'',x['completed'][:19].replace('T',' ')+' UTC · '+
+        lines += ['## '+label(x),'',x['completed'][:19].replace('T',' ')+' UTC · '+
                   ('Primary candidate' if x['primary'] else 'Additional registered candidate')+
                   f" · [Protocol](experiments/{name}/protocol.md) · [All scores](experiments/{name}/results.json)",'',
                   topic['prediction'],'']

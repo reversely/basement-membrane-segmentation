@@ -243,7 +243,8 @@ def run(name,action):
                 # answer is replayed, and outstanding token and job limits still apply.
                 for scope in (cycle.state,cycle.state.get('five',{}),cycle.state.get('matrix',{}),
                               cycle.state.get('transfer',{}),cycle.state.get('continuations',{}),
-                              cycle.state.get('references',{}),cycle.state.get('implementation',{})):
+                              cycle.state.get('references',{}),cycle.state.get('implementation',{}),
+                              cycle.state.get('prompting',{})):
                     for task in list(scope.get('errors',{})):
                         if cycle.state['dispatches'].get(task,0)>=cycle.limits['dispatch_attempts']:
                             continue

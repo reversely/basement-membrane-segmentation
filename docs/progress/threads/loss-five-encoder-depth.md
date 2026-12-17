@@ -2,7 +2,7 @@
 
 [Research map](../research-map.md) · Encoder and learned features · [Open in the dashboard](http://127.0.0.1:8765/research?area=representation&thread=loss-five-encoder-depth)
 
-**Registered** · 4 agent tests passed. Independent checks covered 12 value and gradient comparisons using 10,309 real training logits and their subsets.
+**Mixed** · 44.69% Dice across all five studied regions. +1.108 pp against archived overlap (+2.54% relative). Precision +2.983 pp, recall +2.795 pp. Dice increased in 3 of five regions.
 
 ## What would distinguish the explanations?
 
@@ -10,11 +10,41 @@ Targeted positive gradients should shorten omissions and improve faint reach, es
 
 Pair the weight-one middle model with the identical original-loss middle model at weight zero. Match initialization, seeds, clean inputs, folds, features, grids, batches, optimizer, ordinary updates, update budget, calibration and threshold protocol. Retain the fresh logistic refit as the second control.
 
-[Trial protocol](../experiments/loss-five-encoder-depth/protocol.md) · [Matched inputs](../experiments/loss-five-encoder-depth/registration.json)
+## Paired results
+
+Fields are averaged within regions. Each region then has equal weight. Relative change divides the Dice difference by the parent mean. Wins count positive regional Dice differences. The repeated training draws use the same fields.
+
+| Comparison | Scope | Parent Dice | New Dice | Change | Relative | Precision Δ | Recall Δ | Wins |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| overlap-penalty vs original-archive | Fixed · Five regions | 41.04% | 44.69% | +3.65 pp | +8.90% | +7.56 pp | +3.36 pp | 4/5 |
+| overlap-penalty vs original-linear | Fixed · Five regions | 41.07% | 44.69% | +3.62 pp | +8.81% | +7.51 pp | +3.33 pp | 4/5 |
+| overlap-penalty vs original-parent | Fixed · Five regions | 44.68% | 44.69% | +0.017 pp | +0.039% | -0.46 pp | +1.41 pp | 2/5 |
+| overlap-penalty vs original-penalty | Fixed · Five regions | 44.05% | 44.69% | +0.65 pp | +1.47% | +0.64 pp | +0.63 pp | 4/5 |
+| overlap-penalty vs original-unchanged | Fixed · Five regions | 44.68% | 44.69% | +0.017 pp | +0.039% | -0.46 pp | +1.41 pp | 2/5 |
+| overlap-penalty vs overlap-linear | Fixed · Five regions | 43.60% | 44.69% | +1.09 pp | +2.50% | +2.92 pp | +2.83 pp | 3/5 |
+| overlap-penalty vs overlap-parent | Fixed · Five regions | 45.29% | 44.69% | -0.59 pp | -1.31% | -1.18 pp | +1.04 pp | 1/5 |
+| overlap-penalty vs overlap-unchanged | Fixed · Five regions | 45.29% | 44.69% | -0.59 pp | -1.31% | -1.18 pp | +1.04 pp | 1/5 |
+| overlap-penalty vs overlap-archive | Fixed · Five regions | 43.59% | 44.69% | +1.11 pp | +2.54% | +2.98 pp | +2.79 pp | 3/5 |
+
+### Did the same change help review?
+
+| Comparison | Scope | Recovery Δ | Faint reach Δ | Route preference Δ | Ten-slot retrieval Δ |
+| --- | --- | --- | --- | --- | --- |
+| overlap-penalty vs original-archive | Fixed · Five regions | +9.57 pp | +11.81 pp | +0.12 pp | +4.02 pp |
+| overlap-penalty vs original-linear | Fixed · Five regions | +9.53 pp | +11.83 pp | +0.052 pp | +1.17 pp |
+| overlap-penalty vs original-parent | Fixed · Five regions | +2.30 pp | +1.89 pp | +0.81 pp | +1.40 pp |
+| overlap-penalty vs original-penalty | Fixed · Five regions | +1.00 pp | +0.92 pp | +0.47 pp | +1.17 pp |
+| overlap-penalty vs original-unchanged | Fixed · Five regions | +2.30 pp | +1.89 pp | +0.81 pp | +1.40 pp |
+| overlap-penalty vs overlap-linear | Fixed · Five regions | +5.99 pp | +5.71 pp | +0.65 pp | +2.24 pp |
+| overlap-penalty vs overlap-parent | Fixed · Five regions | +1.52 pp | +2.43 pp | -0.78 pp | -5.98 pp |
+| overlap-penalty vs overlap-unchanged | Fixed · Five regions | +1.52 pp | +2.43 pp | -0.78 pp | -5.98 pp |
+| overlap-penalty vs overlap-archive | Fixed · Five regions | +6.11 pp | +5.66 pp | +0.65 pp | +4.74 pp |
+
+[Trial protocol](../experiments/loss-five-encoder-depth/protocol.md) · [Matched inputs](../experiments/loss-five-encoder-depth/registration.json) · [Measurements](../experiments/loss-five-encoder-depth/results.json)
 
 ## Next decision
 
-Fit both arms in all five regions and seal predictions.
+Compare the weakest-quarter loss with a uniformly random quarter of annotated skeleton pixels at coefficient one. This isolates whether difficulty-based selection adds value beyond increased positive weighting. Retain the zero-weight parent and fresh refit as references.
 
 [Screened literature and proposals](../literature/representation/README.md) · [Screening decisions](../literature/representation/screening.json)
 
@@ -43,6 +73,18 @@ An implementation agent submitted a candidate and tests.
 2026-12-17 · 06:50 UTC · Controlled fit · [Full entry](../cycles/journal.md#model-investigations-fit-five-encoder-depth)
 
 Targeted positive gradients should shorten omissions and improve faint reach, especially in T28 and T32. Report T40 separately and assess false bridges and precision loss.
+
+### Result · Train on the lowest-scoring quarter of the centerline
+
+2026-12-17 · 07:04 UTC · Measured result · [Full entry](../cycles/journal.md#model-investigations-outcome-five-encoder-depth)
+
+44.69% Dice across all five studied regions. +1.108 pp against archived overlap (+2.54% relative). Precision +2.983 pp, recall +2.795 pp. Dice increased in 3 of five regions.
+
+### Train on the lowest-scoring quarter of the centerline · rejected
+
+2026-12-17 · 07:05 UTC · Investigator · [Full entry](../cycles/journal.md#model-investigations-review-five-encoder-depth)
+
+The weakest-quarter loss achieved mean five-region Dice 0.44694, precision 0.47625 and recall 0.53535. Against the archive (Dice 0.43586), Dice gained 0.01108 (+2.54% relative), precision gained 0.02983 and recall gained 0.02795. Against the fresh logistic refit (0.43604), Dice gained 0.01090 (+2.50%), precision gained 0.02917 and recall gained 0.02826. Against both the parent and zero-weight control (0.45286), Dice fell 0.00592 (−1.31%), precision fell 0.01176 and recall gained 0.01040. Parent and zero-weight results agree exactly. The candidate won three of five regions against archive and refit, but only one against the matched control.
 
 ## Related questions
 

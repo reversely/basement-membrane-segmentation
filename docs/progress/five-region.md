@@ -4,16 +4,17 @@
 
 [Research map](research-map.md) · [Controller journal](cycles/journal.md) · [Original and overlap reference](../../artifacts/reports/overlap01/report.md)
 
-Train on four acquisition regions and test on the fifth, rotating all five. Average fields within each region, then weight the five regions equally. Thresholds come from training fields. The unit of comparison is an acquisition region. These images already informed model design. There is no external ranking or independent thickness assessment here.
+Hold out one acquisition region and rotate through all five. Average fields within each region, then weight the five regions equally. Feature readouts train on the other four regions with training-only cutoffs. CoFi draws three support images outside the held-out region and uses the published decoder threshold. The unit of comparison is an acquisition region. These images already informed model design. There is no external ranking or independent thickness assessment here.
 
 ## Registered candidates
 
-The leading candidate must improve on the archived overlap mask and every matched overlap control. Rank supported candidates by unrounded Dice, breaking ties by study and arm name. Keep all measured losses. Percentage points (pp) are absolute differences. Relative gains divide the difference by the reference score.
+The leading candidate must improve on archived overlap and every registered matched control. Rank supported candidates by unrounded Dice, breaking ties by study and arm name. Keep all measured losses. Percentage points (pp) are absolute differences. Relative gains divide the difference by the reference score.
 
-| Overlap candidate | Dice | vs archive | Relative | Precision | Recall | Regions improved | All controls beaten |
+| Candidate | Dice | vs archive | Relative | Precision | Recall | Regions improved | All controls beaten |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | [overlap-tanh](threads/five-nonlinear-head.md) | 45.79% | +2.21 pp | +5.06% | 50.18% | 50.24% | 4/5 | Yes |
 | [overlap-middle](threads/five-encoder-depth.md) | 45.29% | +1.70 pp | +3.90% | 48.80% | 52.49% | 4/5 | Yes |
+| [Weakest quarter · overlap-penalty](threads/loss-five-encoder-depth.md) | 44.69% | +1.11 pp | +2.54% | 47.62% | 53.54% | 3/5 | No |
 | [overlap-course](threads/five-course-weighting.md) | 44.20% | +0.62 pp | +1.42% | 45.01% | 51.36% | 4/5 | Yes |
 | [overlap-hard](threads/five-example-selection.md) | 43.54% | -0.042 pp | -0.096% | 44.99% | 50.37% | 3/5 | No |
 
@@ -25,6 +26,7 @@ Changes below use archived overlap on the same fields. Recovery measures coverag
 | --- | --- | --- | --- | --- | --- |
 | overlap-tanh | +3.55 pp | +1.46 pp | +1.44 pp | +16.90 pp | -3.54 |
 | overlap-middle | +4.59 pp | +3.23 pp | +1.43 pp | +10.71 pp | -0.34 |
+| Weakest quarter · overlap-penalty | +6.11 pp | +5.66 pp | +0.65 pp | +4.74 pp | -1.78 |
 | overlap-course | +0.13 pp | -0.10 pp | -1.68 pp | +3.49 pp | -0.28 |
 | overlap-hard | +0.43 pp | +0.19 pp | +1.21 pp | +14.05 pp | +0.00 |
 
@@ -171,3 +173,40 @@ Overlapping block 6 will improve equal-region Dice over archived W+E overlap, fr
 Positive omission changes mean longer missed stretches along the drawing. The microscope scale converts lengths to nanometres. These values do not measure membrane thickness.
 
 **Next question** · Does middle representation retain its Dice advantage over late at matched recall without increasing omission length, particularly in T28 and T40?
+
+## Weakest quarter · overlap-penalty
+
+2026-12-17 07:04:59 UTC · Primary candidate · [Protocol](experiments/loss-five-encoder-depth/protocol.md) · [All scores](experiments/loss-five-encoder-depth/results.json)
+
+Targeted positive gradients should shorten omissions and improve faint reach, especially in T28 and T32. Report T40 separately and assess false bridges and precision loss.
+
+| Control | Control Dice | Dice gain | Relative | Precision change | Recall change | Wins |
+| --- | --- | --- | --- | --- | --- | --- |
+| overlap-archive | 43.59% | +1.11 pp | +2.54% | +2.98 pp | +2.79 pp | 3 |
+| overlap-linear | 43.60% | +1.09 pp | +2.50% | +2.92 pp | +2.83 pp | 3 |
+| overlap-parent | 45.29% | -0.59 pp | -1.31% | -1.18 pp | +1.04 pp | 1 |
+| overlap-unchanged | 45.29% | -0.59 pp | -1.31% | -1.18 pp | +1.04 pp | 1 |
+
+| Region | Archive | Candidate | Dice change | Precision change | Recall change |
+| --- | --- | --- | --- | --- | --- |
+| T01 | 31.31% | 34.89% | +3.58 pp | -1.48 pp | +18.05 pp |
+| T24 | 57.92% | 60.99% | +3.06 pp | +1.92 pp | +4.08 pp |
+| T28 | 49.66% | 56.61% | +6.95 pp | +1.18 pp | +8.85 pp |
+| T32 | 33.29% | 32.54% | -0.75 pp | -1.34 pp | -0.11 pp |
+| T40 | 45.75% | 38.45% | -7.30 pp | +14.64 pp | -16.90 pp |
+
+| Field | Region | Archive | Candidate | Dice change | Precision | Recall | Longest omission change (nm) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| T05 | T01 | 19.10% | 26.87% | +7.77 pp | 18.08% | 52.28% | -290.9 |
+| T11 | T01 | 48.27% | 40.72% | -7.55 pp | 29.47% | 65.89% | -190.8 |
+| T17 | T01 | 26.55% | 37.07% | +10.52 pp | 25.72% | 66.33% | -887.2 |
+| T26 | T24 | 57.92% | 60.99% | +3.06 pp | 62.04% | 59.97% | -284.1 |
+| T28 | T28 | 49.66% | 56.61% | +6.95 pp | 68.80% | 48.08% | -985.1 |
+| T38 | T32 | 30.65% | 28.96% | -1.69 pp | 17.87% | 76.32% | +16.5 |
+| T39 | T32 | 35.93% | 36.12% | +0.18 pp | 25.21% | 63.66% | -1132.6 |
+| T44 | T40 | 47.49% | 49.97% | +2.48 pp | 74.74% | 37.54% | -135.1 |
+| T46 | T40 | 44.01% | 26.93% | -17.08 pp | 47.90% | 18.73% | -169.7 |
+
+Positive omission changes mean longer missed stretches along the drawing. The microscope scale converts lengths to nanometres. These values do not measure membrane thickness.
+
+**Next question** · Compare the weakest-quarter loss with a uniformly random quarter of annotated skeleton pixels at coefficient one. This isolates whether difficulty-based selection adds value beyond increased positive weighting. Retain the zero-weight parent and fresh refit as references.

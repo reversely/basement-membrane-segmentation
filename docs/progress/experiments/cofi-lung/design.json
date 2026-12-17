@@ -1,0 +1,234 @@
+{
+  "operator": "prompt-transfer",
+  "proposal": "cofi-lung",
+  "cycle": "model-investigations",
+  "area": "prompting",
+  "study": "overlap01",
+  "parent": "W+E",
+  "source_trial": "five-nonlinear-head",
+  "motivation": {
+    "trial": "five-nonlinear-head",
+    "arm": "overlap-tanh",
+    "result": "07ed66b712840cf4bc865b460c429ff0455ca3484cbcd9d1ffc0adc91c45b1ae",
+    "changes": {
+      "overlap-archive": {
+        "delta": {
+          "dice": 0.02205333955528299,
+          "precision": 0.0554285712776173,
+          "recall": -0.005053087317365645
+        },
+        "relative": 0.050597720685183374,
+        "wins": 4
+      },
+      "overlap-linear": {
+        "delta": {
+          "dice": 0.02186601262480775,
+          "precision": 0.054769075627409736,
+          "recall": -0.004737578465927039
+        },
+        "relative": 0.050146377754564306,
+        "wins": 4
+      },
+      "overlap-identity": {
+        "delta": {
+          "dice": 0.005784479983673929,
+          "precision": 0.03544339344460046,
+          "recall": -0.012673633122504135
+        },
+        "relative": 0.01279397704790862,
+        "wins": 3
+      }
+    },
+    "dice": 0.4579097231362318,
+    "observations": {
+      "overlap-archive/omission_nm": {
+        "T24": 110.14156132873131,
+        "T32": 132.15883123532888,
+        "T40": 151.40282475926165
+      },
+      "overlap-linear/F": {
+        "T24": -0.03960396039603964,
+        "T32": -0.0015861779665460873
+      },
+      "overlap-linear/omission_nm": {
+        "T24": 106.06510191410894,
+        "T32": 130.49267465259527,
+        "T40": 151.74052971446167
+      },
+      "overlap-identity/F": {
+        "T24": -0.0363036303630363,
+        "T28": -0.003058103975535187,
+        "T32": -0.02092181846783081
+      },
+      "overlap-identity/omission_nm": {
+        "T24": 140.7378496054007,
+        "T28": 28.353936443854764,
+        "T32": 117.98838981405021,
+        "T40": 120.5923358988843
+      }
+    }
+  },
+  "raw_parent": "coarse",
+  "review": "f0f29349822a40014f1b1191d03906385ce49751d78858f3f9caf2fd4b618316",
+  "policy": "9735a52ed00856a69b4973ac501a34e75d25bf96a69398faa1f70709dd6f7b8f",
+  "search": "all",
+  "reference": {
+    "repository": "https://github.com/ddrrnn123/CoFi.git",
+    "revision": "136d5dc55759c81c490de66b3ace0c97dc0ca27e",
+    "files": {
+      "README.md": "eb4b8abac766c511d955ecf5ddb3a927ec23b3f1083d092e686847d7f9af1ce3",
+      "model.py": "2294f32211e36be91854409bd2039fbc1b89119aebdc1542ed745cdf0f7494ef",
+      "inference.py": "8ef8153b910eedf9e8aaa763c7237f85975a495d2517461b91da2b075aa1e76c",
+      "requirements.txt": "e2a7250ae77abc61d267d134ed4ba35c988685f3a2fd0919afda228b7bd13961"
+    }
+  },
+  "folds": {
+    "T01": {
+      "train": [
+        "T28",
+        "T38",
+        "T46"
+      ],
+      "test": [
+        "T05",
+        "T11",
+        "T17"
+      ],
+      "fit_seed": 3290593215,
+      "point_seeds": {
+        "T05": 1622410407,
+        "T11": 912430738,
+        "T17": 1681770744
+      }
+    },
+    "T24": {
+      "train": [
+        "T39",
+        "T11",
+        "T46"
+      ],
+      "test": [
+        "T26"
+      ],
+      "fit_seed": 1547273344,
+      "point_seeds": {
+        "T26": 3713243827
+      }
+    },
+    "T28": {
+      "train": [
+        "T46",
+        "T17",
+        "T39"
+      ],
+      "test": [
+        "T28"
+      ],
+      "fit_seed": 1193940678,
+      "point_seeds": {
+        "T28": 2896450026
+      }
+    },
+    "T32": {
+      "train": [
+        "T28",
+        "T26",
+        "T11"
+      ],
+      "test": [
+        "T38",
+        "T39"
+      ],
+      "fit_seed": 2413654365,
+      "point_seeds": {
+        "T38": 3161683470,
+        "T39": 3748253496
+      }
+    },
+    "T40": {
+      "train": [
+        "T11",
+        "T38",
+        "T26"
+      ],
+      "test": [
+        "T44",
+        "T46"
+      ],
+      "fit_seed": 396704896,
+      "point_seeds": {
+        "T44": 517103456,
+        "T46": 4131648400
+      }
+    }
+  },
+  "seed_offset": 0,
+  "training": {
+    "model": "DeepLabV3Wrapper",
+    "input_channels": 1,
+    "output_channels": 1,
+    "size": [
+      512,
+      512
+    ],
+    "epochs": 60,
+    "batch_size": 1,
+    "optimizer": "Adam",
+    "learning_rate": 0.0001,
+    "bce": 0.7,
+    "soft_dice": 0.3,
+    "freeze_batchnorm": true
+  },
+  "filters": {
+    "min_area": 1000,
+    "threshold": 0.5,
+    "extent_threshold": 0.8,
+    "minimum_axis": 275,
+    "condition": "or"
+  },
+  "decoder": {
+    "model": "vit_h",
+    "multimask_output": false,
+    "foreground": 0.9,
+    "count": 20,
+    "pool_factor": 10
+  },
+  "arms": [
+    "coarse",
+    "area",
+    "extent",
+    "unpruned",
+    "source",
+    "protected"
+  ],
+  "primary": "protected",
+  "control": "source",
+  "safeguards": [
+    "source",
+    "unpruned"
+  ],
+  "threads": 4,
+  "limits": {
+    "max_fits": 5,
+    "max_cpu_hours": 36,
+    "max_seconds": 28800,
+    "max_gb": 24,
+    "max_attempts": 2,
+    "fit_seconds": 4200,
+    "predict_seconds": 1200
+  },
+  "checkpoints": {
+    "coarse": {
+      "file": "deeplabv3_resnet50_coco-cd0a2569.pth",
+      "sha256": "cd0a25694c4a0f7106b38f4938bf90a874f2f241cc410b8f63c7024399538f06",
+      "bytes": 168312152,
+      "url": "https://download.pytorch.org/models/deeplabv3_resnet50_coco-cd0a2569.pth"
+    },
+    "decoder": {
+      "file": "sam_vit_h_4b8939.pth",
+      "sha256": "a7bf3b02f3ebf1267aba913ff637d9a2d5c33d3173bb679e46d9f338c26f262e",
+      "bytes": 2564550879,
+      "url": "https://dl.fbaipublicfiles.com/segment_anything/sam_vit_h_4b8939.pth"
+    }
+  }
+}

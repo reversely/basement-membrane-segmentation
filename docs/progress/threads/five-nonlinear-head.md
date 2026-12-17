@@ -134,6 +134,12 @@ An implementation agent submitted a candidate and tests.
 
 Direct centerline supervision should shorten mean omissions and improve faint reach and route preference.
 
+### CoFi · register three prompt policies and six masks
+
+2026-12-17 · 07:02 UTC · Controlled fit · [Full entry](../cycles/journal.md#model-investigations-transfer-cofi-lung)
+
+Protecting rejected foreground from negative sampling will shorten final longest missed lengths versus source filtering, especially where source negatives occupy missed intervals. Lower intermediate coverage can still produce better final masks.
+
 ## Related questions
 
 - [Does nonlinear feature mixing help?](nonlinear-head.md)
@@ -141,4 +147,5 @@ Direct centerline supervision should shorten mean omissions and improve faint re
 - [Five regions · Which combinations transfer?](five-joint-t28-0.md)
 - [Match training recall · overlap-tanh](match-five-nonlinear-head.md)
 - [What does CoFi remove before prompting?](cofi.md)
+- [Can protecting rejected foreground shorten missed stretches?](cofi-lung.md)
 - [Reward coverage of each complete training centerline](loss-five-nonlinear-head.md)

@@ -1,0 +1,24 @@
+{
+  "registration": "e44b555c2720327fc4744de5946705b2bb8e9ad4a874500258db79a66c8ca803",
+  "outcome": "150d3bf5cd7c476355df5f8765981834090621dde99a3a429904a123baa2869f",
+  "packet": "4a830408e6e7e3bfe855e3c2a72445956a43417e60b0be708936422fb34137b0",
+  "review": {
+    "finding": "The weakest-quarter loss achieved mean five-region Dice 0.44694, precision 0.47625 and recall 0.53535. Against the archive (Dice 0.43586), Dice gained 0.01108 (+2.54% relative), precision gained 0.02983 and recall gained 0.02795. Against the fresh logistic refit (0.43604), Dice gained 0.01090 (+2.50%), precision gained 0.02917 and recall gained 0.02826. Against both the parent and zero-weight control (0.45286), Dice fell 0.00592 (−1.31%), precision fell 0.01176 and recall gained 0.01040. Parent and zero-weight results agree exactly. The candidate won three of five regions against archive and refit, but only one against the matched control.",
+    "regional_risk": "Against the matched control, T28 gained 0.01836 Dice and 0.03062 recall. T32 gained 0.05931 recall but lost 0.02470 Dice and 0.03151 precision. T40 lost 0.00340 Dice and 0.03114 precision against the parent. Against archive, T40 lost 0.07299 Dice and 0.16900 recall despite gaining 0.14636 precision. False bridges remain unconfirmed.",
+    "mechanism": "rejected",
+    "reasoning": "The preregistered overall rejection rule fired because mean Dice declined against the active control, despite improvement against the refit and a mean omission reduction of 69.94 nm against the active control. The narrower recurrent-loss explanation survived its recall rejection criterion because both T28 and T32 improved. Equal-area course recovery R gained 0.01523 and faint reach F gained 0.02426, while route preference P fell 0.00784 and Q10 retrieval fell 0.05976 against the parent. These results suggest improved reach with impaired selectivity. They do not establish a net benefit from weakest-quarter selection.",
+    "next_experiment": "Compare the weakest-quarter loss with a uniformly random quarter of annotated skeleton pixels at coefficient one. This isolates whether difficulty-based selection adds value beyond increased positive weighting. Retain the zero-weight parent and fresh refit as references.",
+    "control": "Match skeleton masks, selected pixel count, initialization, folds, features, batches, optimizer, convergence requirements, update budget, calibration and threshold protocol. Use existing drawings only.",
+    "reject_if": "Reject the difficulty-selection explanation if weakest-quarter selection fails to improve equally weighted mean Dice over the random-quarter control while reducing mean omission length."
+  },
+  "response_digest": "0af976168eca514f82f749f368ed12c1c4f5e5941511aeb68914067c2cd4cc47",
+  "turn": "2b0442db4e50837334cc53244db1517a4f28a9a8068415d86e2174a16cdb09fc",
+  "usage": {
+    "input_tokens": 12283,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 583,
+    "reasoning_output_tokens": 30
+  },
+  "completed": "2026-12-17T07:05:16.778639+00:00"
+}

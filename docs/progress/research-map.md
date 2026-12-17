@@ -44,7 +44,7 @@ How much spatial information survives the frozen encoder, and at which depth?
 | [Second draw · Which transformer block follows the drawing?](threads/encoder-depth-repeat.md) | Supported | Middle changed Dice by +2.008 pp against the parent (+5.42% relative) and +3.139 pp against late. Route preference changed by +3.222 pp against the parent and +3.985 pp against late. |
 | [Five regions · Which transformer block follows the drawing?](threads/five-encoder-depth.md) | Supported | 45.29% Dice across all five studied regions. +1.701 pp against archived overlap (+3.90% relative). Precision +4.159 pp, recall +1.754 pp. Dice increased in 4 of five regions. |
 | [Match training recall · overlap-middle](threads/match-five-encoder-depth.md) | Supported | Validation Dice 45.71%, +1.609 pp against the matched control (+3.65% relative). Held-out recall changed by +2.917 pp. This is a threshold diagnostic. |
-| [Train on the lowest-scoring quarter of the centerline](threads/loss-five-encoder-depth.md) | Registered | 4 agent tests passed. Independent checks covered 12 value and gradient comparisons using 10,309 real training logits and their subsets. |
+| [Train on the lowest-scoring quarter of the centerline](threads/loss-five-encoder-depth.md) | Mixed | 44.69% Dice across all five studied regions. +1.108 pp against archived overlap (+2.54% relative). Precision +2.983 pp, recall +2.795 pp. Dice increased in 3 of five regions. |
 
 [Area review](literature/representation/README.md) · 6 searches · 43 distinct IDs · 17 retained abstracts · [2 open proposals](literature/agenda.md#representation)
 
@@ -90,6 +90,7 @@ Can a dense model and a point-guided decoder recover missed stretches without ex
 | [Can three examples teach a dense coarse mask?](threads/cofi-coarse.md) | Review | The repository specifies the method. Its lung prediction quality is unmeasured. |
 | [Where do the positive and negative points land?](threads/cofi-prompts.md) | Review | The repository specifies the method. Its lung prediction quality is unmeasured. |
 | [Does the prompted decoder improve the coarse mask?](threads/cofi-decoder.md) | Review | The repository specifies the method. Its lung prediction quality is unmeasured. |
+| [Can protecting rejected foreground shorten missed stretches?](threads/cofi-lung.md) | Registered | Three training images for each of five excluded regions. Six paired masks per field. |
 
 [Area review](literature/prompting/README.md) · 2 searches · 12 distinct IDs · 3 retained abstracts · [0 open proposals](literature/agenda.md#prompting)
 

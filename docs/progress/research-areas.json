@@ -120,7 +120,7 @@
       "id": "prompting",
       "title": "Few-shot segmentation and automatic prompts",
       "question": "Can a dense model and a point-guided decoder recover missed stretches without excluding short or faint membrane?",
-      "lead": "CoFi and GBMSeg use different evidence to place a point. Measure the coarse mask, selection, prompts and decoding separately.",
+      "lead": "cofi",
       "threads": []
     },
     {

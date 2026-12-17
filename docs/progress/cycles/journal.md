@@ -1065,3 +1065,61 @@ Pair unit-weight tanh with zero-weight tanh using identical clean inputs, folds,
 Reject if mean omission length fails to decrease against zero-weight tanh, faint reach or route preference worsens against that control, or mean validation Dice gain is not strictly positive against each of zero-weight tanh and the fresh logistic refit.
 
 The zero-weight fit must reproduce the parent before the supplied objective can be compared.
+
+<a id="model-investigations-transfer-cofi-lung"></a>
+
+## 2026-12-17 · 07:02 UTC | CoFi · register three prompt policies and six masks
+
+Controlled fit · [cofi-lung](../threads/cofi-lung.md) · [cofi](../threads/cofi.md) · [cofi-coarse](../threads/cofi-coarse.md) · [cofi-prompts](../threads/cofi-prompts.md) · [cofi-decoder](../threads/cofi-decoder.md) · [five-nonlinear-head](../threads/five-nonlinear-head.md) · [Source](../cycles/model-investigations/references/cofi/transfer.json)
+
+Protecting rejected foreground from negative sampling will shorten final longest missed lengths versus source filtering, especially where source negatives occupy missed intervals. Lower intermediate coverage can still produce better final masks.
+
+For each held-out overlap group, preselect three training images outside it. Train one shared 512-square, single-channel DeepLabV3 with pretrained ResNet-50, frozen batch normalization, Adam 0.0001, batch one, 60 epochs and 70% BCE plus 30% soft Dice. Bilinearly resize probabilities to native resolution. Score coarse, area-only and area-plus-extent masks using source thresholds 0.5, 1000 pixels, 0.8 and 275 pixels on either axis. Run frozen original SAM ViT-H on unpruned, source-filtered and protected-filtered proposals. In the protected arm exclude rejected pixels only from negative eligibility. Match support, weights, seeds, sampling randomness, decoder settings and budgets. Use automatic positives ≥0.9 and negatives ≤0.1, random pools up to 200 and farthest-first up to 20 per class. Log shortfalls. No validation labels or clinician prompts.
+
+T01 · fit on T28, T38, T46, test on T05, T11, T17.
+
+T24 · fit on T39, T11, T46, test on T26.
+
+T28 · fit on T46, T17, T39, test on T28.
+
+T32 · fit on T28, T26, T11, test on T38, T39.
+
+T40 · fit on T11, T38, T26, test on T44, T46.
+
+Require protected final mean group Dice to equal or exceed both source-filtered and unpruned decoder Dice.
+
+Reject protection if the equally weighted five-group mean paired change in final longest omission versus source is nonnegative or the Dice guard fails. Persistent gaps despite retained positives weaken the proposed mechanism.
+
+A single support draw cannot establish stability across training sets.
+
+<a id="model-investigations-outcome-five-encoder-depth"></a>
+
+## 2026-12-17 · 07:04 UTC | Result · Train on the lowest-scoring quarter of the centerline
+
+Measured result · [loss-five-encoder-depth](../threads/loss-five-encoder-depth.md) · [match-five-encoder-depth](../threads/match-five-encoder-depth.md) · [five-encoder-depth](../threads/five-encoder-depth.md) · [Source](../experiments/loss-five-encoder-depth/results.json)
+
+44.69% Dice across all five studied regions. +1.108 pp against archived overlap (+2.54% relative). Precision +2.983 pp, recall +2.795 pp. Dice increased in 3 of five regions.
+
+-0.592 pp against zero weight (-1.31% relative).
+
+Regional changes against zero weight · T01 -0.431 pp, T24 -1.555 pp, T28 +1.836 pp, T32 -2.470 pp, T40 -0.340 pp
+
+Longest missed stretch change against zero weight · T05 -349.1 nm, T11 -32.4 nm, T17 -79.6 nm, T26 +15.4 nm, T28 -27.7 nm, T38 -20.2 nm, T39 -105.3 nm, T44 -32.0 nm, T46 +1.5 nm
+
+<a id="model-investigations-review-five-encoder-depth"></a>
+
+## 2026-12-17 · 07:05 UTC | Train on the lowest-scoring quarter of the centerline · rejected
+
+Investigator · [loss-five-encoder-depth](../threads/loss-five-encoder-depth.md) · [match-five-encoder-depth](../threads/match-five-encoder-depth.md) · [five-encoder-depth](../threads/five-encoder-depth.md) · [Source](../cycles/model-investigations/implementations/five-encoder-depth/report.json)
+
+The weakest-quarter loss achieved mean five-region Dice 0.44694, precision 0.47625 and recall 0.53535. Against the archive (Dice 0.43586), Dice gained 0.01108 (+2.54% relative), precision gained 0.02983 and recall gained 0.02795. Against the fresh logistic refit (0.43604), Dice gained 0.01090 (+2.50%), precision gained 0.02917 and recall gained 0.02826. Against both the parent and zero-weight control (0.45286), Dice fell 0.00592 (−1.31%), precision fell 0.01176 and recall gained 0.01040. Parent and zero-weight results agree exactly. The candidate won three of five regions against archive and refit, but only one against the matched control.
+
+Against the matched control, T28 gained 0.01836 Dice and 0.03062 recall. T32 gained 0.05931 recall but lost 0.02470 Dice and 0.03151 precision. T40 lost 0.00340 Dice and 0.03114 precision against the parent. Against archive, T40 lost 0.07299 Dice and 0.16900 recall despite gaining 0.14636 precision. False bridges remain unconfirmed.
+
+The preregistered overall rejection rule fired because mean Dice declined against the active control, despite improvement against the refit and a mean omission reduction of 69.94 nm against the active control. The narrower recurrent-loss explanation survived its recall rejection criterion because both T28 and T32 improved. Equal-area course recovery R gained 0.01523 and faint reach F gained 0.02426, while route preference P fell 0.00784 and Q10 retrieval fell 0.05976 against the parent. These results suggest improved reach with impaired selectivity. They do not establish a net benefit from weakest-quarter selection.
+
+Compare the weakest-quarter loss with a uniformly random quarter of annotated skeleton pixels at coefficient one. This isolates whether difficulty-based selection adds value beyond increased positive weighting. Retain the zero-weight parent and fresh refit as references.
+
+Match skeleton masks, selected pixel count, initialization, folds, features, batches, optimizer, convergence requirements, update budget, calibration and threshold protocol. Use existing drawings only.
+
+Reject the difficulty-selection explanation if weakest-quarter selection fails to improve equally weighted mean Dice over the random-quarter control while reducing mean omission length.
