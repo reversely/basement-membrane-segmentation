@@ -28,6 +28,11 @@ METHOD_PAGES = {
     '/method': 'docs/INTERPLANE.md',
     '/method/evidence': 'docs/progress/maps/interplane.md',
     '/method/literature': 'docs/progress/maps/interplane-literature.md',
+    **{'/method/maps/'+path.stem:path.relative_to(PROJECT).as_posix()
+       for path in sorted((PROJECT/'docs/progress/maps').glob('*.md'))
+       if path.stem not in {'interplane','interplane-literature'}},
+    **{'/method/studies/'+path.parent.name:path.relative_to(PROJECT).as_posix()
+       for path in sorted((PROJECT/'docs/progress/cycles').glob('*/protocol.md'))},
 }
 RENDERERS = {'/markdown-it.umd.min.js': 'markdown-it', '/katex.min.js': 'katex',
              '/mermaid.min.js': 'mermaid', '/three.module.min.js': 'three',

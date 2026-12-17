@@ -14,10 +14,11 @@ from .encoder import sha256
 from .valency import digest
 
 
+REFERENCE = 'reference-recognition'
 OVERLAP_OPERATORS = ('five-region','five-combinations','fixed-loss','refinement-transfer','site-control',
-                     'objective-matrix','paired-draw','joint-readouts')
+                     'objective-matrix','paired-draw','joint-readouts',REFERENCE)
 DIRECTIONAL = 'directional-continuity'
-FIELD_PREDICTION_OPERATORS = ('prompt-transfer','refinement','refinement-transfer','secondary-fusion',DIRECTIONAL)
+FIELD_PREDICTION_OPERATORS = ('prompt-transfer','refinement','refinement-transfer','secondary-fusion',DIRECTIONAL,REFERENCE)
 
 
 def read(path):
@@ -73,6 +74,8 @@ def _directional_key(design):
 
 def released_case(design, record, arm=None):
     result = record['results']
+    if design.get('operator')=='native-boundary':
+        raise PermissionError('Boundary profiles have no overlap prediction')
     if design.get('operator')==DIRECTIONAL:
         key = _directional_key(design) if arm is None else arm
         options = _directional_arms(design)
@@ -83,6 +86,13 @@ def released_case(design, record, arm=None):
     candidate = result.get('candidate','') if arm is None else arm
     if not isinstance(candidate,str) or not re.fullmatch(r'[a-z0-9-]+',candidate):
         raise ValueError('Invalid published prediction arm')
+    if design.get('operator')==REFERENCE:
+        if (design['branch']!='references' or design['search']!='all'
+                or candidate not in {'overlap-'+a for a in design['arms']}
+                or result['candidate']!='overlap-'+design['primary']
+                or set(result['fields'])!=set(MARKED) or set(result['queries'])!=set(MARKED)):
+            raise PermissionError('Arm is outside the published reference comparison')
+        return candidate,result
     if design.get('operator') in ('five-combinations','objective-matrix'):
         case = result.get('cases',{}).get(candidate)
         if (not candidate.startswith('overlap-') or candidate.removeprefix('overlap-') not in design['admitted']
@@ -113,6 +123,8 @@ def candidate_format(design, record, arm=None):
     if operator in OVERLAP_OPERATORS and search=='all':
         arm = candidate.removeprefix('overlap-')
         if candidate.startswith('overlap-') and arm in design['arms']:
+            if operator==REFERENCE:
+                return arm,candidate+'.npy'
             if operator!='refinement-transfer':
                 return arm,'overlap.npy'
             if arm==design['primary']:
@@ -125,6 +137,20 @@ def candidate_format(design, record, arm=None):
 def candidate_fields(design, record, arm=None):
     result = record['results']
     candidate,_ = released_case(design,record,arm)
+    if design.get('operator')==REFERENCE:
+        labels = {'overlap-'+a for a in design['arms']}
+        for field,row in result['fields'].items():
+            fold = MARKED[field]['group']
+            query = result['queries'][field]
+            groups = {f:m['group'] for f,m in MARKED.items() if m['group']!=fold}
+            if (query['field']!=field or query['fold']!=fold or query['training'] is not False
+                    or query['groups']!=groups or query['query_pitch_nm']!=MARKED[field]['image']['axis_i_step_nm']
+                    or query['sources']!={f:digest(result['references'][fold][f]) for f in groups}
+                    or set(query['thresholds'])!=labels or not labels<=row['metrics'].keys()
+                    or any(t!=row['thresholds'][k] or not np.isfinite(t)
+                           or t!=result['calibration'][fold][k.removeprefix('overlap-')]['threshold']
+                           for k,t in query['thresholds'].items())):
+                raise ValueError('Unverified reference query, support or calibration')
     if design.get('operator')==DIRECTIONAL:
         draw,method = _directional_arms(design)[candidate]
         return {f:row[draw['trial']]['deployed'][method] for f,row in result['fields'].items()
@@ -152,6 +178,8 @@ def fixed_preview_fields(project, best):
     try:
         root, design, record, identity = release(project,best['trial'])
         candidate,case = released_case(design,record,best['arm'])
+        if design.get('operator')==REFERENCE and candidate!=case['candidate']:
+            return {}
         if case.get('reference')!='overlap-archive':
             return {}
         estimate = case['comparisons']['overlap-archive']['estimate']
@@ -194,6 +222,12 @@ def trial_previews(project):
                 if field not in previews or completed > previews[field]['completed']:
                     previews[field] = dict(trial=name,candidate=candidate,completed=completed,dice=metrics['dice'],
                                            grid=grid)
+                    if design.get('operator')==REFERENCE:
+                        row = record['results']['fields'][field]
+                        arms = {k:dict(method=k.removeprefix('overlap-'),threshold=t,
+                                       **{m:row['metrics'][k]['whole'][m] for m in ('dice','precision','recall')})
+                                for k,t in record['results']['queries'][field]['thresholds'].items()}
+                        previews[field].update(arm=record['results']['candidate'],arms=arms)
         except (OSError, ValueError, KeyError, sqlite3.Error):
             continue
     return previews
@@ -370,6 +404,21 @@ def _directional_prediction(project, root, registration, record, identity, field
 def _prediction_path(project, name, root, design, record, identity, field, label):
     candidate, filename = candidate_format(design,record,label)
     receipt,_,directory = prediction_receipt(root,design,identity,field,candidate)
+    if design['operator']==REFERENCE:
+        from .trial_measure import field_report
+
+        results,fold = record['results'],MARKED[field]['group']
+        query = results['queries'][field]
+        evaluated,_,_ = _receipt(root,design,identity,field,field,'evaluate',score_rows(root,identity,'evaluate'))
+        calibrated,_,_ = _receipt(root,design,identity,field,candidate,'calibrate',score_rows(root,identity,'calibrate'))
+        if (design['proposal']!=name or receipt['result']!=query
+                or query['trace']!=receipt['products']['nearest.npz']
+                or calibrated['result']!=results['calibration'][fold][candidate]
+                or set(calibrated['result']['inputs'])!=set(query['sources'])
+                or field_report(evaluated['result'])!=results['fields'][field]
+                or evaluated['products']['details.json.gz']!=results['fields'][field]['details']
+                or (directory/filename).is_symlink()):
+            raise ValueError('Changed published reference products or training cutoff')
     if design['operator']=='secondary-fusion':
         # This draw fitted only the missing controls. The tested gate belongs to the earlier released pair.
         row = record['results']['fields'][field]
@@ -417,6 +466,8 @@ def trial_overlay(project, name, field, preview, arm=None):
         path = _prediction_path(project,name,root,design,record,identity,field,label)
         score = np.load(path,allow_pickle=False)
         threshold = record['results']['fields'][field]['thresholds'][label]
+        if design['operator']==REFERENCE and (score.dtype!=np.float32 or not np.isfinite(score).all()):
+            raise ValueError('Expected a finite native reference prediction')
     if not re.fullmatch(r'[A-Za-z0-9_-]{1,64}',design['study']):
         raise ValueError('Invalid comparison source run')
     config = read(project/'.nomad'/design['study']/'config.json')

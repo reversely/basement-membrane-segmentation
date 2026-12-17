@@ -161,6 +161,44 @@ def inspect(url, output):
                     return p?.value===stage.done&&p.max===stage.total&&panel.innerText.includes('Serial face '+record.current.fold);
                 }""")
                 snapshot('recognition-'+name)
+            evidence=page.evaluate("""() => Object.values(topics).filter(t=>t.criterion)
+                .map(t=>[t.id,t.area])""")
+            for name,area in evidence:
+                page.goto(url+'/research?area='+area+'&thread='+name+'#evidenceQuestion')
+                page.wait_for_selector('#evidenceQuestion')
+                assert page.evaluate("""() => {
+                    const panel=document.querySelector('#evidenceQuestion');
+                    if(!thread.criterion.every(line=>panel.textContent.includes(line)))return false;
+                    if(thread.outcome){
+                        const rows=thread.observations.rows.length;
+                        return panel.innerText.includes(thread.decision)&&
+                            [...document.querySelectorAll('.resultCard table')].some(t=>t.rows.length===rows+1);
+                    }
+                    const record=data.trials.find(t=>t.id===thread.trial);
+                    if(record?.status!=='running'||!record.current)return true;
+                    const step=record.stages.find(s=>s.phase===record.current.phase);
+                    const bar=panel.querySelector('progress');
+                    return bar?.value===step.done&&bar.max===step.total&&panel.innerText.includes(record.current.fold);
+                }""")
+                snapshot('evidence-'+name)
+                routes=page.locator('#evidenceQuestion a[href^="/method/"]').evaluate_all(
+                    "links=>links.map(a=>a.getAttribute('href'))")
+                assert len(routes)==2
+                for route in routes:
+                    doc=page.request.get(url+'/api'+route).json()
+                    assert doc['pages'][route]==doc['source']
+                    page.goto(url+route)
+                    page.wait_for_function("document.querySelector('#connection').textContent==='Repository copy'")
+                    assert page.locator('#alert').is_hidden()
+                    assert page.locator('#brief h1').inner_text()==doc['markdown'].splitlines()[0].removeprefix('# ')
+                    diagrams=len(re.findall(r'^```mermaid\s*$',doc['markdown'],re.M))
+                    assert page.locator('#brief .diagram svg').count()==diagrams
+                    if route.startswith('/method/studies/'):
+                        assert diagrams>0 and page.locator('#brief .diagram svg .node').count()>0
+                        snapshot('protocol-'+name)
+                    else:
+                        assert page.locator('#brief table').count()>0 and 'Valency' in page.locator('#brief').inner_text()
+                        snapshot('literature-'+name)
             page.goto(url+'/research?area=context&thread=overlap#fields')
             page.wait_for_selector('.field-matrix tbody tr')
             page.get_by_label('Field', exact=True).select_option('T17')

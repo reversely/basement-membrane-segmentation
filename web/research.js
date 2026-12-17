@@ -383,6 +383,7 @@ function trialProgress(summary){
     }
     if(!step)return;
     const labels={allocation:'Check training weights',fit:'Train classifiers',reference:'Verify parent',
+      bank:'Collect training examples',project:'Match training fields',
       calibrate:'Calibrate thresholds',predict:'Seal predictions',evaluate:'Measure agreement'};
     const title=labels[step.phase]||step.phase, row=el('div',null,'trialStage');
     const track=el('progress');
@@ -392,9 +393,13 @@ function trialProgress(summary){
     row.append(el('strong',title),el('span',step.done+' / '+step.total));
     live.append(row,track);
     if(info.current){
-      const location=thread.registration?.design?.operator==='serial-transfer'
-        ? 'Serial face '+info.current.fold : info.current.fold+' held out';
-      live.append(el('small',[location,info.current.method].join(' · ')));
+      const operator=thread.registration?.design?.operator;
+      const {fold,method}=info.current;
+      const location=operator==='serial-transfer'?'Serial face '+fold:
+        operator==='native-boundary'?'Profile field '+fold:fold+' held out';
+      const task=operator==='reference-recognition'&&['project','bank'].includes(step.phase)?
+        'Training field '+method:method;
+      live.append(el('small',[location,task].join(' · ')));
     }
     if(step.blocked)live.append(el('small',step.blocked+' jobs require attention.'));
   }
@@ -503,6 +508,39 @@ function serialQuestion(summary){
   summary.append(reasons);
 }
 
+function evidenceQuestion(summary){
+  summary.id='evidenceQuestion';
+  const result=thread.outcome?.results;
+  const row=el('div',null,'metricRow');
+  summary.append(el('small',thread.method));
+  if(result&&thread.effects.length){
+    const effect=thread.effects.at(-1);
+    row.append(metric('Parent Dice',pct(effect.parent.dice)),metric('New Dice',pct(effect.candidate.dice)),
+      metric('Change',delta(effect.delta.dice),tone(effect.delta.dice)),
+      metric('Relative',delta(effect.relative,'%'),tone(effect.relative)));
+  }else if(result){
+    const v=result.metrics[result.candidate];
+    row.append(metric('Common sites',result.common+' / '+result.total),
+      metric('Intensity error',v.mae==null?'Unavailable':v.mae.toFixed(2)),
+      metric('Both signs',pct(v.joint)),metric('Abstentions',result.coverage[result.candidate].abstained));
+  }
+  if(row.childElementCount)summary.append(row);
+  trialProgress(summary);
+  if(result)summary.append(el('p',thread.decision));
+  const question=details('Why was this comparison opened?');
+  question.open=!result;
+  for(const line of thread.criterion)question.append(el('p',line));
+  for(const id of thread.related){
+    const t=topics[id];
+    question.append(link(t.title+' →',route(t.area,'findings',id)),el('br'));
+  }
+  if(thread.caution)question.append(prose('Counterexample',thread.caution));
+  const links=el('p');
+  links.append(link('Evidence and literature','/method/maps/'+thread.evidence_map.replace(/\.md$/,'')),
+    document.createTextNode(' · '),link('Study protocol','/method/studies/'+thread.cycle));
+  summary.append(question,links);
+}
+
 function findings(){
   const layout=el('div',null,'reading'),aside=el('aside'),main=el('article');
   for(const t of area.threads){
@@ -514,6 +552,7 @@ function findings(){
   const summary=el('section',null,'resultCard');
   summary.append(title(thread.title, thread.status));
   if(thread.trigger)scoredQuestion(summary);
+  if(thread.criterion)evidenceQuestion(summary);
   if(thread.registration?.design?.operator==='serial-transfer')serialQuestion(summary);
   const top=thread.effects.at(-1);
   if(top&&thread.effects.length<=3){
@@ -561,7 +600,7 @@ function findings(){
   }
   const context=details('Interpretation and next decision');
   context.open=!thread.effects.length&&!thread.observations&&!thread.contrasts;
-  if(!thread.trigger||!thread.outcome)context.append(el('p',thread.decision));
+  if(!(thread.trigger||thread.criterion)||!thread.outcome)context.append(el('p',thread.decision));
   context.append(prose('Prediction',thread.prediction));
   if(!thread.trigger)context.append(prose('Matched control',thread.control));
   if(thread.caution)context.append(prose('Counterevidence',thread.caution));

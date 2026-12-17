@@ -82,14 +82,22 @@ function revealSection(){
 
 async function load(){
   const active=$('documents').querySelector('a[href="'+location.pathname+'"]');
-  active.setAttribute('aria-current','page');
-  document.title=active.textContent+' · INTERPLANE';
+  if(active)active.setAttribute('aria-current','page');
   const response=await fetch('/api'+location.pathname,{cache:'no-store'});
   if(!response.ok)throw Error('Could not open the research document.');
   const data=await response.json();
   const article=$('brief');
   $('source').href=repo+data.source;
   article.innerHTML=readerFor(data).render(data.markdown);
+  const title=active?.textContent||article.querySelector('h1')?.textContent||'Research map';
+  document.title=title+' · INTERPLANE';
+  if(!active){
+    const label=document.createElement('a');
+    label.href=location.pathname;
+    label.setAttribute('aria-current','page');
+    label.textContent=location.pathname.startsWith('/method/studies/')?'Study protocol':'Research map';
+    $('documents').append(label);
+  }
   for(const table of article.querySelectorAll('table')){
     const wrapper=document.createElement('div');
     wrapper.className='tableBox';
