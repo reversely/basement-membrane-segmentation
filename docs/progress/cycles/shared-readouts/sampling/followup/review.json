@@ -1,0 +1,94 @@
+{
+  "response_digest": "5f13fd49e1d49715b45c74ffe9d0b256d0415edb3621aa4005a149651ba66ad1",
+  "turn": "685e057a366dd60f1713fe32bb9e35052be5fc9e7f1e0dfaa728feaa0f1976f0",
+  "usage": {
+    "input_tokens": 13818,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 973,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T18:22:54.784245+00:00",
+  "review": {
+    "action": "propose",
+    "screening": [
+      {
+        "id": "2309.08727v1",
+        "status": "background",
+        "reason": "Inference-tailored sampling addresses tubular segmentation but depends on minimal-path inference and does not isolate negative difficulty."
+      },
+      {
+        "id": "38112883",
+        "status": "background",
+        "reason": "Retinal continuity results motivate monitoring breaks, but thickened supervision changes the learning target."
+      },
+      {
+        "id": "2610.39880v1",
+        "status": "excluded",
+        "reason": "Truncated abstract concerns coarse-label survival, a different intervention."
+      },
+      {
+        "id": "2604.13479v2",
+        "status": "background",
+        "reason": "Distinguishes frequency from difficulty at class level without testing spatial allocation within negative pixels."
+      },
+      {
+        "id": "1910.09783v1",
+        "status": "background",
+        "reason": "Weakly annotated cell segmentation is relevant, but regularization and explicit gap labels change supervision."
+      },
+      {
+        "id": "1709.02764v4",
+        "status": "included",
+        "reason": "Error-guided sampling in dense medical segmentation directly motivates controlling difficulty when changing sampling."
+      },
+      {
+        "id": "2301.01079v1",
+        "status": "included",
+        "reason": "Histology detection illustrates mining-regime selection and the confounding effects of augmentation and ensembling."
+      },
+      {
+        "id": "38116763",
+        "status": "included",
+        "reason": "Weak-label pathology ablations provide counterevidence to a blanket claim that mining difficult negatives is harmful."
+      },
+      {
+        "id": "40556770",
+        "status": "background",
+        "reason": "Slide classification combines negative mining with ranking loss and offers no pixel-level allocation comparison."
+      },
+      {
+        "id": "2410.02212v1",
+        "status": "excluded",
+        "reason": "Apparent duplicate of the slide-classification abstract, with no independent evidence."
+      },
+      {
+        "id": "2201.02445v3",
+        "status": "excluded",
+        "reason": "Truncated abstract assumes fully negative images, which incomplete drawings cannot certify."
+      },
+      {
+        "id": "1808.04285v1",
+        "status": "excluded",
+        "reason": "Temporal isolation supplies negative evidence unavailable in static TEM images."
+      }
+    ],
+    "sources": [
+      "1709.02764v4",
+      "2301.01079v1",
+      "38116763"
+    ],
+    "finding": "Retain the incumbent and signed mask decision. Test whether spatial dispersion improves drawn-overlap Dice without sacrificing precision when teacher-estimated negative difficulty is matched. The previous allocation substantially lowered weighted teacher logits, leaving this mechanism unresolved. Error-guided segmentation and pathology mining reports support taking difficulty seriously. None establishes a benefit from dispersion at fixed difficulty.",
+    "limitation": "The strongest contrary evidence is local. Ordered regrouping beat dispersion on all three overlap measures. Both T40 drawings lost Dice despite shorter regional omissions, and recall matching left a 0.00912 precision deficit against the incumbent. T28 alone drove much of the apparent omission benefit. Published mining successes also challenge any assumption that difficult negatives inherently damage performance. Their anatomy, labels, endpoints and bundled interventions preclude effect-size transfer. Teacher logits proxy difficulty imperfectly. Undrawn structures can be genuine positives, so measured precision cannot establish biological false-positive rates. Nine reused drawings support exploratory paired comparisons only.",
+    "change": "Within each training fold and image, freeze incumbent teacher logits and bin eligible negative pixels into intervals of width 0.05 logit. Redistribute the existing weights within each interval to minimize spatial concentration using the previous spatial statistic. Preserve each interval's weight multiset, marked supervision and signed mask. Leave singleton bins unchanged. Freeze all other training and inference settings.",
+    "prediction": "At matched difficulty, dispersion will improve equal-region mean overlap Dice against both the incumbent and randomized regrouping while preserving precision and recall, including in protected T40.",
+    "control": "Use 20 prespecified random partitions within the same strata, preserving spatial-arm group sizes and applying the same weight assignment rule. Pair initialization, training order and augmentation across arms. Average randomized results within drawing before regional aggregation. Use fixed incumbent thresholds and report original-grid sensitivity separately.",
+    "reject_if": "After admission, reject if against either comparator mean overlap Dice gain is ≤0, precision or recall gain is <0, fewer than three of five regions gain Dice, either T40 drawing loses Dice, or any leave-one-region-out mean Dice gain is ≤0. Reject grid robustness if original-grid mean Dice gain is ≤0 against either comparator.",
+    "prerequisites": "Existing clean images and incomplete drawings suffice conditionally. Verify fold isolation, recoverable eligible-pixel weights, coordinates, training-only logits and reproducible incumbent scoring. Before scoring require exact weight and supervision preservation, absolute weighted mean logit difference ≤0.01 against each control per fold, and at least 50% lower spatial concentration than the randomized median in every fold. These are proposed admission thresholds. If infeasible, defer for adequate within-stratum spatial variation. Independent efficacy and true negative assessment require fresh, exhaustively adjudicated regions."
+  },
+  "interpretation": "6a57cf1cbfbf29a603eeedc6e34dc96f5ed2e11858bd3c3013d75dd7a50e3398",
+  "searches": [
+    "8bba1d86655e2a0b5e9caef397731cf4452815d3b238f6b19291042fcb54a3f7",
+    "99fe6e7638685f499b9eb173e3df53e02a1091b565454a9288683f92b698cfcf"
+  ]
+}

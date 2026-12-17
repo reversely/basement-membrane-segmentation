@@ -1,0 +1,65 @@
+{
+  "response_digest": "716d41dcf81cc941e0529241fbec18221f7b2270a8e301fd350d9fdb50c1e17c",
+  "turn": "7dad5fb26a7e828ed62caa8a78a5ac131c98a2c2a58b0cf2e06fb3ae08a36d2d",
+  "usage": {
+    "input_tokens": 10342,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 343,
+    "reasoning_output_tokens": 23
+  },
+  "completed": "2026-12-17T18:28:57.237915+00:00",
+  "trial": "five-split-depth",
+  "review": "5210e005676f66f21f1b44b49b0b62536251dac4f3b00eb08a1c9eb300e7254c",
+  "classification": {
+    "inputs": [
+      {
+        "section": "change",
+        "origin": "acquired",
+        "evidence": "the clean image supports a continuous intensity profile"
+      },
+      {
+        "section": "change",
+        "origin": "acquired",
+        "evidence": "Fit one correction strength on training drawings."
+      },
+      {
+        "section": "change",
+        "origin": "derived",
+        "evidence": "Keep the signed masks and frozen constant late ensemble. Identify short interruptions between predicted endpoints."
+      },
+      {
+        "section": "control",
+        "origin": "derived",
+        "evidence": "Compare paired results against unchanged late averaging and an otherwise identical intensity-only correction with the same training-selected pixel budget."
+      },
+      {
+        "section": "control",
+        "origin": "acquired",
+        "evidence": "Calibrate each arm exclusively on training drawings under the registered operating rule"
+      },
+      {
+        "section": "prerequisites",
+        "origin": "acquired",
+        "evidence": "drawing registration, physical pixel scales"
+      },
+      {
+        "section": "prerequisites",
+        "origin": "derived",
+        "evidence": "Verify frozen prediction provenance, training/evaluation separation"
+      },
+      {
+        "section": "prerequisites",
+        "origin": "unknown",
+        "evidence": "Reconstruct the missing assignment record wherever needed to reproduce the frozen inputs."
+      },
+      {
+        "section": "prerequisites",
+        "origin": "acquired",
+        "evidence": "Confirm that marked internal gaps exist in training and evaluation, including T28, before fitting."
+      }
+    ],
+    "reason": "The missing assignment record is consequential because reproducing the frozen inputs requires recovering the original assignments. The proposal does not establish whether they can be recovered from supplied observations or verifiable derived products. Inventing assignments would be impermissible. The marked gaps must already exist. Independent adjudicated tracing is needed only for subsequent claims."
+  },
+  "decision": "defer"
+}

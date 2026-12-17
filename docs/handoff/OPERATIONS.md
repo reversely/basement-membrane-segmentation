@@ -38,6 +38,16 @@ Each plan permits one investigator, a review after release and two public
 literature searches. The investigator records the next controlled question
 or a reason to defer or close. Proposals do not authorize unregistered fits.
 
+After an experiment cycle completes, the supervisor checks each proposed
+successor under the original investigator allowance. An independent reader
+quotes the sources required by the intervention, controls and prerequisites.
+The [input rule](../../src/interplane/successor.py) excludes invented
+observations and defers missing or unverifiable inputs. The signed decision
+lives beside the review as `followup/inputs.json`. An eligible decision
+permits feasibility assessment only. A deferred decision needs new
+evidence before reconsideration. A rejected source cannot proceed to
+execution. Source decisions remain separate from measured scores.
+
 ```powershell
 .\interplane.cmd cycle --id model-investigations pause
 .\interplane.cmd submit cycle --id model-investigations resume

@@ -15,6 +15,7 @@ The leading candidate must improve on archived overlap and every registered matc
 | [overlap-split](threads/five-split-depth.md) | 51.77% | +8.19 pp | +18.78% | 57.33% | 54.83% | 5/5 | No |
 | [overlap-centerline-course-depth-examples-head](threads/centerline-joint-t28-0.md) | 48.81% | +5.22 pp | +11.98% | 54.61% | 53.23% | 4/5 | Yes |
 | [overlap-centerline-depth-examples-head](threads/centerline-joint-t28-0.md) | 48.64% | +5.06 pp | +11.61% | 54.47% | 53.05% | 4/5 | Yes |
+| [overlap-spatial](threads/five-local-ranking.md) | 48.55% | +4.97 pp | +11.39% | 53.98% | 52.91% | 4/5 | No |
 | [overlap-course-depth-examples-head](threads/five-joint-t28-0.md) | 48.40% | +4.81 pp | +11.04% | 53.83% | 53.06% | 4/5 | Yes |
 | [overlap-depth-examples-head](threads/five-joint-t28-0.md) | 48.24% | +4.66 pp | +10.68% | 54.00% | 53.18% | 4/5 | Yes |
 | [overlap-course-depth-head](threads/five-joint-t28-0.md) | 48.09% | +4.50 pp | +10.33% | 53.36% | 53.66% | 4/5 | Yes |
@@ -45,6 +46,8 @@ All arms use the same region weights. Each change is measured against the parent
 | [five-split-depth](threads/five-split-depth.md) | Reversed assignment | Diagnostic | 51.88% | +3.08 pp | +6.30% | 56.79% | 55.51% | 5 |
 | [five-split-depth](threads/five-split-depth.md) | Mean features | Control | 51.34% | +2.54 pp | +5.20% | 54.98% | 56.11% | 5 |
 | [five-split-depth](threads/five-split-depth.md) | Mean scores | Control | 52.30% | +3.50 pp | +7.16% | 60.56% | 54.18% | 4 |
+| [five-local-ranking](threads/five-local-ranking.md) | Local ranks | Primary | 48.55% | -0.26 pp | -0.52% | 53.98% | 52.91% | 2 |
+| [five-local-ranking](threads/five-local-ranking.md) | Sample-order ranks | Control | 48.76% | -0.045 pp | -0.091% | 54.46% | 53.45% | 3 |
 
 ## Where gains came from
 
@@ -55,6 +58,7 @@ Changes below use archived overlap on the same fields. Recovery measures coverag
 | overlap-split | +13.07 pp | +7.76 pp | +5.59 pp | +4.67 pp | -4.81 |
 | overlap-centerline-course-depth-examples-head | +10.77 pp | +8.26 pp | +0.34 pp | +13.71 pp | -3.71 |
 | overlap-centerline-depth-examples-head | +10.78 pp | +7.78 pp | +0.48 pp | +2.24 pp | -4.08 |
+| overlap-spatial | +10.36 pp | +7.30 pp | -0.27 pp | +4.05 pp | -3.16 |
 | overlap-course-depth-examples-head | +9.46 pp | +7.91 pp | -1.86 pp | -0.62 pp | -4.08 |
 | overlap-depth-examples-head | +9.39 pp | +7.78 pp | -1.29 pp | -3.45 pp | -4.08 |
 | overlap-course-depth-head | +9.63 pp | +7.08 pp | -1.36 pp | +3.35 pp | -3.65 |
@@ -938,4 +942,47 @@ The fixed 8+8 split will beat the parent and every required comparator on unroun
 
 Positive omission changes mean longer missed stretches along the drawing. The microscope scale converts lengths to nanometres. These values do not measure membrane thickness.
 
-**Next question** · Propose · Keep the signed masks and frozen constant late ensemble. Identify short interruptions between predicted endpoints. Within each gap, increase foreground scores only where opposing endpoint tangents agree with the connecting direction and the clean image supports a continuous intensity profile. Fit one correction strength on training drawings. Freeze gap length, tangent window and intensity criterion using training data before evaluation. Do not refit depth mixing or repeat the split.
+**Next question** · Needs additional evidence · The missing assignment record is consequential because reproducing the frozen inputs requires recovering the original assignments. The proposal does not establish whether they can be recovered from supplied observations or verifiable derived products. Inventing assignments would be impermissible. The marked gaps must already exist. Independent adjudicated tracing is needed only for subsequent claims.
+
+## overlap-spatial
+
+2026-12-17 18:21:24 UTC · Primary candidate · [Protocol](experiments/five-local-ranking/protocol.md) · [All scores](experiments/five-local-ranking/results.json)
+
+Spatial ranking will improve equal-region overlap Dice over every registered control, including the active parent, ordered ranking and removal of hard weighting. Mean recall will exceed both active and ordered controls, with recovery against the parent in at least two of T01, T28 and T32.
+
+| Control | Control Dice | Dice gain | Relative | Precision change | Recall change | Wins |
+| --- | --- | --- | --- | --- | --- | --- |
+| overlap-centerline-course-depth-examples-head | 48.81% | -0.26 pp | -0.52% | -0.63 pp | -0.32 pp | 2 |
+| overlap-archive | 43.59% | +4.97 pp | +11.39% | +9.33 pp | +2.17 pp | 4 |
+| overlap-linear | 43.60% | +4.95 pp | +11.34% | +9.27 pp | +2.20 pp | 4 |
+| overlap-head | 45.79% | +2.76 pp | +6.03% | +3.79 pp | +2.67 pp | 4 |
+| overlap-centerline | 46.78% | +1.77 pp | +3.79% | +3.39 pp | +0.62 pp | 4 |
+| overlap-course-depth-examples-head | 48.40% | +0.15 pp | +0.32% | +0.15 pp | -0.15 pp | 2 |
+| overlap-centerline-depth-examples-head | 48.64% | -0.094 pp | -0.19% | -0.50 pp | -0.14 pp | 2 |
+| overlap-centerline-course-examples-head | 47.39% | +1.16 pp | +2.45% | +2.22 pp | +1.27 pp | 3 |
+| overlap-centerline-course-depth-head | 48.08% | +0.48 pp | +0.99% | +0.84 pp | -1.30 pp | 3 |
+| overlap-ordered | 48.76% | -0.21 pp | -0.43% | -0.49 pp | -0.54 pp | 2 |
+
+| Region | Archive | Candidate | Dice change | Precision change | Recall change |
+| --- | --- | --- | --- | --- | --- |
+| T01 | 31.31% | 39.62% | +8.31 pp | +4.97 pp | +13.07 pp |
+| T24 | 57.92% | 63.68% | +5.76 pp | +6.75 pp | +4.91 pp |
+| T28 | 49.66% | 59.58% | +9.92 pp | +4.88 pp | +11.33 pp |
+| T32 | 33.29% | 38.12% | +4.83 pp | +4.36 pp | -4.35 pp |
+| T40 | 45.75% | 41.75% | -4.00 pp | +25.71 pp | -14.12 pp |
+
+| Field | Region | Archive | Candidate | Dice change | Precision | Recall | Longest omission change (nm) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| T05 | T01 | 19.10% | 29.68% | +10.57 pp | 21.12% | 49.91% | +44.4 |
+| T11 | T01 | 48.27% | 45.84% | -2.43 pp | 38.42% | 56.83% | -123.0 |
+| T17 | T01 | 26.55% | 43.35% | +16.80 pp | 33.10% | 62.81% | -906.2 |
+| T26 | T24 | 57.92% | 63.68% | +5.76 pp | 66.86% | 60.79% | -196.8 |
+| T28 | T28 | 49.66% | 59.58% | +9.92 pp | 72.50% | 50.56% | -1266.8 |
+| T38 | T32 | 30.65% | 35.41% | +4.77 pp | 23.53% | 71.50% | +55.8 |
+| T39 | T32 | 35.93% | 40.83% | +4.90 pp | 30.95% | 60.01% | -976.9 |
+| T44 | T40 | 47.49% | 57.97% | +10.48 pp | 78.31% | 46.02% | -176.7 |
+| T46 | T40 | 44.01% | 25.52% | -18.49 pp | 66.49% | 15.79% | -45.5 |
+
+Positive omission changes mean longer missed stretches along the drawing. The microscope scale converts lengths to nanometres. These values do not measure membrane thickness.
+
+**Next question** · Eligible for a feasibility check · Within each training fold and image, freeze incumbent teacher logits and bin eligible negative pixels into intervals of width 0.05 logit. Redistribute the existing weights within each interval to minimize spatial concentration using the previous spatial statistic. Preserve each interval's weight multiset, marked supervision and signed mask. Leave singleton bins unchanged. Freeze all other training and inference settings.

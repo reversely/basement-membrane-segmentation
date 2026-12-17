@@ -1,0 +1,39 @@
+{
+  "operator": "native-boundary",
+  "cycle": "flank-boundaries",
+  "assignment": "06f49e66c97296372b94ca719c73638885496bb6e67bf2baebc7a9b699c8a86e",
+  "area": "morphology",
+  "proposal": "native-flank-boundaries",
+  "primary": "sloping",
+  "limits": {
+    "max_attempts": 2,
+    "max_fits": 0,
+    "max_seconds": 3600,
+    "max_cpu_hours": 2,
+    "max_gb": 2
+  },
+  "source_trial": "directional-continuity",
+  "origin": {
+    "directional-continuity": {
+      "registration": "808f63ebb454198e92da49d89576865c83f177d55e79c7601b1e9edd2855758b",
+      "result": "1068f5d8b4510fa23cd3674fae3fa3a85aff79dca08592a35ff653d66e7fd595"
+    }
+  },
+  "search": "native",
+  "seed_offset": 0,
+  "arms": [
+    "gradient",
+    "flat",
+    "sloping",
+    "no_band"
+  ],
+  "branch": "boundaries",
+  "study": "fe6bf521-70cb-46d5-8cd3-721ff23631f4",
+  "acquisition": "f9d088799a0c82d2f44612d9fbf8d80346ee35bd8689102fefa28d39da75879e",
+  "original_lock": "5429714d56f2c9f07d612fbc7d0f62bad0af11313492e545094bee98f4c5842a",
+  "controls": [
+    "gradient",
+    "flat",
+    "no_band"
+  ]
+}

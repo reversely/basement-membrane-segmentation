@@ -1,0 +1,23 @@
+{
+  "response_digest": "027b4ad117606c08f1f5d41d10d2f82fc1e91ca96d835f956158cc625cd78994",
+  "turn": "255711e176689545685cf2378577aa6a8fedd79729a834209b4bf644c22b9a52",
+  "usage": {
+    "input_tokens": 14358,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 430,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T18:19:03.851297+00:00",
+  "screening": "c3335600bfea4e6e304fe81afef787035778917259ed3e37a7aa6c675c368d94",
+  "review": {
+    "action": "compare",
+    "fit": "exact",
+    "data": "available",
+    "reason": "The controlled protocol asks a distinct question about predicting reserved native profiles with recognition fixed. Both draws gained Dice against shuffling (+1.909 and +1.013 percentage points) while field contrast error rose (+0.304 and +0.125 grey levels). Shared-site errors also rose. Against frozen block 6, both aggregate measures improved, although T39 lost contrast fidelity twice. At T38-1, gradients reduced mismatch from 63.56% to 41.92% while retaining only 39 of 74 marks, down from 74. Guidance retained 50 at 46.03% mismatch. This was the sole unguided change among 36 assessed windows. These losses justify testing placement independently of overlap. The 52 locked windows and reproduced archived decisions on all 104 flanks support the comparison. Flat selection isolates the slope effect, archived gradients provide the existing comparator, and the line-only fit tests whether a band adds predictive value. All band arms share the affine readout.",
+    "prediction": "The primary sloping-band search will predict lower reserved-row mean absolute intensity error than all three controls and higher joint entry-fall and exit-rise support than both band controls, without fewer supported pairs across all 52 windows.",
+    "counterexample": "A neighbouring dark structure could persist across both flanks and the centre. The slope could absorb surrounding tissue while the endpoints follow that structure, improving both error and transition signs even when the intended course is split or absent.",
+    "falsifier": "On common sites, average within fields, then regions, weighting regions equally. Any tie or loss in a strict error or joint-support comparison fails. Fewer supported pairs across all 52 than either band control also fails. A field without common support makes the result unresolved.",
+    "limitation": "These previously examined windows were selected for bilateral support. Nearby rows share tissue and noise. Even a pass establishes only exploratory predictive performance on these windows. Apparent horizontal intercepts cannot establish generalization, anatomical boundaries, perpendicular thickness or genuine gaps."
+  }
+}

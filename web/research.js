@@ -551,6 +551,10 @@ function findings(){
   }
   const summary=el('section',null,'resultCard');
   summary.append(title(thread.title, thread.status));
+  if(thread.source_check){
+    const review=thread.source_check;
+    summary.append(prose('Next investigation · '+review.label,review.reason));
+  }
   if(thread.trigger)scoredQuestion(summary);
   if(thread.criterion)evidenceQuestion(summary);
   if(thread.registration?.design?.operator==='serial-transfer')serialQuestion(summary);

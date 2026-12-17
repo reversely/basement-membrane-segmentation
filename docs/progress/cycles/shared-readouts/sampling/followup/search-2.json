@@ -1,0 +1,100 @@
+{
+  "server": "valency",
+  "started": "2026-12-17T18:22:26.342551+00:00",
+  "query": {
+    "id": "search-2",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Can hard negative mining increase false positive rates or suppress faint structures in sparsely annotated microscopy images?",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  "plan": "6a57cf1cbfbf29a603eeedc6e34dc96f5ed2e11858bd3c3013d75dd7a50e3398",
+  "response_digest": "6428efb371aa7d6a3dca0dcdbcae2cea7523e41a87054ac85c08a8ff91bade20",
+  "papers": [
+    {
+      "id": "2301.01079v1",
+      "title": "Fine-Grained Hard Negative Mining: Generalizing Mitosis Detection with a Fifth of the MIDOG 2022 Dataset",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2301.01079",
+      "first_author": "Maxime W. Lafarge",
+      "author_count": 2,
+      "first_available": {
+        "value": "2023-01-03",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "38116763",
+      "title": "A robust model training strategy using hard negative mining in a weakly labeled dataset for lymphatic invasion in gastric cancer.",
+      "doi": "10.1002/cjp2.355",
+      "source": "pubmed",
+      "base_id": "38116763",
+      "first_author": "Lee, Jonghyun",
+      "author_count": 5,
+      "first_available": {
+        "value": "2023-12-20",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "40556770",
+      "title": "Hard Negative Sample Mining for Whole Slide Image Classification.",
+      "doi": "10.1007/978-3-031-72083-3_14",
+      "source": "pubmed",
+      "base_id": "40556770",
+      "first_author": "Huang, Wentao",
+      "author_count": 5
+    },
+    {
+      "id": "2410.02212v1",
+      "title": "Hard Negative Sample Mining for Whole Slide Image Classification",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2410.02212",
+      "first_author": "Wentao Huang",
+      "author_count": 5,
+      "first_available": {
+        "value": "2024-10-03",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2201.02445v3",
+      "title": "Negative Evidence Matters in Interpretable Histology Image Classification",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2201.02445",
+      "first_author": "Soufiane Belharbi",
+      "author_count": 5,
+      "first_available": {
+        "value": "2022-01-07",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "1808.04285v1",
+      "title": "Unsupervised Hard Example Mining from Videos for Improved Object Detection",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "1808.04285",
+      "first_author": "SouYoung Jin",
+      "author_count": 7,
+      "first_available": {
+        "value": "2018-08-13",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    }
+  ]
+}

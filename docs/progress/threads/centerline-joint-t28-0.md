@@ -327,6 +327,48 @@ The matched examples contrasts satisfy admission. Hard weighting gains 0.731 pp 
 
 Locked primary spatial. Newly scored arms include spatial, ordered.
 
+### Can annotated local references recover the correct course?
+
+2026-12-17 · 18:19 UTC · Evidence review · [Full entry](../cycles/journal.md#five-local-references-screening)
+
+Hard-example weighting changed mean Dice by +0.731 pp and recall by -0.977 pp.
+
+### Assess Can annotated local references recover the correct course?
+
+2026-12-17 · 18:19 UTC · Investigator · [Full entry](../cycles/journal.md#five-local-references-assignment)
+
+The matched comparison supports admission. M improved equal-region Dice by 0.731 percentage points and precision by 1.476 points, while recall fell 0.977 points and route preference fell 1.180 points. T01, T28 and T32 meet the joint failure criterion, exceeding the required two regions. T28 also lost 0.307 Dice points. The cutoff-independent route losses motivate testing whether spatially aligned local references recover missed courses. This question is distinct from depth averaging, hidden-interval completion and prompted segmentation. The nine drawings, frozen features, regional exclusions and nine competing controls support a controlled exploratory comparison.
+
+### Local examples from training drawings
+
+2026-12-17 · 18:19 UTC · Registration · [Full entry](../cycles/journal.md#five-local-references-registration)
+
+The registered local primary, the equal average of ranked M and N, will achieve strictly higher unrounded equal-region Dice than every control and improve both recall and route preference over M in at least two of T01, T28 and T32.
+
+### Can local ranks recover recall without losing the T40 gain?
+
+2026-12-17 · 18:21 UTC · Measured result · [Full entry](../cycles/journal.md#five-local-ranking-measured)
+
+The primary did not beat overlap-centerline-course-depth-examples-head, overlap-centerline-depth-examples-head, overlap-ordered. The recall prediction failed. Trade-offs include dice, recall, route.
+
+### Review the sampling result
+
+2026-12-17 · 18:22 UTC · Interpretation · [Full entry](../cycles/journal.md#five-local-ranking-interpret)
+
+Retain the incumbent and the signed mask decision. On nine reused drawings, spatial sampling failed both forecast predictions. Overlap Dice, precision and recall were 0.48551, 0.53976 and 0.52907. Candidate-minus-control differences in that order were −0.00256, −0.00631 and −0.00320 against the incumbent, and +0.04966, +0.09334 and +0.02166 against the archive. The ordered regrouping control also beat spatial sampling on all three measures (−0.00211, −0.00486, −0.00541). Removing course supervision likewise beat spatial sampling on Dice by 0.00094. Only two of five regions gained Dice, and every leave-one-region-out mean remained negative.
+
+### Follow the sampling evidence
+
+2026-12-17 · 18:22 UTC · Valency review · [Full entry](../cycles/journal.md#five-local-ranking-followup)
+
+Retain the incumbent and signed mask decision. Test whether spatial dispersion improves drawn-overlap Dice without sacrificing precision when teacher-estimated negative difficulty is matched. The previous allocation substantially lowered weighted teacher logits, leaving this mechanism unresolved. Error-guided segmentation and pathology mining reports support taking difficulty seriously. None establishes a benefit from dispersion at fixed difficulty.
+
+### Do separate depth projections and local ranks reinforce each other?
+
+2026-12-17 · 18:24 UTC · Evidence review · [Full entry](../cycles/journal.md#five-split-ranking-screening)
+
+Representation changed Dice by +2.966 pp. The required comparisons failed against overlap-late.
+
 ## Related questions
 
 - [Five regions · Which combinations transfer?](five-joint-t28-0.md)
@@ -335,3 +377,5 @@ Locked primary spatial. Newly scored arms include spatial, ordered.
 - [Do the TEM localization gains transfer to the marked serial face?](serial-frozen-depth.md)
 - [Can one head use two depths without losing T40?](five-split-depth.md)
 - [Can local ranks recover recall without losing the T40 gain?](five-local-ranking.md)
+- [Do separate depth projections and local ranks reinforce each other?](five-split-ranking.md)
+- [Can annotated local references recover the correct course?](five-local-references.md)

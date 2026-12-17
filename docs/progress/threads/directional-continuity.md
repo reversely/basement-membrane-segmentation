@@ -126,9 +126,46 @@ Propose a controlled mechanism test. The hypothesis is that slowly varying local
 
 The proposed gradient and displacement test requires manufactured perturbations. The project uses acquired images and observed measurements. No perturbed images, masks or scores were created.
 
+### Can two flanks predict the native edges between them?
+
+2026-12-17 · 18:18 UTC · Evidence review · [Full entry](../cycles/journal.md#native-flank-boundaries-screening)
+
+fusion-encoder-depth · at matched recall, direction versus shuffle changed Dice by +1.909 pp and contrast error by +0.304 grey levels.
+
+### Assess Can two flanks predict the native edges between them?
+
+2026-12-17 · 18:19 UTC · Investigator · [Full entry](../cycles/journal.md#native-flank-boundaries-assignment)
+
+The controlled protocol asks a distinct question about predicting reserved native profiles with recognition fixed. Both draws gained Dice against shuffling (+1.909 and +1.013 percentage points) while field contrast error rose (+0.304 and +0.125 grey levels). Shared-site errors also rose. Against frozen block 6, both aggregate measures improved, although T39 lost contrast fidelity twice. At T38-1, gradients reduced mismatch from 63.56% to 41.92% while retaining only 39 of 74 marks, down from 74. Guidance retained 50 at 46.03% mismatch. This was the sole unguided change among 36 assessed windows. These losses justify testing placement independently of overlap. The 52 locked windows and reproduced archived decisions on all 104 flanks support the comparison. Flat selection isolates the slope effect, archived gradients provide the existing comparator, and the line-only fit tests whether a band adds predictive value. All band arms share the affine readout.
+
+### Flank-only native profile prediction
+
+2026-12-17 · 18:19 UTC · Registration · [Full entry](../cycles/journal.md#native-flank-boundaries-registration)
+
+The primary sloping-band search will predict lower reserved-row mean absolute intensity error than all three controls and higher joint entry-fall and exit-rise support than both band controls, without fewer supported pairs across all 52 windows.
+
+### Can two flanks predict the native edges between them?
+
+2026-12-17 · 18:21 UTC · Measured result · [Full entry](../cycles/journal.md#native-flank-boundaries-result)
+
+18 of 52 sites support every comparison. No common sites in T17, T25
+
+### Can two flanks predict the native edges between them?
+
+2026-12-17 · 18:23 UTC · Interpretation · [Full entry](../cycles/journal.md#native-flank-boundaries-interpretation)
+
+Unresolved. Only 18 of 52 windows supported a common comparison, and two fields had none. The prespecified region-weighted effects on image error and transition support are therefore unavailable. Across all windows, the sloping band yielded 18 supported pairs (0.346), versus 5 (0.096) for gradients and 16 (0.308) for flat selection. The respective differences were +13 (+0.250) and +2 (+0.038). Availability was 52, 19 and 50, respectively. The line-only control covered all 52 and predicts no transitions. The supported-count condition was met, but efficacy remains unresolved.
+
+### Flank-only native profile prediction · propose
+
+2026-12-17 · 18:24 UTC · Literature review · [Full entry](../cycles/journal.md#native-flank-boundaries-followup)
+
+Test whether a coherent neighbouring dark band captures the apparent edge estimator more often than an equally dark but spatially incoherent distractor. Biological TEM reconstruction uses continuity cues alongside human proofreading and encounters ambiguous locations (18834903). This motivates a controlled susceptibility test. Neither abstract establishes the proposed effect.
+
 ## Related questions
 
 - [Local contrast fusion · offset 0](fusion-encoder-depth.md)
 - [Local contrast fusion · offset 10000](fusion-encoder-depth-repeat.md)
 - [Does spatial weighting improve block 6 and 9 fusion? · offset 0](controls-fusion-encoder-depth.md)
 - [Does spatial weighting improve block 6 and 9 fusion? · offset 10000](controls-fusion-encoder-depth-repeat.md)
+- [Can two flanks predict the native edges between them?](native-flank-boundaries.md)

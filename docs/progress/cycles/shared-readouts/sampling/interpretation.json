@@ -1,0 +1,25 @@
+{
+  "response_digest": "e41a4a3b1a4d784238e23e73e1e5ec32e3465cf1d939b0a8c5456f2c640510c3",
+  "turn": "cd0eb29a3d53fc01600cae4ed0280f67cd433ca53a84222764ec92b451cb50a4",
+  "usage": {
+    "input_tokens": 20504,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 675,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T18:22:18.465260+00:00",
+  "packet": "a61857e4ef97b4a178133436525564cb9a8a83b42145004cabb2f11787a58416",
+  "outcome": "33c479187219b4d178f2a00127c883ad333a86b46bc616046871be2326b095c0",
+  "hypotheses": {
+    "finding": "Retain the incumbent and the signed mask decision. On nine reused drawings, spatial sampling failed both forecast predictions. Overlap Dice, precision and recall were 0.48551, 0.53976 and 0.52907. Candidate-minus-control differences in that order were −0.00256, −0.00631 and −0.00320 against the incumbent, and +0.04966, +0.09334 and +0.02166 against the archive. The ordered regrouping control also beat spatial sampling on all three measures (−0.00211, −0.00486, −0.00541). Removing course supervision likewise beat spatial sampling on Dice by 0.00094. Only two of five regions gained Dice, and every leave-one-region-out mean remained negative.",
+    "counterexample": "Protected T40 had the largest regional overlap losses against the incumbent in Dice (−0.01240), precision (−0.01212) and recall (−0.00908) considered jointly. Dice trailed ordered sampling by 0.01056 and even the archive by 0.04002. T46 lost 0.01960 Dice. Both T40 drawings lost Dice despite regional omission shortening by 5.81 nm. Only T28 passed the overlap recovery check, short of two required regions. Its recall gain of 0.01535 cost 0.01649 precision, and its 169.13 nm omission reduction dominated the mean.",
+    "mechanism": "All five changed-weight assignments passed. Spatial concentration fell to approximately 0.00030 versus 0.19–0.21 for ordered and incumbent weighting. Weight distributions and marked supervision were preserved, but weighted teacher logits fell by 1.512–1.925 against ordered sampling. Easier negatives could explain the differences. One ordered partition provides limited evidence about incidental regrouping. Admission justified testing, independently of the failed forecast.",
+    "limitation": "Matching training recall within 0.000002 left overlap Dice, precision and recall differences of −0.00380, −0.00912 and +0.00036 against the incumbent. T40 still lost 0.00970 Dice. Original-grid matched differences were −0.00412, −0.01080 and +0.00062. Threshold adjustment did not resolve the precision deficit. Original-grid primary Dice fell 0.00469 despite two recovery checks passing. Original-to-overlap effects changed for P (+0.00215 to −0.00611), Q10 (+0.05992 to −0.09659) and omission (−13.04 to −41.91 nm). Err worsened on both grids, while R and F declined. These exploratory results establish neither efficacy nor independent transfer.",
+    "question": "Does spatial dispersion preserve precision when negative difficulty is held fixed? Reassign existing weights within narrow training-only teacher-logit strata, compare spatial allocation with repeated randomized partitions preserving group sizes, and require verified dispersion, matched difficulty and T40 protection before interpreting recovery.",
+    "queries": [
+      "Does spatially stratified sampling of background pixels improve thin structure segmentation when negative example difficulty is controlled?",
+      "Can hard negative mining increase false positive rates or suppress faint structures in sparsely annotated microscopy images?"
+    ]
+  }
+}

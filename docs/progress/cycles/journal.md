@@ -2406,3 +2406,225 @@ Locked primary spatial. Newly scored arms include spatial, ordered.
 Active comparator centerline-course-depth-examples-head. The unchanged model, archived overlap and registered removals keep their original fitted states and training cutoffs.
 
 Any tie or loss in primary overlap Dice against any required control defeats the Dice prediction. Failure to exceed both recall comparators or recover at least two recurring-loss regions defeats the recall prediction. Report T40 Dice or recall losses, reduced route preference and longer mean omissions as trade-offs. Invalid manipulations or missing evidence leave the comparison unresolved.
+
+<a id="native-flank-boundaries-screening"></a>
+
+## 2026-12-17 · 18:18 UTC | Can two flanks predict the native edges between them?
+
+Evidence review · [native-flank-boundaries](../threads/native-flank-boundaries.md) · [directional-continuity](../threads/directional-continuity.md) · [Source](../cycles/flank-boundaries/boundaries/screening.json)
+
+fusion-encoder-depth · at matched recall, direction versus shuffle changed Dice by +1.909 pp and contrast error by +0.304 grey levels.
+
+fusion-encoder-depth-repeat · at matched recall, direction versus shuffle changed Dice by +1.013 pp and contrast error by +0.125 grey levels.
+
+T38-1 · mismatched pixels fell from 63.56% to 41.92%, while overlap with the marked course fell from 74 to 39 of 74 pixels.
+
+<a id="native-flank-boundaries-assignment"></a>
+
+## 2026-12-17 · 18:19 UTC | Assess Can two flanks predict the native edges between them?
+
+Investigator · [native-flank-boundaries](../threads/native-flank-boundaries.md) · [directional-continuity](../threads/directional-continuity.md) · [Source](../cycles/flank-boundaries/boundaries/assignment.json)
+
+The controlled protocol asks a distinct question about predicting reserved native profiles with recognition fixed. Both draws gained Dice against shuffling (+1.909 and +1.013 percentage points) while field contrast error rose (+0.304 and +0.125 grey levels). Shared-site errors also rose. Against frozen block 6, both aggregate measures improved, although T39 lost contrast fidelity twice. At T38-1, gradients reduced mismatch from 63.56% to 41.92% while retaining only 39 of 74 marks, down from 74. Guidance retained 50 at 46.03% mismatch. This was the sole unguided change among 36 assessed windows. These losses justify testing placement independently of overlap. The 52 locked windows and reproduced archived decisions on all 104 flanks support the comparison. Flat selection isolates the slope effect, archived gradients provide the existing comparator, and the line-only fit tests whether a band adds predictive value. All band arms share the affine readout.
+
+The primary sloping-band search will predict lower reserved-row mean absolute intensity error than all three controls and higher joint entry-fall and exit-rise support than both band controls, without fewer supported pairs across all 52 windows.
+
+A neighbouring dark structure could persist across both flanks and the centre. The slope could absorb surrounding tissue while the endpoints follow that structure, improving both error and transition signs even when the intended course is split or absent.
+
+On common sites, average within fields, then regions, weighting regions equally. Any tie or loss in a strict error or joint-support comparison fails. Fewer supported pairs across all 52 than either band control also fails. A field without common support makes the result unresolved.
+
+These previously examined windows were selected for bilateral support. Nearby rows share tissue and noise. Even a pass establishes only exploratory predictive performance on these windows. Apparent horizontal intercepts cannot establish generalization, anatomical boundaries, perpendicular thickness or genuine gaps.
+
+<a id="native-flank-boundaries-registration"></a>
+
+## 2026-12-17 · 18:19 UTC | Flank-only native profile prediction
+
+Registration · [native-flank-boundaries](../threads/native-flank-boundaries.md) · [directional-continuity](../threads/directional-continuity.md) · [Source](../cycles/flank-boundaries/boundaries/registration.json)
+
+The primary sloping-band search will predict lower reserved-row mean absolute intensity error than all three controls and higher joint entry-fall and exit-rise support than both band controls, without fewer supported pairs across all 52 windows.
+
+Hold the sites fixed. Compare the original gradients, flat band and line without a band.
+
+On common sites, average within fields, then regions, weighting regions equally. Any tie or loss in a strict error or joint-support comparison fails. Fewer supported pairs across all 52 than either band control also fails. A field without common support makes the result unresolved.
+
+<a id="five-local-references-screening"></a>
+
+## 2026-12-17 · 18:19 UTC | Can annotated local references recover the correct course?
+
+Evidence review · [five-local-references](../threads/five-local-references.md) · [centerline-joint-t28-0](../threads/centerline-joint-t28-0.md) · [five-split-depth](../threads/five-split-depth.md) · [Source](../cycles/training-references/references/screening.json)
+
+Hard-example weighting changed mean Dice by +0.731 pp and recall by -0.977 pp.
+
+Regions losing recall and route preference despite higher precision · T01, T28, T32.
+
+The separate score-average control reached 52.30% Dice.
+
+<a id="five-local-references-assignment"></a>
+
+## 2026-12-17 · 18:19 UTC | Assess Can annotated local references recover the correct course?
+
+Investigator · [five-local-references](../threads/five-local-references.md) · [centerline-joint-t28-0](../threads/centerline-joint-t28-0.md) · [five-split-depth](../threads/five-split-depth.md) · [Source](../cycles/training-references/references/assignment.json)
+
+The matched comparison supports admission. M improved equal-region Dice by 0.731 percentage points and precision by 1.476 points, while recall fell 0.977 points and route preference fell 1.180 points. T01, T28 and T32 meet the joint failure criterion, exceeding the required two regions. T28 also lost 0.307 Dice points. The cutoff-independent route losses motivate testing whether spatially aligned local references recover missed courses. This question is distinct from depth averaging, hidden-interval completion and prompted segmentation. The nine drawings, frozen features, regional exclusions and nine competing controls support a controlled exploratory comparison.
+
+The registered local primary, the equal average of ranked M and N, will achieve strictly higher unrounded equal-region Dice than every control and improve both recall and route preference over M in at least two of T01, T28 and T32.
+
+The late depth average already reaches 52.304% Dice, 60.560% precision and 54.175% recall, exceeding M on all three measures. Complementary depth information may recover localization without retrieval. T40 also gained 3.231 Dice points, 2.854 recall points and 5.263 route points under weighting alone. It must remain included. The mean, shifted, paired and rank controls further challenge whether nearest spatial matches contribute independently.
+
+Reject the proposed gain if the primary ties or loses to any control on unrounded five-region Dice. A strict Dice victory without joint recall and route recovery in at least two triggered regions is mixed. Keep the registered primary and original prediction regardless of outcome.
+
+The reused panel supports exploratory comparison only. Route losses involve few credits, unmarked pixels lack independent negative adjudication, and T05 has no matching-pitch source. Neither retrieval similarity nor agreement with drawings establishes generalization, scale invariance, true anatomical boundaries or membrane width.
+
+<a id="five-local-references-registration"></a>
+
+## 2026-12-17 · 18:19 UTC | Local examples from training drawings
+
+Registration · [five-local-references](../threads/five-local-references.md) · [centerline-joint-t28-0](../threads/centerline-joint-t28-0.md) · [five-split-depth](../threads/five-split-depth.md) · [Source](../cycles/training-references/references/registration.json)
+
+The registered local primary, the equal average of ranked M and N, will achieve strictly higher unrounded equal-region Dice than every control and improve both recall and route preference over M in at least two of T01, T28 and T32.
+
+Match source rows, projections and aggregation. Compare the nearest bank with pooled, displaced, rank-only, two-classifier and late-average controls.
+
+Reject the proposed gain if the primary ties or loses to any control on unrounded five-region Dice. A strict Dice victory without joint recall and route recovery in at least two triggered regions is mixed. Keep the registered primary and original prediction regardless of outcome.
+
+<a id="five-local-ranking-measured"></a>
+
+## 2026-12-17 · 18:21 UTC | Can local ranks recover recall without losing the T40 gain?
+
+Measured result · [five-local-ranking](../threads/five-local-ranking.md) · [centerline-joint-t28-0](../threads/centerline-joint-t28-0.md) · [Source](../experiments/five-local-ranking/results.json)
+
+The primary did not beat overlap-centerline-course-depth-examples-head, overlap-centerline-depth-examples-head, overlap-ordered. The recall prediction failed. Trade-offs include dice, recall, route.
+
+Original Dice 48.12% → 47.65% (-0.469 pp, -0.97% relative). Precision -0.754 pp and recall -0.395 pp. Mean longest omission changed by -13.04 nm.
+
+Original regional Dice changes. T01 +0.107 pp · T24 -0.536 pp · T28 +0.181 pp · T32 -0.461 pp · T40 -1.636 pp.
+
+Overlap Dice 48.81% → 48.55% (-0.256 pp, -0.52% relative). Precision -0.631 pp and recall -0.320 pp. Mean longest omission changed by -41.91 nm.
+
+Overlap regional Dice changes. T01 +0.151 pp · T24 -0.389 pp · T28 +0.550 pp · T32 -0.349 pp · T40 -1.240 pp.
+
+33.3 elapsed minutes across 66 job attempts.
+
+<a id="native-flank-boundaries-result"></a>
+
+## 2026-12-17 · 18:21 UTC | Can two flanks predict the native edges between them?
+
+Measured result · [native-flank-boundaries](../threads/native-flank-boundaries.md) · [directional-continuity](../threads/directional-continuity.md) · [Source](../experiments/native-flank-boundaries/results.json)
+
+18 of 52 sites support every comparison. No common sites in T17, T25
+
+Error, edge signs and apparent width use common sites with equal region weights. Counts include every site. The original segmentation is unchanged.
+
+0.0 minutes across 26 attempts. No new fits.
+
+<a id="five-local-ranking-interpret"></a>
+
+## 2026-12-17 · 18:22 UTC | Review the sampling result
+
+Interpretation · [five-local-ranking](../threads/five-local-ranking.md) · [centerline-joint-t28-0](../threads/centerline-joint-t28-0.md) · [Source](../cycles/shared-readouts/sampling/interpretation.json)
+
+Retain the incumbent and the signed mask decision. On nine reused drawings, spatial sampling failed both forecast predictions. Overlap Dice, precision and recall were 0.48551, 0.53976 and 0.52907. Candidate-minus-control differences in that order were −0.00256, −0.00631 and −0.00320 against the incumbent, and +0.04966, +0.09334 and +0.02166 against the archive. The ordered regrouping control also beat spatial sampling on all three measures (−0.00211, −0.00486, −0.00541). Removing course supervision likewise beat spatial sampling on Dice by 0.00094. Only two of five regions gained Dice, and every leave-one-region-out mean remained negative.
+
+Protected T40 had the largest regional overlap losses against the incumbent in Dice (−0.01240), precision (−0.01212) and recall (−0.00908) considered jointly. Dice trailed ordered sampling by 0.01056 and even the archive by 0.04002. T46 lost 0.01960 Dice. Both T40 drawings lost Dice despite regional omission shortening by 5.81 nm. Only T28 passed the overlap recovery check, short of two required regions. Its recall gain of 0.01535 cost 0.01649 precision, and its 169.13 nm omission reduction dominated the mean.
+
+All five changed-weight assignments passed. Spatial concentration fell to approximately 0.00030 versus 0.19–0.21 for ordered and incumbent weighting. Weight distributions and marked supervision were preserved, but weighted teacher logits fell by 1.512–1.925 against ordered sampling. Easier negatives could explain the differences. One ordered partition provides limited evidence about incidental regrouping. Admission justified testing, independently of the failed forecast.
+
+Matching training recall within 0.000002 left overlap Dice, precision and recall differences of −0.00380, −0.00912 and +0.00036 against the incumbent. T40 still lost 0.00970 Dice. Original-grid matched differences were −0.00412, −0.01080 and +0.00062. Threshold adjustment did not resolve the precision deficit. Original-grid primary Dice fell 0.00469 despite two recovery checks passing. Original-to-overlap effects changed for P (+0.00215 to −0.00611), Q10 (+0.05992 to −0.09659) and omission (−13.04 to −41.91 nm). Err worsened on both grids, while R and F declined. These exploratory results establish neither efficacy nor independent transfer.
+
+Does spatial dispersion preserve precision when negative difficulty is held fixed? Reassign existing weights within narrow training-only teacher-logit strata, compare spatial allocation with repeated randomized partitions preserving group sizes, and require verified dispersion, matched difficulty and T40 protection before interpreting recovery.
+
+<a id="five-local-ranking-followup"></a>
+
+## 2026-12-17 · 18:22 UTC | Follow the sampling evidence
+
+Valency review · [five-local-ranking](../threads/five-local-ranking.md) · [centerline-joint-t28-0](../threads/centerline-joint-t28-0.md) · [Source](../cycles/shared-readouts/sampling/followup/review.json)
+
+Retain the incumbent and signed mask decision. Test whether spatial dispersion improves drawn-overlap Dice without sacrificing precision when teacher-estimated negative difficulty is matched. The previous allocation substantially lowered weighted teacher logits, leaving this mechanism unresolved. Error-guided segmentation and pathology mining reports support taking difficulty seriously. None establishes a benefit from dispersion at fixed difficulty.
+
+The strongest contrary evidence is local. Ordered regrouping beat dispersion on all three overlap measures. Both T40 drawings lost Dice despite shorter regional omissions, and recall matching left a 0.00912 precision deficit against the incumbent. T28 alone drove much of the apparent omission benefit. Published mining successes also challenge any assumption that difficult negatives inherently damage performance. Their anatomy, labels, endpoints and bundled interventions preclude effect-size transfer. Teacher logits proxy difficulty imperfectly. Undrawn structures can be genuine positives, so measured precision cannot establish biological false-positive rates. Nine reused drawings support exploratory paired comparisons only.
+
+Within each training fold and image, freeze incumbent teacher logits and bin eligible negative pixels into intervals of width 0.05 logit. Redistribute the existing weights within each interval to minimize spatial concentration using the previous spatial statistic. Preserve each interval's weight multiset, marked supervision and signed mask. Leave singleton bins unchanged. Freeze all other training and inference settings.
+
+At matched difficulty, dispersion will improve equal-region mean overlap Dice against both the incumbent and randomized regrouping while preserving precision and recall, including in protected T40.
+
+Use 20 prespecified random partitions within the same strata, preserving spatial-arm group sizes and applying the same weight assignment rule. Pair initialization, training order and augmentation across arms. Average randomized results within drawing before regional aggregation. Use fixed incumbent thresholds and report original-grid sensitivity separately.
+
+After admission, reject if against either comparator mean overlap Dice gain is ≤0, precision or recall gain is <0, fewer than three of five regions gain Dice, either T40 drawing loses Dice, or any leave-one-region-out mean Dice gain is ≤0. Reject grid robustness if original-grid mean Dice gain is ≤0 against either comparator.
+
+Existing clean images and incomplete drawings suffice conditionally. Verify fold isolation, recoverable eligible-pixel weights, coordinates, training-only logits and reproducible incumbent scoring. Before scoring require exact weight and supervision preservation, absolute weighted mean logit difference ≤0.01 against each control per fold, and at least 50% lower spatial concentration than the randomized median in every fold. These are proposed admission thresholds. If infeasible, defer for adequate within-stratum spatial variation. Independent efficacy and true negative assessment require fresh, exhaustively adjudicated regions.
+
+<a id="native-flank-boundaries-interpretation"></a>
+
+## 2026-12-17 · 18:23 UTC | Can two flanks predict the native edges between them?
+
+Interpretation · [native-flank-boundaries](../threads/native-flank-boundaries.md) · [directional-continuity](../threads/directional-continuity.md) · [Source](../cycles/flank-boundaries/boundaries/interpretation.json)
+
+Unresolved. Only 18 of 52 windows supported a common comparison, and two fields had none. The prespecified region-weighted effects on image error and transition support are therefore unavailable. Across all windows, the sloping band yielded 18 supported pairs (0.346), versus 5 (0.096) for gradients and 16 (0.308) for flat selection. The respective differences were +13 (+0.250) and +2 (+0.038). Availability was 52, 19 and 50, respectively. The line-only control covered all 52 and predicts no transitions. The supported-count condition was met, but efficacy remains unresolved.
+
+The forecast broke down locally. In one evaluable region, error decreased by 5.000 grey levels against gradients, 1.645 against flat selection and 10.466 against line only, yet joint support fell by 0.250 against both band controls. In another region, error increased by 0.687 against flat selection despite joint support increasing by 0.167. These reversals undermine the expectation that better profile prediction consistently accompanies better edge placement. They do not constitute a signed aggregate failure.
+
+A local background slope could separate gradual intensity variation from abrupt dark-band transitions, improving endpoint selection. The common affine readout isolates the contribution of selection. The strongest alternative is that spatially correlated neighbouring tissue produces a persistent dark structure across both flanks and the reserved centre. A broad fitted band could predict that structure and both transition signs even where the intended anatomical course is absent. Differential abstention also makes the supported-count advantage difficult to attribute to localization.
+
+Recognition was fixed. Earlier overlap gains accompanied worse contrast fidelity. Native intensity prediction and adjacent-pixel transition signs assess image evidence only. Previously examined windows selected for bilateral support cannot establish generalization, anatomical identity, perpendicular thickness or genuine interruptions.
+
+Does slope-based selection preferentially recover the intended structure when adjacent dark tissue competes for the same boundaries? Prospectively sample independent fields with blinded anatomical tracing from serial sections. Freeze recognition, flank distances, search bounds and readout. Compare all four estimators on reserved profiles and independently assess whether predicted pairs bracket the traced structure or a neighbour. Prespecify field coverage, retain abstentions and require common comparisons in every field. A selective gain in target localization under background asymmetry would support the mechanism. Gains confined to neighbouring structures would favor the alternative.
+
+<a id="native-flank-boundaries-followup"></a>
+
+## 2026-12-17 · 18:24 UTC | Flank-only native profile prediction · propose
+
+Literature review · [native-flank-boundaries](../threads/native-flank-boundaries.md) · [directional-continuity](../threads/directional-continuity.md) · [Source](../cycles/flank-boundaries/boundaries/followup/review.json)
+
+Test whether a coherent neighbouring dark band captures the apparent edge estimator more often than an equally dark but spatially incoherent distractor. Biological TEM reconstruction uses continuity cues alongside human proofreading and encounters ambiguous locations (18834903). This motivates a controlled susceptibility test. Neither abstract establishes the proposed effect.
+
+The strongest local counterevidence is that better intensity prediction coincided with worse transition support, and the reverse also occurred. Only 18 of 52 windows supported the previous common comparison. Continuity may genuinely recover obscured structure. Beam orientation changes fine-structure visibility, and serial sectioning can lose material (13242595), so even serial continuity is an imperfect anatomical reference. Neural reconstruction results supply neither lung-specific accuracy nor transferable effect sizes. Existing drawings cannot establish neighbour identity or label undrawn tissue as negative.
+
+Freeze the existing estimator and recognition. On clean images, select drawn segments with an unambiguous baseline apparent pair using a rule fixed before perturbation. Add a synthetic competing dark band at a known lateral offset within the search range, leaving the original pair untouched. Compare longitudinally coherent and incoherent versions. This tests susceptibility to imposed competition without rerunning the slope-selection comparison.
+
+Use identical distractor cross-sections and the same multiset of lateral offsets in both versions. Order offsets smoothly for the coherent version and randomly permute them for the incoherent version, fixing the evaluation-centre offset. Match intensity, width and modified pixel count. Include an unchanged image. Count a switch only when both endpoints fall within one native pixel of their imposed counterparts and outside the baseline tolerances. Retain abstentions as nonswitches and report them separately. Average paired switch-rate differences equally across fields.
+
+Coherent distractors will cause more complete switches from the baseline pair to the imposed pair than incoherent distractors.
+
+Reject the directional prediction on the tested images if the field-weighted coherent minus incoherent switch rate is zero or negative. Declare the test inconclusive if any prespecified field lacks eligible pairs, the unchanged control fails to reproduce baseline endpoints, or differential abstention alone can account for the positive difference.
+
+Verify access to native clean pixels, registered drawing fragments, a reproducible frozen estimator and sufficient nonoverlapping search space in every field. Freeze eligibility, offsets, permutation seeds and field membership before scoring. Existing material conditionally supports this image-level stress test. Independent blinded anatomical references and new fields remain necessary to establish natural neighbour misidentification or generalization.
+
+<a id="five-split-ranking-screening"></a>
+
+## 2026-12-17 · 18:24 UTC | Do separate depth projections and local ranks reinforce each other?
+
+Evidence review · [five-split-ranking](../threads/five-split-ranking.md) · [centerline-joint-t28-0](../threads/centerline-joint-t28-0.md) · [five-split-depth](../threads/five-split-depth.md) · [five-local-ranking](../threads/five-local-ranking.md) · [Source](../cycles/shared-readouts/interaction/screening.json)
+
+Representation changed Dice by +2.966 pp. The required comparisons failed against overlap-late.
+
+Sampling changed Dice by -0.256 pp. The required comparisons failed against overlap-centerline-course-depth-examples-head, overlap-centerline-depth-examples-head, overlap-ordered.
+
+<a id="native-flank-boundaries-inputs"></a>
+
+## 2026-12-17 · 18:28 UTC | Excluded by the acquisition rule · Can two flanks predict the native edges between them?
+
+Source decision · [native-flank-boundaries](../threads/native-flank-boundaries.md) · [Source](../cycles/flank-boundaries/boundaries/followup/inputs.json)
+
+The investigation requires fabricated competing bands and imposed offsets that alter acquired pixels. Matching and permuting those distractors does not remove their fabricated origin. The unchanged images and baseline measurements are permissible, but the synthetic competition violates the stated input restrictions. Independent anatomical references and new fields are needed only for later claims and are excluded.
+
+Use only supplied acquisitions, their annotations and verifiable products derived from those observations. Never create artificial training or test material, introduce competing anatomy, simulate an acquisition, supply missing labels or substitute another dataset. Ranking a score map, assigning weights, withholding observed data and shuffling an existing control are allowed. A virtual section must trace to acquired contours. Additional evidence needed only for a later biological claim is not a dependency of an exploratory measurement.
+
+<a id="five-split-depth-inputs"></a>
+
+## 2026-12-17 · 18:28 UTC | Needs additional evidence · Can one head use two depths without losing T40?
+
+Source decision · [five-split-depth](../threads/five-split-depth.md) · [Source](../cycles/shared-readouts/representation/followup/inputs.json)
+
+The missing assignment record is consequential because reproducing the frozen inputs requires recovering the original assignments. The proposal does not establish whether they can be recovered from supplied observations or verifiable derived products. Inventing assignments would be impermissible. The marked gaps must already exist. Independent adjudicated tracing is needed only for subsequent claims.
+
+Use only supplied acquisitions, their annotations and verifiable products derived from those observations. Never create artificial training or test material, introduce competing anatomy, simulate an acquisition, supply missing labels or substitute another dataset. Ranking a score map, assigning weights, withholding observed data and shuffling an existing control are allowed. A virtual section must trace to acquired contours. Additional evidence needed only for a later biological claim is not a dependency of an exploratory measurement.
+
+<a id="five-local-ranking-inputs"></a>
+
+## 2026-12-17 · 18:29 UTC | Eligible for a feasibility check · Can local ranks recover recall without losing the T40 gain?
+
+Source decision · [five-local-ranking](../threads/five-local-ranking.md) · [Source](../cycles/shared-readouts/sampling/followup/inputs.json)
+
+The investigation requires recoverable training-only logits and existing pixel weights with sufficient spatial variation to satisfy every fold’s admission thresholds. Redistribution and randomized controls use observed data without fabricating examples. Fresh adjudicated regions are needed only for later independent efficacy and true negative claims, so they are not experimental dependencies.
+
+Use only supplied acquisitions, their annotations and verifiable products derived from those observations. Never create artificial training or test material, introduce competing anatomy, simulate an acquisition, supply missing labels or substitute another dataset. Ranking a score map, assigning weights, withholding observed data and shuffling an existing control are allowed. A virtual section must trace to acquired contours. Additional evidence needed only for a later biological claim is not a dependency of an exploratory measurement.

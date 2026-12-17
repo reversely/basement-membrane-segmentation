@@ -1,0 +1,105 @@
+{
+  "server": "valency",
+  "started": "2026-12-17T18:23:49.812775+00:00",
+  "query": {
+    "id": "search-2",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Serial section electron microscopy anatomical tracing adjacent electron dense structures spatial autocorrelation false membrane continuity boundary misidentification",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  "plan": "37997214895074e5c126d35904df3fdeba688a1951a4f981097df887204efea2",
+  "response_digest": "fdd19f7b124e6922994c286ce48d6e7232d727b0fb8df149183a1d3f53742161",
+  "papers": [
+    {
+      "id": "9343574",
+      "title": "Serial section electron tomography: a method for three-dimensional reconstruction of large structures.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "9343574",
+      "first_author": "Soto, G E",
+      "author_count": 8,
+      "first_available": {
+        "value": "1994-06",
+        "precision": "month",
+        "basis": "journal_issue"
+      }
+    },
+    {
+      "id": "13242595",
+      "title": "Interpretation of electron micrographs of single and serial sections.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "13242595",
+      "first_author": "WILLIAMS, R C",
+      "author_count": 2,
+      "first_available": {
+        "value": "1955-07-25",
+        "precision": "day",
+        "basis": "journal_issue"
+      }
+    },
+    {
+      "id": "18834903",
+      "title": "Automation of 3D reconstruction of neural tissue from large volume of conventional serial section transmission electron micrographs.",
+      "doi": "10.1016/j.jneumeth.2008.09.006",
+      "source": "pubmed",
+      "base_id": "18834903",
+      "first_author": "Mishchenko, Yuriy",
+      "author_count": 1,
+      "first_available": {
+        "value": "2008-09-12",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "11422668",
+      "title": "Cylindrical diameters method for calibrating section thickness in serial electron microscopy.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "11422668",
+      "first_author": "Fiala, J C",
+      "author_count": 2,
+      "first_available": {
+        "value": "2001-06",
+        "precision": "month",
+        "basis": "journal_issue"
+      }
+    },
+    {
+      "id": "12005164",
+      "title": "Computer-assisted simulation of high-voltage electron microscopy using serial images recorded by conventional transmission electron microscopy.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "12005164",
+      "first_author": "Pascher, Ragnar",
+      "author_count": 3,
+      "first_available": {
+        "value": "2002",
+        "precision": "year",
+        "basis": "journal_issue"
+      }
+    },
+    {
+      "id": "946825",
+      "title": "Analysis of electron microscope autoradiographs using the hypothetical grain analysis method.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "946825",
+      "first_author": "Parry, D M",
+      "author_count": 2,
+      "first_available": {
+        "value": "1976-03",
+        "precision": "month",
+        "basis": "journal_issue"
+      }
+    }
+  ]
+}

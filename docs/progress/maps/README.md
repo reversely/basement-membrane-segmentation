@@ -29,6 +29,12 @@ Three investigations follow the results on 17 December.
 - [Native boundary evidence](native-boundary-evidence.md) separates
   predicting the acquired intensity profile from agreeing with a drawing.
 
+The [ranking result](ranking-result.md) traces the failed 48.55% comparison
+to changes in both dispersion and difficulty. The [profile result](flank-result.md)
+shows why only 18 sites support the common comparison. The separate
+[depth-pairing map](depth-pairing.md) asks which part of the 52.30% control
+gain remains when every comparison uses two heads.
+
 The [private selection and confirmation map](finalist.md) covers the
 separate question of which procedure to carry into a sealed region.
 It traces the two training draws, paired evidence, ties, replay and

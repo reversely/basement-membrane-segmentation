@@ -1,0 +1,59 @@
+{
+  "operator": "reference-recognition",
+  "cycle": "training-references",
+  "assignment": "dd0f28f9d30559f76aed87e53dd7f93593a9cc15c0f3c081103dc3b3f317dd0f",
+  "area": "representation",
+  "proposal": "five-local-references",
+  "primary": "local",
+  "limits": {
+    "max_attempts": 2,
+    "max_fits": 0,
+    "max_seconds": 21600,
+    "max_cpu_hours": 20,
+    "max_gb": 24
+  },
+  "source_trial": "centerline-joint-t28-0",
+  "origin": {
+    "centerline-joint-t28-0": {
+      "registration": "cb148aa59fa36a3dcdd3f2652013a05c1df12e58810a0a29447623734731195f",
+      "result": "f5440f38564e3c14f6674cad3deb1b9eb772867e6490b082643bbdbcb514d164"
+    },
+    "five-split-depth": {
+      "registration": "c48f6ad2f58b724a6262a6da0f94bdf18c2e38599f6c86e3cf0352cf9ee06dd2",
+      "result": "7673fe15641eb3a4642fa50713bb462ce75c0367db303a73a1bc4976cc5900cb"
+    }
+  },
+  "search": "all",
+  "seed_offset": 0,
+  "arms": [
+    "local",
+    "mean",
+    "shift",
+    "paired",
+    "rank",
+    "nearest"
+  ],
+  "branch": "references",
+  "study": "overlap01",
+  "baseline": "centerline-course-depth-examples-head",
+  "alternate": "centerline-course-depth-head",
+  "revision": "e92bd0b376a2f0d775ed00f9efc4daab63c7d31e880dd3203c45dea1605cf0a2",
+  "latest": "five-split-depth",
+  "targets": [
+    "T01",
+    "T28",
+    "T32"
+  ],
+  "required": 2,
+  "controls": [
+    "centerline-course-depth-examples-head",
+    "centerline-course-depth-head",
+    "late",
+    "archive",
+    "mean",
+    "shift",
+    "paired",
+    "rank",
+    "nearest"
+  ]
+}

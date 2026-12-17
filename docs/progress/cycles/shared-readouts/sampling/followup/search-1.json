@@ -1,0 +1,105 @@
+{
+  "server": "valency",
+  "started": "2026-12-17T18:22:22.661205+00:00",
+  "query": {
+    "id": "search-1",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Does spatially stratified sampling of background pixels improve thin structure segmentation when negative example difficulty is controlled?",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  "plan": "6a57cf1cbfbf29a603eeedc6e34dc96f5ed2e11858bd3c3013d75dd7a50e3398",
+  "response_digest": "439f13e9bc108e27d7aa90c6cd27b44701ab645fa48bd7b2a65f3e53cc902be7",
+  "papers": [
+    {
+      "id": "2309.08727v1",
+      "title": "Segmentation of Tubular Structures Using Iterative Training with Tailored Samples",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2309.08727",
+      "first_author": "Wei Liao",
+      "author_count": 1,
+      "first_available": {
+        "value": "2023-09-15",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "38112883",
+      "title": "Expanded tube attention for tubular structure segmentation.",
+      "doi": "10.1007/s11548-023-03038-2",
+      "source": "pubmed",
+      "base_id": "38112883",
+      "first_author": "Kato, Sota",
+      "author_count": 2,
+      "first_available": {
+        "value": "2023-12-19",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "2610.39880v1",
+      "title": "What Survives Label Downsampling? Exact Region Survival for Coarse Segmentation Targets",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2610.39880",
+      "first_author": "Zhiyuan Zhang",
+      "author_count": 3,
+      "first_available": {
+        "value": "2026-10-29",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2604.13479v2",
+      "title": "Learning Class Difficulty via Dynamic Focal Attention for Histopathology Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2604.13479",
+      "first_author": "Lakmali Nadeesha Kumari Rathukohe Mudiyanselage",
+      "author_count": 2,
+      "first_available": {
+        "value": "2026-04-15",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "1910.09783v1",
+      "title": "J Regularization Improves Imbalanced Multiclass Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "1910.09783",
+      "first_author": "Fidel A. Guerrero Pena",
+      "author_count": 6,
+      "first_available": {
+        "value": "2019-10-22",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "1709.02764v4",
+      "title": "An Adaptive Sampling Scheme to Efficiently Train Fully Convolutional Networks for Semantic Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "1709.02764",
+      "first_author": "Lorenz Berger",
+      "author_count": 4,
+      "first_available": {
+        "value": "2017-09-08",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    }
+  ]
+}

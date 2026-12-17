@@ -1,0 +1,65 @@
+{
+  "question": {
+    "name": "native-flank-boundaries",
+    "branch": "boundaries",
+    "source_trial": "directional-continuity",
+    "eligible": true,
+    "draws": {
+      "fusion-encoder-depth": {
+        "dice": 0.019086483991216596,
+        "error": 0.3035177345877207,
+        "relative_error": 0.039500554567678176
+      },
+      "fusion-encoder-depth-repeat": {
+        "dice": 0.01012615960239982,
+        "error": 0.12481954914065074,
+        "relative_error": 0.015409064571047824
+      }
+    },
+    "losses": {
+      "T38-1": {
+        "image": {
+          "dice": 0.3894736842105263,
+          "error": 0.6356164383561644,
+          "intersection": 74,
+          "marked": 74,
+          "pixels": 365,
+          "predicted": 306
+        },
+        "gradient": {
+          "dice": 0.33766233766233766,
+          "error": 0.4191780821917808,
+          "intersection": 39,
+          "marked": 74,
+          "pixels": 365,
+          "predicted": 157
+        },
+        "changed": 149
+      }
+    },
+    "count": 52,
+    "assessed": 36,
+    "original_lock": "5429714d56f2c9f07d612fbc7d0f62bad0af11313492e545094bee98f4c5842a",
+    "study": "fe6bf521-70cb-46d5-8cd3-721ff23631f4",
+    "acquisition": "f9d088799a0c82d2f44612d9fbf8d80346ee35bd8689102fefa28d39da75879e",
+    "origin": {
+      "directional-continuity": {
+        "registration": "808f63ebb454198e92da49d89576865c83f177d55e79c7601b1e9edd2855758b",
+        "result": "1068f5d8b4510fa23cd3674fae3fa3a85aff79dca08592a35ff653d66e7fd595"
+      }
+    },
+    "arms": [
+      "gradient",
+      "flat",
+      "sloping",
+      "no_band"
+    ],
+    "search": "native",
+    "seed_offset": 0,
+    "plan": "c2bcff0e4e954eb9e8288f49a439426ffe867c9b4e86ada92757bc5dee33d305",
+    "protocol": "ed601a74eb4052739d142bfd272904842b95f3aa4d56d22fe8ce29f9b84117ab",
+    "evidence": "f95a7e3d60090e36f55ac7fbcb82b8ac36dd978eb552a4c75aaa21a58f59d3e5",
+    "method": "360a1c252375bb050066bbbc769f886c8c3c566e0a1a49b9f5d7e71545fc51bb"
+  },
+  "completed": "2026-12-17T18:18:51.953938+00:00"
+}

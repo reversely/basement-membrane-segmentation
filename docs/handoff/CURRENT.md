@@ -30,7 +30,14 @@ T01, T28 and T32. A calibration rehearsal on T01 used six training fields,
 The [boundary study](../progress/maps/native-boundary-evidence.md) follows
 the loss of profile fidelity in both directional draws. The current
 gradient operator reproduced the 104 recorded flank decisions, including
-abstentions. These checks establish feasibility only.
+abstentions. In the [profile release](../progress/maps/flank-result.md)
+the sloping fit returned a pair at every station, with both transition
+signs supported at 18 of 52. The comparison is **unresolved**. T17 and
+T25 had no common sites. All 26 jobs replayed. An independent input
+review excluded a proposed test that would have inserted anatomy.
+The [reference comparison](../progress/threads/five-local-references.md)
+started at 18:23 UTC. The controller verified all 36 fold-specific
+banks and began the training projections.
 
 The [first masked comparison](../progress/microscopy-interplane.md) found
 42.42% pooled Dice for the acquired image mask and 42.39% after geometric
@@ -100,8 +107,14 @@ The [two-query review](../progress/cycles/shared-readouts/representation/followu
 proposes testing direction and image evidence around short gaps.
 The [sampling investigator](../progress/cycles/shared-readouts/sampling/assignment.json)
 admitted the separate [local ranking study](../progress/threads/five-local-ranking.md).
-The supervisor dispatched it at 17:47 UTC. The ten fits are complete.
-The split-plus-ranking crossing cannot proceed after the split loss.
+The supervisor dispatched it at 17:47 UTC. The [result](../progress/maps/ranking-result.md)
+released at 18:21 UTC with 48.55% Dice, down 0.256 points (−0.524%
+relative). Replay verified all 66 jobs. Both single changes failed
+their required controls. The controller withheld the combination.
+The [input review](../progress/cycles/shared-readouts/sampling/followup/inputs.json)
+permits a training-only check of whether dispersion can change at
+fixed teacher difficulty. A [separate pairing design](../progress/maps/depth-pairing.md)
+would test the strongest control under balanced training schedules.
 
 The [activity view](http://127.0.0.1:8765/) tracks active sessions
 independently of numeric trials and the [adaptive study](http://127.0.0.1:8765/monitor?run=lung01).

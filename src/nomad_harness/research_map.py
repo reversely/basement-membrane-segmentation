@@ -562,6 +562,13 @@ def append_investigator_proposals(areas,topics,cycles,index):
             trial = spec['trial']
             v = row['review']['review']
             stage = {'propose':'future-protocol','defer':'deferred','close':'withheld'}[v['action']]
+            if v['action']=='propose':
+                check = row.get('sources',{})
+                status = check.get('decision')
+                stage = {'eligible':'future-protocol','exclude':'withheld'}.get(status,'deferred')
+                if status!='eligible':
+                    reason = topics[trial]['next']
+                    v = dict(v,finding=reason,change=reason,prerequisites='Requires admissible acquired evidence.')
             include(spec['area'],dict(id=slug('after-'+trial),stage=stage,stage_label=STAGES.get(stage,'Withheld'),
                     title=row['interpretation']['hypotheses']['question'],sources=v['sources'],threads=[trial],
                     depends_on=[],reason=v['finding'],requires=v['prerequisites'],prediction=v['prediction'],

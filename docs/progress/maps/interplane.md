@@ -7,6 +7,11 @@
 The [eight source studies](interplane-literature.md) explain why localization,
 boundary measurement and conditional prediction need different controls.
 
+Follow the released [sampling comparison](ranking-result.md), the
+[coverage limits of flank prediction](flank-result.md) and the
+[two-head training proposal](depth-pairing.md) separately. These studies
+answer different parts of the recognition and measurement questions.
+
 ## The test that decides the claim
 
 Reserve part of a TEM observation **before** using the surrounding morphology to choose a reference. Predict the reserved part. Measure how much the prediction adds over the acquired image, ordinary continuation and a TEM-only library. A closer fit on points used to retrieve a section cannot answer that question.

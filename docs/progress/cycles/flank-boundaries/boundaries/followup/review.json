@@ -1,0 +1,93 @@
+{
+  "response_digest": "e67de708e8f1510311871d97722020aace7dd391b6751e51ba29feae18f98e42",
+  "turn": "551dd77c1f286c92c880c8c39c7ed2f31363bcbbb72c8c576cc70ff90050878e",
+  "usage": {
+    "input_tokens": 13136,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 886,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T18:24:20.837900+00:00",
+  "review": {
+    "action": "propose",
+    "screening": [
+      {
+        "id": "2302.00816v1",
+        "status": "excluded",
+        "reason": "Atomic trajectories in TEM video. Duplicate study represented by the journal record."
+      },
+      {
+        "id": "36786473",
+        "status": "background",
+        "reason": "Lens distortion is a geometric confound, but correction requires shifted acquisitions."
+      },
+      {
+        "id": "20450977",
+        "status": "background",
+        "reason": "Overlapping acquisitions permit distortion calibration. No evidence on competing tissue boundaries."
+      },
+      {
+        "id": "26716724",
+        "status": "excluded",
+        "reason": "Orthogonal scanning acquisitions address a different imaging artifact."
+      },
+      {
+        "id": "40031631",
+        "status": "excluded",
+        "reason": "Temporal persistence of atomic columns does not establish spatial continuity of tissue boundaries."
+      },
+      {
+        "id": "1901.01709v2",
+        "status": "excluded",
+        "reason": "Atomic STEM series registration requires repeated scanning measurements."
+      },
+      {
+        "id": "9343574",
+        "status": "background",
+        "reason": "Truncated abstract describes serial tomography as a potential independent reference. No direct boundary discrimination test."
+      },
+      {
+        "id": "13242595",
+        "status": "included",
+        "reason": "Truncated abstract explicitly reports orientation-dependent fine structure visibility and evidence of material loss between sections."
+      },
+      {
+        "id": "18834903",
+        "status": "included",
+        "reason": "Describes contour completion, cross-section linking and human proofreading in densely packed biological TEM tissue, directly informing continuity ambiguity."
+      },
+      {
+        "id": "11422668",
+        "status": "excluded",
+        "reason": "Calibrates section depth without testing apparent in-plane edges."
+      },
+      {
+        "id": "12005164",
+        "status": "background",
+        "reason": "Serial image fusion illustrates the visibility benefits of combining structures across depth, without validating individual edge assignments."
+      },
+      {
+        "id": "946825",
+        "status": "excluded",
+        "reason": "Autoradiographic cross-fire concerns radioactive grain attribution through a different physical mechanism."
+      }
+    ],
+    "sources": [
+      "18834903",
+      "13242595"
+    ],
+    "finding": "Test whether a coherent neighbouring dark band captures the apparent edge estimator more often than an equally dark but spatially incoherent distractor. Biological TEM reconstruction uses continuity cues alongside human proofreading and encounters ambiguous locations (18834903). This motivates a controlled susceptibility test. Neither abstract establishes the proposed effect.",
+    "limitation": "The strongest local counterevidence is that better intensity prediction coincided with worse transition support, and the reverse also occurred. Only 18 of 52 windows supported the previous common comparison. Continuity may genuinely recover obscured structure. Beam orientation changes fine-structure visibility, and serial sectioning can lose material (13242595), so even serial continuity is an imperfect anatomical reference. Neural reconstruction results supply neither lung-specific accuracy nor transferable effect sizes. Existing drawings cannot establish neighbour identity or label undrawn tissue as negative.",
+    "change": "Freeze the existing estimator and recognition. On clean images, select drawn segments with an unambiguous baseline apparent pair using a rule fixed before perturbation. Add a synthetic competing dark band at a known lateral offset within the search range, leaving the original pair untouched. Compare longitudinally coherent and incoherent versions. This tests susceptibility to imposed competition without rerunning the slope-selection comparison.",
+    "prediction": "Coherent distractors will cause more complete switches from the baseline pair to the imposed pair than incoherent distractors.",
+    "control": "Use identical distractor cross-sections and the same multiset of lateral offsets in both versions. Order offsets smoothly for the coherent version and randomly permute them for the incoherent version, fixing the evaluation-centre offset. Match intensity, width and modified pixel count. Include an unchanged image. Count a switch only when both endpoints fall within one native pixel of their imposed counterparts and outside the baseline tolerances. Retain abstentions as nonswitches and report them separately. Average paired switch-rate differences equally across fields.",
+    "reject_if": "Reject the directional prediction on the tested images if the field-weighted coherent minus incoherent switch rate is zero or negative. Declare the test inconclusive if any prespecified field lacks eligible pairs, the unchanged control fails to reproduce baseline endpoints, or differential abstention alone can account for the positive difference.",
+    "prerequisites": "Verify access to native clean pixels, registered drawing fragments, a reproducible frozen estimator and sufficient nonoverlapping search space in every field. Freeze eligibility, offsets, permutation seeds and field membership before scoring. Existing material conditionally supports this image-level stress test. Independent blinded anatomical references and new fields remain necessary to establish natural neighbour misidentification or generalization."
+  },
+  "interpretation": "37997214895074e5c126d35904df3fdeba688a1951a4f981097df887204efea2",
+  "searches": [
+    "64f7db087dee9c4c7ddbf3c477f3fb3d524d076224087f2804fa110e8e0a813f",
+    "82500acac996f6e8f49e5a116755509b827755000904bd6b84bb4d3547ad06bb"
+  ]
+}

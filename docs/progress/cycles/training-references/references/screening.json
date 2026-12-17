@@ -1,0 +1,91 @@
+{
+  "question": {
+    "name": "five-local-references",
+    "branch": "references",
+    "source_trial": "centerline-joint-t28-0",
+    "eligible": true,
+    "targets": [
+      "T01",
+      "T28",
+      "T32"
+    ],
+    "regions": {
+      "T01": {
+        "dice": 0.004521548896704253,
+        "precision": 0.01190715659183822,
+        "recall": -0.02738756675889631,
+        "route": -0.022095959595959558
+      },
+      "T24": {
+        "dice": 0.0021596444388990443,
+        "precision": 0.024724925501167894,
+        "recall": -0.017629738951275287,
+        "route": 0.0
+      },
+      "T28": {
+        "dice": -0.0030660664512258684,
+        "precision": 0.023578728058979537,
+        "recall": -0.015320367356152553,
+        "route": -0.06451612903225801
+      },
+      "T32": {
+        "dice": 0.0006217509893268747,
+        "precision": 0.002514346569727155,
+        "recall": -0.017041599732546486,
+        "route": -0.025000000000000022
+      },
+      "T40": {
+        "dice": 0.03230952613668309,
+        "precision": 0.011057654014118956,
+        "recall": 0.02853726122899941,
+        "route": 0.05263157894736842
+      }
+    },
+    "required": 2,
+    "anchor": {
+      "dice": 0.48806841748594865,
+      "precision": 0.5460701103032228,
+      "recall": 0.5322720316897034
+    },
+    "example_gain": {
+      "dice": 0.007309280802077489,
+      "precision": 0.014756562147166363,
+      "recall": -0.009768402313974245
+    },
+    "alternative": {
+      "dice": 0.5230384784945923,
+      "precision": 0.6056023376211526,
+      "recall": 0.5417513105016476
+    },
+    "baseline": "centerline-course-depth-examples-head",
+    "alternate": "centerline-course-depth-head",
+    "latest": "five-split-depth",
+    "revision": "e92bd0b376a2f0d775ed00f9efc4daab63c7d31e880dd3203c45dea1605cf0a2",
+    "study": "overlap01",
+    "search": "all",
+    "seed_offset": 0,
+    "origin": {
+      "centerline-joint-t28-0": {
+        "registration": "cb148aa59fa36a3dcdd3f2652013a05c1df12e58810a0a29447623734731195f",
+        "result": "f5440f38564e3c14f6674cad3deb1b9eb772867e6490b082643bbdbcb514d164"
+      },
+      "five-split-depth": {
+        "registration": "c48f6ad2f58b724a6262a6da0f94bdf18c2e38599f6c86e3cf0352cf9ee06dd2",
+        "result": "7673fe15641eb3a4642fa50713bb462ce75c0367db303a73a1bc4976cc5900cb"
+      }
+    },
+    "arms": [
+      "local",
+      "mean",
+      "shift",
+      "paired",
+      "rank",
+      "nearest"
+    ],
+    "plan": "2d09ffca8152ad99130b37cb56aa88ef8ba712aad2788aac1f98eaf3d22cf5ca",
+    "protocol": "8ff346f3caed956a251b4e26d049a6d83a7e6661287ad48cc77223aa9cb31e40",
+    "evidence": "d1769bc1ed21aafd97ed891d5805dc2b7a0c742aa6d91a1b29a9cca7ff66dc8f",
+    "method": "360a1c252375bb050066bbbc769f886c8c3c566e0a1a49b9f5d7e71545fc51bb"
+  },
+  "completed": "2026-12-17T18:19:24.160429+00:00"
+}

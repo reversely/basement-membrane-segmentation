@@ -1,0 +1,65 @@
+{
+  "response_digest": "9ac488d80192af8d73064d9a6ea87348671e6c16c3f9fe1f4f006f1bbb1a8c3b",
+  "turn": "2604e2e2fafab97a0863522cc6aaa4b58c2f5a3e8c62374c159626e3d847c95d",
+  "usage": {
+    "input_tokens": 10362,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 312,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T18:28:36.051066+00:00",
+  "trial": "native-flank-boundaries",
+  "review": "d9c16638d07b9b941a0e14f865118b862cf4e736db40868501167cdc7ff30c57",
+  "classification": {
+    "inputs": [
+      {
+        "section": "change",
+        "origin": "acquired",
+        "evidence": "On clean images, select drawn segments"
+      },
+      {
+        "section": "change",
+        "origin": "derived",
+        "evidence": "an unambiguous baseline apparent pair using a rule fixed before perturbation"
+      },
+      {
+        "section": "change",
+        "origin": "fabricated",
+        "evidence": "Add a synthetic competing dark band at a known lateral offset within the search range, leaving the original pair untouched."
+      },
+      {
+        "section": "control",
+        "origin": "fabricated",
+        "evidence": "Use identical distractor cross-sections and the same multiset of lateral offsets in both versions."
+      },
+      {
+        "section": "control",
+        "origin": "acquired",
+        "evidence": "Include an unchanged image."
+      },
+      {
+        "section": "control",
+        "origin": "derived",
+        "evidence": "Average paired switch-rate differences equally across fields."
+      },
+      {
+        "section": "prerequisites",
+        "origin": "acquired",
+        "evidence": "native clean pixels, registered drawing fragments"
+      },
+      {
+        "section": "prerequisites",
+        "origin": "derived",
+        "evidence": "a reproducible frozen estimator and sufficient nonoverlapping search space in every field"
+      },
+      {
+        "section": "prerequisites",
+        "origin": "fabricated",
+        "evidence": "Freeze eligibility, offsets, permutation seeds and field membership before scoring."
+      }
+    ],
+    "reason": "The investigation requires fabricated competing bands and imposed offsets that alter acquired pixels. Matching and permuting those distractors does not remove their fabricated origin. The unchanged images and baseline measurements are permissible, but the synthetic competition violates the stated input restrictions. Independent anatomical references and new fields are needed only for later claims and are excluded."
+  },
+  "decision": "exclude"
+}

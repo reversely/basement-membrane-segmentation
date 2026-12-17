@@ -1,0 +1,100 @@
+{
+  "server": "valency",
+  "started": "2026-12-17T18:23:45.759617+00:00",
+  "query": {
+    "id": "search-1",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Transmission electron microscopy dark band edge localization under nonuniform illumination affine background estimation paired intensity transitions transverse line profiles",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  "plan": "37997214895074e5c126d35904df3fdeba688a1951a4f981097df887204efea2",
+  "response_digest": "6025b9d1de89e805a288f640ada12d5899e6e1a5f790e473689dbbd9f95796e5",
+  "papers": [
+    {
+      "id": "2302.00816v1",
+      "title": "Dynamic Atomic Column Detection in Transmission Electron Microscopy Videos via Ridge Estimation",
+      "doi": "10.1109/TIP.2025.3543138",
+      "source": "arxiv",
+      "base_id": "2302.00816",
+      "first_author": "Yuchen Xu",
+      "author_count": 4,
+      "first_available": {
+        "value": "2023-02-02",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "36786473",
+      "title": "Measurement and correction of TEM image distortion using arbitrary samples.",
+      "doi": "10.1093/jmicro/dfad015",
+      "source": "pubmed",
+      "base_id": "36786473",
+      "first_author": "Tamaki, Hirokazu",
+      "author_count": 2,
+      "first_available": {
+        "value": "2023-10-09",
+        "precision": "day",
+        "basis": "journal_issue"
+      }
+    },
+    {
+      "id": "20450977",
+      "title": "Fully automatic stitching and distortion correction of transmission electron microscope images.",
+      "doi": "10.1016/j.jsb.2010.04.012",
+      "source": "pubmed",
+      "base_id": "20450977",
+      "first_author": "Kaynig, Verena",
+      "author_count": 4,
+      "first_available": {
+        "value": "2010-05-05",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "26716724",
+      "title": "Correcting nonlinear drift distortion of scanning probe and scanning transmission electron microscopies from image pairs with orthogonal scan directions.",
+      "doi": "10.1016/j.ultramic.2015.12.002",
+      "source": "pubmed",
+      "base_id": "26716724",
+      "first_author": "Ophus, Colin",
+      "author_count": 3,
+      "first_available": {
+        "value": "2015-12-10",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "40031631",
+      "title": "Dynamic Atomic Column Detection in Transmission Electron Microscopy Videos via Ridge Estimation.",
+      "doi": "10.1109/TIP.2025.3543138",
+      "source": "pubmed",
+      "base_id": "40031631",
+      "first_author": "Xu, Yuchen",
+      "author_count": 4
+    },
+    {
+      "id": "1901.01709v2",
+      "title": "Joint non-rigid image registration and reconstruction for quantitative atomic resolution scanning transmission electron microscopy",
+      "doi": "10.1016/j.ultramic.2018.12.016",
+      "source": "arxiv",
+      "base_id": "1901.01709",
+      "first_author": "Benjamin Berkels",
+      "author_count": 2,
+      "first_available": {
+        "value": "2019-01-07",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    }
+  ]
+}

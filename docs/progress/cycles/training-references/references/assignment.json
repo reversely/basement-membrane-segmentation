@@ -1,0 +1,23 @@
+{
+  "response_digest": "85373d644dade188e5ec654638802b36bc3869860af4a2f60a9986a1341b6ef4",
+  "turn": "e8b3f50b56c41843299c15cc0b366f245313dc8fb7c1b8ccde40d7ad6a07961f",
+  "usage": {
+    "input_tokens": 14658,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 415,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T18:19:36.387275+00:00",
+  "screening": "b538de44568ea04c5805962fa9c2ab6f4e089e77db497b7eabc991db7fcc62e8",
+  "review": {
+    "action": "compare",
+    "fit": "exact",
+    "data": "available",
+    "reason": "The matched comparison supports admission. M improved equal-region Dice by 0.731 percentage points and precision by 1.476 points, while recall fell 0.977 points and route preference fell 1.180 points. T01, T28 and T32 meet the joint failure criterion, exceeding the required two regions. T28 also lost 0.307 Dice points. The cutoff-independent route losses motivate testing whether spatially aligned local references recover missed courses. This question is distinct from depth averaging, hidden-interval completion and prompted segmentation. The nine drawings, frozen features, regional exclusions and nine competing controls support a controlled exploratory comparison.",
+    "prediction": "The registered local primary, the equal average of ranked M and N, will achieve strictly higher unrounded equal-region Dice than every control and improve both recall and route preference over M in at least two of T01, T28 and T32.",
+    "counterexample": "The late depth average already reaches 52.304% Dice, 60.560% precision and 54.175% recall, exceeding M on all three measures. Complementary depth information may recover localization without retrieval. T40 also gained 3.231 Dice points, 2.854 recall points and 5.263 route points under weighting alone. It must remain included. The mean, shifted, paired and rank controls further challenge whether nearest spatial matches contribute independently.",
+    "falsifier": "Reject the proposed gain if the primary ties or loses to any control on unrounded five-region Dice. A strict Dice victory without joint recall and route recovery in at least two triggered regions is mixed. Keep the registered primary and original prediction regardless of outcome.",
+    "limitation": "The reused panel supports exploratory comparison only. Route losses involve few credits, unmarked pixels lack independent negative adjudication, and T05 has no matching-pitch source. Neither retrieval similarity nor agreement with drawings establishes generalization, scale invariance, true anatomical boundaries or membrane width."
+  }
+}

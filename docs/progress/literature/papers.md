@@ -1,6 +1,6 @@
 # Reviewed papers by area
 
-71 Valency searches returned 597 records and 432 distinct source IDs. The workers retained 127 distinct IDs for 145 readings across areas. These counts use source IDs, so two versions of a study need separate screening.
+75 Valency searches returned 621 records and 452 distinct source IDs. The workers retained 131 distinct IDs for 149 readings across areas. These counts use source IDs, so two versions of a study need separate screening.
 
 Dates refer to the first availability reported by Valency. Month and year precision are preserved. These readings cover the abstracts. Follow the linked titles for the primary sources.
 
@@ -758,9 +758,21 @@ Screened for the overlap-tanh follow-up. Rare-condition EM exposes pretrained fa
 
 Can high-scoring unmarked training rows reduce predictions outside paint without reducing Dice?
 
-None establishes that the observed disagreements are genuine missing membrane or validates nonnegative PU risk in lung TEM. Preferential painting of visible membrane may violate representative-positive assumptions. The two pixel draws share images and cannot establish independent generalization.
+The strongest contrary evidence is local. Ordered regrouping beat dispersion on all three overlap measures. Both T40 drawings lost Dice despite shorter regional omissions, and recall matching left a 0.00912 precision deficit against the incumbent. T28 alone drove much of the apparent omission benefit. Published mining successes also challenge any assumption that difficult negatives inherently damage performance. Their anatomy, labels, endpoints and bundled interventions preclude effect-size transfer. Teacher logits proxy difficulty imperfectly. Undrawn structures can be genuine positives, so measured precision cannot establish biological false-positive rates. Nine reused drawings support exploratory paired comparisons only.
 
 [Review](examples/README.md) · [Queries](examples/queries.json) · [All screening decisions](examples/screening.json)
+
+<a id="examples-1709-02764v4"></a>
+
+### Lorenz Berger et al. · 2017-09-08 · preprint posted
+
+[An Adaptive Sampling Scheme to Efficiently Train Fully Convolutional Networks for Semantic Segmentation](https://arxiv.org/abs/1709.02764v4)
+
+Screened for the spatial follow-up. Error-guided sampling in dense medical segmentation directly motivates controlling difficulty when changing sampling.
+
+**Transfer limit** · The strongest contrary evidence is local. Ordered regrouping beat dispersion on all three overlap measures. Both T40 drawings lost Dice despite shorter regional omissions, and recall matching left a 0.00912 precision deficit against the incumbent. T28 alone drove much of the apparent omission benefit. Published mining successes also challenge any assumption that difficult negatives inherently damage performance. Their anatomy, labels, endpoints and bundled interventions preclude effect-size transfer. Teacher logits proxy difficulty imperfectly. Undrawn structures can be genuine positives, so measured precision cannot establish biological false-positive rates. Nine reused drawings support exploratory paired comparisons only.
+
+[arxiv 1709.02764v4](../cycles/shared-readouts/sampling/followup/search-1.json) · [Does spatial dispersion preserve precision when negative difficulty is held fixed? Reassign existing weights within narrow training-only teacher-logit strata, compare spatial allocation with repeated randomized partitions preserving group sizes, and require verified dispersion, matched difficulty and T40 protection before interpreting recovery.](agenda.md#after-five-local-ranking)
 
 <a id="examples-2107-08394v1"></a>
 
@@ -785,6 +797,18 @@ Li and colleagues emphasized credible examples in gland segmentation from weak s
 **Transfer limit** · This is a competing explanation. Emphasizing difficult disagreements may amplify annotation errors. Many framework components changed.
 
 [arxiv 2206.06665v3](examples/searches/hard-mining.json) · [Emphasize high-scoring unmarked training pixels](agenda.md#example-selection)
+
+<a id="examples-2301-01079v1"></a>
+
+### Maxime W. Lafarge et al. · 2023-01-03 · preprint posted
+
+[Fine-Grained Hard Negative Mining: Generalizing Mitosis Detection with a Fifth of the MIDOG 2022 Dataset](https://arxiv.org/abs/2301.01079v1)
+
+Screened for the spatial follow-up. Histology detection illustrates mining-regime selection and the confounding effects of augmentation and ensembling.
+
+**Transfer limit** · The strongest contrary evidence is local. Ordered regrouping beat dispersion on all three overlap measures. Both T40 drawings lost Dice despite shorter regional omissions, and recall matching left a 0.00912 precision deficit against the incumbent. T28 alone drove much of the apparent omission benefit. Published mining successes also challenge any assumption that difficult negatives inherently damage performance. Their anatomy, labels, endpoints and bundled interventions preclude effect-size transfer. Teacher logits proxy difficulty imperfectly. Undrawn structures can be genuine positives, so measured precision cannot establish biological false-positive rates. Nine reused drawings support exploratory paired comparisons only.
+
+[arxiv 2301.01079v1](../cycles/shared-readouts/sampling/followup/search-2.json) · [Does spatial dispersion preserve precision when negative difficulty is held fixed? Reassign existing weights within narrow training-only teacher-logit strata, compare spatial allocation with repeated randomized partitions preserving group sizes, and require verified dispersion, matched difficulty and T40 protection before interpreting recovery.](agenda.md#after-five-local-ranking)
 
 <a id="examples-2302-08050v1"></a>
 
@@ -820,7 +844,7 @@ Lee and colleagues trained a first classifier, identified false positives and tr
 
 **Transfer limit** · This is a staged classification study. It cannot quantify gains from reweighting pixels in an unchanged representation.
 
-[pubmed 38116763](examples/searches/hard-mining.json) · [Emphasize high-scoring unmarked training pixels](agenda.md#example-selection)
+[pubmed 38116763](examples/searches/hard-mining.json) · [Emphasize high-scoring unmarked training pixels](agenda.md#example-selection) · [Does spatial dispersion preserve precision when negative difficulty is held fixed? Reassign existing weights within narrow training-only teacher-logit strata, compare spatial allocation with repeated randomized partitions preserving group sizes, and require verified dispersion, matched difficulty and T40 protection before interpreting recovery.](agenda.md#after-five-local-ranking)
 
 <a id="examples-2411-09553v4"></a>
 
@@ -1342,9 +1366,21 @@ Curti and colleagues applied active semi-supervised segmentation and a separate 
 
 Can a change that improves membrane overlap also preserve the drawn course and the original image evidence used for measurement?
 
-Training precision matching tests sensitivity to operating point. It cannot cleanly separate calibration from ranking because validation precision may drift and a single precision target does not characterize the ranking. Thresholds alone cannot alter equal-area R, F or P. These five reused regions provide no independent validation.
+The strongest local counterevidence is that better intensity prediction coincided with worse transition support, and the reverse also occurred. Only 18 of 52 windows supported the previous common comparison. Continuity may genuinely recover obscured structure. Beam orientation changes fine-structure visibility, and serial sectioning can lose material (13242595), so even serial continuity is an imperfect anatomical reference. Neural reconstruction results supply neither lung-specific accuracy nor transferable effect sizes. Existing drawings cannot establish neighbour identity or label undrawn tissue as negative.
 
 [Review](morphology/README.md) · [Queries](morphology/queries.json) · [All screening decisions](morphology/screening.json)
+
+<a id="morphology-13242595"></a>
+
+### WILLIAMS, R C et al. · 1955-07-25 · journal issue
+
+[Interpretation of electron micrographs of single and serial sections.](https://pubmed.ncbi.nlm.nih.gov/13242595/)
+
+Screened for the sloping follow-up. Truncated abstract explicitly reports orientation-dependent fine structure visibility and evidence of material loss between sections.
+
+**Transfer limit** · The strongest local counterevidence is that better intensity prediction coincided with worse transition support, and the reverse also occurred. Only 18 of 52 windows supported the previous common comparison. Continuity may genuinely recover obscured structure. Beam orientation changes fine-structure visibility, and serial sectioning can lose material (13242595), so even serial continuity is an imperfect anatomical reference. Neural reconstruction results supply neither lung-specific accuracy nor transferable effect sizes. Existing drawings cannot establish neighbour identity or label undrawn tissue as negative.
+
+[pubmed 13242595](../cycles/flank-boundaries/boundaries/followup/search-2.json) · [Does slope-based selection preferentially recover the intended structure when adjacent dark tissue competes for the same boundaries? Prospectively sample independent fields with blinded anatomical tracing from serial sections. Freeze recognition, flank distances, search bounds and readout. Compare all four estimators on reserved profiles and independently assess whether predicted pairs bracket the traced structure or a neighbour. Prespecify field coverage, retain abstentions and require common comparisons in every field. A selective gain in target localization under background asymmetry would support the mechanism. Gains confined to neighbouring structures would favor the alternative.](agenda.md#after-native-flank-boundaries)
 
 <a id="morphology-7103257"></a>
 
@@ -1369,6 +1405,18 @@ Das and colleagues compared 16 selected measurements on one glomerulus with orth
 **Transfer limit** · Sampling and estimator changed together. The magnitude of the bias cannot be transferred to a lung band.
 
 [pubmed 8672019](morphology/searches/intercept-bias.json) · [Measure how normal direction affects apparent edge spacing](agenda.md#profile-direction)
+
+<a id="morphology-18834903"></a>
+
+### Mishchenko, Yuriy · 2008-09-12 · electronic publication
+
+[Automation of 3D reconstruction of neural tissue from large volume of conventional serial section transmission electron micrographs.](https://pubmed.ncbi.nlm.nih.gov/18834903/)
+
+Screened for the sloping follow-up. Describes contour completion, cross-section linking and human proofreading in densely packed biological TEM tissue, directly informing continuity ambiguity.
+
+**Transfer limit** · The strongest local counterevidence is that better intensity prediction coincided with worse transition support, and the reverse also occurred. Only 18 of 52 windows supported the previous common comparison. Continuity may genuinely recover obscured structure. Beam orientation changes fine-structure visibility, and serial sectioning can lose material (13242595), so even serial continuity is an imperfect anatomical reference. Neural reconstruction results supply neither lung-specific accuracy nor transferable effect sizes. Existing drawings cannot establish neighbour identity or label undrawn tissue as negative.
+
+[pubmed 18834903](../cycles/flank-boundaries/boundaries/followup/search-2.json) · [Does slope-based selection preferentially recover the intended structure when adjacent dark tissue competes for the same boundaries? Prospectively sample independent fields with blinded anatomical tracing from serial sections. Freeze recognition, flank distances, search bounds and readout. Compare all four estimators on reserved profiles and independently assess whether predicted pairs bracket the traced structure or a neighbour. Prespecify field coverage, retain abstentions and require common comparisons in every field. A selective gain in target localization under background asymmetry would support the mechanism. Gains confined to neighbouring structures would favor the alternative.](agenda.md#after-native-flank-boundaries)
 
 <a id="morphology-19225841"></a>
 

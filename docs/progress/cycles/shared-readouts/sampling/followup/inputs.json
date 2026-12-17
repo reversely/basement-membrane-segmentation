@@ -1,0 +1,55 @@
+{
+  "response_digest": "68fa99cfc5b7a3788d11b72d0d1863657109eed0786686edcc96e41db92eead8",
+  "turn": "fd85778d54727cb77316146fe3466af21f2d4ab26a61878363097aae6fa4bb0b",
+  "usage": {
+    "input_tokens": 10348,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 309,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T18:29:07.160950+00:00",
+  "trial": "five-local-ranking",
+  "review": "2ae4f63134c665abd8a49c2d0deef676d6f5e4a92561e483a8ff37a64fa7dc6e",
+  "classification": {
+    "inputs": [
+      {
+        "section": "change",
+        "origin": "acquired",
+        "evidence": "marked supervision"
+      },
+      {
+        "section": "change",
+        "origin": "derived",
+        "evidence": "freeze incumbent teacher logits and bin eligible negative pixels into intervals of width 0.05 logit. Redistribute the existing weights within each interval to minimize spatial concentration using the previous spatial statistic."
+      },
+      {
+        "section": "control",
+        "origin": "derived",
+        "evidence": "Use 20 prespecified random partitions within the same strata, preserving spatial-arm group sizes and applying the same weight assignment rule."
+      },
+      {
+        "section": "control",
+        "origin": "acquired",
+        "evidence": "Average randomized results within drawing before regional aggregation."
+      },
+      {
+        "section": "prerequisites",
+        "origin": "acquired",
+        "evidence": "Existing clean images and incomplete drawings suffice conditionally."
+      },
+      {
+        "section": "prerequisites",
+        "origin": "derived",
+        "evidence": "Verify fold isolation, recoverable eligible-pixel weights, coordinates, training-only logits and reproducible incumbent scoring."
+      },
+      {
+        "section": "prerequisites",
+        "origin": "derived",
+        "evidence": "absolute weighted mean logit difference ≤0.01 against each control per fold, and at least 50% lower spatial concentration than the randomized median in every fold."
+      }
+    ],
+    "reason": "The investigation requires recoverable training-only logits and existing pixel weights with sufficient spatial variation to satisfy every fold’s admission thresholds. Redistribution and randomized controls use observed data without fabricating examples. Fresh adjudicated regions are needed only for later independent efficacy and true negative claims, so they are not experimental dependencies."
+  },
+  "decision": "eligible"
+}
