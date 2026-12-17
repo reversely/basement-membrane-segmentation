@@ -27,7 +27,7 @@ def verify(root):
 
 def main():
     parser = argparse.ArgumentParser(prog="nomad microscopy")
-    parser.add_argument("action", choices=["import-lung", "desk", "verify", "submit", "status",
+    parser.add_argument("action", choices=["import-lung", "desk", "studio", "verify", "submit", "status",
                                             "pause", "resume", "cancel", "replay", "export", "report",
                                             "predict", "audit-prediction", "export-prediction"])
     parser.add_argument("--study")
@@ -39,11 +39,17 @@ def main():
     parser.add_argument("--portable", action="store_true", help="Use W and local contrast for all input fields")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--root", type=Path, default=os.getenv("MICROSCOPY_ROOT", PROJECT/".nomad/microscopy"))
-    parser.add_argument("--port", type=int, default=8766)
+    parser.add_argument("--port", type=int)
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--open", action="store_true")
     args = parser.parse_args(sys.argv[2:] if sys.argv[1:2] == ["microscopy"] else None)
     root = args.root.resolve()
+    if args.action == "studio":
+        from .studio import serve
+        serve(root / "studio", 8767 if args.port is None else args.port, args.open)
+        return
+    if args.port is None:
+        args.port = 8766
     app = create_app(root)
     if args.action == "import-lung":
         print("Human lung collection", store.register(root, lung(root)))

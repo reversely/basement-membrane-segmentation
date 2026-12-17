@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>INTERPLANE · Investigation desk</title>
+<link rel="icon" href="/ui/mark.svg"><link rel="stylesheet" href="/ui/desk.css">
+<script type="module" src="/ui/desk.js"></script>
+</head>
+<body>
+<header>
+ <div class="brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 20l14 7 14-7M2 14l14 7 14-7" stroke="#67dfce" fill="none" stroke-width="2.6"/><path d="M2 9l14-7 14 7-14 7z" fill="#c1b6ff"/></svg> INTERPLANE</div>
+ <strong class="desk">Investigation desk</strong>
+ <div class="grow"></div>
+ <button id="palette" data-icon="tools">Operations</button>
+ <button id="library" data-icon="history">Investigations</button>
+ <button id="settings" data-icon="settings">Agent settings</button>
+ <button id="new" data-icon="plus">New investigation</button>
+</header>
+<div id="notice" role="status" hidden></div>
+<div id="layout">
+<main>
+ <div class="title">
+  <div class="grow"><div class="eyebrow">Human lung &nbsp; / &nbsp; Exploratory review</div>
+   <h1 id="objective">Compare the TEM mask and test serial contour support</h1>
+   <div class="sub"><span id="owner">Released crops</span> <span id="revision"></span> <span id="parent"></span></div>
+  </div>
+  <button id="export" data-icon="download">Export</button>
+ </div>
+ <div class="views">
+  <section id="temCard">
+   <div class="bar"><b>TEM</b><select id="tem" aria-label="TEM crop"></select><span class="grow"></span><button id="temZoom" title="Enlarge TEM" data-icon="zoom"></button></div>
+   <div class="frame"><canvas id="temImage" width="1000" height="760" aria-label="TEM image, click to set a profile"></canvas><span id="temScale"></span></div>
+   <div class="bar layers">
+    <label><input id="mask" type="checkbox" checked> Prediction</label>
+    <label><input id="drawing" type="checkbox"> Drawing</label>
+    <span class="grow"></span><button id="compare" title="Measure prediction against drawing">Compare</button>
+   </div>
+  </section>
+  <section id="serialCard">
+   <div class="bar"><b>SBF-SEM</b><select id="face" aria-label="Serial face"></select><span class="grow"></span><button id="prev" title="Previous face" data-icon="left"></button><button id="next" title="Next face" data-icon="right"></button><button id="serialZoom" title="Enlarge serial image" data-icon="zoom"></button></div>
+   <div class="frame"><canvas id="serialImage" width="1024" height="960" aria-label="Serial image, click to choose a station"></canvas><span id="serialScale"></span></div>
+   <div class="bar layers">
+    <label><input id="trace" type="checkbox" checked> Trace</label><span class="grow"></span>
+    <button id="edit" data-icon="edit">Edit</button><button id="track">Follow trace</button>
+   </div>
+  </section>
+ </div>
+ <div class="caption"><span>Unpaired views · Serial trace seeded from drawing 0031</span><button id="source">Sources &amp; contract</button></div>
+ <section class="tools">
+  <nav><button id="measureTab">Line profile</button><button id="cutTab">Virtual section</button><button id="recordTab">Operation details</button></nav>
+  <div id="measurePanel" class="panel">
+   <div class="controls"><select id="sampleView" aria-label="Profile image"><option value="tem">TEM</option><option value="serial">SBF-SEM</option></select>
+   <label>X <input type="number" id="x" value="491" min="50" max="949"></label>
+   <label>Y <input type="number" id="y" value="377" min="0" max="759"></label>
+   <button id="sample" class="primary" data-icon="pulse">Measure</button>
+   <button id="inspect">Inspect image</button></div>
+   <canvas id="plot" aria-label="Intensity by lateral position"></canvas><div id="plotNote" class="sub"></div>
+  </div>
+  <div id="cutPanel" class="panel" hidden>
+   <div class="controls"><label>Tilt ° <input id="angle" type="number" min="-60" max="60" value="10"></label>
+    <label>Step nm <input id="step" type="number" min="10" max="200" value="70"></label>
+    <label>Omit <select id="omit" aria-label="Omit face"><option value="none">None</option></select></label>
+    <button id="cut" class="primary">Cut surface</button>
+   </div>
+   <div id="cutResult">Cut the surface through 0028. The depth increment is assumed. Omit a face to test which parts of the cut depend on it.</div>
+  </div>
+  <div id="recordPanel" class="panel" hidden><div id="detail"></div></div>
+ </section>
+</main>
+<aside>
+ <div class="agent">
+  <div class="row"><span class="badge" data-icon="spark"></span><b id="agentName">Local policy</b><span id="status">Ready</span><span class="grow"></span><button id="configure" data-icon="settings" title="Configure agent"></button></div>
+  <div id="budget" class="sub"></div>
+  <div class="row" id="actions"><button id="run" class="primary" data-icon="play">Start agent</button><button id="pause">Pause</button><button id="cancel">Stop</button><button id="follow" data-icon="focus">Follow agent</button></div>
+ </div>
+ <div class="logHead"><h2>Shared activity</h2><select id="filter" aria-label="Filter operations"><option value="all">All activity</option><option value="agent">Agent only</option><option value="human">Researchers</option><option value="operations">Operations</option></select></div>
+ <div id="feed"></div>
+ <div class="composer">
+ <div class="row"><select id="noteKind" aria-label="Message type"><option value="note">Add note</option><option value="guidance">Guide Claude</option></select><span id="target"></span><span class="grow"></span><button id="identity">Researcher</button></div>
+   <textarea id="message" rows="2" maxlength="1000" placeholder="Share an observation or flag a concern…"></textarea>
+   <div class="row"><span class="sub" id="sync">Connecting…</span><span class="grow"></span><button id="send" data-icon="send">Post</button></div>
+ </div>
+</aside>
+</div>
+<dialog><form id="dialogForm"><div class="row"><h2 id="modalTitle"></h2><span class="grow"></span><button id="close" type="button" data-icon="close" title="Close"></button></div><div id="modalBody"></div><div id="modalActions" class="row"></div></form></dialog>
+</body></html>
