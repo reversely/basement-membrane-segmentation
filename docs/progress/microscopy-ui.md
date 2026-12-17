@@ -1,6 +1,6 @@
 # Microscopy interface verification · 17 December 2026
 
-The [v3 brief](../NOMAD_Complete_Implementation_Brief_v3.md) sets the design question.
+The [v3 brief](../Microscopy_Implementation_Brief_v3.md) sets the design question.
 
 > Can AI learn how basement membrane morphology is expressed across different electron microscopy techniques, and use that relationship to improve the automated quantification and discovery of structural variations?
 

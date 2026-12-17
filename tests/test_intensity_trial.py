@@ -1,11 +1,11 @@
 """Real first-draw contracts for the encoder-input study. No model fit or inference."""
 import json
-import os
 from pathlib import Path
 
 import numpy as np
 import pytest
 
+from interplane.paths import locations
 from nomad_harness import encoder, intensity_trial as trial
 from nomad_harness.data import GROUPS, MARKED, ROOT, study_field
 from nomad_harness.intensity_reference import VARIANTS, build_reference
@@ -17,9 +17,9 @@ FOLDS = [g for g in GROUPS if g != SEARCH]
 
 
 def source_root():
-    root = Path(os.environ.get('NOMAD_DATA_ROOT', ROOT/'.nomad'/'inputs'/'nomad'))
+    root = locations()['data']
     if not root.is_dir():
-        pytest.skip('The clean NOMAD export is required')
+        pytest.skip('The clean lung export is required')
     return root
 
 

@@ -1,4 +1,4 @@
-"""Directional pooling contracts on the authenticated NOMAD images and training draws."""
+"""Directional pooling contracts on the authenticated lung images and training draws."""
 from pathlib import Path
 
 import numpy as np
@@ -15,7 +15,7 @@ from nomad_harness.trial_control import read
 def config():
     path = ROOT / '.nomad/inner01/config.json'
     if not path.exists():
-        pytest.skip('Requires the local audited NOMAD export')
+        pytest.skip('Requires the local audited lung export')
     return read(path)
 
 

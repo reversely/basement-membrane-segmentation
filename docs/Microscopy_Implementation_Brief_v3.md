@@ -1,38 +1,171 @@
-# NOMAD 1.12 | Implement the TEM–SBF-SEM join in the existing application
+# Corrective implementation instructions — Replace the existing microscopy interface
+
+Change the existing [INTERPLANE application and research harness](https://github.com/reversely/basement-membrane-segmentation) in place. This is an implementation assignment. Replace the primary workspace and the code that populates it. Retain functional scientific operators, ingestion, persistence and rendering infrastructure. Preserve researcher-created work. These instructions supersede all earlier startup, navigation and demonstration instructions.
 
 **Can AI learn how basement membrane morphology is expressed across different electron microscopy techniques, and use that relationship to improve the automated quantification and discovery of structural variations?**
 
-Work in the existing [research repository](https://github.com/reversely/basement-membrane-segmentation). Change the working application and its second harness in place. This brief supersedes prior start-screen, demo and build-order instructions. Preserve existing projects, revisions, source data, operator code and functional interactions. Deliver running software with browser tests and scientific results.
+This question sets the research objective for the project. Keep it in the design documentation. The application opens on the actual work in the selected project.
 
-## First deliverable | One replayable comparison
+## 0. Remove the entire hardcoded investigation
 
-Start from the screen currently headed “Does apparent widening persist across views?”. Follow the route from its default selection to the API, worker and stored artifacts. Find where the app chooses T11, T17, 0026, line endpoints and plot data. Remove those startup choices. Keep the working ability to inspect any of those fields. Preserve existing user-saved comparisons as reopenable records.
+Do this first. Delete the entire prewritten scientific scenario, including its title, question editor, seeded records, implied hypothesis, defaults, selected acquisitions, line endpoints, profile arrays, findings, example judgments and generated fallback text. Remove the code that manufactures that state. Renaming the title, moving it into protocol details, hiding it with CSS or choosing different example images all fail this requirement.
 
-**The primary selection is one TEM membrane interval and the search performed for it.** Every linked view resolves through that search. A user must be able to tell which serial contours produced the geometry, which cut produced the prediction, why that cut was selected over another, and what the comparison changed. Implement this before general workspace refinements.
+Trace the full chain through route loaders, components, fixtures imported into production, defaults, config, prompts, example API responses, backend seeds, database migrations, workspace bootstrap, URL restoration, local storage, browser caches and service workers. Remove hidden fallbacks on startup, errors, reset, refresh, missing data, deep links and resume. Keep synthetic test fixtures isolated from production projects.
 
-Run the analysis once on import when explicitly commissioned. Segment both collections, reconstruct local surfaces and generate the candidate comparisons unattended. On return restore the user's exact selection. On first open after a completed run select the first pending interval in the saved review order. At an empty project offer import. Before processing offer Run morphology analysis. During processing let the user open completed objects. With zero matches keep the real interval visible and show the search exclusions. Never substitute an unrelated image to fill a slot.
+Ship an idempotent migration for existing installations. Identify system-created demo records by seed keys, provenance and known record fingerprints. Remove them from active projects, default pointers, materialized views, exports, prompts and restored sessions. Invalidate the affected client caches. Preserve genuine edits and source evidence. Extract edited work from seeded wrappers into real records with their authorship and dependencies. Keep uncertain legacy records recoverable outside the active project pending explicit recovery. Never purge a researcher's work by matching title text. Replaying old events must honour the migration.
 
-### Replace the behaviour of the supplied screen
+No specimen, acquisition, section count, pixel calibration, annotation, question, conclusion, correspondence or review decision may be supplied by the UI. Resolve those values from the active project, immutable source data, actual user actions and completed computations. Put method parameters in versioned protocols. Persist the resolved parameter values with each run. Keep interface labels and numerical test fixtures separate from research content.
 
-| Existing element | Required working behaviour |
+Use a compact header with project identity, active environment, selected scientific object and execution status. Remove the permanent investigation banner. An explicitly authored investigation belongs in its own record. Opening an image or running segmentation never creates a research question.
+
+| Project state | Required behaviour |
 |---|---|
-| Investigation heading and Save revision | Show actual specimen, TEM interval, run and revision. Show the actor who selected the current trial. Put any research question in protocol details. Save trial commits a preview as a branch. |
-| T11 field and arbitrary green line | Pin the acquired TEM crop. Show the segmented trace, selected interval and measured intercept at the active sample. Press and hold Raw to hide overlays. Selecting another interval loads its own saved search. |
-| Second TEM field | Give the largest viewport to the selected SBF-SEM surface in physical coordinates. Show the acquired contours, local axes, intersecting slab and intersection boundary. A click on a contour opens the source pixels at that position. Retain TEM-to-TEM under Compare magnifications in the TEM workspace. |
-| Independent SBF-SEM image | Display the projected morphology calculated from the selected surface and slab. Match the TEM scale and trace direction. Switch between occupancy, predicted mask and mask differences. Label the output Virtual section. Show a difference only in the common local measurement frame with unsupported areas hatched. |
-| Seven overview thumbnails | Show serial crops from the actual source patch. Mark the contributing contour on each acquired face. Selecting a face highlights its physical plane in 3D. A separate command aligns the virtual plane to that face. |
-| T11 and T17 intensity graph | Plot acquired and projected apparent width in nm against distance along the interval in nm. Show gaps, exclusions and residuals. Scrubbing a sample highlights both intercepts and the corresponding ray through the candidate geometry. Keep raw intensity profiles in the source inspector. |
-| History | Open the active interval's candidate rankings, trial sequence, decisions and effect on review. Each entry reopens immutable evidence. |
+| Empty | Offer import or open project. Show zero scientific records. |
+| Imported | Show actual acquisitions by modality and Run morphology analysis. Open raw data immediately. |
+| Processing | Show real progress and completed objects. The user can keep working. |
+| Analysed | Open the collection results or a user-selected object. A completed run alone never chooses a scientific hypothesis. |
+| Returning | Restore the user's last valid workspace and selections. Resolve missing objects to an explicit unavailable state with navigation back to their collection. |
+| Missing modality, failed job or zero matches | Keep available evidence usable. Show the missing input, error or exclusions. Leave the comparison unfilled. |
+| Agent offline | Preserve viewing, editing, deterministic analysis and replay. |
 
-Keep the three views visible together on a wide display. Give the central geometry roughly half the width. Place a compact candidate list and the paired profile immediately beneath the views. At laptop widths pin the geometry and switch the companion between acquired and predicted with one keystroke. Put serial detail and history in expandable drawers. Keep the active candidate, cut settings and review outcome visible during manipulation.
+## 1. Three interconnected working environments
 
-### The agent's work must be legible
+| Workspace | Purpose |
+|---|---|
+| TEM | Automated segmentation, ultrastructural measurement and exploration of individual transmission electron micrographs |
+| SBF-SEM | Serial segmentation, volumetric reconstruction and exploration of three-dimensional membrane geometry |
+| Virtual sectioning | Computational investigation of the relationship between acquired TEM observations and geometries reconstructed from SBF-SEM |
 
-For the active interval show the source patch, baseline rank, learned rank, agent selection, current human disposition and downstream review position as distinct values. A row expands to the contributing faces, input revisions, best cut, competing poses, score components, number of supported samples and exclusions. A ranked result produced by a numerical worker carries that attribution. An agent proposal requires an actual recorded agent decision.
+Virtual sectioning is the central scientific contribution. All three environments operate on the same project, records and execution harness. Analysis in one produces addressable objects in the others. Preserve camera, position, layers, drafts, selection and filters independently when switching. Implement direct links to exact source revisions and a return path into the comparison.
 
-Provide **Why this match?** Select the nearest competing geometry by default. Compare both at the same physical window. Show the per-feature differences that determined their order, any extra cut the agent requested, its expected distinction, observed outcome and whether the ordering or judgment changed. Include the strongest contradictory trial. Render from stored numerical receipts and cited proposals. A user can replay this with the model offline.
+## 2. TEM workspace
 
-Provide **What changed?** Show the original TEM measurement, TEM-only review position, review position after retrieval, and the exact evidence behind any movement. Use a visible unchanged outcome when appropriate. Click a rank change to open the responsible trial. Keep geometric compatibility, serial evidence and the researcher's decision independently visible.
+Open the selected acquisition in a native-resolution microscopy viewport. Provide calibrated scale, pointer-centred zoom, pan, contrast, editable regions and independent layers for raw pixels, supplied expert annotation, automated segmentation, detected edges, thickness intercepts, candidate interruptions and selected interval.
+
+### Measurement inspector
+
+Selecting a membrane reveals thickness along the trace, local curvature, continuity, exclusions and uncertainty. Selecting a plot sample navigates to its actual intercept and opens the transverse intensity profile with estimated boundary positions. A correction creates a trace revision and recalculates affected measurements. Keep additional registered TEM acquisitions available through Compare magnifications.
+
+### Investigate in 3D
+
+Pass the selected interval, source revision, coordinates and morphology to virtual sectioning. Reopen its saved search if available. Otherwise commission the search over eligible SBF-SEM surfaces. Support selected groups and unattended collection-wide execution. A missing volume leaves the TEM measurements available.
+
+## 3. SBF-SEM workspace
+
+Open a serial section viewer and a linked interactive 3D reconstruction.
+
+### Serial viewer
+
+Navigate the imported sections in physical order using the wheel, keyboard or strip. Show active section identity and calibrated depth. Toggle raw and aligned pixels, select corresponding profiles, inspect tracked displacement, edit contours and reject incorrect links. Support holding the same aligned position or following a tracked structure.
+
+### Reconstruction
+
+Render the segmented sheet at calibrated physical spacing. Support orbit, pan, zoom, opacity, surface selection, section planes and source contours. Differentiate acquired contours, interpolated faces and unsupported regions. Selecting a contour opens the source crop. Selecting a section highlights its physical plane. Correcting a contour revises the dependent geometry and preserves the old mesh.
+
+### Create virtual section
+
+Open the selected patch in the cutting tool immediately. Permit geometric exploration with no TEM target selected. Find TEM analogues uses the current cut to search acquired TEM intervals. Preserve this reverse search direction. The user can also enter from TEM and search geometries. Both directions use the same comparison records.
+
+## 4. Virtual sectioning workspace — primary interaction
+
+The researcher can section a reconstructed membrane, observe the resulting profile, compare it with an acquired TEM interval and inspect how the agent connected the two. The number of visible panes may vary with available data and screen width. Derive every pane from the active scientific objects.
+
+### A. Acquired TEM
+
+Pin the selected real crop with independently visible raw pixels, mask, measured boundaries and selected intercept. Keep that observation fixed while manipulating the candidate surface or cutting slab.
+
+### B. Interactive SBF-SEM geometry
+
+Give the largest viewport to the reconstructed source geometry. Draw a movable plane or finite slab, the intersection curve, local axes and contributing contours. Show the source crops on demand. Provide direct manipulation and numeric controls.
+
+| Control | Operation |
+|---|---|
+| Section position | Translate in physical coordinates |
+| Section orientation | Rotate about the selected pivot with handles or numeric angles |
+| Slab thickness | Change the finite integration depth in nm |
+| Output sampling | Change the output grid in nm per pixel |
+| Source geometry | Restore a candidate patch and its saved trial |
+| Source sections | Show physical planes and inspect their original contours |
+| Representation | Switch between contours, surface and combined view |
+
+Separate the camera and slab transforms. Camera orbit leaves the calculated projection invariant. Slab motion recomputes the observation. Preview during dragging and calculate at full resolution on release. Escape restores the committed cut. Save trial commits an independently addressable branch.
+
+### C. Predicted TEM morphology
+
+Show the actual geometric intersection, finite-slab projected occupancy, thresholded mask, predicted boundaries, apparent width and interruptions. Match physical scale and trace direction to the acquired TEM interval. Label computed views explicitly. Provide side-by-side, overlay and difference modes in the shared local measurement frame. Mark unsupported samples. The candidate describes analogous morphology in unpaired acquisitions. Keep native coordinates independent.
+
+### Quantitative comparison
+
+Show acquired and predicted width in nm against distance along the interval, local residuals, gap overlap, coverage and rank. Scrubbing a sample highlights the measured intercept, predicted intercept and corresponding ray through the candidate slab. Changing the cut updates the predicted profile and errors. Distinguish a provisional score from a committed search ranking.
+
+## 5. Make the agent's cross-modal search visible
+
+Implement a collapsible panel bound to the active observation. Stream actual events for feature extraction, eligible patch retrieval, virtual cuts, comparison, ranking, testing alternatives and recording a judgment. Handle failures, cancellations, exclusions and unresolved outcomes. Record the actor for each operation.
+
+### Candidate browser
+
+Show the predicted crop, source volume and patch, cut pose, slab thickness, measured residuals, coverage, score contributions, previous rank, current rank and review status. Group poses by geometry. Selecting a candidate restores its complete source, cut, computed result and comparison together.
+
+**Why this match?** Open the closest competing patch and compare the evidence for each. Identify which measured features drove their order, which extra cut the agent chose, what distinction it expected, what was observed and whether its judgment changed. Show contradictory trials. Keep deterministic rank, learned rank, actual agent selection and human disposition separate.
+
+**What changed?** Show the TEM-only result and the result after using the retrieved evidence, including unchanged outcomes. Open the exact trial responsible for a review-order change. Preserve the acquired TEM width. Never transfer a candidate's physical thickness or continuity to the target as a local measurement.
+
+### Agent controls
+
+Provide Run search, Continue, Refine candidate, Explore alternatives, Pause, Cancel, Follow agent and Return to my view. The researcher can manipulate one trial while the agent explores another. Agent navigation has its own cursor and viewport. A completed agent request cannot replace an active human edit.
+
+## 6. Persistent experimental history
+
+Expose three tabs for the selected target.
+
+- **Candidates** shows current proposed correspondences, alternative poses and quantitative assessments.
+- **Experiments** lists actual human and machine trials in chronological order. Reopen the exact geometry, source contours, plane matrix, sampling, projection and result of any trial.
+- **Judgments** shows who proposed what, cited evidence, unresolved alternatives, later evidence, previous disposition and the reason for each revision.
+
+Allow acceptance for a named use, rejection, unresolved status, additional investigation and a competing interpretation. Keep numeric results immutable. Preview changes remain separate until commit. A revised source marks its dependent judgments stale, shows the affected records and permits recomputation. Preserve the previous decision with the evidence available when it was made. Compare revisions side by side. Persist all three tabs across restart and support replay with the agent offline.
+
+## 7. Automated morphological discovery
+
+On explicit commission process the full collection without manual selection of individual images. Segment both modalities, extract measurements, reconstruct supported patches, generate virtual observations, retrieve correspondences and save exclusions and unresolved cases.
+
+Link numerical distributions, tables, image collections and individual comparisons in both directions. Select recurring profiles to examine distinct compatible geometries. Select a surface to examine different appearances produced by changing its sectioning conditions. Save representative observations, exceptions and sampling denominators. Derive groups from measured data. Leave the findings empty when no groups qualify.
+
+## 8. Interface conventions
+
+Use MoBIE for linked plots, WEBKNOSSOS for spatial selection, napari for layers, Amira for geometry interaction and the supplied AFM example for parameter control. Keep the current dark visual language where useful. Prioritize image area, precise manipulation, keyboard access, compact physical controls, linked selection and resizing. Avoid dashboard filler, explanatory banners and preset investigations. Preserve the active geometry at laptop widths with quick switching between companion views.
+
+## 9. Build order and mandatory demonstration
+
+After removing the seeded scenario, implement virtual sectioning first. Deliver these actions in the running application.
+
+1. Load an actual segmented SBF-SEM patch from the project.
+2. Render its calibrated three-dimensional geometry.
+3. Introduce a manipulable cutting slab.
+4. Rotate and translate the slab independently of the camera.
+5. Generate the corresponding two-dimensional projection.
+6. Measure its morphology.
+7. Compare it with an actual segmented TEM interval.
+8. Automatically search alternative sectioning parameters.
+9. Display ranked candidates and their evidence.
+10. Select an alternative and restore its complete experimental state.
+11. Commit a researcher-created branch while preserving the agent's result.
+12. Restart the application and reopen both trials with their judgment histories intact.
+
+Complete TEM and SBF-SEM editing, automated collection analysis and concurrent harness integration around that working loop. Use the scientific operators and persistence contract in the combined brief. Report exactly which checks ran.
+
+### Release gate for eliminating hardcoding
+
+- Test a clean install, an upgraded installation containing the old seeded state, a researcher-edited legacy record and a second migration pass. Inspect the database, API responses, rendered application, browser storage, search, exports and restored views.
+- Test empty, TEM-only, SBF-SEM-only and mixed projects. Randomize specimen labels, file identifiers, section counts, field order and calibrations. Swap the source data while retaining the filenames. Results must follow the measured data and source hashes.
+- Disconnect the model, clear analysis outputs, force a failed request, load a stale link and resume after restart. Verify absence of any manufactured investigation, selection, measurement, plot, match or judgment.
+- Require a source reference for every displayed scientific value and an authored record for every investigation. Check provenance on both the server and the client. Prevent fixtures from entering the production dependency graph.
+- Return the removed initialization paths, migration results, automated test output and rendered evidence from fresh and upgraded workspaces. Include before and after captures of a cut and a replayed decision. A layout change alone fails this gate.
+
+---
+
+# Part II | Scientific methods, persistent records and implementation tests
+
+Part I governs the application, migration and release demonstration. Part II specifies the computational implementation. The controlled experiments are executable tests. Keep these fixtures out of production initialization, restored projects and scientific results.
 
 ### One transaction for every displayed cut
 
@@ -99,25 +232,18 @@ Run TEM-only, descriptor retrieval, learned retrieval and shuffled-source contro
 
 Use an append-only event sequence per workspace. Atomic writes append the full ranking snapshot, cited trials, judgment revision and downstream effect under the expected parent revision. Keep personal viewport and drafts separate. A new search using changed inputs forks the evidence chain. On reopening a past judgment resolve its stored trial and artifact hashes, including its contemporaneous alternative and review order. Offer Compare with current to show changed evidence and decisions. Expose rejected and superseded alternatives through history. Never use a chat transcript as the record of a scientific operation.
 
-## 1. Scientific outputs
+## II.1 · Scientific outputs
 
 The organisers ask whether AI can recognise basement membranes, automatically quantify structural changes and reveal previously unrecognised morphological patterns across organs. Deliver automated segmentation and quantitative results for thickness, continuity and morphology. The initial organ is human lung. Keep organ, tissue compartment, preparation, specimen and acquisition as distinct metadata so another organ can enter the same protocol later.
 
 Deliver an unattended analysis that writes its results before anybody opens the UI. Deliver a shared instrument interface in which a human and a pretrained vision-language agent can each initiate, inspect, revise and extend investigations. Implement both a deterministic observation policy and a tool-using agent. No LLM training is required.
 
-## 2. Start with the data and establish permissible comparisons
+## II.2 · Start with the data and establish permissible comparisons
 
 Inspect the release README, biological background, TEM metadata, example notebook, original images, annotations and NeXus axes. Record versions, checksums, units, cropping, axis order, image polarity and any discrepancies. Identify duplicate exports so TIFF, NeXus and a painted copy of one acquisition count once. Keep annotation pixels out of raw image inputs. Inspect whether each drawing represents a region, a pen stroke, a boundary or a partial trace. Establish what a manual mark can support before measuring it.
 
-Use the following as leads to verify against the current files.
 
-| Lead | Action |
-|---|---|
-| Marked TEM fields T05, T11, T17, T26, T28, T38, T39, T44, T46 | Read per-image calibration. Prior inspection found approximately 15.61, 5.51 and 3.38 nm/px across fields. Check the footer and effective image area. |
-| T11↔T13, T17↔T18, T26↔T25, T44↔T45 | Check overlapping acquisitions at the same nominal sampling. Use these to estimate how much measurements vary between views. |
-| T05↔T11, T05↔T13, T11↔T17, T11↔T18, T13↔T17, T13↔T18 | Reproduce candidate cross-scale matches from raw images. Prioritise T11↔T17 because both have drawings. Validate overlap on the membrane itself. Search the remaining fields for additional correspondence. |
-| SBF-SEM 0025–0031 | Verify order, missing planes, voxel calibration and drift. Nominal sampling is 7 nm in-plane and approximately 70 nm per cut. Seven planes span six intervals, about 420 nm between first and last. Identify the supplied drawing on 0031. |
-| Relationship between TEM and SBF-SEM | Start as unpaired. Look for specimen and block identifiers, section order, landmarks and documented transformations. Record exactly what is known. Keep unknown identities null. |
+Discover all acquisitions, section counts, labels, scales and eligible overlaps from imported evidence. Derive ordering from acquisition metadata, validate landmarks on the actual structure and preserve rejection reasons. Determine which planes have annotations from source records. Keep specimen and block identities nullable. Start TEM and SBF-SEM as unpaired unless documented correspondence is verified. Persist all protocol parameters separately from acquired metadata. Treat search windows, angular sweeps, thresholds, budgets and fixture dimensions below as versioned method settings, with their provenance visible when used.
 
 Build a graph of available observations. Each edge must carry a relation, source and target IDs, support region, evidence, quality and any transformation with its valid domain. Distinguish same-plane overlap, cross-magnification overlap, serial neighbour, documented cross-modal correspondence, morphological analogue and synthetic derivation. A serial neighbour denotes another physical plane. An analogue supports comparison by morphology only. A synthetic view points to its parent geometry.
 
@@ -125,7 +251,7 @@ Fit registrations using raw-image landmarks. Check scale against metadata, field
 
 **Control invariant.** A TEM point can open a corresponding higher-magnification acquisition only inside verified overlap. It can open an explicitly labelled SBF-SEM analogue in a separate comparison view. Spatially linked cross-modal cursors require validated correspondence. A gap in the available data must remain visible in the interface and in the tool response.
 
-## 3. Implement two autonomous analysis paths
+## II.3 · Implement two autonomous analysis paths
 
 ### 3A. TEM | Measurement across magnification
 
@@ -135,21 +261,21 @@ Fit registrations using raw-image landmarks. Check scale against metadata, field
 - For each verified overlap, map sampling anchors into both native fields. Recompute measurements independently, then report paired differences, eligibility changes, boundary uncertainty and which traces were recovered in only one view. Show results for all attempted locations alongside the subset measurable in both. Compare same-scale repeat variation with cross-scale changes.
 - Separate a real acquisition at higher magnification from display enlargement or resampling. Include resampling as a controlled experiment. Treat differences in staining, focus, exposure, drift and local registration as possible contributors. Log the largest counterexamples.
 
-**TEM harness and UI.** Persist the source field, target field, transform revision, overlap polygon, matched anchors, uncertainty and physical window for each pair. A field selector should show the acquisition footprint on its wider view. Let the researcher pick a point in T11 and immediately see whether T17 covers it. If eligible, open the corresponding crop at the same physical width, then allow native pixel inspection. Display both raw profiles in nm on the same axis, with independently editable intercepts. A rejected correspondence opens its residual map and excluded locations. Let the user return to the paired measurement table without losing filters or selection.
+**TEM harness and UI.** Persist the source field, target field, transform revision, overlap polygon, matched anchors, uncertainty and physical window for each pair. A field selector should show the acquisition footprint on its wider view. Let the researcher pick a point in a source field and see which registered fields cover it. If eligible, open the corresponding crop at the same physical width, then allow native pixel inspection. Display both raw profiles in nm on the same axis, with independently editable intercepts. A rejected correspondence opens its residual map and excluded locations. Let the user return to the paired measurement table without losing filters or selection.
 
-Checkpoint registration separately from each field's segmentation and each pair's measurement. Correcting a T17 edge recomputes its affected intercepts, paired differences and dependent findings while preserving the original comparison. A transform revision invalidates mapped anchors. It leaves the native source images and independent segmentation intact. Verify both cases.
+Checkpoint registration separately from each field's segmentation and each pair's measurement. Correcting a target field edge recomputes its affected intercepts, paired differences and dependent findings while preserving the original comparison. A transform revision invalidates mapped anchors. It leaves the native source images and independent segmentation intact. Verify both cases.
 
 ### 3B. SBF-SEM | Measurement through depth
 
 - Retain raw and aligned planes. Estimate acquisition drift using surrounding landmarks. Document every transform and inspect its effect on the membrane. Preserve lateral displacement that can reflect genuine surface orientation.
-- Establish a single-plane segmentation and morphometry result for each slice before adding neighbouring evidence. Evaluate a serial method independently, such as correspondence of traces with local image evidence, propagation with correction or a small model using neighbouring slices. Keep any use of the 0031 annotation explicit. Reserve separate runs for annotation-seeded propagation and fully automatic inference.
+- Establish a single-plane segmentation and morphometry result for each slice before adding neighbouring evidence. Evaluate a serial method independently, such as correspondence of traces with local image evidence, propagation with correction or a small model using neighbouring slices. Keep any use of a supplied section annotation explicit. Reserve separate runs for annotation-seeded propagation and fully automatic inference.
 - Link membrane profiles across planes using position, orientation, appearance and local anatomical context. Allow one-to-many matches, uncertain correspondence and termination. Preserve competing paths where needed. Generate a local surface only on supported intervals. Visually distinguish sampled contours, interpolated geometry and missing data.
 - Report per-plane widths, trace displacement, local orientation, depth persistence, boundary divergence and the evolution of candidate gaps. Report how many planes support each quantity. Distinguish an unresolved edge, a segmentation omission, an observed absence of signal and a confirmed anatomical opening. Adjacent planes supply context for the original observation. They cannot by themselves determine what occupied a missing boundary in the original plane.
 - Estimate surface-normal thickness only with two supported interfaces, reliable orientation and an uncertainty analysis accounting for anisotropic sampling. Otherwise retain apparent section width and the reason the 3D measure was withheld. Mark observations truncated by the stack limits. A surface mesh must never automatically seal candidate openings.
 
 **SBF-SEM harness and UI.** Open the selected source face and display its stack in physical order. Pin a trace and offer two distinct interactions. “Hold position” samples the same aligned coordinates. “Follow trace” moves the crop along an estimated correspondence and displays displacement in nm. Let the researcher toggle original and aligned frames, step one cut, inspect a rejected link and see a depth plot of the lateral positions and widths. Mark the real planes on the orthogonal view. Show gaps in the rendering where correspondence is unresolved. Keep the original target-plane estimate beside the serial estimate.
 
-Checkpoint native predictions per plane, registration per transform, links per plane pair and reconstruction per patch. Rejecting a 0028–0029 link should revise the dependent surface, depth measurements and interpretation while retaining the old reconstruction. Verify that a resumed sweep cannot silently bridge the rejected interval. Report where a nominal 70 nm step is assumed.
+Checkpoint native predictions per plane, registration per transform, links per plane pair and reconstruction per patch. Rejecting a link between adjacent sections should revise the dependent surface, depth measurements and interpretation while retaining the old reconstruction. Verify that a resumed sweep cannot silently bridge the rejected interval. Report where a nominal 70 nm step is assumed.
 
 ### 3C. Required outputs from both paths
 
@@ -157,7 +283,7 @@ Write a per-location table with units, measurement method, eligibility, uncertai
 
 Begin with explicit measurements. Treat candidate pattern discovery as a search over these measurements, supported by image evidence. Explore associations, repeated configurations and exceptions. Predefine the first analysis, label subsequent searches exploratory, and preserve a record of all comparisons tried. Known patterns, unexpected candidates and established biological discoveries require different evidence. Report what remains to be replicated.
 
-## 4. Develop the digital twin as a falsifiable observation model
+## II.4 · Develop the digital twin as a falsifiable observation model
 
 Give the twin one underlying geometry and two distinct forward models. Make the geometry addressable by the user, agent and evaluator. Clearly separate experimental images, reconstructed surfaces, analytic phantoms and rendered predictions. State the calibration achieved for each component and call an uncalibrated component a simulation.
 
@@ -180,7 +306,7 @@ Give the investigator a fixed initial observation, then reveal additional views 
 **Twin UI and persistence.** Show the sheet, the TEM slab and the positions of the sampled block faces in one geometric view. Select a face to open the predicted serial profile. Change the slab angle to update the TEM prediction. Lock geometry while changing one acquisition parameter. Preview before committing, then retain the parent geometry, model parameters, raw predictions, measured profiles, seeds and residuals. Fork a run, reload it and reproduce both outputs. Keep a persistent acquired/reconstructed/simulated label beside each image and exported record.
 
 
-## 5. Make responsibility and autonomy explicit
+## II.5 · Make responsibility and autonomy explicit
 
 | Actor | Inputs and authority | Output |
 |---|---|---|
@@ -205,23 +331,13 @@ Keep four quantities distinct in the implementation and UI.
 
 Begin with explicit routing rules. For example, select a registered finer TEM field for an unresolved edge, a wider field for ambiguous anatomical context, or an adjacent SBF-SEM plane for uncertain trace continuation. Record the trigger, alternatives, action cost and stopping condition. When coverage runs out, abstain. Never promote a heuristic priority score or a VLM confidence statement to a calibrated probability.
 
-Evaluate adaptive selection by hiding unrequested views behind the observation service. Keep the unrestricted batch analysis in a separate run inaccessible to the policy. Expose only authorised metadata, current evidence and legal actions. Account for previews, registration and preprocessing. Report how much full-image processing was already performed. If all images are processed up front, measure subsequent review cost separately. With seven frames, exhaustive review may win.
+Evaluate adaptive selection by hiding unrequested views behind the observation service. Keep the unrestricted batch analysis in a separate run inaccessible to the policy. Expose only authorised metadata, current evidence and legal actions. Account for previews, registration and preprocessing. Report how much full-image processing was already performed. If all images are processed up front, measure subsequent review cost separately. With a short series, exhaustive review may win.
 
-## 6. Build one shared scientific application
+## II.6 · Build one shared scientific application
 
-Carry forward the dashboard principle that a researcher can trace a result to its evidence, understand what prompted the next experiment, and intervene without losing the history. Build the application around the specimen and active experiment. Use the supplied AFM example as a reference for parameter controls, live results, linked profiles, explicit units and an inspectable run state.
-
-
-### Working environments
-
-- **TEM** opens a native image with trace selection and directly linked measurements. Investigate in 3D opens the selected interval's comparison or dispatches its search. Compare magnifications remains optional.
-- **SBF-SEM** opens a synchronized section and reconstructed geometry. Create virtual section opens that patch in the same cutting tool. Find TEM analogues searches the measured TEM collection for that cut and preserves the reverse direction in its record.
-- **Virtual sectioning** opens the comparison defined at the start of this brief. Its source links return to the two native environments without losing the original search. Preserve independent viewport state per environment.
-- **Collection results** are accessible from both source workspaces. Select points in quantitative distributions to retrieve their images and open the corresponding joins. Save groups of similar profiles with divergent compatible surfaces and the converse. Show the denominator and competing examples.
+Carry forward the dashboard principle that a researcher can trace a result to its evidence, understand what prompted the next experiment, and intervene without losing the history. Build the application around the specimen and active experiment. Use the AFM interaction pattern as a reference for parameter controls, live results, linked profiles, explicit units and an inspectable run state.
 
 
-- **Profiles and results.** Synchronise distance along the membrane with transverse intensity, width, curvature, gap events and measurement eligibility. Selecting a table row restores its exact source location, overlays, settings and revision. Let users compare two runs, hide masks, inspect unmodified pixels and export underlying values.
-- **Investigation history.** Show objective, owner, operation, input views, evidence returned, concise reason for the next step, failures, elapsed time, cost and result. Include pending, running, paused, partial, completed, cancelled and failed states. Keep observations accessible after reload. Show negative and unresolved outcomes with the same prominence as favourable ones.
 
 ### Shared operation contract
 
@@ -249,12 +365,12 @@ Inspect the current checkout and run the existing desk where possible. Use the f
 | `nomad.cmd`, `nomad`, `src/nomad_harness/desk.py`, `desk_view.py`, `launch.py` | Locked uv runtime, stable repository-scoped desk, Windows psmux and Unix tmux attach, foreground mode, browser launch and retained job output. Reopening attaches once and dispatches nothing. |
 | `ledger.py`, `supervision.py`, `capacity_control.py`, `attempt_usage.py`, `provenance.py` | Single-writer SQLite WAL ledger, worker identity, finite leases and retries, heartbeat, resource reservations, validated immutable products and replay. |
 | `research.py`, `coding_agent.py`, `investigator.py`, `role_dispatch.py`, `cycle_runner.py` | Scoped research briefs, source-linked decisions, independent evaluation and controlled follow-ups. Keep the coding agent that develops a missing numerical operator separate from the VLM inspecting a specimen. |
-| `dashboard.py`, `web/overview.js`, `web/research.js`, `web/app.js` | Return to a specimen from Overview, follow a question in Research, inspect decisions in Journal, see active work and recover failed jobs in Monitor. Every entry must open the relevant target, candidate and trial, or the originating native view. |
+| `dashboard.py`, `web/overview.js`, `web/research.js`, `web/app.js` | Return to a specimen from Overview, inspect a commissioned run in Research, inspect decisions in Journal, see active work and recover failed jobs in Monitor. Every entry must open the relevant target, candidate and trial, or the originating native view. |
 | `docs/handoff/OPERATIONS.md`, `scripts/check_research_ui.py`, `scripts/check_figures.py` | Test the real browser application, numerical figures, operating instructions and recovery procedure. State which behaviours were observed locally. |
 
 Use a Python controller with h5py and numerical workers, a typed local API, and a browser client with a tiled native-pixel viewer. Pin dependencies. Persist raw data references, transforms, masks, geometry and derived arrays as versioned artifacts. SQLite stores records, dependency edges, commands and ordered events. Separate personal view state, drafts and scientific revisions. Document actual executable equivalents for desk, import, submit, status, pause, resume, cancel, replay, export and browser checks under one microscopy command namespace.
 
-**Research loop.** Freeze the question, eligible views, estimand, comparator, tolerances, source revisions, allowed interventions, budget and stop rule before each comparison. On release, the investigator receives the measurement, counterexample and earlier decisions. It proposes the next discriminating test with evidence IDs. The controller checks scope, duplicates, cost and eligibility. Workers perform it. The independent evaluator records the result, including negative or unresolved outcomes. A failed TEM registration can commission a landmark diagnostic. A suspected serial displacement can commission an alignment sensitivity test. Demonstrate both branches with a stopping condition. Support built-in operators and a configurable coding adapter that receives a scoped parent implementation, tests and isolated workspace. Validate submitted code independently before using it on study inputs.
+**Research loop.** Freeze the commissioned objective, eligible views, estimand, comparator, tolerances, source revisions, allowed interventions, budget and stop rule before each comparison. On release, the investigator receives the measurement, counterexample and earlier decisions. It proposes the next discriminating test with evidence IDs. The controller checks scope, duplicates, cost and eligibility. Workers perform it. The independent evaluator records the result, including negative or unresolved outcomes. A failed TEM registration can commission a landmark diagnostic. A suspected serial displacement can commission an alignment sensitivity test. Demonstrate both branches with a stopping condition. Support built-in operators and a configurable coding adapter that receives a scoped parent implementation, tests and isolated workspace. Validate submitted code independently before using it on study inputs.
 
 **Durable execution.** Use deterministic job keys built from inputs, transforms, procedure, model, code, seed and configuration. Admit bounded numerical and agent work. Store worker start identity, attempt token and lease expiry. Write temporary products, validate axes, units and content, publish by digest and commit the receipt and event together. Reject expired writes. Resume from verified dependencies after a crash. Prevent a second controller from owning the queue. Pause drains active jobs and blocks new work. Record memory, time, device and model usage, partial readings and missing cost data. Keep recorded replay independent of fresh inference.
 
@@ -262,7 +378,7 @@ Use a Python controller with h5py and numerical workers, a typed local API, and 
 
 **Performance and use.** Fetch visible tiles first and prefetch neighbouring planes. Decode and mesh off the UI thread. Cancel obsolete requests, prevent late pixels from acquiring a new label, bound caches and preserve full-resolution measurements. Provide pointer-centred zoom, keyboard plane stepping, raw/overlay toggle, pinned comparisons, undo and direct links to exact evidence. On laptop displays favour a readable primary field with A/B switching. Test wide and laptop layouts, high DPI and concurrent workers. Measure p95 interaction latency, cached plane switching, restart time and memory during a 30-minute session. Report cold starts separately. Profile and fix stalls.
 
-## 7. Make the observation the durable unit of scientific work
+## II.7 · Make the observation the durable unit of scientific work
 
 Use a queryable store with schema validation and immutable result revisions. Keep image arrays and large geometry in referenced artifacts. Preserve the distinction between an acquisition, anatomical candidate, measured quantity, observation, interpretation, hypothesis, experiment and review. Allow one observation to support multiple hypotheses and one experiment to contradict a previous interpretation.
 
@@ -271,7 +387,7 @@ Each measurement must resolve to its raw data hash, native coordinates, pixel ca
 
 Reject invented evidence references and incompatible measurements. A new contour revision must flag dependent results for recomputation while retaining the prior run. Reopening a record should restore the exact views used. Export structured observations as JSON, measurements as CSV or Parquet, masks and surfaces in documented scientific formats, and a readable report with links to evidence. Preserve transformations and units during round-trip export.
 
-## 8. Verify scientific usefulness and software behaviour
+## II.8 · Verify scientific usefulness and software behaviour
 
 Predeclare inclusion rules, sampling windows, tolerances, budgets, data splits and failure criteria before comparing methods. Derive tolerances from instrument sampling and localisation tests. Document assumptions that lack calibration. Keep all overlapping fields together when separating development and evaluation. Treat one short serial stack as one source of evidence. Reserve manual checks for independently evaluating otherwise unlabelled stretches. Clearly identify how each reference was produced.
 
@@ -288,14 +404,14 @@ Predeclare inclusion rules, sampling windows, tolerances, budgets, data splits a
 Compare performance on the same eligible locations and disclose selection effects. If references are absent, report consistency, repeatability and coverage as such. Do not treat agreement between models as biological truth. The system must allow the conclusion that additional views did not help.
 
 
-## 9. Implementation and release tests
+## II.9 · Implementation and release tests
 
-1. **Replace the existing startup path.** Test fresh, processed and returning workspaces. Assert that a selection follows the returned run manifest even when input order, specimen name and image IDs change. A prior saved TEM pair remains accessible.
+
+1. **Eliminate seeded state.** Pass every migration and provenance test in Part I. Restore only verified selections from genuine prior work.
+
 2. **Verify the microscope interaction in the running application.** Record a target hash, projection hash and pose. Orbit the camera and verify all three stay fixed. Rotate the slab on an asymmetric fixture. Assert that the computed projection and at least one measured value change while the target stays fixed. Select another patch. Its contours, projection, score and profile must all resolve to the new trial. Delay a previous request and verify it cannot overwrite the selection.
 3. **Test the join under intervention.** Withhold the leading source and rerun retrieval. Verify that the source disappears and the next eligible candidate or unresolved result replaces it. Compare ranks and review effects before and after. Test a tie, missing support, zero eligible candidates and a human disagreement with the agent.
-4. **Run on acquired data.**
-
-Run the Python checks. Then process one actual TEM interval against the actual SBF stack. Open the highest-ranked candidate and a competing cut. Explain the ranking from recorded features. Move the plane, save a branch, correct a source contour, recompute and show which links, ranks and downstream decisions changed. Restart and reopen the earlier judgment with its original geometry and projection intact. Export a self-contained manifest with the evidence chain. Report real, synthetic and unavailable results separately. Do not spend this iteration on a new dashboard.
+4. **Run on acquired data.** Run the Python checks. Then process one actual TEM interval against the actual SBF stack. Open the highest-ranked candidate and a competing cut. Explain the ranking from recorded features. Move the plane, save a branch, correct a source contour, recompute and show which links, ranks and downstream decisions changed. Restart and reopen the earlier judgment with its original geometry and projection intact. Export a self-contained manifest with the evidence chain. Report real, synthetic and unavailable results separately. 
 
 5. **Measure both modalities unattended.** Close the browser while both paths run. Kill one numerical worker during an artifact write. Verify that the other branch completes, the failed stage resumes within budget and results open at the native pixels. Demonstrate complete, partial and unmeasurable locations.
 
@@ -306,7 +422,7 @@ Return the code changes, launch command, tests and receipts. Capture the same re
 
 ### Research references to inspect during implementation
 
-- [NOMAD challenge and source data](https://nomad.physik.hu-berlin.de/projects/NE1mfyAZTMGXYMzBg_bhCQ) — confirm the target, drawings, acquisition metadata and folder layout.
+- [Challenge and source data](https://nomad.physik.hu-berlin.de/projects/NE1mfyAZTMGXYMzBg_bhCQ) — confirm the target, drawings, acquisition metadata and folder layout.
 - [Schneider et al., On the Topological Complexity of Human Alveolar Epithelial Type 1 Cells](https://academic.oup.com/ajrccm/article/199/9/1153/8498012) — inspect the manual tracing intervals and Figure 2 for how serial evidence changes object identity.
 - [Ochs, Timm et al., Collapse induration of alveoli is an ultrastructural finding in a COVID-19 patient](https://publications.ersnet.org/content/erj/57/5/2004165.full) — distinguish an exposed basal lamina from an interrupted one and inspect the importance of infoldings.
 - [Timm, Lettau et al., The unremarkable alveolar epithelial glycocalyx](https://pmc.ncbi.nlm.nih.gov/articles/PMC10387119/) — examine sampling and exclusion decisions for a different biological layer. Derive and justify basal lamina criteria separately.
@@ -322,7 +438,7 @@ Return the code changes, launch command, tests and receipts. Capture the same re
 Extract the following into virtual_section.py if absent. This NumPy/SciPy reference handles the local single-sheet, one-axis check. Extend the production implementation to general pose matrices, explicit validity support, separate gap logic and the shared longitudinal grid specified above. Use a triangulated surface or equivalent calibrated field for interactive 3D rendering. The comparison helper is only a fixture. Run the checks with Python.
 
 ```python
-"""NOMAD reference operator. numpy, scipy. All lengths in nm. Run directly for checks."""
+"""Virtual section reference operator. numpy, scipy. All lengths in nm. Run directly for checks."""
 import numpy as np
 from scipy.ndimage import map_coordinates, distance_transform_edt
 

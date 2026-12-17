@@ -1,20 +1,19 @@
 """Exercise the registered mappings on real clean fields without reading a drawing."""
 import json
-import os
-from pathlib import Path
 
 import numpy as np
 import pytest
 
-from nomad_harness.data import GROUPS, MANIFEST, MARKED, ROOT, _read_array
+from interplane.paths import locations
+from nomad_harness.data import GROUPS, MANIFEST, MARKED, _read_array
 from nomad_harness.intensity_reference import build_reference, transform
 
 
 @pytest.fixture(scope='module')
 def clean():
-    root = Path(os.environ.get('NOMAD_DATA_ROOT', ROOT/'.nomad'/'inputs'/'nomad'))
+    root = locations()['data']
     if not root.is_dir():
-        pytest.skip('Requires the audited NOMAD clean field export')
+        pytest.skip('Requires the audited clean field export')
     return {f: _read_array(root, row['image'], tuple(MANIFEST['shape_yx']))
             for f, row in MARKED.items() if row['group'] != 'T40'}
 

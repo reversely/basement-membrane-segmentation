@@ -23,7 +23,7 @@ def roster(search, rows):
     mechanisms = read('mechanisms-evidence')[search + '.json']
     # The archived runtime digest covers the source manifest and pinned environment.
     return {v['method']: dict(role='segmentation', source_digest=v['runtime_digest'],
-                              training_recipe=dict(protocol='NOMAD Phase 4', method=v['method']),
+                              training_recipe=dict(protocol='Phase 4', method=v['method']),
                               ranking_mode='contrast', measurement_version=mechanisms['implementation'],
                               evidence=archive['evidence'],
                               concerns=[digest(details['findings']) for pair, details in mechanisms['evidence'].items()

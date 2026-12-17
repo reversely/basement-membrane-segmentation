@@ -301,7 +301,7 @@ def main():
                 target=root/file.relative_to(source)
                 target.parent.mkdir(parents=True,exist_ok=True)
                 target.hardlink_to(file)
-        browser = api.chromium.launch(channel="msedge" if sys.platform == "win32" else None)
+        browser = api.chromium.launch(headless=False,channel="msedge" if sys.platform == "win32" else None)
         try:
             page=browser.new_page(device_scale_factor=1.25)
             check_startup(page,root/'fresh',out)

@@ -99,7 +99,7 @@ def main():
                 copy = root/path.relative_to(source)
                 copy.parent.mkdir(parents=True,exist_ok=True)
                 copy.hardlink_to(path)
-        browser = pw.chromium.launch(channel="msedge" if sys.platform=="win32" else None)
+        browser = pw.chromium.launch(headless=False,channel="msedge" if sys.platform=="win32" else None)
         try:
             exercise(browser.new_page(),root,key,batch,study,case)
         finally:

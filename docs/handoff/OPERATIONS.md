@@ -19,11 +19,11 @@ the plane. The source panel explains the evidence limits.
 
 The page ships with local assets. To present away from the dashboard, run
 `python scripts/package_presentation.py` and open
-`.nomad/Tracing-the-basement-membrane.html` in a WebGL 2 browser.
+`$state/Tracing-the-basement-membrane.html` in a WebGL 2 browser.
 The browser check runs against the desk by default and accepts a file URL.
 
 ```powershell
-uv run --project microscopy --locked python scripts/check_presentation.py
+.\interplane.cmd submit check-presentation
 ```
 
 To reproduce the lossless crops and display geometry from the verified
@@ -324,8 +324,18 @@ verified replacement stays under Needs attention.
 
 Reopening the desk does not dispatch any jobs. Use
 `.\interplane.cmd desk --refresh Monitor` after server code changes.
-`.\interplane.cmd check-ui` opens a visible Edge check and closes its own browser.
-`.\interplane.cmd check-figures` inspects the published measurement charts in Edge.
+All browser checks use the locked microscopy environment and a visible
+browser. In Windows the attached workspace records the progress and exit
+status. Run one at a time to reuse the screen.
+
+| Command | What to inspect |
+| --- | --- |
+| `.\interplane.cmd submit check-ui` | Desktop and phone research views, method diagrams, challenge brief and current measurements |
+| `.\interplane.cmd submit check-figures` | Published measurement charts |
+| `.\interplane.cmd submit check-presentation` | Evidence attribution, navigation, overlays and sectioning |
+| `.\interplane.cmd submit check-microscopy` | Acquisitions, saved work and repeatable section views on a private copy |
+| `.\interplane.cmd submit check-prediction` | Hidden intervals, locked evidence and investigation history on a private copy |
+
 Unix has a separate `./interplane desk` entry point. Windows psmux is the
 tested environment for this workflow.
 
@@ -726,7 +736,7 @@ workspace. The project IDs above describe this installation.
 
 ```powershell
 uv run --project microscopy --locked python -m pytest microscopy/checks.py microscopy/check_science.py microscopy/check_recovery.py microscopy/check_interplane.py -q
-uv run --project microscopy --locked python -m microscopy.check_prediction_browser
+.\interplane.cmd submit check-prediction
 ```
 
 The browser test requires a completed mixed study with a competing patch

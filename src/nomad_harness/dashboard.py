@@ -9,6 +9,7 @@ import sqlite3
 import struct
 import zlib
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from socket import SOMAXCONN
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
@@ -470,10 +471,19 @@ def journey():
                 pitch={k: v['image']['axis_i_step_nm'] for k,v in MARKED.items()})
 
 
+class DashboardServer(ThreadingHTTPServer):
+    # A method page alone needs more sockets than the default accept queue,
+    # while the desk, trial views and image inspector are also polling.
+    request_queue_size = SOMAXCONN
+
+
 class Handler(BaseHTTPRequestHandler):
+    protocol_version = 'HTTP/1.1'
+    timeout = 30
+
     def log_request(self, code='-', size='-'):
         route = urlparse(self.path).path
-        if str(code) == '200' and (route.startswith('/api/') or route.endswith(('.css','.js','.jpg'))):
+        if str(code) == '200' and (route.startswith('/api/') or route.endswith(('.css','.js','.jpg','.svg','.woff2'))):
             return
         print(f'{self.log_date_time_string()}  {code}  {self.command} {route}', flush=True)
 
@@ -496,6 +506,7 @@ class Handler(BaseHTTPRequestHandler):
                 targets = microscopy_urls()
                 if len(targets)==1:
                     self.send_response(303)
+                    self.send_header('Content-Length','0')
                     self.send_header('Cache-Control','no-store')
                     self.send_header('Location',targets[0])
                     self.end_headers()
@@ -613,6 +624,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def respond(self, body, content_type, status=200):
         self.send_response(status)
+        self.send_header('Content-Length', str(len(body)))
         if content_type.startswith('text/') or content_type == 'application/json':
             content_type += '; charset=utf-8'
         self.send_header('Content-Type', content_type)
@@ -627,7 +639,7 @@ def main():
     parser.add_argument('--port', type=int, default=8765)
     parser.add_argument('--open', action='store_true', help='Open the monitor in the default browser')
     args = parser.parse_args()
-    server = ThreadingHTTPServer(('127.0.0.1', args.port), Handler)
+    server = DashboardServer(('127.0.0.1', args.port), Handler)
     print(f'INTERPLANE monitor · http://127.0.0.1:{args.port}', flush=True)
     if args.open:
         import webbrowser
