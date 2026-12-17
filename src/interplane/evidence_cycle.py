@@ -5,7 +5,7 @@ from nomad_harness.cycle_records import checked_result
 from nomad_harness.investigator import choice, many, record, string
 from nomad_harness.trial_control import PUBLIC, digest, read, slug, source, stamp
 
-from . import evidence_design as design, evidence_trial
+from . import evidence_design as design, evidence_trial, pre_reveal
 
 
 def ready(parent,plan):
@@ -101,7 +101,9 @@ def register(cycle,folder,entry,item):
         route_trial.run(trial,'register')
     else:
         evidence_trial.run(trial,'register')
-    identity = digest(read(path/'registration.json'))
+    registration = read(path/'registration.json')
+    pre_reveal.require_repair(cycle.plan,registration)
+    identity = digest(registration)
     receipt = folder/'registration.json'
     pin(receipt,dict(name=trial,assignment=digest(item),registration=identity,
                      completed=read(receipt)['completed'] if receipt.exists() else stamp()))
@@ -209,6 +211,8 @@ def advance(cycle):
     _,branch,spec = controller.specification(cycle.public)
     folder = cycle.public/branch
     entry = state.setdefault('evidence',{})
+    if 'registration' in entry and pre_reveal.close(cycle,branch):
+        return
     if 'registration' not in entry:
         path = folder/'screening.json'
         q = controller.question(cycle.public)
@@ -227,6 +231,7 @@ def advance(cycle):
         return
     name = entry['job']
     reg = read(PUBLIC/name/'registration.json')
+    pre_reveal.require_repair(cycle.plan,reg)
     if (digest(reg)!=entry['registration'] or reg['protocol']!=source(PUBLIC/name/'protocol.md')
             or digest(read(folder/'registration.json'))!=entry['receipt']):
         raise ValueError('Changed experiment or authorization')

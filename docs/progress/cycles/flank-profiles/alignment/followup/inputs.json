@@ -1,0 +1,55 @@
+{
+  "response_digest": "83df971fd90fc8f5843f351c10c5083bdbd8285dd3a229f2729b5fd79966a567",
+  "turn": "486dae175cafa90ee2e73673c91846f35bd38cf0da075b337d3bfbafd583d2af",
+  "usage": {
+    "input_tokens": 10345,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 266,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T22:25:54.370259+00:00",
+  "trial": "visible-flank-profiles",
+  "review": "81b45dc5ea7f012062685c7b8528ced9179e2d94c57da111dcb30b253060776e",
+  "classification": {
+    "inputs": [
+      {
+        "section": "change",
+        "origin": "derived",
+        "evidence": "Freeze the existing aligned candidate scores."
+      },
+      {
+        "section": "change",
+        "origin": "acquired",
+        "evidence": "visible upper and lower image neighborhoods"
+      },
+      {
+        "section": "change",
+        "origin": "derived",
+        "evidence": "At each existing corresponding position compute cos(2 times the tangent-angle difference), averaging over positions with the existing response weights."
+      },
+      {
+        "section": "control",
+        "origin": "derived",
+        "evidence": "Within each field permute whole lower-flank orientation descriptors among candidates matched on baseline score, flank strength and visible texture using preregistered strata."
+      },
+      {
+        "section": "control",
+        "origin": "derived",
+        "evidence": "Preserve the unmodified aligned ranking as an additional baseline."
+      },
+      {
+        "section": "prerequisites",
+        "origin": "acquired",
+        "evidence": "Existing clean images and nine drawings"
+      },
+      {
+        "section": "prerequisites",
+        "origin": "derived",
+        "evidence": "registered masks, candidate coordinates, frozen scores, region assignments and sufficient matched permutations are recoverable."
+      }
+    ],
+    "reason": "The test requires recoverable results from the supplied observations and enough matched candidates for the permutation control. Shuffling existing orientation descriptors creates a derived control. The independent acquisitions, native-edge labels and artifact-rich controls are reserved for later validation and are not required for this retrospective measurement."
+  },
+  "decision": "eligible"
+}

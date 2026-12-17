@@ -1,0 +1,117 @@
+{
+  "cycle": "flank-profiles",
+  "trial": "visible-flank-profiles",
+  "incident": {
+    "trial": "visible-flank-alignment",
+    "registration": "2b5d198c864df767affad96f92bbcbc188b48cd13cea27a01a722874030d61dc",
+    "jobs": [
+      {
+        "phase": "predict",
+        "job": "predict/all/T01/T05/0",
+        "state": "queued",
+        "attempt": 1
+      },
+      {
+        "phase": "predict",
+        "job": "predict/all/T01/T11/0",
+        "state": "queued",
+        "attempt": 0
+      },
+      {
+        "phase": "predict",
+        "job": "predict/all/T01/T13/0",
+        "state": "queued",
+        "attempt": 0
+      },
+      {
+        "phase": "predict",
+        "job": "predict/all/T01/T17/0",
+        "state": "queued",
+        "attempt": 0
+      },
+      {
+        "phase": "predict",
+        "job": "predict/all/T01/T18/0",
+        "state": "queued",
+        "attempt": 0
+      },
+      {
+        "phase": "predict",
+        "job": "predict/all/T24/T25/0",
+        "state": "queued",
+        "attempt": 0
+      },
+      {
+        "phase": "predict",
+        "job": "predict/all/T24/T26/0",
+        "state": "queued",
+        "attempt": 0
+      },
+      {
+        "phase": "predict",
+        "job": "predict/all/T28/T28/0",
+        "state": "queued",
+        "attempt": 0
+      },
+      {
+        "phase": "predict",
+        "job": "predict/all/T32/T38/0",
+        "state": "queued",
+        "attempt": 0
+      },
+      {
+        "phase": "predict",
+        "job": "predict/all/T32/T39/0",
+        "state": "queued",
+        "attempt": 0
+      },
+      {
+        "phase": "predict",
+        "job": "predict/all/T40/T44/0",
+        "state": "queued",
+        "attempt": 0
+      },
+      {
+        "phase": "predict",
+        "job": "predict/all/T40/T45/0",
+        "state": "queued",
+        "attempt": 0
+      },
+      {
+        "phase": "predict",
+        "job": "predict/all/T40/T46/0",
+        "state": "queued",
+        "attempt": 0
+      }
+    ],
+    "events": [
+      {
+        "at": "2026-12-17T22:16:13.884057+00:00",
+        "kind": "job_failure",
+        "detail": {
+          "key": "predict/all/T01/T05/0",
+          "next": "queued",
+          "reason": "name 'pair' is not defined"
+        }
+      },
+      {
+        "at": "2026-12-17T22:16:13.885605+00:00",
+        "kind": "cost",
+        "detail": {
+          "attempt": 1,
+          "cpu": 0.046875,
+          "elapsed": 0.04873090000182856,
+          "job": "predict/all/T01/T05/0"
+        }
+      }
+    ],
+    "attempts": 1,
+    "reason": "name 'pair' is not defined",
+    "failed": "2026-12-17T22:16:13.884057+00:00",
+    "cpu_seconds": 0.046875,
+    "elapsed_seconds": 0.04873090000182856
+  },
+  "source": "flank_alignment.py",
+  "corrected": "3a4e52e7ffd8da42be0f0bc0c0f8286b40fc1c05b1c89c7739d1391e16a8fc83",
+  "reason": "The exporter referenced an undefined profile pair. The corrected reader stores both visible vectors for their own window and requires a new admission."
+}

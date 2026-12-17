@@ -12,6 +12,7 @@ The leading candidate must improve on archived overlap and every registered matc
 
 | Candidate | Dice | vs archive | Relative | Precision | Recall | Regions improved | All controls beaten |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| [overlap-mean](threads/five-axis-exchange.md) | 52.58% | +8.99 pp | +20.63% | 59.59% | 55.97% | 5/5 | No |
 | [overlap-split](threads/five-split-depth.md) | 51.77% | +8.19 pp | +18.78% | 57.33% | 54.83% | 5/5 | No |
 | [overlap-centerline-course-depth-examples-head](threads/centerline-joint-t28-0.md) | 48.81% | +5.22 pp | +11.98% | 54.61% | 53.23% | 4/5 | Yes |
 | [overlap-centerline-depth-examples-head](threads/centerline-joint-t28-0.md) | 48.64% | +5.06 pp | +11.61% | 54.47% | 53.05% | 4/5 | Yes |
@@ -56,6 +57,7 @@ Changes below use archived overlap on the same fields. Recovery measures coverag
 
 | Arm | Recovery | Faint reach | Route preference | Ten-slot retrieval | Placement error (nm) |
 | --- | --- | --- | --- | --- | --- |
+| overlap-mean | +15.91 pp | +10.01 pp | +6.61 pp | +18.60 pp | -4.98 |
 | overlap-split | +13.07 pp | +7.76 pp | +5.59 pp | +4.67 pp | -4.81 |
 | overlap-centerline-course-depth-examples-head | +10.77 pp | +8.26 pp | +0.34 pp | +13.71 pp | -3.71 |
 | overlap-centerline-depth-examples-head | +10.78 pp | +7.78 pp | +0.48 pp | +2.24 pp | -4.08 |
@@ -1030,3 +1032,39 @@ The registered local primary, the equal average of ranked M and N, will achieve 
 Positive omission changes mean longer missed stretches along the drawing. The microscope scale converts lengths to nanometres. These values do not measure membrane thickness.
 
 **Next question** · Close · Close this exact proposal as infeasible before permutation. Zero of 100 permutations ran. Neither the predicted benefit nor its empirical rejection criterion was evaluated. No conclusion about native-edge accuracy follows.
+
+## overlap-mean
+
+2026-12-17 22:13:20 UTC · Primary candidate · [Protocol](experiments/five-axis-exchange/protocol.md) · [All scores](experiments/five-axis-exchange/results.json)
+
+The completed-logit mean will strictly outperform both individual orientations in equal-region overlap Dice, with distributed gains against acquired that survive the shared cutoff and original-grid comparison, without lower overlap recall or longer mean chain omissions.
+
+| Control | Control Dice | Dice gain | Relative | Precision change | Recall change | Wins |
+| --- | --- | --- | --- | --- | --- | --- |
+| overlap-acquired | 52.30% | +0.27 pp | +0.52% | -0.97 pp | +1.79 pp | 2 |
+| overlap-transpose | 51.01% | +1.57 pp | +3.07% | +5.70 pp | -1.69 pp | 3 |
+| overlap-archive | 43.59% | +8.99 pp | +20.63% | +14.95 pp | +5.23 pp | 5 |
+
+| Region | Archive | Candidate | Dice change | Precision change | Recall change |
+| --- | --- | --- | --- | --- | --- |
+| T01 | 31.31% | 45.87% | +14.56 pp | +14.35 pp | +11.38 pp |
+| T24 | 57.92% | 67.83% | +9.91 pp | +3.63 pp | +16.60 pp |
+| T28 | 49.66% | 60.03% | +10.38 pp | +11.97 pp | +8.96 pp |
+| T32 | 33.29% | 42.93% | +9.64 pp | +10.65 pp | -0.75 pp |
+| T40 | 45.75% | 46.22% | +0.47 pp | +34.15 pp | -10.07 pp |
+
+| Field | Region | Archive | Candidate | Dice change | Precision | Recall | Longest omission change (nm) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| T05 | T01 | 19.10% | 27.75% | +8.64 pp | 20.54% | 42.74% | -138.9 |
+| T11 | T01 | 48.27% | 54.02% | +5.74 pp | 48.09% | 61.62% | -75.5 |
+| T17 | T01 | 26.55% | 55.86% | +29.31 pp | 52.15% | 60.14% | -885.6 |
+| T26 | T24 | 57.92% | 67.83% | +9.91 pp | 63.74% | 72.49% | -215.2 |
+| T28 | T28 | 49.66% | 60.03% | +10.38 pp | 79.59% | 48.19% | -963.6 |
+| T38 | T32 | 30.65% | 39.50% | +8.86 pp | 25.63% | 86.07% | -118.2 |
+| T39 | T32 | 35.93% | 46.37% | +10.43 pp | 41.43% | 52.63% | -740.6 |
+| T44 | T40 | 47.49% | 59.71% | +12.22 pp | 74.59% | 49.79% | -160.6 |
+| T46 | T40 | 44.01% | 32.72% | -11.29 pp | 87.08% | 20.15% | +214.5 |
+
+Positive omission changes mean longer missed stretches along the drawing. The microscope scale converts lengths to nanometres. These values do not measure membrane thickness.
+
+**Next question** · Eligible for a feasibility check · Replace threshold comparisons with within-field top-k selection from acquired scores, inverse-mapped transpose scores and their previously defined mean. Set k to the rounded acquired prediction count at the locked archival cutoff multiplied by 0.8, 1.0 and 1.2, capped at valid field size. Use identical counts for all three maps at each budget. Record gained and lost marked pixels and longest contiguous missed drawn-chain length in nm.

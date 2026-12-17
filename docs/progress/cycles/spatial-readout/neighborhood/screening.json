@@ -1,0 +1,289 @@
+{
+  "question": {
+    "eligible": true,
+    "source_trial": "five-split-depth",
+    "panel": "c48f6ad2f58b724a6262a6da0f94bdf18c2e38599f6c86e3cf0352cf9ee06dd2",
+    "outcome": "7673fe15641eb3a4642fa50713bb462ce75c0367db303a73a1bc4976cc5900cb",
+    "study": "overlap01",
+    "search": "all",
+    "seed_offset": 0,
+    "parent": "W+E",
+    "prior": "e08c70deeba913359f40cf00d50db3b0f273739d689c6a7a6172e70d8a09270b",
+    "depth": {
+      "eligible": true,
+      "grid_change": {
+        "dice": 0.01609734310700428,
+        "precision": 0.007523307797525636,
+        "recall": 0.02001661651776232
+      },
+      "joint_gains": [
+        "T01",
+        "T24",
+        "T28",
+        "T32",
+        "T40"
+      ],
+      "losses": [
+        "T01",
+        "T28"
+      ],
+      "by_region": {
+        "T01": {
+          "dice": 0.018536628954940793,
+          "precision": 0.016409630272562148,
+          "recall": 0.019621549364751023
+        },
+        "T24": {
+          "dice": 0.009320174986410135,
+          "precision": 0.01778624800553741,
+          "recall": 0.0014246991692907773
+        },
+        "T28": {
+          "dice": 0.024745210871165435,
+          "precision": 0.004224991094897157,
+          "recall": 0.029321959391224783
+        },
+        "T32": {
+          "dice": 0.002437826818515898,
+          "precision": -0.0022553061773872285,
+          "recall": 0.026042588166291014
+        },
+        "T40": {
+          "dice": 0.02544687390398903,
+          "precision": 0.001450975792019138,
+          "recall": 0.02367228649725367
+        }
+      },
+      "against_middle": {
+        "original": {
+          "delta": {
+            "dice": 0.025779305953377074,
+            "precision": 0.0655872295299309,
+            "recall": -0.007778451690225507
+          },
+          "regions": {
+            "T01": {
+              "dice": 0.040439684683820754,
+              "precision": 0.08716580942232266,
+              "recall": -0.06844970225118341,
+              "omission_nm": 69.8673124675898
+            },
+            "T24": {
+              "dice": 0.031692367944844535,
+              "precision": 0.00882081966099535,
+              "recall": 0.052041703501837455,
+              "omission_nm": -40.29145800312887
+            },
+            "T28": {
+              "dice": -0.02177815228586033,
+              "precision": 0.05422622345442096,
+              "recall": -0.04847984412313322,
+              "omission_nm": 396.4365177589989
+            },
+            "T32": {
+              "dice": 0.06281107727546797,
+              "precision": 0.07376663271849337,
+              "recall": 0.019610817902743105,
+              "omission_nm": 200.46070888438808
+            },
+            "T40": {
+              "dice": 0.015731552148612382,
+              "precision": 0.10395666239342183,
+              "recall": 0.006384766518608531,
+              "omission_nm": 198.78829792858363
+            }
+          },
+          "omission_nm": 165.05227580728632
+        },
+        "overlap": {
+          "delta": {
+            "dice": 0.03497006100864364,
+            "precision": 0.05953222731792973,
+            "recall": 0.009479278811944214
+          },
+          "regions": {
+            "T01": {
+              "dice": 0.04813640762428445,
+              "precision": 0.09148561970317276,
+              "recall": -0.05155382275219833,
+              "omission_nm": -4.632083293816588
+            },
+            "T24": {
+              "dice": 0.040392498749539096,
+              "precision": 0.02358687964441286,
+              "recall": 0.05483265264373027,
+              "omission_nm": 41.464004008847155
+            },
+            "T28": {
+              "dice": -0.0017637184356101843,
+              "precision": 0.04905098877143177,
+              "recall": -0.02156375862847365,
+              "omission_nm": 174.79929997582394
+            },
+            "T32": {
+              "dice": 0.050398930715431,
+              "precision": 0.058766802239522686,
+              "recall": 0.03468450121595035,
+              "omission_nm": 99.09005267489212
+            },
+            "T40": {
+              "dice": 0.03768618638957377,
+              "precision": 0.07477084623110875,
+              "recall": 0.03099682158071232,
+              "omission_nm": 45.956133735574895
+            }
+          },
+          "omission_nm": 71.3354814202643
+        }
+      }
+    },
+    "omission_delta_nm": {
+      "original": {
+        "T01": 0.0,
+        "T24": 0.0,
+        "T28": 0.0,
+        "T32": 0.0,
+        "T40": 0.0
+      },
+      "overlap": {
+        "T01": 0.0,
+        "T24": 0.0,
+        "T28": 0.0,
+        "T32": 0.0,
+        "T40": 0.0
+      }
+    },
+    "failed_test": "ddd436cce2229e223bbe9eecbfd59193bd81fa82988ae52b1f71d8811f1a7386",
+    "fold": "T24",
+    "sizes": {
+      "T01": 6,
+      "T24": 8,
+      "T28": 8,
+      "T32": 7,
+      "T40": 7
+    },
+    "timing": {
+      "registration": "d67cbcbc5377f8759b88e0f275ee98bf32704132c693dcb60f86622f8eb25c80",
+      "release": "e7594b7e451f8b11fd95fa538c155c28baaedbe6d0b7e3c6c670d810534475e8",
+      "planes": 6,
+      "sealing": {
+        "cpu_seconds": 5.359375,
+        "wall_seconds": 5.829934500005038
+      },
+      "sizes": {
+        "details": 431654,
+        "maps": 100664064,
+        "measurement": 10580,
+        "prediction": 6543,
+        "proposals": 709402
+      },
+      "assessment": {
+        "cpu_seconds": 6.59375,
+        "wall_seconds": 6.744311700000253
+      }
+    },
+    "spacing": {
+      "T05": {
+        "pitch_nm": 15.6100340973353,
+        "radius": 3,
+        "actual_nm": 46.8301022920059
+      },
+      "T11": {
+        "pitch_nm": 5.51034327145317,
+        "radius": 9,
+        "actual_nm": 49.593089443078526
+      },
+      "T17": {
+        "pitch_nm": 3.37704955200024,
+        "radius": 15,
+        "actual_nm": 50.655743280003605
+      },
+      "T26": {
+        "pitch_nm": 3.37704955200024,
+        "radius": 15,
+        "actual_nm": 50.655743280003605
+      },
+      "T28": {
+        "pitch_nm": 5.51034327145317,
+        "radius": 9,
+        "actual_nm": 49.593089443078526
+      },
+      "T38": {
+        "pitch_nm": 5.51034327145317,
+        "radius": 9,
+        "actual_nm": 49.593089443078526
+      },
+      "T39": {
+        "pitch_nm": 5.51034327145317,
+        "radius": 9,
+        "actual_nm": 49.593089443078526
+      },
+      "T44": {
+        "pitch_nm": 3.37704955200024,
+        "radius": 15,
+        "actual_nm": 50.655743280003605
+      },
+      "T46": {
+        "pitch_nm": 3.37704955200024,
+        "radius": 15,
+        "actual_nm": 50.655743280003605
+      }
+    },
+    "planning_margin": 1.5,
+    "plan": "86161be47da5c261b13ba0b6bfe2499e80044645faa89e0fdab9d119dba48e1c",
+    "protocol": "d51251ecf3579549c3f340a38aa1d7f48133bf8894c3ffc0d4ce70caebde3f59",
+    "branch": "neighborhood",
+    "name": "five-spatial-head",
+    "evidence": "0d157dc33623b5c9a357a0f77483bd8c307af340c0b3d7e3125275dff757d12a",
+    "pilot": {
+      "trial": "spatial-head-cost",
+      "registration": "a914adb63ac7ebcf1361f6d3e8d8d61d8aff46870d1770077e1cb5ee0c4433d0",
+      "result": "08a94b4a2a891fe36ea4252dfd6239ddc3d903cd3ab840994c6add3c05c22d96"
+    },
+    "forecast": {
+      "eligible": true,
+      "failed": [],
+      "parts": {
+        "cpu_seconds": {
+          "training": 1487.1875,
+          "projection_and_filters": 288.0703125,
+          "sealing": 96.46875,
+          "evaluation": 118.6875
+        },
+        "wall_seconds": {
+          "training": 1639.711142000051,
+          "projection_and_filters": 296.20749487500325,
+          "sealing": 104.93882100009068,
+          "evaluation": 121.39761060000455
+        },
+        "bytes": {
+          "training": 2689948740,
+          "planes": 1824722388.0,
+          "records": 8077986.0
+        },
+        "peak_bytes": {
+          "controller": 1621082112,
+          "worker": 286105600
+        }
+      },
+      "margin": 1.5,
+      "caps": {
+        "cpu_seconds": 28800,
+        "wall_seconds": 10800,
+        "bytes": 10000000000,
+        "peak_bytes": 6000000000
+      },
+      "request": {
+        "cpu_seconds": 2986,
+        "wall_seconds": 3244,
+        "bytes": 6784123671,
+        "peak_bytes": 2860781568
+      },
+      "held_planes": 108,
+      "evaluations": 18,
+      "fits": 10,
+      "remaining_fits": 8
+    }
+  },
+  "completed": "2026-12-17T22:27:28.015757+00:00"
+}

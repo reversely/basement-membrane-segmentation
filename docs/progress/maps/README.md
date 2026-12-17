@@ -6,6 +6,12 @@ record](../../INTERPLANE.md) defines the method, controls and interface.
 
 ## Where can the segmentation improve?
 
+The [orientation result](orientation-result.md) separates cutoff effects
+from recognition. The [visible-profile comparison](alignment-result.md)
+locates the only field sensitive to shifting a flank. The [route counts](route-counts-result.md)
+distinguish accepted bends from those able to settle a preference.
+All three maps link the controls, limitations and next decisions.
+
 [Measured comparisons](../research-map.md) · [Area investigations](../cycles/journal.md) · [Original chronology](../research-journal.md) · [Screened literature](../literature/papers.md) · [Live workspace](http://127.0.0.1:8765/research)
 
 The challenge uses marked basal lamina in lung TEM. The common result is mean whole-field Dice, averaging images within each acquisition region and then the five regions equally. Precision, recall and measurement quality put that number in context. A gain on four regions with another region excluded is a reason to run the common comparison. It cannot be added to a five-region score.

@@ -14,6 +14,10 @@ def inspect(url, output):
         browser = api.chromium.launch(channel='msedge' if sys.platform=='win32' else None, headless=False)
         page = browser.new_page(viewport=dict(width=1440, height=1000))
         errors = []
+        def observe_navigation(frame):
+            if frame==page.main_frame:
+                print('Opened',frame.url,flush=True)
+        page.on('framenavigated',observe_navigation)
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.on('response', lambda r: errors.append(f'{r.status} {r.url}')
                 if r.status >= 400 and '/api/' in r.url else None)
@@ -74,6 +78,7 @@ def inspect(url, output):
             outputs = page.locator('#workFilters [data-view="outputs"]')
             before = outputs.bounding_box()
             outputs.click()
+            assert page.url==url+'/' and outputs.get_attribute('aria-pressed')=='true',page.url
             assert len(pending)==1
             pending[0].continue_()
             page.unroute('**/api/overview',hold)
@@ -281,7 +286,11 @@ def inspect(url, output):
                 if page.evaluate("thread.registration?.design?.operator==='flank-alignment'"):
                     panel=page.locator('#flankEvidence')
                     panel.locator('#flankStatus').wait_for()
-                    if not page.evaluate('!!thread.outcome'):
+                    if page.evaluate('!!thread.superseded_by'):
+                        assert 'Stopped' in panel.inner_text() and not panel.locator('select,svg').count()
+                        if page.evaluate('!!topics[thread.superseded_by]'):
+                            assert page.evaluate('thread.superseded_by') in panel.locator('a').get_attribute('href')
+                    elif not page.evaluate('!!thread.outcome'):
                         assert not panel.locator('select,svg').count() and 'Locked' in panel.inner_text()
                     else:
                         field,undrawn=page.evaluate("""() => {

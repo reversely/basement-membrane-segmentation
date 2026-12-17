@@ -80,7 +80,7 @@ cannot promote a model.
 
 ## How do I inspect a prediction?
 
-The [alignment reader](http://127.0.0.1:8765/research?area=representation&thread=visible-flank-alignment#flankEvidence)
+The [alignment reader](http://127.0.0.1:8765/research?area=representation&thread=visible-flank-profiles#flankEvidence)
 joins the released visible strips to the window study by registration
 and result digest. Select a field, offset and window. The address
 records all three choices. The table compares the aligned and shifted

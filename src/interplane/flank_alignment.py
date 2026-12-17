@@ -94,7 +94,8 @@ def predict(record, packet, final):
 
     return dict(field=geo['field'], fold=geo['fold'], geometry=geo, final=control,
                 aligned=rank(0), shifts=[rank(k) for k in range(1, geo['length'])],
-                profiles={k:{side:p.tolist() for side,p in pair.items()} for k,p in profiles.items()})
+                profiles={key:{side:values.tolist() for side,values in pair.items()}
+                          for key,pair in profiles.items()})
 
 
 def _exact(value):

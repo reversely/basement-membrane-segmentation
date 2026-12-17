@@ -1,0 +1,449 @@
+{
+  "registration": "b2f403314562eabd37a4f33023f111cef5a0b26a6c2a31d2c12317af0385db34",
+  "completed": "2026-12-17T22:23:45.007626+00:00",
+  "cost": {
+    "cpu_seconds": 1.46875,
+    "elapsed_seconds": 1.6087324999971315,
+    "storage": 216433,
+    "attempts": 1,
+    "jobs": {
+      "committed": 1
+    }
+  },
+  "result_digest": "18c4d51e3f793beaafa90caf9d898345798d7ab3370f1b35e5962c428839d69b",
+  "results": {
+    "counts": {
+      "assessment": "4680f23d32bba2d4678550a8789f32e4f00da01b2ba9f8d7e5d109aea900c2fd",
+      "barrier": "c2f4e12e5725b418b46a045c6f050ae8fb13ef53d4a9c90d55707a008a12426f",
+      "eligible": true,
+      "fields": {
+        "T05": {
+          "original": {
+            "competing": 47,
+            "coverage_sha256": "d2ea997427ee451f1285da078a93c2e7c6a7d2d173f49db09a733e54e535ac7a",
+            "endpoint_pairs": 28,
+            "fold": "T01",
+            "geometry": "1925b66d85498ee8add12b4af5e197a09040a90e8f86d45809aa007250e74c70",
+            "geometry_sha256": "5375c4c168d10f7c89d4f9615f00e6dde61c0aa0ffc0e9b045cc345f8c60026a",
+            "invalid": 0,
+            "inventory": "591b7bde7b8519f8392e277fd6d2c50b7590bec52d6d7d74dbcb0a7d6b55e644",
+            "inventory_sha256": "64dde807b743017b5d35836a1dc6ad8ddd5e69bf117a01806930136867789809",
+            "measurement": "744fde5496bf4805c7e6a855506c00b9692c1894779d81cf7cfe06bb34296d45",
+            "represented_fields": 1,
+            "tied_positive": 1,
+            "unequal": 7,
+            "zero_zero": 39
+          },
+          "overlap": {
+            "competing": 66,
+            "coverage_sha256": "3f58e5cb442ba6c44d10685506481a4041ec56bf66e35981743f0f3cb0d42167",
+            "endpoint_pairs": 36,
+            "fold": "T01",
+            "geometry": "fa82c4d38d4855e72299216d7399d8ba00814f5f1f805685a6c43e6ece472394",
+            "geometry_sha256": "b4ac108ede3fa0f1d06b4444cfc4631f1cd9978eab4d7cbb62629dc5745c90a7",
+            "invalid": 0,
+            "inventory": "f36dfe6dbb5ef1bb686dc88a7799df427003f741264dc477108824f66d825a82",
+            "inventory_sha256": "39c6d7bcc77d991a09afddc02446604c971bdae11cba35f8304cdb922fba3605",
+            "measurement": "29c509d932bc8bb24c1ae18ec3f0f9714b9f602d29cbbeba7f2c255c2c4dba11",
+            "represented_fields": 1,
+            "tied_positive": 4,
+            "unequal": 24,
+            "zero_zero": 38
+          }
+        },
+        "T11": {
+          "original": {
+            "competing": 109,
+            "coverage_sha256": "0c9cb1666fe7f622f3531fa58e7e8fc2d915f72c4d5314de7aa38e971ecbe717",
+            "endpoint_pairs": 42,
+            "fold": "T01",
+            "geometry": "f1effebd6daa50bcf33545f7c09915bbbd4cc8b98bc5f7c68b4a486d43ea0b78",
+            "geometry_sha256": "7bf3993f4b6e9003572bb57c5133d6182a96628ed6a832812deac54b9a274332",
+            "invalid": 0,
+            "inventory": "6dea44a85d81d9f18955648795e2f9e55026c93969da01ca6f618b6fd3854df3",
+            "inventory_sha256": "12a10bde728aea1d6a783c28a23a1f2df87d0e7c1dc6ed65947ce90c97fd4e34",
+            "measurement": "7dc8d9c605db294c9e56fb06cc4d5ce1bbb4ae66fd3d7db12a66ab85704c2da9",
+            "represented_fields": 1,
+            "tied_positive": 4,
+            "unequal": 19,
+            "zero_zero": 86
+          },
+          "overlap": {
+            "competing": 70,
+            "coverage_sha256": "a81a300f35546746256899d29bf3c718583b4dd49890d9f5e89936e2e8e377ab",
+            "endpoint_pairs": 28,
+            "fold": "T01",
+            "geometry": "1b2a3ab1bf91391538908fe0469eca61674f6c47a9b31f3213120d8eb9f8f25d",
+            "geometry_sha256": "04aedd772f7dc57e2f3122c80103da0caafe5ad5cf8182df26771d3e5910bd2f",
+            "invalid": 0,
+            "inventory": "a90c21d17369b47aa8c4736117d421a5c754abe8e251441d95f5fbce133873a4",
+            "inventory_sha256": "4e610240cd7f4956fa07910bd2e619a189d4a00b08bece69a0b1af9bd7b9da1e",
+            "measurement": "4b85d2281264dc8d3f97adf0fc639103b062e8e6b6dc291c247b4fe22ffb31fa",
+            "represented_fields": 1,
+            "tied_positive": 6,
+            "unequal": 50,
+            "zero_zero": 14
+          }
+        },
+        "T17": {
+          "original": {
+            "competing": 159,
+            "coverage_sha256": "1646c8a389d741027b868cefbeb35cc01826f8ef7bc0cf3d6966fa8e5778ab5b",
+            "endpoint_pairs": 68,
+            "fold": "T01",
+            "geometry": "4b3ded97d8131b3ee6e371f4a623b2feb62eeb2c9059dd8fe8c9ecdcb0546050",
+            "geometry_sha256": "2d01e654f8bb00dc5a20363639e639d69569d6261b558598d2c53462cdb07e63",
+            "invalid": 0,
+            "inventory": "11bad551cd1057efc5f57ba92316c81b7aef5690807e23e7c9e5df82e3a6ef85",
+            "inventory_sha256": "f8d069095b833fb3db34e38bfc80775c6c9062b6007d4b7022d4e2ce5da27bcf",
+            "measurement": "4423bab8def5e69d2fe3b8a815faba54c978b6db2e983e87040e706d403f3724",
+            "represented_fields": 1,
+            "tied_positive": 2,
+            "unequal": 61,
+            "zero_zero": 96
+          },
+          "overlap": {
+            "competing": 250,
+            "coverage_sha256": "568e9140ee7d93ea74bd26d30299499f09d41c6ccc62751ae25c839f84abebc5",
+            "endpoint_pairs": 83,
+            "fold": "T01",
+            "geometry": "e5b84f5207649a892d8fee85fba902e4d7715627b41f77488656670c41e7b86c",
+            "geometry_sha256": "1d547179eea21b138ea91f1b421084bede707b49c932f988990f86160eef442e",
+            "invalid": 0,
+            "inventory": "8f4c36dbf4249f8ade5da34b6df4a6a5bbafd19386c0dedce13b5a03aa4bd803",
+            "inventory_sha256": "36ef4a86bff7a575cdf6b88ce87805c193e01df8b349b1f9632744bcc4189492",
+            "measurement": "1b546bcae478e2049e6c0a07006ebe90be077c2922911a2977bf5b55d37dff94",
+            "represented_fields": 1,
+            "tied_positive": 2,
+            "unequal": 51,
+            "zero_zero": 197
+          }
+        },
+        "T26": {
+          "original": {
+            "competing": 394,
+            "coverage_sha256": "f672a9a21dae9c8fcb1120d5da6fec7fe69bd70056919a66f84abae56db78794",
+            "endpoint_pairs": 132,
+            "fold": "T24",
+            "geometry": "df4bcbfd3e18744f4c0a8e94689b852579a8f6d9339fb080856f9a4bc2038be4",
+            "geometry_sha256": "a4e59ade4f2a383107981c68a5164064c5fa468490a9f33c8e594ac327579dc8",
+            "invalid": 0,
+            "inventory": "7065bb09475ebd5fddf4b3dba02c04e5f404cf75c737c57006ea973d178da6db",
+            "inventory_sha256": "ff5fcf83a7f17fd9c5498c0bb2308ac07c886e1240bf4443b0f0ba50faa79d5d",
+            "measurement": "c71a0b7f81e4edbd86bdcf43542b2967def17e629987a79a72288c2e3e949c64",
+            "represented_fields": 1,
+            "tied_positive": 2,
+            "unequal": 74,
+            "zero_zero": 318
+          },
+          "overlap": {
+            "competing": 291,
+            "coverage_sha256": "768cde905aefc9856ca860249e905ee63d2daec7368eca06821c957bd7ef14b8",
+            "endpoint_pairs": 132,
+            "fold": "T24",
+            "geometry": "69a0b13f549ef58cbfe67e14cb7f303007dd577a02790515c22760439cc64fce",
+            "geometry_sha256": "76cc030513c6044c9efbe8a241b7a0274f54b0f2fc0c29e83da73a578b2e7106",
+            "invalid": 0,
+            "inventory": "56a771d98a3a6803225768a5c70d53badb07598cec61dbccfc76efe1d660ba39",
+            "inventory_sha256": "c0d7a28f213a4548b9f32f4a401bfd9f53c0d1e2f09cf7e41deb97c6110dcce6",
+            "measurement": "c5dcbb4abc4a8d1dc52d2cf03760d3fd68dc87416d7e258ef2766914dd7b3b5b",
+            "represented_fields": 1,
+            "tied_positive": 4,
+            "unequal": 42,
+            "zero_zero": 245
+          }
+        },
+        "T28": {
+          "original": {
+            "competing": 87,
+            "coverage_sha256": "188200a36f09ebd321ee4a3d0bb9bb9d5e386fee7bcda40a4a8db5fc9d91fcbe",
+            "endpoint_pairs": 39,
+            "fold": "T28",
+            "geometry": "f923765fa26b755ea6bb5aeecc4c60439724c5d7cced0a9ecd6c20a333c3ee42",
+            "geometry_sha256": "03eb559361e2c30ecacfbb707af03109099972be5f416301f131918811fa2217",
+            "invalid": 0,
+            "inventory": "5b3b01b1e29a9e8d399d1ca55308e55e04d0b8cd8aacfc53939c44456c2766fa",
+            "inventory_sha256": "0d7ffd2a6f8621e4aef7dc367c0fd17a37f08a088db44fa32cfbc5f98083627e",
+            "measurement": "6115e0d237b0f470324e22cf39c633a7aa82deaa6cb0b0929e41b50ba3a13c5b",
+            "represented_fields": 1,
+            "tied_positive": 1,
+            "unequal": 21,
+            "zero_zero": 65
+          },
+          "overlap": {
+            "competing": 75,
+            "coverage_sha256": "f8f7513009fe3eacc85cc2954205bd654cbabc7cb6f5f287b98f63b71fb941f4",
+            "endpoint_pairs": 40,
+            "fold": "T28",
+            "geometry": "ab248bba1ea9c6e3d87c831e7703f4465d77033fbc247453c3dec72c0d8ada10",
+            "geometry_sha256": "acf41c80548befc30f8cbdcec294e1ba8fccbdc8b71e909539d8568641a5fa13",
+            "invalid": 0,
+            "inventory": "bc0a6d247d133b5f6c31813a57e829e28b57be96378aed8fc812516e3440cabf",
+            "inventory_sha256": "3369376492059332191f8e61210455f846d682d3e59a6255223f8697aacf8d25",
+            "measurement": "3f2fda2144e3b02425176af5e0279b8b819eb73b3e42375b68f51bb3a70466ce",
+            "represented_fields": 1,
+            "tied_positive": 6,
+            "unequal": 21,
+            "zero_zero": 48
+          }
+        },
+        "T38": {
+          "original": {
+            "competing": 196,
+            "coverage_sha256": "8c39dd8c3207d69753a46860785d8f32c0d509e673b3e5513cb696b196b4ec0f",
+            "endpoint_pairs": 76,
+            "fold": "T32",
+            "geometry": "85ed859b1e0714fa3d15c67c09cf58169d78a95d9a3a1c6b8f74f7f537ad4673",
+            "geometry_sha256": "4208201cefd4b45db785189e5d95729e2341feba74370ffbffdf2a6add6ee5ed",
+            "invalid": 0,
+            "inventory": "4875a1de04cd747098f0a88c61c0b32b46fdad2d99b3b7e3df2a6cce73dcab6a",
+            "inventory_sha256": "24ad602e71e4c632be1df3281e97d721d2f4cb9d6a7d03c356330142de585dc5",
+            "measurement": "b1d98c02f0324fe096cb816db0296d7adc422b10574a461442455f5d78f81f9b",
+            "represented_fields": 0,
+            "tied_positive": 0,
+            "unequal": 0,
+            "zero_zero": 196
+          },
+          "overlap": {
+            "competing": 204,
+            "coverage_sha256": "e194b9f4c40f4c63d49be86dd68cc54824302b9b16cf0a45c107b5496c6bb7d6",
+            "endpoint_pairs": 61,
+            "fold": "T32",
+            "geometry": "5c0316556702e794ab9eb241d33806e11d7d22f4ba39538a517c4be8baa120eb",
+            "geometry_sha256": "e047ab502fc25bba36aec7c95516a253df34665c3c62f5e0b59c0e305e2e0cd4",
+            "invalid": 0,
+            "inventory": "47b91307f836b4e0590d9b0bbff5f6449d13977381f353f07e9b6812c26fd8aa",
+            "inventory_sha256": "300a3433569b172fa85e46470a90dfb490ca8b77a57c949b2332223f1478159e",
+            "measurement": "eab927160209cbe095460c1a52fb638f4151ee2bdf5615ca42b83c0341189474",
+            "represented_fields": 1,
+            "tied_positive": 0,
+            "unequal": 2,
+            "zero_zero": 202
+          }
+        },
+        "T39": {
+          "original": {
+            "competing": 199,
+            "coverage_sha256": "b75fa5c9607b405963362ca7bf752632ef395fb1a4428b518b22a8b7dc33d597",
+            "endpoint_pairs": 85,
+            "fold": "T32",
+            "geometry": "eda4c40c126b6551a3d0fe0cd97880a9117e0e05d45c06e4c27b2688511ebdce",
+            "geometry_sha256": "b9667b5623b71bc9cc062deb2733e9ca7f9ac965b8f1402824e17e3406fc073f",
+            "invalid": 0,
+            "inventory": "2c0a4cbd35671213deb67e0e2acded4bfdffea23fbc5f26b9dad91a502e035ef",
+            "inventory_sha256": "9464e25b3aac857e60086c6b44fbc6776e789bee619f668e6559043d5cf31ea4",
+            "measurement": "d2be11e5c4472c52d42c1d4689574303e8cc8547a6f3d3b81cc19dc4c52f0017",
+            "represented_fields": 1,
+            "tied_positive": 4,
+            "unequal": 11,
+            "zero_zero": 184
+          },
+          "overlap": {
+            "competing": 140,
+            "coverage_sha256": "c804a2af29ed695369d630ab03f41841e6ca06caeb80d126cdb270c380406002",
+            "endpoint_pairs": 60,
+            "fold": "T32",
+            "geometry": "f3afcc526b93cce9b3c24c076049910816cccfa41ccf1e3fa833c3ff34e25a97",
+            "geometry_sha256": "f7f6aeb4e91cec2b91d09b0fd0c318c6c323e2776da06e31fc6911fffbe1b8fb",
+            "invalid": 0,
+            "inventory": "5d8bf1b4f3935771b15117a628c3dc2a4a2a1b3a389ad10af7c22bebe1befd8a",
+            "inventory_sha256": "4c889b8783fe5606eebdb339a20a854fc52b9fdd5f3982bdafb599eccc35820d",
+            "measurement": "8549a3f0d607a257238a46710d323322e91d0625b714d6c3e5966b501fdbf578",
+            "represented_fields": 1,
+            "tied_positive": 4,
+            "unequal": 41,
+            "zero_zero": 95
+          }
+        },
+        "T44": {
+          "original": {
+            "competing": 331,
+            "coverage_sha256": "874b29e518df2af4fb523cc10ba9c6bfbcbab00ea473da7a0e2bdd4d14e4938a",
+            "endpoint_pairs": 127,
+            "fold": "T40",
+            "geometry": "ca6dadea251ca99cc47b18a99e1b520746285bc42690cd72d3322002480271d3",
+            "geometry_sha256": "85fe7b72d646706ab39549fd27786015a4d8b2e6e8213f65370e5e6f8b203ee0",
+            "invalid": 0,
+            "inventory": "c44560d057f310b6b88a2401efaa4303751dd4591dd9f76373431e3a064647e0",
+            "inventory_sha256": "edb6ef8f6d59d0df291915f07e7df326f38ecb2c9fd5b566e74a1fe09abd5130",
+            "measurement": "e43b134a0033b5222d310c234a3297fcda93c3a2363f3f126ab842f8fed9589e",
+            "represented_fields": 1,
+            "tied_positive": 4,
+            "unequal": 19,
+            "zero_zero": 308
+          },
+          "overlap": {
+            "competing": 282,
+            "coverage_sha256": "0813bef09dad110e1c8e477cadf0e428fccc6574f92c303c7f9a2a0ea599f72f",
+            "endpoint_pairs": 102,
+            "fold": "T40",
+            "geometry": "155be271ab2d4fe3b0154723750f869d7eabde1c2990c4f0393537dd4573bdf2",
+            "geometry_sha256": "ad0a11ee8b0ca1c653cc26c456ca50a3a51f87d4effed8f6e76780cb559525b6",
+            "invalid": 0,
+            "inventory": "e6bce75ff7986240ec1b1c8cb397f2fe5fd6fb0e183335e8b126bfc6033a47e4",
+            "inventory_sha256": "1af7c4b1442678563186fee2c997176acfb5cf36b9d699afe00c63c9d258b8b2",
+            "measurement": "927cd77f5cb9ad8fa366920f9179ad6058a8bc594a05755d53c164cac024b8e8",
+            "represented_fields": 1,
+            "tied_positive": 15,
+            "unequal": 37,
+            "zero_zero": 230
+          }
+        },
+        "T46": {
+          "original": {
+            "competing": 136,
+            "coverage_sha256": "d7eb0b43a8fa4647598e88693818730a974dab5f9bc3e81c3aaae36eb7685223",
+            "endpoint_pairs": 36,
+            "fold": "T40",
+            "geometry": "bc049613aadba4426395f9033d93ad7119d6bc9f9e3637c5d0a679e059d70a88",
+            "geometry_sha256": "0efd485d263822786fa313a8ac0b38510aaa36e2ab3d5f838d1ec1d2f93fa75d",
+            "invalid": 0,
+            "inventory": "062c416e546585f7f10e6f138cd559424df0d2038e31509afb408176d74425b8",
+            "inventory_sha256": "4e2449116931118776e64a1a1b7e4fe48d00433b5486305f3111a2ce6903fb3f",
+            "measurement": "03e9c887d6125c4389a3b73c4082c61d26f9100f3ae6b672e6912e32d92307fe",
+            "represented_fields": 1,
+            "tied_positive": 2,
+            "unequal": 43,
+            "zero_zero": 91
+          },
+          "overlap": {
+            "competing": 225,
+            "coverage_sha256": "ccb428040fbd101685e7d2b21dbbf8f653ff97b847df304d3fee163eb970dbd0",
+            "endpoint_pairs": 46,
+            "fold": "T40",
+            "geometry": "89f224aa586e0559706ebb2fbbc31b979781aa00ab6e44cfe916da13ed68921c",
+            "geometry_sha256": "23b125dbc17f7e476117c6a1e43da0c7123e4b5da0be23654812bc5540bec9d1",
+            "invalid": 0,
+            "inventory": "f81da229d6101a96213d459676d841d352a8c1883edd48a871f0732a2078a83a",
+            "inventory_sha256": "68f9251461d02d24188512bbbacc5e392e8fc98d8d6a9f5978b8ac9121c1f6ff",
+            "measurement": "22004561daf0502b4076779d6dce5bc62182170efe0f776564d0481d29730805",
+            "represented_fields": 1,
+            "tied_positive": 2,
+            "unequal": 52,
+            "zero_zero": 171
+          }
+        }
+      },
+      "groups": {
+        "T01": {
+          "original": {
+            "competing": 315,
+            "endpoint_pairs": 138,
+            "fields": 3,
+            "invalid": 0,
+            "represented_fields": 3,
+            "tied_positive": 7,
+            "unequal": 87,
+            "zero_zero": 221
+          },
+          "overlap": {
+            "competing": 386,
+            "endpoint_pairs": 147,
+            "fields": 3,
+            "invalid": 0,
+            "represented_fields": 3,
+            "tied_positive": 12,
+            "unequal": 125,
+            "zero_zero": 249
+          }
+        },
+        "T24": {
+          "original": {
+            "competing": 394,
+            "endpoint_pairs": 132,
+            "fields": 1,
+            "invalid": 0,
+            "represented_fields": 1,
+            "tied_positive": 2,
+            "unequal": 74,
+            "zero_zero": 318
+          },
+          "overlap": {
+            "competing": 291,
+            "endpoint_pairs": 132,
+            "fields": 1,
+            "invalid": 0,
+            "represented_fields": 1,
+            "tied_positive": 4,
+            "unequal": 42,
+            "zero_zero": 245
+          }
+        },
+        "T28": {
+          "original": {
+            "competing": 87,
+            "endpoint_pairs": 39,
+            "fields": 1,
+            "invalid": 0,
+            "represented_fields": 1,
+            "tied_positive": 1,
+            "unequal": 21,
+            "zero_zero": 65
+          },
+          "overlap": {
+            "competing": 75,
+            "endpoint_pairs": 40,
+            "fields": 1,
+            "invalid": 0,
+            "represented_fields": 1,
+            "tied_positive": 6,
+            "unequal": 21,
+            "zero_zero": 48
+          }
+        },
+        "T32": {
+          "original": {
+            "competing": 395,
+            "endpoint_pairs": 161,
+            "fields": 2,
+            "invalid": 0,
+            "represented_fields": 1,
+            "tied_positive": 4,
+            "unequal": 11,
+            "zero_zero": 380
+          },
+          "overlap": {
+            "competing": 344,
+            "endpoint_pairs": 121,
+            "fields": 2,
+            "invalid": 0,
+            "represented_fields": 2,
+            "tied_positive": 4,
+            "unequal": 43,
+            "zero_zero": 297
+          }
+        },
+        "T40": {
+          "original": {
+            "competing": 467,
+            "endpoint_pairs": 163,
+            "fields": 2,
+            "invalid": 0,
+            "represented_fields": 2,
+            "tied_positive": 6,
+            "unequal": 62,
+            "zero_zero": 399
+          },
+          "overlap": {
+            "competing": 507,
+            "endpoint_pairs": 148,
+            "fields": 2,
+            "invalid": 0,
+            "represented_fields": 2,
+            "tied_positive": 17,
+            "unequal": 89,
+            "zero_zero": 401
+          }
+        }
+      },
+      "missing": [],
+      "receipt": "fc7b44ebceb0a7586d8d890a2b17e0efada532c3c19b9228f8324cdc76a5d4ea",
+      "registration": "0a9485465667c8721035e1b586e88fae4e4f6f532cd68896bb816ff2e9aeeda8",
+      "replay": "f97b9b53c7d606b0d2ade77893591d4476eb1fe0eab809de9dc6137737b218f7",
+      "result": "128626e3c5bf7aa9f37e0d7764db91f1b2371cf95c714759575ef367d496d13f",
+      "trial": "curved-route-opportunity",
+      "verification": "9ab95cbc08d98b742f1518b4f5859cd302bbaadff3e9bf1683c318eff9a48098"
+    },
+    "prediction_met": true
+  }
+}

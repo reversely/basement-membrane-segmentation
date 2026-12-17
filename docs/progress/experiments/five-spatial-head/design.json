@@ -1,0 +1,99 @@
+{
+  "operator": "spatial-head",
+  "cycle": "spatial-readout",
+  "branch": "neighborhood",
+  "assignment": "745439ec09a50661fe82ab4c9ad9c9e2442108fd90851aa03749fcf1786ae8e5",
+  "screening": "cf39bca8fb2dcab7d5495dfa20d8119949e6fd83248f049345e8a2cd00697b16",
+  "area": "representation",
+  "proposal": "five-spatial-head",
+  "primary": "spatial",
+  "controls": [
+    "late",
+    "uniform",
+    "gaussian50",
+    "gaussian100",
+    "pointwise"
+  ],
+  "arms": [
+    "late",
+    "uniform",
+    "gaussian50",
+    "gaussian100",
+    "pointwise",
+    "spatial"
+  ],
+  "grids": [
+    "original",
+    "overlap"
+  ],
+  "limits": {
+    "max_attempts": 2,
+    "max_fits": 8,
+    "fit_seconds": 1200,
+    "max_cpu_hours": 8,
+    "max_seconds": 10800,
+    "max_gb": 10
+  },
+  "fits": 8,
+  "pilot": {
+    "trial": "spatial-head-cost",
+    "registration": "a914adb63ac7ebcf1361f6d3e8d8d61d8aff46870d1770077e1cb5ee0c4433d0",
+    "result": "08a94b4a2a891fe36ea4252dfd6239ddc3d903cd3ab840994c6add3c05c22d96"
+  },
+  "source_trial": "five-split-depth",
+  "panel": "c48f6ad2f58b724a6262a6da0f94bdf18c2e38599f6c86e3cf0352cf9ee06dd2",
+  "outcome": "7673fe15641eb3a4642fa50713bb462ce75c0367db303a73a1bc4976cc5900cb",
+  "study": "overlap01",
+  "search": "all",
+  "seed_offset": 0,
+  "parent": "W+E",
+  "spacing": {
+    "T05": {
+      "pitch_nm": 15.6100340973353,
+      "radius": 3,
+      "actual_nm": 46.8301022920059
+    },
+    "T11": {
+      "pitch_nm": 5.51034327145317,
+      "radius": 9,
+      "actual_nm": 49.593089443078526
+    },
+    "T17": {
+      "pitch_nm": 3.37704955200024,
+      "radius": 15,
+      "actual_nm": 50.655743280003605
+    },
+    "T26": {
+      "pitch_nm": 3.37704955200024,
+      "radius": 15,
+      "actual_nm": 50.655743280003605
+    },
+    "T28": {
+      "pitch_nm": 5.51034327145317,
+      "radius": 9,
+      "actual_nm": 49.593089443078526
+    },
+    "T38": {
+      "pitch_nm": 5.51034327145317,
+      "radius": 9,
+      "actual_nm": 49.593089443078526
+    },
+    "T39": {
+      "pitch_nm": 5.51034327145317,
+      "radius": 9,
+      "actual_nm": 49.593089443078526
+    },
+    "T44": {
+      "pitch_nm": 3.37704955200024,
+      "radius": 15,
+      "actual_nm": 50.655743280003605
+    },
+    "T46": {
+      "pitch_nm": 3.37704955200024,
+      "radius": 15,
+      "actual_nm": 50.655743280003605
+    }
+  },
+  "fold": "T24",
+  "plan": "86161be47da5c261b13ba0b6bfe2499e80044645faa89e0fdab9d119dba48e1c"
+}

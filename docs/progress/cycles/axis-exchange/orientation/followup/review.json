@@ -1,0 +1,95 @@
+{
+  "response_digest": "015e8fdb71011c2dc25bb215c3759916299970e7d9cabf37a7f78aa8623759be",
+  "turn": "7f5059acf95055c8c7ecb420a230bec3ff6c8c75f293f46e57e28c8144816548",
+  "usage": {
+    "input_tokens": 14054,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 984,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T22:15:03.772226+00:00",
+  "review": {
+    "action": "propose",
+    "screening": [
+      {
+        "id": "2505.14105v3",
+        "status": "included",
+        "reason": "Reports persistent EM input asymmetry despite unchanged segmentation performance. Useful mechanistic caution, although channel exchange differs from spatial transpose and the abstract is truncated."
+      },
+      {
+        "id": "10.1101/2024.06.26.600701v1",
+        "status": "background",
+        "reason": "Establishes transformer applicability to cryotomography without testing frozen view complementarity."
+      },
+      {
+        "id": "2409.16940v1",
+        "status": "background",
+        "reason": "Microscopy architecture comparisons do not isolate orientation sensitivity."
+      },
+      {
+        "id": "2611.27796v1",
+        "status": "excluded",
+        "reason": "Truncated account of multiresolution sparse training provides no frozen-view comparison."
+      },
+      {
+        "id": "10.1101/2023.11.22.567807v3",
+        "status": "excluded",
+        "reason": "Axial reconstruction addresses physical sampling anisotropy, a different intervention."
+      },
+      {
+        "id": "10.1101/2025.01.08.632030v1",
+        "status": "background",
+        "reason": "Hybrid EM pretraining provides architectural context without paired view evidence."
+      },
+      {
+        "id": "2010.08648v1",
+        "status": "excluded",
+        "reason": "Duplicate of the retained PubMed abstract."
+      },
+      {
+        "id": "38978709",
+        "status": "included",
+        "reason": "Provides a testable rationale for ensemble gains through spatially different errors and shared detections."
+      },
+      {
+        "id": "2209.09563v1",
+        "status": "included",
+        "reason": "Reported calibration-dependent sensitivity and precision changes motivate separating spatial ranking from operating-point effects."
+      },
+      {
+        "id": "2605.02437v1",
+        "status": "excluded",
+        "reason": "Requires multiple raters and altered supervision unavailable here."
+      },
+      {
+        "id": "42734727",
+        "status": "excluded",
+        "reason": "Composite confidence scoring does not isolate matched-area recognition."
+      },
+      {
+        "id": "2509.05670v1",
+        "status": "included",
+        "reason": "Documents discretization sensitivity of distance measurements, motivating fixed geometry and omission implementation."
+      }
+    ],
+    "sources": [
+      "2505.14105v3",
+      "38978709",
+      "2209.09563v1",
+      "2509.05670v1"
+    ],
+    "finding": "Test whether averaging promotes drawn structures in the spatial ranking at equal prediction area. The strongest counterevidence is the common-cutoff overlap Dice loss of 0.009096 against acquired, accompanied by reversal of both precision and recall changes. Only two of five regions improved independently calibrated Dice, and removing the strongest region reversed the mean gain. Complementarity remains unestablished. Ensemble error diversity (38978709) supplies a possible mechanism, while calibration effects (2209.09563v1) supply a competing explanation.",
+    "limitation": "Channel asymmetry can persist without segmentation gains (2505.14105v3). Neither slice-channel attribution nor separately trained CT/MRI ensembles establishes spatial complementarity in frozen lung TEM views. Distance implementation matters (2509.05670v1), but surface-distance findings do not validate chain omissions. No external effect size transfers. Reused clean images and incomplete drawings support an exploratory ranking test only. Unmarked pixels cannot establish false positives, anatomical accuracy or boundary localization.",
+    "change": "Replace threshold comparisons with within-field top-k selection from acquired scores, inverse-mapped transpose scores and their previously defined mean. Set k to the rounded acquired prediction count at the locked archival cutoff multiplied by 0.8, 1.0 and 1.2, capped at valid field size. Use identical counts for all three maps at each budget. Record gained and lost marked pixels and longest contiguous missed drawn-chain length in nm.",
+    "prediction": "At every budget, the mean increases marked-pixel recall and shortens the longest missed chain against each single view in at least four of five regions, with favorable equal-region mean differences surviving deletion of any one region.",
+    "control": "Freeze both heads, preprocessing, score aggregation and native filters. Use common valid support, identical coordinate-based tie breaking and fixed physical chain geometry. Evaluate overlap and original grids separately. Verify that strictly increasing score transformations preserve selections. Aggregate fields within regions before comparisons.",
+    "reject_if": "Reject if either grid at any budget has fewer than four regions jointly showing strictly higher recall and strictly shorter omissions against both controls, or if any leave-one-region-out mean recall difference is nonpositive or omission difference is nonnegative against either control. Ties fail. Failure weakens the distributed ranking hypothesis without proving calibration alone.",
+    "prerequisites": "Require aligned continuous scores or reproducible frozen inference, the locked acquired cutoff, field and region identities, valid masks, physical spacing and ordered drawing chains. Verify nondegenerate budgets and evaluable marked chains before scoring. Defer if these are unavailable. Independent tissue with a locked protocol is required for confirmation. Complete or independently adjudicated annotations are required for anatomical precision claims."
+  },
+  "interpretation": "fa748ae80312b9e1f08e80c10c6e352afbfce3300fdb090c28541e0c3270b622",
+  "searches": [
+    "9ee504cd2d60143141f996ec48066003da8069950c1258bf7f3da1c79dd4e852",
+    "3c2a2953008691b1532ddb162e1fbfce854f96a3fc9252569bfb994ef3c5ea94"
+  ]
+}

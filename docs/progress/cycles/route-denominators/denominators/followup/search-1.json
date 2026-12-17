@@ -1,0 +1,105 @@
+{
+  "server": "valency",
+  "started": "2026-12-17T22:26:37.547817+00:00",
+  "query": {
+    "id": "search-1",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Can local edge orientation coherence improve curved contour completion and boundary recognition in microscopy beyond intensity contrast under matched path geometry?",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  "plan": "25e7608473d8fa185b2de6eacc4977164ccdcde5fbe5a43787f81e41eb83b94b",
+  "response_digest": "e7f0cb6b498cea4bb5007b23978d0f6eec2bd524e61e9cf3d04be769e127ed2f",
+  "papers": [
+    {
+      "id": "27870613",
+      "title": "Orientation Histogram-Based Center-Surround Interaction: An Integration Approach for Contour Detection.",
+      "doi": "10.1162/NECO_a_00911",
+      "source": "pubmed",
+      "base_id": "27870613",
+      "first_author": "Zhao, Rongchang",
+      "author_count": 5,
+      "first_available": {
+        "value": "2016-11-21",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "28144224",
+      "title": "The Effect of Local Orientation Change on the Detection of Contours Defined by Constant Curvature: Psychophysics and Image Statistics.",
+      "doi": "10.3389/fpsyg.2016.02069",
+      "source": "pubmed",
+      "base_id": "28144224",
+      "first_author": "Khuu, Sieu K",
+      "author_count": 3,
+      "first_available": {
+        "value": "2017-01-17",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "2010.14561v2",
+      "title": "Contour Integration using Graph-Cut and Non-Classical Receptive Field",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2010.14561",
+      "first_author": "Zahra Mousavi Kouzehkanan",
+      "author_count": 3,
+      "first_available": {
+        "value": "2020-10-27",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "1706.07717v1",
+      "title": "On Detection of Faint Edges in Noisy Images",
+      "doi": "10.1109/TPAMI.2019.2892134",
+      "source": "arxiv",
+      "base_id": "1706.07717",
+      "first_author": "Nati Ofir",
+      "author_count": 6,
+      "first_available": {
+        "value": "2017-06-22",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "30629496",
+      "title": "On Detection of Faint Edges in Noisy Images.",
+      "doi": "10.1109/TPAMI.2019.2892134",
+      "source": "pubmed",
+      "base_id": "30629496",
+      "first_author": "Ofir, Nati",
+      "author_count": 6,
+      "first_available": {
+        "value": "2019-01-10",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "30713494",
+      "title": "Predicting Illusory Contours Without Extracting Special Image Features.",
+      "doi": "10.3389/fncom.2018.00106",
+      "source": "pubmed",
+      "base_id": "30713494",
+      "first_author": "Yankelovich, Albert",
+      "author_count": 2,
+      "first_available": {
+        "value": "2019-01-18",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "response_digest": "4cc42f3d1bb1837efc4cb571e2699ac7ef6c7a6be0006553d696c3caab31522d",
+  "turn": "a978ef21d3b41489f86f605065f27b862c4ddb8b075121d9bcbd3b4a400c81c3",
+  "usage": {
+    "input_tokens": 13292,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 899,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T22:25:20.916540+00:00",
+  "review": {
+    "action": "propose",
+    "screening": [
+      {
+        "id": "36852576",
+        "status": "background",
+        "reason": "Relevant TEM ridge and edge detection, but the abstract is truncated and provides no cross-gap comparison."
+      },
+      {
+        "id": "18834903",
+        "status": "included",
+        "reason": "Direct precedent for anisotropic completion of interrupted boundaries in conventional serial-section TEM."
+      },
+      {
+        "id": "19169423",
+        "status": "background",
+        "reason": "Identifies texture and noise challenges but supplies no discriminating evidence about profile agreement."
+      },
+      {
+        "id": "17116405",
+        "status": "included",
+        "reason": "Explicitly uses local orientation correlations to distinguish thin structures in electron micrographs."
+      },
+      {
+        "id": "24625523",
+        "status": "included",
+        "reason": "Connects coherent local structural information with membrane gap bridging in tomography."
+      },
+      {
+        "id": "15458626",
+        "status": "background",
+        "reason": "Gradient-based surface uncertainty concerns boundary localization rather than opposing-profile agreement."
+      },
+      {
+        "id": "1901.01709v2",
+        "status": "excluded",
+        "reason": "Atomic STEM registration addresses scan deformation in image series, with no relevant contour test."
+      },
+      {
+        "id": "20450977",
+        "status": "excluded",
+        "reason": "Lens calibration across overlapping tiles does not establish within-window continuation."
+      },
+      {
+        "id": "30641407",
+        "status": "excluded",
+        "reason": "Duplicate scientific report of the atomic STEM registration work, with the same transfer limitations."
+      },
+      {
+        "id": "1901.08001v1",
+        "status": "included",
+        "reason": "Directional micrograph artifacts provide a concrete competing explanation for coherent flank orientations."
+      },
+      {
+        "id": "42012743",
+        "status": "background",
+        "reason": "Preparation artifacts are relevant generally, but the reported mechanisms depend on specialized optical detection."
+      },
+      {
+        "id": "1710.09281v1",
+        "status": "excluded",
+        "reason": "Cryogenic atomic lattice registration requires repeated acquisitions and addresses a different endpoint."
+      }
+    ],
+    "sources": [
+      "18834903",
+      "17116405",
+      "24625523",
+      "1901.08001v1"
+    ],
+    "finding": "Test whether compatible local contour orientations across the concealed strip add recognition beyond the existing aligned ranking. Anisotropic completion (18834903), orientation correlation (17116405) and structural coherence (24625523) motivate this hypothesis. The strongest counterevidence is that the previous alignment advantage came entirely from one field and disappeared when its region was omitted. The original final ranking already matched aligned recognition in every field. Directional artifacts (1901.08001v1) could also satisfy an orientation test.",
+    "limitation": "These abstract-level reports establish methodological plausibility only. Neural TEM, tomograms and directional artifact restoration do not establish lung performance or transferable effect sizes. Previously exposed drawings permit retrospective recognition testing only. Missing marks cannot establish biological absence, and clean images cannot independently identify acquisition artifacts or anatomical continuity.",
+    "change": "Freeze the existing aligned candidate scores. Estimate unsigned local contour tangents from visible upper and lower image neighborhoods using a fixed structure tensor. At each existing corresponding position compute cos(2 times the tangent-angle difference), averaging over positions with the existing response weights. Rank candidates by the equal-weight mean of their within-field baseline and orientation-agreement percentile ranks. Freeze neighborhood scale, zero-confidence handling and tie-breaking before scoring. Never expose concealed pixels to feature extraction.",
+    "prediction": "At four reviews per field, orientation agreement improves both pooled and equal-region marked-pixel recognition over the frozen original final ranking and the orientation control. The equal-region improvement over each comparator remains positive after dropping any single region.",
+    "control": "Keep correspondence, image support, response weights and candidate sets fixed. Within each field permute whole lower-flank orientation descriptors among candidates matched on baseline score, flank strength and visible texture using preregistered strata. Compare against mean recognition over admissible permutations. Preserve the unmodified aligned ranking as an additional baseline. Record paired gained and lost hit identities and inspect gains for dominant image-axis orientation.",
+    "reject_if": "Reject if selections remain unchanged, either pooled or equal-region recognition difference is zero or negative against any baseline or the permutation mean, or any leave-one-region-out equal-region difference against those comparators is zero or negative. Unattainable matched permutations make the test inconclusive.",
+    "prerequisites": "Existing clean images and nine drawings support this distinct retrospective test if registered masks, candidate coordinates, frozen scores, region assignments and sufficient matched permutations are recoverable. Verify these before execution. Leave all 64 undrawn windows unscored. Independent acquisitions, blinded native-edge labels and artifact-rich controls remain necessary for validation."
+  },
+  "interpretation": "ace866ef381793a08615a3528501f459e34148059d131b3f2ee8cf64f1be77ba",
+  "searches": [
+    "dd4ab216f84b6918c01dcbb8a07c1e9febb6003783007454ffc515aa70449444",
+    "4a81c9ca38e780d27e09939e6dfe6e28a1da39d3fd8b148bb404cda493b485b0"
+  ]
+}

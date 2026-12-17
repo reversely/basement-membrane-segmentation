@@ -1,0 +1,100 @@
+{
+  "server": "valency",
+  "started": "2026-12-17T22:24:53.051395+00:00",
+  "query": {
+    "id": "search-1",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Transmission electron microscopy contour integration across occluded regions using spatial correspondence of opposing membrane edge responses and displaced profile controls",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  "plan": "ace866ef381793a08615a3528501f459e34148059d131b3f2ee8cf64f1be77ba",
+  "response_digest": "e38af289f740f8b1a25ae9489496170b0f3632d7a1149906152b254ffd66f570",
+  "papers": [
+    {
+      "id": "36852576",
+      "title": "Semiautomatic contour tracking method for biological object segmentation in thin-section electron microscope images with modified zero DC component-type Gabor wavelets.",
+      "doi": "10.1093/jmicro/dfad018",
+      "source": "pubmed",
+      "base_id": "36852576",
+      "first_author": "Maeda, Gen",
+      "author_count": 3,
+      "first_available": {
+        "value": "2023-10-09",
+        "precision": "day",
+        "basis": "journal_issue"
+      }
+    },
+    {
+      "id": "18834903",
+      "title": "Automation of 3D reconstruction of neural tissue from large volume of conventional serial section transmission electron micrographs.",
+      "doi": "10.1016/j.jneumeth.2008.09.006",
+      "source": "pubmed",
+      "base_id": "18834903",
+      "first_author": "Mishchenko, Yuriy",
+      "author_count": 1,
+      "first_available": {
+        "value": "2008-09-12",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "19169423",
+      "title": "ENHANCEMENT OF CELL BOUNDARIES IN TRANSMISSION ELECTRON MICROSCOPY IMAGES.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "19169423",
+      "first_author": "Tasdizen, Tolga",
+      "author_count": 4,
+      "first_available": {
+        "value": "2005",
+        "precision": "year",
+        "basis": "journal_issue"
+      }
+    },
+    {
+      "id": "17116405",
+      "title": "Segmentation of thin structures in electron micrographs using orientation fields.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "17116405",
+      "first_author": "Sandberg, Kristian",
+      "author_count": 2,
+      "first_available": {
+        "value": "2006-10-11",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "24625523",
+      "title": "Robust membrane detection based on tensor voting for electron tomography.",
+      "doi": "10.1016/j.jsb.2014.02.015",
+      "source": "pubmed",
+      "base_id": "24625523",
+      "first_author": "Martinez-Sanchez, Antonio",
+      "author_count": 5,
+      "first_available": {
+        "value": "2014-03-10",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "15458626",
+      "title": "Methods for generating high-resolution structural models from electron microscope tomography data.",
+      "doi": "10.1016/j.str.2004.07.022",
+      "source": "pubmed",
+      "base_id": "15458626",
+      "first_author": "Ress, David B",
+      "author_count": 4
+    }
+  ]
+}

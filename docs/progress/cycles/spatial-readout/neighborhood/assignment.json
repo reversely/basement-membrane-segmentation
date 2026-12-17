@@ -1,0 +1,23 @@
+{
+  "response_digest": "4a9ebc47977ffce0f7904bfb534e737ea176bff1e6511d67706fa0d31d7c771b",
+  "turn": "7db0da2c163feb01481fbb0fa08ad1e5a3ba3f7bd3a5b3fd5f978838e160f71d",
+  "usage": {
+    "input_tokens": 14822,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 498,
+    "reasoning_output_tokens": 62
+  },
+  "completed": "2026-12-17T22:27:41.189584+00:00",
+  "screening": "cf39bca8fb2dcab7d5495dfa20d8119949e6fd83248f049345e8a2cd00697b16",
+  "review": {
+    "action": "compare",
+    "fit": "exact",
+    "data": "available",
+    "reason": "The controlled experiment asks a distinct question about the incremental information in neighboring frozen responses. The mean beat both constituents in all five regions, with overlap Dice of 52.304% versus 51.77% for the trainable split. Against block 6, Dice improved by 2.578 and 3.497 percentage points on original and overlap grids, while mean longest omission worsened by 165.052 and 71.335 nm. T01 and T28 lost recall twice. Directional correction shortened no regional omission on either grid. These failures motivate an ungated spatial test. The equal-capacity pointwise head, frozen mean, uniform stencil, both Gaussians and archived W+E provide adequate competing controls. The completed T24 pilot supports the forecast including the 1.5 margin. All four resource ceilings pass. Admit eight additional fits with identical pilot reuse.",
+    "prediction": "The sole learned spatial primary will exceed every control in equal-region overlap Dice, beat the frozen mean in at least three regions and after every single-region deletion, improve original and matched-recall overlap Dice, and shorten overlap mean longest omission without reducing aggregate overlap precision or recall.",
+    "counterexample": "T28 remains the strongest challenge. Against block 6, overlap Dice fell 0.176 percentage points, recall fell 2.156 points and omission increased 174.799 nm despite higher precision. Directional correction produced no proposal there. Spatial averaging could bridge genuine interruptions or add unmarked selections without recovering the drawn extent.",
+    "falsifier": "Any failed primary criterion prevents advancement. A pointwise tie leaves recalibration or depth mixing sufficient. A fixed-filter tie leaves simple smoothing sufficient. Report T01 and T28 separately and retain every failed contrast without substituting another arm.",
+    "limitation": "The nine reused fields support controlled exploratory comparison only. Within-training projections may exaggerate confidence, and upstream features already contain context. Agreement with existing drawings cannot establish generalization, true anatomical boundaries or genuine gap completion. A pass warrants an independent training draw before combination."
+  }
+}

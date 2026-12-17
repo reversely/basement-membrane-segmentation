@@ -32,19 +32,18 @@ comparison needs its own allowance.
   reproduced. A scoring design must still isolate training by held
   region, freeze the common library and contrast controls, predefine
   orientation strata and show the denominator for each region.
-  The [counts-only gate](../progress/cycles/route-denominators/protocol.md)
-  requires an unequal contest in every region on both grids. If
-  this holds, assess the [native training design](../progress/maps/route-preference.md).
+  The [counts-only gate](../progress/maps/route-counts-result.md)
+  passed. The [reviewer](../progress/cycles/route-denominators/denominators/followup/review.json)
+  requires a blinded dependence audit before the [native training design](../progress/maps/route-preference.md)
+  can advance. Check support after dominant-component removal.
   Pooling other regions' frozen curves to train the scorer would leak
   the held group through the heads that generated those curves.
-- The [orientation comparison](../progress/cycles/axis-exchange/protocol.md) tests
-  whether an exact transpose gives complementary recognition on the same
-  acquired tissue. The trigger reproduced and the investigator admitted
-  the comparison. Require byte-exact replay of acquired scores, both
-  individual views and the common cutoff before judging the mean.
-- The [learned filter](../progress/maps/spatial-head.md) must clear
-  measured cost limits for the largest training fold. If it does, the
-  supervisor commissions a new admission for eight additional fits.
+- The [orientation comparison](../progress/maps/orientation-result.md)
+  failed the shared-cutoff and regional tests. Evaluate the [signed proposal](../progress/cycles/axis-exchange/orientation/followup/review.json)
+  comparing identical numbers of selected pixels and retaining all
+  three allocation levels, both controls and both grids.
+- The [learned filter](../progress/maps/spatial-head.md) cleared the
+  cost limits and the investigator admitted eight additional fits.
   Compare both learned arms with the frozen average and three fixed
   filters. Require improvement over each alternative on overlap and
   shorter omissions against the average. Inspect T01 and T28 separately.

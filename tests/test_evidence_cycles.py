@@ -153,6 +153,12 @@ def test_registered_decision_and_independent_release(folder):
     assert source(PUBLIC/d['proposal']/'protocol.md')==reg['protocol']
     release = checked_result(d['proposal'],digest(reg))
     if release is None:
+        if (folder/branch/'pre-reveal-stop.json').is_file():
+            from interplane import pre_reveal
+            report = pre_reveal.replacement(folder/branch)
+            assert report['incident']['registration']==digest(reg)
+            assert (PUBLIC/report['trial']/'registration.json').is_file()
+            return
         pytest.skip('Awaiting the independent measurement for '+folder.name)
     r = release['results']
     packet = evidence_cycle.measurement(branch,r)

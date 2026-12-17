@@ -113,7 +113,50 @@ The controlled protocol isolates whether column correspondence adds information 
 
 At four reviews per field, same-column products will recover more marked windows than the within-field mean over all nonzero circular shifts, both pooled across 36 slots and averaged equally across five regions.
 
+### Test positional agreement between visible profiles
+
+2026-12-17 · 22:16 UTC · Implementation stop · [Full entry](../cycles/journal.md#visible-flank-alignment-stop)
+
+The exporter referenced an undefined profile pair. The corrected reader stores both visible vectors for their own window and requires a new admission.
+
+### Do matching positions across the visible flanks help find marked windows?
+
+2026-12-17 · 22:20 UTC · Evidence review · [Full entry](../cycles/journal.md#visible-flank-profiles-screening)
+
+Final reached 21 of 36 against 20 for late averaging. The pool permits 25.
+
+### Assess Do matching positions across the visible flanks help find marked windows?
+
+2026-12-17 · 22:20 UTC · Investigator · [Full entry](../cycles/journal.md#visible-flank-profiles-assignment)
+
+The controlled question isolates spatial correspondence beyond flank strength. W, middle, final and late achieved 5, 19, 21 and 20 hits respectively in 36 reviews, with 521, 2564, 2790 and 2606 marked pixels. Late improved over W in all five regions, yet lost one net hit against final. Final still missed four attainable hits below the ceiling of 25. All 13 fields permit nonzero shifts. Frozen censored maps, exhaustive circular shifts and the original final ranking provide appropriate competing controls. The earlier export failure committed no predictions and supplies no scientific evidence. Retain its charged costs and require the prescribed receipt and order checks.
+
+### Test positional agreement between visible profiles
+
+2026-12-17 · 22:20 UTC · Registration · [Full entry](../cycles/journal.md#visible-flank-profiles-registration)
+
+At four reviews per field, same-column scoring will outperform the within-field mean across all nonzero shifts in both pooled recognition and equally weighted regional recognition, with different selections on at least one drawn field.
+
+### Do matching positions across the visible flanks help find marked windows?
+
+2026-12-17 · 22:23 UTC · Measured result · [Full entry](../cycles/journal.md#visible-flank-profiles-result)
+
+Aligned reached 21 of 36 slots. Across displacements the field-weighted expectation was 20.390 hits (+1.695 pp pooled).
+
+### Do matching positions across the visible flanks help find marked windows?
+
+2026-12-17 · 22:24 UTC · Interpretation · [Full entry](../cycles/journal.md#visible-flank-profiles-interpretation)
+
+Support the registered prediction. At four reviews per field, aligned recognition was 0.58333 (21/36) versus 0.56638 under exhaustive nonzero shifts, Δ +0.01695. Equal-region recognition was 0.67500 versus 0.66483, Δ +0.01017. Both differences were strictly positive and selections changed. The original final ranking matched aligned recognition in every field, with pooled and regional Δ 0. Historical pooled recognition was 0.13889 for the initial representation, 0.52778 for the intermediate representation and 0.55556 for the late representation, giving respective differences of +0.44444, +0.05556 and +0.02778. These historical contrasts do not isolate alignment.
+
+### Test positional agreement between visible profiles · propose
+
+2026-12-17 · 22:25 UTC · Literature review · [Full entry](../cycles/journal.md#visible-flank-profiles-followup)
+
+Test whether compatible local contour orientations across the concealed strip add recognition beyond the existing aligned ranking. Anisotropic completion (18834903), orientation correlation (17116405) and structural coherence (24625523) motivate this hypothesis. The strongest counterevidence is that the previous alignment advantage came entirely from one field and disappeared when its region was omitted. The original final ranking already matched aligned recognition in every field. Directional artifacts (1901.08001v1) could also satisfy an orientation test.
+
 ## Related questions
 
 - [Can one head use two depths without losing T40?](five-split-depth.md)
 - [Do matching positions across the visible flanks help find marked windows?](visible-flank-alignment.md)
+- [Do matching positions across the visible flanks help find marked windows?](visible-flank-profiles.md)

@@ -1,0 +1,105 @@
+{
+  "server": "valency",
+  "started": "2026-12-17T22:24:56.857681+00:00",
+  "query": {
+    "id": "search-2",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Transmission electron microscopy spatially correlated staining artifacts and detector fixed pattern noise causing spurious edge correspondence across masked image regions",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  "plan": "ace866ef381793a08615a3528501f459e34148059d131b3f2ee8cf64f1be77ba",
+  "response_digest": "d06493c688383657b05f41cb683bdddb4e50b313b6ca3374bd988242e62a3647",
+  "papers": [
+    {
+      "id": "1901.01709v2",
+      "title": "Joint non-rigid image registration and reconstruction for quantitative atomic resolution scanning transmission electron microscopy",
+      "doi": "10.1016/j.ultramic.2018.12.016",
+      "source": "arxiv",
+      "base_id": "1901.01709",
+      "first_author": "Benjamin Berkels",
+      "author_count": 2,
+      "first_available": {
+        "value": "2019-01-07",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "20450977",
+      "title": "Fully automatic stitching and distortion correction of transmission electron microscope images.",
+      "doi": "10.1016/j.jsb.2010.04.012",
+      "source": "pubmed",
+      "base_id": "20450977",
+      "first_author": "Kaynig, Verena",
+      "author_count": 4,
+      "first_available": {
+        "value": "2010-05-05",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "30641407",
+      "title": "Joint non-rigid image registration and reconstruction for quantitative atomic resolution scanning transmission electron microscopy.",
+      "doi": "10.1016/j.ultramic.2018.12.016",
+      "source": "pubmed",
+      "base_id": "30641407",
+      "first_author": "Berkels, Benjamin",
+      "author_count": 2,
+      "first_available": {
+        "value": "2018-12-24",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "1901.08001v1",
+      "title": "Removing Stripes, Scratches, and Curtaining with Non-Recoverable Compressed Sensing",
+      "doi": "10.1017/S1431927619000254",
+      "source": "arxiv",
+      "base_id": "1901.08001",
+      "first_author": "Jonathan Schwartz",
+      "author_count": 9,
+      "first_available": {
+        "value": "2019-01-23",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "42012743",
+      "title": "Mitigation of artifacts in imaging biosamples with optical scanning transmission electron microscopy.",
+      "doi": "10.1186/s42649-026-00132-y",
+      "source": "pubmed",
+      "base_id": "42012743",
+      "first_author": "Kievits, Arent J",
+      "author_count": 5,
+      "first_available": {
+        "value": "2026-04-21",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "1710.09281v1",
+      "title": "Image registration of low signal-to-noise cryo-STEM data",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "1710.09281",
+      "first_author": "Benjamin H. Savitzky",
+      "author_count": 12,
+      "first_available": {
+        "value": "2017-10-23",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    }
+  ]
+}

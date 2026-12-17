@@ -1,0 +1,23 @@
+{
+  "response_digest": "a3101f24d30cfc46a8b16e29f995fedf16eb6431e75087c28d923ff064fba4b0",
+  "turn": "7b95e0584e727169bc61b2d2e69bb1f4d91755b5ef7276f23c9dc536255e1c9a",
+  "usage": {
+    "input_tokens": 12504,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 394,
+    "reasoning_output_tokens": 29
+  },
+  "completed": "2026-12-17T22:20:17.328838+00:00",
+  "screening": "0ca0f940170de0ff4342c30d6f9b7c08cb30c836814696badc90b6387db0f845",
+  "review": {
+    "action": "compare",
+    "fit": "exact",
+    "data": "available",
+    "reason": "The controlled question isolates spatial correspondence beyond flank strength. W, middle, final and late achieved 5, 19, 21 and 20 hits respectively in 36 reviews, with 521, 2564, 2790 and 2606 marked pixels. Late improved over W in all five regions, yet lost one net hit against final. Final still missed four attainable hits below the ceiling of 25. All 13 fields permit nonzero shifts. Frozen censored maps, exhaustive circular shifts and the original final ranking provide appropriate competing controls. The earlier export failure committed no predictions and supplies no scientific evidence. Retain its charged costs and require the prescribed receipt and order checks.",
+    "prediction": "At four reviews per field, same-column scoring will outperform the within-field mean across all nonzero shifts in both pooled recognition and equally weighted regional recognition, with different selections on at least one drawn field.",
+    "counterexample": "Strong flanks around genuine oblique continuations may produce more hits after displacement. Conversely, shared spatial artifacts could favor alignment even while it loses useful windows against final. Report paired gains and losses, cutoff ties and leave-one-region-out sensitivity.",
+    "falsifier": "Reject if either exact aligned-minus-shifted recognition difference is zero or negative, or if selections are identical across drawn fields. Failure to beat final limits practical value without changing the primary rejection criteria.",
+    "limitation": "The nine previously exposed drawings support only retrospective exploratory comparison. Keep the other four fields unscored. Aggregate predecessor counts cannot establish individual paired losses. Circular wraparound, incomplete markings and the one-pixel criterion limit interpretation. Independent acquisitions and separate native-edge annotations are needed for generalization and anatomical claims."
+  }
+}

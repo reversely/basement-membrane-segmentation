@@ -1,0 +1,105 @@
+{
+  "server": "valency",
+  "started": "2026-12-17T22:26:41.363796+00:00",
+  "query": {
+    "id": "search-2",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "How do endpoint geometry, repeated candidate paths and spatially clustered annotations bias contour completion evaluation under stratified orientation permutation controls?",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  "plan": "25e7608473d8fa185b2de6eacc4977164ccdcde5fbe5a43787f81e41eb83b94b",
+  "response_digest": "1d697305040cbb15a9672ed4c348e6cdf268c9eea6d5aa33d9e727b0d1680229",
+  "papers": [
+    {
+      "id": "28144224",
+      "title": "The Effect of Local Orientation Change on the Detection of Contours Defined by Constant Curvature: Psychophysics and Image Statistics.",
+      "doi": "10.3389/fpsyg.2016.02069",
+      "source": "pubmed",
+      "base_id": "28144224",
+      "first_author": "Khuu, Sieu K",
+      "author_count": 3,
+      "first_available": {
+        "value": "2017-01-17",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "15647347",
+      "title": "Visual extrapolation of contour geometry.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "15647347",
+      "first_author": "Singh, Manish",
+      "author_count": 2,
+      "first_available": {
+        "value": "2005-01-12",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "18262216",
+      "title": "Precision and consistency of contour interpolation.",
+      "doi": "10.1016/j.visres.2007.12.018",
+      "source": "pubmed",
+      "base_id": "18262216",
+      "first_author": "Fulvio, Jacqueline M",
+      "author_count": 3,
+      "first_available": {
+        "value": "2008-02-08",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "28813564",
+      "title": "Multi-inducer grouping for curve completion: Perceptual and computational exploration.",
+      "doi": "10.1167/17.9.8",
+      "source": "pubmed",
+      "base_id": "28813564",
+      "first_author": "Gal, Nir-Cohen",
+      "author_count": 3,
+      "first_available": {
+        "value": "2017-08-01",
+        "precision": "day",
+        "basis": "journal_issue"
+      }
+    },
+    {
+      "id": "19757914",
+      "title": "An experimental criterion for consistency in interpolation of partly occluded contours.",
+      "doi": "10.1167/9.4.5",
+      "source": "pubmed",
+      "base_id": "19757914",
+      "first_author": "Fulvio, Jacqueline M",
+      "author_count": 3,
+      "first_available": {
+        "value": "2009-04-03",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "26505685",
+      "title": "The role of shape complexity in the detection of closed contours.",
+      "doi": "10.1016/j.visres.2015.10.011",
+      "source": "pubmed",
+      "base_id": "26505685",
+      "first_author": "Wilder, John",
+      "author_count": 3,
+      "first_available": {
+        "value": "2015-11-07",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    }
+  ]
+}

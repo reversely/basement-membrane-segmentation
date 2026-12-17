@@ -1,0 +1,105 @@
+{
+  "server": "valency",
+  "started": "2026-12-17T22:14:39.571965+00:00",
+  "query": {
+    "id": "search-2",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Segmentation ensemble logit averaging threshold recalibration precision recall tradeoffs and matched predicted area evaluation in biomedical imaging",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  "plan": "fa748ae80312b9e1f08e80c10c6e352afbfce3300fdb090c28541e0c3270b622",
+  "response_digest": "b5dbd7ff9f3e460346d9f06619761ba17797d3d109fe0b08d8f6fa9f5bb7466e",
+  "papers": [
+    {
+      "id": "2010.08648v1",
+      "title": "Ensembling Low Precision Models for Binary Biomedical Image Segmentation",
+      "doi": "10.1109/WACV48630.2021.00037",
+      "source": "arxiv",
+      "base_id": "2010.08648",
+      "first_author": "Tianyu Ma",
+      "author_count": 8,
+      "first_available": {
+        "value": "2020-10-16",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "38978709",
+      "title": "Ensembling Low Precision Models for Binary Biomedical Image Segmentation.",
+      "doi": "10.1109/wacv48630.2021.00037",
+      "source": "pubmed",
+      "base_id": "38978709",
+      "first_author": "Ma, Tianyu",
+      "author_count": 8,
+      "first_available": {
+        "value": "2021-01",
+        "precision": "month",
+        "basis": "journal_issue"
+      }
+    },
+    {
+      "id": "2209.09563v1",
+      "title": "Calibrating Ensembles for Scalable Uncertainty Quantification in Deep Learning-based Medical Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2209.09563",
+      "first_author": "Thomas Buddenkotte",
+      "author_count": 9,
+      "first_available": {
+        "value": "2022-09-20",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2605.02437v1",
+      "title": "Multi-Rater Calibrated Segmentation Models",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2605.02437",
+      "first_author": "Meritxell Riera-Mar'in",
+      "author_count": 5,
+      "first_available": {
+        "value": "2026-05-04",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "42734727",
+      "title": "A unified medical image segmentation evaluation method combining multi-metrics and confidence.",
+      "doi": "10.1007/s11517-026-03673-2",
+      "source": "pubmed",
+      "base_id": "42734727",
+      "first_author": "Ye, Qi",
+      "author_count": 3,
+      "first_available": {
+        "value": "2026-09-14",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "2509.05670v1",
+      "title": "MeshMetrics: A Precise Implementation of Distance-Based Image Segmentation Metrics",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2509.05670",
+      "first_author": "Gasper Podobnik",
+      "author_count": 2,
+      "first_available": {
+        "value": "2025-09-06",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    }
+  ]
+}

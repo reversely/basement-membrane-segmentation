@@ -1,5 +1,5 @@
 """Verify public evidence and attach each experiment to its hypothesis and original trigger."""
-from nomad_harness.cycle_records import checked_result
+from nomad_harness.cycle_records import PROGRAMS, checked_result
 from nomad_harness.trial_control import PUBLIC, digest, read, source
 from nomad_harness.trial_records import points
 
@@ -483,6 +483,21 @@ def _attach(root,program,topics,by_area,append,branch,spec,q,authorize,measure):
              next='Verify all measurements after the prediction lock.')
     append(receipt['completed'],'Registration',method,tags,[name],[t['prediction'],t['control'],t['falsifier']],
            name+'-registration',folder/'registration.json')
+    from . import pre_reveal
+    pre_reveal.require_repair(plan,reg)
+    if predecessor:=plan['policy'].get('replaces'):
+        t['related'].append(predecessor)
+    if stop:=pre_reveal.replacement(folder):
+        incident = stop['incident']
+        if (PROGRAMS/stop['cycle']/branch/'screening.json').is_file():
+            t['related'].append(stop['trial'])
+        t.update(status='Superseded',superseded_by=stop['trial'],next=stop['reason'],
+                 decision='Stopped before any prediction committed. '+incident['reason'])
+        append(incident['failed'],'Implementation stop',method,tags,[name],
+               [stop['reason'],incident['reason'],f"{incident['cpu_seconds']:.4f} CPU seconds. "
+                "No predictions committed. No evaluation drawing opened."],
+               name+'-stop',folder/'pre-reveal-stop.json')
+        return True
     release = checked_result(name,digest(reg))
     if not release:
         return True

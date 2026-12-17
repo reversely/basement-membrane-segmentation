@@ -1,0 +1,25 @@
+{
+  "response_digest": "c0625d51abdc6ea0c83130495c40c6bb1a85bd7f387ca4bebcf6985a00c34808",
+  "turn": "de4db9e9fb2cc1c33be0c977685791cf8c37daec8458c35ab6ce1f8ec323d4fd",
+  "usage": {
+    "input_tokens": 12170,
+    "cached_input_tokens": 9600,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 635,
+    "reasoning_output_tokens": 55
+  },
+  "completed": "2026-12-17T22:26:34.096967+00:00",
+  "packet": "dad99bf1eefa33285ddf697faf35d301b3c561c9694c56b2070e675559ce8e9b",
+  "outcome": "18c4d51e3f793beaafa90caf9d898345798d7ab3370f1b35e5962c428839d69b",
+  "hypotheses": {
+    "finding": "The signed counts-only precondition passed in all ten region–grid cells. Across 1,658 original contests, 1,383 had zero contacts on both routes, 20 tied positively and 255 were unequal (0.1538). Across 1,603 overlap contests, the corresponding counts were 1,240, 43 and 320 (0.1996). Neither grid had invalid contests. The descriptive difference in unequal fractions was +0.0458. No comparison was missing.\n\nIn released regional order, original versus overlap unequal counts were 87/315 versus 125/386, 74/394 versus 42/291, 21/87 versus 21/75, 11/395 versus 43/344 and 62/467 versus 89/507. Distinct endpoint counts were respectively 138/147, 132/132, 39/40, 161/121 and 163/148. Field coverage was 3/3 versus 3/3, 1/1 versus 1/1, 1/1 versus 1/1, 1/2 versus 2/2 and 2/2 versus 2/2.",
+    "counterexample": "The regional forecast held. Its stronger field-level extension failed in one field with 0/196 unequal original contests and only 2/204 on overlap. Earlier straight directional correction shortened the longest omission by 0 nm against intensity everywhere. Both recovered the same two additional overlap sites against late averaging, with directional recall lower by 0.0000067. Both original residuals in one single-field region exceeded tolerance, and that region abstained twice.",
+    "mechanism": "Spatially coherent native edge orientation could distinguish curved continuations where intensity alone is ambiguous. Unequal drawing contacts establish an opportunity to test recognition. They provide no evidence that native edges identify the better route or that drawings establish anatomical boundaries.",
+    "limitation": "Repeated bends between shared endpoints and concentrated drawing contacts could produce apparent support through geometry alone. Two regions contain only one field each. Common support across methods remains unverified. Route preference, image error and omission benefits remain unresolved. The signed decision permits consideration of separate blinded evaluation only.",
+    "question": "Does native orientation improve blinded route preference over both intensity contrast and stratified shuffled orientations on identical supported contests? In a separately approved evaluation, exclude each held region from all training and geometry-producing heads, match pixel budgets, weight endpoint pairs equally and report field-level effects on both grids. Require independent anatomical validation before biological interpretation.",
+    "queries": [
+      "Can local edge orientation coherence improve curved contour completion and boundary recognition in microscopy beyond intensity contrast under matched path geometry?",
+      "How do endpoint geometry, repeated candidate paths and spatially clustered annotations bias contour completion evaluation under stratified orientation permutation controls?"
+    ]
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "server": "valency",
+  "started": "2026-12-17T22:14:36.141040+00:00",
+  "query": {
+    "id": "search-1",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Vision transformer orientation sensitivity and complementary segmentation errors under axis exchange and test-time augmentation in electron microscopy",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  "plan": "fa748ae80312b9e1f08e80c10c6e352afbfce3300fdb090c28541e0c3270b622",
+  "response_digest": "fb2d16b4bfcafe068f7ec63c19e652f228a48cd255d06bafbc59a0a318f15e22",
+  "papers": [
+    {
+      "id": "2505.14105v3",
+      "title": "Mitigating Pretraining-Induced Attention Asymmetry in 2D+ Electron Microscopy Image Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2505.14105",
+      "first_author": "Zs'ofia Moln'ar",
+      "author_count": 3,
+      "first_available": {
+        "value": "2025-05-20",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "10.1101/2024.06.26.600701v1",
+      "title": "CryoViT: Efficient Segmentation of Cryogenic Electron Tomograms with Vision Foundation Models",
+      "doi": "10.1101/2024.06.26.600701",
+      "source": "biorxiv",
+      "base_id": "10.1101/2024.06.26.600701",
+      "first_author": "Gupte, S. R.",
+      "author_count": 6,
+      "first_available": {
+        "value": "2024-06-30",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2409.16940v1",
+      "title": "Going Beyond U-Net: Assessing Vision Transformers for Semantic Segmentation in Microscopy Image Analysis",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2409.16940",
+      "first_author": "Illia Tsiporenko",
+      "author_count": 3,
+      "first_available": {
+        "value": "2024-09-25",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2611.27796v1",
+      "title": "$\\varepsilon$-SegFormer: Multi-Resolution Vision Transformers for Sparsely Supervised Segmentation in Electron Microscopy",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2611.27796",
+      "first_author": "Erfan Amidi",
+      "author_count": 4,
+      "first_available": {
+        "value": "2026-11-20",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "10.1101/2023.11.22.567807v3",
+      "title": "IsoVEM: Isotropic Reconstruction for Volume Electron Microscopy Based on Transformer",
+      "doi": "10.1101/2023.11.22.567807",
+      "source": "biorxiv",
+      "base_id": "10.1101/2023.11.22.567807",
+      "first_author": "He, J.",
+      "author_count": 5,
+      "first_available": {
+        "value": "2023-11-23",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "10.1101/2025.01.08.632030v1",
+      "title": "RETINA: Reconstruction-based Pre-Trained Enhanced TransUNet for Electron Microscopy Segmentation on the CEM500K Dataset",
+      "doi": "10.1101/2025.01.08.632030",
+      "source": "biorxiv",
+      "base_id": "10.1101/2025.01.08.632030",
+      "first_author": "Xing, C.",
+      "author_count": 3,
+      "first_available": {
+        "value": "2025-01-13",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    }
+  ]
+}

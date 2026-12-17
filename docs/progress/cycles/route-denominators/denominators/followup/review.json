@@ -1,0 +1,91 @@
+{
+  "response_digest": "28edcd185a8af75c26ba99306ec0a73f6f31960f8c04d9e78029270933f621fe",
+  "turn": "5751f92e2afee936b749825a2ceafbe6f3284040d07e09f054931b248d58eb8e",
+  "usage": {
+    "input_tokens": 13235,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 938,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T22:27:06.679515+00:00",
+  "review": {
+    "action": "defer",
+    "screening": [
+      {
+        "id": "27870613",
+        "status": "included",
+        "reason": "Orientation context offers a plausible mechanism for suppressing competing texture edges."
+      },
+      {
+        "id": "28144224",
+        "status": "included",
+        "reason": "Reported orientation benefits reverse with contour shape and depend on separation. The abstract is truncated."
+      },
+      {
+        "id": "2010.14561v2",
+        "status": "background",
+        "reason": "Joint optimization of connectivity, smoothness and length leaves the directional contribution unresolved."
+      },
+      {
+        "id": "1706.07717v1",
+        "status": "excluded",
+        "reason": "Duplicate of the journal abstract, counted once under the journal ID."
+      },
+      {
+        "id": "30629496",
+        "status": "included",
+        "reason": "Curve length and search complexity affect faint-edge detection, motivating fixed candidate sets and multiplicity controls."
+      },
+      {
+        "id": "30713494",
+        "status": "background",
+        "reason": "The truncated description combines image alignment and geometric priors without reporting an isolated directional comparison."
+      },
+      {
+        "id": "15647347",
+        "status": "background",
+        "reason": "Human extrapolation shows curvature-dependent uncertainty but addresses one-sided continuation."
+      },
+      {
+        "id": "18262216",
+        "status": "included",
+        "reason": "Offset and turning angle differentially affect interpolation precision and consistency, motivating geometry matching."
+      },
+      {
+        "id": "28813564",
+        "status": "background",
+        "reason": "Relevant multi-inducer design, but the truncated abstract omits the principal results."
+      },
+      {
+        "id": "19757914",
+        "status": "included",
+        "reason": "Interpolation consistency covaries with geometric compatibility, offering an alternative explanation for apparent directional success."
+      },
+      {
+        "id": "26505685",
+        "status": "background",
+        "reason": "Whole-shape complexity affects closed-contour detection, with limited relevance to fixed open routes."
+      }
+    ],
+    "sources": [
+      "27870613",
+      "28144224",
+      "30629496",
+      "18262216",
+      "19757914"
+    ],
+    "finding": "The next hypothesis is that local orientation alignment improves agreement with observed drawing preferences across independent spatial groups after accounting for shared endpoints and annotation concentration. Orientation context provides a mechanism (27870613), while search complexity and interpolation geometry provide competing explanations (30629496, 18262216, 19757914). The strongest external counterevidence is the shape-dependent reversal of orientation benefits (28144224). Locally, straight directional correction produced no longest-omission gain over intensity, slightly lower recall and two abstentions in one region. One field supplied zero unequal original contests and only two on overlap. Regional opportunity therefore does not establish independent replication.",
+    "limitation": "The 255 original and 320 overlap unequal contests are dependent observations. Distinct endpoint totals cannot establish independent pair counts. Shared endpoints, nearby drawing fragments, overlapping pixels and repeated grids can link otherwise different contests. Two single-field regions cannot demonstrate within-region replication. Human perception, natural images and light microscopy provide design rationale only. No outside effect size transfers. Incomplete drawings support conditional agreement testing only. Unmarked routes are not verified negatives.",
+    "change": "Before scoring, construct a blinded dependency audit on each grid. Link contests sharing endpoints, overlapping route footprints or the same local drawing fragment using a frozen spatial rule. Report connected-component sizes, largest weight share and effective component count (sum of weights squared in the numerator divided by the sum of squared weights). Treat this as a concentration diagnostic. A distinct test would evaluate whether directional gains survive equal weighting of components and removal of the dominant component, beyond the earlier counts-only assessment.",
+    "prediction": "On both grids, native orientation will improve component-balanced preference accuracy over intensity and shuffled orientation, with both improvements remaining positive after deleting the largest component in each evaluable field.",
+    "control": "Freeze identical supported routes, pixel budgets and endpoint geometry across methods. Hold each region out of training and geometry generation. Shuffle orientation blocks within field and matched intensity, separation, turning-angle and curvature-shape strata while preserving local coherence. Blind scores to drawings. Score unequal contacts only, assign prediction ties half credit, average bends within endpoint pairs, pairs within components, then fields within regions and regions equally. Report abstentions and field effects separately.",
+    "reject_if": "Reject the prediction if either grid has a region-balanced native-minus-intensity or native-minus-mean-shuffle accuracy difference of zero or less, either before or after dominant-component deletion. An undefined comparison is inconclusive.",
+    "prerequisites": "Obtain separate evaluation approval, verify common support and held-out provenance, establish endpoint and drawing-fragment identities, freeze component and shuffle rules, and verify exchangeable blocks and residual informative components after deletion. Establish specimen-level independence before population inference. Existing clean images and drawings permit the proposed audit, but the released counts cannot establish test feasibility. Independent anatomical validation remains necessary."
+  },
+  "interpretation": "25e7608473d8fa185b2de6eacc4977164ccdcde5fbe5a43787f81e41eb83b94b",
+  "searches": [
+    "24ecefa2a06b10632f2106c5792696d5b2d179aab663ecddabacbc662eef26ed",
+    "6b03d9d33f13cd1b893507d45390c39a608e79dbba256e4be2638650cbe21221"
+  ]
+}

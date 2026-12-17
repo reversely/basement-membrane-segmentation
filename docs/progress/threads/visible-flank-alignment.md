@@ -2,7 +2,7 @@
 
 [Research map](../research-map.md) · Encoder and learned features · [Open in the dashboard](http://127.0.0.1:8765/research?area=representation&thread=visible-flank-alignment)
 
-**Registered** · The controlled protocol isolates whether column correspondence adds information beyond flank strength. W, middle, final and late recovered 5, 19, 21 and 20 of 36 slots, respectively, with 521, 2564, 2790 and 2606 marked pixels. Their equal-region yields were 17.5%, 63.33%, 67.5% and 65%. Late improved over W in all five regions, yet lost one net hit and 184 marked pixels relative to final. Final remains four hits below the attainable ceiling of 25. These results motivate a distinct spatial comparison without establishing its outcome. The frozen censored maps, original final ranking and exhaustive marginal-preserving shifts provide adequate controls.
+**Superseded** · Stopped before any prediction committed. name 'pair' is not defined
 
 ## What would distinguish the explanations?
 
@@ -25,7 +25,7 @@ Use the same final projection, all nonzero shifts within each field and four rev
 
 ## Next decision
 
-Verify all measurements after the prediction lock.
+The exporter referenced an undefined profile pair. The corrected reader stores both visible vectors for their own window and requires a new admission.
 
 [Screened literature and proposals](../literature/representation/README.md) · [Screening decisions](../literature/representation/screening.json)
 
@@ -49,6 +49,13 @@ The controlled protocol isolates whether column correspondence adds information 
 
 At four reviews per field, same-column products will recover more marked windows than the within-field mean over all nonzero circular shifts, both pooled across 36 slots and averaged equally across five regions.
 
+### Test positional agreement between visible profiles
+
+2026-12-17 · 22:16 UTC · Implementation stop · [Full entry](../cycles/journal.md#visible-flank-alignment-stop)
+
+The exporter referenced an undefined profile pair. The corrected reader stores both visible vectors for their own window and requires a new admission.
+
 ## Related questions
 
 - [Can visible flanks rank hidden TEM windows that contain a marked course?](censored-tem-ranking.md)
+- [Do matching positions across the visible flanks help find marked windows?](visible-flank-profiles.md)

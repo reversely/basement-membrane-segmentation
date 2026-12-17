@@ -12,6 +12,13 @@ window.flankEvidence=function(t){
   root.append(heading,notice);
 
   const d=t.registration?.design, result=t.outcome?.results;
+  if(t.superseded_by){
+    notice.textContent='Stopped before the first prediction was saved. No drawing was evaluated.';
+    const replacement=topics[t.superseded_by];
+    if(replacement)root.append(link('Open the corrected comparison →',
+      route(replacement.area,'findings',replacement.id)));
+    return root;
+  }
   if(d?.operator!=='flank-alignment'||!result){
     notice.textContent='Locked until publication. The harness seals every field and every shift before opening the drawings.';
     return root;

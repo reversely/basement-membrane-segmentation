@@ -1,0 +1,55 @@
+{
+  "operator": "flank-alignment",
+  "cycle": "flank-profiles",
+  "branch": "alignment",
+  "assignment": "41790f5dd88f0c77f4da4da0ba211990333ccaf3fe861c8eeae1ac23e76d13ac",
+  "screening": "0ca0f940170de0ff4342c30d6f9b7c08cb30c836814696badc90b6387db0f845",
+  "area": "representation",
+  "proposal": "visible-flank-profiles",
+  "primary": "aligned",
+  "controls": [
+    "shifted",
+    "final"
+  ],
+  "arms": [
+    "aligned",
+    "shifted",
+    "final"
+  ],
+  "limits": {
+    "max_attempts": 2,
+    "max_fits": 0,
+    "max_cpu_hours": 0.5,
+    "max_seconds": 1800,
+    "max_gb": 2
+  },
+  "fits": 0,
+  "settings": {
+    "readout": "final",
+    "shift": "lower",
+    "link": "expit"
+  },
+  "source_trial": "censored-tem-ranking",
+  "panel": "231e55f397c9ff2c76deef6f69ed2e6ad2c5cb9ef15c0c6a85a2c64020cb01ea",
+  "outcome": "6f591a0e273b9aacd6def25c764d2c9609e554c47d42ddb9d60cbdb069c2cad3",
+  "review": "038715871cc63092cbf23683464edb4f6a3cf422c9162b9214b8d702c6da5408",
+  "authority": "2648919891551043b00d3dd8bf2508503165388e0cbedc1bff4c35df0e6788ea",
+  "offsets": {
+    "T05": 24,
+    "T11": 72,
+    "T13": 72,
+    "T17": 118,
+    "T18": 118,
+    "T25": 118,
+    "T26": 118,
+    "T28": 72,
+    "T38": 72,
+    "T39": 72,
+    "T44": 118,
+    "T45": 118,
+    "T46": 118
+  },
+  "study": "overlap01",
+  "search": "all",
+  "seed_offset": 0
+}

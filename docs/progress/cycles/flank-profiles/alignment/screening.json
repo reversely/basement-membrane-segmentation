@@ -1,0 +1,75 @@
+{
+  "question": {
+    "branch": "alignment",
+    "name": "visible-flank-profiles",
+    "source_trial": "censored-tem-ranking",
+    "panel": "231e55f397c9ff2c76deef6f69ed2e6ad2c5cb9ef15c0c6a85a2c64020cb01ea",
+    "outcome": "6f591a0e273b9aacd6def25c764d2c9609e554c47d42ddb9d60cbdb069c2cad3",
+    "eligible": true,
+    "review": "038715871cc63092cbf23683464edb4f6a3cf422c9162b9214b8d702c6da5408",
+    "authority": "2648919891551043b00d3dd8bf2508503165388e0cbedc1bff4c35df0e6788ea",
+    "offsets": {
+      "T05": 24,
+      "T11": 72,
+      "T13": 72,
+      "T17": 118,
+      "T18": 118,
+      "T25": 118,
+      "T26": 118,
+      "T28": 72,
+      "T38": 72,
+      "T39": 72,
+      "T44": 118,
+      "T45": 118,
+      "T46": 118
+    },
+    "prior": {
+      "w": {
+        "hits": 5,
+        "slots": 36,
+        "marked": 521,
+        "region_mean": 0.175
+      },
+      "middle": {
+        "hits": 19,
+        "slots": 36,
+        "marked": 2564,
+        "region_mean": 0.6333333333333333
+      },
+      "final": {
+        "hits": 21,
+        "slots": 36,
+        "marked": 2790,
+        "region_mean": 0.675
+      },
+      "late": {
+        "hits": 20,
+        "slots": 36,
+        "marked": 2606,
+        "region_mean": 0.65
+      }
+    },
+    "regional_gain": {
+      "T01": 0.25,
+      "T24": 0.5,
+      "T28": 0.75,
+      "T32": 0.25,
+      "T40": 0.625
+    },
+    "ceiling": 25,
+    "proposal": {
+      "change": "Freeze the final readout. Censor each candidate before inference, including any image-dependent preprocessing. Average membrane probabilities across the width of each opposing visible strip to obtain two equal-length profiles in common spatial coordinates. Rank by their mean pointwise product. This changes spatial scoring alone and requires no retraining or readout averaging.",
+      "control": "For every nonzero circular offset, shift the opposite profile by that offset within each candidate and rerank the entire field. Average recognition across offsets. This preserves each candidate's flank strength, coverage and marginal values exactly. Freeze strip dimensions, tile origins, normalization, candidates, censoring, tie order and hidden one-pixel hit definition. Report paired gains, losses and regional sensitivity. Circular wraparound and genuine oblique continuations can weaken interpretation.",
+      "prediction": "At four reviews per field, aligned profiles will recover more drawn windows than the mean shifted-profile ranking, both pooled and averaged equally across regions.",
+      "reject_if": "Reject the exploratory forecast if aligned hits across the 36 reviews are less than or equal to the mean shifted hit count, or if the equal-region mean paired recognition difference is less than or equal to zero. Identical selections also fail the forecast.",
+      "prerequisites": "Existing clean images and registered incomplete drawings support this distinct retrospective test if candidate coordinates, censoring geometry and frozen inference are reproducible and profiles contain multiple positions. Verify that hidden pixels cannot influence either profile. Defer independent confirmation until acquisition-disjoint fields have blinded drawings. Require separate native-edge annotations before claiming localization or anatomical continuation."
+    },
+    "plan": "e35bdf8371a268951fe05c36539ff777c381c82d0ac574d9b5afd585eeefa8ba",
+    "protocol": "1ac56ba37976df92d1970f8d41ccd1f1bad20d55e2011644bb387cc81f33d004",
+    "evidence": "0cce9cd34d245dfab49d914e7b7bba6bb5d6e66896eeef896bc2ddfd30e2cd4e",
+    "study": "overlap01",
+    "search": "all",
+    "seed_offset": 0
+  },
+  "completed": "2026-12-17T22:20:02.611896+00:00"
+}

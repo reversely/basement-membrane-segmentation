@@ -1,6 +1,6 @@
 # Reviewed papers by area
 
-85 Valency searches returned 681 records and 482 distinct source IDs. The workers retained 147 distinct IDs for 168 readings across areas. These counts use source IDs, so two versions of a study need separate screening.
+91 Valency searches returned 717 records and 504 distinct source IDs. The workers retained 157 distinct IDs for 179 readings across areas. These counts use source IDs, so two versions of a study need separate screening.
 
 Dates refer to the first availability reported by Valency. Month and year precision are preserved. These readings cover the abstracts. Follow the linked titles for the primary sources.
 
@@ -10,7 +10,7 @@ Dates refer to the first availability reported by Valency. Month and year precis
 
 Does reading a middle transformer block help the same classifier follow membrane bends better than reading late or final tokens?
 
-The strongest local counterevidence is zero longest-omission improvement over intensity in every region on both grids, alongside recall failures and abstentions. Most bounded spans lacked differential coverage. Contrast alone may explain apparent alignment. Human detection survives contrast variability (9624429), yet relative contrast can generate compelling illusory contours (30876910). Neither perceptual result identifies native membrane evidence. Fluorescence junctions and natural-image completion supply mechanisms only. No external effect size transfers. Nine reused fields cannot establish generalization or anatomical correctness.
+The 255 original and 320 overlap unequal contests are dependent observations. Distinct endpoint totals cannot establish independent pair counts. Shared endpoints, nearby drawing fragments, overlapping pixels and repeated grids can link otherwise different contests. Two single-field regions cannot demonstrate within-region replication. Human perception, natural images and light microscopy provide design rationale only. No outside effect size transfers. Incomplete drawings support conditional agreement testing only. Unmarked routes are not verified negatives.
 
 [Review](representation/README.md) · [Queries](representation/queries.json) · [All screening decisions](representation/screening.json)
 
@@ -48,7 +48,43 @@ Screened for the directional follow-up. Local orientation correlations provide a
 
 **Transfer limit** · The abstracts establish no isolated directional advantage in lung TEM. Closed organelles, neuronal tissue and 3D tomograms differ in geometry, imaging and evaluation. No external effect size transfers. Nine reused incomplete drawings across five regions support an exploratory marked-pixel comparison only. Unmarked pixels cannot establish false bridges or anatomical absence.
 
-[pubmed 17116405](../cycles/late-correction/interruptions/followup/search-1.json) · [Can curvature-adaptive paths recover marked internal gaps beyond contrast alone without increasing false bridges? Compare curvature-constrained paths with equal-budget contrast-only paths, straight directional chords and frozen late averaging on independent acquisitions. Freeze calibration and proposal budgets before evaluation. Measure proposal coverage, longest omission, matched held recall and independently adjudicated false bridges on both grids. Assess native transverse intensity profiles separately from blinded anatomical tracing, retaining abstentions and terminal and whole-chain misses.](agenda.md#after-five-directional-gaps) · [Also reviewed in classifier](#classifier-17116405)
+[pubmed 17116405](../cycles/late-correction/interruptions/followup/search-1.json) · [Does alignment retain an advantage on independent acquisitions after controlling for spatially correlated background? Preregister four reviews per field and compare aligned, nonwrapping displaced and original final rankings on identical valid support. Match background texture and stain intensity, include artifact-rich negative controls, and obtain blinded native-edge annotations separately from recognition drawings. Require replication across regions and report paired gains and losses. Reserve anatomical continuity claims for independent serial-section verification.](agenda.md#after-visible-flank-profiles) · [Can curvature-adaptive paths recover marked internal gaps beyond contrast alone without increasing false bridges? Compare curvature-constrained paths with equal-budget contrast-only paths, straight directional chords and frozen late averaging on independent acquisitions. Freeze calibration and proposal budgets before evaluation. Measure proposal coverage, longest omission, matched held recall and independently adjudicated false bridges on both grids. Assess native transverse intensity profiles separately from blinded anatomical tracing, retaining abstentions and terminal and whole-chain misses.](agenda.md#after-five-directional-gaps) · [Also reviewed in classifier](#classifier-17116405)
+
+<a id="representation-18262216"></a>
+
+### Fulvio, Jacqueline M et al. · 2008-02-08 · electronic publication
+
+[Precision and consistency of contour interpolation.](https://pubmed.ncbi.nlm.nih.gov/18262216/)
+
+Screened for the unequal follow-up. Offset and turning angle differentially affect interpolation precision and consistency, motivating geometry matching.
+
+**Transfer limit** · The 255 original and 320 overlap unequal contests are dependent observations. Distinct endpoint totals cannot establish independent pair counts. Shared endpoints, nearby drawing fragments, overlapping pixels and repeated grids can link otherwise different contests. Two single-field regions cannot demonstrate within-region replication. Human perception, natural images and light microscopy provide design rationale only. No outside effect size transfers. Incomplete drawings support conditional agreement testing only. Unmarked routes are not verified negatives.
+
+[pubmed 18262216](../cycles/route-denominators/denominators/followup/search-2.json) · [Does native orientation improve blinded route preference over both intensity contrast and stratified shuffled orientations on identical supported contests? In a separately approved evaluation, exclude each held region from all training and geometry-producing heads, match pixel budgets, weight endpoint pairs equally and report field-level effects on both grids. Require independent anatomical validation before biological interpretation.](agenda.md#after-curved-route-denominators)
+
+<a id="representation-18834903"></a>
+
+### Mishchenko, Yuriy · 2008-09-12 · electronic publication
+
+[Automation of 3D reconstruction of neural tissue from large volume of conventional serial section transmission electron micrographs.](https://pubmed.ncbi.nlm.nih.gov/18834903/)
+
+Screened for the aligned follow-up. Direct precedent for anisotropic completion of interrupted boundaries in conventional serial-section TEM.
+
+**Transfer limit** · These abstract-level reports establish methodological plausibility only. Neural TEM, tomograms and directional artifact restoration do not establish lung performance or transferable effect sizes. Previously exposed drawings permit retrospective recognition testing only. Missing marks cannot establish biological absence, and clean images cannot independently identify acquisition artifacts or anatomical continuity.
+
+[pubmed 18834903](../cycles/flank-profiles/alignment/followup/search-1.json) · [Does alignment retain an advantage on independent acquisitions after controlling for spatially correlated background? Preregister four reviews per field and compare aligned, nonwrapping displaced and original final rankings on identical valid support. Match background texture and stain intensity, include artifact-rich negative controls, and obtain blinded native-edge annotations separately from recognition drawings. Require replication across regions and report paired gains and losses. Reserve anatomical continuity claims for independent serial-section verification.](agenda.md#after-visible-flank-profiles) · [Also reviewed in morphology](#morphology-18834903)
+
+<a id="representation-19757914"></a>
+
+### Fulvio, Jacqueline M et al. · 2009-04-03 · electronic publication
+
+[An experimental criterion for consistency in interpolation of partly occluded contours.](https://pubmed.ncbi.nlm.nih.gov/19757914/)
+
+Screened for the unequal follow-up. Interpolation consistency covaries with geometric compatibility, offering an alternative explanation for apparent directional success.
+
+**Transfer limit** · The 255 original and 320 overlap unequal contests are dependent observations. Distinct endpoint totals cannot establish independent pair counts. Shared endpoints, nearby drawing fragments, overlapping pixels and repeated grids can link otherwise different contests. Two single-field regions cannot demonstrate within-region replication. Human perception, natural images and light microscopy provide design rationale only. No outside effect size transfers. Incomplete drawings support conditional agreement testing only. Unmarked routes are not verified negatives.
+
+[pubmed 19757914](../cycles/route-denominators/denominators/followup/search-2.json) · [Does native orientation improve blinded route preference over both intensity contrast and stratified shuffled orientations on identical supported contests? In a separately approved evaluation, exclude each held region from all training and geometry-producing heads, match pixel budgets, weight endpoint pairs equally and report field-level effects on both grids. Require independent anatomical validation before biological interpretation.](agenda.md#after-curved-route-denominators)
 
 <a id="representation-22003676"></a>
 
@@ -120,7 +156,7 @@ Screened for the directional follow-up. Anisotropic structural voting explicitly
 
 **Transfer limit** · The abstracts establish no isolated directional advantage in lung TEM. Closed organelles, neuronal tissue and 3D tomograms differ in geometry, imaging and evaluation. No external effect size transfers. Nine reused incomplete drawings across five regions support an exploratory marked-pixel comparison only. Unmarked pixels cannot establish false bridges or anatomical absence.
 
-[pubmed 24625523](../cycles/late-correction/interruptions/followup/search-2.json) · [Can curvature-adaptive paths recover marked internal gaps beyond contrast alone without increasing false bridges? Compare curvature-constrained paths with equal-budget contrast-only paths, straight directional chords and frozen late averaging on independent acquisitions. Freeze calibration and proposal budgets before evaluation. Measure proposal coverage, longest omission, matched held recall and independently adjudicated false bridges on both grids. Assess native transverse intensity profiles separately from blinded anatomical tracing, retaining abstentions and terminal and whole-chain misses.](agenda.md#after-five-directional-gaps)
+[pubmed 24625523](../cycles/late-correction/interruptions/followup/search-2.json) · [Does alignment retain an advantage on independent acquisitions after controlling for spatially correlated background? Preregister four reviews per field and compare aligned, nonwrapping displaced and original final rankings on identical valid support. Match background texture and stain intensity, include artifact-rich negative controls, and obtain blinded native-edge annotations separately from recognition drawings. Require replication across regions and report paired gains and losses. Reserve anatomical continuity claims for independent serial-section verification.](agenda.md#after-visible-flank-profiles) · [Can curvature-adaptive paths recover marked internal gaps beyond contrast alone without increasing false bridges? Compare curvature-constrained paths with equal-budget contrast-only paths, straight directional chords and frozen late averaging on independent acquisitions. Freeze calibration and proposal budgets before evaluation. Measure proposal coverage, longest omission, matched held recall and independently adjudicated false bridges on both grids. Assess native transverse intensity profiles separately from blinded anatomical tracing, retaining abstentions and terminal and whole-chain misses.](agenda.md#after-five-directional-gaps)
 
 <a id="representation-25863868"></a>
 
@@ -170,6 +206,18 @@ Screened for the curved follow-up. Common edge detector comparison separates gro
 
 [pubmed 27168599](../cycles/route-opportunity/opportunity/followup/search-1.json) · [Does orientation improve held-out route preference beyond transverse contrast? After separate approval, freeze the matched library and compare contrast alone, contrast plus native orientation and contrast plus shuffled orientation under identical training, regional holdouts, budgets and abstention rules. Measure paired differences in P on common informative contests, retain ties and exclusions, and evaluate image error and longest omission at matched recall. Require independent native-image edge assessment and blinded anatomical adjudication of proposed connections. Leave unavailable common comparisons unresolved.](agenda.md#after-curved-route-opportunity)
 
+<a id="representation-27870613"></a>
+
+### Zhao, Rongchang et al. · 2016-11-21 · electronic publication
+
+[Orientation Histogram-Based Center-Surround Interaction: An Integration Approach for Contour Detection.](https://pubmed.ncbi.nlm.nih.gov/27870613/)
+
+Screened for the unequal follow-up. Orientation context offers a plausible mechanism for suppressing competing texture edges.
+
+**Transfer limit** · The 255 original and 320 overlap unequal contests are dependent observations. Distinct endpoint totals cannot establish independent pair counts. Shared endpoints, nearby drawing fragments, overlapping pixels and repeated grids can link otherwise different contests. Two single-field regions cannot demonstrate within-region replication. Human perception, natural images and light microscopy provide design rationale only. No outside effect size transfers. Incomplete drawings support conditional agreement testing only. Unmarked routes are not verified negatives.
+
+[pubmed 27870613](../cycles/route-denominators/denominators/followup/search-1.json) · [Does native orientation improve blinded route preference over both intensity contrast and stratified shuffled orientations on identical supported contests? In a separately approved evaluation, exclude each held region from all training and geometry-producing heads, match pixel budgets, weight endpoint pairs equally and report field-level effects on both grids. Require independent anatomical validation before biological interpretation.](agenda.md#after-curved-route-denominators)
+
 <a id="representation-1612-08036v2"></a>
 
 ### Agata Mosinska et al. · 2016-12-23 · preprint posted
@@ -181,6 +229,18 @@ Screened for the split follow-up. Demonstrates that local classification mistake
 **Transfer limit** · The abstracts establish neither contrast-dependent depth selection nor transfer of fluorescence filament geometry to lung TEM. Clean images cannot establish noise robustness. Incomplete drawings make unmarked continuations ambiguous (2611.06624v1). The nine reused drawings support an exploratory paired test of marked extent only. They cannot establish true connectivity, false-bridge rates across unmarked tissue, or independent efficacy.
 
 [arxiv 1612.08036v2](../cycles/shared-readouts/representation/followup/search-2.json) · [Can local contrast guide depth selection where fixed mixing misses faint continuations? Test a single contrast-dependent gate between frozen depth predictions, calibrated exclusively on training drawings. Compare against constant late averaging on both grids using the existing drawings and signed masks. Require lower regional omission without sacrificing Dice or matched recall, especially in T28. Close this hypothesis if constant averaging matches or exceeds it.](agenda.md#after-five-split-depth)
+
+<a id="representation-28144224"></a>
+
+### Khuu, Sieu K et al. · 2017-01-17 · electronic publication
+
+[The Effect of Local Orientation Change on the Detection of Contours Defined by Constant Curvature: Psychophysics and Image Statistics.](https://pubmed.ncbi.nlm.nih.gov/28144224/)
+
+Screened for the unequal follow-up. Reported orientation benefits reverse with contour shape and depend on separation. The abstract is truncated.
+
+**Transfer limit** · The 255 original and 320 overlap unequal contests are dependent observations. Distinct endpoint totals cannot establish independent pair counts. Shared endpoints, nearby drawing fragments, overlapping pixels and repeated grids can link otherwise different contests. Two single-field regions cannot demonstrate within-region replication. Human perception, natural images and light microscopy provide design rationale only. No outside effect size transfers. Incomplete drawings support conditional agreement testing only. Unmarked routes are not verified negatives.
+
+[pubmed 28144224](../cycles/route-denominators/denominators/followup/search-1.json) · [Does native orientation improve blinded route preference over both intensity contrast and stratified shuffled orientations on identical supported contests? In a separately approved evaluation, exclude each held region from all training and geometry-producing heads, match pixel budgets, weight endpoint pairs equally and report field-level effects on both grids. Require independent anatomical validation before biological interpretation.](agenda.md#after-curved-route-denominators)
 
 <a id="representation-1703-08493v2"></a>
 
@@ -242,6 +302,30 @@ Screened for the split follow-up. Orientation-specific filament detection and te
 
 [pubmed 33859868](../cycles/shared-readouts/representation/followup/search-1.json) · [Can local contrast guide depth selection where fixed mixing misses faint continuations? Test a single contrast-dependent gate between frozen depth predictions, calibrated exclusively on training drawings. Compare against constant late averaging on both grids using the existing drawings and signed masks. Require lower regional omission without sacrificing Dice or matched recall, especially in T28. Close this hypothesis if constant averaging matches or exceeds it.](agenda.md#after-five-split-depth)
 
+<a id="representation-30629496"></a>
+
+### Ofir, Nati et al. · 2019-01-10 · electronic publication
+
+[On Detection of Faint Edges in Noisy Images.](https://pubmed.ncbi.nlm.nih.gov/30629496/)
+
+Screened for the unequal follow-up. Curve length and search complexity affect faint-edge detection, motivating fixed candidate sets and multiplicity controls.
+
+**Transfer limit** · The 255 original and 320 overlap unequal contests are dependent observations. Distinct endpoint totals cannot establish independent pair counts. Shared endpoints, nearby drawing fragments, overlapping pixels and repeated grids can link otherwise different contests. Two single-field regions cannot demonstrate within-region replication. Human perception, natural images and light microscopy provide design rationale only. No outside effect size transfers. Incomplete drawings support conditional agreement testing only. Unmarked routes are not verified negatives.
+
+[pubmed 30629496](../cycles/route-denominators/denominators/followup/search-1.json) · [Does native orientation improve blinded route preference over both intensity contrast and stratified shuffled orientations on identical supported contests? In a separately approved evaluation, exclude each held region from all training and geometry-producing heads, match pixel budgets, weight endpoint pairs equally and report field-level effects on both grids. Require independent anatomical validation before biological interpretation.](agenda.md#after-curved-route-denominators)
+
+<a id="representation-1901-08001v1"></a>
+
+### Jonathan Schwartz et al. · 2019-01-23 · preprint posted
+
+[Removing Stripes, Scratches, and Curtaining with Non-Recoverable Compressed Sensing](https://arxiv.org/abs/1901.08001v1)
+
+Screened for the aligned follow-up. Directional micrograph artifacts provide a concrete competing explanation for coherent flank orientations.
+
+**Transfer limit** · These abstract-level reports establish methodological plausibility only. Neural TEM, tomograms and directional artifact restoration do not establish lung performance or transferable effect sizes. Previously exposed drawings permit retrospective recognition testing only. Missing marks cannot establish biological absence, and clean images cannot independently identify acquisition artifacts or anatomical continuity.
+
+[arxiv 1901.08001v1](../cycles/flank-profiles/alignment/followup/search-2.json) · [Does alignment retain an advantage on independent acquisitions after controlling for spatially correlated background? Preregister four reviews per field and compare aligned, nonwrapping displaced and original final rankings on identical valid support. Match background texture and stain intensity, include artifact-rich negative controls, and obtain blinded native-edge annotations separately from recognition drawings. Require replication across regions and report paired gains and losses. Reserve anatomical continuity claims for independent serial-section verification.](agenda.md#after-visible-flank-profiles)
+
 <a id="representation-30876910"></a>
 
 ### Anderson, Barton L et al. · 2019-03-25 · electronic publication
@@ -302,6 +386,18 @@ Screened for the overlap-middle follow-up. Image-dependent performance and incon
 
 [biorxiv 10.1101/2020.07.15.203836v1](../cycles/model-investigations/continuations/five-encoder-depth/search-1.json)
 
+<a id="representation-38978709"></a>
+
+### Ma, Tianyu et al. · 2021-01 · journal issue
+
+[Ensembling Low Precision Models for Binary Biomedical Image Segmentation.](https://pubmed.ncbi.nlm.nih.gov/38978709/)
+
+Screened for the mean follow-up. Provides a testable rationale for ensemble gains through spatially different errors and shared detections.
+
+**Transfer limit** · Channel asymmetry can persist without segmentation gains (2505.14105v3). Neither slice-channel attribution nor separately trained CT/MRI ensembles establishes spatial complementarity in frozen lung TEM views. Distance implementation matters (2509.05670v1), but surface-distance findings do not validate chain omissions. No external effect size transfers. Reused clean images and incomplete drawings support an exploratory ranking test only. Unmarked pixels cannot establish false positives, anatomical accuracy or boundary localization.
+
+[pubmed 38978709](../cycles/axis-exchange/orientation/followup/search-2.json) · [Does orientation averaging improve spatial ranking at matched prediction area? On independent tissue, freeze both heads and compare the mean with each individual view at identical per-field selected pixel counts across a prespecified range. Require reproducible regional gains in marked-pixel recall and shorter chain omissions against both controls. Disappearance of gains would favor operating-point recalibration.](agenda.md#after-five-axis-exchange)
+
 <a id="representation-2101-02877v1"></a>
 
 ### Zhimin Yuan et al. · 2021-01-08 · preprint posted
@@ -361,6 +457,18 @@ Screened for the overlap-middle follow-up. Topology attention highlights structu
 **Transfer limit** · Matching training recall tests whether the advantage survives a common training operating point. It cannot fully separate calibration from ranking because validation recall may drift and one operating point cannot establish ranking dominance. Equal-area R, F and P remain invariant under threshold changes alone. These five regions provide no independent validation.
 
 [arxiv 2202.03430v1](../cycles/model-investigations/continuations/five-encoder-depth/search-2.json)
+
+<a id="representation-2209-09563v1"></a>
+
+### Thomas Buddenkotte et al. · 2022-09-20 · preprint posted
+
+[Calibrating Ensembles for Scalable Uncertainty Quantification in Deep Learning-based Medical Segmentation](https://arxiv.org/abs/2209.09563v1)
+
+Screened for the mean follow-up. Reported calibration-dependent sensitivity and precision changes motivate separating spatial ranking from operating-point effects.
+
+**Transfer limit** · Channel asymmetry can persist without segmentation gains (2505.14105v3). Neither slice-channel attribution nor separately trained CT/MRI ensembles establishes spatial complementarity in frozen lung TEM views. Distance implementation matters (2509.05670v1), but surface-distance findings do not validate chain omissions. No external effect size transfers. Reused clean images and incomplete drawings support an exploratory ranking test only. Unmarked pixels cannot establish false positives, anatomical accuracy or boundary localization.
+
+[arxiv 2209.09563v1](../cycles/axis-exchange/orientation/followup/search-2.json) · [Does orientation averaging improve spatial ranking at matched prediction area? On independent tissue, freeze both heads and compare the mean with each individual view at identical per-field selected pixel counts across a prespecified range. Require reproducible regional gains in marked-pixel recall and shorter chain omissions against both controls. Disappearance of gains would favor operating-point recalibration.](agenda.md#after-five-axis-exchange)
 
 <a id="representation-36747649"></a>
 
@@ -469,6 +577,30 @@ Screened for the late follow-up. Normalization-induced tiling artifacts identify
 **Transfer limit** · The abstracts report different tasks, tissues, masking conditions and endpoints. None supplies a transferable effect size. Nine reused drawn fields permit exploratory paired testing only, with a 25-hit ceiling. Incomplete drawings cannot establish anatomical absence, precise edge correspondence or continuity. The 64 undrawn opportunities have no recognition outcomes.
 
 [arxiv 2503.19545v1](../cycles/context-ranking/selection/followup/search-2.json) · [Does spatial alignment between flanks improve hidden-mark recognition beyond visible mark density? On independently drawn acquisition groups, compare aligned bilateral ranking with a within-field permutation of opposite flanks matched for visible coverage and strength. Freeze candidates, censoring and review budget. Measure paired recognition gains and separately assess native edge localization against blinded edge annotations.](agenda.md#after-censored-tem-ranking) · [Also reviewed in context](#context-2503-19545v1)
+
+<a id="representation-2505-14105v3"></a>
+
+### Zs'ofia Moln'ar et al. · 2025-05-20 · preprint posted
+
+[Mitigating Pretraining-Induced Attention Asymmetry in 2D+ Electron Microscopy Image Segmentation](https://arxiv.org/abs/2505.14105v3)
+
+Screened for the mean follow-up. Reports persistent EM input asymmetry despite unchanged segmentation performance. Useful mechanistic caution, although channel exchange differs from spatial transpose and the abstract is truncated.
+
+**Transfer limit** · Channel asymmetry can persist without segmentation gains (2505.14105v3). Neither slice-channel attribution nor separately trained CT/MRI ensembles establishes spatial complementarity in frozen lung TEM views. Distance implementation matters (2509.05670v1), but surface-distance findings do not validate chain omissions. No external effect size transfers. Reused clean images and incomplete drawings support an exploratory ranking test only. Unmarked pixels cannot establish false positives, anatomical accuracy or boundary localization.
+
+[arxiv 2505.14105v3](../cycles/axis-exchange/orientation/followup/search-1.json) · [Does orientation averaging improve spatial ranking at matched prediction area? On independent tissue, freeze both heads and compare the mean with each individual view at identical per-field selected pixel counts across a prespecified range. Require reproducible regional gains in marked-pixel recall and shorter chain omissions against both controls. Disappearance of gains would favor operating-point recalibration.](agenda.md#after-five-axis-exchange)
+
+<a id="representation-2509-05670v1"></a>
+
+### Gasper Podobnik et al. · 2025-09-06 · preprint posted
+
+[MeshMetrics: A Precise Implementation of Distance-Based Image Segmentation Metrics](https://arxiv.org/abs/2509.05670v1)
+
+Screened for the mean follow-up. Documents discretization sensitivity of distance measurements, motivating fixed geometry and omission implementation.
+
+**Transfer limit** · Channel asymmetry can persist without segmentation gains (2505.14105v3). Neither slice-channel attribution nor separately trained CT/MRI ensembles establishes spatial complementarity in frozen lung TEM views. Distance implementation matters (2509.05670v1), but surface-distance findings do not validate chain omissions. No external effect size transfers. Reused clean images and incomplete drawings support an exploratory ranking test only. Unmarked pixels cannot establish false positives, anatomical accuracy or boundary localization.
+
+[arxiv 2509.05670v1](../cycles/axis-exchange/orientation/followup/search-2.json) · [Does orientation averaging improve spatial ranking at matched prediction area? On independent tissue, freeze both heads and compare the mean with each individual view at identical per-field selected pixel counts across a prespecified range. Require reproducible regional gains in marked-pixel recall and shorter chain omissions against both controls. Disappearance of gains would favor operating-point recalibration.](agenda.md#after-five-axis-exchange)
 
 <a id="representation-2509-20280v2"></a>
 
@@ -1644,7 +1776,7 @@ Screened for the sloping follow-up. Describes contour completion, cross-section 
 
 **Transfer limit** · The strongest local counterevidence is that better intensity prediction coincided with worse transition support, and the reverse also occurred. Only 18 of 52 windows supported the previous common comparison. Continuity may genuinely recover obscured structure. Beam orientation changes fine-structure visibility, and serial sectioning can lose material (13242595), so even serial continuity is an imperfect anatomical reference. Neural reconstruction results supply neither lung-specific accuracy nor transferable effect sizes. Existing drawings cannot establish neighbour identity or label undrawn tissue as negative.
 
-[pubmed 18834903](../cycles/flank-boundaries/boundaries/followup/search-2.json) · [Does slope-based selection preferentially recover the intended structure when adjacent dark tissue competes for the same boundaries? Prospectively sample independent fields with blinded anatomical tracing from serial sections. Freeze recognition, flank distances, search bounds and readout. Compare all four estimators on reserved profiles and independently assess whether predicted pairs bracket the traced structure or a neighbour. Prespecify field coverage, retain abstentions and require common comparisons in every field. A selective gain in target localization under background asymmetry would support the mechanism. Gains confined to neighbouring structures would favor the alternative.](agenda.md#after-native-flank-boundaries)
+[pubmed 18834903](../cycles/flank-boundaries/boundaries/followup/search-2.json) · [Does slope-based selection preferentially recover the intended structure when adjacent dark tissue competes for the same boundaries? Prospectively sample independent fields with blinded anatomical tracing from serial sections. Freeze recognition, flank distances, search bounds and readout. Compare all four estimators on reserved profiles and independently assess whether predicted pairs bracket the traced structure or a neighbour. Prespecify field coverage, retain abstentions and require common comparisons in every field. A selective gain in target localization under background asymmetry would support the mechanism. Gains confined to neighbouring structures would favor the alternative.](agenda.md#after-native-flank-boundaries) · [Also reviewed in representation](#representation-18834903)
 
 <a id="morphology-19225841"></a>
 

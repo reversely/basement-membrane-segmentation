@@ -367,6 +367,48 @@ Admit the training-only cost comparison on T24, the largest training fold after 
 
 The sole learned spatial candidate will exceed every control in equal-region overlap Dice. Against the frozen mean it will improve at least three regions and every one-region deletion, improve original and matched-training-recall overlap Dice, shorten overlap mean longest omission and preserve aggregate overlap precision and recall.
 
+### Does a transposed view add recognition beyond either orientation alone?
+
+2026-12-17 · 22:13 UTC · Measured result · [Full entry](../cycles/journal.md#five-axis-exchange-result)
+
+Original vs transpose · 52.2040% Dice (+1.299 pp, +2.551% relative) · Shared cutoff +2.423 pp · Longest miss +46.07 nm.
+
+### Does a transposed view add recognition beyond either orientation alone?
+
+2026-12-17 · 22:14 UTC · Interpretation · [Full entry](../cycles/journal.md#five-axis-exchange-interpretation)
+
+Reject the signed forecast. The orientation mean improved overlap Dice by 0.002745 against acquired and 0.015680 against transpose. Corresponding precision changes were −0.009689 and +0.057023, recall changes +0.017907 and −0.016918, and omission changes −30.126 and +39.008 nm. On the original grid, Dice improved by 0.015098 and 0.012986, precision changed by −0.012840 and +0.053166, recall by +0.041771 and −0.014238, and omission by −64.511 and +46.069 nm, respectively. Five of eight signed conditions passed.
+
+### Test a second orientation on the same pixels · propose
+
+2026-12-17 · 22:15 UTC · Literature review · [Full entry](../cycles/journal.md#five-axis-exchange-followup)
+
+Test whether averaging promotes drawn structures in the spatial ranking at equal prediction area. The strongest counterevidence is the common-cutoff overlap Dice loss of 0.009096 against acquired, accompanied by reversal of both precision and recall changes. Only two of five regions improved independently calibrated Dice, and removing the strongest region reversed the mean gain. Complementarity remains unestablished. Ensemble error diversity (38978709) supplies a possible mechanism, while calibration effects (2209.09563v1) supply a competing explanation.
+
+### Does the complete two-head training comparison fit its allowance?
+
+2026-12-17 · 22:23 UTC · Measured result · [Full entry](../cycles/journal.md#spatial-head-cost-result)
+
+The forecast fits the reservation. The remaining eight fits require a new decision.
+
+### Do adjacent responses at two depths recover drawn membrane beyond pointwise mixing?
+
+2026-12-17 · 22:27 UTC · Evidence review · [Full entry](../cycles/journal.md#five-spatial-head-screening)
+
+Original · Mean vs block 6 · Dice +2.578 pp · Longest omissions +165.05 nm.
+
+### Assess Do adjacent responses at two depths recover drawn membrane beyond pointwise mixing?
+
+2026-12-17 · 22:27 UTC · Investigator · [Full entry](../cycles/journal.md#five-spatial-head-assignment)
+
+The controlled experiment asks a distinct question about the incremental information in neighboring frozen responses. The mean beat both constituents in all five regions, with overlap Dice of 52.304% versus 51.77% for the trainable split. Against block 6, Dice improved by 2.578 and 3.497 percentage points on original and overlap grids, while mean longest omission worsened by 165.052 and 71.335 nm. T01 and T28 lost recall twice. Directional correction shortened no regional omission on either grid. These failures motivate an ungated spatial test. The equal-capacity pointwise head, frozen mean, uniform stencil, both Gaussians and archived W+E provide adequate competing controls. The completed T24 pilot supports the forecast including the 1.5 margin. All four resource ceilings pass. Admit eight additional fits with identical pilot reuse.
+
+### Spatial readout on frozen native logits
+
+2026-12-17 · 22:27 UTC · Registration · [Full entry](../cycles/journal.md#five-spatial-head-registration)
+
+The sole learned spatial primary will exceed every control in equal-region overlap Dice, beat the frozen mean in at least three regions and after every single-region deletion, improve original and matched-recall overlap Dice, and shorten overlap mean longest omission without reducing aggregate overlap precision or recall.
+
 ## Related questions
 
 - [Can centerline supervision improve the joint classifier?](centerline-joint-t28-0.md)
@@ -379,3 +421,4 @@ The sole learned spatial candidate will exceed every control in equal-region ove
 - [Can annotated local references recover the correct course?](five-local-references.md)
 - [Do opposing tips recover more marked membrane than intensity alone?](five-directional-gaps.md)
 - [Does the complete two-head training comparison fit its allowance?](spatial-head-cost.md)
+- [Do adjacent responses at two depths recover drawn membrane beyond pointwise mixing?](five-spatial-head.md)

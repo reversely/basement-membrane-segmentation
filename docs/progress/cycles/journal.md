@@ -3552,3 +3552,313 @@ Every region on each grid contains at least one valid accepted contest with uneq
 Keep the original paths. Separate zero contact, equal positive counts and invalid contests.
 
 One authenticated region-grid cell with zero unequal contests defeats the prediction. Report every missing cell without substitution. Missing, duplicate or unverifiable records stop measurement and leave feasibility unresolved.
+
+<a id="five-axis-exchange-result"></a>
+
+## 2026-12-17 · 22:13 UTC | Does a transposed view add recognition beyond either orientation alone?
+
+Measured result · [five-axis-exchange](../threads/five-axis-exchange.md) · [five-split-depth](../threads/five-split-depth.md) · [Source](../experiments/five-axis-exchange/results.json)
+
+Original vs transpose · 52.2040% Dice (+1.299 pp, +2.551% relative) · Shared cutoff +2.423 pp · Longest miss +46.07 nm.
+
+Original vs acquired · 52.2040% Dice (+1.510 pp, +2.978% relative) · Shared cutoff -0.367 pp · Longest miss -64.51 nm. Precision fell.
+
+Overlap vs transpose · 52.5783% Dice (+1.568 pp, +3.074% relative) · Shared cutoff +2.323 pp · Longest miss +39.01 nm.
+
+Overlap vs acquired · 52.5783% Dice (+0.274 pp, +0.525% relative) · Shared cutoff -0.910 pp · Longest miss -30.13 nm. Precision fell.
+
+Failed · majority, every_exclusion, common_cutoff.
+
+Original · Recall against block 6 · T01 -1.750 pp · T28 -1.134 pp.
+
+Overlap · Recall against block 6 · T01 -2.029 pp · T28 -0.838 pp.
+
+This measures sensitivity to one axis exchange on the existing drawings.
+
+60.8 minutes across 41 attempts. No new fits.
+
+<a id="five-axis-exchange-interpretation"></a>
+
+## 2026-12-17 · 22:14 UTC | Does a transposed view add recognition beyond either orientation alone?
+
+Interpretation · [five-axis-exchange](../threads/five-axis-exchange.md) · [five-split-depth](../threads/five-split-depth.md) · [Source](../cycles/axis-exchange/orientation/interpretation.json)
+
+Reject the signed forecast. The orientation mean improved overlap Dice by 0.002745 against acquired and 0.015680 against transpose. Corresponding precision changes were −0.009689 and +0.057023, recall changes +0.017907 and −0.016918, and omission changes −30.126 and +39.008 nm. On the original grid, Dice improved by 0.015098 and 0.012986, precision changed by −0.012840 and +0.053166, recall by +0.041771 and −0.014238, and omission by −64.511 and +46.069 nm, respectively. Five of eight signed conditions passed.
+
+Only two of five regions gained overlap Dice against acquired. Excluding the strongest favorable region reversed the mean gain to −0.000540. At the common acquired cutoff, overlap Dice fell by 0.009096 against acquired despite improving by 0.023227 against transpose. Original-grid common-cutoff Dice likewise changed by −0.003673 and +0.024229. One region gained 0.059414 recall while losing 0.060133 precision and 0.002792 Dice on overlap. Another incurred 86.283 nm longer omission. Both previously affected regions retained recall deficits against the middle-depth control on both grids, respectively −0.017497 and −0.011340 on the original grid and −0.020294 and −0.008376 on overlap.
+
+Axis exchange could expose complementary orientation-sensitive features in a frozen encoder. Against acquired, the overlap mean recovered 45,590 marked pixels and lost 31,837. The strongest alternative is a calibration-dependent shift in the precision–recall operating point. At the common cutoff, precision rose by 0.017344 and recall fell by 0.025609 against acquired, reversing both independently calibrated effects. The evidence does not establish distributed complementary recognition.
+
+The comparison measures recognition of existing drawings on reused tissue. Native image filters remained unchanged. No independent native edge measurement establishes improved boundary localization, and drawing agreement cannot establish anatomy or biological uncertainty. The archival anchor lacks a reported matched candidate-minus-archive comparison, leaving that contrast unresolved.
+
+Does orientation averaging improve spatial ranking at matched prediction area? On independent tissue, freeze both heads and compare the mean with each individual view at identical per-field selected pixel counts across a prespecified range. Require reproducible regional gains in marked-pixel recall and shorter chain omissions against both controls. Disappearance of gains would favor operating-point recalibration.
+
+<a id="five-axis-exchange-followup"></a>
+
+## 2026-12-17 · 22:15 UTC | Test a second orientation on the same pixels · propose
+
+Literature review · [five-axis-exchange](../threads/five-axis-exchange.md) · [five-split-depth](../threads/five-split-depth.md) · [Source](../cycles/axis-exchange/orientation/followup/review.json)
+
+Test whether averaging promotes drawn structures in the spatial ranking at equal prediction area. The strongest counterevidence is the common-cutoff overlap Dice loss of 0.009096 against acquired, accompanied by reversal of both precision and recall changes. Only two of five regions improved independently calibrated Dice, and removing the strongest region reversed the mean gain. Complementarity remains unestablished. Ensemble error diversity (38978709) supplies a possible mechanism, while calibration effects (2209.09563v1) supply a competing explanation.
+
+Channel asymmetry can persist without segmentation gains (2505.14105v3). Neither slice-channel attribution nor separately trained CT/MRI ensembles establishes spatial complementarity in frozen lung TEM views. Distance implementation matters (2509.05670v1), but surface-distance findings do not validate chain omissions. No external effect size transfers. Reused clean images and incomplete drawings support an exploratory ranking test only. Unmarked pixels cannot establish false positives, anatomical accuracy or boundary localization.
+
+Replace threshold comparisons with within-field top-k selection from acquired scores, inverse-mapped transpose scores and their previously defined mean. Set k to the rounded acquired prediction count at the locked archival cutoff multiplied by 0.8, 1.0 and 1.2, capped at valid field size. Use identical counts for all three maps at each budget. Record gained and lost marked pixels and longest contiguous missed drawn-chain length in nm.
+
+Freeze both heads, preprocessing, score aggregation and native filters. Use common valid support, identical coordinate-based tie breaking and fixed physical chain geometry. Evaluate overlap and original grids separately. Verify that strictly increasing score transformations preserve selections. Aggregate fields within regions before comparisons.
+
+At every budget, the mean increases marked-pixel recall and shortens the longest missed chain against each single view in at least four of five regions, with favorable equal-region mean differences surviving deletion of any one region.
+
+Reject if either grid at any budget has fewer than four regions jointly showing strictly higher recall and strictly shorter omissions against both controls, or if any leave-one-region-out mean recall difference is nonpositive or omission difference is nonnegative against either control. Ties fail. Failure weakens the distributed ranking hypothesis without proving calibration alone.
+
+Require aligned continuous scores or reproducible frozen inference, the locked acquired cutoff, field and region identities, valid masks, physical spacing and ordered drawing chains. Verify nondegenerate budgets and evaluable marked chains before scoring. Defer if these are unavailable. Independent tissue with a locked protocol is required for confirmation. Complete or independently adjudicated annotations are required for anatomical precision claims.
+
+<a id="five-axis-exchange-inputs"></a>
+
+## 2026-12-17 · 22:15 UTC | Eligible for a feasibility check · Does a transposed view add recognition beyond either orientation alone?
+
+Source decision · [five-axis-exchange](../threads/five-axis-exchange.md) · [Source](../cycles/axis-exchange/orientation/followup/inputs.json)
+
+The exploratory measurement requires aligned scores derived from supplied observations and acquired drawing chains with physical calibration. Ranking, budget scaling and monotonic score transformations introduce no fabricated examples. Independent tissue and additional adjudication are reserved for later confirmation and anatomical precision claims, so neither is an external dependency of this experiment.
+
+Use only supplied acquisitions, their annotations and verifiable products derived from those observations. Never create artificial training or test material, introduce competing anatomy, simulate an acquisition, supply missing labels or substitute another dataset. Ranking a score map, assigning weights, withholding observed data and shuffling an existing control are allowed. A virtual section must trace to acquired contours. Additional evidence needed only for a later biological claim is not a dependency of an exploratory measurement.
+
+<a id="visible-flank-alignment-stop"></a>
+
+## 2026-12-17 · 22:16 UTC | Test positional agreement between visible profiles
+
+Implementation stop · [visible-flank-alignment](../threads/visible-flank-alignment.md) · [censored-tem-ranking](../threads/censored-tem-ranking.md) · [Source](../cycles/flank-alignment/alignment/pre-reveal-stop.json)
+
+The exporter referenced an undefined profile pair. The corrected reader stores both visible vectors for their own window and requires a new admission.
+
+name 'pair' is not defined
+
+0.0469 CPU seconds. No predictions committed. No evaluation drawing opened.
+
+<a id="visible-flank-profiles-screening"></a>
+
+## 2026-12-17 · 22:20 UTC | Do matching positions across the visible flanks help find marked windows?
+
+Evidence review · [visible-flank-profiles](../threads/visible-flank-profiles.md) · [censored-tem-ranking](../threads/censored-tem-ranking.md) · [Source](../cycles/flank-profiles/alignment/screening.json)
+
+Final reached 21 of 36 against 20 for late averaging. The pool permits 25.
+
+Compare original positions with 24 to 118 displacements per field.
+
+Require higher pooled and equal-region yield. Preserve the separate original final order.
+
+All target counts were published in the preceding test. This is an exploratory comparison.
+
+<a id="visible-flank-profiles-assignment"></a>
+
+## 2026-12-17 · 22:20 UTC | Assess Do matching positions across the visible flanks help find marked windows?
+
+Investigator · [visible-flank-profiles](../threads/visible-flank-profiles.md) · [censored-tem-ranking](../threads/censored-tem-ranking.md) · [Source](../cycles/flank-profiles/alignment/assignment.json)
+
+The controlled question isolates spatial correspondence beyond flank strength. W, middle, final and late achieved 5, 19, 21 and 20 hits respectively in 36 reviews, with 521, 2564, 2790 and 2606 marked pixels. Late improved over W in all five regions, yet lost one net hit against final. Final still missed four attainable hits below the ceiling of 25. All 13 fields permit nonzero shifts. Frozen censored maps, exhaustive circular shifts and the original final ranking provide appropriate competing controls. The earlier export failure committed no predictions and supplies no scientific evidence. Retain its charged costs and require the prescribed receipt and order checks.
+
+At four reviews per field, same-column scoring will outperform the within-field mean across all nonzero shifts in both pooled recognition and equally weighted regional recognition, with different selections on at least one drawn field.
+
+Strong flanks around genuine oblique continuations may produce more hits after displacement. Conversely, shared spatial artifacts could favor alignment even while it loses useful windows against final. Report paired gains and losses, cutoff ties and leave-one-region-out sensitivity.
+
+Reject if either exact aligned-minus-shifted recognition difference is zero or negative, or if selections are identical across drawn fields. Failure to beat final limits practical value without changing the primary rejection criteria.
+
+The nine previously exposed drawings support only retrospective exploratory comparison. Keep the other four fields unscored. Aggregate predecessor counts cannot establish individual paired losses. Circular wraparound, incomplete markings and the one-pixel criterion limit interpretation. Independent acquisitions and separate native-edge annotations are needed for generalization and anatomical claims.
+
+<a id="visible-flank-profiles-registration"></a>
+
+## 2026-12-17 · 22:20 UTC | Test positional agreement between visible profiles
+
+Registration · [visible-flank-profiles](../threads/visible-flank-profiles.md) · [censored-tem-ranking](../threads/censored-tem-ranking.md) · [Source](../cycles/flank-profiles/alignment/registration.json)
+
+At four reviews per field, same-column scoring will outperform the within-field mean across all nonzero shifts in both pooled recognition and equally weighted regional recognition, with different selections on at least one drawn field.
+
+Use the same final projection, all nonzero shifts within each field and four reviews.
+
+Reject if either exact aligned-minus-shifted recognition difference is zero or negative, or if selections are identical across drawn fields. Failure to beat final limits practical value without changing the primary rejection criteria.
+
+<a id="spatial-head-cost-result"></a>
+
+## 2026-12-17 · 22:23 UTC | Does the complete two-head training comparison fit its allowance?
+
+Measured result · [spatial-head-cost](../threads/spatial-head-cost.md) · [five-split-depth](../threads/five-split-depth.md) · [five-directional-gaps](../threads/five-directional-gaps.md) · [depth-pair-cost](../threads/depth-pair-cost.md) · [Source](../experiments/spatial-head-cost/results.json)
+
+The forecast fits the reservation. The remaining eight fits require a new decision.
+
+Memory sums the controller and largest worker peaks. The forecast includes the timed fold, nine held predictions and both grids. There is no held efficacy estimate at this stage.
+
+CPU time (s) · 297.438 · 2,986.000 · 28,800.000
+
+Job time (s) · 327.942 · 3,244.000 · 10,800.000
+
+Storage (GB) · 0.538 · 6.784 · 10.000
+
+Peak memory (GB) · 1.907 · 2.861 · 6.000
+
+5.5 minutes across 23 attempts. 2 new residual fits.
+
+<a id="visible-flank-profiles-result"></a>
+
+## 2026-12-17 · 22:23 UTC | Do matching positions across the visible flanks help find marked windows?
+
+Measured result · [visible-flank-profiles](../threads/visible-flank-profiles.md) · [censored-tem-ranking](../threads/censored-tem-ranking.md) · [Source](../experiments/visible-flank-profiles/results.json)
+
+Aligned reached 21 of 36 slots. Across displacements the field-weighted expectation was 20.390 hits (+1.695 pp pooled).
+
+Equal-region yield 66.48% shifted → 67.50% aligned (+1.017 pp). Relative change +1.53%.
+
+Original final ranking reached 21 slots. Aligned minus final +0.000 pp across regions. 64 windows lack drawings.
+
+T01 · 3/12 aligned vs 2.390 shifted. Excluding T01, the regional change was +0.000 pp.
+
+T24 · 4/4 aligned vs 4.000 shifted. Excluding T24, the regional change was +1.271 pp.
+
+T28 · 3/4 aligned vs 3.000 shifted. Excluding T28, the regional change was +1.271 pp.
+
+T32 · 4/8 aligned vs 4.000 shifted. Excluding T32, the regional change was +1.271 pp.
+
+T40 · 7/8 aligned vs 7.000 shifted. Excluding T40, the regional change was +1.271 pp.
+
+0.0 minutes across 22 attempts. No new fits.
+
+<a id="curved-route-denominators-result"></a>
+
+## 2026-12-17 · 22:23 UTC | How many curved paths can be compared without seeing which side wins?
+
+Measured result · [curved-route-denominators](../threads/curved-route-denominators.md) · [curved-route-opportunity](../threads/curved-route-opportunity.md) · [route-provenance](../threads/route-provenance.md) · [Source](../experiments/curved-route-denominators/results.json)
+
+Original · 255 of 1,658 pairs (15.38%) reached unequal counts.
+
+Overlap · 320 of 1,603 pairs (19.96%) reached unequal counts.
+
+All ten region and grid combinations have a nonempty denominator. No ranking was tested.
+
+0.0 minutes across 1 attempts. No new fits.
+
+<a id="visible-flank-profiles-interpretation"></a>
+
+## 2026-12-17 · 22:24 UTC | Do matching positions across the visible flanks help find marked windows?
+
+Interpretation · [visible-flank-profiles](../threads/visible-flank-profiles.md) · [censored-tem-ranking](../threads/censored-tem-ranking.md) · [Source](../cycles/flank-profiles/alignment/interpretation.json)
+
+Support the registered prediction. At four reviews per field, aligned recognition was 0.58333 (21/36) versus 0.56638 under exhaustive nonzero shifts, Δ +0.01695. Equal-region recognition was 0.67500 versus 0.66483, Δ +0.01017. Both differences were strictly positive and selections changed. The original final ranking matched aligned recognition in every field, with pooled and regional Δ 0. Historical pooled recognition was 0.13889 for the initial representation, 0.52778 for the intermediate representation and 0.55556 for the late representation, giving respective differences of +0.44444, +0.05556 and +0.02778. These historical contrasts do not isolate alignment.
+
+The forecast passed, but the advantage was concentrated in one of nine fields, where recognition rose from 0.59746 to 0.75000, Δ +0.15254. Its region gained 0.05085. The other four regions gained zero. Omitting the responsive region eliminated the regional advantage, whereas omitting any other region left +0.01271. There were no cutoff ties. Alignment recovered none of the four additional attainable hits in aggregate relative to the original final ranking.
+
+Spatially corresponding responses across a concealed strip may identify continuations more effectively than marginal flank strength alone. Circular displacement preserves each flank's response distribution while disrupting correspondence. The strongest alternative is spatially correlated acquisition or staining artifacts that also produce coincident responses across the strip. Circular wraparound could further disadvantage displaced controls.
+
+The nine previously exposed drawings establish retrospective recognition under a one-marked-pixel criterion. They provide no independent native-edge validation or anatomical continuity evidence. The 64 undrawn windows remain unscored. Shared, gained and lost hit identities are unavailable, so equal counts cannot establish identical recognition or exclude compensating losses. Generalization and incremental practical efficacy remain unresolved.
+
+Does alignment retain an advantage on independent acquisitions after controlling for spatially correlated background? Preregister four reviews per field and compare aligned, nonwrapping displaced and original final rankings on identical valid support. Match background texture and stain intensity, include artifact-rich negative controls, and obtain blinded native-edge annotations separately from recognition drawings. Require replication across regions and report paired gains and losses. Reserve anatomical continuity claims for independent serial-section verification.
+
+<a id="visible-flank-profiles-followup"></a>
+
+## 2026-12-17 · 22:25 UTC | Test positional agreement between visible profiles · propose
+
+Literature review · [visible-flank-profiles](../threads/visible-flank-profiles.md) · [censored-tem-ranking](../threads/censored-tem-ranking.md) · [Source](../cycles/flank-profiles/alignment/followup/review.json)
+
+Test whether compatible local contour orientations across the concealed strip add recognition beyond the existing aligned ranking. Anisotropic completion (18834903), orientation correlation (17116405) and structural coherence (24625523) motivate this hypothesis. The strongest counterevidence is that the previous alignment advantage came entirely from one field and disappeared when its region was omitted. The original final ranking already matched aligned recognition in every field. Directional artifacts (1901.08001v1) could also satisfy an orientation test.
+
+These abstract-level reports establish methodological plausibility only. Neural TEM, tomograms and directional artifact restoration do not establish lung performance or transferable effect sizes. Previously exposed drawings permit retrospective recognition testing only. Missing marks cannot establish biological absence, and clean images cannot independently identify acquisition artifacts or anatomical continuity.
+
+Freeze the existing aligned candidate scores. Estimate unsigned local contour tangents from visible upper and lower image neighborhoods using a fixed structure tensor. At each existing corresponding position compute cos(2 times the tangent-angle difference), averaging over positions with the existing response weights. Rank candidates by the equal-weight mean of their within-field baseline and orientation-agreement percentile ranks. Freeze neighborhood scale, zero-confidence handling and tie-breaking before scoring. Never expose concealed pixels to feature extraction.
+
+Keep correspondence, image support, response weights and candidate sets fixed. Within each field permute whole lower-flank orientation descriptors among candidates matched on baseline score, flank strength and visible texture using preregistered strata. Compare against mean recognition over admissible permutations. Preserve the unmodified aligned ranking as an additional baseline. Record paired gained and lost hit identities and inspect gains for dominant image-axis orientation.
+
+At four reviews per field, orientation agreement improves both pooled and equal-region marked-pixel recognition over the frozen original final ranking and the orientation control. The equal-region improvement over each comparator remains positive after dropping any single region.
+
+Reject if selections remain unchanged, either pooled or equal-region recognition difference is zero or negative against any baseline or the permutation mean, or any leave-one-region-out equal-region difference against those comparators is zero or negative. Unattainable matched permutations make the test inconclusive.
+
+Existing clean images and nine drawings support this distinct retrospective test if registered masks, candidate coordinates, frozen scores, region assignments and sufficient matched permutations are recoverable. Verify these before execution. Leave all 64 undrawn windows unscored. Independent acquisitions, blinded native-edge labels and artifact-rich controls remain necessary for validation.
+
+<a id="visible-flank-profiles-inputs"></a>
+
+## 2026-12-17 · 22:25 UTC | Eligible for a feasibility check · Do matching positions across the visible flanks help find marked windows?
+
+Source decision · [visible-flank-profiles](../threads/visible-flank-profiles.md) · [Source](../cycles/flank-profiles/alignment/followup/inputs.json)
+
+The test requires recoverable results from the supplied observations and enough matched candidates for the permutation control. Shuffling existing orientation descriptors creates a derived control. The independent acquisitions, native-edge labels and artifact-rich controls are reserved for later validation and are not required for this retrospective measurement.
+
+Use only supplied acquisitions, their annotations and verifiable products derived from those observations. Never create artificial training or test material, introduce competing anatomy, simulate an acquisition, supply missing labels or substitute another dataset. Ranking a score map, assigning weights, withholding observed data and shuffling an existing control are allowed. A virtual section must trace to acquired contours. Additional evidence needed only for a later biological claim is not a dependency of an exploratory measurement.
+
+<a id="curved-route-denominators-interpretation"></a>
+
+## 2026-12-17 · 22:26 UTC | How many curved paths can be compared without seeing which side wins?
+
+Interpretation · [curved-route-denominators](../threads/curved-route-denominators.md) · [curved-route-opportunity](../threads/curved-route-opportunity.md) · [route-provenance](../threads/route-provenance.md) · [Source](../cycles/route-denominators/denominators/interpretation.json)
+
+The signed counts-only precondition passed in all ten region–grid cells. Across 1,658 original contests, 1,383 had zero contacts on both routes, 20 tied positively and 255 were unequal (0.1538). Across 1,603 overlap contests, the corresponding counts were 1,240, 43 and 320 (0.1996). Neither grid had invalid contests. The descriptive difference in unequal fractions was +0.0458. No comparison was missing.
+
+In released regional order, original versus overlap unequal counts were 87/315 versus 125/386, 74/394 versus 42/291, 21/87 versus 21/75, 11/395 versus 43/344 and 62/467 versus 89/507. Distinct endpoint counts were respectively 138/147, 132/132, 39/40, 161/121 and 163/148. Field coverage was 3/3 versus 3/3, 1/1 versus 1/1, 1/1 versus 1/1, 1/2 versus 2/2 and 2/2 versus 2/2.
+
+The regional forecast held. Its stronger field-level extension failed in one field with 0/196 unequal original contests and only 2/204 on overlap. Earlier straight directional correction shortened the longest omission by 0 nm against intensity everywhere. Both recovered the same two additional overlap sites against late averaging, with directional recall lower by 0.0000067. Both original residuals in one single-field region exceeded tolerance, and that region abstained twice.
+
+Spatially coherent native edge orientation could distinguish curved continuations where intensity alone is ambiguous. Unequal drawing contacts establish an opportunity to test recognition. They provide no evidence that native edges identify the better route or that drawings establish anatomical boundaries.
+
+Repeated bends between shared endpoints and concentrated drawing contacts could produce apparent support through geometry alone. Two regions contain only one field each. Common support across methods remains unverified. Route preference, image error and omission benefits remain unresolved. The signed decision permits consideration of separate blinded evaluation only.
+
+Does native orientation improve blinded route preference over both intensity contrast and stratified shuffled orientations on identical supported contests? In a separately approved evaluation, exclude each held region from all training and geometry-producing heads, match pixel budgets, weight endpoint pairs equally and report field-level effects on both grids. Require independent anatomical validation before biological interpretation.
+
+<a id="curved-route-denominators-followup"></a>
+
+## 2026-12-17 · 22:27 UTC | Check the denominator before training a path scorer · defer
+
+Literature review · [curved-route-denominators](../threads/curved-route-denominators.md) · [curved-route-opportunity](../threads/curved-route-opportunity.md) · [route-provenance](../threads/route-provenance.md) · [Source](../cycles/route-denominators/denominators/followup/review.json)
+
+The next hypothesis is that local orientation alignment improves agreement with observed drawing preferences across independent spatial groups after accounting for shared endpoints and annotation concentration. Orientation context provides a mechanism (27870613), while search complexity and interpolation geometry provide competing explanations (30629496, 18262216, 19757914). The strongest external counterevidence is the shape-dependent reversal of orientation benefits (28144224). Locally, straight directional correction produced no longest-omission gain over intensity, slightly lower recall and two abstentions in one region. One field supplied zero unequal original contests and only two on overlap. Regional opportunity therefore does not establish independent replication.
+
+The 255 original and 320 overlap unequal contests are dependent observations. Distinct endpoint totals cannot establish independent pair counts. Shared endpoints, nearby drawing fragments, overlapping pixels and repeated grids can link otherwise different contests. Two single-field regions cannot demonstrate within-region replication. Human perception, natural images and light microscopy provide design rationale only. No outside effect size transfers. Incomplete drawings support conditional agreement testing only. Unmarked routes are not verified negatives.
+
+Before scoring, construct a blinded dependency audit on each grid. Link contests sharing endpoints, overlapping route footprints or the same local drawing fragment using a frozen spatial rule. Report connected-component sizes, largest weight share and effective component count (sum of weights squared in the numerator divided by the sum of squared weights). Treat this as a concentration diagnostic. A distinct test would evaluate whether directional gains survive equal weighting of components and removal of the dominant component, beyond the earlier counts-only assessment.
+
+Freeze identical supported routes, pixel budgets and endpoint geometry across methods. Hold each region out of training and geometry generation. Shuffle orientation blocks within field and matched intensity, separation, turning-angle and curvature-shape strata while preserving local coherence. Blind scores to drawings. Score unequal contacts only, assign prediction ties half credit, average bends within endpoint pairs, pairs within components, then fields within regions and regions equally. Report abstentions and field effects separately.
+
+On both grids, native orientation will improve component-balanced preference accuracy over intensity and shuffled orientation, with both improvements remaining positive after deleting the largest component in each evaluable field.
+
+Reject the prediction if either grid has a region-balanced native-minus-intensity or native-minus-mean-shuffle accuracy difference of zero or less, either before or after dominant-component deletion. An undefined comparison is inconclusive.
+
+Obtain separate evaluation approval, verify common support and held-out provenance, establish endpoint and drawing-fragment identities, freeze component and shuffle rules, and verify exchangeable blocks and residual informative components after deletion. Establish specimen-level independence before population inference. Existing clean images and drawings permit the proposed audit, but the released counts cannot establish test feasibility. Independent anatomical validation remains necessary.
+
+<a id="five-spatial-head-screening"></a>
+
+## 2026-12-17 · 22:27 UTC | Do adjacent responses at two depths recover drawn membrane beyond pointwise mixing?
+
+Evidence review · [five-spatial-head](../threads/five-spatial-head.md) · [five-split-depth](../threads/five-split-depth.md) · [five-directional-gaps](../threads/five-directional-gaps.md) · [depth-pair-cost](../threads/depth-pair-cost.md) · [spatial-head-cost](../threads/spatial-head-cost.md) · [Source](../cycles/spatial-readout/neighborhood/screening.json)
+
+Original · Mean vs block 6 · Dice +2.578 pp · Longest omissions +165.05 nm.
+
+Overlap · Mean vs block 6 · Dice +3.497 pp · Longest omissions +71.34 nm.
+
+Recall fell on both grids in T01, T28.
+
+The straight correction shortened no regional mean omission on either grid.
+
+The largest training fold reproduced the original cutoffs. The full forecast includes 1.50 times measured costs.
+
+<a id="five-spatial-head-assignment"></a>
+
+## 2026-12-17 · 22:27 UTC | Assess Do adjacent responses at two depths recover drawn membrane beyond pointwise mixing?
+
+Investigator · [five-spatial-head](../threads/five-spatial-head.md) · [five-split-depth](../threads/five-split-depth.md) · [five-directional-gaps](../threads/five-directional-gaps.md) · [depth-pair-cost](../threads/depth-pair-cost.md) · [spatial-head-cost](../threads/spatial-head-cost.md) · [Source](../cycles/spatial-readout/neighborhood/assignment.json)
+
+The controlled experiment asks a distinct question about the incremental information in neighboring frozen responses. The mean beat both constituents in all five regions, with overlap Dice of 52.304% versus 51.77% for the trainable split. Against block 6, Dice improved by 2.578 and 3.497 percentage points on original and overlap grids, while mean longest omission worsened by 165.052 and 71.335 nm. T01 and T28 lost recall twice. Directional correction shortened no regional omission on either grid. These failures motivate an ungated spatial test. The equal-capacity pointwise head, frozen mean, uniform stencil, both Gaussians and archived W+E provide adequate competing controls. The completed T24 pilot supports the forecast including the 1.5 margin. All four resource ceilings pass. Admit eight additional fits with identical pilot reuse.
+
+The sole learned spatial primary will exceed every control in equal-region overlap Dice, beat the frozen mean in at least three regions and after every single-region deletion, improve original and matched-recall overlap Dice, and shorten overlap mean longest omission without reducing aggregate overlap precision or recall.
+
+T28 remains the strongest challenge. Against block 6, overlap Dice fell 0.176 percentage points, recall fell 2.156 points and omission increased 174.799 nm despite higher precision. Directional correction produced no proposal there. Spatial averaging could bridge genuine interruptions or add unmarked selections without recovering the drawn extent.
+
+Any failed primary criterion prevents advancement. A pointwise tie leaves recalibration or depth mixing sufficient. A fixed-filter tie leaves simple smoothing sufficient. Report T01 and T28 separately and retain every failed contrast without substituting another arm.
+
+The nine reused fields support controlled exploratory comparison only. Within-training projections may exaggerate confidence, and upstream features already contain context. Agreement with existing drawings cannot establish generalization, true anatomical boundaries or genuine gap completion. A pass warrants an independent training draw before combination.
+
+<a id="five-spatial-head-registration"></a>
+
+## 2026-12-17 · 22:27 UTC | Spatial readout on frozen native logits
+
+Registration · [five-spatial-head](../threads/five-spatial-head.md) · [five-split-depth](../threads/five-split-depth.md) · [five-directional-gaps](../threads/five-directional-gaps.md) · [depth-pair-cost](../threads/depth-pair-cost.md) · [spatial-head-cost](../threads/spatial-head-cost.md) · [Source](../cycles/spatial-readout/neighborhood/registration.json)
+
+The sole learned spatial primary will exceed every control in equal-region overlap Dice, beat the frozen mean in at least three regions and after every single-region deletion, improve original and matched-recall overlap Dice, and shorten overlap mean longest omission without reducing aggregate overlap precision or recall.
+
+Compare the frozen average, pointwise head, fixed stencil and both Gaussian scales.
+
+Any failed primary criterion prevents advancement. A pointwise tie leaves recalibration or depth mixing sufficient. A fixed-filter tie leaves simple smoothing sufficient. Report T01 and T28 separately and retain every failed contrast without substituting another arm.

@@ -102,8 +102,13 @@ def active_trials(*, include_studies=False):
     return trials
 
 
+_exported_edition = None
+
+
 def publish(cycle,*,retry_failed=False):
     """Only the controller writes generated pages. A failed export does not invalidate a fit."""
+    global _exported_edition
+    from .research_map import publication_version
     state = cycle.state
     allowed = ('decisions','successors',*SCOPES,'proposals','errors','trials','paired','localization',
                'readouts','recognition','evidence','sources','source_error','prerequisite','pairing')
@@ -114,11 +119,18 @@ def publish(cycle,*,retry_failed=False):
             not retry_failed and state.get('publication_error',{}).get('version')==version):
         return
     try:
-        subprocess.run([sys.executable,'-X','utf8',str(ROOT/'scripts'/'publish_research.py')],
-                       cwd=ROOT,timeout=90,check=True)
+        # Every child publishes the *same* complete journal. Share a successful
+        # export only while all its source files are unchanged. A release that
+        # arrives during rendering invalidates the cache for the next child.
+        edition = publication_version()
+        reuse = edition==_exported_edition and not retry_failed
+        if not reuse:
+            subprocess.run([sys.executable,'-X','utf8',str(ROOT/'scripts'/'publish_research.py')],
+                           cwd=ROOT,timeout=90,check=True)
+            _exported_edition = edition if publication_version()==edition else None
         state['published'] = version
         state.pop('publication_error',None)
-        cycle.log('journal published',releases=len(released))
+        cycle.log('journal current' if reuse else 'journal published',releases=len(released))
     except (OSError,subprocess.SubprocessError) as error:
         state['publication_error'] = dict(version=version,reason=str(error))
         cycle.log('publication blocked',reason=str(error))
@@ -212,6 +224,7 @@ def advance(cycle,*,resume=False):
 
     def step_children():
         pending = False
+        ready = []
         for plan,owner in plans:
             name = plan['id']
             if (cycle.local/'pause').exists():
@@ -233,10 +246,19 @@ def advance(cycle,*,resume=False):
                         child.recheck()
                     if child.state['status']=='paused' or resume and child.state['status']=='blocked':
                         child.status('running')
-            if owner.step(children[name]):
+            ready.append((children[name],owner))
+        # Give previously admitted work the next free slot before a sibling
+        # starts a potentially long interpretation or literature review.
+        ready.sort(key=lambda row:not row[0].state.get('numeric_queue'))
+        for child,owner in ready:
+            if (cycle.local/'pause').exists():
+                if child.state['status']=='running':
+                    child.status('paused',reason='Workspace admission paused')
+                continue
+            if owner.step(child):
                 pending = True
             else:
-                successor.review_completed(children[name],resume=resume)
+                successor.review_completed(child,resume=resume)
         return pending
 
     if resume and not cycle.limits_ok() and completed_parent(cycle):

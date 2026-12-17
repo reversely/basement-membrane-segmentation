@@ -1,0 +1,25 @@
+{
+  "response_digest": "ab8faa94cb088a3c268d85856820961e29c415afeae1c15cdc09650982e646be",
+  "turn": "1d3ee2cf4734b2918e2520bb72a9c58b529e5b49690e6daf0b1b7d56f628533f",
+  "usage": {
+    "input_tokens": 13973,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 549,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T22:24:47.552680+00:00",
+  "packet": "78b93574dce4d2244aa894334a1467499d0edbf2f4aee3c3384894a1e5a45d3a",
+  "outcome": "feae3e2b26b3a621a7275c33b0a57dd1d960e014bdf0263d7e703feca9b364ff",
+  "hypotheses": {
+    "finding": "Support the registered prediction. At four reviews per field, aligned recognition was 0.58333 (21/36) versus 0.56638 under exhaustive nonzero shifts, Δ +0.01695. Equal-region recognition was 0.67500 versus 0.66483, Δ +0.01017. Both differences were strictly positive and selections changed. The original final ranking matched aligned recognition in every field, with pooled and regional Δ 0. Historical pooled recognition was 0.13889 for the initial representation, 0.52778 for the intermediate representation and 0.55556 for the late representation, giving respective differences of +0.44444, +0.05556 and +0.02778. These historical contrasts do not isolate alignment.",
+    "counterexample": "The forecast passed, but the advantage was concentrated in one of nine fields, where recognition rose from 0.59746 to 0.75000, Δ +0.15254. Its region gained 0.05085. The other four regions gained zero. Omitting the responsive region eliminated the regional advantage, whereas omitting any other region left +0.01271. There were no cutoff ties. Alignment recovered none of the four additional attainable hits in aggregate relative to the original final ranking.",
+    "mechanism": "Spatially corresponding responses across a concealed strip may identify continuations more effectively than marginal flank strength alone. Circular displacement preserves each flank's response distribution while disrupting correspondence. The strongest alternative is spatially correlated acquisition or staining artifacts that also produce coincident responses across the strip. Circular wraparound could further disadvantage displaced controls.",
+    "limitation": "The nine previously exposed drawings establish retrospective recognition under a one-marked-pixel criterion. They provide no independent native-edge validation or anatomical continuity evidence. The 64 undrawn windows remain unscored. Shared, gained and lost hit identities are unavailable, so equal counts cannot establish identical recognition or exclude compensating losses. Generalization and incremental practical efficacy remain unresolved.",
+    "question": "Does alignment retain an advantage on independent acquisitions after controlling for spatially correlated background? Preregister four reviews per field and compare aligned, nonwrapping displaced and original final rankings on identical valid support. Match background texture and stain intensity, include artifact-rich negative controls, and obtain blinded native-edge annotations separately from recognition drawings. Require replication across regions and report paired gains and losses. Reserve anatomical continuity claims for independent serial-section verification.",
+    "queries": [
+      "Transmission electron microscopy contour integration across occluded regions using spatial correspondence of opposing membrane edge responses and displaced profile controls",
+      "Transmission electron microscopy spatially correlated staining artifacts and detector fixed pattern noise causing spurious edge correspondence across masked image regions"
+    ]
+  }
+}

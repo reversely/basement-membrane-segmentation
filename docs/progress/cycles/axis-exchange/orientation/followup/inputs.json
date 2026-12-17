@@ -1,0 +1,65 @@
+{
+  "response_digest": "3091d213ca7e8a837ef2ffa0af8343be60607dc481ab65fd1f2180743f4953c8",
+  "turn": "34d97fc35e842992b1becdaa82e7d2b89cb8bfae48cd856272a37d9766947d26",
+  "usage": {
+    "input_tokens": 10325,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 315,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T22:15:31.135475+00:00",
+  "trial": "five-axis-exchange",
+  "review": "89d3c7c724548d2cc7f9a0ee074adf07b9718aa2c7c6cb6807aa7d31a3a76545",
+  "classification": {
+    "inputs": [
+      {
+        "section": "change",
+        "origin": "derived",
+        "evidence": "acquired scores, inverse-mapped transpose scores and their previously defined mean"
+      },
+      {
+        "section": "change",
+        "origin": "derived",
+        "evidence": "the rounded acquired prediction count at the locked archival cutoff multiplied by 0.8, 1.0 and 1.2, capped at valid field size"
+      },
+      {
+        "section": "change",
+        "origin": "acquired",
+        "evidence": "marked pixels and longest contiguous missed drawn-chain length in nm"
+      },
+      {
+        "section": "control",
+        "origin": "derived",
+        "evidence": "Freeze both heads, preprocessing, score aggregation and native filters."
+      },
+      {
+        "section": "control",
+        "origin": "derived",
+        "evidence": "Verify that strictly increasing score transformations preserve selections."
+      },
+      {
+        "section": "control",
+        "origin": "acquired",
+        "evidence": "fixed physical chain geometry"
+      },
+      {
+        "section": "prerequisites",
+        "origin": "derived",
+        "evidence": "aligned continuous scores or reproducible frozen inference, the locked acquired cutoff"
+      },
+      {
+        "section": "prerequisites",
+        "origin": "acquired",
+        "evidence": "field and region identities, valid masks, physical spacing and ordered drawing chains"
+      },
+      {
+        "section": "prerequisites",
+        "origin": "derived",
+        "evidence": "Verify nondegenerate budgets and evaluable marked chains before scoring."
+      }
+    ],
+    "reason": "The exploratory measurement requires aligned scores derived from supplied observations and acquired drawing chains with physical calibration. Ranking, budget scaling and monotonic score transformations introduce no fabricated examples. Independent tissue and additional adjudication are reserved for later confirmation and anatomical precision claims, so neither is an external dependency of this experiment."
+  },
+  "decision": "eligible"
+}

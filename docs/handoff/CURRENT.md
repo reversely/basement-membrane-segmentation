@@ -28,9 +28,15 @@ raised review yield from **5 to 20 hits in 36 slots** with the same W
 candidates, a gain of **47.50 percentage points** after balancing regions.
 The final encoder layer alone reached 21. The study tests access to marked
 intervals. It supplies no new conditional segmentation estimate.
-An independent investigator admitted the [aligned-column test](../progress/threads/visible-flank-alignment.md).
-It compares the final layer's two visible profiles across all within-field
-offsets. The admission reserves no fits and supplies no new hit count.
+The [aligned-column test](../progress/maps/alignment-result.md) reached
+21 of 36, equal to the original final layer. Relative to shifting the
+lower profile, the region-balanced gain was 1.017 points, all from T17.
+
+The [orientation mean](../progress/maps/orientation-result.md) reached
+**52.5783%** on overlap, **+0.274 percentage points** against the frozen
+average. It gained in two regions. The difference reversed when T01
+was excluded and at a common cutoff. It failed three conditions. The
+qualified lead remains **48.81%** on the reused TEM fields.
 
 The two frozen heads averaged **52.30385% five-region Dice** as a
 control. The [directional correction](../progress/maps/directional-gaps-result.md)
@@ -195,6 +201,29 @@ the published counts. Admission awaits the 36 training projections
 from both stages of the spatial study. This dependency and the
 [Valency review](../progress/literature/field-calibration/README.md)
 are separate from the scientific outcome of either study.
+
+At 22:13:20 UTC the [orientation study](../progress/maps/orientation-result.md)
+released both grids and cutoff policies. The independent review proposed
+keeping the number of selected pixels fixed to test an ordering effect.
+The visible Edge comparison and ledger replay verified the release.
+
+At 22:16:13 the first [alignment attempt](../progress/cycles/flank-alignment/alignment/pre-reveal-stop.json)
+failed during profile export, before any prediction committed. A separate
+[admission](../progress/cycles/flank-profiles/alignment/assignment.json)
+kept every input and criterion and charged the prior usage. Automated
+checks now inspect even the branches that require private images for
+references to undefined global names.
+
+At 22:23:01 the [spatial rehearsal](../progress/threads/spatial-head-cost.md)
+finished eight projections, two fits and twelve calibrations in 328 seconds.
+The time projection including the 50% margin was 3,244 elapsed seconds
+against 10,800 available. At 22:23:19 the [profile comparison](../progress/maps/alignment-result.md)
+completed all 22 jobs. At 22:23:45 the [contact gate](../progress/maps/route-counts-result.md)
+released 255 unequal pairs on original and 320 on overlap. All three
+replays reproduced their digests. The route investigator deferred scoring
+until shared endpoints, paths and fragments are accounted for.
+At 22:27:44 the [spatial study](../progress/threads/five-spatial-head.md)
+reserved eight further fits after an independent decision.
 
 The [prospective study](../progress/maps/live-study.md) began in the
 attached workspace at 15:22 UTC with the built-in backend. The controller

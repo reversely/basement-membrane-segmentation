@@ -83,6 +83,26 @@ Admit the controlled counts-only comparison. It asks whether frozen alternatives
 
 Every region on each grid contains at least one valid accepted contest with unequal counts of distinct drawn missed sites. Reconcile zero/zero, equal positive, unequal and invalid counts against every accepted inventory.
 
+### How many curved paths can be compared without seeing which side wins?
+
+2026-12-17 · 22:23 UTC · Measured result · [Full entry](../cycles/journal.md#curved-route-denominators-result)
+
+Original · 255 of 1,658 pairs (15.38%) reached unequal counts.
+
+### How many curved paths can be compared without seeing which side wins?
+
+2026-12-17 · 22:26 UTC · Interpretation · [Full entry](../cycles/journal.md#curved-route-denominators-interpretation)
+
+The signed counts-only precondition passed in all ten region–grid cells. Across 1,658 original contests, 1,383 had zero contacts on both routes, 20 tied positively and 255 were unequal (0.1538). Across 1,603 overlap contests, the corresponding counts were 1,240, 43 and 320 (0.1996). Neither grid had invalid contests. The descriptive difference in unequal fractions was +0.0458. No comparison was missing.
+
+In released regional order, original versus overlap unequal counts were 87/315 versus 125/386, 74/394 versus 42/291, 21/87 versus 21/75, 11/395 versus 43/344 and 62/467 versus 89/507. Distinct endpoint counts were respectively 138/147, 132/132, 39/40, 161/121 and 163/148. Field coverage was 3/3 versus 3/3, 1/1 versus 1/1, 1/1 versus 1/1, 1/2 versus 2/2 and 2/2 versus 2/2.
+
+### Check the denominator before training a path scorer · defer
+
+2026-12-17 · 22:27 UTC · Literature review · [Full entry](../cycles/journal.md#curved-route-denominators-followup)
+
+The next hypothesis is that local orientation alignment improves agreement with observed drawing preferences across independent spatial groups after accounting for shared endpoints and annotation concentration. Orientation context provides a mechanism (27870613), while search complexity and interpolation geometry provide competing explanations (30629496, 18262216, 19757914). The strongest external counterevidence is the shape-dependent reversal of orientation benefits (28144224). Locally, straight directional correction produced no longest-omission gain over intensity, slightly lower recall and two abstentions in one region. One field supplied zero unequal original contests and only two on overlap. Regional opportunity therefore does not establish independent replication.
+
 ## Related questions
 
 - [Can equally sized bends reach different marked misses?](curved-route-opportunity.md)

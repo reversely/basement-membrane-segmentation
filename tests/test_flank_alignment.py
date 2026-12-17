@@ -59,3 +59,60 @@ def test_reject_pairing_a_released_packet_with_another_field(source):
     f, other, *_ = inputs
     with pytest.raises(ValueError, match='Changed candidate'):
         alignment.geometry(inputs[f],result['predictions'][other])
+
+def test_failed_export_and_independent_readmission_share_the_same_scientific_inputs():
+    from interplane import pre_reveal
+    from nomad_harness.cycle_records import PROGRAMS
+    from nomad_harness.trial_control import PRIVATE,source
+
+    folder = PROGRAMS/'flank-alignment'/'alignment'
+    stop = pre_reveal.replacement(folder)
+    failure = stop['incident']
+    assert failure['attempts']==1 and failure['reason']=="name 'pair' is not defined"
+    assert not (PUBLIC/failure['trial']/'results.json').is_file()
+    if (PRIVATE/failure['trial']/'ledger.sqlite').is_file():
+        assert pre_reveal.incident(failure['trial'])==failure
+    plan = read(PROGRAMS/stop['cycle']/'plan.json')
+    corrected = read(PUBLIC/stop['trial']/'registration.json')
+    original = read(PUBLIC/failure['trial']/'registration.json')
+    pre_reveal.require_repair(plan,corrected)
+    assert original['design']['assignment']!=corrected['design']['assignment']
+    assert corrected['sources'][stop['source']]==source(alignment.__file__)
+    assert corrected['inputs']==original['inputs']
+    assert plan['limits']['dispatch_attempts']+failure['attempts']==read(folder.parent/'plan.json')['limits']['dispatch_attempts']
+
+
+def test_completed_alignment_replays_every_profile_on_its_own_columns():
+    from nomad_harness.cycle_records import PROGRAMS
+    from nomad_harness.trial_control import PRIVATE
+    from nomad_harness.matrix_trial import committed
+    from interplane import alignment_trial
+    from scipy.special import expit
+    import numpy as np
+
+    name = read(PROGRAMS/'flank-alignment'/'alignment'/'pre-reveal-stop.json')['trial']
+    if not (PUBLIC/name/'results.json').is_file():
+        pytest.skip('Requires the fully released positional comparison')
+    reg,panel,prior = alignment_trial.setup(name)
+    release = read(PUBLIC/name/'results.json')
+    assert release['registration']==digest(reg)
+    r = release['results']
+    alignment_trial.validate(reg,r,panel,prior)
+    for f,p in r['predictions'].items():
+        assert set(p['profiles'])==set(p['geometry']['sites'])
+        for profile in p['profiles'].values():
+            assert set(profile)=={'upper','lower'}
+            assert all(len(v)==p['geometry']['length'] for v in profile.values())
+    source = reg['design']['source_trial']
+    if not (PRIVATE/source/'ledger.sqlite').is_file():
+        pytest.skip('Original acquired projections are local')
+    bank = committed(source,{'predict'})
+    for f,p in r['predictions'].items():
+        job = bank['predict',p['fold'],f]
+        assert alignment_trial.predict(reg['inputs'][f],panel['inputs'][f],job)==p
+        logits = np.load(job[0]/'final.npy',mmap_mode='r',allow_pickle=False)
+        for key,strip in p['geometry']['sites'].items():
+            a,b = strip['columns']
+            for side in ('upper','lower'):
+                raw = logits[strip[side],a:b+1].astype(np.float64)
+                np.testing.assert_array_equal(expit(raw).mean(axis=0),p['profiles'][key][side])

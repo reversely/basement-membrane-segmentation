@@ -23,8 +23,11 @@ pass `--distribution` with its name. Linux uv can live on the search
 path or in `~/.local/bin`.
 
 Each system checks out the exact commit separately with its own Git
-index, line endings and dependencies. It verifies the original documents
-and runs the same locked encoder test command as GitHub. The project
+index, line endings and dependencies. It verifies the original documents,
+checks Python's symbol tables for unbound global names even in code
+that needs private images, then runs the same locked encoder tests
+as GitHub. The scope check cannot prove that a conditional assignment
+executed or that a measurement is valid. The project
 cache, private images and uncommitted edits remain outside each checkout.
 The two logs and receipt live under `.nomad/verification/<commit>/`.
 Only a successful pair with unchanged local main can reach the ordinary
@@ -60,21 +63,21 @@ Expand the sampling bounds to download that field's evidence. The
 [API record](../RESEARCH_API.md#which-evidence-can-i-inspect) describes
 the verification and the two denominators.
 
-The [positional follow-up](http://127.0.0.1:8765/research?area=representation&thread=visible-flank-alignment)
+The [positional follow-up](http://127.0.0.1:8765/research?area=representation&thread=visible-flank-profiles)
 uses the existing censored final-layer files. The original supervisor
 checks the [eligibility evidence](../progress/maps/flank-alignment.md)
 and asks a separate investigator before commissioning anything. After
 release, replay all 13 rankings and 9 native evaluations in the desk.
 
 ```powershell
-.\interplane.cmd submit trial --id visible-flank-alignment replay
+.\interplane.cmd submit trial --id visible-flank-profiles replay
 ```
 
 The shifted count is a mean across all offsets in one field. Positions
 are more densely sampled in high-resolution fields. Pooling the shifts
 across fields would give those fields extra votes.
 
-Use the [profile comparison](http://127.0.0.1:8765/research?area=representation&thread=visible-flank-alignment#flankEvidence)
+Use the [profile comparison](http://127.0.0.1:8765/research?area=representation&thread=visible-flank-profiles#flankEvidence)
 to inspect the two visible strips and compare a specific offset with
 the mean over all shifts. Select a window in any ranking to save the
 selection in the link. Unmarked acquisitions have no entry in the hit
