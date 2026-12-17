@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Pre-stage official weights and audited, label-free native feature caches."""
 import argparse
-import fcntl
+from nomad_harness.supervision import lock_controller
 import json
-import resource
+import sys
+import psutil
 import shutil
 import time
-import urllib.request
+from nomad_harness.download import download
 from pathlib import Path
 
 from nomad_harness.data import MARKED, MANIFEST, _read_array
@@ -21,16 +22,15 @@ def main():
     parser.add_argument('--fields', nargs='+', choices=sorted(MARKED), default=sorted(MARKED))
     args = parser.parse_args()
     args.cache.mkdir(parents=True, exist_ok=True)
-    with (args.cache/'extraction.lock').open('w') as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    with (args.cache/'extraction.lock').open('a+b') as lock:
+        lock_controller(lock)
         spec = json.loads((ROOT/'config/encoder.json').read_text())
         if not args.weights.exists():
             if shutil.disk_usage(args.cache).free < 256*1024**2:
                 raise RuntimeError('Need 256 MiB free to stage encoder weights')
             args.weights.parent.mkdir(parents=True, exist_ok=True)
             temporary = args.weights.with_suffix('.download')
-            with urllib.request.urlopen(spec['url'], timeout=60) as source, temporary.open('wb') as dest:
-                shutil.copyfileobj(source, dest)
+            download(spec['url'], temporary)
             if sha256(temporary) != spec['sha256']:
                 temporary.unlink()
                 raise ValueError('Downloaded checkpoint digest mismatch')
@@ -54,9 +54,15 @@ def main():
                     pending.replace(args.cache/'progress.json')
             metadata = extract_cache(args.cache, image, encoder_identity, model, progress)
             records.append({'field': field, **metadata})
-        usage = resource.getrusage(resource.RUSAGE_SELF)
+        if sys.platform == 'win32':
+            peak = psutil.Process().memory_info().peak_wset
+        else:
+            import resource
+            peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+            if sys.platform == 'linux':
+                peak *= 1024
         record = {'state': 'complete', 'fields': records, 'wall_seconds': time.monotonic()-started,
-                  'cpu_seconds': usage.ru_utime+usage.ru_stime, 'max_rss_bytes': usage.ru_maxrss}
+                  'cpu_seconds': time.process_time(), 'max_rss_bytes': peak}
         (args.cache/'inventory.json').write_text(json.dumps(record, indent=2)+'\n')
         (args.cache/'progress.json').write_text(json.dumps({'state': 'complete', 'fields_complete': len(records)}))
         print(json.dumps({k:v for k,v in record.items() if k!='fields'}), flush=True)

@@ -1,6 +1,7 @@
 """Fixture controller: durable fits, paired decisions, and an outer release barrier."""
 
-import fcntl
+from .supervision import lock_controller, stop_tree, stop_stale_worker
+import psutil
 import hashlib
 import json
 import os
@@ -66,6 +67,13 @@ def _evaluate(ledger: Ledger, row, staged: Path, config: dict):
 
 def terminate_worker(process):
     """Stop and reap the process group before retrying or deleting staging files."""
+    if os.name == 'nt':
+        try:
+            stop_tree(psutil.Process(process.pid))
+        except psutil.NoSuchProcess:
+            pass
+        process.wait(timeout=2)
+        return
     try:
         os.killpg(process.pid, signal.SIGTERM)
     except ProcessLookupError:
@@ -329,9 +337,9 @@ def run(study_id: str, config: dict):
     verify_runtime(config.get("runtime"))
     root = root_for(study_id)
     root.mkdir(parents=True, exist_ok=True)
-    with (root / "controller.lock").open("w") as lock:
+    with (root / "controller.lock").open("a+b") as lock:
         try:
-            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            lock_controller(lock)
         except BlockingIOError:
             return 0
         ledger = Ledger(root / "ledger.sqlite")
@@ -340,16 +348,7 @@ def run(study_id: str, config: dict):
         if stale_pid.exists():
             try:
                 pid = int(stale_pid.read_text())
-                command = subprocess.run(["ps", "-p", str(pid), "-o", "command="],
-                                         capture_output=True, text=True).stdout
-                if "nomad_harness.worker" in command and str(root) in command:
-                    os.kill(pid, signal.SIGTERM)
-                    for _ in range(50):
-                        try:
-                            os.kill(pid, 0)
-                        except ProcessLookupError:
-                            break
-                        time.sleep(0.1)
+                stop_stale_worker(root, pid)
             except (ValueError, ProcessLookupError):
                 pass
             stale_pid.unlink(missing_ok=True)

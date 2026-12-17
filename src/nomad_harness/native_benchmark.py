@@ -1,11 +1,10 @@
 """Fixed, trusted native benchmark on audited real TEM data; no adaptive selection."""
 
 import argparse
-import fcntl
+from .supervision import lock_controller
 import gc
 import json
 import os
-import resource
 import shutil
 import subprocess
 import sys
@@ -82,12 +81,11 @@ def fit_fold(config, fold, method, output):
         scores[field] = score_field(image, pitch, restored, field)
     # Held-out drawings are first opened by the controller after this process exits.
     np.savez_compressed(output, **scores)
-    usage = resource.getrusage(resource.RUSAGE_SELF)
     Path(str(output) + '.json').write_text(canonical({
         'threshold': threshold, 'train_fields': training, 'validation_fields': validation,
         'training_coordinates': coordinates, 'method': method, 'fold': fold,
         'iterations': int(fitted.head.n_iter_[0]), 'wall_seconds': time.monotonic()-started,
-        'cpu_seconds': usage.ru_utime + usage.ru_stime,
+        'cpu_seconds': time.process_time(),
         'runtime_digest': digest_bytes(canonical(config['runtime']).encode()),
         'encoder_identity': config.get('encoder_identity') if uses_encoder else None,
         'feature_cache_hashes': cache_hashes}))
@@ -122,14 +120,14 @@ def report(ledger, root):
         fmt = lambda x: 'pending' if x is None else f'{x:.4f}'
         lines.append(f"| {group} | {fmt(methods.get('L'))} | {fmt(methods.get('W'))} | {fmt(methods.get('E'))} | {fmt(methods.get('W+E'))} | {fmt(paired.get(group))} |")
     lines += ['', 'Scores measure agreement with supplied drawings. Patient-level validation and anatomical adjudication are unavailable.']
-    (root / 'report.md').write_text('\n'.join(lines)+'\n')
+    (root / 'report.md').write_text('\n'.join(lines)+'\n', encoding='utf-8')
 
 
 def supervise(study_id, config):
     root = root_for(study_id)
-    with (root / 'controller.lock').open('w') as lock:
+    with (root / 'controller.lock').open('a+b') as lock:
         try:
-            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            lock_controller(lock)
         except BlockingIOError:
             return
         verify_runtime(config['runtime'])

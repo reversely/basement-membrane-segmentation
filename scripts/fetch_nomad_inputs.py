@@ -5,8 +5,8 @@ import concurrent.futures
 import hashlib
 import json
 import shutil
+from nomad_harness.download import download
 import urllib.parse
-import urllib.request
 from pathlib import Path
 
 import h5py
@@ -29,9 +29,8 @@ def fetch(spec):
     target.parent.mkdir(parents=True, exist_ok=True)
     temporary = target.with_suffix('.nxs.download')
     if not target.exists():
-        request = urllib.request.Request(BASE + urllib.parse.quote(spec['path']), headers={'User-Agent': 'NOMAD-research-harness/0.1'})
-        with urllib.request.urlopen(request, timeout=90) as response, temporary.open('wb') as output:
-            shutil.copyfileobj(response, output)
+        url = BASE + urllib.parse.quote(spec['path'])
+        download(url, temporary)
         path = temporary
     else:
         path = target

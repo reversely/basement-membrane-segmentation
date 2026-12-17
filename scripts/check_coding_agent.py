@@ -42,6 +42,7 @@ def features(image, pitch):
     brief = dict(question='Implement the prescribed W-no500 ablation for a harness acceptance check. Remove only the 500 nm mean/std channels; preserve intensity and 50/100/250 nm channels exactly.',
                  family='D', parent_hash=digest(parent), parent_files=parent, write_scope=['candidate.py'],
                  evidence_ids=['contract-case'], arms=['W-no500', 'W'], comparisons=[['W-no500', 'W']],
+                 implementations={'W-no500': 'candidate', 'W': 'parent'},
                  splits=['dev1', 'dev2', 'dev3', 'dev4'],
                  predictions={'implementation': 'Seven float32 channels with the prescribed reflected physical windows'},
                  contract={'feature_dimension': 7, 'operator': 'W-no500'}, priority=0)

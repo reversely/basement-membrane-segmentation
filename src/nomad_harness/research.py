@@ -24,6 +24,8 @@ CREATE TABLE IF NOT EXISTS submissions(revision TEXT PRIMARY KEY, brief TEXT NOT
   patch TEXT NOT NULL, tests TEXT NOT NULL, estimate TEXT NOT NULL, validation TEXT);
 CREATE TABLE IF NOT EXISTS fit_jobs(id TEXT PRIMARY KEY, brief TEXT NOT NULL, revision TEXT NOT NULL,
   arm TEXT NOT NULL, split TEXT NOT NULL, state TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS fit_sources(
+  job TEXT PRIMARY KEY REFERENCES fit_jobs(id), role TEXT NOT NULL, source_hash TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS history(seq INTEGER PRIMARY KEY AUTOINCREMENT, search TEXT NOT NULL,
   at REAL NOT NULL, kind TEXT NOT NULL, payload TEXT NOT NULL);
 '''
@@ -35,7 +37,7 @@ def digest(value):
 
 def checked_path(name):
     path = PurePosixPath(name)
-    if path.is_absolute() or '..' in path.parts or str(path) != name or '\\' in name or not name.endswith('.py'):
+    if ':' in name or path.is_absolute() or '..' in path.parts or str(path) != name or '\\' in name or not name.endswith('.py'):
         raise ValueError('Invalid source path')
     return name
 
@@ -47,6 +49,19 @@ def checked_cost(cost):
     if any(int(cost[k]) != cost[k] for k in ('fits', 'storage_bytes', 'agent_tokens')):
         raise ValueError('Counts must be integers')
     return cost
+
+
+def _sources(identifier, brief, submission):
+    parent = brief['parent_files']
+    patch = json.loads(submission['patch'])
+    revision = digest({'brief': identifier, 'parent': digest(parent),
+                       'patch': patch, 'tests': json.loads(submission['tests'])})
+    if digest(parent) != brief['parent_hash'] or revision != submission['revision']:
+        raise ValueError('Source revision mismatch')
+    candidate = {**parent, **patch}
+    if parent == candidate:
+        raise ValueError('Unchanged source')
+    return {'parent': parent, 'candidate': candidate}
 
 
 class ResearchStore:
@@ -77,16 +92,28 @@ class ResearchStore:
     def add_brief(self, identifier, search, brief, reservation):
         checked_cost(reservation)
         required = {'question', 'family', 'parent_hash', 'parent_files', 'write_scope', 'evidence_ids',
-                    'arms', 'comparisons', 'splits', 'predictions', 'contract', 'priority'}
+                    'arms', 'implementations', 'comparisons', 'splits', 'predictions', 'contract', 'priority'}
         if set(brief) != required or brief['family'] not in tuple('DBSGNMTV'):
             raise ValueError('Incomplete scientific brief')
-        if not brief['arms'] or not brief['comparisons'] or len(set(brief['splits'])) != 4:
+        arms, splits = brief['arms'], brief['splits']
+        roles = brief['implementations']
+        if (len(arms) != len(set(arms)) or set(roles) != set(arms)
+                or set(roles.values()) != {'parent', 'candidate'}
+                or any(not name or '/' in name for name in [*arms, *splits])):
+            raise ValueError('Each arm must explicitly bind an implementation')
+        if not brief['comparisons'] or len(splits) != 4 or len(set(splits)) != 4:
             raise ValueError('A brief must reserve all four splits and matched controls')
         for pair in brief['comparisons']:
             if len(pair) != 2 or pair[0] == pair[1] or not set(pair) <= set(brief['arms']):
                 raise ValueError('Invalid matched comparison')
+            if roles[pair[0]] == roles[pair[1]]:
+                raise ValueError('Matched arms require distinct implementations')
+        if {arm for pair in brief['comparisons'] for arm in pair} != set(arms):
+            raise ValueError('Each arm must participate in a comparison')
         if reservation['fits'] != 4*len(brief['arms']):
             raise ValueError('Reservation does not cover every arm and split')
+        for name in brief['parent_files']:
+            checked_path(name)
         for name in brief['write_scope']:
             checked_path(name)
         if not set(brief['write_scope']) <= set(brief['parent_files']):
@@ -100,6 +127,27 @@ class ResearchStore:
             self.db.execute('INSERT INTO briefs VALUES(?,?,?,\'ready\',NULL,NULL,?,NULL)',
                             (identifier, search, canonical(brief), canonical(reservation)))
             self.record(search, 'brief_authorized', {'brief': identifier, 'digest': digest(brief)})
+
+    def fit_source(self, job):
+        """Resolve only the authorized source for one job, without importing it."""
+        row = self.db.execute("""
+            SELECT j.*, f.role, f.source_hash, b.payload, s.patch, s.tests
+            FROM fit_jobs j JOIN fit_sources f ON f.job=j.id
+            JOIN briefs b ON b.id=j.brief AND b.revision=j.revision
+            JOIN submissions s ON s.revision=j.revision AND s.brief=j.brief
+            WHERE j.id=? AND b.state='accepted'
+        """, (job,)).fetchone()
+        if not row:
+            raise ValueError('Missing accepted fit binding')
+        brief = json.loads(row['payload'])
+        if (brief['implementations'].get(row['arm']) != row['role']
+                or row['split'] not in brief['splits']
+                or job != f'{row["brief"]}/{row["arm"]}/{row["split"]}'):
+            raise ValueError('Invalid arm or split binding')
+        files = _sources(row['brief'], brief, row)[row['role']]
+        if digest(files) != row['source_hash']:
+            raise ValueError('Fit source digest mismatch')
+        return files
 
     def accept(self, revision, validation):
         """Trusted build result, inaccessible through the agent interface."""
@@ -117,12 +165,16 @@ class ResearchStore:
             if row['state'] != 'submitted' or row['revision'] != revision:
                 raise ValueError('Submission is no longer active')
             brief = json.loads(row['payload'])
+            sources = _sources(row['id'], brief, submission)
             self.db.execute('UPDATE submissions SET validation=? WHERE revision=?', (canonical(validation), revision))
             for arm in sorted(brief['arms']):
                 for split in sorted(brief['splits']):
                     key = f'{row["id"]}/{arm}/{split}'
                     self.db.execute('INSERT INTO fit_jobs VALUES(?,?,?,?,?,\'queued\')',
                                     (key, row['id'], revision, arm, split))
+                    role = brief['implementations'][arm]
+                    self.db.execute('INSERT INTO fit_sources VALUES(?,?,?)',
+                                    (key, role, digest(sources[role])))
             self.db.execute('UPDATE briefs SET state=\'accepted\' WHERE id=?', (row['id'],))
             self.record(row['search'], 'candidate_accepted', {'brief': row['id'], 'revision': revision, 'validation': validation})
             self.db.commit()
@@ -198,7 +250,9 @@ class AgentSession:
             reserved = json.loads(row['reservation'])
             if any(estimate[k] > reserved[k] for k in estimate):
                 raise ValueError('Estimate exceeds the authorized reservation')
-            if not patch or not set(patch) <= set(brief['write_scope']):
+            if not patch:
+                raise ValueError('Missing submission: no source changes')
+            if not set(patch) <= set(brief['write_scope']):
                 raise PermissionError('Patch exceeds the authorized module scope')
             if len(patch)+len(tests) > 20 or sum(len(x.encode()) for x in [*patch.values(), *tests.values()] if isinstance(x, str)) > 512*1024:
                 raise ValueError('Submission exceeds the source bundle limit')

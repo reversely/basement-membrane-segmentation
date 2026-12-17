@@ -16,6 +16,7 @@ def setup_store(tmp_path):
     brief = dict(question='Does local normalization retain rank on faint stretches?', family='B',
                  parent_hash=digest(parent), parent_files=parent, write_scope=['candidate.py'],
                  evidence_ids=['development-a'], arms=['local', 'global'], comparisons=[['local', 'global']],
+                 implementations={'local': 'candidate', 'global': 'parent'},
                  splits=['dev1', 'dev2', 'dev3', 'dev4'], predictions={'local_brightness': 'local beats global'},
                  contract={'feature_dimension': 1}, priority=0)
     store.add_brief('B-01', 'alpha', brief, cost)
@@ -37,6 +38,8 @@ def test_submission_scope_fencing_and_atomic_successors(tmp_path):
     store, api, cost, brief = setup_store(tmp_path)
     lease = api.lease_next('alpha')['lease']
     tests = {'tests/test_candidate.py': 'def test_shape():\n    assert True\n'}
+    with pytest.raises(ValueError, match='Missing submission'):
+        api.submit(lease, {}, tests, cost)
     with pytest.raises(PermissionError):
         api.submit(lease, {'evaluator.py': 'pass'}, tests, cost)
     with pytest.raises(ValueError, match='No-op'):
@@ -52,6 +55,16 @@ def test_submission_scope_fencing_and_atomic_successors(tmp_path):
     store.accept(response['revision'], {'passed': True, 'revision': response['revision']})
     store.accept(response['revision'], {'passed': True, 'revision': response['revision']})
     assert len(store.db.execute('SELECT * FROM fit_jobs').fetchall()) == 8
+    for split in brief['splits']:
+        assert store.fit_source(f'B-01/global/{split}') == brief['parent_files']
+        assert '(x*x)' in store.fit_source(f'B-01/local/{split}')['candidate.py']
+    store.db.execute("UPDATE fit_sources SET role='parent' WHERE job='B-01/local/dev1'")
+    with pytest.raises(ValueError, match='binding'):
+        store.fit_source('B-01/local/dev1')
+    store.db.execute("UPDATE submissions SET patch='{}'")
+    with pytest.raises(ValueError, match='revision'):
+        store.fit_source('B-01/local/dev2')
+    store.db.rollback()
     assert api.lease_next('alpha')['terminal_reason']
     store.close()
 
@@ -88,4 +101,17 @@ def test_independent_build_detects_noop_and_forbidden_read(tmp_path, kind):
     if validation['passed']:
         store.accept(result['revision'], validation)
         assert len(store.db.execute('SELECT * FROM fit_jobs').fetchall()) == 8
+    store.close()
+
+
+@pytest.mark.parametrize('change', [
+    {'implementations': {'local': 'candidate', 'global': 'candidate'}},
+    {'splits': ['dev1', 'dev2', 'dev3', 'dev4', 'dev4']},
+    {'arms': ['local', 'global', 'local']},
+])
+def test_invalid_matched_design_never_enters_queue(tmp_path, change):
+    store, _, cost, brief = setup_store(tmp_path)
+    with pytest.raises(ValueError):
+        store.add_brief('bad', 'alpha', {**brief, **change}, cost)
+    assert not store.db.execute("SELECT * FROM briefs WHERE id='bad'").fetchone()
     store.close()

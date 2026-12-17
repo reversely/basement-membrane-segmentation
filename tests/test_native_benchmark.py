@@ -24,5 +24,5 @@ def test_native_report_requires_matched_regions_and_weights_fields_equally(tmp_p
     assert result['complete_paired_regions']==1
     assert result['equal_region_mean_change']==pytest.approx(.2)
     assert 'T24' not in result['paired_W_minus_L']
-    assert 'pending' in (tmp_path/'report.md').read_text()
+    assert 'pending' in (tmp_path/'report.md').read_text(encoding='utf-8')
     db.close()

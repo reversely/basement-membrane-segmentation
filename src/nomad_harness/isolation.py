@@ -16,7 +16,7 @@ from pathlib import Path
 def sandbox_command(command, readonly, writable):
     executable = shutil.which('sandbox-exec')
     if platform.system() != 'Darwin' or not executable:
-        raise RuntimeError('Numeric worker isolation requires macOS sandbox-exec; no unsandboxed fallback')
+        raise RuntimeError('This adapter requires macOS with sandbox-exec. Run on a supported host.')
     read = {Path(p).resolve() for p in readonly}
     write = {Path(p).resolve() for p in writable}
     # System libraries and the pinned interpreter are readable, never writable.
