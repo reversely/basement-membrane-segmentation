@@ -96,6 +96,7 @@ footer{padding:28px 0;margin:42px 0;border-top:1px solid var(--line);font-size:1
 .task-state::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
 .task-state.active,.task-state.running,.task-state.starting,.task-state.analyzing{color:var(--accent)}
 .task-state.complete,.task-state.finished{color:#17604a}
+.task-state.queued{color:#95620c}
 .task-state.blocked,.task-state.failed,.task-state.interrupted{color:#912e18}
 .task-state.unconfirmed,.task-state.superseded{color:var(--muted)}
 .work-row progress{display:block;max-width:150px;height:4px;margin-top:4px}

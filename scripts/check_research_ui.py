@@ -90,9 +90,16 @@ def inspect(url, output):
             assert page.locator('#imageField').input_value()==field
             page.wait_for_selector('#workLanes')
             page.locator('#work-heading').evaluate("(header)=>header.scrollIntoView({block:'start'})")
+            assert page.evaluate("""() => {
+                const queued=work.filter(row=>row.state==='queued');
+                const waiting=document.querySelectorAll('#currentWork .queued');
+                const active=work.filter(row=>activeStates.has(row.state));
+                return waiting.length===queued.length&&Number(document.getElementById('activeCount').textContent)===active.length
+                    &&queued.every(row=>row.href&&row.plan&&!row.agent&&!row.numeric);
+            }""")
             snapshot('overview')
             page.locator('#workFilters [data-view="active"]').click()
-            assert not page.locator('#workRows .blocked, #workRows .superseded, #workRows .unconfirmed').count()
+            assert not page.locator('#workRows .queued, #workRows .blocked, #workRows .superseded, #workRows .unconfirmed').count()
             page.locator('#workFilters [data-view="attention"]').click()
             assert not page.locator('#workRows .superseded, #workRows .unconfirmed').count()
             page.locator('#workFilters [data-view="history"]').click()
@@ -169,6 +176,8 @@ def inspect(url, output):
                 assert page.evaluate("""() => {
                     const panel=document.querySelector('#evidenceQuestion');
                     if(!thread.criterion.every(line=>panel.textContent.includes(line)))return false;
+                    if(thread.status==='Queued'&&!panel.querySelector('.trialProgress')?.innerText.includes('supervisor'))
+                        return false;
                     if(thread.outcome){
                         const rows=thread.observations.rows.length;
                         return panel.innerText.includes(thread.decision)&&

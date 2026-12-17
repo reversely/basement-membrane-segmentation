@@ -13,7 +13,7 @@ def test_jobs_skip_publication_and_trials_reconcile_earlier_failures():
     assert all('progress' not in source for source in commands.jobs)
     assert desk_view._published.cache_info() == before
     trials = desk_view.collect('Trials', commands)
-    assert set(trials) == {'trials', 'cycles'}
+    assert set(trials) == {'trials', 'cycles', 'queue'}
     replacements = desk_view.trial_records.replacements(desk_view.research())
     for trial in trials['trials']:
         key = trial['id'],trial['registration']
@@ -24,6 +24,11 @@ def test_jobs_skip_publication_and_trials_reconcile_earlier_failures():
             assert key not in replacements
     assert all('cpu_seconds' in trial for trial in trials['trials'])
     assert all('limits' in cycle for cycle in trials['cycles'])
+    view = desk_view.screen('Trials',trials,130,48,8765,True)
+    assert 'CONTROLLED COMPARISONS' in view
+    for item in trials['queue']:
+        assert item['id'] not in {r['id'] for r in trials['trials']}
+        assert 'Queued    '+item['id'] in view
 
 
 def test_public_views_share_the_current_publication():

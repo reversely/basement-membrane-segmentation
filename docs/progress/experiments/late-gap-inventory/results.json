@@ -1,0 +1,2455 @@
+{
+  "registration": "cd4bd9b211499b95370aa490feaccb4f61e426f18385e0e23e61432961dd00c0",
+  "completed": "2026-12-17T19:07:32.066292+00:00",
+  "cost": {
+    "cpu_seconds": 956.09375,
+    "elapsed_seconds": 1043.0334399999774,
+    "storage": 1253615,
+    "attempts": 14,
+    "jobs": {
+      "committed": 14
+    }
+  },
+  "result_digest": "b06b55c25735c09b8c5bfad698ab87058472b4342e91938f22dbb18d08f8b5c6",
+  "results": {
+    "confirmed": true,
+    "missing": [],
+    "distinct_bounded_spans": {
+      "T01": {
+        "training": {
+          "original": 83,
+          "overlap": 91
+        },
+        "evaluation": {
+          "original": 118,
+          "overlap": 129
+        }
+      },
+      "T24": {
+        "training": {
+          "original": 252,
+          "overlap": 221
+        },
+        "evaluation": {
+          "original": 31,
+          "overlap": 20
+        }
+      },
+      "T28": {
+        "training": {
+          "original": 257,
+          "overlap": 227
+        },
+        "evaluation": {
+          "original": 50,
+          "overlap": 47
+        }
+      },
+      "T32": {
+        "training": {
+          "original": 167,
+          "overlap": 158
+        },
+        "evaluation": {
+          "original": 43,
+          "overlap": 38
+        }
+      },
+      "T40": {
+        "training": {
+          "original": 226,
+          "overlap": 193
+        },
+        "evaluation": {
+          "original": 51,
+          "overlap": 49
+        }
+      }
+    },
+    "routing": {
+      "trial": "five-split-depth",
+      "registration": "c48f6ad2f58b724a6262a6da0f94bdf18c2e38599f6c86e3cf0352cf9ee06dd2",
+      "outcome": "7673fe15641eb3a4642fa50713bb462ce75c0367db303a73a1bc4976cc5900cb",
+      "assignment": "b51ba86c6e8a43be68ddbece35d77b5c2646c1eaa25002bb8e32458ed9034946",
+      "models": {
+        "split": {
+          "routing": "split",
+          "assignment": "parent"
+        },
+        "reversed": {
+          "routing": "reversed",
+          "assignment": "parent"
+        },
+        "early": {
+          "routing": "early",
+          "assignment": "parent"
+        }
+      },
+      "parent": "centerline-joint-t28-0",
+      "parent_registration": "cb148aa59fa36a3dcdd3f2652013a05c1df12e58810a0a29447623734731195f",
+      "parent_outcome": "f5440f38564e3c14f6674cad3deb1b9eb772867e6490b082643bbdbcb514d164",
+      "folds": {
+        "T01": {
+          "weights": "3d938cd89bbf573e686277ada907dca44adac262914fd80ba3c25f8fe420ae15",
+          "mass": "cfe82468457d226f78d501710679d0ff243dd053a6f53f863908764ee667a47e",
+          "coordinates": "a230c1a17f29be19b56f23f22c421ea6cb8e2f15f8c704f5abf4293e5fc7f430",
+          "states": {
+            "centerline-course-depth-examples-head": "42fdf0faf62756cfc14106fb96b11b35b3fb8091a010d480694acc1c3105eb0a",
+            "centerline-course-examples-head": "764f1be863a582ae8995c6575748cbd765bebecb02af8a288ee18ee5c83ac8b0"
+          },
+          "calibration": "9e9784ba454d069816f8c17f55c48c234a1d4db594417ea5778edfb6c84f21d9",
+          "fits": {
+            "split": "a6dace809edbb049da8eb9c2ad32eca1dad2e5b0ae29a3bf8d38122a2a68d865",
+            "reversed": "d44f053875d8d68e38ab69a8d03d2ac5bd174a423f1e0346b230101581967021",
+            "early": "5f8c99f05b67e34670f853e5b61b07f98260d2551324c46d50aaea91d1c5f6fd"
+          }
+        },
+        "T24": {
+          "weights": "ee198a83192574ed57a466a5c9b611c07a59a0d179d54d55bec826e0d39c8a3c",
+          "mass": "a5b52b287ab890bfd8b98a545cea58167e9e30522f9003d8115fe852f75848e8",
+          "coordinates": "7f64721b74544f5724c1552944d97fead8de6344d20f0a673c9b3222d892b67c",
+          "states": {
+            "centerline-course-depth-examples-head": "bbc1d05bb28fa2411f447e9a09db3e8bb124d450ee31c170e637ad242c4db518",
+            "centerline-course-examples-head": "28ae86f6a5fc8be97b341d776850e2339131253a47b8846e5b53b572df6aa53b"
+          },
+          "calibration": "7aab07d5f4e78997fcdeb2fee558f0dec80fb18e00288ed75de83725f44cb27a",
+          "fits": {
+            "split": "e226ea60297e99430456ce92f2b2f5752442744e9591f2a94bbe51b6ddd0fa01",
+            "reversed": "85a7b999f6f06706cd9665a51d69405cb95103a46d6aeeee80928867a753502d",
+            "early": "5350fe72f8d7064ede92259f538344be5067f54f531665d512310c63927acb4f"
+          }
+        },
+        "T28": {
+          "weights": "25264a396729f5de71f53e8a1b08b50a67ff1480e2202870270721e218c20e74",
+          "mass": "b2dda6e930a13b7d4e9669eb9aa8cb2d17b59fa21a5fa4c3fee2f94298374cea",
+          "coordinates": "4354cd52970fa788069e8e84f7596c55c5acea8600523b56221a3e769bbdd69f",
+          "states": {
+            "centerline-course-depth-examples-head": "84fa1378559bcb29bd1d27003191d00e52424ae1c5799a0bd8cc6e8ae93c1295",
+            "centerline-course-examples-head": "1683d7a8b9f1db17c7dbb3e37f5739cffb73813cb693488068ae4ea18de2e870"
+          },
+          "calibration": "94d0f880948facc1babbe520d77f1e64e83dcf3910381caaa9e00d425d8a91b2",
+          "fits": {
+            "split": "a88752ad9889d021dd384e51179ebba030a89488f182619075e52b2a99e069dc",
+            "reversed": "5397cb4936f402da603c9e011b5f041b8e1c7d2a7f23f245bc7c9bd8fc615338",
+            "early": "a6b08db4db0522e6ffb451aa26f890b9c7e42d875c81affd66758e4d4c9e4319"
+          }
+        },
+        "T32": {
+          "weights": "83d31d60b79282c2421b744f38a800c7bf6efc7381b78d1f8f37f4a86ee8f5c7",
+          "mass": "27dc39a276258f0744afc9ea91e09d00bd6768f7d47bf68d37192e051b128bf0",
+          "coordinates": "420ded1833f7128f67698ed886923c9fd6bfc03c3b17c0970616558beb5473c7",
+          "states": {
+            "centerline-course-depth-examples-head": "0e910dd2cc0225579664bbc984f413b50dee7c7b5c027dc87ca77512481aba64",
+            "centerline-course-examples-head": "e43da6bdcd13bd0954570b9a71d951e2fed10ccf853f536c50717d9096b64ad1"
+          },
+          "calibration": "7fffca476f33735eadff3a0d2528a64d5055be42a12651a0776c033a554de1d8",
+          "fits": {
+            "split": "775498d2eb79c5cad35c9df4102d43a9431d4e4bc86a2dfcbe793769a1a9991f",
+            "reversed": "ae41812ab6bbf33bf7a54e86a2965b074abbd6b93bee6809d2896ec0521b7326",
+            "early": "0cf03c6758a01761c80ea50853e6b6d0346f9a34c607c3f67949d925717aff56"
+          }
+        },
+        "T40": {
+          "weights": "4d84b46f57dad5b962e4fe6f6106e3be0b2496d8c6e857c09980676885c5c942",
+          "mass": "4f09039f9dc5345b3ac638be71a629704db9f676e5586dbb543722fc48467b30",
+          "coordinates": "6bf23d8649cbf8cd3a0044d5401ba4cccaab92f4d631cadf907472f564521286",
+          "states": {
+            "centerline-course-depth-examples-head": "b8c4ce5c94d5d582ab8ffe2d46f7e179e569fbf46fe13e49355fb21018b0097c",
+            "centerline-course-examples-head": "ab1f872314cb1f49123a340c2e255df6522cd61c8690a0f286b30fcee51b9cdb"
+          },
+          "calibration": "eceae826e61b8d7c8f909f2f3710ef916f2b3e99ab857298ed4fda599574de46",
+          "fits": {
+            "split": "4d10d1a3c83cdde6a3a0640cd1d3a56ed6af47c24603678011d8c1cc488511cb",
+            "reversed": "948dabc8b43788be0fdee808864d5a2419032f4485f1f595a698f11735f9aa87",
+            "early": "1c7732e9bb9759bf9430b9b260a6f243721d90211147a44c346d96003dafc1dc"
+          }
+        }
+      },
+      "late": "Mean of the two parent logits before thresholding",
+      "allocation": "All fitted arms retain parent weights. No reassignment was commissioned."
+    },
+    "coverage": {
+      "T01": {
+        "training": {
+          "T26": {
+            "original": {
+              "chain_count": 3,
+              "counts": {
+                "coincident": 0,
+                "internal": 18,
+                "terminal": 1,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 18,
+              "longest_missed_nm": 157.50309760429175,
+              "metrics": {
+                "dice": 0.7996947926764987,
+                "intersection": 108475,
+                "painted": 136871,
+                "precision": 0.8069855676238655,
+                "predicted": 134420,
+                "recall": 0.7925345763529162
+              },
+              "pitch_nm": 3.37704955200024,
+              "product": "T26-original.json.gz",
+              "receipt": "69b27a661c6bd469effd58888ab49ba97ffed3876c8d33cfbbc1f72133363568",
+              "sha256": "add2edfaa08294c2dbe286c77dd90ba92158c37d0c58f958cf0ed1d2bd307956",
+              "threshold": 2.6911966800689697
+            },
+            "overlap": {
+              "chain_count": 3,
+              "counts": {
+                "coincident": 0,
+                "internal": 21,
+                "terminal": 0,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 21,
+              "longest_missed_nm": 262.6384957417208,
+              "metrics": {
+                "dice": 0.791147776237542,
+                "intersection": 105299,
+                "painted": 136871,
+                "precision": 0.8142388766025889,
+                "predicted": 129322,
+                "recall": 0.7693302452674416
+              },
+              "pitch_nm": 3.37704955200024,
+              "product": "T26-overlap.json.gz",
+              "receipt": "0a2e0f6f15aa100bc4bbe37a8adcbb3c1868cac91ac08823e6178cd27fe70696",
+              "sha256": "f17168ff8f7793d05c68879087fdc6cfc1ca4ea03fc29d4f307dce4a7d94fb9f",
+              "threshold": 2.5783891677856445
+            }
+          },
+          "T28": {
+            "original": {
+              "chain_count": 5,
+              "counts": {
+                "coincident": 0,
+                "internal": 17,
+                "terminal": 2,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 17,
+              "longest_missed_nm": 216.3875622755292,
+              "metrics": {
+                "dice": 0.7550897118347127,
+                "intersection": 124990,
+                "painted": 168338,
+                "precision": 0.7681198608670001,
+                "predicted": 162722,
+                "recall": 0.7424942674856538
+              },
+              "pitch_nm": 5.51034327145317,
+              "product": "T28-original.json.gz",
+              "receipt": "c2d0a2430b6626fbe5880074fe24c50078c84e76688e88d824ff0f120196f9e2",
+              "sha256": "2d01a206b6977dc0212ab137cbe118a8348b1730e65825988240cdafcb79d71f",
+              "threshold": 2.6911966800689697
+            },
+            "overlap": {
+              "chain_count": 5,
+              "counts": {
+                "coincident": 0,
+                "internal": 20,
+                "terminal": 3,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 20,
+              "longest_missed_nm": 227.0300786429481,
+              "metrics": {
+                "dice": 0.7561914546443465,
+                "intersection": 125127,
+                "painted": 168338,
+                "precision": 0.7695292800826559,
+                "predicted": 162602,
+                "recall": 0.743308106309924
+              },
+              "pitch_nm": 5.51034327145317,
+              "product": "T28-overlap.json.gz",
+              "receipt": "b37484433f6aeaeaab985555dda6e82a066b05fdaf24266b0114b70c82935cbf",
+              "sha256": "75f52790c7f6b720c1c0ddc60fc160eb5d3c7dd8e701fa8613bc899ae6f8e191",
+              "threshold": 2.5783891677856445
+            }
+          },
+          "T38": {
+            "original": {
+              "chain_count": 3,
+              "counts": {
+                "coincident": 0,
+                "internal": 4,
+                "terminal": 4,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 4,
+              "longest_missed_nm": 61.50513163775054,
+              "metrics": {
+                "dice": 0.5517611090170457,
+                "intersection": 32936,
+                "painted": 36682,
+                "precision": 0.398244320036758,
+                "predicted": 82703,
+                "recall": 0.8978790687530669
+              },
+              "pitch_nm": 5.51034327145317,
+              "product": "T38-original.json.gz",
+              "receipt": "9bd45bcac8bdf2952dd0b771518f7d30b14e2d13a248c8f528cf6dc24c39ee34",
+              "sha256": "bc25cb7e66033500839964942d506da1daf1b05c7072113661578afe311a0e4e",
+              "threshold": 2.6911966800689697
+            },
+            "overlap": {
+              "chain_count": 3,
+              "counts": {
+                "coincident": 0,
+                "internal": 5,
+                "terminal": 4,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 5,
+              "longest_missed_nm": 70.53146618371937,
+              "metrics": {
+                "dice": 0.5317714229463011,
+                "intersection": 32412,
+                "painted": 36682,
+                "precision": 0.38033325510443555,
+                "predicted": 85220,
+                "recall": 0.8835941333624121
+              },
+              "pitch_nm": 5.51034327145317,
+              "product": "T38-overlap.json.gz",
+              "receipt": "2278bce25652b80f69d43ff688e6f006974f80144e9a17ef5634b8097879f6e3",
+              "sha256": "19f5790a1713a15ddfbcfd334083225804243b5d219096280d79ba05af4737ab",
+              "threshold": 2.5783891677856445
+            }
+          },
+          "T39": {
+            "original": {
+              "chain_count": 5,
+              "counts": {
+                "coincident": 0,
+                "internal": 14,
+                "terminal": 2,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 14,
+              "longest_missed_nm": 80.52933337100222,
+              "metrics": {
+                "dice": 0.6396682117589656,
+                "intersection": 49818,
+                "painted": 55943,
+                "precision": 0.49908334084693295,
+                "predicted": 99819,
+                "recall": 0.8905135584434156
+              },
+              "pitch_nm": 5.51034327145317,
+              "product": "T39-original.json.gz",
+              "receipt": "09ef51baab69640babe0080eae866539340f8450c00e0f8ae8b80934f745da7a",
+              "sha256": "4cd7a106cc4cdc7aa1a5dbc5a000bdfe86f4bc3339f8aa886f497ada07c83419",
+              "threshold": 2.6911966800689697
+            },
+            "overlap": {
+              "chain_count": 5,
+              "counts": {
+                "coincident": 0,
+                "internal": 14,
+                "terminal": 2,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 14,
+              "longest_missed_nm": 75.19185425120689,
+              "metrics": {
+                "dice": 0.6459141948464984,
+                "intersection": 49758,
+                "painted": 55943,
+                "precision": 0.5070775627503133,
+                "predicted": 98127,
+                "recall": 0.889441038199596
+              },
+              "pitch_nm": 5.51034327145317,
+              "product": "T39-overlap.json.gz",
+              "receipt": "3945071211c16f07f6a02ebeabad23add7faa4c6c8c0dfae5e48095de8734141",
+              "sha256": "510776c75d14e53a36cb87b766b0cab2831dfacb9f0a11d0ac70948cd98f4296",
+              "threshold": 2.5783891677856445
+            }
+          },
+          "T44": {
+            "original": {
+              "chain_count": 6,
+              "counts": {
+                "coincident": 0,
+                "internal": 12,
+                "terminal": 2,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 12,
+              "longest_missed_nm": 64.27908844503385,
+              "metrics": {
+                "dice": 0.793251961838523,
+                "intersection": 138689,
+                "painted": 174224,
+                "precision": 0.7904849300077516,
+                "predicted": 175448,
+                "recall": 0.7960384332812931
+              },
+              "pitch_nm": 3.37704955200024,
+              "product": "T44-original.json.gz",
+              "receipt": "2e71089a7604ad14722821d655678a59283d93998be5bbb6b3de825177ce1677",
+              "sha256": "6e9203b0c0cefed0467ba0d876ec6782b0130234bb603e160f53606ce0c23109",
+              "threshold": 2.6911966800689697
+            },
+            "overlap": {
+              "chain_count": 6,
+              "counts": {
+                "coincident": 0,
+                "internal": 17,
+                "terminal": 2,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 17,
+              "longest_missed_nm": 73.2445539966642,
+              "metrics": {
+                "dice": 0.7843270830459665,
+                "intersection": 139311,
+                "painted": 174224,
+                "precision": 0.769618756663886,
+                "predicted": 181013,
+                "recall": 0.799608549912756
+              },
+              "pitch_nm": 3.37704955200024,
+              "product": "T44-overlap.json.gz",
+              "receipt": "713ef209b69a51b7b85f12ef8eaaeff07a88ecc5b3d4a9e3f4d5e2f67aa1c7a7",
+              "sha256": "6e72f34e64790d97b947f219bae77c5ae04d9f551f3eb86b63e33bc6be2cdea4",
+              "threshold": 2.5783891677856445
+            }
+          },
+          "T46": {
+            "original": {
+              "chain_count": 5,
+              "counts": {
+                "coincident": 0,
+                "internal": 18,
+                "terminal": 4,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 18,
+              "longest_missed_nm": 20.869825106543622,
+              "metrics": {
+                "dice": 0.7742066308425428,
+                "intersection": 76360,
+                "painted": 103547,
+                "precision": 0.8148282522168749,
+                "predicted": 93713,
+                "recall": 0.7374429003254561
+              },
+              "pitch_nm": 3.37704955200024,
+              "product": "T46-original.json.gz",
+              "receipt": "61d2cafb2b8a94696dc219b7988d1334fb9deb102c68db2b2b450eea13cb49b0",
+              "sha256": "637dbc082194a59c568be28a9fe796909e1611752a0317811e8ec454e89a004c",
+              "threshold": 2.6911966800689697
+            },
+            "overlap": {
+              "chain_count": 5,
+              "counts": {
+                "coincident": 0,
+                "internal": 14,
+                "terminal": 3,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 14,
+              "longest_missed_nm": 48.91339523466107,
+              "metrics": {
+                "dice": 0.7745571498272411,
+                "intersection": 77788,
+                "painted": 103547,
+                "precision": 0.799375199103904,
+                "predicted": 97311,
+                "recall": 0.7512337392681584
+              },
+              "pitch_nm": 3.37704955200024,
+              "product": "T46-overlap.json.gz",
+              "receipt": "a05a5ec54d8518c7360db66570db7b94fb50fb0c872c697ce555c683320e6e97",
+              "sha256": "0feeb0f7e4704df6b8e710c7edb0088b62f14d1e02d805f44afb09a9bb72a7f8",
+              "threshold": 2.5783891677856445
+            }
+          }
+        },
+        "evaluation": {
+          "T05": {
+            "original": {
+              "chain_count": 27,
+              "counts": {
+                "coincident": 0,
+                "internal": 48,
+                "terminal": 26,
+                "whole": 6
+              },
+              "distinct_bounded_spans": 48,
+              "longest_missed_nm": 1454.7391300008471,
+              "metrics": {
+                "dice": 0.26903878689799393,
+                "intersection": 25602,
+                "painted": 61658,
+                "precision": 0.19898339861966052,
+                "predicted": 128664,
+                "recall": 0.41522592364332284
+              },
+              "pitch_nm": 15.6100340973353,
+              "product": "T05-original.json.gz",
+              "receipt": "591b7bde7b8519f8392e277fd6d2c50b7590bec52d6d7d74dbcb0a7d6b55e644",
+              "sha256": "64dde807b743017b5d35836a1dc6ad8ddd5e69bf117a01806930136867789809",
+              "threshold": 2.6911966800689697
+            },
+            "overlap": {
+              "chain_count": 27,
+              "counts": {
+                "coincident": 0,
+                "internal": 54,
+                "terminal": 25,
+                "whole": 8
+              },
+              "distinct_bounded_spans": 54,
+              "longest_missed_nm": 1366.4736100751825,
+              "metrics": {
+                "dice": 0.28907075704001284,
+                "intersection": 26120,
+                "painted": 61658,
+                "precision": 0.21938702660025702,
+                "predicted": 119059,
+                "recall": 0.4236271043498005
+              },
+              "pitch_nm": 15.6100340973353,
+              "product": "T05-overlap.json.gz",
+              "receipt": "f36dfe6dbb5ef1bb686dc88a7799df427003f741264dc477108824f66d825a82",
+              "sha256": "39c6d7bcc77d991a09afddc02446604c971bdae11cba35f8304cdb922fba3605",
+              "threshold": 2.5783891677856445
+            }
+          },
+          "T11": {
+            "original": {
+              "chain_count": 13,
+              "counts": {
+                "coincident": 0,
+                "internal": 25,
+                "terminal": 9,
+                "whole": 4
+              },
+              "distinct_bounded_spans": 25,
+              "longest_missed_nm": 503.0487574044508,
+              "metrics": {
+                "dice": 0.526860987178224,
+                "intersection": 37434,
+                "painted": 63571,
+                "precision": 0.47667799977079117,
+                "predicted": 78531,
+                "recall": 0.5888534080005033
+              },
+              "pitch_nm": 5.51034327145317,
+              "product": "T11-original.json.gz",
+              "receipt": "6dea44a85d81d9f18955648795e2f9e55026c93969da01ca6f618b6fd3854df3",
+              "sha256": "12a10bde728aea1d6a783c28a23a1f2df87d0e7c1dc6ed65947ce90c97fd4e34",
+              "threshold": 2.6911966800689697
+            },
+            "overlap": {
+              "chain_count": 13,
+              "counts": {
+                "coincident": 0,
+                "internal": 30,
+                "terminal": 8,
+                "whole": 3
+              },
+              "distinct_bounded_spans": 30,
+              "longest_missed_nm": 371.9251727081543,
+              "metrics": {
+                "dice": 0.5442383124519887,
+                "intersection": 40029,
+                "painted": 63571,
+                "precision": 0.47921704776726926,
+                "predicted": 83530,
+                "recall": 0.6296739079139859
+              },
+              "pitch_nm": 5.51034327145317,
+              "product": "T11-overlap.json.gz",
+              "receipt": "a90c21d17369b47aa8c4736117d421a5c754abe8e251441d95f5fbce133873a4",
+              "sha256": "4e610240cd7f4956fa07910bd2e619a189d4a00b08bece69a0b1af9bd7b9da1e",
+              "threshold": 2.5783891677856445
+            }
+          },
+          "T17": {
+            "original": {
+              "chain_count": 6,
+              "counts": {
+                "coincident": 0,
+                "internal": 45,
+                "terminal": 10,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 45,
+              "longest_missed_nm": 307.3023923677172,
+              "metrics": {
+                "dice": 0.4770745065062475,
+                "intersection": 22126,
+                "painted": 45318,
+                "precision": 0.4664094942979405,
+                "predicted": 47439,
+                "recall": 0.48823866896156054
+              },
+              "pitch_nm": 3.37704955200024,
+              "product": "T17-original.json.gz",
+              "receipt": "11bad551cd1057efc5f57ba92316c81b7aef5690807e23e7c9e5df82e3a6ef85",
+              "sha256": "f8d069095b833fb3db34e38bfc80775c6c9062b6007d4b7022d4e2ce5da27bcf",
+              "threshold": 2.6911966800689697
+            },
+            "overlap": {
+              "chain_count": 6,
+              "counts": {
+                "coincident": 0,
+                "internal": 45,
+                "terminal": 11,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 45,
+              "longest_missed_nm": 335.5727559835858,
+              "metrics": {
+                "dice": 0.4952750979552863,
+                "intersection": 22563,
+                "painted": 45318,
+                "precision": 0.49269570913855226,
+                "predicted": 45795,
+                "recall": 0.4978816364358533
+              },
+              "pitch_nm": 3.37704955200024,
+              "product": "T17-overlap.json.gz",
+              "receipt": "8f4c36dbf4249f8ade5da34b6df4a6a5bbafd19386c0dedce13b5a03aa4bd803",
+              "sha256": "36ef4a86bff7a575cdf6b88ce87805c193e01df8b349b1f9632744bcc4189492",
+              "threshold": 2.5783891677856445
+            }
+          }
+        }
+      },
+      "T24": {
+        "training": {
+          "T05": {
+            "original": {
+              "chain_count": 27,
+              "counts": {
+                "coincident": 0,
+                "internal": 68,
+                "terminal": 24,
+                "whole": 1
+              },
+              "distinct_bounded_spans": 68,
+              "longest_missed_nm": 517.2371780357037,
+              "metrics": {
+                "dice": 0.4556568170868797,
+                "intersection": 45398,
+                "painted": 61658,
+                "precision": 0.3299129398427394,
+                "predicted": 137606,
+                "recall": 0.7362872619935775
+              },
+              "pitch_nm": 15.6100340973353,
+              "product": "T05-original.json.gz",
+              "receipt": "f440b3e585e55b35a99ee3ce8501e67f0b5c3b09c9d5a6bcbf5ee1604bbba2bf",
+              "sha256": "2a44b7651f94c3ca9d529cf15cb87e2aa6a0da9925a79a4be726da5b66e6765b",
+              "threshold": 2.718871593475342
+            },
+            "overlap": {
+              "chain_count": 27,
+              "counts": {
+                "coincident": 0,
+                "internal": 63,
+                "terminal": 24,
+                "whole": 4
+              },
+              "distinct_bounded_spans": 63,
+              "longest_missed_nm": 613.2290641600487,
+              "metrics": {
+                "dice": 0.4446934785995347,
+                "intersection": 44245,
+                "painted": 61658,
+                "precision": 0.32217311207066035,
+                "predicted": 137333,
+                "recall": 0.7175873365986571
+              },
+              "pitch_nm": 15.6100340973353,
+              "product": "T05-overlap.json.gz",
+              "receipt": "049f16bc8596cc1925ba8a8a70780e66f7634e75bf9f8107fb740e994eeff1b6",
+              "sha256": "3ef9c68b0e3af80e4e0acfdaa47e96af9092b736123f973e3af6629d8a66182c",
+              "threshold": 2.6829240322113037
+            }
+          },
+          "T11": {
+            "original": {
+              "chain_count": 13,
+              "counts": {
+                "coincident": 0,
+                "internal": 40,
+                "terminal": 10,
+                "whole": 1
+              },
+              "distinct_bounded_spans": 40,
+              "longest_missed_nm": 133.40604361266375,
+              "metrics": {
+                "dice": 0.6562502026864878,
+                "intersection": 50590,
+                "painted": 63571,
+                "precision": 0.5583392194949673,
+                "predicted": 90608,
+                "recall": 0.7958031177738277
+              },
+              "pitch_nm": 5.51034327145317,
+              "product": "T11-original.json.gz",
+              "receipt": "e2a8bf4f4d889319eeda2cb4e8f072286b64faa95efa9e5790803022767d757b",
+              "sha256": "b27221fdf232191b7fb318f96629ae57369de97801a332c94e8f0d8679e5cf9e",
+              "threshold": 2.718871593475342
+            },
+            "overlap": {
+              "chain_count": 13,
+              "counts": {
+                "coincident": 0,
+                "internal": 27,
+                "terminal": 9,
+                "whole": 1
+              },
+              "distinct_bounded_spans": 27,
+              "longest_missed_nm": 130.95059513800717,
+              "metrics": {
+                "dice": 0.6414400895287026,
+                "intersection": 50439,
+                "painted": 63571,
+                "precision": 0.5383203304268013,
+                "predicted": 93697,
+                "recall": 0.7934278208617137
+              },
+              "pitch_nm": 5.51034327145317,
+              "product": "T11-overlap.json.gz",
+              "receipt": "0af93cf2cb93b4f044981d1b873718c5933fb109b6ccb42dbca934235e68dc5d",
+              "sha256": "69f7c07f14bb248262fa84f5f19e0666cec2c09bdb93759a4f6a513b572b1520",
+              "threshold": 2.6829240322113037
+            }
+          },
+          "T17": {
+            "original": {
+              "chain_count": 6,
+              "counts": {
+                "coincident": 0,
+                "internal": 20,
+                "terminal": 8,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 20,
+              "longest_missed_nm": 79.83380061510167,
+              "metrics": {
+                "dice": 0.6315477797420512,
+                "intersection": 36260,
+                "painted": 45318,
+                "precision": 0.5216440563364072,
+                "predicted": 69511,
+                "recall": 0.8001235712079086
+              },
+              "pitch_nm": 3.37704955200024,
+              "product": "T17-original.json.gz",
+              "receipt": "25984d5f30d2558886a9ed564b25b1d7b0663736440a35a13d8f2a5f7b1fc861",
+              "sha256": "4e643a1aa7214ca3da0124b587740a1a4ee362fdffcf1f5eb98f59269ee56d8e",
+              "threshold": 2.718871593475342
+            },
+            "overlap": {
+              "chain_count": 6,
+              "counts": {
+                "coincident": 0,
+                "internal": 17,
+                "terminal": 8,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 17,
+              "longest_missed_nm": 149.80615766477317,
+              "metrics": {
+                "dice": 0.6441357660657419,
+                "intersection": 35498,
+                "painted": 45318,
+                "precision": 0.5469561331874702,
+                "predicted": 64901,
+                "recall": 0.7833090604174942
+              },
+              "pitch_nm": 3.37704955200024,
+              "product": "T17-overlap.json.gz",
+              "receipt": "916fd23c2b312684fdadc7c29bc25b129fcbb4407c271aa1a4da1137e113175d",
+              "sha256": "119ba3bb57ca512eea9a9c4e04fda5a223840ca5d99eedeb7fa94525078475fc",
+              "threshold": 2.6829240322113037
+            }
+          },
+          "T28": {
+            "original": {
+              "chain_count": 5,
+              "counts": {
+                "coincident": 0,
+                "internal": 41,
+                "terminal": 3,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 41,
+              "longest_missed_nm": 168.50295755386566,
+              "metrics": {
+                "dice": 0.7436824931070245,
+                "intersection": 117600,
+                "painted": 168338,
+                "precision": 0.7949920906399146,
+                "predicted": 147926,
+                "recall": 0.6985944944100559
+              },
+              "pitch_nm": 5.51034327145317,
+              "product": "T28-original.json.gz",
+              "receipt": "3d49149575028b791e6ce2c8fba23b19a638b0b6f8fc34a11d177da77a197297",
+              "sha256": "3f24b9119510d071b3d4f54dddf485e14cba0ac6eeef04e2cd3807c702e7c953",
+              "threshold": 2.718871593475342
+            },
+            "overlap": {
+              "chain_count": 5,
+              "counts": {
+                "coincident": 0,
+                "internal": 41,
+                "terminal": 3,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 41,
+              "longest_missed_nm": 173.84715560538217,
+              "metrics": {
+                "dice": 0.7413375588624297,
+                "intersection": 116026,
+                "painted": 168338,
+                "precision": 0.8019491291125241,
+                "predicted": 144680,
+                "recall": 0.6892442585750098
+              },
+              "pitch_nm": 5.51034327145317,
+              "product": "T28-overlap.json.gz",
+              "receipt": "732be62c29622cb33ec2c71e6860a4259818a0f94aea2c73538426ff9c442d80",
+              "sha256": "90ddcb1ba06826177e6c413bf026c621dcf0b4e4ccf2dd5bccd14df0c765b075",
+              "threshold": 2.6829240322113037
+            }
+          },
+          "T38": {
+            "original": {
+              "chain_count": 3,
+              "counts": {
+                "coincident": 0,
+                "internal": 7,
+                "terminal": 3,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 7,
+              "longest_missed_nm": 66.09708436396151,
+              "metrics": {
+                "dice": 0.5553086084625564,
+                "intersection": 32731,
+                "painted": 36682,
+                "precision": 0.4030812048964311,
+                "predicted": 81202,
+                "recall": 0.8922904967013794
+              },
+              "pitch_nm": 5.51034327145317,
+              "product": "T38-original.json.gz",
+              "receipt": "9d58de378b42f961025cd9d7d4a0b7447cd8b70e3929f04760d4a344c3b99fc6",
+              "sha256": "219d76c82027a107c7116506d9dce8bb6e4e484f937fef4635b41a5099262526",
+              "threshold": 2.718871593475342
+            },
+            "overlap": {
+              "chain_count": 3,
+              "counts": {
+                "coincident": 0,
+                "internal": 8,
+                "terminal": 3,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 8,
+              "longest_missed_nm": 77.94385855214523,
+              "metrics": {
+                "dice": 0.535131264139581,
+                "intersection": 32879,
+                "painted": 36682,
+                "precision": 0.38142691415313223,
+                "predicted": 86200,
+                "recall": 0.8963251731094269
+              },
+              "pitch_nm": 5.51034327145317,
+              "product": "T38-overlap.json.gz",
+              "receipt": "ff9a37d985db18b3f98b0111398c0f11fb8c9a09899f4e85dd842dbd02158aa8",
+              "sha256": "af18bdc89fabc8ea5886349ac33df8da1077f0c73c428c7aa5333015cd85595a",
+              "threshold": 2.6829240322113037
+            }
+          },
+          "T39": {
+            "original": {
+              "chain_count": 5,
+              "counts": {
+                "coincident": 0,
+                "internal": 27,
+                "terminal": 1,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 27,
+              "longest_missed_nm": 60.80958000544977,
+              "metrics": {
+                "dice": 0.6524757118042943,
+                "intersection": 49396,
+                "painted": 55943,
+                "precision": 0.5174089747349897,
+                "predicted": 95468,
+                "recall": 0.8829701660618844
+              },
+              "pitch_nm": 5.51034327145317,
+              "product": "T39-original.json.gz",
+              "receipt": "fa55826369f2c903c042fd1a0364ea7fae3d5306eafa3d6e4c27260c1d4f4ba3",
+              "sha256": "6220d82cad76b9d41277b33c191b964b2a4f08d704bfd822d35ef7310446c4d2",
+              "threshold": 2.718871593475342
+            },
+            "overlap": {
+              "chain_count": 5,
+              "counts": {
+                "coincident": 0,
+                "internal": 17,
+                "terminal": 1,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 17,
+              "longest_missed_nm": 63.16364159788179,
+              "metrics": {
+                "dice": 0.6510385279820016,
+                "intersection": 48615,
+                "painted": 55943,
+                "precision": 0.5204864940098284,
+                "predicted": 93403,
+                "recall": 0.8690095275548326
+              },
+              "pitch_nm": 5.51034327145317,
+              "product": "T39-overlap.json.gz",
+              "receipt": "4e20d57538d4fa499236b86250dd41e0df5d00b47f2759775db8158b98942f49",
+              "sha256": "781c0538672088928ccced794ce366d4477ad3eddec090545b099eda158953a7",
+              "threshold": 2.6829240322113037
+            }
+          },
+          "T44": {
+            "original": {
+              "chain_count": 6,
+              "counts": {
+                "coincident": 0,
+                "internal": 30,
+                "terminal": 5,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 30,
+              "longest_missed_nm": 76.18704597253097,
+              "metrics": {
+                "dice": 0.7689688880939679,
+                "intersection": 124681,
+                "painted": 174224,
+                "precision": 0.8308909281139834,
+                "predicted": 150057,
+                "recall": 0.7156361924878317
+              },
+              "pitch_nm": 3.37704955200024,
+              "product": "T44-original.json.gz",
+              "receipt": "0e52f836ec5a85f731a072fbc6f68a34b4bb90c1a615bb06ce53a11c283cfbf0",
+              "sha256": "a8542f20315b2dc76a7e26096617e0a34c534fc69731dcdb92eb7cc251c68f21",
+              "threshold": 2.718871593475342
+            },
+            "overlap": {
+              "chain_count": 6,
+              "counts": {
+                "coincident": 0,
+                "internal": 30,
+                "terminal": 3,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 30,
+              "longest_missed_nm": 88.45299268609483,
+              "metrics": {
+                "dice": 0.7677754287490345,
+                "intersection": 124747,
+                "painted": 174224,
+                "precision": 0.8276024493641074,
+                "predicted": 150733,
+                "recall": 0.7160150151529066
+              },
+              "pitch_nm": 3.37704955200024,
+              "product": "T44-overlap.json.gz",
+              "receipt": "34870ff97da90b5f092c12fd04f4fd8d0664e4b2f9d65a94ea9c0c70c67a5e49",
+              "sha256": "77283a1577504a7b4577bb84d8487daf9c3a34651036e350d55f4e7e562a423f",
+              "threshold": 2.6829240322113037
+            }
+          },
+          "T46": {
+            "original": {
+              "chain_count": 5,
+              "counts": {
+                "coincident": 0,
+                "internal": 19,
+                "terminal": 4,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 19,
+              "longest_missed_nm": 32.703557385059916,
+              "metrics": {
+                "dice": 0.7556457405921801,
+                "intersection": 72058,
+                "painted": 103547,
+                "precision": 0.826618639012527,
+                "predicted": 87172,
+                "recall": 0.6958965493930293
+              },
+              "pitch_nm": 3.37704955200024,
+              "product": "T46-original.json.gz",
+              "receipt": "d02a284940e4e4a764865aa118631e719c0125987526dc471d6071e4fef46b13",
+              "sha256": "38e98cb7bc83eacfc1579250314c7bc1054abd07a05290db19fa3e0e7f299268",
+              "threshold": 2.718871593475342
+            },
+            "overlap": {
+              "chain_count": 5,
+              "counts": {
+                "coincident": 0,
+                "internal": 18,
+                "terminal": 5,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 18,
+              "longest_missed_nm": 86.39282189696576,
+              "metrics": {
+                "dice": 0.7527741251435789,
+                "intersection": 72418,
+                "painted": 103547,
+                "precision": 0.8150040514990546,
+                "predicted": 88856,
+                "recall": 0.6993732314794248
+              },
+              "pitch_nm": 3.37704955200024,
+              "product": "T46-overlap.json.gz",
+              "receipt": "2cb82a59674976ea20c7c6b7eeb9edb2f695b1e60da1be7f96114a5c24b87e34",
+              "sha256": "d41f6cec67b2360ead4e4cb3ce617f29c1ee468d7b649bd0a21c55f29012d900",
+              "threshold": 2.6829240322113037
+            }
+          }
+        },
+        "evaluation": {
+          "T26": {
+            "original": {
+              "chain_count": 3,
+              "counts": {
+                "coincident": 0,
+                "internal": 31,
+                "terminal": 2,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 31,
+              "longest_missed_nm": 510.40997347056674,
+              "metrics": {
+                "dice": 0.6717889586151333,
+                "intersection": 90887,
+                "painted": 136871,
+                "precision": 0.6797271727830919,
+                "predicted": 133711,
+                "recall": 0.6640340174324729
+              },
+              "pitch_nm": 3.37704955200024,
+              "product": "T26-original.json.gz",
+              "receipt": "7065bb09475ebd5fddf4b3dba02c04e5f404cf75c737c57006ea973d178da6db",
+              "sha256": "ff5fcf83a7f17fd9c5498c0bb2308ac07c886e1240bf4443b0f0ba50faa79d5d",
+              "threshold": 2.718871593475342
+            },
+            "overlap": {
+              "chain_count": 3,
+              "counts": {
+                "coincident": 0,
+                "internal": 20,
+                "terminal": 2,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 20,
+              "longest_missed_nm": 641.4292219386498,
+              "metrics": {
+                "dice": 0.6811091336015435,
+                "intersection": 91082,
+                "painted": 136871,
+                "precision": 0.6975134207886293,
+                "predicted": 130581,
+                "recall": 0.6654587166017637
+              },
+              "pitch_nm": 3.37704955200024,
+              "product": "T26-overlap.json.gz",
+              "receipt": "56a771d98a3a6803225768a5c70d53badb07598cec61dbccfc76efe1d660ba39",
+              "sha256": "c0d7a28f213a4548b9f32f4a401bfd9f53c0d1e2f09cf7e41deb97c6110dcce6",
+              "threshold": 2.6829240322113037
+            }
+          }
+        }
+      },
+      "T28": {
+        "training": {
+          "T05": {
+            "original": {
+              "chain_count": 27,
+              "counts": {
+                "coincident": 0,
+                "internal": 66,
+                "terminal": 26,
+                "whole": 3
+              },
+              "distinct_bounded_spans": 66,
+              "longest_missed_nm": 591.8425207402479,
+              "metrics": {
+                "dice": 0.46406879355539926,
+                "intersection": 43551,
+                "painted": 61658,
+                "precision": 0.34554961359633113,
+                "predicted": 126034,
+                "recall": 0.7063317006714457
+              },
+              "pitch_nm": 15.6100340973353,
+              "product": "T05-original.json.gz",
+              "receipt": "892d1e4401559c26b445aa9fca5497b77243c7c3dca6ad2e929383ed98d2a27b",
+              "sha256": "85e5d6282890b112cd039cc4e110ed57e712f824f4106d8ca908242783989ecb",
+              "threshold": 2.8880414962768555
+            },
+            "overlap": {
+              "chain_count": 27,
+              "counts": {
+                "coincident": 0,
+                "internal": 62,
+                "terminal": 27,
+                "whole": 3
+              },
+              "distinct_bounded_spans": 62,
+              "longest_missed_nm": 595.872547487705,
+              "metrics": {
+                "dice": 0.4461590820198408,
+                "intersection": 43917,
+                "painted": 61658,
+                "precision": 0.32480825980519046,
+                "predicted": 135209,
+                "recall": 0.7122676700509261
+              },
+              "pitch_nm": 15.6100340973353,
+              "product": "T05-overlap.json.gz",
+              "receipt": "f2e6dbb573fa0a82b5e0e3e69bc269e0ceecb9000021c181c450cbbeb8e99a74",
+              "sha256": "baa5d0c7aff1de027b24a3de1c1a4012f9bb91f3c6ee2db3199e523e00d57efc",
+              "threshold": 2.7120494842529297
+            }
+          },
+          "T11": {
+            "original": {
+              "chain_count": 13,
+              "counts": {
+                "coincident": 0,
+                "internal": 39,
+                "terminal": 8,
+                "whole": 2
+              },
+              "distinct_bounded_spans": 39,
+              "longest_missed_nm": 176.07430624327438,
+              "metrics": {
+                "dice": 0.6656909685197963,
+                "intersection": 47759,
+                "painted": 63571,
+                "precision": 0.5976149957455328,
+                "predicted": 79916,
+                "recall": 0.7512702332824716
+              },
+              "pitch_nm": 5.51034327145317,
+              "product": "T11-original.json.gz",
+              "receipt": "fe488119ba7de3db1ec3ebaf8917d7903f0dd873eb4531a0b0a16b3afd20faf7",
+              "sha256": "58e5e8fd37e53664ea6a416c6a4455ed4047c5cc72b97582aed293ea843dab68",
+              "threshold": 2.8880414962768555
+            },
+            "overlap": {
+              "chain_count": 13,
+              "counts": {
+                "coincident": 0,
+                "internal": 42,
+                "terminal": 10,
+                "whole": 1
+              },
+              "distinct_bounded_spans": 42,
+              "longest_missed_nm": 147.86289617326392,
+              "metrics": {
+                "dice": 0.6507959019659487,
+                "intersection": 48182,
+                "painted": 63571,
+                "precision": 0.5702011834319527,
+                "predicted": 84500,
+                "recall": 0.7579242107250161
+              },
+              "pitch_nm": 5.51034327145317,
+              "product": "T11-overlap.json.gz",
+              "receipt": "e4e43d99d85222edaa679259f3b676b6673526c79ec4e239aef3e142afe6818f",
+              "sha256": "a11e34993935a8f894afc88c41a585c0f6e45bf9745cca72dbd9567a01c3659c",
+              "threshold": 2.7120494842529297
+            }
+          },
+          "T17": {
+            "original": {
+              "chain_count": 6,
+              "counts": {
+                "coincident": 0,
+                "internal": 25,
+                "terminal": 9,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 25,
+              "longest_missed_nm": 100.95207602053274,
+              "metrics": {
+                "dice": 0.6676783868122279,
+                "intersection": 35197,
+                "painted": 45318,
+                "precision": 0.585513948729892,
+                "predicted": 60113,
+                "recall": 0.7766671079924092
+              },
+              "pitch_nm": 3.37704955200024,
+              "product": "T17-original.json.gz",
+              "receipt": "3de66fa0974417d703367c7d9e118549a7c6fd0061e27952edb7e1c8a4ed39a2",
+              "sha256": "b92839ba15c70b033e667e277c2f38a5d7c127eee1b8de6d7dc606459ba33c55",
+              "threshold": 2.8880414962768555
+            },
+            "overlap": {
+              "chain_count": 6,
+              "counts": {
+                "coincident": 0,
+                "internal": 24,
+                "terminal": 9,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 24,
+              "longest_missed_nm": 153.64948045852157,
+              "metrics": {
+                "dice": 0.6762155466088572,
+                "intersection": 34936,
+                "painted": 45318,
+                "precision": 0.6022409929322531,
+                "predicted": 58010,
+                "recall": 0.7709078070523854
+              },
+              "pitch_nm": 3.37704955200024,
+              "product": "T17-overlap.json.gz",
+              "receipt": "8391b58260428e05c3e2db856ef8b2302fae303b3e1147293377ea34e6d3eeaa",
+              "sha256": "817c253ca840840372d8ca92a1f17972f1924e2248526600eba0eb66b1aa0250",
+              "threshold": 2.7120494842529297
+            }
+          },
+          "T26": {
+            "original": {
+              "chain_count": 3,
+              "counts": {
+                "coincident": 0,
+                "internal": 35,
+                "terminal": 0,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 35,
+              "longest_missed_nm": 207.6262936045024,
+              "metrics": {
+                "dice": 0.7891061291475615,
+                "intersection": 102656,
+                "painted": 136871,
+                "precision": 0.8324899442065654,
+                "predicted": 123312,
+                "recall": 0.7500200919113618
+              },
+              "pitch_nm": 3.37704955200024,
+              "product": "T26-original.json.gz",
+              "receipt": "2ad42189aed740cce1a28880e3da4b129d1af8d5737e1c346e7c7c493b76d1fd",
+              "sha256": "6d94739b2c40d46ad2a9f7063525a789eb60f459098432756909a2eba5eaa309",
+              "threshold": 2.8880414962768555
+            },
+            "overlap": {
+              "chain_count": 3,
+              "counts": {
+                "coincident": 0,
+                "internal": 21,
+                "terminal": 1,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 21,
+              "longest_missed_nm": 222.95958485912567,
+              "metrics": {
+                "dice": 0.781999361570383,
+                "intersection": 101665,
+                "painted": 136871,
+                "precision": 0.825591593444966,
+                "predicted": 123142,
+                "recall": 0.7427796976715302
+              },
+              "pitch_nm": 3.37704955200024,
+              "product": "T26-overlap.json.gz",
+              "receipt": "909e5ba0ae13de3bc1cbd45d91390011f5cbb633ad512dc2e3054842838e05a1",
+              "sha256": "ab92f86b82f2027dc33b0830aad8bf7f6d16041e1c417eae551aae9eb1776f10",
+              "threshold": 2.7120494842529297
+            }
+          },
+          "T38": {
+            "original": {
+              "chain_count": 3,
+              "counts": {
+                "coincident": 0,
+                "internal": 7,
+                "terminal": 3,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 7,
+              "longest_missed_nm": 104.19677454477434,
+              "metrics": {
+                "dice": 0.5822793997568544,
+                "intersection": 32090,
+                "painted": 36682,
+                "precision": 0.4363611639923851,
+                "predicted": 73540,
+                "recall": 0.8748159860422006
+              },
+              "pitch_nm": 5.51034327145317,
+              "product": "T38-original.json.gz",
+              "receipt": "635f6397176a8a299756da7aa2bf5ad0268f260ca85cf166f1828e122dbde5bf",
+              "sha256": "15c082279c545284c14f96573fc461ca183b3b27e3f7e063e3dabf43bbb3fea5",
+              "threshold": 2.8880414962768555
+            },
+            "overlap": {
+              "chain_count": 3,
+              "counts": {
+                "coincident": 0,
+                "internal": 8,
+                "terminal": 2,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 8,
+              "longest_missed_nm": 59.510779640813034,
+              "metrics": {
+                "dice": 0.5436603767300101,
+                "intersection": 32643,
+                "painted": 36682,
+                "precision": 0.39138410627787634,
+                "predicted": 83404,
+                "recall": 0.889891499918216
+              },
+              "pitch_nm": 5.51034327145317,
+              "product": "T38-overlap.json.gz",
+              "receipt": "d70dce9269a97542fb277bbb4414acbe3b499831781f93edd336471e05d4c781",
+              "sha256": "2d7d16e8fea9cafdbbe2568333a4dafac7f7f2a06da080083dd5382de3ed4ad4",
+              "threshold": 2.7120494842529297
+            }
+          },
+          "T39": {
+            "original": {
+              "chain_count": 5,
+              "counts": {
+                "coincident": 0,
+                "internal": 29,
+                "terminal": 2,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 29,
+              "longest_missed_nm": 98.54732094686102,
+              "metrics": {
+                "dice": 0.6575245791618524,
+                "intersection": 47517,
+                "painted": 55943,
+                "precision": 0.5363697934304098,
+                "predicted": 88590,
+                "recall": 0.8493824070929339
+              },
+              "pitch_nm": 5.51034327145317,
+              "product": "T39-original.json.gz",
+              "receipt": "07126431b192fb50a37afb17d7b3cfb0f022cc9a34159c60682c4d1c4aba0e48",
+              "sha256": "ac8a4c9c95098395b59f83294a159f4c81d71d24970e18d1792e0a6326657fe6",
+              "threshold": 2.8880414962768555
+            },
+            "overlap": {
+              "chain_count": 5,
+              "counts": {
+                "coincident": 0,
+                "internal": 21,
+                "terminal": 2,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 21,
+              "longest_missed_nm": 76.56132960102724,
+              "metrics": {
+                "dice": 0.6448527969592242,
+                "intersection": 47673,
+                "painted": 55943,
+                "precision": 0.5186696259546968,
+                "predicted": 91914,
+                "recall": 0.8521709597268649
+              },
+              "pitch_nm": 5.51034327145317,
+              "product": "T39-overlap.json.gz",
+              "receipt": "d85e05931b4f6aba4881f7058a9d80d475e24ef63db148532a9accae04035dd0",
+              "sha256": "0a230b50b362c0b5cb089d7b5d74884f2154be98347af94b0a4ac0ed2c0f9d35",
+              "threshold": 2.7120494842529297
+            }
+          },
+          "T44": {
+            "original": {
+              "chain_count": 6,
+              "counts": {
+                "coincident": 0,
+                "internal": 34,
+                "terminal": 4,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 34,
+              "longest_missed_nm": 74.36195292590862,
+              "metrics": {
+                "dice": 0.7642017179031971,
+                "intersection": 122466,
+                "painted": 174224,
+                "precision": 0.837185455589508,
+                "predicted": 146283,
+                "recall": 0.7029226742584259
+              },
+              "pitch_nm": 3.37704955200024,
+              "product": "T44-original.json.gz",
+              "receipt": "3e81383e70ddec122a624683f585a2a96c57b25c91946bf5ecbd6de7988d3b1b",
+              "sha256": "5f666ab4fac316598a94e7dc522aa86e18fc824967b0c6a9bdca5ffed3d6836a",
+              "threshold": 2.8880414962768555
+            },
+            "overlap": {
+              "chain_count": 6,
+              "counts": {
+                "coincident": 0,
+                "internal": 27,
+                "terminal": 4,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 27,
+              "longest_missed_nm": 75.0013629079754,
+              "metrics": {
+                "dice": 0.7698163905060457,
+                "intersection": 125487,
+                "painted": 174224,
+                "precision": 0.8266927546543341,
+                "predicted": 151794,
+                "recall": 0.7202624207916246
+              },
+              "pitch_nm": 3.37704955200024,
+              "product": "T44-overlap.json.gz",
+              "receipt": "1694e3f0ac1131e7cde05b5ada6a8b4cc401b856ef3166e3d0de98ba7445a1c6",
+              "sha256": "724849e7b087a1cdcb92d22f6ceb79cefab1b70305b11d62a9c4874414f94af0",
+              "threshold": 2.7120494842529297
+            }
+          },
+          "T46": {
+            "original": {
+              "chain_count": 5,
+              "counts": {
+                "coincident": 0,
+                "internal": 22,
+                "terminal": 4,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 22,
+              "longest_missed_nm": 60.7570686188841,
+              "metrics": {
+                "dice": 0.7602446384828555,
+                "intersection": 70916,
+                "painted": 103547,
+                "precision": 0.8542655455706266,
+                "predicted": 83014,
+                "recall": 0.6848677412189633
+              },
+              "pitch_nm": 3.37704955200024,
+              "product": "T46-original.json.gz",
+              "receipt": "370d2d44d46c95feaf65c837f43e554017ceae23fa4debc8f5a08e0664264372",
+              "sha256": "692c2e846c0ca1534f5c8823b248080cb592a8586d0932504664dcbf8f962a4e",
+              "threshold": 2.8880414962768555
+            },
+            "overlap": {
+              "chain_count": 5,
+              "counts": {
+                "coincident": 0,
+                "internal": 22,
+                "terminal": 4,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 22,
+              "longest_missed_nm": 71.2639810288225,
+              "metrics": {
+                "dice": 0.7653130945748494,
+                "intersection": 72805,
+                "painted": 103547,
+                "precision": 0.8395894597243845,
+                "predicted": 86715,
+                "recall": 0.7031106647223
+              },
+              "pitch_nm": 3.37704955200024,
+              "product": "T46-overlap.json.gz",
+              "receipt": "d77656ddc985368217a3c63c4382284b9a88ee79bfeb5ce2fbfd6aa81b58e738",
+              "sha256": "761061df985ab17937e95b1ceaaf9ce0ab62dcf2cb37cf5d3c70c47432e2a71b",
+              "threshold": 2.7120494842529297
+            }
+          }
+        },
+        "evaluation": {
+          "T28": {
+            "original": {
+              "chain_count": 5,
+              "counts": {
+                "coincident": 0,
+                "internal": 50,
+                "terminal": 6,
+                "whole": 1
+              },
+              "distinct_bounded_spans": 50,
+              "longest_missed_nm": 1021.7872461066593,
+              "metrics": {
+                "dice": 0.563773070078161,
+                "intersection": 73969,
+                "painted": 168338,
+                "precision": 0.7863270577979994,
+                "predicted": 94069,
+                "recall": 0.4394076203828013
+              },
+              "pitch_nm": 5.51034327145317,
+              "product": "T28-original.json.gz",
+              "receipt": "5b3b01b1e29a9e8d399d1ca55308e55e04d0b8cd8aacfc53939c44456c2766fa",
+              "sha256": "0d7ffd2a6f8621e4aef7dc367c0fd17a37f08a088db44fa32cfbc5f98083627e",
+              "threshold": 2.8880414962768555
+            },
+            "overlap": {
+              "chain_count": 5,
+              "counts": {
+                "coincident": 0,
+                "internal": 47,
+                "terminal": 5,
+                "whole": 1
+              },
+              "distinct_bounded_spans": 47,
+              "longest_missed_nm": 1023.3458065442236,
+              "metrics": {
+                "dice": 0.5885182809493265,
+                "intersection": 78905,
+                "painted": 168338,
+                "precision": 0.7905520488928965,
+                "predicted": 99810,
+                "recall": 0.4687295797740261
+              },
+              "pitch_nm": 5.51034327145317,
+              "product": "T28-overlap.json.gz",
+              "receipt": "bc0a6d247d133b5f6c31813a57e829e28b57be96378aed8fc812516e3440cabf",
+              "sha256": "3369376492059332191f8e61210455f846d682d3e59a6255223f8697aacf8d25",
+              "threshold": 2.7120494842529297
+            }
+          }
+        }
+      },
+      "T32": {
+        "training": {
+          "T05": {
+            "original": {
+              "chain_count": 27,
+              "counts": {
+                "coincident": 0,
+                "internal": 55,
+                "terminal": 19,
+                "whole": 3
+              },
+              "distinct_bounded_spans": 55,
+              "longest_missed_nm": 466.4592246233846,
+              "metrics": {
+                "dice": 0.4366599968126361,
+                "intersection": 49319,
+                "painted": 61658,
+                "precision": 0.3002971370118246,
+                "predicted": 164234,
+                "recall": 0.7998799831327646
+              },
+              "pitch_nm": 15.6100340973353,
+              "product": "T05-original.json.gz",
+              "receipt": "766262de1fca1698bd19c7876266516b9bcad0549a4da33fd9e638043955f29c",
+              "sha256": "ac4db0de524887a898990853475724d417eef6a8fb600e62a2fe62a78d1010ff",
+              "threshold": 2.6221985816955566
+            },
+            "overlap": {
+              "chain_count": 27,
+              "counts": {
+                "coincident": 0,
+                "internal": 46,
+                "terminal": 20,
+                "whole": 3
+              },
+              "distinct_bounded_spans": 46,
+              "longest_missed_nm": 524.1955148746387,
+              "metrics": {
+                "dice": 0.42887196291771595,
+                "intersection": 48621,
+                "painted": 61658,
+                "precision": 0.29452814073091393,
+                "predicted": 165081,
+                "recall": 0.7885594732232638
+              },
+              "pitch_nm": 15.6100340973353,
+              "product": "T05-overlap.json.gz",
+              "receipt": "4007fe628d168a98f08cf1735c719777522647cbdc0157c9b1a68530fab34e0b",
+              "sha256": "f7505796b82a626bbfd6e7b4f1d0659d3851ecaf76165e13eb5c3d31c1a54252",
+              "threshold": 2.539827346801758
+            }
+          },
+          "T11": {
+            "original": {
+              "chain_count": 13,
+              "counts": {
+                "coincident": 0,
+                "internal": 23,
+                "terminal": 8,
+                "whole": 1
+              },
+              "distinct_bounded_spans": 23,
+              "longest_missed_nm": 99.61780405902402,
+              "metrics": {
+                "dice": 0.6611033502438546,
+                "intersection": 53950,
+                "painted": 63571,
+                "precision": 0.541443783181622,
+                "predicted": 99641,
+                "recall": 0.8486574066791461
+              },
+              "pitch_nm": 5.51034327145317,
+              "product": "T11-original.json.gz",
+              "receipt": "d15bf5d1bda97ced21d9988f638fc6321250396faf1b2d9a0bfbc71f11d26fc1",
+              "sha256": "d4c78fa7398f16cbce3abbeceb5e5885159dcfa60c69521a57cc5e01db7a43b1",
+              "threshold": 2.6221985816955566
+            },
+            "overlap": {
+              "chain_count": 13,
+              "counts": {
+                "coincident": 0,
+                "internal": 20,
+                "terminal": 7,
+                "whole": 1
+              },
+              "distinct_bounded_spans": 20,
+              "longest_missed_nm": 114.27153105164435,
+              "metrics": {
+                "dice": 0.6456469095589267,
+                "intersection": 52924,
+                "painted": 63571,
+                "precision": 0.5272890305868287,
+                "predicted": 100370,
+                "recall": 0.8325179720312721
+              },
+              "pitch_nm": 5.51034327145317,
+              "product": "T11-overlap.json.gz",
+              "receipt": "17b3b2cbb0887d90c60b5223702ed200ab10439132602d05f39e754e1ef1c100",
+              "sha256": "0fccc5b3baf02ab1f03cf4fbe8461b871faf6b51ba1eb95dc4a6ef1566c27e4d",
+              "threshold": 2.539827346801758
+            }
+          },
+          "T17": {
+            "original": {
+              "chain_count": 6,
+              "counts": {
+                "coincident": 0,
+                "internal": 10,
+                "terminal": 7,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 10,
+              "longest_missed_nm": 72.96313320066415,
+              "metrics": {
+                "dice": 0.6420347050413909,
+                "intersection": 37499,
+                "painted": 45318,
+                "precision": 0.5244982166585076,
+                "predicted": 71495,
+                "recall": 0.8274637009576769
+              },
+              "pitch_nm": 3.37704955200024,
+              "product": "T17-original.json.gz",
+              "receipt": "107ed1119172a38f2541b0ffad719c830229778a1bd309d7e88302133bc8ea65",
+              "sha256": "90c6b939e9faa50d902f0ca92cd16be3c49157f948230527f03e66d2231d3912",
+              "threshold": 2.6221985816955566
+            },
+            "overlap": {
+              "chain_count": 6,
+              "counts": {
+                "coincident": 0,
+                "internal": 13,
+                "terminal": 5,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 13,
+              "longest_missed_nm": 139.77157735902432,
+              "metrics": {
+                "dice": 0.6496141046519861,
+                "intersection": 36698,
+                "painted": 45318,
+                "precision": 0.5423403186238288,
+                "predicted": 67666,
+                "recall": 0.8097886049693278
+              },
+              "pitch_nm": 3.37704955200024,
+              "product": "T17-overlap.json.gz",
+              "receipt": "5a6ed769dd4f48a6a2365d92de51d9c1ed6cdf0403f15287021420a5cfbed154",
+              "sha256": "4390de81fb240c0e13967f1282ce2382d98addc26e72437792f78f6f3e07d633",
+              "threshold": 2.539827346801758
+            }
+          },
+          "T26": {
+            "original": {
+              "chain_count": 3,
+              "counts": {
+                "coincident": 0,
+                "internal": 11,
+                "terminal": 0,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 11,
+              "longest_missed_nm": 166.31542637578866,
+              "metrics": {
+                "dice": 0.8014173670678219,
+                "intersection": 111276,
+                "painted": 136871,
+                "precision": 0.790160977653433,
+                "predicted": 140827,
+                "recall": 0.8129991013436009
+              },
+              "pitch_nm": 3.37704955200024,
+              "product": "T26-original.json.gz",
+              "receipt": "aff6e70b714613e4fecfb2c3a0b6bc0a139b2fd70c6ad9288be45cb1466f9cc0",
+              "sha256": "bd056659d6f14a2113cb78516526a1f35b4ba166f36d7daa894942af0e940b1a",
+              "threshold": 2.6221985816955566
+            },
+            "overlap": {
+              "chain_count": 3,
+              "counts": {
+                "coincident": 0,
+                "internal": 23,
+                "terminal": 1,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 23,
+              "longest_missed_nm": 195.0437789786498,
+              "metrics": {
+                "dice": 0.7916500630632277,
+                "intersection": 108272,
+                "painted": 136871,
+                "precision": 0.7922496048703389,
+                "predicted": 136664,
+                "recall": 0.7910514279869366
+              },
+              "pitch_nm": 3.37704955200024,
+              "product": "T26-overlap.json.gz",
+              "receipt": "9e2e4b7769f013fcc02e3c3cc2e4a7bb68bb7c3dfbd0da4cfca635cc4507a763",
+              "sha256": "4242756f5acf7e35a9868608f1128c0243593ab3527f9333e89fbcf6ac4541f2",
+              "threshold": 2.539827346801758
+            }
+          },
+          "T28": {
+            "original": {
+              "chain_count": 5,
+              "counts": {
+                "coincident": 0,
+                "internal": 29,
+                "terminal": 3,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 29,
+              "longest_missed_nm": 147.09094040298427,
+              "metrics": {
+                "dice": 0.7617685579658874,
+                "intersection": 126505,
+                "painted": 168338,
+                "precision": 0.7723279425142097,
+                "predicted": 163797,
+                "recall": 0.7514940179876202
+              },
+              "pitch_nm": 5.51034327145317,
+              "product": "T28-original.json.gz",
+              "receipt": "6f5e10e6f1ccb5e42c86faa06c8df5bf611335a676c1a223912287fb7a67cf70",
+              "sha256": "8d630a58ec9d9b17612017595a089e1e685044eb183e2f107490768c2b659ffe",
+              "threshold": 2.6221985816955566
+            },
+            "overlap": {
+              "chain_count": 5,
+              "counts": {
+                "coincident": 0,
+                "internal": 29,
+                "terminal": 4,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 29,
+              "longest_missed_nm": 162.23627393143755,
+              "metrics": {
+                "dice": 0.7612666415945845,
+                "intersection": 126513,
+                "painted": 168338,
+                "precision": 0.771246730920463,
+                "predicted": 164037,
+                "recall": 0.751541541422614
+              },
+              "pitch_nm": 5.51034327145317,
+              "product": "T28-overlap.json.gz",
+              "receipt": "856de8828e73ad9f2bc4d13ce57636cdc9d83e61c3e66c2556a3f2c9dcd6b2ff",
+              "sha256": "0830e374ff0ca113c5cebc091044d444ce636cc63f836b2b013c4c2cd687397f",
+              "threshold": 2.539827346801758
+            }
+          },
+          "T44": {
+            "original": {
+              "chain_count": 6,
+              "counts": {
+                "coincident": 0,
+                "internal": 21,
+                "terminal": 3,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 21,
+              "longest_missed_nm": 50.73089031666256,
+              "metrics": {
+                "dice": 0.7764899876625225,
+                "intersection": 130910,
+                "painted": 174224,
+                "precision": 0.803325969563083,
+                "predicted": 162960,
+                "recall": 0.7513890164386078
+              },
+              "pitch_nm": 3.37704955200024,
+              "product": "T44-original.json.gz",
+              "receipt": "169befe91b7ba26d83b16c08b829269f4c57790b680b6297b83b6ce2fe3a3f63",
+              "sha256": "3b3a1738a40917c1a5155f4305636e8062dce1c23bb4b9b34694729225191801",
+              "threshold": 2.6221985816955566
+            },
+            "overlap": {
+              "chain_count": 6,
+              "counts": {
+                "coincident": 0,
+                "internal": 18,
+                "terminal": 1,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 18,
+              "longest_missed_nm": 62.40571122328559,
+              "metrics": {
+                "dice": 0.7729298451582003,
+                "intersection": 132331,
+                "painted": 174224,
+                "precision": 0.7867946964742256,
+                "predicted": 168190,
+                "recall": 0.7595451832124162
+              },
+              "pitch_nm": 3.37704955200024,
+              "product": "T44-overlap.json.gz",
+              "receipt": "64086594c7646f5df8c28260682b97de071a1cbe19260acee445843b4e5f254d",
+              "sha256": "a987bb4b4aee3ca3bffe6104192009cf8c6d711e573f5a7cfa060140d1c2afcd",
+              "threshold": 2.539827346801758
+            }
+          },
+          "T46": {
+            "original": {
+              "chain_count": 5,
+              "counts": {
+                "coincident": 0,
+                "internal": 18,
+                "terminal": 4,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 18,
+              "longest_missed_nm": 44.802994762109655,
+              "metrics": {
+                "dice": 0.7775567992024215,
+                "intersection": 75652,
+                "painted": 103547,
+                "precision": 0.8309571406603545,
+                "predicted": 91042,
+                "recall": 0.7306054255555449
+              },
+              "pitch_nm": 3.37704955200024,
+              "product": "T46-original.json.gz",
+              "receipt": "608b992068782297f26cf5a46fcb89e0f51eae629c326b27f168bae8175075e0",
+              "sha256": "7aa09be89d8ffac6efb1b76dd0dd78eb69e9207ac5746b0c91573babe57565af",
+              "threshold": 2.6221985816955566
+            },
+            "overlap": {
+              "chain_count": 5,
+              "counts": {
+                "coincident": 0,
+                "internal": 9,
+                "terminal": 4,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 9,
+              "longest_missed_nm": 75.71208645657394,
+              "metrics": {
+                "dice": 0.7785857061271111,
+                "intersection": 76345,
+                "painted": 103547,
+                "precision": 0.8247717819910333,
+                "predicted": 92565,
+                "recall": 0.7372980385718563
+              },
+              "pitch_nm": 3.37704955200024,
+              "product": "T46-overlap.json.gz",
+              "receipt": "5bbd93648c3d7b46a2fd9b05689430e25ba1831f4d8e41247bc9454a9023d7e5",
+              "sha256": "68d27b642b7158f5506ae0a736821808432a8a4ce1341a2d6b69f343e6512ce9",
+              "threshold": 2.539827346801758
+            }
+          }
+        },
+        "evaluation": {
+          "T38": {
+            "original": {
+              "chain_count": 3,
+              "counts": {
+                "coincident": 0,
+                "internal": 11,
+                "terminal": 4,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 11,
+              "longest_missed_nm": 332.0993639973504,
+              "metrics": {
+                "dice": 0.38578949111015465,
+                "intersection": 29130,
+                "painted": 36682,
+                "precision": 0.25478208391278107,
+                "predicted": 114333,
+                "recall": 0.7941224578812497
+              },
+              "pitch_nm": 5.51034327145317,
+              "product": "T38-original.json.gz",
+              "receipt": "4875a1de04cd747098f0a88c61c0b32b46fdad2d99b3b7e3df2a6cce73dcab6a",
+              "sha256": "24ad602e71e4c632be1df3281e97d721d2f4cb9d6a7d03c356330142de585dc5",
+              "threshold": 2.6221985816955566
+            },
+            "overlap": {
+              "chain_count": 3,
+              "counts": {
+                "coincident": 0,
+                "internal": 8,
+                "terminal": 4,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 8,
+              "longest_missed_nm": 330.0938137808776,
+              "metrics": {
+                "dice": 0.39024917365878464,
+                "intersection": 30697,
+                "painted": 36682,
+                "precision": 0.2544554783733152,
+                "predicted": 120638,
+                "recall": 0.8368409574178071
+              },
+              "pitch_nm": 5.51034327145317,
+              "product": "T38-overlap.json.gz",
+              "receipt": "47b91307f836b4e0590d9b0bbff5f6449d13977381f353f07e9b6812c26fd8aa",
+              "sha256": "300a3433569b172fa85e46470a90dfb490ca8b77a57c949b2332223f1478159e",
+              "threshold": 2.539827346801758
+            }
+          },
+          "T39": {
+            "original": {
+              "chain_count": 5,
+              "counts": {
+                "coincident": 0,
+                "internal": 32,
+                "terminal": 5,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 32,
+              "longest_missed_nm": 955.609375395451,
+              "metrics": {
+                "dice": 0.47958225327773396,
+                "intersection": 31915,
+                "painted": 55943,
+                "precision": 0.41366393612608876,
+                "predicted": 77152,
+                "recall": 0.5704913930250434
+              },
+              "pitch_nm": 5.51034327145317,
+              "product": "T39-original.json.gz",
+              "receipt": "2c0a4cbd35671213deb67e0e2acded4bfdffea23fbc5f26b9dad91a502e035ef",
+              "sha256": "9464e25b3aac857e60086c6b44fbc6776e789bee619f668e6559043d5cf31ea4",
+              "threshold": 2.6221985816955566
+            },
+            "overlap": {
+              "chain_count": 5,
+              "counts": {
+                "coincident": 0,
+                "internal": 30,
+                "terminal": 5,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 30,
+              "longest_missed_nm": 815.4116914771823,
+              "metrics": {
+                "dice": 0.4799982243661357,
+                "intersection": 32439,
+                "painted": 55943,
+                "precision": 0.4094799293107801,
+                "predicted": 79220,
+                "recall": 0.5798580698210679
+              },
+              "pitch_nm": 5.51034327145317,
+              "product": "T39-overlap.json.gz",
+              "receipt": "5d8bf1b4f3935771b15117a628c3dc2a4a2a1b3a389ad10af7c22bebe1befd8a",
+              "sha256": "4c889b8783fe5606eebdb339a20a854fc52b9fdd5f3982bdafb599eccc35820d",
+              "threshold": 2.539827346801758
+            }
+          }
+        }
+      },
+      "T40": {
+        "training": {
+          "T05": {
+            "original": {
+              "chain_count": 27,
+              "counts": {
+                "coincident": 0,
+                "internal": 63,
+                "terminal": 24,
+                "whole": 3
+              },
+              "distinct_bounded_spans": 63,
+              "longest_missed_nm": 540.626700487262,
+              "metrics": {
+                "dice": 0.45905578876924014,
+                "intersection": 45273,
+                "painted": 61658,
+                "precision": 0.3339061555027805,
+                "predicted": 135586,
+                "recall": 0.7342599500470336
+              },
+              "pitch_nm": 15.6100340973353,
+              "product": "T05-original.json.gz",
+              "receipt": "d9751996cfd15e239a524a7d77d69a20d9d36477a1be92f50479eb43590486f0",
+              "sha256": "b4316eac11e3ad023d5177e75ecec34bb815787b4e0f86e01835b5944670b62e",
+              "threshold": 2.982198715209961
+            },
+            "overlap": {
+              "chain_count": 27,
+              "counts": {
+                "coincident": 0,
+                "internal": 59,
+                "terminal": 29,
+                "whole": 1
+              },
+              "distinct_bounded_spans": 59,
+              "longest_missed_nm": 567.2711707722201,
+              "metrics": {
+                "dice": 0.44562102779182405,
+                "intersection": 44944,
+                "painted": 61658,
+                "precision": 0.3209002113440338,
+                "predicted": 140056,
+                "recall": 0.7289240650037303
+              },
+              "pitch_nm": 15.6100340973353,
+              "product": "T05-overlap.json.gz",
+              "receipt": "ae3f3772cafa1b10b2af28891ea03383d9e22fbbcf7426f3d818c842745ee4f5",
+              "sha256": "224bc47fa6b94bbd1792f3bf035a6a2606724ac0a969212d211c5aa0e8522bff",
+              "threshold": 2.8096108436584473
+            }
+          },
+          "T11": {
+            "original": {
+              "chain_count": 13,
+              "counts": {
+                "coincident": 0,
+                "internal": 31,
+                "terminal": 10,
+                "whole": 2
+              },
+              "distinct_bounded_spans": 31,
+              "longest_missed_nm": 138.33824123119953,
+              "metrics": {
+                "dice": 0.6644830004896706,
+                "intersection": 50209,
+                "painted": 63571,
+                "precision": 0.5734828842617445,
+                "predicted": 87551,
+                "recall": 0.7898098189425996
+              },
+              "pitch_nm": 5.51034327145317,
+              "product": "T11-original.json.gz",
+              "receipt": "06d9e117d4445b085d1179a684c760c7b9b17c193ba1b0326f82ace83024aaef",
+              "sha256": "cca299d326f21796243ed6e03e1e6ea942007c1b2340cbe02ac66075f8f89ebd",
+              "threshold": 2.982198715209961
+            },
+            "overlap": {
+              "chain_count": 13,
+              "counts": {
+                "coincident": 0,
+                "internal": 27,
+                "terminal": 9,
+                "whole": 1
+              },
+              "distinct_bounded_spans": 27,
+              "longest_missed_nm": 114.592554881937,
+              "metrics": {
+                "dice": 0.6584483829054577,
+                "intersection": 51437,
+                "painted": 63571,
+                "precision": 0.5550795329462802,
+                "predicted": 92666,
+                "recall": 0.8091268031020434
+              },
+              "pitch_nm": 5.51034327145317,
+              "product": "T11-overlap.json.gz",
+              "receipt": "6014b0941570a4b84e4c25593afe00a2764d5fe738c7db2f427c0a6c2a3848da",
+              "sha256": "5b389bb6bd92494e3540ee51af73bfc689fa0250df094bafb63bc0a975214380",
+              "threshold": 2.8096108436584473
+            }
+          },
+          "T17": {
+            "original": {
+              "chain_count": 6,
+              "counts": {
+                "coincident": 0,
+                "internal": 21,
+                "terminal": 8,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 21,
+              "longest_missed_nm": 123.60573942183049,
+              "metrics": {
+                "dice": 0.6684441058845935,
+                "intersection": 35100,
+                "painted": 45318,
+                "precision": 0.5879200026799772,
+                "predicted": 59702,
+                "recall": 0.774526678141136
+              },
+              "pitch_nm": 3.37704955200024,
+              "product": "T17-original.json.gz",
+              "receipt": "8263219373e7adbfed5869e3c4e108c41e30c915a0112ced1b88583197213a14",
+              "sha256": "c5386d2f6d0c02d0f666fc267c6fa2c7b5a99e6d0bccfdf39575930c715c23e4",
+              "threshold": 2.982198715209961
+            },
+            "overlap": {
+              "chain_count": 6,
+              "counts": {
+                "coincident": 0,
+                "internal": 19,
+                "terminal": 7,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 19,
+              "longest_missed_nm": 152.46722884463995,
+              "metrics": {
+                "dice": 0.6656522581895716,
+                "intersection": 34341,
+                "painted": 45318,
+                "precision": 0.5934983235975252,
+                "predicted": 57862,
+                "recall": 0.7577783662121012
+              },
+              "pitch_nm": 3.37704955200024,
+              "product": "T17-overlap.json.gz",
+              "receipt": "6ace2800501f59d2555327872a2bdbc523b551f50b3fb933b07b23c39488baa3",
+              "sha256": "7d97fee11eb6d1d25cc9a6a9afd68bbe9b67a076e0af4a8d98f96dbca09a8398",
+              "threshold": 2.8096108436584473
+            }
+          },
+          "T26": {
+            "original": {
+              "chain_count": 3,
+              "counts": {
+                "coincident": 0,
+                "internal": 34,
+                "terminal": 1,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 34,
+              "longest_missed_nm": 197.48828204715375,
+              "metrics": {
+                "dice": 0.7792301051940016,
+                "intersection": 102002,
+                "painted": 136871,
+                "precision": 0.8164666896126662,
+                "predicted": 124931,
+                "recall": 0.745241870082048
+              },
+              "pitch_nm": 3.37704955200024,
+              "product": "T26-original.json.gz",
+              "receipt": "6a1b569fdda5a450f1e48a06738fa951fcbca05aca7f9b9bc402e5d7b84b4fca",
+              "sha256": "f7e188ae6ea208376a7257a592b3a120c61eac6e86a99e9282cd38b981741366",
+              "threshold": 2.982198715209961
+            },
+            "overlap": {
+              "chain_count": 3,
+              "counts": {
+                "coincident": 0,
+                "internal": 24,
+                "terminal": 1,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 24,
+              "longest_missed_nm": 366.10880051400886,
+              "metrics": {
+                "dice": 0.77176089053176,
+                "intersection": 100425,
+                "painted": 136871,
+                "precision": 0.813961970529592,
+                "predicted": 123378,
+                "recall": 0.7337200721847579
+              },
+              "pitch_nm": 3.37704955200024,
+              "product": "T26-overlap.json.gz",
+              "receipt": "bb0975763c7156732aea8d13d8fb6dd74a223e6e701cc0e4f6e8e9fb8134a57f",
+              "sha256": "5963c92faf445575ac3c756918fcdc428af70de2e9b58f8416b9b0c5c44a6df1",
+              "threshold": 2.8096108436584473
+            }
+          },
+          "T28": {
+            "original": {
+              "chain_count": 5,
+              "counts": {
+                "coincident": 0,
+                "internal": 41,
+                "terminal": 3,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 41,
+              "longest_missed_nm": 128.9000886754676,
+              "metrics": {
+                "dice": 0.7412540224653296,
+                "intersection": 116441,
+                "painted": 168338,
+                "precision": 0.798443446360613,
+                "predicted": 145835,
+                "recall": 0.6917095367653174
+              },
+              "pitch_nm": 5.51034327145317,
+              "product": "T28-original.json.gz",
+              "receipt": "9ab2f63b6dff2400a1cf4e404bfd5dd9ba42ee6d405ac3877bd32216a12a6306",
+              "sha256": "bf656490ab5b7f45417445fc353cc35906742d9ce6b37d334bc7e58a32a20fa6",
+              "threshold": 2.982198715209961
+            },
+            "overlap": {
+              "chain_count": 5,
+              "counts": {
+                "coincident": 0,
+                "internal": 34,
+                "terminal": 3,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 34,
+              "longest_missed_nm": 148.854806864378,
+              "metrics": {
+                "dice": 0.7422985180673974,
+                "intersection": 117010,
+                "painted": 168338,
+                "precision": 0.7963872970066564,
+                "predicted": 146926,
+                "recall": 0.6950896410792572
+              },
+              "pitch_nm": 5.51034327145317,
+              "product": "T28-overlap.json.gz",
+              "receipt": "b200a4674d60df82272be1e0d5df79243cbe6ba14f1ec4752f8a3373c5f1b65a",
+              "sha256": "bf5811e710cd43ca6a10787ce80c40886ed92d600fc71c63ec8a23bc70fbca0e",
+              "threshold": 2.8096108436584473
+            }
+          },
+          "T38": {
+            "original": {
+              "chain_count": 3,
+              "counts": {
+                "coincident": 0,
+                "internal": 11,
+                "terminal": 4,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 11,
+              "longest_missed_nm": 83.23136291065697,
+              "metrics": {
+                "dice": 0.5628618548019229,
+                "intersection": 32082,
+                "painted": 36682,
+                "precision": 0.41495718757275524,
+                "predicted": 77314,
+                "recall": 0.8745978954255493
+              },
+              "pitch_nm": 5.51034327145317,
+              "product": "T38-original.json.gz",
+              "receipt": "4986c37f84aebb3f50bbd197558cc89c4eb11843d6036b777e5181b23426145f",
+              "sha256": "e9f3f170deb28ebef7bb0b37f1e9d0c3b2602a69f94237a1f985c10def4286ee",
+              "threshold": 2.982198715209961
+            },
+            "overlap": {
+              "chain_count": 3,
+              "counts": {
+                "coincident": 0,
+                "internal": 7,
+                "terminal": 4,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 7,
+              "longest_missed_nm": 52.478797091781715,
+              "metrics": {
+                "dice": 0.5304585789235055,
+                "intersection": 32759,
+                "painted": 36682,
+                "precision": 0.3772774386732696,
+                "predicted": 86830,
+                "recall": 0.8930538138596587
+              },
+              "pitch_nm": 5.51034327145317,
+              "product": "T38-overlap.json.gz",
+              "receipt": "0ce9beba52ddc09a5227df96ce006270cf53d7e5ac2027108c69852dc32df140",
+              "sha256": "8e6827691ffa49ca0ad982c44375a1e3755e3c88070933837c4d06efd7c97dc9",
+              "threshold": 2.8096108436584473
+            }
+          },
+          "T39": {
+            "original": {
+              "chain_count": 5,
+              "counts": {
+                "coincident": 0,
+                "internal": 25,
+                "terminal": 3,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 25,
+              "longest_missed_nm": 124.16230669107529,
+              "metrics": {
+                "dice": 0.655932811411931,
+                "intersection": 46626,
+                "painted": 55943,
+                "precision": 0.5407543143440341,
+                "predicted": 86224,
+                "recall": 0.8334554814722128
+              },
+              "pitch_nm": 5.51034327145317,
+              "product": "T39-original.json.gz",
+              "receipt": "f31b273e51dc7db31d08f0b4ecb0581cd8d73a3548af41ee9e02867f9fda8504",
+              "sha256": "beec9cff2d474bdae346204acad20cb967d9af4274d023b2c9db360f13cb6bc1",
+              "threshold": 2.982198715209961
+            },
+            "overlap": {
+              "chain_count": 5,
+              "counts": {
+                "coincident": 0,
+                "internal": 23,
+                "terminal": 2,
+                "whole": 0
+              },
+              "distinct_bounded_spans": 23,
+              "longest_missed_nm": 93.68255454642502,
+              "metrics": {
+                "dice": 0.6598306337979045,
+                "intersection": 47296,
+                "painted": 55943,
+                "precision": 0.5410513069839272,
+                "predicted": 87415,
+                "recall": 0.8454319575281983
+              },
+              "pitch_nm": 5.51034327145317,
+              "product": "T39-overlap.json.gz",
+              "receipt": "959b1c44f402b0ecaddbf4f99b6a19584a6ca96c286f73a4b097a3754a15ac98",
+              "sha256": "0f2f5aae6c8d6ba99710992f1357ddd65db47f0c9cea6479a87faef4fe554511",
+              "threshold": 2.8096108436584473
+            }
+          }
+        },
+        "evaluation": {
+          "T44": {
+            "original": {
+              "chain_count": 6,
+              "counts": {
+                "coincident": 0,
+                "internal": 31,
+                "terminal": 6,
+                "whole": 2
+              },
+              "distinct_bounded_spans": 31,
+              "longest_missed_nm": 712.4046635700835,
+              "metrics": {
+                "dice": 0.5669562121751514,
+                "intersection": 79629,
+                "painted": 174224,
+                "precision": 0.7464565600509956,
+                "predicted": 106676,
+                "recall": 0.4570495454128019
+              },
+              "pitch_nm": 3.37704955200024,
+              "product": "T44-original.json.gz",
+              "receipt": "c44560d057f310b6b88a2401efaa4303751dd4591dd9f76373431e3a064647e0",
+              "sha256": "edb6ef8f6d59d0df291915f07e7df326f38ecb2c9fd5b566e74a1fe09abd5130",
+              "threshold": 2.982198715209961
+            },
+            "overlap": {
+              "chain_count": 6,
+              "counts": {
+                "coincident": 0,
+                "internal": 32,
+                "terminal": 6,
+                "whole": 2
+              },
+              "distinct_bounded_spans": 32,
+              "longest_missed_nm": 647.9841540503462,
+              "metrics": {
+                "dice": 0.5843342896275356,
+                "intersection": 83407,
+                "painted": 174224,
+                "precision": 0.7497056259157057,
+                "predicted": 111253,
+                "recall": 0.47873427311966205
+              },
+              "pitch_nm": 3.37704955200024,
+              "product": "T44-overlap.json.gz",
+              "receipt": "e6bce75ff7986240ec1b1c8cb397f2fe5fd6fb0e183335e8b126bfc6033a47e4",
+              "sha256": "1af7c4b1442678563186fee2c997176acfb5cf36b9d699afe00c63c9d258b8b2",
+              "threshold": 2.8096108436584473
+            }
+          },
+          "T46": {
+            "original": {
+              "chain_count": 5,
+              "counts": {
+                "coincident": 0,
+                "internal": 20,
+                "terminal": 7,
+                "whole": 1
+              },
+              "distinct_bounded_spans": 20,
+              "longest_missed_nm": 956.9427869870846,
+              "metrics": {
+                "dice": 0.3173098195379413,
+                "intersection": 20080,
+                "painted": 103547,
+                "precision": 0.8723986618586262,
+                "predicted": 23017,
+                "recall": 0.19392160081895177
+              },
+              "pitch_nm": 3.37704955200024,
+              "product": "T46-original.json.gz",
+              "receipt": "062c416e546585f7f10e6f138cd559424df0d2038e31509afb408176d74425b8",
+              "sha256": "4e2449116931118776e64a1a1b7e4fe48d00433b5486305f3111a2ce6903fb3f",
+              "threshold": 2.982198715209961
+            },
+            "overlap": {
+              "chain_count": 5,
+              "counts": {
+                "coincident": 0,
+                "internal": 17,
+                "terminal": 7,
+                "whole": 1
+              },
+              "distinct_bounded_spans": 17,
+              "longest_missed_nm": 701.5949578236907,
+              "metrics": {
+                "dice": 0.35082548989353496,
+                "intersection": 22737,
+                "painted": 103547,
+                "precision": 0.8720515475779542,
+                "predicted": 26073,
+                "recall": 0.21958144610659894
+              },
+              "pitch_nm": 3.37704955200024,
+              "product": "T46-overlap.json.gz",
+              "receipt": "f81da229d6101a96213d459676d841d352a8c1883edd48a871f0732a2078a83a",
+              "sha256": "68f9251461d02d24188512bbbacc5e392e8fc98d8d6a9f5978b8ac9121c1f6ff",
+              "threshold": 2.8096108436584473
+            }
+          }
+        }
+      }
+    },
+    "training_barrier": "85849c427f718e5d3ea0982cb88adeeb54a2872a8294b417eba42e757b2c559f"
+  }
+}

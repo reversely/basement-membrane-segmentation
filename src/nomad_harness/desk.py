@@ -154,6 +154,8 @@ def command_history(state=STATE, *, progress=True):
             row['study_id'] = args[args.index('--id')+1]
         if args[0]=='trial' and '--id' in args and args.index('--id')+1<len(args):
             row['trial_id'] = args[args.index('--id')+1]
+        if args[0]=='cycle' and args[-1] in ('run','resume') and '--id' in args and args.index('--id')+1<len(args):
+            row['cycle_id'] = args[args.index('--id')+1]
         records.append(row)
     if progress:
         active = {r['trial_id'] for r in records if r.get('trial_id') and r['status']=='running'}

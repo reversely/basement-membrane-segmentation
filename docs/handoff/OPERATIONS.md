@@ -47,6 +47,14 @@ private pixels.
 
 ## Follow score-triggered comparisons
 
+The Trials pane and dashboard separate waiting comparisons from active
+numeric ledgers. A queue entry requires a running supervisor, a matching
+public registration and the controller's recorded capacity decision.
+Use the `trial_queue` field in `/api/overview` or `/api/research` to inspect
+those entries. Each identifies its cycle, trial, registration, current
+occupancy and limit. A completed or superseded job never consumes a slot.
+The original queue and dispatch events remain in each local cycle record.
+
 The [paired depth study](../progress/cycles/depth-pairing/protocol.md)
 is a child of the same supervisor. The pilot must reproduce the released
 training projections, optimized cutoffs and independently matched operating

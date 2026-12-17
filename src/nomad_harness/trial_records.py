@@ -117,6 +117,31 @@ def classify(trials,running,successors):
             task.update(ledger_status='running',status='interrupted')
 
 
+def capacity_queue(programs,cycles,commands,trials):
+    """Show capacity waits only while the owning controller and registration are current."""
+    active = [j for j in commands if j['status'] in ('running','starting')]
+    owners = {j['cycle_id'] for j in active if j.get('cycle_id')}
+    occupied = {j[key] for j in active for key in ('trial_id','study_id') if j.get(key)}
+    seen = occupied | {r['id'] for r in trials}
+    plans = {p['id']:p['plan'] for p in programs}
+    waiting = []
+    for cycle in cycles:
+        parent = plans[cycle['id']]['policy'].get('predecessor')
+        if cycle['status']!='running' or not owners.intersection((cycle['id'],parent)):
+            continue
+        for name,identity in cycle.get('numeric_queue',{}).items():
+            root = AREAS.parent/'experiments'/slug(name)
+            if name in seen or (root/'results.json').exists():
+                continue
+            reg = read(root/'registration.json')
+            if digest(reg)!=identity or reg['design']['cycle']!=cycle['id'] or reg['design']['proposal']!=name:
+                raise ValueError('Numeric queue is disconnected from the registered trial')
+            seen.add(name)
+            waiting.append(dict(id=name,registration=identity,cycle=cycle['id'],occupied=len(occupied),
+                                capacity=cycle['limits']['active_trials']))
+    return waiting
+
+
 def live(record, *, commands=None):
     """Show live stage counts without writing workstation state into the published map."""
     from .desk import command_history,trial_status
@@ -131,9 +156,14 @@ def live(record, *, commands=None):
     output['trials'] = trials
     from .cycle_records import local_status
     output['cycle_status'] = local_status(output['cycles'])
+    output['trial_queue'] = capacity_queue(output['cycles'],output['cycle_status'],commands,trials)
+    waiting = {r['id']:r['registration'] for r in output['trial_queue']}
     by_name = {r['id']:r for r in trials}
     for area in output['areas']:
         for topic in area['threads']:
+            if (topic.get('trial') in waiting and 'outcome' not in topic
+                    and topic['registration']['identity']==waiting[topic['trial']]):
+                topic['status'] = 'Queued'
             task = by_name.get(topic.get('trial'))
             if not task or 'outcome' in topic or task['registration']!=topic['registration']['identity']:
                 continue

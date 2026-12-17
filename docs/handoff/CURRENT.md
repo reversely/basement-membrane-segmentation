@@ -29,6 +29,16 @@ heads in T01, T24 and T32 on both grids. The supervisor registered a
 [training-only cost check](../progress/threads/depth-pair-cost.md) at
 19:02 UTC. No new fits are charged by that check. The [paired protocol](../progress/cycles/depth-pairing/protocol.md)
 requires a cost forecast and a separate admission before training.
+The controller recorded the capacity wait, then started the rehearsal
+at 19:07 UTC when the omission inventory released its slot.
+
+The [omission inventory](../progress/threads/late-gap-inventory.md)
+replayed all 14 jobs. Every region has bounded marked misses in training
+and evaluation on both grids. T28 had 50 on the original grid and 47
+on overlap. The [independent reassessment](../progress/cycles/omission-check/assessment.json)
+resolved the apparent missing assignment. All 15 trained models retained
+the signed weights. A new directional comparison must distinguish
+intensity effects from the additional evidence supplied by tangents.
 
 The [recognition study](../progress/maps/reference-recognition.md) follows
 precision gains accompanied by losses in recall and route preference in

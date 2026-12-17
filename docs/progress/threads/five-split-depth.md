@@ -101,13 +101,13 @@ Changes use the active joint classifier as control. Matched recall uses a second
 
 ## Next decision
 
-Needs additional evidence · The missing assignment record is consequential because reproducing the frozen inputs requires recovering the original assignments. The proposal does not establish whether they can be recovered from supplied observations or verifiable derived products. Inventing assignments would be impermissible. The marked gaps must already exist. Independent adjudicated tracing is needed only for subsequent claims.
+Internal omissions were verified in both partitions on both grids. Investigate · Register a separate controlled protocol for the exact proposed correction. The completed audit authorizes no fit. Preserve frozen inputs, training-only parameter selection and calibration, unchanged late averaging and the equal-budget intensity-only control. Match training recall within 0.000001. Against either control on either grid, close for nonnegative mean regional, T28 or any leave-one-region-out omission difference, negative overlap Dice difference or negative matched-training-recall evaluation recall difference. Preserve every failure without threshold rescue.
 
 [Screened literature and proposals](../literature/representation/README.md) · [Screening decisions](../literature/representation/screening.json)
 
-**Trigger absent** · [Can local contrast guide depth selection where fixed mixing misses faint continuations? Test a single contrast-dependent gate between frozen depth predictions, calibrated exclusively on training drawings. Compare against constant late averaging on both grids using the existing drawings and signed masks. Require lower regional omission without sacrificing Dice or matched recall, especially in T28. Close this hypothesis if constant averaging matches or exceeds it.](../literature/agenda.md#after-five-split-depth)
+**Future protocol** · [Can local contrast guide depth selection where fixed mixing misses faint continuations? Test a single contrast-dependent gate between frozen depth predictions, calibrated exclusively on training drawings. Compare against constant late averaging on both grids using the existing drawings and signed masks. Require lower regional omission without sacrificing Dice or matched recall, especially in T28. Close this hypothesis if constant averaging matches or exceeds it.](../literature/agenda.md#after-five-split-depth)
 
-Requires admissible acquired evidence.
+Register a separate controlled protocol for the exact proposed correction. The completed audit authorizes no fit. Preserve frozen inputs, training-only parameter selection and calibration, unchanged late averaging and the equal-budget intensity-only control. Match training recall within 0.000001. Against either control on either grid, close for nonnegative mean regional, T28 or any leave-one-region-out omission difference, negative overlap Dice difference or negative matched-training-recall evaluation recall difference. Preserve every failure without threshold rescue.
 
 ## Worklog
 
@@ -222,6 +222,18 @@ Original grid · Late average 50.69% Dice. Change against the middle head +2.578
 2026-12-17 · 19:02 UTC · Registration · [Full entry](../cycles/journal.md#depth-pair-cost-registered)
 
 Ten archived heads and six training maps. No held prediction or new fit.
+
+### Internal omissions in marked chains
+
+2026-12-17 · 19:07 UTC · Measured result · [Full entry](../cycles/journal.md#late-gap-inventory-result)
+
+Internal omissions were verified in both partitions on both grids.
+
+### Internal omissions in marked chains · investigate
+
+2026-12-17 · 19:08 UTC · Reassessment · [Full entry](../cycles/journal.md#late-gap-inventory-assessment)
+
+The supplied audit resolves the assignment concern. All fifteen routed fits retained their recorded parent weights. Both original classifier state hashes are recorded per fold. Late averaging uses the two parent logits before thresholding. No reassignment or reconstruction is needed. The audit confirms frozen provenance, separated training and evaluation, calibration, registered drawings, physical scales and signed masks. Distinct bounded marked omissions occur in every fold and partition on both grids. T28 has 50 original and 47 overlap held spans, with training coverage confirmed. The acquired images and drawings support investigating intensity profiles, training-only correction and calibration. The controls are derivable from the frozen inputs.
 
 ## Related questions
 

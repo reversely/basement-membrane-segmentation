@@ -399,7 +399,7 @@ def overview():
             trial_topics[name] = dict(area=area['id'], thread=topic['id'], title=topic['title'], status=topic['status'],
                                       published=bool(topic.get('outcome')), effect=result.get('delta'),
                                       comparison=result.get('name'))
-            if topic.get('trigger') and not topic.get('outcome'):
+            if (topic.get('trigger') or topic.get('criterion')) and not topic.get('outcome'):
                 trial_topics[name]['test'] = topic['control']
             if topic.get('registration',{}).get('design',{}).get('operator')=='directional-continuity' and topic.get('outcome'):
                 trial_topics[name].update(profiles=sorted(topic['outcome']['results']['fields']),
@@ -410,6 +410,7 @@ def overview():
                   proposals=len(a['literature']['proposals']) if a['literature'] else 0) for a in record['areas']]
     return dict(runs=sorted(runs,key=lambda r:r['started']), journal=text, entries=record['entries'],
                 commands=show_progress(commands,record['trials']),trials=record['trials'],trial_topics=trial_topics,
+                trial_queue=record['trial_queue'],
                 strongest_readout_control=record.get('strongest_readout_control'),
                 areas=areas, comparison=record['comparison']['estimate'],best_fixed=record.get('best_fixed'), **journey())
 

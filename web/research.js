@@ -370,9 +370,24 @@ function trialProgress(summary){
   live.setAttribute('aria-live','polite');
   const badge=summary.querySelector('.status');
   summary.append(live);
-  function render(trials){
+  function render(trials,queue=[]){
     const info=trials.find(t=>t.id===name&&t.registration===thread.registration.identity);
-    if(!info)return;
+    const waiting=queue.find(t=>t.id===name&&t.registration===thread.registration.identity);
+    if(!info){
+      if(waiting){
+        badge.textContent='Queued';
+        badge.className='status queued';
+        const text=waiting.occupied>=waiting.capacity?
+          'All '+waiting.capacity+' numeric slots are in use. The supervisor will start this study when a slot opens.':
+          'Waiting for the supervisor to start the study.';
+        live.replaceChildren(el('p',text));
+      }else if(badge.classList.contains('queued')){
+        badge.textContent='Registered';
+        badge.className='status registered';
+        live.replaceChildren();
+      }
+      return;
+    }
     live.replaceChildren();
     const step=info.stages.find(s=>s.phase===info.current?.phase)||info.stages.at(-1);
     badge.textContent=info.status.charAt(0).toUpperCase()+info.status.slice(1);
@@ -385,6 +400,8 @@ function trialProgress(summary){
     const labels={allocation:'Check training weights',fit:'Train classifiers',reference:'Verify parent',
       bank:'Collect training examples',project:'Match training fields',
       bound:'Bound the possible weight changes',training:'Reproduce training projections',
+      verify:'Check schedules and original heads',pilot:'Time training projections and calibration',
+      measure:'Measure training diagnostics and storage',
       calibrate:'Calibrate thresholds',predict:'Seal predictions',evaluate:'Measure agreement'};
     const title=labels[step.phase]||step.phase, row=el('div',null,'trialStage');
     const track=el('progress');
@@ -404,14 +421,15 @@ function trialProgress(summary){
     }
     if(step.blocked)live.append(el('small',step.blocked+' jobs require attention.'));
   }
-  render(data.trials||[]);
+  render(data.trials||[],data.trial_queue);
   async function update(){
     if(!live.isConnected)return;
     if(!document.hidden){
       try{
         const response=await fetch('/api/overview',{cache:'no-store'});
         if(!response.ok)throw Error();
-        render((await response.json()).trials);
+        const snapshot=await response.json();
+        render(snapshot.trials,snapshot.trial_queue);
         if(live.querySelector('a'))return;
       }catch{
         live.replaceChildren(el('small','Live progress is unavailable. Reconnecting…'));

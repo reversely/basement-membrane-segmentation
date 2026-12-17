@@ -1,0 +1,22 @@
+{
+  "response_digest": "6d20470f2b7fdbd47d67151fa2c1fe8af6c0f50dc20d7fe2707ca86dfa62b093",
+  "turn": "cb03378854bbc50fa13f5dad1ed0b4671bd162dbc9798f70128c38f94d9437fc",
+  "usage": {
+    "input_tokens": 14032,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 395,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T19:08:03.410303+00:00",
+  "assessment": {
+    "action": "investigate",
+    "source": "verified",
+    "finding": "The supplied audit resolves the assignment concern. All fifteen routed fits retained their recorded parent weights. Both original classifier state hashes are recorded per fold. Late averaging uses the two parent logits before thresholding. No reassignment or reconstruction is needed. The audit confirms frozen provenance, separated training and evaluation, calibration, registered drawings, physical scales and signed masks. Distinct bounded marked omissions occur in every fold and partition on both grids. T28 has 50 original and 47 overlap held spans, with training coverage confirmed. The acquired images and drawings support investigating intensity profiles, training-only correction and calibration. The controls are derivable from the frozen inputs.",
+    "counterexample": "Intensity alone may explain any improvement. Constant late averaging already beat the split by 0.00531 Dice and 0.03230 precision. T28 lost 308.82 nm despite improved precision, matched-recall Dice fell 0.03168, and reversed assignment slightly improved Dice. Late averaging itself increased mean longest omission by 71.34 nm versus the middle readout. None establishes a directional advantage.",
+    "limitation": "The inventory establishes eligibility only. Bounded marked omissions need not be short, directionally aligned, intensity-supported or anatomically continuous. They provide no evidence of a real anatomical interruption. The nine reused drawings cannot establish independent efficacy, connectivity, false-bridge rates or noise robustness.",
+    "next": "Register a separate controlled protocol for the exact proposed correction. The completed audit authorizes no fit. Preserve frozen inputs, training-only parameter selection and calibration, unchanged late averaging and the equal-budget intensity-only control. Match training recall within 0.000001. Against either control on either grid, close for nonnegative mean regional, T28 or any leave-one-region-out omission difference, negative overlap Dice difference or negative matched-training-recall evaluation recall difference. Preserve every failure without threshold rescue."
+  },
+  "packet": "ba8a820510457ef610e46dea5859b0a636e853e4e7e780d3263807b69ee46a16",
+  "result": "b06b55c25735c09b8c5bfad698ab87058472b4342e91938f22dbb18d08f8b5c6"
+}

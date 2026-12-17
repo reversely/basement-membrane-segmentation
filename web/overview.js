@@ -294,13 +294,21 @@ async function refreshImagePreviews(){
   }
 }
 
-function collectWork({runs,trials=[],trial_topics:trialTopics={},commands=[],comparison},agents){
+function collectWork({runs,trials=[],trial_topics:trialTopics={},trial_queue:queue=[],commands=[],comparison},agents){
   const rows=agents.map(agent=>({
     title:agent.name, kind:agent.role?'Agent · '+agent.role:'Workspace session', agent:true,
     state:agent.state, at:agent.seen||agent.changed,
     output:agent.has_output?{id:agent.id,label:'Read output'}:null
   }));
   const trialIds=new Set(trials.map(trial=>trial.id));
+  for(const item of queue){
+    const topic=trialTopics[item.id];
+    if(!topic||trialIds.has(item.id))continue;
+    rows.push({title:topic.title,kind:'Registered study',state:'queued',
+      href:topicURL({area:topic.area,id:topic.thread}),
+      plan:item.occupied>=item.capacity?item.occupied+' of '+item.capacity+' numeric slots in use. Starts when a slot opens.':
+        'Waiting for the supervisor to start the study.'});
+  }
   for(const trial of trials){
     const topic=trialTopics[trial.id];
     const href=topic?'/research?'+new URLSearchParams({area:topic.area,thread:topic.thread}):null;
@@ -363,6 +371,7 @@ function renderWork(){
   const active=work.filter(row=>activeStates.has(row.state)).sort((a,b)=>
     Number(!!b.agent)-Number(!!a.agent)||Number(!!b.numeric)-Number(!!a.numeric));
   const attention=work.filter(row=>attentionStates.has(row.state)||(row.blocked&&row.state!=='superseded'));
+  const queue=work.filter(row=>row.state==='queued');
   const outputs=work.filter(row=>row.output&&row.state!=='superseded');
   $('activeCount').textContent=active.length;
   $('attentionCount').textContent=attention.length;
@@ -373,13 +382,14 @@ function renderWork(){
   $('currentBreakdown').textContent=[
     $('agentUnavailable').hidden?agents+' active agent'+(agents===1?'':'s'):'Workspace agent status unavailable',
     trials+' numeric trial'+(trials===1?'':'s'),
+    queue.length?queue.length+' queued':'',
     studies?studies+' adaptive stud'+(studies===1?'y':'ies'):'',
     others?others+' other task'+(others===1?'':'s'):''
   ].filter(Boolean).join(' · ');
   $('workTable').hidden=view==='recent';
   $('workLanes').hidden=view!=='recent';
   if(view==='recent'){
-    const current=[...new Set([...active,...attention])];
+    const current=[...new Set([...active,...queue,...attention])];
     const recent=outputs.filter(item=>!current.includes(item)).slice(0,5);
     $('currentWork').replaceChildren(...current.map(workRow));
     $('recentOutputs').replaceChildren(...recent.map(workRow));

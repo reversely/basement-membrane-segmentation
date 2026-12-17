@@ -16,14 +16,15 @@ decision before registration. Neither can renew the parent allowance.
   requires lower held-row error, joint edge support and all-site coverage.
   Keep anatomical boundary accuracy unresolved.
 - [The late-average omission follow-up](../progress/maps/depth-readouts-result.md)
-  requires two recovered neighbours around an internal missed drawing
-  span. Authenticate both training projections and the released field
-  maps with the corresponding fold's two frozen heads before fitting.
+  passed the [prerequisite review](../progress/cycles/omission-check/assessment.json).
+  Test tangent-guided recovery against unchanged late averaging and an
+  intensity-only correction with the same pixel budget. Fit one strength
+  on training data. Require matched training recall within 0.000001.
 
 The [difficulty review](../progress/cycles/difficulty-check/assessment.json)
 closed the 105-fit comparison as infeasible. Retain the bound alongside
 the rejected experiment. The [omission inventory](../progress/cycles/omission-check/protocol.md)
-can supply evidence for the missing-assignment deferral. Neither is
+resolved the missing-assignment deferral. Neither is
 a mask candidate. Keep the original decision, the new evidence and the
 reassessment together. The [two-depth pairing proposal](../progress/maps/depth-pairing.md)
 needs a separate training budget, schedule proof and admission.

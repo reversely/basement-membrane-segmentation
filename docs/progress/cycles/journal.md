@@ -2794,3 +2794,51 @@ Regions beating both constituents on both grids · T01, T24, T32.
 Registration · [depth-pair-cost](../threads/depth-pair-cost.md) · [five-split-depth](../threads/five-split-depth.md) · [Source](../cycles/depth-pairing/pilot/registration.json)
 
 Ten archived heads and six training maps. No held prediction or new fit.
+
+<a id="late-gap-inventory-result"></a>
+
+## 2026-12-17 · 19:07 UTC | Internal omissions in marked chains
+
+Measured result · [late-gap-inventory](../threads/late-gap-inventory.md) · [five-split-depth](../threads/five-split-depth.md) · [Source](../experiments/late-gap-inventory/results.json)
+
+Internal omissions were verified in both partitions on both grids.
+
+Distinct bounded spans along marked chains. Training fields recur in different folds. The counts establish eligibility only. They do not identify anatomical interruptions.
+
+Held group · Partition · original · overlap
+
+T01 · Training · 83 · 91
+
+T01 · Evaluation · 118 · 129
+
+T24 · Training · 252 · 221
+
+T24 · Evaluation · 31 · 20
+
+T28 · Training · 257 · 227
+
+T28 · Evaluation · 50 · 47
+
+T32 · Training · 167 · 158
+
+T32 · Evaluation · 43 · 38
+
+T40 · Training · 226 · 193
+
+T40 · Evaluation · 51 · 49
+
+14 job attempts and 956.09 CPU seconds. No new fits.
+
+<a id="late-gap-inventory-assessment"></a>
+
+## 2026-12-17 · 19:08 UTC | Internal omissions in marked chains · investigate
+
+Reassessment · [late-gap-inventory](../threads/late-gap-inventory.md) · [five-split-depth](../threads/five-split-depth.md) · [Source](../cycles/omission-check/assessment.json)
+
+The supplied audit resolves the assignment concern. All fifteen routed fits retained their recorded parent weights. Both original classifier state hashes are recorded per fold. Late averaging uses the two parent logits before thresholding. No reassignment or reconstruction is needed. The audit confirms frozen provenance, separated training and evaluation, calibration, registered drawings, physical scales and signed masks. Distinct bounded marked omissions occur in every fold and partition on both grids. T28 has 50 original and 47 overlap held spans, with training coverage confirmed. The acquired images and drawings support investigating intensity profiles, training-only correction and calibration. The controls are derivable from the frozen inputs.
+
+Intensity alone may explain any improvement. Constant late averaging already beat the split by 0.00531 Dice and 0.03230 precision. T28 lost 308.82 nm despite improved precision, matched-recall Dice fell 0.03168, and reversed assignment slightly improved Dice. Late averaging itself increased mean longest omission by 71.34 nm versus the middle readout. None establishes a directional advantage.
+
+The inventory establishes eligibility only. Bounded marked omissions need not be short, directionally aligned, intensity-supported or anatomically continuous. They provide no evidence of a real anatomical interruption. The nine reused drawings cannot establish independent efficacy, connectivity, false-bridge rates or noise robustness.
+
+Register a separate controlled protocol for the exact proposed correction. The completed audit authorizes no fit. Preserve frozen inputs, training-only parameter selection and calibration, unchanged late averaging and the equal-budget intensity-only control. Match training recall within 0.000001. Against either control on either grid, close for nonnegative mean regional, T28 or any leave-one-region-out omission difference, negative overlap Dice difference or negative matched-training-recall evaluation recall difference. Preserve every failure without threshold rescue.

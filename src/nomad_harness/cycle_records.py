@@ -274,7 +274,7 @@ def local_status(programs):
         active = state.get('agent')
         row = {k:state[k] for k in ('id','status','started','used','dispatches','successors','errors','five','matrix',
                                   'transfer','publication_error','readouts','recognition','evidence',
-                                  'sources','source_error','prerequisite','pairing')
+                                  'sources','source_error','prerequisite','pairing','numeric_queue')
                if k in state}
         row['limits'] = p['plan']['limits']
         row['allocations'] = {name:{k:state[name][k] for k in ('limits','used','entries','errors')}

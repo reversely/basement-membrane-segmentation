@@ -137,10 +137,19 @@ def targets(cycle):
 
 def dispatch(cycle,running,*,only=None):
     room = cycle.limits['active_trials']-len(running)
+    state = cycle.state
+    admitted = targets(cycle) if only is None else only
+    pending = {name:identity for name,identity in admitted.items()
+               if name not in running and name not in state['errors'] and name not in state['decisions']
+               and not (PUBLIC/name/'results.json').exists()}
+    # Record the actual admission order independently of active numeric ledgers.
+    queue = dict(list(pending.items())[max(0,room):])
+    if state.get('numeric_queue',{})!=queue:
+        state['numeric_queue'] = queue
+        cycle.log('capacity queue',trials=list(queue),occupied=len(running),limit=cycle.limits['active_trials'])
     if room<=0:
         return
-    state = cycle.state
-    for name,expected in (targets(cycle) if only is None else only).items():
+    for name,expected in pending.items():
         if (name in state['errors'] or name in running or (PUBLIC/name/'results.json').exists()
                 or name in state['decisions']):
             continue

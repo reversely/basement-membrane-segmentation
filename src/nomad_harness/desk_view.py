@@ -97,7 +97,8 @@ def collect(view, commands):
                 if plan['id'] != path.parent.name:
                     raise ValueError('Mismatched research cycle')
                 plans.append(dict(id=plan['id'], plan=plan))
-            data.update(trials=trials, cycles=local_status(plans))
+            cycles = local_status(plans)
+            data.update(trials=trials, cycles=cycles, queue=trial_records.capacity_queue(plans,cycles,jobs,trials))
         else:
             if live:
                 show_progress(jobs,trial_status(timings=False,only=live))
@@ -221,15 +222,25 @@ def screen(view, data, width, height, port, online):
             note = f"  ·  {lost} incomplete timing" if lost else ''
             return f"{t['cpu_seconds']/60:.1f} CPU min"+note
         label('Controlled comparisons',f"{len(trials)} registered ledgers")
+        for wait in data.get('queue',[]):
+            row('Queued    '+wait['id'],AMBER,True,right=f"{wait['occupied']}/{wait['capacity']} numeric slots in use")
         cycles = sorted(data.get('cycles',[]),key=lambda c:c['status']!='running')
         for cycle in cycles:
+            if cycle['status'] in ('complete','exhausted'):
+                continue
             budget,used,who = cycle['limits'],cycle['used'],cycle['investigator']
             row(cycle['id']+'    '+cycle['status'],INK,True,
                 right=f"{used['turns']}/{budget['turns']} turns  ·  {used['output_tokens']:,} generated tokens")
             event = cycle['last_event']
-            row('Investigator    '+who['task'] if who else 'Latest    '+event['event'],SKY,
-                right=f"{len(cycle['five']['assignments'])} five-region assignments" if cycle.get('five',{}).get('assignments')
-                else f"{used['searches']}/{budget['searches']} searches")
+            if cycle.get('five',{}).get('assignments'):
+                scope = f"{len(cycle['five']['assignments'])} five-region assignments"
+            elif 'additional_fits' in budget:
+                scope = f"{used['fits']}/{budget['additional_fits']} fits reserved"
+            elif 'searches' in budget:
+                scope = f"{used['searches']}/{budget['searches']} searches"
+            else:
+                scope = f"{len(cycle['dispatches'])} numeric studies dispatched"
+            row('Investigator    '+who['task'] if who else 'Latest    '+event['event'],SKY,right=scope)
         superseded = [t for t in trials if t['status']=='superseded']
         unfinished = sorted([t for t in trials if t['status'] not in ('complete','superseded')],
                             key=lambda t:(t['status']!='running',-t['started']))

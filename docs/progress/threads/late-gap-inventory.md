@@ -2,7 +2,7 @@
 
 [Research map](../research-map.md) · Encoder and learned features · [Open in the dashboard](http://127.0.0.1:8765/research?area=representation&thread=late-gap-inventory)
 
-**Registered** · The strongest frozen average beat the registered split on both grids. The omission metric includes chain ends and fully missed chains. Verify two recovered neighbours around each internal span on both grids, including T28.
+**Measured** · Internal omissions were verified in both partitions on both grids.
 
 ## What would distinguish the explanations?
 
@@ -18,11 +18,30 @@ Compare paired results against unchanged late averaging and an otherwise identic
 
 [Evidence and literature](../maps/depth-readouts-result.md) · [Study protocol](../cycles/omission-check/protocol.md)
 
-[Trial protocol](../experiments/late-gap-inventory/protocol.md) · [Matched inputs](../experiments/late-gap-inventory/registration.json)
+[Trial protocol](../experiments/late-gap-inventory/protocol.md) · [Matched inputs](../experiments/late-gap-inventory/registration.json) · [Measurements](../experiments/late-gap-inventory/results.json)
+
+## Observed outcomes
+
+Distinct bounded spans along marked chains. Training fields recur in different folds. The counts establish eligibility only. They do not identify anatomical interruptions.
+
+| Held group | Partition | original | overlap |
+| --- | --- | --- | --- |
+| T01 | Training | 83 | 91 |
+| T01 | Evaluation | 118 | 129 |
+| T24 | Training | 252 | 221 |
+| T24 | Evaluation | 31 | 20 |
+| T28 | Training | 257 | 227 |
+| T28 | Evaluation | 50 | 47 |
+| T32 | Training | 167 | 158 |
+| T32 | Evaluation | 43 | 38 |
+| T40 | Training | 226 | 193 |
+| T40 | Evaluation | 51 | 49 |
+
+[Source records](../experiments/late-gap-inventory/results.json)
 
 ## Next decision
 
-Verify against the released inputs.
+Investigate · Register a separate controlled protocol for the exact proposed correction. The completed audit authorizes no fit. Preserve frozen inputs, training-only parameter selection and calibration, unchanged late averaging and the equal-budget intensity-only control. Match training recall within 0.000001. Against either control on either grid, close for nonnegative mean regional, T28 or any leave-one-region-out omission difference, negative overlap Dice difference or negative matched-training-recall evaluation recall difference. Preserve every failure without threshold rescue.
 
 [Screened literature and proposals](../literature/representation/README.md) · [Screening decisions](../literature/representation/screening.json)
 
@@ -33,6 +52,18 @@ Verify against the released inputs.
 2026-12-17 · 18:39 UTC · Registration · [Full entry](../cycles/journal.md#late-gap-inventory-registration)
 
 The strongest frozen average beat the registered split on both grids.
+
+### Internal omissions in marked chains
+
+2026-12-17 · 19:07 UTC · Measured result · [Full entry](../cycles/journal.md#late-gap-inventory-result)
+
+Internal omissions were verified in both partitions on both grids.
+
+### Internal omissions in marked chains · investigate
+
+2026-12-17 · 19:08 UTC · Reassessment · [Full entry](../cycles/journal.md#late-gap-inventory-assessment)
+
+The supplied audit resolves the assignment concern. All fifteen routed fits retained their recorded parent weights. Both original classifier state hashes are recorded per fold. Late averaging uses the two parent logits before thresholding. No reassignment or reconstruction is needed. The audit confirms frozen provenance, separated training and evaluation, calibration, registered drawings, physical scales and signed masks. Distinct bounded marked omissions occur in every fold and partition on both grids. T28 has 50 original and 47 overlap held spans, with training coverage confirmed. The acquired images and drawings support investigating intensity profiles, training-only correction and calibration. The controls are derivable from the frozen inputs.
 
 ## Related questions
 

@@ -91,6 +91,7 @@ details{padding:16px 20px}summary{font-size:16px}
 details pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospace}
 .muted{color:var(--muted)}.rejection{border-left:3px solid #c28957;padding-left:12px}
 .evidence-title{margin:26px 0 12px}
+.status.queued{background:#fff2ce;color:#7b4f0b}
 .instrument{overflow-wrap:anywhere}
 .instrument .comparison-controls{align-items:end}
 .instrument .comparison-controls label{min-width:0;max-width:100%}
