@@ -22,7 +22,7 @@ The launcher uses a detached subprocess on machines without tmux. `--foreground`
 ./nomad plan --profile study --data-root "$NOMAD_DATA_ROOT"
 ```
 
-Study launch is intentionally blocked. The audited export is now downloaded and verified; pinned DINOv2 ViT-S/14 weights, secure fit and inference isolation, and the real encoder extractor remain unfinished. Fixture maps are never substituted for study maps. See [`docs/HARNESS_STATUS.md`](docs/HARNESS_STATUS.md) for the implemented scope and remaining Phase 6 work.
+The full adaptive study remains blocked while its policy, coding-agent execution and isolated fit/inference pipeline are connected. Real DINOv2 extraction and the four-method fixed benchmark work. Fixture maps are never substituted for study maps. See [`docs/HARNESS_STATUS.md`](docs/HARNESS_STATUS.md) for the implemented scope and remaining Phase 6 work.
 
 ## Verify
 
@@ -46,4 +46,14 @@ PYTHONPATH=src uv run --locked --python 3.13 python scripts/fetch_nomad_inputs.p
 ./nomad benchmark --id native01 --data-root .nomad/inputs/nomad
 ```
 
-This measures real held-out-image quality for the two native baselines. It does not implement the encoder/adaptive study. See [scope and data provenance](docs/progress/real-inputs-and-native-benchmark.md).
+For the complete four-method fixed benchmark, pre-stage frozen features and include the encoder arms:
+
+```sh
+./nomad prepare-encoder
+NOMAD_ENCODER=1 ./nomad benchmark --id native02 \
+  --data-root .nomad/inputs/nomad --methods L W E W+E
+```
+
+This measures real held-out-image quality; it is the opening comparison for the
+research harness. See [encoder verification](docs/progress/frozen-encoder.md)
+and [the recovered intent and remaining gaps](docs/progress/intent-and-gaps.md).

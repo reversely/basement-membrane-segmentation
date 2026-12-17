@@ -1,0 +1,557 @@
+{
+  "state": "complete",
+  "fields": [
+    {
+      "field": "T05",
+      "inputs": {
+        "image_sha256": "79add3c74679b9c391161ae226c3ad1022a2b4b055a5f0aa92bdb01ca0ba19dd",
+        "shape": [
+          2048,
+          2048
+        ],
+        "encoder": {
+          "checkpoint_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+          "source": {
+            "repository": "https://github.com/facebookresearch/dinov2",
+            "revision": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+            "files": {
+              "LICENSE": "600cc67cc4cb2f5ea317dcfc687ad1c74dc4bec8782bbe9db0afd83513b935b7",
+              "dinov2/__init__.py": "0d2b87b7e71c7f7279ccc4b4f8b541d26071425284a0ea01a5a435fac4511cfe",
+              "dinov2/models/__init__.py": "b93329ce676f3eb0c9a7790d1b3b2b114a0855ea8dc76e32e262d1a7dc6c55ae",
+              "dinov2/models/vision_transformer.py": "7799a260f2d7d0fe197331d08502fb8c542f9b7424723650f6a39b64fa2639ea",
+              "dinov2/layers/__init__.py": "1b55deed39d5ab0b589bef421bbfe06f24a10cd590a0f8403234c9ee4e34109d",
+              "dinov2/layers/attention.py": "79c7be7a452b3aad96698ec38d5d5150b9f4d8ac084fa93324510dc9f624775d",
+              "dinov2/layers/block.py": "60c0ac7dfa4474be313fabfa5a23d82faf6f0cecd4e720a88be35de9788cb636",
+              "dinov2/layers/dino_head.py": "9fdb1fa61c0609dc0876f711f9d0d828c33bf9fd972aab3d9c968d44e16b98d1",
+              "dinov2/layers/drop_path.py": "b9f8236e86054b9d9a71275efcad2a9ecaa1f86b529d4b8d6109ddb5e806f67a",
+              "dinov2/layers/layer_scale.py": "dadd5aafe178f1bf72a205a02a6645c7e635cacbad585d4a7369c200c6e89135",
+              "dinov2/layers/mlp.py": "255825c73b60a916dd00eb1e38aacbcdbf316e40d6a005efb46e245b7edb43aa",
+              "dinov2/layers/patch_embed.py": "40da6add3d811198ea3e17cb99cdd4e5cda59e369efbbe3d18d89308618cf142",
+              "dinov2/layers/swiglu_ffn.py": "e46d2948fb97e497cf991ff82ce30cb59b59fdf2e12a19568417113716b4f119"
+            }
+          },
+          "adapter_sha256": "e7e21be92dda4b83c740188f48f1dfed0a2a7ef39cc4a4ae7add0024e9d54579",
+          "torch": "2.9.1",
+          "numpy": "2.3.1",
+          "device": "cpu",
+          "threads": 4,
+          "recipe": {
+            "model": "dinov2_vits14",
+            "tile": 448,
+            "halo": 112,
+            "core": 224,
+            "origin": [
+              0,
+              0
+            ],
+            "stride": 224,
+            "tokens": "x_norm_patchtokens",
+            "normalization": "ImageNet RGB; replicated uint8 grayscale / 255",
+            "padding": "numpy reflect",
+            "interpolation": "bilinear align_corners=False",
+            "token_crop": [
+              7,
+              25
+            ],
+            "dtype": "float32"
+          }
+        }
+      },
+      "sha256": "c7ab2d254ce5368bc26ce0f6e0c9e5d29b3b17099befc76f8f53f105c872ac2f",
+      "tiles": 100,
+      "wall_seconds": 13.33163820905611,
+      "bytes": 49766528
+    },
+    {
+      "field": "T11",
+      "inputs": {
+        "image_sha256": "3f45278efdd73edf4f12c36eda934e30c54f3b46647ed6ac2c3cba5197a10bd6",
+        "shape": [
+          2048,
+          2048
+        ],
+        "encoder": {
+          "checkpoint_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+          "source": {
+            "repository": "https://github.com/facebookresearch/dinov2",
+            "revision": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+            "files": {
+              "LICENSE": "600cc67cc4cb2f5ea317dcfc687ad1c74dc4bec8782bbe9db0afd83513b935b7",
+              "dinov2/__init__.py": "0d2b87b7e71c7f7279ccc4b4f8b541d26071425284a0ea01a5a435fac4511cfe",
+              "dinov2/models/__init__.py": "b93329ce676f3eb0c9a7790d1b3b2b114a0855ea8dc76e32e262d1a7dc6c55ae",
+              "dinov2/models/vision_transformer.py": "7799a260f2d7d0fe197331d08502fb8c542f9b7424723650f6a39b64fa2639ea",
+              "dinov2/layers/__init__.py": "1b55deed39d5ab0b589bef421bbfe06f24a10cd590a0f8403234c9ee4e34109d",
+              "dinov2/layers/attention.py": "79c7be7a452b3aad96698ec38d5d5150b9f4d8ac084fa93324510dc9f624775d",
+              "dinov2/layers/block.py": "60c0ac7dfa4474be313fabfa5a23d82faf6f0cecd4e720a88be35de9788cb636",
+              "dinov2/layers/dino_head.py": "9fdb1fa61c0609dc0876f711f9d0d828c33bf9fd972aab3d9c968d44e16b98d1",
+              "dinov2/layers/drop_path.py": "b9f8236e86054b9d9a71275efcad2a9ecaa1f86b529d4b8d6109ddb5e806f67a",
+              "dinov2/layers/layer_scale.py": "dadd5aafe178f1bf72a205a02a6645c7e635cacbad585d4a7369c200c6e89135",
+              "dinov2/layers/mlp.py": "255825c73b60a916dd00eb1e38aacbcdbf316e40d6a005efb46e245b7edb43aa",
+              "dinov2/layers/patch_embed.py": "40da6add3d811198ea3e17cb99cdd4e5cda59e369efbbe3d18d89308618cf142",
+              "dinov2/layers/swiglu_ffn.py": "e46d2948fb97e497cf991ff82ce30cb59b59fdf2e12a19568417113716b4f119"
+            }
+          },
+          "adapter_sha256": "e7e21be92dda4b83c740188f48f1dfed0a2a7ef39cc4a4ae7add0024e9d54579",
+          "torch": "2.9.1",
+          "numpy": "2.3.1",
+          "device": "cpu",
+          "threads": 4,
+          "recipe": {
+            "model": "dinov2_vits14",
+            "tile": 448,
+            "halo": 112,
+            "core": 224,
+            "origin": [
+              0,
+              0
+            ],
+            "stride": 224,
+            "tokens": "x_norm_patchtokens",
+            "normalization": "ImageNet RGB; replicated uint8 grayscale / 255",
+            "padding": "numpy reflect",
+            "interpolation": "bilinear align_corners=False",
+            "token_crop": [
+              7,
+              25
+            ],
+            "dtype": "float32"
+          }
+        }
+      },
+      "sha256": "f4f5835b1c6818429e76b46b8623f3e205994025af6bffc456bb95eae4135aad",
+      "tiles": 100,
+      "wall_seconds": 13.687798166065477,
+      "bytes": 49766528
+    },
+    {
+      "field": "T17",
+      "inputs": {
+        "image_sha256": "cdd886eb2e73bc8c86b4cef11a8f458e862defe108f765b1345f66236b988cb9",
+        "shape": [
+          2048,
+          2048
+        ],
+        "encoder": {
+          "checkpoint_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+          "source": {
+            "repository": "https://github.com/facebookresearch/dinov2",
+            "revision": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+            "files": {
+              "LICENSE": "600cc67cc4cb2f5ea317dcfc687ad1c74dc4bec8782bbe9db0afd83513b935b7",
+              "dinov2/__init__.py": "0d2b87b7e71c7f7279ccc4b4f8b541d26071425284a0ea01a5a435fac4511cfe",
+              "dinov2/models/__init__.py": "b93329ce676f3eb0c9a7790d1b3b2b114a0855ea8dc76e32e262d1a7dc6c55ae",
+              "dinov2/models/vision_transformer.py": "7799a260f2d7d0fe197331d08502fb8c542f9b7424723650f6a39b64fa2639ea",
+              "dinov2/layers/__init__.py": "1b55deed39d5ab0b589bef421bbfe06f24a10cd590a0f8403234c9ee4e34109d",
+              "dinov2/layers/attention.py": "79c7be7a452b3aad96698ec38d5d5150b9f4d8ac084fa93324510dc9f624775d",
+              "dinov2/layers/block.py": "60c0ac7dfa4474be313fabfa5a23d82faf6f0cecd4e720a88be35de9788cb636",
+              "dinov2/layers/dino_head.py": "9fdb1fa61c0609dc0876f711f9d0d828c33bf9fd972aab3d9c968d44e16b98d1",
+              "dinov2/layers/drop_path.py": "b9f8236e86054b9d9a71275efcad2a9ecaa1f86b529d4b8d6109ddb5e806f67a",
+              "dinov2/layers/layer_scale.py": "dadd5aafe178f1bf72a205a02a6645c7e635cacbad585d4a7369c200c6e89135",
+              "dinov2/layers/mlp.py": "255825c73b60a916dd00eb1e38aacbcdbf316e40d6a005efb46e245b7edb43aa",
+              "dinov2/layers/patch_embed.py": "40da6add3d811198ea3e17cb99cdd4e5cda59e369efbbe3d18d89308618cf142",
+              "dinov2/layers/swiglu_ffn.py": "e46d2948fb97e497cf991ff82ce30cb59b59fdf2e12a19568417113716b4f119"
+            }
+          },
+          "adapter_sha256": "e7e21be92dda4b83c740188f48f1dfed0a2a7ef39cc4a4ae7add0024e9d54579",
+          "torch": "2.9.1",
+          "numpy": "2.3.1",
+          "device": "cpu",
+          "threads": 4,
+          "recipe": {
+            "model": "dinov2_vits14",
+            "tile": 448,
+            "halo": 112,
+            "core": 224,
+            "origin": [
+              0,
+              0
+            ],
+            "stride": 224,
+            "tokens": "x_norm_patchtokens",
+            "normalization": "ImageNet RGB; replicated uint8 grayscale / 255",
+            "padding": "numpy reflect",
+            "interpolation": "bilinear align_corners=False",
+            "token_crop": [
+              7,
+              25
+            ],
+            "dtype": "float32"
+          }
+        }
+      },
+      "sha256": "d0210961221fe8460f62e630154aad5a5218564e042528b608aac7bc3b7909ed",
+      "tiles": 100,
+      "wall_seconds": 14.457066582981497,
+      "bytes": 49766528
+    },
+    {
+      "field": "T26",
+      "inputs": {
+        "image_sha256": "90ca33623347c55e5f9d890bc68de67842954c96cdaee9edbda30868c96a70a2",
+        "shape": [
+          2048,
+          2048
+        ],
+        "encoder": {
+          "checkpoint_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+          "source": {
+            "repository": "https://github.com/facebookresearch/dinov2",
+            "revision": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+            "files": {
+              "LICENSE": "600cc67cc4cb2f5ea317dcfc687ad1c74dc4bec8782bbe9db0afd83513b935b7",
+              "dinov2/__init__.py": "0d2b87b7e71c7f7279ccc4b4f8b541d26071425284a0ea01a5a435fac4511cfe",
+              "dinov2/models/__init__.py": "b93329ce676f3eb0c9a7790d1b3b2b114a0855ea8dc76e32e262d1a7dc6c55ae",
+              "dinov2/models/vision_transformer.py": "7799a260f2d7d0fe197331d08502fb8c542f9b7424723650f6a39b64fa2639ea",
+              "dinov2/layers/__init__.py": "1b55deed39d5ab0b589bef421bbfe06f24a10cd590a0f8403234c9ee4e34109d",
+              "dinov2/layers/attention.py": "79c7be7a452b3aad96698ec38d5d5150b9f4d8ac084fa93324510dc9f624775d",
+              "dinov2/layers/block.py": "60c0ac7dfa4474be313fabfa5a23d82faf6f0cecd4e720a88be35de9788cb636",
+              "dinov2/layers/dino_head.py": "9fdb1fa61c0609dc0876f711f9d0d828c33bf9fd972aab3d9c968d44e16b98d1",
+              "dinov2/layers/drop_path.py": "b9f8236e86054b9d9a71275efcad2a9ecaa1f86b529d4b8d6109ddb5e806f67a",
+              "dinov2/layers/layer_scale.py": "dadd5aafe178f1bf72a205a02a6645c7e635cacbad585d4a7369c200c6e89135",
+              "dinov2/layers/mlp.py": "255825c73b60a916dd00eb1e38aacbcdbf316e40d6a005efb46e245b7edb43aa",
+              "dinov2/layers/patch_embed.py": "40da6add3d811198ea3e17cb99cdd4e5cda59e369efbbe3d18d89308618cf142",
+              "dinov2/layers/swiglu_ffn.py": "e46d2948fb97e497cf991ff82ce30cb59b59fdf2e12a19568417113716b4f119"
+            }
+          },
+          "adapter_sha256": "e7e21be92dda4b83c740188f48f1dfed0a2a7ef39cc4a4ae7add0024e9d54579",
+          "torch": "2.9.1",
+          "numpy": "2.3.1",
+          "device": "cpu",
+          "threads": 4,
+          "recipe": {
+            "model": "dinov2_vits14",
+            "tile": 448,
+            "halo": 112,
+            "core": 224,
+            "origin": [
+              0,
+              0
+            ],
+            "stride": 224,
+            "tokens": "x_norm_patchtokens",
+            "normalization": "ImageNet RGB; replicated uint8 grayscale / 255",
+            "padding": "numpy reflect",
+            "interpolation": "bilinear align_corners=False",
+            "token_crop": [
+              7,
+              25
+            ],
+            "dtype": "float32"
+          }
+        }
+      },
+      "sha256": "6bb1ae6b6b7da559c37f813117a48dceca6189a61fd9898b26ef51ca02fbe248",
+      "tiles": 100,
+      "wall_seconds": 14.614707083906978,
+      "bytes": 49766528
+    },
+    {
+      "field": "T28",
+      "inputs": {
+        "image_sha256": "e9f7ee9e122196677ec9a278b41e32989074b5c878b413ebe74283fa6769a03e",
+        "shape": [
+          2048,
+          2048
+        ],
+        "encoder": {
+          "checkpoint_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+          "source": {
+            "repository": "https://github.com/facebookresearch/dinov2",
+            "revision": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+            "files": {
+              "LICENSE": "600cc67cc4cb2f5ea317dcfc687ad1c74dc4bec8782bbe9db0afd83513b935b7",
+              "dinov2/__init__.py": "0d2b87b7e71c7f7279ccc4b4f8b541d26071425284a0ea01a5a435fac4511cfe",
+              "dinov2/models/__init__.py": "b93329ce676f3eb0c9a7790d1b3b2b114a0855ea8dc76e32e262d1a7dc6c55ae",
+              "dinov2/models/vision_transformer.py": "7799a260f2d7d0fe197331d08502fb8c542f9b7424723650f6a39b64fa2639ea",
+              "dinov2/layers/__init__.py": "1b55deed39d5ab0b589bef421bbfe06f24a10cd590a0f8403234c9ee4e34109d",
+              "dinov2/layers/attention.py": "79c7be7a452b3aad96698ec38d5d5150b9f4d8ac084fa93324510dc9f624775d",
+              "dinov2/layers/block.py": "60c0ac7dfa4474be313fabfa5a23d82faf6f0cecd4e720a88be35de9788cb636",
+              "dinov2/layers/dino_head.py": "9fdb1fa61c0609dc0876f711f9d0d828c33bf9fd972aab3d9c968d44e16b98d1",
+              "dinov2/layers/drop_path.py": "b9f8236e86054b9d9a71275efcad2a9ecaa1f86b529d4b8d6109ddb5e806f67a",
+              "dinov2/layers/layer_scale.py": "dadd5aafe178f1bf72a205a02a6645c7e635cacbad585d4a7369c200c6e89135",
+              "dinov2/layers/mlp.py": "255825c73b60a916dd00eb1e38aacbcdbf316e40d6a005efb46e245b7edb43aa",
+              "dinov2/layers/patch_embed.py": "40da6add3d811198ea3e17cb99cdd4e5cda59e369efbbe3d18d89308618cf142",
+              "dinov2/layers/swiglu_ffn.py": "e46d2948fb97e497cf991ff82ce30cb59b59fdf2e12a19568417113716b4f119"
+            }
+          },
+          "adapter_sha256": "e7e21be92dda4b83c740188f48f1dfed0a2a7ef39cc4a4ae7add0024e9d54579",
+          "torch": "2.9.1",
+          "numpy": "2.3.1",
+          "device": "cpu",
+          "threads": 4,
+          "recipe": {
+            "model": "dinov2_vits14",
+            "tile": 448,
+            "halo": 112,
+            "core": 224,
+            "origin": [
+              0,
+              0
+            ],
+            "stride": 224,
+            "tokens": "x_norm_patchtokens",
+            "normalization": "ImageNet RGB; replicated uint8 grayscale / 255",
+            "padding": "numpy reflect",
+            "interpolation": "bilinear align_corners=False",
+            "token_crop": [
+              7,
+              25
+            ],
+            "dtype": "float32"
+          }
+        }
+      },
+      "sha256": "88c0f9d78931b9c5889579c07a92e1e3f1beb757b88050a5f17e1e0c8b243960",
+      "tiles": 100,
+      "wall_seconds": 15.52430958300829,
+      "bytes": 49766528
+    },
+    {
+      "field": "T38",
+      "inputs": {
+        "image_sha256": "f7be7115872e246005d1221416244863b625ee4087bb4d07b9a6e1d30b3cf4f2",
+        "shape": [
+          2048,
+          2048
+        ],
+        "encoder": {
+          "checkpoint_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+          "source": {
+            "repository": "https://github.com/facebookresearch/dinov2",
+            "revision": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+            "files": {
+              "LICENSE": "600cc67cc4cb2f5ea317dcfc687ad1c74dc4bec8782bbe9db0afd83513b935b7",
+              "dinov2/__init__.py": "0d2b87b7e71c7f7279ccc4b4f8b541d26071425284a0ea01a5a435fac4511cfe",
+              "dinov2/models/__init__.py": "b93329ce676f3eb0c9a7790d1b3b2b114a0855ea8dc76e32e262d1a7dc6c55ae",
+              "dinov2/models/vision_transformer.py": "7799a260f2d7d0fe197331d08502fb8c542f9b7424723650f6a39b64fa2639ea",
+              "dinov2/layers/__init__.py": "1b55deed39d5ab0b589bef421bbfe06f24a10cd590a0f8403234c9ee4e34109d",
+              "dinov2/layers/attention.py": "79c7be7a452b3aad96698ec38d5d5150b9f4d8ac084fa93324510dc9f624775d",
+              "dinov2/layers/block.py": "60c0ac7dfa4474be313fabfa5a23d82faf6f0cecd4e720a88be35de9788cb636",
+              "dinov2/layers/dino_head.py": "9fdb1fa61c0609dc0876f711f9d0d828c33bf9fd972aab3d9c968d44e16b98d1",
+              "dinov2/layers/drop_path.py": "b9f8236e86054b9d9a71275efcad2a9ecaa1f86b529d4b8d6109ddb5e806f67a",
+              "dinov2/layers/layer_scale.py": "dadd5aafe178f1bf72a205a02a6645c7e635cacbad585d4a7369c200c6e89135",
+              "dinov2/layers/mlp.py": "255825c73b60a916dd00eb1e38aacbcdbf316e40d6a005efb46e245b7edb43aa",
+              "dinov2/layers/patch_embed.py": "40da6add3d811198ea3e17cb99cdd4e5cda59e369efbbe3d18d89308618cf142",
+              "dinov2/layers/swiglu_ffn.py": "e46d2948fb97e497cf991ff82ce30cb59b59fdf2e12a19568417113716b4f119"
+            }
+          },
+          "adapter_sha256": "e7e21be92dda4b83c740188f48f1dfed0a2a7ef39cc4a4ae7add0024e9d54579",
+          "torch": "2.9.1",
+          "numpy": "2.3.1",
+          "device": "cpu",
+          "threads": 4,
+          "recipe": {
+            "model": "dinov2_vits14",
+            "tile": 448,
+            "halo": 112,
+            "core": 224,
+            "origin": [
+              0,
+              0
+            ],
+            "stride": 224,
+            "tokens": "x_norm_patchtokens",
+            "normalization": "ImageNet RGB; replicated uint8 grayscale / 255",
+            "padding": "numpy reflect",
+            "interpolation": "bilinear align_corners=False",
+            "token_crop": [
+              7,
+              25
+            ],
+            "dtype": "float32"
+          }
+        }
+      },
+      "sha256": "60e9ddf9a227c93423068726e50deea4f8dd29395fea8ea06c1c34c05b8d9759",
+      "tiles": 100,
+      "wall_seconds": 14.961585541022941,
+      "bytes": 49766528
+    },
+    {
+      "field": "T39",
+      "inputs": {
+        "image_sha256": "4ebb41024e0935cf43883178af5ce645459a49390ac5a33e524c567c365813f3",
+        "shape": [
+          2048,
+          2048
+        ],
+        "encoder": {
+          "checkpoint_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+          "source": {
+            "repository": "https://github.com/facebookresearch/dinov2",
+            "revision": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+            "files": {
+              "LICENSE": "600cc67cc4cb2f5ea317dcfc687ad1c74dc4bec8782bbe9db0afd83513b935b7",
+              "dinov2/__init__.py": "0d2b87b7e71c7f7279ccc4b4f8b541d26071425284a0ea01a5a435fac4511cfe",
+              "dinov2/models/__init__.py": "b93329ce676f3eb0c9a7790d1b3b2b114a0855ea8dc76e32e262d1a7dc6c55ae",
+              "dinov2/models/vision_transformer.py": "7799a260f2d7d0fe197331d08502fb8c542f9b7424723650f6a39b64fa2639ea",
+              "dinov2/layers/__init__.py": "1b55deed39d5ab0b589bef421bbfe06f24a10cd590a0f8403234c9ee4e34109d",
+              "dinov2/layers/attention.py": "79c7be7a452b3aad96698ec38d5d5150b9f4d8ac084fa93324510dc9f624775d",
+              "dinov2/layers/block.py": "60c0ac7dfa4474be313fabfa5a23d82faf6f0cecd4e720a88be35de9788cb636",
+              "dinov2/layers/dino_head.py": "9fdb1fa61c0609dc0876f711f9d0d828c33bf9fd972aab3d9c968d44e16b98d1",
+              "dinov2/layers/drop_path.py": "b9f8236e86054b9d9a71275efcad2a9ecaa1f86b529d4b8d6109ddb5e806f67a",
+              "dinov2/layers/layer_scale.py": "dadd5aafe178f1bf72a205a02a6645c7e635cacbad585d4a7369c200c6e89135",
+              "dinov2/layers/mlp.py": "255825c73b60a916dd00eb1e38aacbcdbf316e40d6a005efb46e245b7edb43aa",
+              "dinov2/layers/patch_embed.py": "40da6add3d811198ea3e17cb99cdd4e5cda59e369efbbe3d18d89308618cf142",
+              "dinov2/layers/swiglu_ffn.py": "e46d2948fb97e497cf991ff82ce30cb59b59fdf2e12a19568417113716b4f119"
+            }
+          },
+          "adapter_sha256": "e7e21be92dda4b83c740188f48f1dfed0a2a7ef39cc4a4ae7add0024e9d54579",
+          "torch": "2.9.1",
+          "numpy": "2.3.1",
+          "device": "cpu",
+          "threads": 4,
+          "recipe": {
+            "model": "dinov2_vits14",
+            "tile": 448,
+            "halo": 112,
+            "core": 224,
+            "origin": [
+              0,
+              0
+            ],
+            "stride": 224,
+            "tokens": "x_norm_patchtokens",
+            "normalization": "ImageNet RGB; replicated uint8 grayscale / 255",
+            "padding": "numpy reflect",
+            "interpolation": "bilinear align_corners=False",
+            "token_crop": [
+              7,
+              25
+            ],
+            "dtype": "float32"
+          }
+        }
+      },
+      "sha256": "668be732572f233638bfa47ec98eda6a4d724cf47a61ce2923a9351672c3fd16",
+      "tiles": 100,
+      "wall_seconds": 15.09276733302977,
+      "bytes": 49766528
+    },
+    {
+      "field": "T44",
+      "inputs": {
+        "image_sha256": "f3ad9e2b7c94e63eeadf0cdffe32da32a82d8f9dc106d6b9f9fb0da08cea94f1",
+        "shape": [
+          2048,
+          2048
+        ],
+        "encoder": {
+          "checkpoint_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+          "source": {
+            "repository": "https://github.com/facebookresearch/dinov2",
+            "revision": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+            "files": {
+              "LICENSE": "600cc67cc4cb2f5ea317dcfc687ad1c74dc4bec8782bbe9db0afd83513b935b7",
+              "dinov2/__init__.py": "0d2b87b7e71c7f7279ccc4b4f8b541d26071425284a0ea01a5a435fac4511cfe",
+              "dinov2/models/__init__.py": "b93329ce676f3eb0c9a7790d1b3b2b114a0855ea8dc76e32e262d1a7dc6c55ae",
+              "dinov2/models/vision_transformer.py": "7799a260f2d7d0fe197331d08502fb8c542f9b7424723650f6a39b64fa2639ea",
+              "dinov2/layers/__init__.py": "1b55deed39d5ab0b589bef421bbfe06f24a10cd590a0f8403234c9ee4e34109d",
+              "dinov2/layers/attention.py": "79c7be7a452b3aad96698ec38d5d5150b9f4d8ac084fa93324510dc9f624775d",
+              "dinov2/layers/block.py": "60c0ac7dfa4474be313fabfa5a23d82faf6f0cecd4e720a88be35de9788cb636",
+              "dinov2/layers/dino_head.py": "9fdb1fa61c0609dc0876f711f9d0d828c33bf9fd972aab3d9c968d44e16b98d1",
+              "dinov2/layers/drop_path.py": "b9f8236e86054b9d9a71275efcad2a9ecaa1f86b529d4b8d6109ddb5e806f67a",
+              "dinov2/layers/layer_scale.py": "dadd5aafe178f1bf72a205a02a6645c7e635cacbad585d4a7369c200c6e89135",
+              "dinov2/layers/mlp.py": "255825c73b60a916dd00eb1e38aacbcdbf316e40d6a005efb46e245b7edb43aa",
+              "dinov2/layers/patch_embed.py": "40da6add3d811198ea3e17cb99cdd4e5cda59e369efbbe3d18d89308618cf142",
+              "dinov2/layers/swiglu_ffn.py": "e46d2948fb97e497cf991ff82ce30cb59b59fdf2e12a19568417113716b4f119"
+            }
+          },
+          "adapter_sha256": "e7e21be92dda4b83c740188f48f1dfed0a2a7ef39cc4a4ae7add0024e9d54579",
+          "torch": "2.9.1",
+          "numpy": "2.3.1",
+          "device": "cpu",
+          "threads": 4,
+          "recipe": {
+            "model": "dinov2_vits14",
+            "tile": 448,
+            "halo": 112,
+            "core": 224,
+            "origin": [
+              0,
+              0
+            ],
+            "stride": 224,
+            "tokens": "x_norm_patchtokens",
+            "normalization": "ImageNet RGB; replicated uint8 grayscale / 255",
+            "padding": "numpy reflect",
+            "interpolation": "bilinear align_corners=False",
+            "token_crop": [
+              7,
+              25
+            ],
+            "dtype": "float32"
+          }
+        }
+      },
+      "sha256": "b834555f41ed0e93ac1ff53ec5636c31e1ab9bfcded7d7a357336d879491952e",
+      "tiles": 100,
+      "wall_seconds": 14.904751666006632,
+      "bytes": 49766528
+    },
+    {
+      "field": "T46",
+      "inputs": {
+        "image_sha256": "a3754c33a4856b2dd58d8abb39e0170b21f467acb46561c3a942ae4d18be3c94",
+        "shape": [
+          2048,
+          2048
+        ],
+        "encoder": {
+          "checkpoint_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+          "source": {
+            "repository": "https://github.com/facebookresearch/dinov2",
+            "revision": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+            "files": {
+              "LICENSE": "600cc67cc4cb2f5ea317dcfc687ad1c74dc4bec8782bbe9db0afd83513b935b7",
+              "dinov2/__init__.py": "0d2b87b7e71c7f7279ccc4b4f8b541d26071425284a0ea01a5a435fac4511cfe",
+              "dinov2/models/__init__.py": "b93329ce676f3eb0c9a7790d1b3b2b114a0855ea8dc76e32e262d1a7dc6c55ae",
+              "dinov2/models/vision_transformer.py": "7799a260f2d7d0fe197331d08502fb8c542f9b7424723650f6a39b64fa2639ea",
+              "dinov2/layers/__init__.py": "1b55deed39d5ab0b589bef421bbfe06f24a10cd590a0f8403234c9ee4e34109d",
+              "dinov2/layers/attention.py": "79c7be7a452b3aad96698ec38d5d5150b9f4d8ac084fa93324510dc9f624775d",
+              "dinov2/layers/block.py": "60c0ac7dfa4474be313fabfa5a23d82faf6f0cecd4e720a88be35de9788cb636",
+              "dinov2/layers/dino_head.py": "9fdb1fa61c0609dc0876f711f9d0d828c33bf9fd972aab3d9c968d44e16b98d1",
+              "dinov2/layers/drop_path.py": "b9f8236e86054b9d9a71275efcad2a9ecaa1f86b529d4b8d6109ddb5e806f67a",
+              "dinov2/layers/layer_scale.py": "dadd5aafe178f1bf72a205a02a6645c7e635cacbad585d4a7369c200c6e89135",
+              "dinov2/layers/mlp.py": "255825c73b60a916dd00eb1e38aacbcdbf316e40d6a005efb46e245b7edb43aa",
+              "dinov2/layers/patch_embed.py": "40da6add3d811198ea3e17cb99cdd4e5cda59e369efbbe3d18d89308618cf142",
+              "dinov2/layers/swiglu_ffn.py": "e46d2948fb97e497cf991ff82ce30cb59b59fdf2e12a19568417113716b4f119"
+            }
+          },
+          "adapter_sha256": "e7e21be92dda4b83c740188f48f1dfed0a2a7ef39cc4a4ae7add0024e9d54579",
+          "torch": "2.9.1",
+          "numpy": "2.3.1",
+          "device": "cpu",
+          "threads": 4,
+          "recipe": {
+            "model": "dinov2_vits14",
+            "tile": 448,
+            "halo": 112,
+            "core": 224,
+            "origin": [
+              0,
+              0
+            ],
+            "stride": 224,
+            "tokens": "x_norm_patchtokens",
+            "normalization": "ImageNet RGB; replicated uint8 grayscale / 255",
+            "padding": "numpy reflect",
+            "interpolation": "bilinear align_corners=False",
+            "token_crop": [
+              7,
+              25
+            ],
+            "dtype": "float32"
+          }
+        }
+      },
+      "sha256": "639854116f19d1dbab93a3f163be3935792a13c1cea20f6786781789f71f1db5",
+      "tiles": 100,
+      "wall_seconds": 15.247517790994607,
+      "bytes": 49766528
+    }
+  ],
+  "wall_seconds": 132.2537215000484,
+  "cpu_seconds": 312.861705,
+  "max_rss_bytes": 455737344
+}

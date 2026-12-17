@@ -26,6 +26,7 @@ def read_run(study_id):
     db.row_factory = sqlite3.Row
     try:
         study = dict(db.execute('SELECT * FROM study').fetchone())
+        manifest = json.loads(study['manifest'])
         jobs = [dict(r) for r in db.execute('SELECT * FROM jobs ORDER BY key')]
         decisions = [dict(r) for r in db.execute('SELECT * FROM decisions ORDER BY search')]
         outer = [r for r in jobs if r['phase'] == 'outer']
@@ -40,7 +41,7 @@ def read_run(study_id):
         events = [dict(r) for r in db.execute(
             "SELECT seq,at,kind,detail FROM events WHERE kind IN ('job_failure','stale_result') ORDER BY seq DESC LIMIT 30")]
         return {'id': study_id, 'state': study['state'], 'reason': study['reason'],
-                'profile': json.loads(study['manifest'])['profile'], 'started': study['started'],
+                'profile': manifest['profile'], 'methods': manifest.get('methods', []), 'started': study['started'],
                 'jobs': jobs, 'decisions': decisions, 'released': released, 'events': events}
     finally:
         db.close()
