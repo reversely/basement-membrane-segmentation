@@ -34,6 +34,7 @@ The leading candidate must improve on archived overlap and every registered matc
 | [Weakest quarter · overlap-penalty](threads/loss-five-encoder-depth.md) | 44.69% | +1.11 pp | +2.54% | 47.62% | 53.54% | 3/5 | No |
 | [overlap-course](threads/five-course-weighting.md) | 44.20% | +0.62 pp | +1.42% | 45.01% | 51.36% | 4/5 | Yes |
 | [overlap-hard](threads/five-example-selection.md) | 43.54% | -0.042 pp | -0.096% | 44.99% | 50.37% | 3/5 | No |
+| [overlap-local](threads/five-local-references.md) | 36.64% | -6.95 pp | -15.94% | 36.53% | 44.46% | 1/5 | No |
 | [CoFi · protected](threads/cofi-lung.md) | 7.09% | -36.50 pp | -83.74% | 5.40% | 16.27% | 0/5 | No |
 
 ## Readout comparisons
@@ -77,6 +78,7 @@ Changes below use archived overlap on the same fields. Recovery measures coverag
 | Weakest quarter · overlap-penalty | +6.11 pp | +5.66 pp | +0.65 pp | +4.74 pp | -1.78 |
 | overlap-course | +0.13 pp | -0.10 pp | -1.68 pp | +3.49 pp | -0.28 |
 | overlap-hard | +0.43 pp | +0.19 pp | +1.21 pp | +14.05 pp | +0.00 |
+| overlap-local | -7.80 pp | -0.82 pp | -4.80 pp | -4.43 pp | +2.61 |
 | CoFi · protected | -43.72 pp | -53.33 pp | -33.69 pp | -28.36 pp | Unavailable |
 
 ## overlap-course
@@ -985,4 +987,46 @@ Spatial ranking will improve equal-region overlap Dice over every registered con
 
 Positive omission changes mean longer missed stretches along the drawing. The microscope scale converts lengths to nanometres. These values do not measure membrane thickness.
 
-**Next question** · Eligible for a feasibility check · Within each training fold and image, freeze incumbent teacher logits and bin eligible negative pixels into intervals of width 0.05 logit. Redistribute the existing weights within each interval to minimize spatial concentration using the previous spatial statistic. Preserve each interval's weight multiset, marked supervision and signed mask. Leave singleton bins unchanged. Freeze all other training and inference settings.
+**Next question** · The required reduction is impossible in T01, T24, T28, T32, T40. Close · Record the five-fold infeasibility result in the sampling thread, retain the incumbent and signed mask decision, and withhold all 105 proposed fits. Stop under the original design and thresholds.
+
+## overlap-local
+
+2026-12-17 18:46:09 UTC · Primary candidate · [Protocol](experiments/five-local-references/protocol.md) · [All scores](experiments/five-local-references/results.json)
+
+The registered local primary, the equal average of ranked M and N, will achieve strictly higher unrounded equal-region Dice than every control and improve both recall and route preference over M in at least two of T01, T28 and T32.
+
+| Control | Control Dice | Dice gain | Relative | Precision change | Recall change | Wins |
+| --- | --- | --- | --- | --- | --- | --- |
+| overlap-centerline-course-depth-examples-head | 48.81% | -12.17 pp | -24.94% | -18.08 pp | -8.77 pp | 0 |
+| overlap-centerline-course-depth-head | 48.08% | -11.44 pp | -23.80% | -16.60 pp | -9.75 pp | 0 |
+| overlap-late | 52.30% | -15.67 pp | -29.96% | -24.03 pp | -9.72 pp | 0 |
+| overlap-archive | 43.59% | -6.95 pp | -15.94% | -8.11 pp | -6.28 pp | 1 |
+| overlap-mean | 31.75% | +4.88 pp | +15.38% | +9.33 pp | -1.78 pp | 5 |
+| overlap-shift | 16.02% | +20.62 pp | +128.70% | +19.83 pp | +22.58 pp | 5 |
+| overlap-paired | 48.67% | -12.04 pp | -24.73% | -13.53 pp | -13.22 pp | 0 |
+| overlap-rank | 48.94% | -12.31 pp | -25.14% | -13.76 pp | -13.37 pp | 0 |
+| overlap-nearest | 20.48% | +16.15 pp | +78.85% | +20.24 pp | +2.00 pp | 5 |
+
+| Region | Archive | Candidate | Dice change | Precision change | Recall change |
+| --- | --- | --- | --- | --- | --- |
+| T01 | 31.31% | 29.91% | -1.40 pp | -4.60 pp | +6.84 pp |
+| T24 | 57.92% | 44.84% | -13.08 pp | -14.50 pp | -11.78 pp |
+| T28 | 49.66% | 42.25% | -7.40 pp | -14.20 pp | -4.28 pp |
+| T32 | 33.29% | 33.49% | +0.20 pp | +0.34 pp | -6.45 pp |
+| T40 | 45.75% | 32.69% | -13.07 pp | -7.59 pp | -15.74 pp |
+
+| Field | Region | Archive | Candidate | Dice change | Precision | Recall | Longest omission change (nm) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| T05 | T01 | 19.10% | 23.68% | +4.57 pp | 17.28% | 37.60% | +271.7 |
+| T11 | T01 | 48.27% | 36.50% | -11.78 pp | 25.98% | 61.33% | -112.5 |
+| T17 | T01 | 26.55% | 29.56% | +3.01 pp | 20.66% | 51.95% | -796.2 |
+| T26 | T24 | 57.92% | 44.84% | -13.08 pp | 45.61% | 44.10% | +150.8 |
+| T28 | T28 | 49.66% | 42.25% | -7.40 pp | 53.42% | 34.95% | -1046.1 |
+| T38 | T32 | 30.65% | 32.46% | +1.82 pp | 20.73% | 74.83% | +26.7 |
+| T39 | T32 | 35.93% | 34.51% | -1.42 pp | 25.71% | 52.48% | -751.6 |
+| T44 | T40 | 47.49% | 31.37% | -16.12 pp | 44.54% | 24.21% | +332.6 |
+| T46 | T40 | 44.01% | 34.00% | -10.01 pp | 33.65% | 34.36% | -119.9 |
+
+Positive omission changes mean longer missed stretches along the drawing. The microscope scale converts lengths to nanometres. These values do not measure membrane thickness.
+
+**Next question** · Eligible for a feasibility check · Freeze late depth averaging and the reference library. Within each region, permit exchanges only between pixels immediately above and below the baseline area cutoff, using a band containing 5% of image pixels on each side. Rank these pixels by the fraction of their eight neighbors whose nearest reference patch belongs to the same reference image and preserves the query displacement within one feature-grid step. Keep the original classifier rank for ties. This tests correspondence consistency without adding similarity scores.

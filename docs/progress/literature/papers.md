@@ -1,6 +1,6 @@
 # Reviewed papers by area
 
-75 Valency searches returned 621 records and 452 distinct source IDs. The workers retained 131 distinct IDs for 149 readings across areas. These counts use source IDs, so two versions of a study need separate screening.
+77 Valency searches returned 633 records and 459 distinct source IDs. The workers retained 134 distinct IDs for 152 readings across areas. These counts use source IDs, so two versions of a study need separate screening.
 
 Dates refer to the first availability reported by Valency. Month and year precision are preserved. These readings cover the abstracts. Follow the linked titles for the primary sources.
 
@@ -10,7 +10,7 @@ Dates refer to the first availability reported by Valency. Month and year precis
 
 Does reading a middle transformer block help the same classifier follow membrane bends better than reading late or final tokens?
 
-The abstracts establish neither contrast-dependent depth selection nor transfer of fluorescence filament geometry to lung TEM. Clean images cannot establish noise robustness. Incomplete drawings make unmarked continuations ambiguous (2611.06624v1). The nine reused drawings support an exploratory paired test of marked extent only. They cannot establish true connectivity, false-bridge rates across unmarked tissue, or independent efficacy.
+Volume retrieval, learned instance embeddings and recursive neuronal boundary networks establish neither the proposed mechanism nor its expected magnitude in lung TEM. Existing clean images and incomplete drawings support an exploratory paired recognition test on marked courses. They cannot establish native edge accuracy, specificity on unlabeled tissue, membrane width or independent generalization.
 
 [Review](representation/README.md) · [Queries](representation/queries.json) · [All screening decisions](representation/screening.json)
 
@@ -85,6 +85,18 @@ Screened for the split follow-up. Demonstrates that local classification mistake
 **Transfer limit** · The abstracts establish neither contrast-dependent depth selection nor transfer of fluorescence filament geometry to lung TEM. Clean images cannot establish noise robustness. Incomplete drawings make unmarked continuations ambiguous (2611.06624v1). The nine reused drawings support an exploratory paired test of marked extent only. They cannot establish true connectivity, false-bridge rates across unmarked tissue, or independent efficacy.
 
 [arxiv 1612.08036v2](../cycles/shared-readouts/representation/followup/search-2.json) · [Can local contrast guide depth selection where fixed mixing misses faint continuations? Test a single contrast-dependent gate between frozen depth predictions, calibrated exclusively on training drawings. Compare against constant late averaging on both grids using the existing drawings and signed masks. Require lower regional omission without sacrificing Dice or matched recall, especially in T28. Close this hypothesis if constant averaging matches or exceeds it.](agenda.md#after-five-split-depth)
+
+<a id="representation-1703-08493v2"></a>
+
+### Wei Shen et al. · 2017-03-24 · preprint posted
+
+[Multi-stage Multi-recursive-input Fully Convolutional Networks for Neuronal Boundary Detection](https://arxiv.org/abs/1703.08493v2)
+
+Screened for the local follow-up. Multiple receptive fields provide a membrane-specific rationale for retaining complementary contextual evidence as the baseline.
+
+**Transfer limit** · Volume retrieval, learned instance embeddings and recursive neuronal boundary networks establish neither the proposed mechanism nor its expected magnitude in lung TEM. Existing clean images and incomplete drawings support an exploratory paired recognition test on marked courses. They cannot establish native edge accuracy, specificity on unlabeled tissue, membrane width or independent generalization.
+
+[arxiv 1703.08493v2](../cycles/training-references/references/followup/search-2.json) · [Does retrieval add native edge evidence beyond complementary depths? On independent acquisition regions, compare frozen depth averaging with and without aligned retrieval and a shifted retrieval control at identical predicted area. Prespecify lower native edge error and shorter omission against both controls, using blinded independent boundary annotations and retaining route preference as a recognition endpoint.](agenda.md#after-five-local-references)
 
 <a id="representation-30483069"></a>
 
@@ -181,6 +193,18 @@ Screened for the overlap-middle follow-up. Topology attention highlights structu
 **Transfer limit** · Matching training recall tests whether the advantage survives a common training operating point. It cannot fully separate calibration from ranking because validation recall may drift and one operating point cannot establish ranking dominance. Equal-area R, F and P remain invariant under threshold changes alone. These five regions provide no independent validation.
 
 [arxiv 2202.03430v1](../cycles/model-investigations/continuations/five-encoder-depth/search-2.json)
+
+<a id="representation-36747649"></a>
+
+### Duan, Bin et al. · 2023-01-25 · electronic publication
+
+[CELL INSTANCE SEGMENTATION VIA MULTI-SCALE NON-LOCAL CORRELATION.](https://pubmed.ncbi.nlm.nih.gov/36747649/)
+
+Screened for the local follow-up. Reported reductions in false splits and merges motivate testing spatial agreement between feature matches.
+
+**Transfer limit** · Volume retrieval, learned instance embeddings and recursive neuronal boundary networks establish neither the proposed mechanism nor its expected magnitude in lung TEM. Existing clean images and incomplete drawings support an exploratory paired recognition test on marked courses. They cannot establish native edge accuracy, specificity on unlabeled tissue, membrane width or independent generalization.
+
+[pubmed 36747649](../cycles/training-references/references/followup/search-2.json) · [Does retrieval add native edge evidence beyond complementary depths? On independent acquisition regions, compare frozen depth averaging with and without aligned retrieval and a shifted retrieval control at identical predicted area. Prespecify lower native edge error and shorter omission against both controls, using blinded independent boundary annotations and retaining route preference as a recognition endpoint.](agenda.md#after-five-local-references)
 
 <a id="representation-2305-01279v1"></a>
 
@@ -337,6 +361,18 @@ Screened for the block 6 and 9 follow-up. Dynamic fusion across adjacent encoder
 **Transfer limit** · At T32, gated 6 + 9 loses 0.0220 and 0.0413 Dice against gated 6 + 12 despite increased recall. T46 reverses direction between draws. The prior gate also retained structural advantages. Training-recall matching leaves validation recall differences. Reused images and uncertain unmarked anatomy limit generalization.
 
 [pubmed 41880259](../cycles/model-investigations/fusion-controls/encoder-depth-repeat/search-2.json)
+
+<a id="representation-42863279"></a>
+
+### Vyncke, Niels et al. · 2026-10-12 · electronic publication
+
+[Patch-based querying identifies structures of interest in electron microscopy.](https://pubmed.ncbi.nlm.nih.gov/42863279/)
+
+Screened for the local follow-up. Patch retrieval supports locating candidate structures with sparse exemplars and clarifies the distinction between search and contour recognition.
+
+**Transfer limit** · Volume retrieval, learned instance embeddings and recursive neuronal boundary networks establish neither the proposed mechanism nor its expected magnitude in lung TEM. Existing clean images and incomplete drawings support an exploratory paired recognition test on marked courses. They cannot establish native edge accuracy, specificity on unlabeled tissue, membrane width or independent generalization.
+
+[pubmed 42863279](../cycles/training-references/references/followup/search-1.json) · [Does retrieval add native edge evidence beyond complementary depths? On independent acquisition regions, compare frozen depth averaging with and without aligned retrieval and a shifted retrieval control at identical predicted area. Prespecify lower native edge error and shorter omission against both controls, using blinded independent boundary annotations and retaining route preference as a recognition endpoint.](agenda.md#after-five-local-references)
 
 <a id="representation-2611-06624v1"></a>
 

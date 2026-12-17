@@ -369,6 +369,34 @@ Retain the incumbent and signed mask decision. Test whether spatial dispersion i
 
 Representation changed Dice by +2.966 pp. The required comparisons failed against overlap-late.
 
+### Can annotated local references recover the correct course?
+
+2026-12-17 · 18:46 UTC · Measured result · [Full entry](../cycles/journal.md#five-local-references-result)
+
+Recovered recall and route preference in no target region. Failed Dice comparisons · overlap-archive, overlap-centerline-course-depth-examples-head, overlap-centerline-course-depth-head, overlap-late, overlap-paired, overlap-rank.
+
+### Can annotated local references recover the correct course?
+
+2026-12-17 · 18:47 UTC · Interpretation · [Full entry](../cycles/journal.md#five-local-references-interpretation)
+
+Reject the registered forecast. Local fusion failed six of nine Dice comparisons and recovered joint recall and route preference in zero of three triggered regions, against two required. Candidate-minus-control changes below are percentage points in Dice, precision, recall, P and faint reach, respectively, followed by relative Dice change and regional Dice wins out of five.
+
+Weighted classifier −12.17, −18.08, −8.77, −5.14, −9.07 | −24.94% | 0
+Unweighted classifier −11.44, −16.60, −9.75, −6.32, −8.31 | −23.80% | 0
+Late depth average −15.67, −24.03, −9.72, −9.97, −12.29 | −29.96% | 0
+Archived overlap −6.95, −8.11, −6.28, −4.80, −0.82 | −15.94% | 1
+Mean similarity fusion +4.88, +9.33, −1.78, +3.01, −1.43 | +15.38% | 5
+Shifted retrieval fusion +20.62, +19.83, +22.58, +7.18, +38.52 | +128.70% | 5
+Paired classifiers −12.04, −13.53, −13.22, −6.00, −8.54 | −24.73% | 0
+Ranked classifier −12.31, −13.76, −13.37, −5.88, −9.07 | −25.14% | 0
+Retrieval alone +16.15, +20.24, +2.00, +10.24, +21.18 | +78.85% | 5
+
+### Local examples from training drawings · propose
+
+2026-12-17 · 18:48 UTC · Literature review · [Full entry](../cycles/journal.md#five-local-references-followup)
+
+Test whether spatially coherent reference matches can resolve ambiguous classifier rankings. Patch querying supports candidate discovery, while non-local correlation suggests that relationships among matches may help distinguish continuous structures. The strongest counterevidence is local. Previous fusion lost 15.67 Dice points and 9.97 route-preference points against late depth averaging. Even where route preference improved against the weighted classifier, omission lengthened. Better retrieval alignment alone therefore provides little justification for another additive fusion test.
+
 ## Related questions
 
 - [Five regions · Which combinations transfer?](five-joint-t28-0.md)

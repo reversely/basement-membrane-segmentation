@@ -124,6 +124,8 @@ def attach(root,program,topics,by_area,append):
                 evidence_map=spec['evidence'],criterion=lines,cycle=plan['id'],
                 screening=(folder/'screening.json').relative_to(PUBLIC.parent).as_posix())
     by_area[t['area']]['threads'].append(t)
+    if branch=='boundaries':
+        t['focus'] = next(iter(q['losses']),None)
     for other in t['related']:
         topics[other]['related'].append(name)
     append(screen['completed'],'Evidence review',t['title'],tags,t['related'],lines,name+'-screening',folder/'screening.json')

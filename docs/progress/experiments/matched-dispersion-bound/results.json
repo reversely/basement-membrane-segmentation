@@ -1,0 +1,561 @@
+{
+  "registration": "e1d3b3e245065c5d8b7799d9e411a362b4c961571fa9f3f49b4fd73690aed1e9",
+  "completed": "2026-12-17T18:47:16.501436+00:00",
+  "cost": {
+    "cpu_seconds": 15.0625,
+    "elapsed_seconds": 17.179657499989844,
+    "storage": 365600,
+    "attempts": 5,
+    "jobs": {
+      "committed": 5
+    }
+  },
+  "result_digest": "b2971dbbb726c5b908929edc5e16d6bc55d61c1210cc81fc082230da92f9a720",
+  "results": {
+    "records": {
+      "T01": {
+        "assignment": "ef81743bbb7f20fc5edcae9664bd7f3f096cf9a2ef1930c8cc071d6fac60aa42",
+        "fields": {
+          "T26": {
+            "bound": 68112,
+            "cores": 100,
+            "denominator": 33554432,
+            "logits": "51671bc1a6fb751d5c0f208374828e9e8a106399d2faf4cc34feef66fe9a1777",
+            "movable": 4054,
+            "n": 4096,
+            "observed": 7365644,
+            "singletons": 42,
+            "source": "ec6690eca0e63e676651980c77b96ccab901b47d39025fcb9b5de44a09d2942c",
+            "weights": "8d0af947b4863aaeb0d1c6b43d40a74f39535d14a59ea0caae7ddb54dbf34e76"
+          },
+          "T28": {
+            "bound": 74500,
+            "cores": 99,
+            "denominator": 33554432,
+            "logits": "02d85fc0c5b4435aed7db158987bed74c59e9a58f2ed5df1e8a588fb52d4e3e9",
+            "movable": 4046,
+            "n": 4096,
+            "observed": 7159962,
+            "singletons": 50,
+            "source": "84e9f7ab513a2c374c51d334b5dd7c530df2de2a6231a5d205a1124256ae55f7",
+            "weights": "dbbc1a620d3d0ad38c69baba87a3a4340b98f1fc480baf4dc07d0e2b30ab5474"
+          },
+          "T38": {
+            "bound": 75686,
+            "cores": 100,
+            "denominator": 33554432,
+            "logits": "7024a914e10ee26c3cffb9ae35e505dc9a4cb0e28453cda78e7c05fc05e4a3ff",
+            "movable": 4067,
+            "n": 4096,
+            "observed": 7143540,
+            "singletons": 29,
+            "source": "0e321005f95ef45b0ddb2c5a2ffee3bb5d053350f0ec70b4077e2c7a03cc7b4f",
+            "weights": "d4920455028735e546a267ad576a89e4c3b6df6cf0aac5da4263e513cf12e765"
+          },
+          "T39": {
+            "bound": 82776,
+            "cores": 100,
+            "denominator": 33554432,
+            "logits": "ad78acd0aa22a1b013dc57d4388e4cb1ecedaa56b4e6a69215723c73a4882c7b",
+            "movable": 4048,
+            "n": 4096,
+            "observed": 6221456,
+            "singletons": 48,
+            "source": "03ce4d701d8931c23311162f1b173dd192be7c1b71436e0bb8bb27462f15f8c6",
+            "weights": "92baf6c9689f2835709d0d4fe9c176b1cdba50c6aeeced9fc18344dc83b7c320"
+          },
+          "T44": {
+            "bound": 68872,
+            "cores": 100,
+            "denominator": 33554432,
+            "logits": "f5f2ac09cb6af00b880a63cc7e7e9dcac894b717eac03d4c85c3efaf76ca3de6",
+            "movable": 4063,
+            "n": 4096,
+            "observed": 7339388,
+            "singletons": 33,
+            "source": "fda7ec781f611412258efdbed54611c076694df080d0ae3f7729c5cdbeda31f5",
+            "weights": "67323abc5b167e0d07bf3bad824b31be34e54dde6fec2e18ee171b983cb48005"
+          },
+          "T46": {
+            "bound": 71710,
+            "cores": 100,
+            "denominator": 33554432,
+            "logits": "f4129472c588380f51f6199c27e66c71feac59d9df80ec550eb4774c279c2418",
+            "movable": 4059,
+            "n": 4096,
+            "observed": 7139312,
+            "singletons": 37,
+            "source": "35724209feec5bd1717f49db3372906219dc08ae8abb3a65f0125ca4b001554f",
+            "weights": "bb23ab9870c887f29d39a1a67001d4bcbd81cb8cfa7c64a3bec963905bd16b4e"
+          }
+        },
+        "fold": "T01",
+        "teacher": "37b1b05f68976b272d21935ac97e78f177ee995dfc34c7e58fca764fd572da5a"
+      },
+      "T24": {
+        "assignment": "4c4173d73e23841c5068487c3577d7d08af884d942332512e79f051ca15ffa94",
+        "fields": {
+          "T05": {
+            "bound": 77924,
+            "cores": 99,
+            "denominator": 33554432,
+            "logits": "42cd8f71ea484defe02bf1f3c5522a188dddbd0a98b19aa6e597aa1968982a51",
+            "movable": 4051,
+            "n": 4096,
+            "observed": 5979210,
+            "singletons": 45,
+            "source": "507ae46ed1d712c43874b06f69cf349e77ab9b49be23626483d7aa7515b27733",
+            "weights": "a7ec82a5ad1a5de5cfc41a2d880b8de398ca56a4b40d1a8bdee2f3772c671a2f"
+          },
+          "T11": {
+            "bound": 88752,
+            "cores": 99,
+            "denominator": 33554432,
+            "logits": "cbec6938098792a56f862b75b1a5db9ed87634a82a3a67373a179c7130881a72",
+            "movable": 4067,
+            "n": 4096,
+            "observed": 6109232,
+            "singletons": 29,
+            "source": "e649fa97dd862c5a93217e0d2553d1ae782ce3f5963cd6254962fbf2be7f6ccc",
+            "weights": "a364f7bc56b37d68549da8064fb26f2e80fdbed73174c98de76cbdb7463437a0"
+          },
+          "T17": {
+            "bound": 118086,
+            "cores": 100,
+            "denominator": 33554432,
+            "logits": "3b2601f216a2a683991a7076cf74e9f676480481ec0746e4525469b0738bc9af",
+            "movable": 4072,
+            "n": 4096,
+            "observed": 5301914,
+            "singletons": 24,
+            "source": "b1c5d0c4e4bdb8734bd7b358f422ef002bccb53cd2d9622b9c88f4124c85e5eb",
+            "weights": "1384863e5b601f34e73538ebe7a9d777598b4e8c6a58d901f05b993e9053c75f"
+          },
+          "T28": {
+            "bound": 80466,
+            "cores": 99,
+            "denominator": 33554432,
+            "logits": "7c271c2e1347b60e6abebee121e90ab298544d110ac72b423049dc5d25a26a50",
+            "movable": 4060,
+            "n": 4096,
+            "observed": 7131912,
+            "singletons": 36,
+            "source": "2cb54e2e33985ea58baf71e7bc52d78ea6d725c3ff918dc33150bb8c6fc3ab81",
+            "weights": "8d2c986958fa96ff6f0537f109f3e7346ee4add1773aeab035ab77c7be4f20cb"
+          },
+          "T38": {
+            "bound": 86926,
+            "cores": 100,
+            "denominator": 33554432,
+            "logits": "6f29a75c93df19ab5f16ea65c04aad5fd4df33289f4a1e7ddc4dc4d9bd87d941",
+            "movable": 4068,
+            "n": 4096,
+            "observed": 7183610,
+            "singletons": 28,
+            "source": "9373fa9a354970a8323ba6f49dc464e26450810b4a472b228e893983b9987c1e",
+            "weights": "6c89fb2400712d8342bab6509e40717ba505dcbebd5893412a66af5b7e4bdf0d"
+          },
+          "T39": {
+            "bound": 96698,
+            "cores": 100,
+            "denominator": 33554432,
+            "logits": "df9e80427423d730329e652f46548f615757d132b21850c10db090e58ccfb6d8",
+            "movable": 4061,
+            "n": 4096,
+            "observed": 6269274,
+            "singletons": 35,
+            "source": "c1b721b8c3f33fd78c1e307d5cf87e74a94dda4dca3eb89d3bbcfd2bcdaefb63",
+            "weights": "c89813167f181d0bc97a2bde5e3d9c9316d0661c935eb875433a91e15e1d8618"
+          },
+          "T44": {
+            "bound": 74894,
+            "cores": 100,
+            "denominator": 33554432,
+            "logits": "2974b335f5678cfa2dc462b3b272efb3679360acca55f894a7883db06af44d49",
+            "movable": 4070,
+            "n": 4096,
+            "observed": 7483246,
+            "singletons": 26,
+            "source": "31efc055420c0e7887d162015fc5b987d043de5c80cc2db483ac0f8ec0224204",
+            "weights": "57e745348a445994eb1d22889d059daec56768606057c37f78ef16775417300a"
+          },
+          "T46": {
+            "bound": 83898,
+            "cores": 100,
+            "denominator": 33554432,
+            "logits": "aeac1ab7a8a072c150f695ff8edf12cd8b8b78ab0ef0db49216a639bb59622fa",
+            "movable": 4051,
+            "n": 4096,
+            "observed": 7417618,
+            "singletons": 45,
+            "source": "3cdadd1641649102e91f0b89df59e008bbffd41017160640e27a490b9ce750df",
+            "weights": "4f45bee97637603349341596bcbfe28710de78ffd4a8ee12a4557b0aebabb300"
+          }
+        },
+        "fold": "T24",
+        "teacher": "03359546e1e6b84e21f012fb91fbeee9f1f67bdba2219c7eea4b238cda1a2866"
+      },
+      "T28": {
+        "assignment": "bbe472edf1cc648123f0432608e1b6ab7c0211a42fcd14cc02be43ca740b5e23",
+        "fields": {
+          "T05": {
+            "bound": 72878,
+            "cores": 99,
+            "denominator": 33554432,
+            "logits": "902b00a3b02c9118c8c645c5b3860ad8b43ea59a7557ba229c6a640c17aefd35",
+            "movable": 4045,
+            "n": 4096,
+            "observed": 6056790,
+            "singletons": 51,
+            "source": "da0c162abebe31f7a797255af550a7fb77e2bbcbb00c299d7591ff4844b6c97d",
+            "weights": "be2e0f2346bb063c7e2843a3a81b47ef193239deb17dce33a7629f944e7f2e92"
+          },
+          "T11": {
+            "bound": 78554,
+            "cores": 99,
+            "denominator": 33554432,
+            "logits": "28cb5f4a50439fa7303c5a6b1c308aff92c2029163733c9115a3c4f827f9f934",
+            "movable": 4071,
+            "n": 4096,
+            "observed": 6142304,
+            "singletons": 25,
+            "source": "6e1be57c418f65793674f058c1a822d6c3c32ddd8e4275515016385fc377d241",
+            "weights": "83167ee0602d489daca013f6307d221d7a485dc72e7ea14a4713b2a6db02c0f1"
+          },
+          "T17": {
+            "bound": 112334,
+            "cores": 100,
+            "denominator": 33554432,
+            "logits": "c799c35ea453a737ac04fdf686c3a871965b699502b737c8890bb7dcc7c6c809",
+            "movable": 4072,
+            "n": 4096,
+            "observed": 5435450,
+            "singletons": 24,
+            "source": "38b42a0495dfa85ec807b0be3615457f7bfdd514926be084babb510ac456dbb4",
+            "weights": "174e34bf987549e83887423a9f3ab051c6a02b3ee1a03d3158c0dee31ba91c27"
+          },
+          "T26": {
+            "bound": 79198,
+            "cores": 100,
+            "denominator": 33554432,
+            "logits": "45b0ab258cb0d34a0c71eb30f4c8b259a1e44e3200c832a42fe67f2e0275eff4",
+            "movable": 4062,
+            "n": 4096,
+            "observed": 6970474,
+            "singletons": 34,
+            "source": "87d9904dc1437c5edf22bc4549b1cfb618d5e0999580d018d8ca484336035db7",
+            "weights": "90090bd01a84e0d211cddac84bba4bd994e60e267e20b07bb7509594bfb31a4f"
+          },
+          "T38": {
+            "bound": 80762,
+            "cores": 100,
+            "denominator": 33554432,
+            "logits": "86a5e69d00d52e601ed6fc351e1734241e04d448bed4e11dce96df55ba7948b6",
+            "movable": 4064,
+            "n": 4096,
+            "observed": 7168814,
+            "singletons": 32,
+            "source": "d25b16e7b258399ddda3fe4f12ee444287d470300e1c3a1be4909fa2784d0ae2",
+            "weights": "144d72fa4a16eec7d2e509931073fe8a400b3457ac1e30f035a92b3b0f092a79"
+          },
+          "T39": {
+            "bound": 89480,
+            "cores": 100,
+            "denominator": 33554432,
+            "logits": "c95cb7aa9f427bdb25efb45952e31eb5844e9973b961059844b4ff4833456030",
+            "movable": 4065,
+            "n": 4096,
+            "observed": 6087760,
+            "singletons": 31,
+            "source": "6be37094433f81a801229eaf94aac116b9b86417d440c846c4e2527ae5af09c1",
+            "weights": "c2171d10b5347c2121b1f34c7716919056437aafde98df907ac1dd659154213d"
+          },
+          "T44": {
+            "bound": 68212,
+            "cores": 100,
+            "denominator": 33554432,
+            "logits": "b1015e8689b39551ab1ef76665f9de2bc0521b8c7cc23b16d154f39f65b900ad",
+            "movable": 4063,
+            "n": 4096,
+            "observed": 7505034,
+            "singletons": 33,
+            "source": "814ea20ba32fb594464cdaea6915921b0692d2c5f444d3cbe7fdc50d9a8c9ec3",
+            "weights": "edad6177504a4244c433ee267c177979def5c90a7b11b593320edc680ed1187a"
+          },
+          "T46": {
+            "bound": 75042,
+            "cores": 100,
+            "denominator": 33554432,
+            "logits": "fe15928725ee7476e41de27a52977e1ff4b3e929dfc0489e7022e1b019ea400f",
+            "movable": 4066,
+            "n": 4096,
+            "observed": 7712660,
+            "singletons": 30,
+            "source": "0b920160386108204ddb4d6c36c6c9f314a529dbd3cd279af50807e1cc9226c5",
+            "weights": "9508f4fe102bec46f2ec5215270c218f66321b8ac339501b385d1949983ff8bb"
+          }
+        },
+        "fold": "T28",
+        "teacher": "c3ec65efa92b015e5bcc1b46505c6a82802b5109420d209bd40c14ce4849ed53"
+      },
+      "T32": {
+        "assignment": "2b60bc1474dcbaa51b13fb2bfc7d548e705f21bfa4866118de4459760dc9eb84",
+        "fields": {
+          "T05": {
+            "bound": 76794,
+            "cores": 99,
+            "denominator": 33554432,
+            "logits": "8fb58707f312f0a4cb17d5e4e1df13e814fb47a8af1f358186ff99e24a5aece5",
+            "movable": 4062,
+            "n": 4096,
+            "observed": 6195616,
+            "singletons": 34,
+            "source": "eaf287741791e0bfb4305cfb88a5cc9697268e3eab837a706c936f4edd549830",
+            "weights": "42774070be834ee73674e45b381788dbd3ca64f5684c7371944a20e0ad8b8147"
+          },
+          "T11": {
+            "bound": 81216,
+            "cores": 99,
+            "denominator": 33554432,
+            "logits": "bcdb097510d90e20c82ae41f9880d890f9723b70fa51163ed0ad3af646b8a89a",
+            "movable": 4061,
+            "n": 4096,
+            "observed": 6489396,
+            "singletons": 35,
+            "source": "63f2307716a26e89aa2e72f647225bd48444acf95cbdbcbf11176ebc9985aec4",
+            "weights": "406e024a871a4eb3f0fd6f36a1fb3d12af7ef92788fa184dbb78f8519645b8e6"
+          },
+          "T17": {
+            "bound": 121928,
+            "cores": 100,
+            "denominator": 33554432,
+            "logits": "13fe56c132d7bf5dd71ea2dd647dfd04682fe2d2929dc591a4d34574b47e5ce6",
+            "movable": 4065,
+            "n": 4096,
+            "observed": 4994768,
+            "singletons": 31,
+            "source": "4f131849f8c1173ac5cf7246167542a15625fa85e8fd71e484ef426c233fd165",
+            "weights": "a1d49b146669e950cac0adab6e37268b140f8f33bc188d5861eeb60637577607"
+          },
+          "T26": {
+            "bound": 83188,
+            "cores": 100,
+            "denominator": 33554432,
+            "logits": "ef550db046b62ce05244d40f0867ff1103fdff60b2212a3f4c6db188f6437ab9",
+            "movable": 4069,
+            "n": 4096,
+            "observed": 7016374,
+            "singletons": 27,
+            "source": "aa907eec2021b7ea939cd110524a81792da30cdf119309b2b2240b0aff52e5c9",
+            "weights": "61e8f5d9ac9d1d508e90e861c1cf4bc4fa9e7fd10fab107abab4580ed9f10489"
+          },
+          "T28": {
+            "bound": 83368,
+            "cores": 99,
+            "denominator": 33554432,
+            "logits": "4858dbe521d562fc59dd358092b2e5b438f667a6f975ce274e1dd8a263698ee0",
+            "movable": 4072,
+            "n": 4096,
+            "observed": 7085174,
+            "singletons": 24,
+            "source": "0ab6e080118268fe3f6c7d5d6ce802c7eeaf4f8ecf0977589513ed7ff2e17a4d",
+            "weights": "0c6af700b8bbaf8f2cdf04af6840ff30d58c67e40b509b6f6d7a5c8ca5ddaf7d"
+          },
+          "T44": {
+            "bound": 74666,
+            "cores": 100,
+            "denominator": 33554432,
+            "logits": "c99462e73b7cbc9a5ebbbe2cb939ddf00233a985d004195af375223879048941",
+            "movable": 4064,
+            "n": 4096,
+            "observed": 7458004,
+            "singletons": 32,
+            "source": "b6ab3a795567f329050554fe9c214dc0fe5bb2158b98c8666aa87c5f12afac79",
+            "weights": "9dd3b69a2b2366426e05effb9d6769efa224245d81939c58cc8a48ec88ce8417"
+          },
+          "T46": {
+            "bound": 76010,
+            "cores": 100,
+            "denominator": 33554432,
+            "logits": "0e5933b91319ed26371a4bca867310a1385fec8584a49099c45ce2b160ce03ce",
+            "movable": 4078,
+            "n": 4096,
+            "observed": 7719910,
+            "singletons": 18,
+            "source": "51833a37f5f483ea5d6c30f95934db3016206489d089f1d7a38ee012a16cea3d",
+            "weights": "111cd962edde6cace0ec3303dae7c75ca5ec9fca4363f17f2a103ec4264557e5"
+          }
+        },
+        "fold": "T32",
+        "teacher": "2cb04409152e12ae8c70fdca4df60e8a8052a9bc9cf4dd1d8dbb5f80bb05431a"
+      },
+      "T40": {
+        "assignment": "38b2b380d8523da7cfba9360b17d21b816c7eff82e874ec62c8d219b9a22f65e",
+        "fields": {
+          "T05": {
+            "bound": 69800,
+            "cores": 99,
+            "denominator": 33554432,
+            "logits": "1db50cd288af0637174c7046ed7080ab2dfa4f490c3d06d3b47972dd6253a657",
+            "movable": 4061,
+            "n": 4096,
+            "observed": 6511754,
+            "singletons": 35,
+            "source": "97cf1ff4443f8f8957665809dda44826ee3eb97d759d96ab0a7a2997b245ba44",
+            "weights": "7f85804098d204802579899e7dae72669c9d95f6a3f8b38604380c295cac83e7"
+          },
+          "T11": {
+            "bound": 82662,
+            "cores": 99,
+            "denominator": 33554432,
+            "logits": "67b0230e6885cf61d7bbc1c1597b128e8cbf64817d7934b6920f9b7eca1dba4d",
+            "movable": 4065,
+            "n": 4096,
+            "observed": 6098314,
+            "singletons": 31,
+            "source": "e97abe575ce14ef408115f268931d13a7ce97ef66d9b52b7110f4b81c70e5c6b",
+            "weights": "7c15e43c99f52848e8b538474ae4743fc2a0659c442ac347965c59d332002d10"
+          },
+          "T17": {
+            "bound": 112016,
+            "cores": 100,
+            "denominator": 33554432,
+            "logits": "b8ebc0a6e4cdb5d9e202016c8045569e7b619e856c036f328833b849e84f9be9",
+            "movable": 4071,
+            "n": 4096,
+            "observed": 5675096,
+            "singletons": 25,
+            "source": "82f31039b7e8a291d8d46746a18614b40b16664fe30dc004df389b1f013db3bf",
+            "weights": "c183697444b0f19ec24c4bc1858c19206ee6f8e5ffcf348c7637fd911ea94e0d"
+          },
+          "T26": {
+            "bound": 79554,
+            "cores": 100,
+            "denominator": 33554432,
+            "logits": "e4f03c8fd453466f2331191e69260f3e7a57da5e020bdcd618470c7941a429ee",
+            "movable": 4065,
+            "n": 4096,
+            "observed": 6828350,
+            "singletons": 31,
+            "source": "d269ec936d5e860c4acf984a3a80e952b78c10c00d342b646496e8dd90f0d1f3",
+            "weights": "5512b3acaa9ac7828b9fcf9af9854bd889c1adb292fcbb8eaf4c6e3164116c46"
+          },
+          "T28": {
+            "bound": 75372,
+            "cores": 99,
+            "denominator": 33554432,
+            "logits": "0fc5f7534272f336c194cbf3fb13631e3cba71e865b3387f8143c3d4788abe42",
+            "movable": 4060,
+            "n": 4096,
+            "observed": 7032766,
+            "singletons": 36,
+            "source": "326eb7a9ce8309b0238cabb08e2f1591be1e6829ef578cfcd70d24543ce0a875",
+            "weights": "df411d6fa2749d949c48f25990955c634ef0c9206242711357961fafdb36ecbe"
+          },
+          "T38": {
+            "bound": 78532,
+            "cores": 100,
+            "denominator": 33554432,
+            "logits": "432525fc23a2216adbc9a637846b1b0d62ea6a996f48df6843ecb6e9ce781f8f",
+            "movable": 4057,
+            "n": 4096,
+            "observed": 7285250,
+            "singletons": 39,
+            "source": "5cd23f6dcde6feec8d293ba4a0190470f18a86d24ba1deb2dd957cf719faa044",
+            "weights": "5b7200b4f2ccc7cb2fac93e16b5bfacde7d96e1e75643d036c56e04cd14d85da"
+          },
+          "T39": {
+            "bound": 81796,
+            "cores": 100,
+            "denominator": 33554432,
+            "logits": "0bf50cd7e081a7ad7d2b8aeb452ca24b7f64c2eea44ea80239692b62589f30b4",
+            "movable": 4056,
+            "n": 4096,
+            "observed": 6287910,
+            "singletons": 40,
+            "source": "d2570f421809ad21891f3b7eeac93897502746a6adb97e045467e6a9e7942363",
+            "weights": "7010e2f5e6550c47344c36df74a519f4a151199829004c02a8d4dded535e80bf"
+          }
+        },
+        "fold": "T40",
+        "teacher": "4dc6907ac2061d0ea0470eb9d56c662ecbff8449f4ba9267c8b1b90068086738"
+      }
+    },
+    "folds": {
+      "T01": {
+        "observed": 0.2104505995909373,
+        "max_change": 0.0021937290827433267,
+        "lower": 0.20825687050819397,
+        "upper": 0.21264432867368063,
+        "best_possible_reduction": 0.020632848253477533,
+        "exact": {
+          "lower": "6987941/33554432",
+          "upper": "21405479/100663296"
+        },
+        "ruled_out": true
+      },
+      "T24": {
+        "observed": 0.19697850942611694,
+        "max_change": 0.0026361793279647827,
+        "lower": 0.19434233009815216,
+        "upper": 0.19961468875408173,
+        "best_possible_reduction": 0.026412678790511884,
+        "exact": {
+          "lower": "13042093/67108864",
+          "upper": "13395915/67108864"
+        },
+        "ruled_out": true
+      },
+      "T28": {
+        "observed": 0.1977357491850853,
+        "max_change": 0.002445504069328308,
+        "lower": 0.195290245115757,
+        "upper": 0.2001812532544136,
+        "best_possible_reduction": 0.024432897981913195,
+        "exact": {
+          "lower": "26211413/134217728",
+          "upper": "26867873/134217728"
+        },
+        "ruled_out": true
+      },
+      "T32": {
+        "observed": 0.19992778130940028,
+        "max_change": 0.002542436122894287,
+        "lower": 0.197385345186506,
+        "upper": 0.20247021743229457,
+        "best_possible_reduction": 0.025114173878382582,
+        "exact": {
+          "lower": "5795259/29360128",
+          "upper": "11889103/58720256"
+        },
+        "ruled_out": true
+      },
+      "T40": {
+        "observed": 0.19464935575212752,
+        "max_change": 0.0024681942803519113,
+        "lower": 0.1921811614717756,
+        "upper": 0.1971175500324794,
+        "best_possible_reduction": 0.025042866857316583,
+        "exact": {
+          "lower": "11284927/58720256",
+          "upper": "11574793/58720256"
+        },
+        "ruled_out": true
+      }
+    },
+    "ruled_out": [
+      "T01",
+      "T24",
+      "T28",
+      "T32",
+      "T40"
+    ],
+    "disposition": "infeasible",
+    "settings": {
+      "logit_width": 0.05,
+      "minimum_reduction": 0.5,
+      "maximum_mean_change": 0.01,
+      "random_partitions": 20
+    }
+  }
+}

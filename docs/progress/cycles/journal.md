@@ -2628,3 +2628,149 @@ Source decision · [five-local-ranking](../threads/five-local-ranking.md) · [So
 The investigation requires recoverable training-only logits and existing pixel weights with sufficient spatial variation to satisfy every fold’s admission thresholds. Redistribution and randomized controls use observed data without fabricating examples. Fresh adjudicated regions are needed only for later independent efficacy and true negative claims, so they are not experimental dependencies.
 
 Use only supplied acquisitions, their annotations and verifiable products derived from those observations. Never create artificial training or test material, introduce competing anatomy, simulate an acquisition, supply missing labels or substitute another dataset. Ranking a score map, assigning weights, withholding observed data and shuffling an existing control are allowed. A virtual section must trace to acquired contours. Additional evidence needed only for a later biological claim is not a dependency of an exploratory measurement.
+
+<a id="matched-dispersion-bound-registration"></a>
+
+## 2026-12-17 · 18:39 UTC | Can weights be spread within narrow teacher-score intervals enough to justify the proposed training contrast?
+
+Registration · [matched-dispersion-bound](../threads/matched-dispersion-bound.md) · [five-local-ranking](../threads/five-local-ranking.md) · [Source](../cycles/difficulty-check/registration.json)
+
+Mean training logits changed by -2.026 to -1.599 across the folds.
+
+The proposed weights must stay within intervals of width 0.05 logit.
+
+Concentration must fall by at least 50% against the randomized median in every fold.
+
+<a id="late-gap-inventory-registration"></a>
+
+## 2026-12-17 · 18:39 UTC | Do the same two frozen heads produce measurable internal omissions in both training and held fields?
+
+Registration · [late-gap-inventory](../threads/late-gap-inventory.md) · [five-split-depth](../threads/five-split-depth.md) · [Source](../cycles/omission-check/registration.json)
+
+The strongest frozen average beat the registered split on both grids.
+
+The omission metric includes chain ends and fully missed chains.
+
+Verify two recovered neighbours around each internal span on both grids, including T28.
+
+<a id="five-local-references-result"></a>
+
+## 2026-12-17 · 18:46 UTC | Can annotated local references recover the correct course?
+
+Measured result · [five-local-references](../threads/five-local-references.md) · [centerline-joint-t28-0](../threads/centerline-joint-t28-0.md) · [five-split-depth](../threads/five-split-depth.md) · [Source](../experiments/five-local-references/results.json)
+
+Recovered recall and route preference in no target region. Failed Dice comparisons · overlap-archive, overlap-centerline-course-depth-examples-head, overlap-centerline-course-depth-head, overlap-late, overlap-paired, overlap-rank.
+
+Compared with overlap-centerline-course-depth-head · 48.08% → 36.64% Dice (-11.440 pp, -23.80% relative).
+
+Compared with overlap-late · 52.30% → 36.64% Dice (-15.668 pp, -29.96% relative).
+
+Compared with overlap-archive · 43.59% → 36.64% Dice (-6.949 pp, -15.94% relative).
+
+Compared with overlap-mean · 31.75% → 36.64% Dice (+4.883 pp, +15.38% relative).
+
+Compared with overlap-shift · 16.02% → 36.64% Dice (+20.617 pp, +128.70% relative).
+
+Compared with overlap-paired · 48.67% → 36.64% Dice (-12.037 pp, -24.73% relative).
+
+Compared with overlap-rank · 48.94% → 36.64% Dice (-12.306 pp, -25.14% relative).
+
+Compared with overlap-nearest · 20.48% → 36.64% Dice (+16.152 pp, +78.85% relative).
+
+Compared with overlap-centerline-course-depth-examples-head · 48.81% → 36.64% Dice (-12.171 pp, -24.94% relative).
+
+22.2 minutes across 130 attempts. No new fits.
+
+<a id="matched-dispersion-bound-result"></a>
+
+## 2026-12-17 · 18:47 UTC | Training weight feasibility
+
+Measured result · [matched-dispersion-bound](../threads/matched-dispersion-bound.md) · [five-local-ranking](../threads/five-local-ranking.md) · [Source](../experiments/matched-dispersion-bound/results.json)
+
+The required reduction is impossible in T01, T24, T28, T32, T40.
+
+These are conservative bounds on training weights. No segmentation changed.
+
+Held group · Original · Lower bound · Upper bound · Max reduction · Ruled out
+
+T01 · 0.21045 · 0.20826 · 0.21264 · 2.06% · Yes
+
+T24 · 0.19698 · 0.19434 · 0.19961 · 2.64% · Yes
+
+T28 · 0.19774 · 0.19529 · 0.20018 · 2.44% · Yes
+
+T32 · 0.19993 · 0.19739 · 0.20247 · 2.51% · Yes
+
+T40 · 0.19465 · 0.19218 · 0.19712 · 2.50% · Yes
+
+5 job attempts and 15.06 CPU seconds. No new fits.
+
+<a id="five-local-references-interpretation"></a>
+
+## 2026-12-17 · 18:47 UTC | Can annotated local references recover the correct course?
+
+Interpretation · [five-local-references](../threads/five-local-references.md) · [centerline-joint-t28-0](../threads/centerline-joint-t28-0.md) · [five-split-depth](../threads/five-split-depth.md) · [Source](../cycles/training-references/references/interpretation.json)
+
+Reject the registered forecast. Local fusion failed six of nine Dice comparisons and recovered joint recall and route preference in zero of three triggered regions, against two required. Candidate-minus-control changes below are percentage points in Dice, precision, recall, P and faint reach, respectively, followed by relative Dice change and regional Dice wins out of five.
+
+Weighted classifier −12.17, −18.08, −8.77, −5.14, −9.07 | −24.94% | 0
+Unweighted classifier −11.44, −16.60, −9.75, −6.32, −8.31 | −23.80% | 0
+Late depth average −15.67, −24.03, −9.72, −9.97, −12.29 | −29.96% | 0
+Archived overlap −6.95, −8.11, −6.28, −4.80, −0.82 | −15.94% | 1
+Mean similarity fusion +4.88, +9.33, −1.78, +3.01, −1.43 | +15.38% | 5
+Shifted retrieval fusion +20.62, +19.83, +22.58, +7.18, +38.52 | +128.70% | 5
+Paired classifiers −12.04, −13.53, −13.22, −6.00, −8.54 | −24.73% | 0
+Ranked classifier −12.31, −13.76, −13.37, −5.88, −9.07 | −25.14% | 0
+Retrieval alone +16.15, +20.24, +2.00, +10.24, +21.18 | +78.85% | 5
+
+Late depth averaging gave the strongest result. Complementary classifier depths may preserve spatial discrimination that equal weighting with noisy prototype similarities dilutes. The loss against ranking alone implicates retrieval even under matched normalization. Cutoff selection alone cannot explain lower P.
+
+Spatial alignment and nearest selection improved recognition relative to shifted and mean references. Against the weighted classifier, Dice, precision and recall fell in every region. In the three triggered regions P changed by +2.88, −3.23 and +6.07 points while omission lengthened by 98.47, 51.58 and 78.94 nm, respectively. The other two regions also lost P and lengthened omission by 349.63 and 211.61 nm.
+
+Common fixed-area recovery and native image-edge error comparisons are unavailable. Recognition of drawn courses leaves native edge placement unresolved. Reused drawings, sparse route credits, unadjudicated negatives and one field without matching pitch limit inference about generalization, anatomy and membrane width.
+
+Does retrieval add native edge evidence beyond complementary depths? On independent acquisition regions, compare frozen depth averaging with and without aligned retrieval and a shifted retrieval control at identical predicted area. Prespecify lower native edge error and shorter omission against both controls, using blinded independent boundary annotations and retaining route preference as a recognition endpoint.
+
+<a id="five-local-references-followup"></a>
+
+## 2026-12-17 · 18:48 UTC | Local examples from training drawings · propose
+
+Literature review · [five-local-references](../threads/five-local-references.md) · [centerline-joint-t28-0](../threads/centerline-joint-t28-0.md) · [five-split-depth](../threads/five-split-depth.md) · [Source](../cycles/training-references/references/followup/review.json)
+
+Test whether spatially coherent reference matches can resolve ambiguous classifier rankings. Patch querying supports candidate discovery, while non-local correlation suggests that relationships among matches may help distinguish continuous structures. The strongest counterevidence is local. Previous fusion lost 15.67 Dice points and 9.97 route-preference points against late depth averaging. Even where route preference improved against the weighted classifier, omission lengthened. Better retrieval alignment alone therefore provides little justification for another additive fusion test.
+
+Volume retrieval, learned instance embeddings and recursive neuronal boundary networks establish neither the proposed mechanism nor its expected magnitude in lung TEM. Existing clean images and incomplete drawings support an exploratory paired recognition test on marked courses. They cannot establish native edge accuracy, specificity on unlabeled tissue, membrane width or independent generalization.
+
+Freeze late depth averaging and the reference library. Within each region, permit exchanges only between pixels immediately above and below the baseline area cutoff, using a band containing 5% of image pixels on each side. Rank these pixels by the fraction of their eight neighbors whose nearest reference patch belongs to the same reference image and preserves the query displacement within one feature-grid step. Keep the original classifier rank for ties. This tests correspondence consistency without adding similarity scores.
+
+Compare unchanged frozen depth averaging and identical reranking after randomly permuting reference coordinates within each reference image, preserving match identities, similarities and image membership. Use 100 predetermined permutations and their median endpoint per region. Freeze area budgets, drawing tolerance, route scoring and tie rules before inspecting outcomes. Exclude target-region references in every arm.
+
+At identical predicted area, coherent reranking will shorten the longest missed drawn-course run and increase existing route preference against both controls in at least three of five regions, with no decrease in pooled drawn-course recall against either control.
+
+Reject if fewer than three of five regions show both strict improvements against both controls simultaneously, or if pooled drawn-course recall falls below either control. Count ties as failures. Measure missed runs in native pixels within each region to avoid assuming matching pitch.
+
+Verify recoverable reference coordinates, common feature grids, region-disjoint reference provenance, frozen classifier maps and five regions with evaluable drawn routes. Defer if any are unavailable. The 5% band and decision thresholds are proposed design choices. Independent acquisition regions and blinded boundary annotations remain necessary for a subsequent native-edge claim.
+
+<a id="five-local-references-inputs"></a>
+
+## 2026-12-17 · 18:48 UTC | Eligible for a feasibility check · Can annotated local references recover the correct course?
+
+Source decision · [five-local-references](../threads/five-local-references.md) · [Source](../cycles/training-references/references/followup/inputs.json)
+
+The investigation requires recoverable reference matches and classifier maps linked to supplied images and drawn routes across five regions. Permuting existing coordinates produces a derived control without fabricating examples. Independent acquisition regions and blinded boundary annotations are reserved for a subsequent claim and are not required for this exploratory measurement.
+
+Use only supplied acquisitions, their annotations and verifiable products derived from those observations. Never create artificial training or test material, introduce competing anatomy, simulate an acquisition, supply missing labels or substitute another dataset. Ranking a score map, assigning weights, withholding observed data and shuffling an existing control are allowed. A virtual section must trace to acquired contours. Additional evidence needed only for a later biological claim is not a dependency of an exploratory measurement.
+
+<a id="matched-dispersion-bound-assessment"></a>
+
+## 2026-12-17 · 18:49 UTC | Training weight feasibility · close
+
+Reassessment · [matched-dispersion-bound](../threads/matched-dispersion-bound.md) · [five-local-ranking](../threads/five-local-ranking.md) · [Source](../cycles/difficulty-check/assessment.json)
+
+Close the exact proposal as infeasible on acquired data. The concentration reduction cannot exceed 2.06% in T01, 2.64% in T24, 2.44% in T28, 2.51% in T32 or 2.50% in T40. Every fold independently rules out the required 50%. The frozen release checks establish the training routing, original weights, teacher states and hashes, sampled coordinates, labels, scores and prior assignments underlying the bound.
+
+Even granting an optimal spatial assignment and the largest possible randomized median, every fold has L > 0.5H. The bound generously permits incompatible weight choices and exchanges across bin boundaries. Neither better optimization nor favorable random partitions can rescue the experiment. Ordered regrouping previously won all three overlap measures. Both T40 drawings lost Dice, recall matching retained a 0.00912 precision deficit, and T28 drove much of the omission benefit.
+
+The acquired images, incomplete drawings and marked supervision support the feasibility assessment. Actual candidate allocations, 20 randomized controls, logit matching, incumbent scoring reproduction and within-drawing randomized averages are not established by these bounds. Their absence cannot reverse the failed necessary condition. Dispersion efficacy remains unresolved. A marked omission establishes no anatomical interruption, and incomplete drawings cannot establish biological false-positive rates.
+
+Record the five-fold infeasibility result in the sampling thread, retain the incumbent and signed mask decision, and withhold all 105 proposed fits. Stop under the original design and thresholds.

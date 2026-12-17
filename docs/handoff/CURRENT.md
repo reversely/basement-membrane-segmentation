@@ -35,9 +35,15 @@ the sloping fit returned a pair at every station, with both transition
 signs supported at 18 of 52. The comparison is **unresolved**. T17 and
 T25 had no common sites. All 26 jobs replayed. An independent input
 review excluded a proposed test that would have inserted anatomy.
-The [reference comparison](../progress/threads/five-local-references.md)
-started at 18:23 UTC. The controller verified all 36 fold-specific
-banks and began the training projections.
+The [reference comparison](../progress/maps/reference-result.md)
+finished at 18:46 UTC. All 130 jobs replayed. Full-image rank fusion
+reduced Dice from **48.81% to 36.64%**. None of the three target regions
+recovered both recall and route preference. The investigator proposed
+testing correspondence consistency near the late-average cutoff.
+The [sampling check](../progress/threads/matched-dispersion-bound.md)
+closed the proposed 105-fit experiment. Even the most generous allowed
+weight changes permit at most 2.06–2.64% less concentration across folds.
+The proposal required 50% in every fold.
 
 The [first masked comparison](../progress/microscopy-interplane.md) found
 42.42% pooled Dice for the acquired image mask and 42.39% after geometric

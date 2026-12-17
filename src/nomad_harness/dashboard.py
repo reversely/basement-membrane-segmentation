@@ -567,6 +567,19 @@ class Handler(BaseHTTPRequestHandler):
                 self.respond(overlap_image(q['field'][0], q['layer'][0], preview=q.get('preview')==['1']), 'image/png')
             elif request.path == '/api/image-overview':
                 self.respond(json.dumps(image_overview()).encode(), 'application/json')
+            elif request.path in ('/api/reference-pixel','/api/native-profile'):
+                q = parse_qs(request.query,keep_blank_values=True,strict_parsing=True)
+                pixel = request.path=='/api/reference-pixel'
+                required = {'trial','field','x','y'} if pixel else {'trial','field','site'}
+                if set(q)!=required or any(len(v)!=1 or not v[0] for v in q.values()):
+                    raise ValueError('Identify a single trial, field and native location')
+                if pixel:
+                    from interplane.reference_inspector import inspect_pixel
+                    result = inspect_pixel(PROJECT,q['trial'][0],q['field'][0],int(q['y'][0]),int(q['x'][0]))
+                else:
+                    from interplane.profile_inspector import profile
+                    result = profile(PROJECT,q['trial'][0],q['field'][0],q['site'][0])
+                self.respond(json.dumps(result,allow_nan=False).encode(),'application/json')
             elif request.path == '/api/trial-image':
                 from .image_progress import trial_overlay
                 q = parse_qs(request.query)
@@ -611,7 +624,7 @@ class Handler(BaseHTTPRequestHandler):
                          **{route:'method.html' for route in METHOD_PAGES},
                          '/method.js':'method.js', '/method.css':'method.css',
                          '/interplane.svg':'interplane.svg',
-                         '/research': 'research.html', '/research.js': 'research.js',
+                         '/research': 'research.html', '/research.js': 'research.js','/evidence.js':'evidence.js',
                          '/research.css': 'research.css',
                          '/overview.js': 'overview.js', '/overview.css': 'overview.css',
                          '/app.js': 'app.js', '/style.css': 'style.css',

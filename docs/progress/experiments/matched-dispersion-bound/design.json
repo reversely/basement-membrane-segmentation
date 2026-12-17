@@ -1,0 +1,34 @@
+{
+  "operator": "prerequisite-check",
+  "proposal": "matched-dispersion-bound",
+  "cycle": "difficulty-check",
+  "area": "examples",
+  "source_trial": "five-local-ranking",
+  "parent": "559d553605d7986aac0bdfe32ed3bcc8ac2e198d315f47b47a70225e139df5b7",
+  "outcome": "33c479187219b4d178f2a00127c883ad333a86b46bc616046871be2326b095c0",
+  "study": "overlap01",
+  "seed_offset": 0,
+  "search": "all",
+  "limits": {
+    "max_attempts": 2,
+    "max_fits": 0,
+    "max_seconds": 3600,
+    "max_cpu_hours": 2,
+    "max_gb": 2
+  },
+  "plan": "4778e0a950adf887a7cef26ed63a4dc54e11d69246d5f492354793e5ef399537",
+  "protocol": "c48f59cc82ec1b6c44f7a5d0d11f74e36723f169a0128063deec2301e3b5f367",
+  "evidence": "fdec835716ce8515ce90860a0ee5c7fbe6be5d4ddad5cad08d42e6a34c19c3e5",
+  "review": "2ae4f63134c665abd8a49c2d0deef676d6f5e4a92561e483a8ff37a64fa7dc6e",
+  "inputs": "61e210bce787ce90024bc600b2e53d3525fdef02335f60d2fe71d1c2cbdaa69d",
+  "primary": "dispersion",
+  "arms": [
+    "dispersion"
+  ],
+  "settings": {
+    "logit_width": 0.05,
+    "minimum_reduction": 0.5,
+    "maximum_mean_change": 0.01,
+    "random_partitions": 20
+  }
+}

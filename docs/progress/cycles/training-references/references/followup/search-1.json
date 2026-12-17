@@ -1,0 +1,105 @@
+{
+  "server": "valency",
+  "started": "2026-12-17T18:47:31.923811+00:00",
+  "query": {
+    "id": "search-1",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Transmission electron microscopy membrane segmentation spatially aligned nearest prototype retrieval frozen visual features faint contour localization",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  "plan": "b17c0852e552234fdd83f0262c061243432317e614e862b892a718f08b3d7fbc",
+  "response_digest": "bcf71682e3d146b018fc0d860afe3740d7900e24d957f43ec6618d58fc4f4988",
+  "papers": [
+    {
+      "id": "10.64898/2026.07.13.738355v1",
+      "title": "SparseSeg: Target-Conditioned Discovery Segmentation of Cryo-Volume Electron Microscopy Under Sparse Annotation",
+      "doi": "10.64898/2026.07.13.738355",
+      "source": "biorxiv",
+      "base_id": "10.64898/2026.07.13.738355",
+      "first_author": "Shi, B.",
+      "author_count": 4,
+      "first_available": {
+        "value": "2026-07-14",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2610.06020v1",
+      "title": "Patch-based Querying Identifies Structures of Interest in Electron Microscopy",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2610.06020",
+      "first_author": "Niels Vyncke",
+      "author_count": 4,
+      "first_available": {
+        "value": "2026-10-05",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "37505461",
+      "title": "PS-Net: human perception-guided segmentation network for EM cell membrane.",
+      "doi": "10.1093/bioinformatics/btad464",
+      "source": "pubmed",
+      "base_id": "37505461",
+      "first_author": "Shi, Ruohua",
+      "author_count": 8,
+      "first_available": {
+        "value": "2023-08-01",
+        "precision": "day",
+        "basis": "journal_issue"
+      }
+    },
+    {
+      "id": "1810.09735v1",
+      "title": "Convolutional Neural Network Pruning to Accelerate Membrane Segmentation in Electron Microscopy",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "1810.09735",
+      "first_author": "Joris Roels",
+      "author_count": 5,
+      "first_available": {
+        "value": "2018-10-23",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "10.1101/2025.01.08.632030v1",
+      "title": "RETINA: Reconstruction-based Pre-Trained Enhanced TransUNet for Electron Microscopy Segmentation on the CEM500K Dataset",
+      "doi": "10.1101/2025.01.08.632030",
+      "source": "biorxiv",
+      "base_id": "10.1101/2025.01.08.632030",
+      "first_author": "Xing, C.",
+      "author_count": 3,
+      "first_available": {
+        "value": "2025-01-13",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "42863279",
+      "title": "Patch-based querying identifies structures of interest in electron microscopy.",
+      "doi": "10.1016/j.compbiomed.2026.111978",
+      "source": "pubmed",
+      "base_id": "42863279",
+      "first_author": "Vyncke, Niels",
+      "author_count": 4,
+      "first_available": {
+        "value": "2026-10-12",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    }
+  ]
+}

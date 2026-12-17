@@ -1,0 +1,89 @@
+{
+  "response_digest": "4e6d39699a80c498c2bb08e6f533e2af56d693cec365600ee66a6ff79dca846a",
+  "turn": "c021186058398a080a14b7cdd326892b31027c90f0e5aa90366d4972f4fad62f",
+  "usage": {
+    "input_tokens": 13592,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 896,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T18:48:03.142233+00:00",
+  "review": {
+    "action": "propose",
+    "screening": [
+      {
+        "id": "10.64898/2026.07.13.738355v1",
+        "status": "background",
+        "reason": "Sparse exemplar propagation is relevant, but volumetric refinement and learned supervision confound its contribution."
+      },
+      {
+        "id": "2610.06020v1",
+        "status": "excluded",
+        "reason": "Duplicate patch-querying study represented by the PubMed record."
+      },
+      {
+        "id": "37505461",
+        "status": "background",
+        "reason": "Perceptual tolerance of displacement informs evaluation. The abstract is truncated and cannot establish localization performance."
+      },
+      {
+        "id": "1810.09735v1",
+        "status": "excluded",
+        "reason": "Pruning addresses computational efficiency without testing recognition evidence."
+      },
+      {
+        "id": "10.1101/2025.01.08.632030v1",
+        "status": "background",
+        "reason": "Hybrid local and global processing is relevant context, but pretraining and architectural changes prevent attribution."
+      },
+      {
+        "id": "42863279",
+        "status": "included",
+        "reason": "Patch retrieval supports locating candidate structures with sparse exemplars and clarifies the distinction between search and contour recognition."
+      },
+      {
+        "id": "10.1101/2023.01.24.525387v1",
+        "status": "excluded",
+        "reason": "Duplicate non-local correlation study represented by the PubMed record."
+      },
+      {
+        "id": "1612.05360v2",
+        "status": "background",
+        "reason": "Residual skip connections support multilevel processing without isolating reference contributions."
+      },
+      {
+        "id": "36747649",
+        "status": "included",
+        "reason": "Reported reductions in false splits and merges motivate testing spatial agreement between feature matches."
+      },
+      {
+        "id": "39365717",
+        "status": "background",
+        "reason": "High-frequency inputs offer a competing explanation for localization gains, but the learned branch and attention are bundled."
+      },
+      {
+        "id": "1703.08493v2",
+        "status": "included",
+        "reason": "Multiple receptive fields provide a membrane-specific rationale for retaining complementary contextual evidence as the baseline."
+      }
+    ],
+    "sources": [
+      "42863279",
+      "36747649",
+      "1703.08493v2"
+    ],
+    "finding": "Test whether spatially coherent reference matches can resolve ambiguous classifier rankings. Patch querying supports candidate discovery, while non-local correlation suggests that relationships among matches may help distinguish continuous structures. The strongest counterevidence is local. Previous fusion lost 15.67 Dice points and 9.97 route-preference points against late depth averaging. Even where route preference improved against the weighted classifier, omission lengthened. Better retrieval alignment alone therefore provides little justification for another additive fusion test.",
+    "limitation": "Volume retrieval, learned instance embeddings and recursive neuronal boundary networks establish neither the proposed mechanism nor its expected magnitude in lung TEM. Existing clean images and incomplete drawings support an exploratory paired recognition test on marked courses. They cannot establish native edge accuracy, specificity on unlabeled tissue, membrane width or independent generalization.",
+    "change": "Freeze late depth averaging and the reference library. Within each region, permit exchanges only between pixels immediately above and below the baseline area cutoff, using a band containing 5% of image pixels on each side. Rank these pixels by the fraction of their eight neighbors whose nearest reference patch belongs to the same reference image and preserves the query displacement within one feature-grid step. Keep the original classifier rank for ties. This tests correspondence consistency without adding similarity scores.",
+    "prediction": "At identical predicted area, coherent reranking will shorten the longest missed drawn-course run and increase existing route preference against both controls in at least three of five regions, with no decrease in pooled drawn-course recall against either control.",
+    "control": "Compare unchanged frozen depth averaging and identical reranking after randomly permuting reference coordinates within each reference image, preserving match identities, similarities and image membership. Use 100 predetermined permutations and their median endpoint per region. Freeze area budgets, drawing tolerance, route scoring and tie rules before inspecting outcomes. Exclude target-region references in every arm.",
+    "reject_if": "Reject if fewer than three of five regions show both strict improvements against both controls simultaneously, or if pooled drawn-course recall falls below either control. Count ties as failures. Measure missed runs in native pixels within each region to avoid assuming matching pitch.",
+    "prerequisites": "Verify recoverable reference coordinates, common feature grids, region-disjoint reference provenance, frozen classifier maps and five regions with evaluable drawn routes. Defer if any are unavailable. The 5% band and decision thresholds are proposed design choices. Independent acquisition regions and blinded boundary annotations remain necessary for a subsequent native-edge claim."
+  },
+  "interpretation": "b17c0852e552234fdd83f0262c061243432317e614e862b892a718f08b3d7fbc",
+  "searches": [
+    "8969898ee708c12a6ecbf76ef21a40e5e6928f6d8c3f87036bdb384662278469",
+    "e27fef49ec84a27e44db73485c298a564b05524aaf1eff3dac7688f59d515876"
+  ]
+}

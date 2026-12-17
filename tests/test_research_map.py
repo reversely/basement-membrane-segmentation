@@ -74,6 +74,13 @@ def test_common_ranking_retains_every_control_and_ignores_secondary_grids():
         if native:
             assert r['arm']==design['primary']=='protected'
             assert set(r['controls'])=={'overlap-archive',design['motivation']['arm'],'coarse','source','unpruned'}
+        elif design['operator']=='reference-recognition':
+            assert r['arm']=='overlap-'+design['primary']
+            assert set(r['controls'])=={'overlap-'+k for k in design['controls']}
+            assert set(design['controls'])=={
+                design['baseline'],design['alternate'],'archive','late',
+                *(set(design['arms'])-{design['primary']})}
+            assert set(r['controls'])==set(result['comparisons'])
         else:
             assert r['arm'].startswith('overlap-')
             assert {'overlap-archive','overlap-linear'} < set(r['controls'])
@@ -83,7 +90,14 @@ def test_common_ranking_retains_every_control_and_ignores_secondary_grids():
             pair = field_counts(result['fields'],r['arm'],k)
             assert pair['candidate']==r['candidate']
             assert pair['delta']['dice']==gain
-        assert r['supported']==(min(r['controls'].values())>0)
+        supported = min(r['controls'].values())>0
+        if design['operator']=='reference-recognition':
+            verdict = result['decision']
+            recovered = [g for g in design['targets'] if verdict['regions'][g]['recall']>0
+                         and verdict['regions'][g]['route']>0]
+            assert recovered==verdict['recovered']
+            supported &= len(recovered)>=design['required']
+        assert r['supported']==supported
 
 
 def test_every_screened_id_and_journal_thread_is_reachable():

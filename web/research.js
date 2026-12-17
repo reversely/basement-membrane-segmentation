@@ -572,6 +572,11 @@ function findings(){
     summary.append(el('small',top.scope+' · '+top.name+' · '+top.fields+' images'),points);
   }
   main.append(summary);
+  if(thread.outcome){
+    const op=thread.registration?.design?.operator;
+    if(op==='native-boundary')main.append(evidenceViews.profiles(thread));
+    if(op==='reference-recognition'&&data.images)main.append(evidenceViews.references(thread));
+  }
   const profiles=thread.registration?.design?.operator==='directional-continuity'&&
     Object.keys(thread.outcome?.results?.fields||{}).length>0;
   if(profiles)main.append(localizationPanel());

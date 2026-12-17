@@ -1,0 +1,36 @@
+{
+  "operator": "prerequisite-check",
+  "proposal": "late-gap-inventory",
+  "cycle": "omission-check",
+  "area": "representation",
+  "source_trial": "five-split-depth",
+  "parent": "c48f6ad2f58b724a6262a6da0f94bdf18c2e38599f6c86e3cf0352cf9ee06dd2",
+  "outcome": "7673fe15641eb3a4642fa50713bb462ce75c0367db303a73a1bc4976cc5900cb",
+  "study": "overlap01",
+  "seed_offset": 0,
+  "search": "all",
+  "limits": {
+    "max_attempts": 2,
+    "max_fits": 0,
+    "max_seconds": 14400,
+    "max_cpu_hours": 12,
+    "max_gb": 6
+  },
+  "plan": "6e249f2b99bac2514ff45df98a80a87a90fac50795ccd28d748cbc74074c8357",
+  "protocol": "39a3554ef72d349fe190b61c80bddc0a620bdbf36ba0537c056c2d6be9b84d5a",
+  "evidence": "2071db6a5e0f03325af5c1930568c8bf5821baff49f8c577e5f66f2370f1df4b",
+  "review": "5210e005676f66f21f1b44b49b0b62536251dac4f3b00eb08a1c9eb300e7254c",
+  "inputs": "a4b1df4fe8d59e3d9923098c774811dab2f98726eeed4fdfa6c026092e63d313",
+  "primary": "gaps",
+  "arms": [
+    "gaps"
+  ],
+  "settings": {
+    "arm": "late",
+    "target": "T28",
+    "grids": [
+      "original",
+      "overlap"
+    ]
+  }
+}

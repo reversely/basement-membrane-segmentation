@@ -26,6 +26,25 @@ prediction and outcome. An unavailable local input is reported as a
 skip. See [the study design](../progress/maps/native-boundary-evidence.md)
 for the limitations of this cohort.
 
+### Inspect released predictions
+
+Use the [station inspector](http://127.0.0.1:8765/research?area=morphology&thread=native-flank-boundaries#nativeProfiles)
+to change the estimator or open an abstention. The curve shows measured
+grey levels, the two context rows, the reserved row and the fitted edges.
+Expand the prediction record to download the calibrated values.
+In the [reference inspector](http://127.0.0.1:8765/research?area=representation&thread=five-local-references#trainingReferences)
+select a query pixel, training field, sample class and contributing core.
+The URL retains the selection. The trace export includes every signed
+term, the native scores and thresholds. Both readers verify the released
+ledger and source arrays. The regional tables remain available without
+private pixels.
+
+```powershell
+.\interplane.cmd submit trial --id five-local-references replay
+.\interplane.cmd submit test -q -rs tests/test_reference_inspector.py tests/test_profile_inspector.py
+.\interplane.cmd submit check-ui
+```
+
 ## Follow score-triggered comparisons
 
 The same attached supervisor runs [reference recognition](../progress/cycles/training-references/protocol.md)

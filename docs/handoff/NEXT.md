@@ -8,10 +8,10 @@ The shared supervisor now owns two additional score-driven questions.
 Each requires both a reproduced numerical trigger and an investigator's
 decision before registration. Neither can renew the parent allowance.
 
-- [Recognition by local example](../progress/cycles/training-references/protocol.md)
-  must beat the 52.30% late average as well as the weighted parent and
-  seven other controls. Check paired recovery of recall and route
-  preference in the original deficit regions.
+- [Full-image rank fusion](../progress/maps/reference-result.md) lost
+  in all five regions. The [signed follow-up](../progress/cycles/training-references/references/followup/review.json)
+  proposes a restricted correspondence test. Verify that signed source
+  matches support the neighborhood operation before authorizing it.
 - [Native flank evidence](../progress/cycles/flank-boundaries/protocol.md)
   requires lower held-row error, joint edge support and all-site coverage.
   Keep anatomical boundary accuracy unresolved.
@@ -20,9 +20,9 @@ decision before registration. Neither can renew the parent allowance.
   span. Authenticate both training projections and the released field
   maps with the corresponding fold's two frozen heads before fitting.
 
-The [difficulty check](../progress/cycles/difficulty-check/protocol.md)
-uses the approved sampling inputs and can rule out the proposed
-105-fit comparison from training weights alone. The [omission inventory](../progress/cycles/omission-check/protocol.md)
+The [difficulty review](../progress/cycles/difficulty-check/assessment.json)
+closed the 105-fit comparison as infeasible. Retain the bound alongside
+the rejected experiment. The [omission inventory](../progress/cycles/omission-check/protocol.md)
 can supply evidence for the missing-assignment deferral. Neither is
 a mask candidate. Keep the original decision, the new evidence and the
 reassessment together. The [two-depth pairing proposal](../progress/maps/depth-pairing.md)

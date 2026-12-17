@@ -91,6 +91,28 @@ details{padding:16px 20px}summary{font-size:16px}
 details pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospace}
 .muted{color:var(--muted)}.rejection{border-left:3px solid #c28957;padding-left:12px}
 .evidence-title{margin:26px 0 12px}
+.instrument{overflow-wrap:anywhere}
+.instrument .comparison-controls{align-items:end}
+.instrument .comparison-controls label{min-width:0;max-width:100%}
+.instrument input{width:7em;margin:0;padding:8px;font:inherit;border:1px solid var(--line);color:var(--ink)}
+.instrument button{padding:9px 14px;background:var(--accent);border:0;color:white;font:inherit;cursor:pointer}
+.instrument figure{margin:0;min-width:0}
+.instrument figcaption,.instrumentNotice{display:block;color:var(--muted);font-size:13px;margin:8px 0;line-height:1.5}
+.instrument details small,.instrument details a{display:block;margin-top:10px}
+.instrument canvas,.instrument img,.instrument svg{display:block;width:100%;height:auto}
+.instrument svg text{fill:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.instrumentFigures,.traceImages{display:grid;grid-template-columns:minmax(200px,1fr) minmax(0,1.7fr);gap:18px;align-items:center}
+.traceImages{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.traceImages canvas{max-height:320px;object-fit:contain;image-rendering:pixelated}
+.traceImages .comparison-controls{margin:0 0 12px}
+.traceTarget{position:relative;cursor:crosshair;overflow:hidden}
+.traceTarget i{position:absolute;transform:translate(-50%,-50%);width:18px;height:18px;box-shadow:0 0 0 2px #1b1835,inset 0 0 0 1px #1b1835;border-radius:50%;border:2px solid #fff;pointer-events:none}
+.instrument .metricRow{gap:8px 16px}
+@media(max-width:700px){
+  .instrumentFigures,.traceImages{grid-template-columns:minmax(0,1fr)}
+  .instrument .metricRow div{min-width:118px}
+  .instrument .metricRow strong{font-size:19px}
+}
 @media(max-width:930px){
   #areas{grid-template-columns:1fr 1fr}.reading{display:block}.reading aside{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}.thread{margin:0;padding:12px}.flow{grid-template-columns:1fr 1fr}
 }

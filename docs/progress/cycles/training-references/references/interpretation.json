@@ -1,0 +1,25 @@
+{
+  "response_digest": "3f4c8c7ddaae9f9b7a5813d6dc368c2f665916d024ef81c81a4a8f675843c50d",
+  "turn": "8f3c05ade0fea0d5ce4fb2fcfb000f5d7711eb2ac6339c3eb9928eb6769ed0f9",
+  "usage": {
+    "input_tokens": 13048,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 725,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T18:47:26.285283+00:00",
+  "packet": "3cd9ccad046491ca28ea68330de2ddca519bc17a1287eb19a06f1f785e6218c7",
+  "outcome": "d3e1b74e258f64ddbacced556613759ddae92bcb2c0d1c52b5295d1ba3f5b08d",
+  "hypotheses": {
+    "finding": "Reject the registered forecast. Local fusion failed six of nine Dice comparisons and recovered joint recall and route preference in zero of three triggered regions, against two required. Candidate-minus-control changes below are percentage points in Dice, precision, recall, P and faint reach, respectively, followed by relative Dice change and regional Dice wins out of five.\n\nWeighted classifier −12.17, −18.08, −8.77, −5.14, −9.07 | −24.94% | 0\nUnweighted classifier −11.44, −16.60, −9.75, −6.32, −8.31 | −23.80% | 0\nLate depth average −15.67, −24.03, −9.72, −9.97, −12.29 | −29.96% | 0\nArchived overlap −6.95, −8.11, −6.28, −4.80, −0.82 | −15.94% | 1\nMean similarity fusion +4.88, +9.33, −1.78, +3.01, −1.43 | +15.38% | 5\nShifted retrieval fusion +20.62, +19.83, +22.58, +7.18, +38.52 | +128.70% | 5\nPaired classifiers −12.04, −13.53, −13.22, −6.00, −8.54 | −24.73% | 0\nRanked classifier −12.31, −13.76, −13.37, −5.88, −9.07 | −25.14% | 0\nRetrieval alone +16.15, +20.24, +2.00, +10.24, +21.18 | +78.85% | 5",
+    "counterexample": "Late depth averaging gave the strongest result. Complementary classifier depths may preserve spatial discrimination that equal weighting with noisy prototype similarities dilutes. The loss against ranking alone implicates retrieval even under matched normalization. Cutoff selection alone cannot explain lower P.",
+    "mechanism": "Spatial alignment and nearest selection improved recognition relative to shifted and mean references. Against the weighted classifier, Dice, precision and recall fell in every region. In the three triggered regions P changed by +2.88, −3.23 and +6.07 points while omission lengthened by 98.47, 51.58 and 78.94 nm, respectively. The other two regions also lost P and lengthened omission by 349.63 and 211.61 nm.",
+    "limitation": "Common fixed-area recovery and native image-edge error comparisons are unavailable. Recognition of drawn courses leaves native edge placement unresolved. Reused drawings, sparse route credits, unadjudicated negatives and one field without matching pitch limit inference about generalization, anatomy and membrane width.",
+    "question": "Does retrieval add native edge evidence beyond complementary depths? On independent acquisition regions, compare frozen depth averaging with and without aligned retrieval and a shifted retrieval control at identical predicted area. Prespecify lower native edge error and shorter omission against both controls, using blinded independent boundary annotations and retaining route preference as a recognition endpoint.",
+    "queries": [
+      "Transmission electron microscopy membrane segmentation spatially aligned nearest prototype retrieval frozen visual features faint contour localization",
+      "Electron microscopy membrane segmentation multilevel feature fusion complementary encoder depths boundary localization versus noisy nearest neighbor similarity"
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "response_digest": "fbc3749fa6fb9be88e02b387e3d2f6967cce202ac246d4abfda168c17360ce98",
+  "turn": "11a288ac70e0a2f483b581cee63399cf487d73419f3825eb5500b737dea7e1f2",
+  "usage": {
+    "input_tokens": 10332,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 298,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T18:48:37.245134+00:00",
+  "trial": "five-local-references",
+  "review": "5d662b6788b02f5a398281f229d63eabebdf4d0b2aced6102bb0743499f09680",
+  "classification": {
+    "inputs": [
+      {
+        "section": "change",
+        "origin": "acquired",
+        "evidence": "the reference library"
+      },
+      {
+        "section": "change",
+        "origin": "derived",
+        "evidence": "pixels immediately above and below the baseline area cutoff"
+      },
+      {
+        "section": "change",
+        "origin": "derived",
+        "evidence": "the fraction of their eight neighbors whose nearest reference patch belongs to the same reference image and preserves the query displacement within one feature-grid step"
+      },
+      {
+        "section": "change",
+        "origin": "derived",
+        "evidence": "the original classifier rank for ties"
+      },
+      {
+        "section": "control",
+        "origin": "acquired",
+        "evidence": "each reference image"
+      },
+      {
+        "section": "control",
+        "origin": "derived",
+        "evidence": "unchanged frozen depth averaging and identical reranking after randomly permuting reference coordinates within each reference image, preserving match identities, similarities and image membership"
+      },
+      {
+        "section": "control",
+        "origin": "derived",
+        "evidence": "100 predetermined permutations and their median endpoint per region"
+      },
+      {
+        "section": "prerequisites",
+        "origin": "derived",
+        "evidence": "recoverable reference coordinates, common feature grids, region-disjoint reference provenance, frozen classifier maps"
+      },
+      {
+        "section": "prerequisites",
+        "origin": "acquired",
+        "evidence": "five regions with evaluable drawn routes"
+      }
+    ],
+    "reason": "The investigation requires recoverable reference matches and classifier maps linked to supplied images and drawn routes across five regions. Permuting existing coordinates produces a derived control without fabricating examples. Independent acquisition regions and blinded boundary annotations are reserved for a subsequent claim and are not required for this exploratory measurement."
+  },
+  "decision": "eligible"
+}

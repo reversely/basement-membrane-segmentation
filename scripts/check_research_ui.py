@@ -4,7 +4,7 @@ from pathlib import Path
 import re
 import sys
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import Error as BrowserError, sync_playwright
 
 
 def inspect(url, output):
@@ -181,6 +181,40 @@ def inspect(url, output):
                     return bar?.value===step.done&&bar.max===step.total&&panel.innerText.includes(record.current.fold);
                 }""")
                 snapshot('evidence-'+name)
+                if page.locator('#nativeProfiles').count():
+                    panel=page.locator('#nativeProfiles')
+                    panel.scroll_into_view_if_needed()
+                    panel.locator('canvas').wait_for()
+                    assert panel.locator('svg polyline').count()==4
+                    snapshot('measured-profile')
+                    panel.get_by_text('Prediction record and sampled values',exact=True).click()
+                    download=panel.get_by_role('link',name='Download station data')
+                    assert download.is_visible() and download.get_attribute('download').endswith('.json')
+                    site=page.evaluate("""() => Object.values(thread.outcome.results.outcomes)
+                        .flatMap(f=>Object.values(f.sites)).find(s=>!s.arms.gradient.available).id""")
+                    panel.get_by_label('Station').select_option(site)
+                    panel.get_by_label('Estimator').select_option('gradient')
+                    panel.locator('.rejection').wait_for()
+                    assert panel.locator('svg polyline').count()==3
+                    assert page.evaluate("""() => {
+                        const p=document.querySelector('#nativeProfiles [data-site]');
+                        const s=Object.values(thread.outcome.results.outcomes)
+                            .flatMap(f=>Object.values(f.sites)).find(s=>s.id===p.dataset.site);
+                        return p.innerText.includes(s.arms.gradient.reason);
+                    }""")
+                    snapshot('profile-abstention')
+                if page.locator('#trainingReferences').count():
+                    panel=page.locator('#trainingReferences')
+                    panel.scroll_into_view_if_needed()
+                    panel.locator('canvas[data-source]').wait_for(timeout=30000)
+                    point=panel.locator('[data-pixel]').get_attribute('data-pixel')
+                    panel.locator('.traceTarget img').click(position={'x':24,'y':30})
+                    page.wait_for_function("""p=>document.querySelector('#trainingReferences [data-pixel]')&&
+                        document.querySelector('#trainingReferences [data-pixel]').dataset.pixel!==p""",arg=point,timeout=30000)
+                    panel.get_by_label('Samples',exact=True).select_option('unmarked')
+                    panel.locator('canvas[data-source]').wait_for(timeout=30000)
+                    assert panel.locator('table tr').count()==panel.get_by_label('Reference field').locator('option').count()+1
+                    snapshot('reference-trace')
                 routes=page.locator('#evidenceQuestion a[href^="/method/"]').evaluate_all(
                     "links=>links.map(a=>a.getAttribute('href'))")
                 assert len(routes)==2
@@ -291,9 +325,13 @@ def inspect(url, output):
             else:
                 assert desk.status in (200,503)
             assert not errors,errors
-        except Exception:
-            print('Failure at',page.url,errors,flush=True)
-            page.screenshot(path=str(output/'failure.png'))
+        except Exception as failure:
+            print('Failure at',page.url,errors,failure,flush=True)
+            if not page.is_closed():
+                try:
+                    page.screenshot(path=str(output/'failure.png'))
+                except BrowserError as capture:
+                    print('Browser could not save the failure view',capture,flush=True)
             raise
         finally:
             browser.close()

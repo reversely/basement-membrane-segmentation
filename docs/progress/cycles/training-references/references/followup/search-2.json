@@ -1,0 +1,100 @@
+{
+  "server": "valency",
+  "started": "2026-12-17T18:47:36.463125+00:00",
+  "query": {
+    "id": "search-2",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Electron microscopy membrane segmentation multilevel feature fusion complementary encoder depths boundary localization versus noisy nearest neighbor similarity",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  "plan": "b17c0852e552234fdd83f0262c061243432317e614e862b892a718f08b3d7fbc",
+  "response_digest": "848b1402c006bed93c5045f7856378ee3b5bec283eae5b2c14f99427f56e6a9e",
+  "papers": [
+    {
+      "id": "10.1101/2023.01.24.525387v1",
+      "title": "Cell Instance Segmentation via Multi-Scale Non-local Correlation",
+      "doi": "10.1101/2023.01.24.525387",
+      "source": "biorxiv",
+      "base_id": "10.1101/2023.01.24.525387",
+      "first_author": "Duan, B.",
+      "author_count": 5,
+      "first_available": {
+        "value": "2023-01-25",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "1612.05360v2",
+      "title": "FusionNet: A deep fully residual convolutional neural network for image segmentation in connectomics",
+      "doi": "10.3389/fcomp.2021.613981",
+      "source": "arxiv",
+      "base_id": "1612.05360",
+      "first_author": "Tran Minh Quan",
+      "author_count": 3,
+      "first_available": {
+        "value": "2016-12-16",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "36747649",
+      "title": "CELL INSTANCE SEGMENTATION VIA MULTI-SCALE NON-LOCAL CORRELATION.",
+      "doi": "10.1101/2023.01.24.525387",
+      "source": "pubmed",
+      "base_id": "36747649",
+      "first_author": "Duan, Bin",
+      "author_count": 5,
+      "first_available": {
+        "value": "2023-01-25",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "10.1101/2025.01.08.632030v1",
+      "title": "RETINA: Reconstruction-based Pre-Trained Enhanced TransUNet for Electron Microscopy Segmentation on the CEM500K Dataset",
+      "doi": "10.1101/2025.01.08.632030",
+      "source": "biorxiv",
+      "base_id": "10.1101/2025.01.08.632030",
+      "first_author": "Xing, C.",
+      "author_count": 3,
+      "first_available": {
+        "value": "2025-01-13",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "39365717",
+      "title": "GobletNet: Wavelet-Based High-Frequency Fusion Network for Semantic Segmentation of Electron Microscopy Images.",
+      "doi": "10.1109/TMI.2024.3474028",
+      "source": "pubmed",
+      "base_id": "39365717",
+      "first_author": "Zhou, Yanfeng",
+      "author_count": 5
+    },
+    {
+      "id": "1703.08493v2",
+      "title": "Multi-stage Multi-recursive-input Fully Convolutional Networks for Neuronal Boundary Detection",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "1703.08493",
+      "first_author": "Wei Shen",
+      "author_count": 5,
+      "first_available": {
+        "value": "2017-03-24",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    }
+  ]
+}

@@ -93,13 +93,13 @@ Changes use the active joint classifier as control. Matched recall uses a second
 
 ## Next decision
 
-Eligible for a feasibility check · Within each training fold and image, freeze incumbent teacher logits and bin eligible negative pixels into intervals of width 0.05 logit. Redistribute the existing weights within each interval to minimize spatial concentration using the previous spatial statistic. Preserve each interval's weight multiset, marked supervision and signed mask. Leave singleton bins unchanged. Freeze all other training and inference settings.
+The required reduction is impossible in T01, T24, T28, T32, T40. Close · Record the five-fold infeasibility result in the sampling thread, retain the incumbent and signed mask decision, and withhold all 105 proposed fits. Stop under the original design and thresholds.
 
 [Screened literature and proposals](../literature/examples/README.md) · [Screening decisions](../literature/examples/screening.json)
 
-**Future protocol** · [Does spatial dispersion preserve precision when negative difficulty is held fixed? Reassign existing weights within narrow training-only teacher-logit strata, compare spatial allocation with repeated randomized partitions preserving group sizes, and require verified dispersion, matched difficulty and T40 protection before interpreting recovery.](../literature/agenda.md#after-five-local-ranking)
+**Withheld** · [Does spatial dispersion preserve precision when negative difficulty is held fixed? Reassign existing weights within narrow training-only teacher-logit strata, compare spatial allocation with repeated randomized partitions preserving group sizes, and require verified dispersion, matched difficulty and T40 protection before interpreting recovery.](../literature/agenda.md#after-five-local-ranking)
 
-Existing clean images and incomplete drawings suffice conditionally. Verify fold isolation, recoverable eligible-pixel weights, coordinates, training-only logits and reproducible incumbent scoring. Before scoring require exact weight and supervision preservation, absolute weighted mean logit difference ≤0.01 against each control per fold, and at least 50% lower spatial concentration than the randomized median in every fold. These are proposed admission thresholds. If infeasible, defer for adequate within-stratum spatial variation. Independent efficacy and true negative assessment require fresh, exhaustively adjudicated regions.
+Record the five-fold infeasibility result in the sampling thread, retain the incumbent and signed mask decision, and withhold all 105 proposed fits. Stop under the original design and thresholds.
 
 ## Worklog
 
@@ -151,7 +151,26 @@ Representation changed Dice by +2.966 pp. The required comparisons failed agains
 
 The investigation requires recoverable training-only logits and existing pixel weights with sufficient spatial variation to satisfy every fold’s admission thresholds. Redistribution and randomized controls use observed data without fabricating examples. Fresh adjudicated regions are needed only for later independent efficacy and true negative claims, so they are not experimental dependencies.
 
+### Can weights be spread within narrow teacher-score intervals enough to justify the proposed training contrast?
+
+2026-12-17 · 18:39 UTC · Registration · [Full entry](../cycles/journal.md#matched-dispersion-bound-registration)
+
+Mean training logits changed by -2.026 to -1.599 across the folds.
+
+### Training weight feasibility
+
+2026-12-17 · 18:47 UTC · Measured result · [Full entry](../cycles/journal.md#matched-dispersion-bound-result)
+
+The required reduction is impossible in T01, T24, T28, T32, T40.
+
+### Training weight feasibility · close
+
+2026-12-17 · 18:49 UTC · Reassessment · [Full entry](../cycles/journal.md#matched-dispersion-bound-assessment)
+
+Close the exact proposal as infeasible on acquired data. The concentration reduction cannot exceed 2.06% in T01, 2.64% in T24, 2.44% in T28, 2.51% in T32 or 2.50% in T40. Every fold independently rules out the required 50%. The frozen release checks establish the training routing, original weights, teacher states and hashes, sampled coordinates, labels, scores and prior assignments underlying the bound.
+
 ## Related questions
 
 - [Can centerline supervision improve the joint classifier?](centerline-joint-t28-0.md)
 - [Do separate depth projections and local ranks reinforce each other?](five-split-ranking.md)
+- [Can weights be spread within narrow teacher-score intervals enough to justify the proposed training contrast?](matched-dispersion-bound.md)
