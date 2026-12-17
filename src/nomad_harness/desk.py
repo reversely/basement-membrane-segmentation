@@ -55,8 +55,16 @@ def microscopy_urls():
     return sorted(addresses)
 
 
+def _timing_root(root):
+    if os.name == 'nt':
+        from .win_usage import SharedUsagePath
+        return SharedUsagePath(root)
+    return root
+
+
 def _timings(db, root, identity):
-    """A Windows reader can briefly encounter a sample pending replacement."""
+    """Let a sampler replace its live snapshot while the desk reads the previous one."""
+    root = _timing_root(root)
     until = time.monotonic()+0.5
     while True:
         try:

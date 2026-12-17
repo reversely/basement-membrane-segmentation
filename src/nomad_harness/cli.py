@@ -308,7 +308,10 @@ def main():
         else:
             raise ValueError('Unsupported trial operator')
         if args.action=='execute':
-            from .attempt_usage import observe
+            if os.name=='nt':
+                from .win_usage import observe
+            else:
+                from .attempt_usage import observe
             from .trial_control import PRIVATE
             with observe(PRIVATE/slug(args.id)):
                 return controlled(args.id,args.action)
