@@ -106,12 +106,16 @@ def screen(root,parent,sites):
     q = specificity_design.question(root,head)
     training = root/('implementations' if sites=='centerline' else 'specificity')/head
     report2 = read(training/'report.json')
-    name = q['source'] if sites=='centerline' else read(training/'job.json')['name']
+    name = q['source']
+    if sites=='foreground':
+        from .site_measure import actual
+        job,expected = actual(root,head)
+        name = job['name']
     other,v = released(name)
     loss = other['design']
     if sites=='foreground':
         verify(other,v,report2,specificity_cycle.evidence(other,v))
-        if specificity_design.design(root,head)!=loss:
+        if expected!=loss or job['registration']!=digest(other):
             raise ValueError('Unbound foreground result')
     elif (sites!='centerline' or q['review']!=digest(report2) or loss['objective']!='skeleton-recall'):
         raise ValueError('Unbound centerline result')

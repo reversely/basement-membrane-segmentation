@@ -113,6 +113,24 @@ Test a parameter-free spatial gate distinct from uniform averaging. Separately n
 
 40.35% Dice, +0.627 pp versus middle (+1.58% relative). Precision -4.600 pp, recall +3.599 pp. 2 of 4 regions improved. Failed the registered mechanism test. Worse on F, P, Q10, Err.
 
+### Local contrast fusion · common comparison
+
+2026-12-17 · 12:56 UTC · Decision · [Full entry](../cycles/journal.md#model-investigations-paired-encoder-depth-repeat-decision)
+
+Stop promotion. At least one draw failed to beat every required Dice control.
+
+### Local contrast fusion · interpret both draws
+
+2026-12-17 · 12:57 UTC · Investigator · [Full entry](../cycles/journal.md#model-investigations-paired-encoder-depth-repeat-interpretation)
+
+Do not advance. Gated fusion improved Dice over the middle block by 0.63 and 0.47 percentage points and over the final block by 3.07 and 2.48 points. Neither draw established the required mask gain across all controls. Target-region recall and T44 Dice improved over the middle block twice, but route preference declined on the first draw.
+
+### Local contrast fusion · propose
+
+2026-12-17 · 12:57 UTC · Literature review · [Full entry](../cycles/journal.md#model-investigations-paired-encoder-depth-repeat-followup)
+
+Test whether directional continuity improves localization along drawn membrane profiles at fixed marked-region recall. TEM continuity enhancement and directional context motivate this mechanism (19169423, 22003676). Perceptual and connectivity studies motivate separate structural evaluation (37505461, 30483069). None establishes efficacy in lung TEM.
+
 ## Related questions
 
 - [Frozen features and local context](encoder.md)

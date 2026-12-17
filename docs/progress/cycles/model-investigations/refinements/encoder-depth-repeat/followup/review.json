@@ -1,0 +1,95 @@
+{
+  "response_digest": "73a362cfec58e7158f38fa4b236ae6f23b1cf198005aa5caa2ba09646a948f9e",
+  "turn": "c0325f37c8c8d039801155f0fb8c419401c84c6e510446c62f88a0af5d5027c1",
+  "usage": {
+    "input_tokens": 13526,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 889,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T12:57:46.216584+00:00",
+  "review": {
+    "action": "propose",
+    "screening": [
+      {
+        "id": "19169423",
+        "status": "included",
+        "reason": "Directly motivates membrane continuity enhancement in textured TEM. Reports no comparative outcome."
+      },
+      {
+        "id": "39365717",
+        "status": "background",
+        "reason": "High-frequency fusion is relevant to texture sensitivity but does not isolate membrane geometry."
+      },
+      {
+        "id": "37505461",
+        "status": "included",
+        "reason": "Observer experiments distinguish membrane structure from positional accuracy. The abstract is truncated."
+      },
+      {
+        "id": "22003676",
+        "status": "included",
+        "reason": "Radon-like features and multiscale context provide a concrete precedent for directional membrane detection."
+      },
+      {
+        "id": "10.1101/2023.01.24.525387v1",
+        "status": "background",
+        "reason": "Non-local correlation addresses instance splits and merges without isolating directional continuity."
+      },
+      {
+        "id": "2109.12363v1",
+        "status": "excluded",
+        "reason": "Mitochondrial hard-example learning and interframe consistency address a different target and acquisition setting."
+      },
+      {
+        "id": "1503.05430v3",
+        "status": "background",
+        "reason": "Sparse active labeling and asymmetric reconstruction costs do not establish how to interpret unmarked lung anatomy."
+      },
+      {
+        "id": "30483069",
+        "status": "included",
+        "reason": "Identifies structural failures concealed by aggregate EM segmentation metrics. The abstract is truncated."
+      },
+      {
+        "id": "30092759",
+        "status": "excluded",
+        "reason": "Joint neuronal classification requires additional structure labels and does not isolate the proposed cue."
+      },
+      {
+        "id": "2509.26585v1",
+        "status": "excluded",
+        "reason": "Automated connectome proofreading depends on prior correction data unavailable here."
+      },
+      {
+        "id": "38915491",
+        "status": "background",
+        "reason": "Sparse annotations support training in serial brain EM but do not validate incomplete drawings as evaluation references."
+      },
+      {
+        "id": "39606484",
+        "status": "excluded",
+        "reason": "Identical supplied title and abstract to the retained sparse-annotation record. Count once."
+      }
+    ],
+    "sources": [
+      "19169423",
+      "22003676",
+      "37505461",
+      "30483069"
+    ],
+    "finding": "Test whether directional continuity improves localization along drawn membrane profiles at fixed marked-region recall. TEM continuity enhancement and directional context motivate this mechanism (19169423, 22003676). Perceptual and connectivity studies motivate separate structural evaluation (37505461, 30483069). None establishes efficacy in lung TEM.",
+    "limitation": "The strongest counterevidence is that shuffled gating consistently beat contrast gating, uniform fusion nearly tied it, and adjacent-depth fusion won Dice while losing profile fidelity. T44 consistently favored adjacent depth on Dice and T46 reversed. Increased recall also accompanied worse profile error against the middle block. Geometry could reinforce coherent unrelated texture or bridge genuine gaps. Neural EM results cannot establish lung-specific scales, acceptable displacement or effect sizes. Incomplete drawings cannot distinguish unmarked anatomy from false positives.",
+    "change": "Freeze the middle-block predictor and apply a directional continuity filter to its score map. Estimate local tangent orientation from the clean image using a structure tensor. Average neighboring scores along the tangent, weighted by orientation agreement, with no smoothing where orientation is unreliable. Fix scale and strength using training fields only. This tests directional propagation independently of depth fusion.",
+    "prediction": "Correctly aligned propagation will lower existing profile error on drawn profiles at equal marked-region recall across both draws, without sacrificing Dice against the frozen middle block.",
+    "control": "Compare identical processing with perpendicular tangents, spatially shuffled orientations preserving confidence, isotropic averaging and contrast-only weighting. Match neighborhood extent and total weight. Retain frozen middle-block and adjacent-depth references. Compare threshold curves at a common prespecified recall within shared support using interpolation. Report Dice, profile error and paired field differences separately, including T44 and T46.",
+    "reject_if": "Reject if on either draw the aligned filter fails to achieve strictly lower mean field-level profile error than every control and both references at the common recall, or if its Dice falls below the middle block. Reject a claim of consistent field benefit if either T44 or T46 shows higher profile error than the middle block on either draw.",
+    "prerequisites": "Existing clean images and incomplete drawings support this restricted localization test if corresponding frozen score maps can be recovered, drawn profiles can be scored consistently and recall curves overlap. Lock the recall target before evaluation. Otherwise defer pending those inputs. Independent blinded adjudication of sampled additional predictions and fresh fields are required before claiming anatomical precision or generalization."
+  },
+  "interpretation": "562dd4b2ae19245cc4712203b550b3e9aa4914746c18e9ca086a582aff545c36",
+  "searches": [
+    "5aa2e551743fd8450a41e4fbda1afa25547c58a0e4c0e8f897e0d0a89d03d73a",
+    "2e5d339d734c21b0502b61e08dfa6356099d56b1c42e87e6401626f01c3fdcd2"
+  ]
+}

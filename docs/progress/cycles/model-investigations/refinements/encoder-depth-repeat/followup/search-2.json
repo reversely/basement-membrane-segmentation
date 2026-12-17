@@ -1,0 +1,105 @@
+{
+  "server": "valency",
+  "started": "2026-12-17T12:57:17.210315+00:00",
+  "query": {
+    "id": "search-2",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Electron microscopy membrane segmentation incomplete annotations apparent false positives unlabeled anatomical structures expert adjudication precision recall bias",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  "plan": "562dd4b2ae19245cc4712203b550b3e9aa4914746c18e9ca086a582aff545c36",
+  "response_digest": "3ddcc180d46a388f62b86f558b03d91e8f9f61ce7b32d119b97903bd869e9265",
+  "papers": [
+    {
+      "id": "1503.05430v3",
+      "title": "What Properties are Desirable from an Electron Microscopy Segmentation Algorithm",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "1503.05430",
+      "first_author": "Toufiq Parag",
+      "author_count": 1,
+      "first_available": {
+        "value": "2015-03-18",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "30483069",
+      "title": "Analyzing Image Segmentation for Connectomics.",
+      "doi": "10.3389/fncir.2018.00102",
+      "source": "pubmed",
+      "base_id": "30483069",
+      "first_author": "Plaza, Stephen M",
+      "author_count": 2,
+      "first_available": {
+        "value": "2018-11-13",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "30092759",
+      "title": "Multi-class segmentation of neuronal structures in electron microscopy images.",
+      "doi": "10.1186/s12859-018-2305-0",
+      "source": "pubmed",
+      "base_id": "30092759",
+      "first_author": "Cetina, Kendrick",
+      "author_count": 3,
+      "first_available": {
+        "value": "2018-08-09",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "2509.26585v1",
+      "title": "Autoproof: Automated Segmentation Proofreading for Connectomics",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2509.26585",
+      "first_author": "Gary B Huang",
+      "author_count": 4,
+      "first_available": {
+        "value": "2025-09-30",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "38915491",
+      "title": "Sparse Annotation is Sufficient for Bootstrapping Dense Segmentation.",
+      "doi": "10.1101/2024.06.14.599135",
+      "source": "pubmed",
+      "base_id": "38915491",
+      "first_author": "Thiyagarajan, Vijay Venu",
+      "author_count": 4,
+      "first_available": {
+        "value": "2024-10-26",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "39606484",
+      "title": "Sparse Annotation is Sufficient for Bootstrapping Dense Segmentation.",
+      "doi": "10.21203/rs.3.rs-5339143/v1",
+      "source": "pubmed",
+      "base_id": "39606484",
+      "first_author": "Thiyagarajan, Vijay Venu",
+      "author_count": 4,
+      "first_available": {
+        "value": "2024-11-14",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    }
+  ]
+}

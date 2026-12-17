@@ -188,6 +188,18 @@ The included abstracts directly inform skeleton recall performance but provide o
 
 Commission the registered five fits. Per training drawing, uniformly sample distinct painted positions without replacement equal to its thinned count, allowing chance centerline overlap. Use registered PCG64 seeds, row-major sorting, caching and digest checks. Hold inputs, features, folds, coordinates, eligible drawings, unit weight, normalization, binary cross-entropy, scaler, initialization, permutations, batches, optimizer, updates, calibration and decision rules fixed. Preserve zero-weight tanh and all reference maps and cutoffs. Seal predictions before scoring. Report nine paired changes, field mean, leave-one-region-out effects, secondary grid and all registered secondary metrics separately.
 
+### Compare centerline and uniform foreground supervision
+
+2026-12-17 · 12:55 UTC · Stopped · [Full entry](../cycles/journal.md#model-investigations-sites-five-nonlinear-head-stopped)
+
+All fields were sealed. Aggregation lacked paired diagnostics for the original grid.
+
+### Compare centerline and uniform foreground supervision · both grids
+
+2026-12-17 · 13:02 UTC · Measurement revision · [Full entry](../cycles/journal.md#model-investigations-sites-five-nonlinear-head-revised)
+
+Retain 64 committed jobs from foreground-five-nonlinear-head. No additional fits.
+
 ## Related questions
 
 - [Does nonlinear feature mixing help?](nonlinear-head.md)
@@ -199,3 +211,4 @@ Commission the registered five fits. Per training drawing, uniformly sample dist
 - [Reward coverage of each complete training centerline](loss-five-nonlinear-head.md)
 - [Reward coverage of each complete training centerline](loss-five-nonlinear-head-layout.md)
 - [Compare centerline and uniform foreground supervision](foreground-five-nonlinear-head.md)
+- [Compare centerline and uniform foreground supervision · both grids](foreground-five-nonlinear-head-grids.md)

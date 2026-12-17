@@ -1,0 +1,209 @@
+{
+  "design": {
+    "operator": "site-control",
+    "proposal": "foreground-five-nonlinear-head-grids",
+    "source_trial": "loss-five-nonlinear-head-layout",
+    "implementation": "five-nonlinear-head",
+    "cycle": "model-investigations",
+    "area": "classifier",
+    "study": "overlap01",
+    "search": "all",
+    "parent": "W+E",
+    "factor": "head",
+    "seed_offset": 0,
+    "revision": "e92bd0b376a2f0d775ed00f9efc4daab63c7d31e880dd3203c45dea1605cf0a2",
+    "recipe": {
+      "parent": "head",
+      "activation": "tanh",
+      "objective": "Mean of one minus mean sigmoid probability over each nonempty training drawing skeleton",
+      "weight": 1,
+      "control_weight": 0
+    },
+    "policy": "f4c0aa9e3caab026853ade71878390fddc65353a330366487a4f1472cab65696",
+    "assignment": "a6547743947c2bc74e671344f2e6639f396410a600db53a44a1897bdd34bbb50",
+    "sample": {
+      "population": "training-painted",
+      "replacement": false,
+      "count": "one-per-thinned-site",
+      "order": "row-major",
+      "generator": "PCG64",
+      "seed": "field-plus-training-offset"
+    },
+    "arms": [
+      "foreground"
+    ],
+    "primary": "foreground",
+    "control": "centerline",
+    "grids": [
+      "original",
+      "overlap"
+    ],
+    "required": [
+      "archive",
+      "linear",
+      "unchanged",
+      "centerline"
+    ],
+    "limits": {
+      "max_cpu_hours": 14,
+      "max_seconds": 14400,
+      "max_gb": 12,
+      "max_attempts": 2,
+      "fit_seconds": 1800,
+      "max_fits": 0
+    },
+    "measure_from": "foreground-five-nonlinear-head",
+    "measurement": "8c5e720e751135877e3810372ab23a65cef69b450402a40ae2d3e9f9f54dd5a8"
+  },
+  "controller": "e1f7905487c7a60373ddd962699d7fd8b2f3544084339c8ebca26a1650f24148",
+  "protocol": "0f00daf9201a257d052bfcb620746e0e0e97fcbcd7cb239b6028725d7009b327",
+  "parent": "a1db3c458c67a30c9b7e23f2cc272793c2e7074a94bee9d18be3f11a918e8f6f",
+  "inputs": {
+    "T01": {
+      "head": "4ef33c1242c955737460c217022684b4a6e09a5442abfab464fac5ba3cc58ba7",
+      "parent": "515aec73958e14251529249e15983df515ec8b96d3a47f2cc29ab8b02f1ee122",
+      "parent_threshold": 2.8186511993408203,
+      "test": [
+        "T05",
+        "T11",
+        "T17"
+      ],
+      "train": [
+        "T26",
+        "T28",
+        "T38",
+        "T39",
+        "T44",
+        "T46"
+      ],
+      "coordinate_digest": "a230c1a17f29be19b56f23f22c421ea6cb8e2f15f8c704f5abf4293e5fc7f430"
+    },
+    "T24": {
+      "head": "de292ca053282e60fa51951da4267020abba4164b27e150b75e1dc5ca0ebf45f",
+      "parent": "23f5351ae5aa55d9be1a97d963ea97ac508d134a938d21c41e87688cdc44b862",
+      "parent_threshold": 2.7727537155151367,
+      "test": [
+        "T26"
+      ],
+      "train": [
+        "T05",
+        "T11",
+        "T17",
+        "T28",
+        "T38",
+        "T39",
+        "T44",
+        "T46"
+      ],
+      "coordinate_digest": "7f64721b74544f5724c1552944d97fead8de6344d20f0a673c9b3222d892b67c"
+    },
+    "T28": {
+      "head": "655c1e2e43df6f30a1d22ab61be09d4ad6412055a2fb28057ae8d0cff383b96e",
+      "parent": "986187879a766058a2c08d36441278c8d7a9e3b5842774f4706271687854a396",
+      "parent_threshold": 3.0041637420654297,
+      "test": [
+        "T28"
+      ],
+      "train": [
+        "T05",
+        "T11",
+        "T17",
+        "T26",
+        "T38",
+        "T39",
+        "T44",
+        "T46"
+      ],
+      "coordinate_digest": "4354cd52970fa788069e8e84f7596c55c5acea8600523b56221a3e769bbdd69f"
+    },
+    "T32": {
+      "head": "7223b3034dbbd174da8ab81c314f8d16bbbb9f8fa6c301e2d0ab4a4102fa8eed",
+      "parent": "9963de771fcb4bc152d3afd07a99f1422d59555f10f9b3e315502ef6f7fb3c8b",
+      "parent_threshold": 2.8100757598876953,
+      "test": [
+        "T38",
+        "T39"
+      ],
+      "train": [
+        "T05",
+        "T11",
+        "T17",
+        "T26",
+        "T28",
+        "T44",
+        "T46"
+      ],
+      "coordinate_digest": "420ded1833f7128f67698ed886923c9fd6bfc03c3b17c0970616558beb5473c7"
+    },
+    "T40": {
+      "head": "17aa24abff0aa87e28e171416f37b0bf91a4a7b503b3eaa25ff262b7900b0f48",
+      "parent": "4083cf064822285dcedb42e8557f9d18e8267d443945125b58a693617bd567cd",
+      "parent_threshold": 2.887362480163574,
+      "test": [
+        "T44",
+        "T46"
+      ],
+      "train": [
+        "T05",
+        "T11",
+        "T17",
+        "T26",
+        "T28",
+        "T38",
+        "T39"
+      ],
+      "coordinate_digest": "6bf23d8649cbf8cd3a0044d5401ba4cccaab92f4d631cadf907472f564521286"
+    }
+  },
+  "sources": {
+    "loss_trial.py": "c283c51f10ae022472cdeaf8b3921a3f3d0083db10ab1192675f561b6aeb3ee1",
+    "loss_fit_worker.py": "a4714a125da65b47b212d4a931a3d4819da3392a50cb2b16b0236ab5dbc5e788",
+    "loss_inputs.py": "d263076692237967c338c6f5c1ae0ea7592b57bda0c77cf0e3a95db19c769912",
+    "loss_fitting.py": "59ca59d9c524d3645ce995523878ab320dd0aca2606c56a3bc6e9ee7093df842",
+    "head_models.py": "1268cdfccb8a92c7df47158bf2f7eb33363acb848bb706093a906be9a74c307d",
+    "geometry.py": "829b6af9c1620123015fd9f3c6f139aee267666e36782d2d85b19cad9d75259c",
+    "matrix_trial.py": "9883fbe2c2aaa793fde3f4c6806273dedbe17c40064bd654bc1dc529202e3b7f",
+    "five_trial.py": "010d1cbdd03a3499d3f0aed47a5203ff5345e501f43fe084ece28e93dcdb90d0",
+    "five_depth.py": "8d661d3f1a74aee6cd4fe2b69ddbaf528d1654d0cbc35e3796f7bb0e6d55b892",
+    "trial_measure.py": "92423e3f4f2960c336740b8f015ee3e9b11e55f1a2bb6a4a4034cff45f641436",
+    "role_dispatch.py": "54887489310a47d9bf1665e2e444880e53b9a105270092b57b6aaa09ffddf23d",
+    "tensor_boundary.py": "c506d301b83e4d3d8e2e2bd8edf2e359ea75a8dc639f498cbd39dd96221a4b6e",
+    "loss_transport.py": "80ef00e9b4e4cd4a725e18daf39029c2aa6bc1ea157609c9b45e313551f7c9a5",
+    "role_numeric.py": "f38fe73f0b81cf1a214612c16ab402b96d7f9ce2f07d715823c4d1f63ec1379d",
+    "specificity_trial.py": "64d5c76513c02d27bceb7199fb9dd42b5260c716dc3216611ba85cdbf59ea7f4",
+    "specificity_design.py": "bd4e79ff7e1df8282bc73204c06b925f0112339febed390d038860e06c30b057",
+    "methods.py": "644907c94d7834c3bb2ac6d33bf6dc7f69207f9b7e5be5bc087fdbc760881557",
+    "encoder.py": "b42f1c7c539562121bfa006b21eeafc46c5e0df6af2be2b406814e97640fc703",
+    "course_trial.py": "7d58a779494346f23715b862950f7bd0ba9ff3bf2959a4a39ca15f96ec0571bd",
+    "fixed_coding.py": "01afd9a5ca1018c836d73cadbde10c1f266c67fe9bf3afb934e0fbd929c26dc0",
+    "site_measure.py": "3bf15eb528a560471a4e825d8a8354e3c9041b54461226b93b1455add68369c1",
+    "paired_grids.py": "77a9e9867011b23a54bc1928d6c5a1afbb7336dc54dd2d9a88807b98952017ad",
+    "attempt_usage.py": "4bf30389f4a5e84fd73956842cc05e9ad4b9985223edb28ca0c81b2bd5118727"
+  },
+  "recipe": {
+    "seed": 0,
+    "width": 16,
+    "epochs": 12,
+    "batch": 1024,
+    "lr": 0.001,
+    "weight_decay": 0.01
+  },
+  "controls": [
+    "overlap-archive",
+    "overlap-linear",
+    "overlap-unchanged",
+    "overlap-centerline"
+  ],
+  "original": "3ad650c9099610b1f8b5b2f612107c224e57764f3d08d72f0dc31c3e6b458551",
+  "imported_cost": {
+    "cpu_seconds": 980.078125,
+    "elapsed_seconds": 973.5983820998281,
+    "cost_coverage": {
+      "final": 64,
+      "partial": 0,
+      "missing": 1,
+      "sampled_cpu_seconds": 0.0,
+      "sampled_elapsed_seconds": 0.0
+    }
+  }
+}

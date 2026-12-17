@@ -1,0 +1,100 @@
+{
+  "server": "valency",
+  "started": "2026-12-17T12:57:14.132293+00:00",
+  "query": {
+    "id": "search-1",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Transmission electron microscopy membrane segmentation local contrast texture confounding boundary localization error orientation continuity multiscale feature fusion",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  "plan": "562dd4b2ae19245cc4712203b550b3e9aa4914746c18e9ca086a582aff545c36",
+  "response_digest": "5516c477f45979eac7f0218866dd77f539bc14ed62218f6d5da0ec5b0aaf1083",
+  "papers": [
+    {
+      "id": "19169423",
+      "title": "ENHANCEMENT OF CELL BOUNDARIES IN TRANSMISSION ELECTRON MICROSCOPY IMAGES.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "19169423",
+      "first_author": "Tasdizen, Tolga",
+      "author_count": 4,
+      "first_available": {
+        "value": "2005",
+        "precision": "year",
+        "basis": "journal_issue"
+      }
+    },
+    {
+      "id": "39365717",
+      "title": "GobletNet: Wavelet-Based High-Frequency Fusion Network for Semantic Segmentation of Electron Microscopy Images.",
+      "doi": "10.1109/TMI.2024.3474028",
+      "source": "pubmed",
+      "base_id": "39365717",
+      "first_author": "Zhou, Yanfeng",
+      "author_count": 5
+    },
+    {
+      "id": "37505461",
+      "title": "PS-Net: human perception-guided segmentation network for EM cell membrane.",
+      "doi": "10.1093/bioinformatics/btad464",
+      "source": "pubmed",
+      "base_id": "37505461",
+      "first_author": "Shi, Ruohua",
+      "author_count": 8,
+      "first_available": {
+        "value": "2023-08-01",
+        "precision": "day",
+        "basis": "journal_issue"
+      }
+    },
+    {
+      "id": "22003676",
+      "title": "Detection of neuron membranes in electron microscopy images using multi-scale context and radon-like features.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "22003676",
+      "first_author": "Seyedhosseini, Mojtaba",
+      "author_count": 7,
+      "first_available": {
+        "value": "2011",
+        "precision": "year",
+        "basis": "journal_issue"
+      }
+    },
+    {
+      "id": "10.1101/2023.01.24.525387v1",
+      "title": "Cell Instance Segmentation via Multi-Scale Non-local Correlation",
+      "doi": "10.1101/2023.01.24.525387",
+      "source": "biorxiv",
+      "base_id": "10.1101/2023.01.24.525387",
+      "first_author": "Duan, B.",
+      "author_count": 5,
+      "first_available": {
+        "value": "2023-01-25",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2109.12363v1",
+      "title": "Contrastive Learning for Mitochondria Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2109.12363",
+      "first_author": "Zhili Li",
+      "author_count": 4,
+      "first_available": {
+        "value": "2021-09-25",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    }
+  ]
+}

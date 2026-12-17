@@ -1296,7 +1296,7 @@ Dice changes · overlap-archive +1.108 pp, overlap-linear +1.090 pp, overlap-par
 
 ## 2026-12-17 · 07:59 UTC | Which training sites mattered? · loss-five-nonlinear-head-layout
 
-Eligibility · [loss-five-nonlinear-head-layout](../threads/loss-five-nonlinear-head-layout.md) · [five-nonlinear-head](../threads/five-nonlinear-head.md) · [Source](../cycles/model-investigations/specificity/five-nonlinear-head/screening.json)
+Eligibility · [loss-five-nonlinear-head-layout](../threads/loss-five-nonlinear-head-layout.md) · [five-nonlinear-head](../threads/five-nonlinear-head.md) · [foreground-five-nonlinear-head-grids](../threads/foreground-five-nonlinear-head-grids.md) · [Source](../cycles/model-investigations/specificity/five-nonlinear-head/screening.json)
 
 Compare the existing unit-weight skeleton penalty with a unit-weight penalty applied to an equal number of uniformly sampled foreground pixels per drawing, using existing training masks. Predefine mean omission change as the primary mechanistic endpoint and retain Dice, F, P and Q10 as secondary outcomes.
 
@@ -1415,3 +1415,121 @@ Does depth improve faint reach and continuity at matched precision across both g
 Preregister paired head versus depth-head comparisons on previously unstudied fields, holding training, examples, course and evaluation fixed. Calibrate thresholds separately on development fields.
 
 Reject a spacing-robust depth benefit if F or omission improvements disappear at either spacing, or prespecified route-choice or recall safeguards fail.
+
+<a id="model-investigations-sites-five-nonlinear-head-stopped"></a>
+
+## 2026-12-17 · 12:55 UTC | Compare centerline and uniform foreground supervision
+
+Stopped · [foreground-five-nonlinear-head-grids](../threads/foreground-five-nonlinear-head-grids.md) · [foreground-five-nonlinear-head](../threads/foreground-five-nonlinear-head.md) · [loss-five-nonlinear-head-layout](../threads/loss-five-nonlinear-head-layout.md) · [five-nonlinear-head](../threads/five-nonlinear-head.md) · [Source](../experiments/foreground-five-nonlinear-head-grids/provenance.json)
+
+All fields were sealed. Aggregation lacked paired diagnostics for the original grid.
+
+Missing contrast · original-foreground vs original-archive. No grade or ranking from this attempt.
+
+<a id="model-investigations-paired-encoder-depth-repeat-result-fusion-encoder-depth-repeat"></a>
+
+## 2026-12-17 · 12:56 UTC | Local contrast fusion · offset 10000
+
+Measured result · [fusion-encoder-depth-repeat](../threads/fusion-encoder-depth-repeat.md) · [encoder-depth-repeat](../threads/encoder-depth-repeat.md) · [Source](../experiments/fusion-encoder-depth-repeat/results.json)
+
+39.52% Dice, +0.470 pp versus middle (+1.20% relative). Precision -3.634 pp, recall +3.813 pp. 2 of 4 regions improved. Failed the registered mechanism test. Worse on Err.
+
+Required Dice changes · middle +0.470 pp, final +2.478 pp, uniform +0.017 pp, shuffled -0.156 pp, adjacent -1.396 pp
+
+Mechanism checks · native_dice failed, recall_matched failed, regional_recall passed, field_dice passed, route passed
+
+Regional Dice against middle · T01 -2.759 pp, T24 -4.629 pp, T32 +1.635 pp, T40 +7.634 pp
+
+Adjusted to the training recall target · middle -0.117 pp, final +2.298 pp, uniform +0.106 pp, shuffled -0.048 pp, adjacent -1.591 pp
+
+Block 12 specificity failed.
+
+<a id="model-investigations-paired-encoder-depth-repeat-decision"></a>
+
+## 2026-12-17 · 12:56 UTC | Local contrast fusion · common comparison
+
+Decision · [encoder-depth-repeat](../threads/encoder-depth-repeat.md) · [encoder-depth](../threads/encoder-depth.md) · [fusion-encoder-depth](../threads/fusion-encoder-depth.md) · [fusion-encoder-depth-repeat](../threads/fusion-encoder-depth-repeat.md) · [Source](../cycles/model-investigations/refinements/encoder-depth-repeat/decision.json)
+
+Stop promotion. At least one draw failed to beat every required Dice control.
+
+40.35% Dice, +0.627 pp versus middle (+1.58% relative). Precision -4.600 pp, recall +3.599 pp. 2 of 4 regions improved. Failed the registered mechanism test. Worse on F, P, Q10, Err.
+
+39.52% Dice, +0.470 pp versus middle (+1.20% relative). Precision -3.634 pp, recall +3.813 pp. 2 of 4 regions improved. Failed the registered mechanism test. Worse on Err.
+
+<a id="model-investigations-paired-encoder-depth-repeat-interpretation"></a>
+
+## 2026-12-17 · 12:57 UTC | Local contrast fusion · interpret both draws
+
+Investigator · [encoder-depth-repeat](../threads/encoder-depth-repeat.md) · [encoder-depth](../threads/encoder-depth.md) · [fusion-encoder-depth](../threads/fusion-encoder-depth.md) · [fusion-encoder-depth-repeat](../threads/fusion-encoder-depth-repeat.md) · [Source](../cycles/model-investigations/refinements/encoder-depth-repeat/interpretation.json)
+
+Do not advance. Gated fusion improved Dice over the middle block by 0.63 and 0.47 percentage points and over the final block by 3.07 and 2.48 points. Neither draw established the required mask gain across all controls. Target-region recall and T44 Dice improved over the middle block twice, but route preference declined on the first draw.
+
+Against adjacent-depth fusion, gated fusion lost T44 Dice by 5.10 and 5.76 points. T46 reversed direction across draws, gaining 3.40 points and then losing 1.17 points. Both fields nevertheless improved over the middle block twice. Aggregate rankings conceal these differences.
+
+Spatial contrast selection lacks support. Shuffled gating beat the candidate in Dice on both draws under both cutoff policies. Uniform fusion was nearly tied. Adjacent-depth fusion exceeded candidate Dice by 1.03 and 1.40 points under the original policy and 1.33 and 1.59 points after training-recall matching. The proposed depth specificity also failed. Matching left residual validation-recall differences.
+
+The most consequential measured limitation is the loss of profile fidelity accompanying increased recall. Against the middle block, recall rose 3.60 and 3.81 points while precision fell 4.60 and 3.63 points and profile error increased by 0.439 and 0.536. Faint reach, route preference and review hits changed direction across draws. Conversely, the candidate consistently improved profile error, route preference and review hits over adjacent-depth fusion despite inferior Dice. The evidence supports a structural trade-off. It cannot establish whether additional predictions represent unrelated texture or unmarked anatomy. Reused fields limit generalization.
+
+Would membrane orientation and continuity cues improve profile fidelity at comparable recall? The next experiment should compare geometry-guided weighting with contrast, uniform and shuffled controls, retain adjacent-depth fusion, and measure profile error and field-level reversals alongside Dice. Independent adjudication of additional predictions would distinguish misplaced boundaries from incomplete annotation and determine whether to prioritize spatial selection or annotation coverage.
+
+Transmission electron microscopy membrane segmentation local contrast texture confounding boundary localization error orientation continuity multiscale feature fusion
+
+Electron microscopy membrane segmentation incomplete annotations apparent false positives unlabeled anatomical structures expert adjudication precision recall bias
+
+<a id="model-investigations-paired-encoder-depth-repeat-followup"></a>
+
+## 2026-12-17 · 12:57 UTC | Local contrast fusion · propose
+
+Literature review · [encoder-depth-repeat](../threads/encoder-depth-repeat.md) · [encoder-depth](../threads/encoder-depth.md) · [fusion-encoder-depth](../threads/fusion-encoder-depth.md) · [fusion-encoder-depth-repeat](../threads/fusion-encoder-depth-repeat.md) · [Source](../cycles/model-investigations/refinements/encoder-depth-repeat/followup/review.json)
+
+Test whether directional continuity improves localization along drawn membrane profiles at fixed marked-region recall. TEM continuity enhancement and directional context motivate this mechanism (19169423, 22003676). Perceptual and connectivity studies motivate separate structural evaluation (37505461, 30483069). None establishes efficacy in lung TEM.
+
+The strongest counterevidence is that shuffled gating consistently beat contrast gating, uniform fusion nearly tied it, and adjacent-depth fusion won Dice while losing profile fidelity. T44 consistently favored adjacent depth on Dice and T46 reversed. Increased recall also accompanied worse profile error against the middle block. Geometry could reinforce coherent unrelated texture or bridge genuine gaps. Neural EM results cannot establish lung-specific scales, acceptable displacement or effect sizes. Incomplete drawings cannot distinguish unmarked anatomy from false positives.
+
+Freeze the middle-block predictor and apply a directional continuity filter to its score map. Estimate local tangent orientation from the clean image using a structure tensor. Average neighboring scores along the tangent, weighted by orientation agreement, with no smoothing where orientation is unreliable. Fix scale and strength using training fields only. This tests directional propagation independently of depth fusion.
+
+Existing clean images and incomplete drawings support this restricted localization test if corresponding frozen score maps can be recovered, drawn profiles can be scored consistently and recall curves overlap. Lock the recall target before evaluation. Otherwise defer pending those inputs. Independent blinded adjudication of sampled additional predictions and fresh fields are required before claiming anatomical precision or generalization.
+
+Compare identical processing with perpendicular tangents, spatially shuffled orientations preserving confidence, isotropic averaging and contrast-only weighting. Match neighborhood extent and total weight. Retain frozen middle-block and adjacent-depth references. Compare threshold curves at a common prespecified recall within shared support using interpolation. Report Dice, profile error and paired field differences separately, including T44 and T46.
+
+Correctly aligned propagation will lower existing profile error on drawn profiles at equal marked-region recall across both draws, without sacrificing Dice against the frozen middle block.
+
+Reject if on either draw the aligned filter fails to achieve strictly lower mean field-level profile error than every control and both references at the common recall, or if its Dice falls below the middle block. Reject a claim of consistent field benefit if either T44 or T46 shows higher profile error than the middle block on either draw.
+
+<a id="model-investigations-spatial-encoder-depth-repeat-screen"></a>
+
+## 2026-12-17 · 12:57 UTC | Common comparison · fusion
+
+Eligibility · [fusion-encoder-depth](../threads/fusion-encoder-depth.md) · [fusion-encoder-depth-repeat](../threads/fusion-encoder-depth-repeat.md) · [Source](../cycles/model-investigations/spatial/encoder-depth-repeat/screening.json)
+
+No five-region training. At least one required paired contrast was nonpositive.
+
+fusion-encoder-depth · middle +0.627 pp, final +3.073 pp, uniform -0.054 pp, shuffled -0.262 pp, adjacent -1.034 pp
+
+fusion-encoder-depth-repeat · middle +0.470 pp, final +2.478 pp, uniform +0.017 pp, shuffled -0.156 pp, adjacent -1.396 pp
+
+<a id="model-investigations-sites-five-nonlinear-head-revised"></a>
+
+## 2026-12-17 · 13:02 UTC | Compare centerline and uniform foreground supervision · both grids
+
+Measurement revision · [foreground-five-nonlinear-head-grids](../threads/foreground-five-nonlinear-head-grids.md) · [foreground-five-nonlinear-head](../threads/foreground-five-nonlinear-head.md) · [loss-five-nonlinear-head-layout](../threads/loss-five-nonlinear-head-layout.md) · [five-nonlinear-head](../threads/five-nonlinear-head.md) · [Source](../cycles/model-investigations/specificity/five-nonlinear-head/measurement.json)
+
+Retain 64 committed jobs from foreground-five-nonlinear-head. No additional fits.
+
+Compare each grid with its own controls and keep overlap primary.
+
+<a id="model-investigations-paired-nonlinear-head-repeat-result-contour-nonlinear-head"></a>
+
+## 2026-12-17 · 13:03 UTC | Boundary calibration · offset 0
+
+Measured result · [contour-nonlinear-head](../threads/contour-nonlinear-head.md) · [nonlinear-head](../threads/nonlinear-head.md) · [Source](../experiments/contour-nonlinear-head/results.json)
+
+40.48% Dice, -0.001 pp versus original-tanh (-0.00% relative). Precision +0.012 pp, recall -0.006 pp. 0 of 4 regions improved. Failed the registered mechanism test. Worse on F, P, Q10, Err.
+
+Required Dice changes · original-tanh -0.001 pp, global-tanh -0.001 pp, shuffled-tanh -0.001 pp, contour-identity +0.475 pp
+
+Mechanism checks · global_dice failed, regional_dice failed, recall_deficit failed, activation passed, localization failed
+
+Regional Dice against original-tanh · T01 +0.000 pp, T24 -0.002 pp, T32 +0.000 pp, T40 -0.002 pp
+
+Recall shortfall in T40 against the corresponding identity head · +7.150 pp before and +7.169 pp after local calibration.

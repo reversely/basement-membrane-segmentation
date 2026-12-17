@@ -1,6 +1,6 @@
 # Reviewed papers by area
 
-55 Valency searches returned 501 records and 384 distinct source IDs. The workers retained 109 distinct IDs for 119 readings across areas. These counts use source IDs, so two versions of a study need separate screening.
+57 Valency searches returned 513 records and 386 distinct source IDs. The workers retained 110 distinct IDs for 123 readings across areas. These counts use source IDs, so two versions of a study need separate screening.
 
 Dates refer to the first availability reported by Valency. Month and year precision are preserved. These readings cover the abstracts. Follow the linked titles for the primary sources.
 
@@ -10,9 +10,45 @@ Dates refer to the first availability reported by Valency. Month and year precis
 
 Does reading a middle transformer block help the same classifier follow membrane bends better than reading late or final tokens?
 
-Neither abstract establishes complementary information between frozen blocks 6 and 12 in lung TEM. SAFViT uses learned encoder-decoder gates and its reported benefit is class-specific. The EM study concerns mitochondria. The existing replication changes training pixels within the same images, leaving image-level generalization unresolved.
+The strongest counterevidence is that shuffled gating consistently beat contrast gating, uniform fusion nearly tied it, and adjacent-depth fusion won Dice while losing profile fidelity. T44 consistently favored adjacent depth on Dice and T46 reversed. Increased recall also accompanied worse profile error against the middle block. Geometry could reinforce coherent unrelated texture or bridge genuine gaps. Neural EM results cannot establish lung-specific scales, acceptable displacement or effect sizes. Incomplete drawings cannot distinguish unmarked anatomy from false positives.
 
 [Review](representation/README.md) · [Queries](representation/queries.json) · [All screening decisions](representation/screening.json)
+
+<a id="representation-19169423"></a>
+
+### Tasdizen, Tolga et al. · 2005 · journal issue
+
+[ENHANCEMENT OF CELL BOUNDARIES IN TRANSMISSION ELECTRON MICROSCOPY IMAGES.](https://pubmed.ncbi.nlm.nih.gov/19169423/)
+
+Screened for the gate follow-up. Directly motivates membrane continuity enhancement in textured TEM. Reports no comparative outcome.
+
+**Transfer limit** · The strongest counterevidence is that shuffled gating consistently beat contrast gating, uniform fusion nearly tied it, and adjacent-depth fusion won Dice while losing profile fidelity. T44 consistently favored adjacent depth on Dice and T46 reversed. Increased recall also accompanied worse profile error against the middle block. Geometry could reinforce coherent unrelated texture or bridge genuine gaps. Neural EM results cannot establish lung-specific scales, acceptable displacement or effect sizes. Incomplete drawings cannot distinguish unmarked anatomy from false positives.
+
+[pubmed 19169423](../cycles/model-investigations/refinements/encoder-depth-repeat/followup/search-1.json) · [After two draws · Would membrane orientation and continuity cues improve profile fidelity at comparable recall? The next experiment should compare geometry-guided weighting with contrast, uniform and shuffled controls, retain adjacent-depth fusion, and measure profile error and field-level reversals alongside Dice. Independent adjudication of additional predictions would distinguish misplaced boundaries from incomplete annotation and determine whether to prioritize spatial selection or annotation coverage.](agenda.md#method-fusion-encoder-depth)
+
+<a id="representation-22003676"></a>
+
+### Seyedhosseini, Mojtaba et al. · 2011 · journal issue
+
+[Detection of neuron membranes in electron microscopy images using multi-scale context and radon-like features.](https://pubmed.ncbi.nlm.nih.gov/22003676/)
+
+Screened for the gate follow-up. Radon-like features and multiscale context provide a concrete precedent for directional membrane detection.
+
+**Transfer limit** · The strongest counterevidence is that shuffled gating consistently beat contrast gating, uniform fusion nearly tied it, and adjacent-depth fusion won Dice while losing profile fidelity. T44 consistently favored adjacent depth on Dice and T46 reversed. Increased recall also accompanied worse profile error against the middle block. Geometry could reinforce coherent unrelated texture or bridge genuine gaps. Neural EM results cannot establish lung-specific scales, acceptable displacement or effect sizes. Incomplete drawings cannot distinguish unmarked anatomy from false positives.
+
+[pubmed 22003676](../cycles/model-investigations/refinements/encoder-depth-repeat/followup/search-1.json) · [After two draws · Would membrane orientation and continuity cues improve profile fidelity at comparable recall? The next experiment should compare geometry-guided weighting with contrast, uniform and shuffled controls, retain adjacent-depth fusion, and measure profile error and field-level reversals alongside Dice. Independent adjudication of additional predictions would distinguish misplaced boundaries from incomplete annotation and determine whether to prioritize spatial selection or annotation coverage.](agenda.md#method-fusion-encoder-depth) · [Also reviewed in context](#context-22003676)
+
+<a id="representation-30483069"></a>
+
+### Plaza, Stephen M et al. · 2018-11-13 · electronic publication
+
+[Analyzing Image Segmentation for Connectomics.](https://pubmed.ncbi.nlm.nih.gov/30483069/)
+
+Screened for the gate follow-up. Identifies structural failures concealed by aggregate EM segmentation metrics. The abstract is truncated.
+
+**Transfer limit** · The strongest counterevidence is that shuffled gating consistently beat contrast gating, uniform fusion nearly tied it, and adjacent-depth fusion won Dice while losing profile fidelity. T44 consistently favored adjacent depth on Dice and T46 reversed. Increased recall also accompanied worse profile error against the middle block. Geometry could reinforce coherent unrelated texture or bridge genuine gaps. Neural EM results cannot establish lung-specific scales, acceptable displacement or effect sizes. Incomplete drawings cannot distinguish unmarked anatomy from false positives.
+
+[pubmed 30483069](../cycles/model-investigations/refinements/encoder-depth-repeat/followup/search-2.json) · [After two draws · Would membrane orientation and continuity cues improve profile fidelity at comparable recall? The next experiment should compare geometry-guided weighting with contrast, uniform and shuffled controls, retain adjacent-depth fusion, and measure profile error and field-level reversals alongside Dice. Independent adjudication of additional predictions would distinguish misplaced boundaries from incomplete annotation and determine whether to prioritize spatial selection or annotation coverage.](agenda.md#method-fusion-encoder-depth) · [Also reviewed in morphology](#morphology-30483069)
 
 <a id="representation-10-1101-2020-02-03-933127v1"></a>
 
@@ -97,6 +133,18 @@ Lin and colleagues selected and fused transformer features for semantic segmenta
 **Transfer limit** · The decoder acquires extra parameters. An advantage of one block under fixed capacity remains unknown.
 
 [arxiv 2305.01279v1](representation/searches/dense-layer-probes.json) · [Compare frozen blocks 6, 9 and 12 with a matched linear head](agenda.md#encoder-depth)
+
+<a id="representation-37505461"></a>
+
+### Shi, Ruohua et al. · 2023-08-01 · journal issue
+
+[PS-Net: human perception-guided segmentation network for EM cell membrane.](https://pubmed.ncbi.nlm.nih.gov/37505461/)
+
+Screened for the gate follow-up. Observer experiments distinguish membrane structure from positional accuracy. The abstract is truncated.
+
+**Transfer limit** · The strongest counterevidence is that shuffled gating consistently beat contrast gating, uniform fusion nearly tied it, and adjacent-depth fusion won Dice while losing profile fidelity. T44 consistently favored adjacent depth on Dice and T46 reversed. Increased recall also accompanied worse profile error against the middle block. Geometry could reinforce coherent unrelated texture or bridge genuine gaps. Neural EM results cannot establish lung-specific scales, acceptable displacement or effect sizes. Incomplete drawings cannot distinguish unmarked anatomy from false positives.
+
+[pubmed 37505461](../cycles/model-investigations/refinements/encoder-depth-repeat/followup/search-1.json) · [After two draws · Would membrane orientation and continuity cues improve profile fidelity at comparable recall? The next experiment should compare geometry-guided weighting with contrast, uniform and shuffled controls, retain adjacent-depth fusion, and measure profile error and field-level reversals alongside Dice. Independent adjudication of additional predictions would distinguish misplaced boundaries from incomplete annotation and determine whether to prioritize spatial selection or annotation coverage.](agenda.md#method-fusion-encoder-depth) · [Also reviewed in context](#context-37505461)
 
 <a id="representation-38162122"></a>
 
@@ -644,7 +692,7 @@ Seyedhosseini and colleagues combined Radon-like features and a multiscale repre
 
 **Transfer limit** · A staged neuron detector does not isolate the effect of overlap, the size of its contribution or a gain in lung tissue.
 
-[pubmed 22003676](context/searches/em-context.json) · [Test the reliability of central versus peripheral core predictions](agenda.md#core-weighting)
+[pubmed 22003676](context/searches/em-context.json) · [Test the reliability of central versus peripheral core predictions](agenda.md#core-weighting) · [Also reviewed in representation](#representation-22003676)
 
 <a id="context-1805-12219v3"></a>
 
@@ -728,7 +776,7 @@ Shi and colleagues compared human judgments of EM membrane structure with automa
 
 **Transfer limit** · Changes to loss and architecture were bundled. Clinical adjudication of the present drawings and the cause of the route errors are still unknown.
 
-[pubmed 37505461](context/searches/em-context.json) · [Check whether the seam moves when cores overlap](agenda.md#moving-seam) · [Test the reliability of central versus peripheral core predictions](agenda.md#core-weighting)
+[pubmed 37505461](context/searches/em-context.json) · [Check whether the seam moves when cores overlap](agenda.md#moving-seam) · [Test the reliability of central versus peripheral core predictions](agenda.md#core-weighting) · [Also reviewed in representation](#representation-37505461)
 
 <a id="context-2401-02957v2"></a>
 
@@ -1140,7 +1188,7 @@ Screened for the overlap-course follow-up. EM evaluation shows conventional metr
 
 **Transfer limit** · Training precision matching tests sensitivity to operating point. It cannot cleanly separate calibration from ranking because validation precision may drift and a single precision target does not characterize the ranking. Thresholds alone cannot alter equal-area R, F or P. These five reused regions provide no independent validation.
 
-[pubmed 30483069](../cycles/model-investigations/continuations/five-course-weighting/search-1.json)
+[pubmed 30483069](../cycles/model-investigations/continuations/five-course-weighting/search-1.json) · [Also reviewed in representation](#representation-30483069)
 
 <a id="morphology-1905-10535v2"></a>
 

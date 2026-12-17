@@ -1,0 +1,56 @@
+{
+  "operator": "site-control",
+  "proposal": "foreground-five-nonlinear-head-grids",
+  "source_trial": "loss-five-nonlinear-head-layout",
+  "implementation": "five-nonlinear-head",
+  "cycle": "model-investigations",
+  "area": "classifier",
+  "study": "overlap01",
+  "search": "all",
+  "parent": "W+E",
+  "factor": "head",
+  "seed_offset": 0,
+  "revision": "e92bd0b376a2f0d775ed00f9efc4daab63c7d31e880dd3203c45dea1605cf0a2",
+  "recipe": {
+    "parent": "head",
+    "activation": "tanh",
+    "objective": "Mean of one minus mean sigmoid probability over each nonempty training drawing skeleton",
+    "weight": 1,
+    "control_weight": 0
+  },
+  "policy": "f4c0aa9e3caab026853ade71878390fddc65353a330366487a4f1472cab65696",
+  "assignment": "a6547743947c2bc74e671344f2e6639f396410a600db53a44a1897bdd34bbb50",
+  "sample": {
+    "population": "training-painted",
+    "replacement": false,
+    "count": "one-per-thinned-site",
+    "order": "row-major",
+    "generator": "PCG64",
+    "seed": "field-plus-training-offset"
+  },
+  "arms": [
+    "foreground"
+  ],
+  "primary": "foreground",
+  "control": "centerline",
+  "grids": [
+    "original",
+    "overlap"
+  ],
+  "required": [
+    "archive",
+    "linear",
+    "unchanged",
+    "centerline"
+  ],
+  "limits": {
+    "max_cpu_hours": 14,
+    "max_seconds": 14400,
+    "max_gb": 12,
+    "max_attempts": 2,
+    "fit_seconds": 1800,
+    "max_fits": 0
+  },
+  "measure_from": "foreground-five-nonlinear-head",
+  "measurement": "8c5e720e751135877e3810372ab23a65cef69b450402a40ae2d3e9f9f54dd5a8"
+}

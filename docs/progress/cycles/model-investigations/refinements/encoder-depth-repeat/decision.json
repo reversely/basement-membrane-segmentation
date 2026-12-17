@@ -1,0 +1,10 @@
+{
+  "jobs": "a8fd340340f675b7903801488829acdb2ab58a5330fffec4a76871270684a067",
+  "outcomes": {
+    "fusion-encoder-depth": "623cd2d2788b0d6f5cd1e93039b7fb1c2d61d6f4c9c089343ce2fb37871f253c",
+    "fusion-encoder-depth-repeat": "2879ed5e984c5157bee66e63c8bc35f72656f173b3749fea2c59e8c15f4308b9"
+  },
+  "eligible": false,
+  "mechanism": false,
+  "completed": "2026-12-17T12:56:54.168620+00:00"
+}

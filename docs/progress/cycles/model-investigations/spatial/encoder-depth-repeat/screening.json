@@ -1,0 +1,37 @@
+{
+  "screening": {
+    "policy": "5307b2c23cc9b02726c4e7187681b7322c1f0dee389df68cf688beea39c1e40b",
+    "prior": "encoder-depth-repeat",
+    "base": "encoder-depth",
+    "decision": "03b105361ae225b2e000e72dca8b89f7fca4da88d6c5d3088434ad3835ca1646",
+    "draws": {
+      "fusion-encoder-depth": {
+        "deltas": {
+          "middle": 0.006271066877584108,
+          "final": 0.03073482009162859,
+          "uniform": -0.0005403759665688623,
+          "shuffled": -0.002618014060197238,
+          "adjacent": -0.010344203810177088
+        },
+        "eligible": false,
+        "result": "623cd2d2788b0d6f5cd1e93039b7fb1c2d61d6f4c9c089343ce2fb37871f253c"
+      },
+      "fusion-encoder-depth-repeat": {
+        "deltas": {
+          "middle": 0.004701920883404598,
+          "final": 0.02478188630362199,
+          "uniform": 0.00017488168687568306,
+          "shuffled": -0.0015633896951193216,
+          "adjacent": -0.013964799705692421
+        },
+        "eligible": false,
+        "result": "2879ed5e984c5157bee66e63c8bc35f72656f173b3749fea2c59e8c15f4308b9"
+      }
+    },
+    "eligible": false,
+    "area": "representation",
+    "operator": "fusion",
+    "fits": 0
+  },
+  "completed": "2026-12-17T12:57:46.322425+00:00"
+}

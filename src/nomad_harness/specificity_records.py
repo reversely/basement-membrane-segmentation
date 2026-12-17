@@ -1,5 +1,5 @@
 """Explain which observations justified the control and separate attribution from mask quality."""
-from . import specificity_cycle, specificity_design, specificity_trial
+from . import site_measure, specificity_cycle, specificity_design, specificity_trial
 from .data import MARKED
 from .fixed_board import paired
 from .trial_control import PUBLIC, digest, read, slug, source
@@ -76,6 +76,37 @@ def attach(root,program,topics,by_area,append):
                 'Report centerline minus foreground longest omission in nm. Require a negative equal-region mean '
                 'on the overlap grid. Report all leave-one-region-out means and the secondary original grid.'],
                prefix+'-registered',path)
+        if (folder/'measurement.json').is_file():
+            old = name
+            job,d = site_measure.actual(root,parent)
+            history['measurement'] = job
+            name = job['name']
+            folder2 = PUBLIC/name
+            reg = read(folder2/'registration.json')
+            proof = read(folder2/'provenance.json')
+            if (name in topics or digest(reg)!=job['registration'] or reg['design']!=d
+                    or read(folder2/'design.json')!=d or source(folder2/'protocol.md')!=reg['protocol']
+                    or reg['original']!=job['prior']['registration'] or reg['imported_cost']!=proof['cost']
+                    or (PUBLIC/old/'results.json').exists()):
+                raise ValueError('Changed measurement revision or duplicate publication')
+            reason = 'All fields were sealed. Aggregation lacked paired diagnostics for the original grid.'
+            topic.update(status='Blocked',decision=reason,next='Reuse the exact sealed predictions in '+name+'.')
+            tags = [name,old,base,parent]
+            for t in tags[1:]:
+                topics[t]['related'].append(name)
+            append(proof['stopped'],'Stopped',title,tags,[old],
+                   [reason,'Missing contrast · '+proof['missing']+'. No grade or ranking from this attempt.'],
+                   prefix+'-stopped',folder2/'provenance.json')
+            title += ' · both grids'
+            topic = dict(topic,id=name,title=title,trial=name,prior=old,related=tags[1:],status='Registered',
+                         registration=dict(design=d,identity=digest(reg)),effects=[],decision=v['reason'],
+                         next='Verify exact agreement with the original pixel counts and omission lengths.')
+            topics[name] = topic
+            by_area[q['area']]['threads'].append(topic)
+            append(job['created'],'Measurement revision',title,tags,[name],
+                   [f"Retain {len(proof['receipts'])} committed jobs from {old}. No additional fits.",
+                    'Compare each grid with its own controls and keep overlap primary.'],
+                   prefix+'-revised',folder/'measurement.json')
         outcome = checked_result(name,digest(reg))
         if not outcome:
             continue

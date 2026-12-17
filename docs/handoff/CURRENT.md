@@ -40,8 +40,10 @@ weights all nine fields equally. The five-region estimate weights
 the mean within each region equally.
 
 The [foreground control](../progress/threads/foreground-five-nonlinear-head.md)
-is registered after the investigator screened nine unique works and retained
-two. Only the support of the extra loss changes. The [decision tree](../progress/maps/classifier.md)
+sealed all 64 jobs. Final aggregation stopped because the pairing used
+only the overlap candidate as an anchor. The [measurement revision](../progress/threads/foreground-five-nonlinear-head-grids.md)
+requires unchanged thresholds, measurements and longest omissions on
+both grids. It reserves zero fits. The [decision tree](../progress/maps/classifier.md)
 separates centerline specificity from leaderboard eligibility.
 
 The nonlinear
@@ -73,6 +75,10 @@ Both methods use the original fields and [two-draw rule](../progress/cycles/mode
 On draw one, block 6 and 12 fusion reached 40.35% Dice (+0.627 points
 over block 6) but fell below uniform mixing (40.41%), shuffled gating
 (40.62%) and blocks 6 and 9 together (41.39%). Its mechanism failed.
+On [draw two](../progress/threads/fusion-encoder-depth-repeat.md), the
+6 and 12 gate reached 39.52%, below shuffled gating (39.68%) and gated
+6 and 9 (40.92%). The investigator closed promotion of the original gate
+and [proposed directional continuity](../progress/cycles/model-investigations/refinements/encoder-depth-repeat/followup/review.json).
 The example-selection proposal requires
 independent adjudications of unmarked training locations and is deferred.
 

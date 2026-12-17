@@ -4,7 +4,7 @@ from statistics import mean
 import numpy as np
 import pytest
 
-from nomad_harness import specificity_design as policy, specificity_trial as study
+from nomad_harness import site_measure, specificity_design as policy, specificity_trial as study
 from nomad_harness.cycle import PLANS
 from nomad_harness.data import GROUPS, MARKED
 from nomad_harness.trial_control import PRIVATE, PUBLIC, digest, read
@@ -70,7 +70,8 @@ def test_sampling_every_original_drawing_is_reproducible_and_training_only(tmp_p
 def test_released_effect_direction_and_region_denominator():
     checked = 0
     for path in PLANS.glob('*/specificity/*/job.json'):
-        folder = PUBLIC/read(path)['name']
+        job,_ = site_measure.actual(path.parents[2],path.parent.name)
+        folder = PUBLIC/job['name']
         if not (folder/'results.json').exists():
             continue
         v = read(folder/'results.json')['results']

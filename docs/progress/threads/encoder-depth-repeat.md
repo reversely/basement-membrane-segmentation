@@ -35,9 +35,9 @@ Test a fixed equal-weight average of separately normalized, spatially aligned fr
 
 [Screened literature and proposals](../literature/representation/README.md) · [Screening decisions](../literature/representation/screening.json)
 
-**Registered** · [Development proposal · encoder-depth-repeat](../literature/agenda.md#method-encoder-depth-repeat)
+**Measured** · [Development proposal · encoder-depth-repeat](../literature/agenda.md#method-encoder-depth-repeat)
 
-Both unrounded releases satisfy admission. Block 6 improves equal-region Dice over block 12 by 2.4464 and 2.0080 percentage points and over block 9 by 3.8648 and 3.1390 points. T40 alone loses both Dice and recall against block 12 twice, with recall deficits of 17.2223 and 21.0021 points. T44 loses Dice against block 9 by 1.9279 and 7.4176 points. T40 and T44 correspond to blinded region 4 and image 7. Report T46 alongside T44. The frozen contrast-percentile gate, separate normalization, native-width fusion, unchanged linear estimator, matched pixels and six arms implement the proposal. Existing drawings and frozen representations suffice for 32 new fits across four folds and two draws, excluding T28. The screened studies motivate this experiment without establishing lung TEM complementarity.
+40.35% Dice, +0.627 pp versus middle (+1.58% relative). Precision -4.600 pp, recall +3.599 pp. 2 of 4 regions improved. Failed the registered mechanism test. Worse on F, P, Q10, Err. 39.52% Dice, +0.470 pp versus middle (+1.20% relative). Precision -3.634 pp, recall +3.813 pp. 2 of 4 regions improved. Failed the registered mechanism test. Worse on Err.
 
 ## Worklog
 
@@ -82,6 +82,30 @@ Both unrounded releases satisfy admission. Block 6 improves equal-region Dice ov
 2026-12-17 · 07:31 UTC · Controlled comparison · [Full entry](../cycles/journal.md#model-investigations-paired-encoder-depth-repeat-registered)
 
 Test a parameter-free spatial gate distinct from uniform averaging. Separately normalize and align frozen blocks 6 and 12. Compute each block's local feature contrast as the Euclidean distance between its feature vector and the mean of its eight neighboring vectors. Convert contrasts to percentiles using training-pixel distributions. Weight block 12 by its percentile divided by the sum of both percentiles, using equal weights when both vanish. Fuse at native width and train the unchanged linear head. Freeze the rule before evaluation.
+
+### Local contrast fusion · offset 10000
+
+2026-12-17 · 12:56 UTC · Measured result · [Full entry](../cycles/journal.md#model-investigations-paired-encoder-depth-repeat-result-fusion-encoder-depth-repeat)
+
+39.52% Dice, +0.470 pp versus middle (+1.20% relative). Precision -3.634 pp, recall +3.813 pp. 2 of 4 regions improved. Failed the registered mechanism test. Worse on Err.
+
+### Local contrast fusion · common comparison
+
+2026-12-17 · 12:56 UTC · Decision · [Full entry](../cycles/journal.md#model-investigations-paired-encoder-depth-repeat-decision)
+
+Stop promotion. At least one draw failed to beat every required Dice control.
+
+### Local contrast fusion · interpret both draws
+
+2026-12-17 · 12:57 UTC · Investigator · [Full entry](../cycles/journal.md#model-investigations-paired-encoder-depth-repeat-interpretation)
+
+Do not advance. Gated fusion improved Dice over the middle block by 0.63 and 0.47 percentage points and over the final block by 3.07 and 2.48 points. Neither draw established the required mask gain across all controls. Target-region recall and T44 Dice improved over the middle block twice, but route preference declined on the first draw.
+
+### Local contrast fusion · propose
+
+2026-12-17 · 12:57 UTC · Literature review · [Full entry](../cycles/journal.md#model-investigations-paired-encoder-depth-repeat-followup)
+
+Test whether directional continuity improves localization along drawn membrane profiles at fixed marked-region recall. TEM continuity enhancement and directional context motivate this mechanism (19169423, 22003676). Perceptual and connectivity studies motivate separate structural evaluation (37505461, 30483069). None establishes efficacy in lung TEM.
 
 ## Related questions
 

@@ -259,6 +259,8 @@ def main():
             from .refinement_trial import run as controlled
         elif operator=='refinement-transfer':
             from .spatial_trial import run as controlled
+        elif operator=='site-control' and 'measure_from' in design:
+            from .site_measure import run as controlled
         elif operator=='site-control':
             from .specificity_trial import run as controlled
         elif operator=='five-combinations':

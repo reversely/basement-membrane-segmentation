@@ -91,6 +91,35 @@ def register(lane,folder,parent):
     return job
 
 
+def remeasure(lane,folder,parent,prior):
+    from . import site_measure
+    from .cycle_runner import freeze_text
+    reg,proof,_ = site_measure.inspect(lane.public,parent)
+    if prior!=proof['prior']:
+        raise ValueError('Changed training registration')
+    d = site_measure.design(reg,proof)
+    name = d['proposal']
+    path = PUBLIC/name
+    pin(path/'design.json',d)
+    pin(path/'provenance.json',proof)
+    lines = ['# Complete both foreground comparisons','',
+             f"[Original protocol](../{prior['name']}/protocol.md) · [Source receipts](provenance.json)",'',
+             'The original ledger committed every field, then stopped during aggregation. Its assessment '
+             'used only the overlap candidate as the anchor. Original-grid paired diagnostics were missing.','',
+             'Preserve all draws, fits, thresholds, sealed predictions, controls, and decision rules. '
+             'Reserve zero fits. Require exact agreement with every prior pixel measurement, threshold, '
+             'and longest omission. Run paired diagnostics for each grid using that grid’s foreground '
+             'prediction and all its controls. Report both grids together with overlap primary. '
+             'Retain the original resource charges separately from measurement cost.','']
+    freeze_text(path/'protocol.md','\n'.join(lines))
+    site_measure.run(name,'register')
+    target = folder/'measurement.json'
+    job = dict(name=name,registration=digest(read(path/'registration.json')),prior=prior,proof=digest(proof),
+               created=read(target)['created'] if target.exists() else stamp())
+    pin(target,job)
+    return job
+
+
 def evidence(reg,v):
     changes = {}
     for k in reg['controls']:
@@ -166,6 +195,12 @@ def process(lane,spec,parent,prior):
         entry['job'] = register(lane,folder,parent)
         lane.log('training control registered',trial=entry['job']['name'])
     job = entry['job']
+    errors = lane.parent.state['errors']
+    if job['name'] in errors and 'prior' not in job:
+        rebound = remeasure(lane,folder,parent,job)
+        entry.update(retired=dict(name=job['name'],reason=errors.pop(job['name'])),job=rebound)
+        lane.log('grid measurement registered',trial=rebound['name'],prior=job['name'],fits=0)
+        return
     if (PUBLIC/job['name']/'results.json').exists():
         report = assess(lane,folder,job)
         entry.update(report=digest(report),action=report['review']['action'])

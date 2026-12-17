@@ -66,6 +66,15 @@ calibration. Predictions on both grids must finish before any evaluation.
 The public report checks mean omission with equal region weights and shows
 the sensitivity to removing each region.
 
+If the original site job exhausts dispatches, the controller can authorize
+[reassessment](../progress/experiments/foreground-five-nonlinear-head-grids/protocol.md)
+only for a complete sealed ledger with the verified grid-pairing failure.
+The original job, resource coverage and product hashes stay in the
+[provenance record](../progress/experiments/foreground-five-nonlinear-head-grids/provenance.json).
+The measurement ledger checks both grids against the original field records.
+Any discrepancy blocks publication. Inspect `specificity.entries` for the
+retired trial and active registration. Never reset the original ledger.
+
 The Trials pane shows the separate research allowance for follow-up
 questions. Its leases use the same single investigator slot. Inspect
 `continuations.errors` in local state or `cycle_status[].allocations` in
