@@ -86,15 +86,22 @@ async function init(){try{const runs=await get('/api/runs');runs.sort((a,b)=>a.s
 function renderComparisons(data){
   $('comparisons').hidden=data.profile!=='study';
   if($('comparisons').hidden)return;
+  pairedTable(data,'inner','paired');
+  pairedTable(data,'confirmation','second-draw');
+  renderSmoothing(data);
+}
+function pairedTable(data,phase,target){
   const metrics=['dice','precision','recall'];
   const table=el('table'),head=el('tr');
   for(const title of ['Sealed','Comparison','Dice','Precision','Recall'])head.append(el('th',title));
   table.append(head);
   for(const group of Object.keys(groups)){
     const folds=Object.keys(groups).filter(f=>f!==group);
-    const jobs=data.jobs.filter(j=>j.search===group&&j.phase==='inner'&&j.state==='committed');
+    const jobs=data.jobs.filter(j=>j.search===group&&j.phase===phase&&j.state==='committed');
     const lookup=(m,f)=>jobs.find(j=>j.method===m&&j.fold===f)?.receipt?.fields;
-    for(const [a,b] of [['W','L'],['W+E','W'],['W+E','E']]){
+    const pairs=phase==='inner'?[['W','L'],['W+E','W'],['W+E','E']]:
+      [...new Set(jobs.map(j=>j.method))].filter(m=>m!=='W').map(m=>[m,'W']);
+    for(const [a,b] of pairs){
       if(!folds.every(f=>groups[f].every(k=>lookup(a,f)?.[k]&&lookup(b,f)?.[k])))continue;
       const row=el('tr'); row.append(el('th',group),el('td',a+' vs '+b));
       for(const metric of metrics){
@@ -107,7 +114,9 @@ function renderComparisons(data){
       table.append(row)
     }
   }
-  $('paired').replaceChildren(table.rows.length>1?table:el('p','Waiting for four matched regions.'));
+  $(target).replaceChildren(table.rows.length>1?table:el('p','Waiting for four matched regions.'));
+}
+function renderSmoothing(data){
   const results=$('smoothing');results.replaceChildren();
   for(const c of data.comparisons||[]){
     const article=el('article',undefined,'panel');
