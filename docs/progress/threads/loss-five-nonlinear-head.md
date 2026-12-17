@@ -2,7 +2,7 @@
 
 [Research map](../research-map.md) · Classifier and optimization · [Open in the dashboard](http://127.0.0.1:8765/research?area=classifier&thread=loss-five-nonlinear-head)
 
-**Registered** · 4 agent tests passed. Independent checks covered 12 value and gradient comparisons using 10,309 real training logits and their subsets.
+**Blocked** · Raw parent logits did not reproduce on T11.
 
 ## What would distinguish the explanations?
 
@@ -14,7 +14,7 @@ Pair unit-weight tanh with zero-weight tanh using identical clean inputs, folds,
 
 ## Next decision
 
-Fit both arms in all five regions and seal predictions.
+Compare the corrected checkpoint layout in loss-five-nonlinear-head-layout.
 
 [Screened literature and proposals](../literature/classifier/README.md) · [Screening decisions](../literature/classifier/screening.json)
 
@@ -44,7 +44,20 @@ An implementation agent submitted a candidate and tests.
 
 Direct centerline supervision should shorten mean omissions and improve faint reach and route preference.
 
+### Reward coverage of each complete training centerline · control mismatch
+
+2026-12-17 · 07:14 UTC · Blocked · [Full entry](../cycles/journal.md#model-investigations-layout-failure-five-nonlinear-head)
+
+Raw parent logits did not reproduce on T11.
+
+### Reward coverage of each complete training centerline · reproduce parent layout
+
+2026-12-17 · 07:19 UTC · Controlled inference · [Full entry](../cycles/journal.md#model-investigations-layout-five-nonlinear-head)
+
+Decode all ten committed heads with their original parameter layout.
+
 ## Related questions
 
 - [Five regions · Does nonlinear feature mixing help?](five-nonlinear-head.md)
 - [Match training recall · overlap-tanh](match-five-nonlinear-head.md)
+- [Reward coverage of each complete training centerline](loss-five-nonlinear-head-layout.md)

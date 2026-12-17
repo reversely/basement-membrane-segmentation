@@ -1,0 +1,42 @@
+{
+  "operator": "fixed-loss",
+  "proposal": "loss-five-nonlinear-head-layout",
+  "cycle": "model-investigations",
+  "area": "classifier",
+  "source_trial": "five-nonlinear-head",
+  "diagnostic": "match-five-nonlinear-head",
+  "study": "overlap01",
+  "search": "all",
+  "seed_offset": 0,
+  "parent": "W+E",
+  "factor": "head",
+  "policy": "a827177d8e0076003e132c68a45ef82d825d91173b98ec2fbffd284953c88c37",
+  "assignment": "6b2df8bf27d79f0b3bf7a40998860e3e037ded1cd8a7bdd927232ebffa40d8ea",
+  "validation": "b5ccaac17bcea4a25a6f9268c71627b72a55ecb914dfaf278239e17bc10a3f8c",
+  "revision": "e92bd0b376a2f0d775ed00f9efc4daab63c7d31e880dd3203c45dea1605cf0a2",
+  "objective": "skeleton-recall",
+  "recipe": {
+    "parent": "head",
+    "activation": "tanh",
+    "objective": "Mean of one minus mean sigmoid probability over each nonempty training drawing skeleton",
+    "weight": 1,
+    "control_weight": 0
+  },
+  "arms": [
+    "unchanged",
+    "penalty"
+  ],
+  "primary": "penalty",
+  "control": "unchanged",
+  "limits": {
+    "max_cpu_hours": 30,
+    "max_seconds": 21600,
+    "max_gb": 28,
+    "max_attempts": 2,
+    "build_seconds": 180,
+    "fit_seconds": 1800,
+    "max_fits": 0
+  },
+  "decode_from": "loss-five-nonlinear-head",
+  "transport": "fb7083a60658d6c74c57f9156dfa09186b7197ffc37ddc1efd2246f9b140c164"
+}

@@ -102,6 +102,45 @@ def attach(root,program,topics,by_area,append):
                [v['prediction'],v['control'],v['reject_if'],
                 'The zero-weight fit must reproduce the parent before the supplied objective can be compared.'],
                root.name+'-fit-'+parent,job)
+        recovery = folder/'transport.json'
+        if recovery.exists():
+            from . import loss_transport
+            new = history['transport'] = read(recovery)
+            old = name
+            name = slug(new['name'])
+            target = PUBLIC/name
+            proof = read(target/'transport.json')
+            next_reg = read(target/'registration.json')
+            d = loss_transport.design(design,proof)
+            if (new['prior']!=hist or new['proof']!=digest(proof) or proof['registration']!=digest(reg)
+                    or next_reg['imported']!=digest(reg) or next_reg['design']!=d or d['proposal']!=name
+                    or next_reg['protocol']!=source(target/'protocol.md') or next_reg['design']!=read(target/'design.json')
+                    or new['registration']!=digest(next_reg) or name in topics or (PUBLIC/old/'results.json').exists()):
+                raise ValueError('Unbound model transport')
+            reg = next_reg
+            row.update(status='Blocked',decision='Raw parent logits did not reproduce on '+proof['field']+'.',
+                       next='Compare the corrected checkpoint layout in '+name+'.')
+            row['related'].append(name)
+            tags = [name,old,diagnostic,parent]
+            counts = [f"{g} · {x['differing']} differing logits. Maximum absolute change {x['max_absolute']:.6g}."
+                      for g,x in proof['failed'][0].items()]
+            append(proof['stopped'],'Blocked',title+' · control mismatch',tags,[old],
+                   [row['decision'],*counts,'Evaluation never opened. The isolated worker returned the same '
+                    'learned parameters in C order. The original first matrix was transposed.'],
+                   root.name+'-layout-failure-'+parent,target/'transport.json')
+            row = dict(id=name,area=q['area'],title=title,method=family,prior=old,related=[old,parent,diagnostic],
+                       prediction=v['prediction'],control=v['control'],status='Registered',effects=[],proposals=[],
+                       trial=name,registration=dict(design=d,identity=digest(reg)),
+                       decision='Decode all ten committed heads with their original parameter layout.',
+                       next='Verify both grids before the common five-region evaluation.')
+            topics[name] = row
+            by_area[q['area']]['threads'].append(row)
+            for t in (parent,diagnostic):
+                topics[t]['related'].append(name)
+            append(new['created'],'Controlled inference',title+' · reproduce parent layout',tags,[name],
+                   [row['decision'],'Both arms retain their own learned weights. Require byte-identical '
+                    'control checkpoints, exact thresholds and raw logits. Repeat all calibration and prediction.',
+                    v['control'],v['reject_if']],root.name+'-layout-'+parent,recovery)
         result = checked_result(name,digest(reg))
         if not result:
             continue

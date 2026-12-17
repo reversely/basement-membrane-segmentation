@@ -136,7 +136,20 @@ An implementation agent submitted a candidate and tests.
 
 Direct centerline supervision should shorten mean omissions and improve faint reach and route preference.
 
+### Reward coverage of each complete training centerline · control mismatch
+
+2026-12-17 · 07:14 UTC · Blocked · [Full entry](../cycles/journal.md#model-investigations-layout-failure-five-nonlinear-head)
+
+Raw parent logits did not reproduce on T11.
+
+### Reward coverage of each complete training centerline · reproduce parent layout
+
+2026-12-17 · 07:19 UTC · Controlled inference · [Full entry](../cycles/journal.md#model-investigations-layout-five-nonlinear-head)
+
+Decode all ten committed heads with their original parameter layout.
+
 ## Related questions
 
 - [Five regions · Does nonlinear feature mixing help?](five-nonlinear-head.md)
 - [Reward coverage of each complete training centerline](loss-five-nonlinear-head.md)
+- [Reward coverage of each complete training centerline](loss-five-nonlinear-head-layout.md)

@@ -47,10 +47,60 @@ def register(lane,parent,entry):
     return result
 
 
+def rebind(lane,parent,job):
+    """A failed transport is a separate inference registration with zero new fits."""
+    from . import loss_transport
+    from .cycle_runner import freeze_text
+    old = slug(job['name'])
+    reg = read(PUBLIC/old/'registration.json')
+    if digest(reg)!=job['registration'] or reg['design']['source_trial']!=parent:
+        raise ValueError('Wrong transport parent')
+    proof,_ = loss_transport.inspect(old,reg)
+    d = loss_transport.design(reg['design'],proof)
+    name = d['proposal']
+    folder = PUBLIC/name
+    pin(folder/'design.json',d)
+    pin(folder/'transport.json',proof)
+    counts = ', '.join(f"{g} {x['differing']} logits (largest change {x['max_absolute']:.6g})"
+                       for g,x in proof['failed'][0].items())
+    lines = ['# Reproduce checkpoint layout after numeric transport','',
+             f"[Original scientific protocol](../{old}/protocol.md) · [Failure and fit receipts](transport.json)",'',
+             f"Prediction stopped on {proof['field']} before evaluation. First failed comparison by grid · {counts}.",
+             'All trained parameter values in the zero-weight heads matched. The isolated process transmits '
+             'only C-contiguous arrays. The original first affine map uses a transposed weight matrix. '
+             'Different strides can change floating-point reduction order.','',
+             'Keep all fits and attempts under the original registration. Restore the exact parameter '
+             'layout from the trained architecture on both arms without changing any parameter bytes in '
+             'logical order. Verify the control checkpoint hash in every fold. Recompute all calibration '
+             'maps and predictions for both arms. Require exact parent thresholds and raw map hashes '
+             'before evaluation on both grids. Apply the original controls, endpoints and decision.','',
+             f"Original work consumed {proof['cpu_seconds']:.2f} CPU seconds over {proof['elapsed_seconds']:.2f} "
+             'elapsed job seconds. This registration charges all additional work separately and permits zero fits.','']
+    freeze_text(folder/'protocol.md','\n'.join(lines))
+    loss_transport.run(name,'register')
+    path = lane.public/'implementations'/parent/'transport.json'
+    binding = dict(name=name,registration=digest(read(folder/'registration.json')),prior=job,proof=digest(proof))
+    record = dict(binding,created=read(path)['created'] if path.exists() else stamp())
+    pin(path,record)
+    return record
+
+
 def pending(cycle):
     group = cycle.state.get('implementation',{})
     return {v['job']['name']:v['job']['registration'] for parent,v in group.get('entries',{}).items()
             if 'job' in v and 'report' not in v and parent not in group['errors']}
+
+
+def needs_decode(cycle,entry):
+    job = entry.get('job',{})
+    return (job.get('name') in cycle.state['errors'] and 'prior' not in job
+            and entry.get('operator')=='skeleton-recall')
+
+
+def waiting_decode(cycle):
+    group = cycle.state.get('implementation',{})
+    return [v['job']['name'] for parent,v in group.get('entries',{}).items()
+            if needs_decode(cycle,v) and 'report' not in v and parent not in group['errors']]
 
 
 def packet(assignment,registered,results):
@@ -111,6 +161,12 @@ def advance(cycle):
                 entry['job'] = register(lane,parent,entry)
                 lane.log('accepted job set registered',trial=entry['job']['name'],revision=entry['revision'])
             name = entry['job']['name']
+            if needs_decode(cycle,entry):
+                replacement = rebind(lane,parent,entry['job'])
+                entry['retired'] = dict(name=name,reason=cycle.state['errors'].pop(name))
+                entry['job'] = replacement
+                lane.log('registered model layout restoration',trial=name,successor=replacement['name'])
+                continue
             if (PUBLIC/name/'results.json').is_file():
                 report = adjudicate(lane,lane.public/'implementations'/parent,entry)
                 entry['report'] = digest(report)

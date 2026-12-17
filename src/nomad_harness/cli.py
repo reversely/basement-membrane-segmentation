@@ -259,6 +259,8 @@ def main():
             from .transfer_trial import run as controlled
         elif operator=='match-rate':
             from .match_trial import run as controlled
+        elif operator=='fixed-loss' and 'decode_from' in design:
+            from .loss_transport import run as controlled
         elif operator=='fixed-loss':
             from .loss_trial import run as controlled
         elif operator=='prompt-transfer':

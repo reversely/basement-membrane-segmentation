@@ -45,6 +45,16 @@ relative) from the middle-block parent. Only T28 improved against the
 parent. Mean omissions fell by 69.94 nm, but the decrease in Dice rejects
 the overall hypothesis.
 
+The [skeleton penalty](../progress/threads/loss-five-nonlinear-head.md)
+completed all ten fits. A raw control on T11 differed from the trained
+parent by one float32 step at one pixel. Evaluation stayed closed.
+The isolated protocol requires C-order tensors. The trained input
+matrix is transposed. Restoring the trained layout from each reference
+reproduced all five zero-weight checkpoints byte for byte. A separate
+[registered comparison](../progress/threads/loss-five-nonlinear-head-layout.md)
+reuses those ten fits and recalibrates both arms. The original attempts
+and computing cost remain in the [transport record](../progress/experiments/loss-five-nonlinear-head-layout/transport.json).
+
 **[CoFi and automatic prompts](../progress/maps/prompting.md)** now have
 four separate threads. The [upstream component tests](../progress/threads/cofi.md)
 removed 17.82%, 17.56% and 37.71% of the T05, T11 and T17 drawings. No

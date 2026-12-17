@@ -140,6 +140,18 @@ Direct centerline supervision should shorten mean omissions and improve faint re
 
 Protecting rejected foreground from negative sampling will shorten final longest missed lengths versus source filtering, especially where source negatives occupy missed intervals. Lower intermediate coverage can still produce better final masks.
 
+### Reward coverage of each complete training centerline · control mismatch
+
+2026-12-17 · 07:14 UTC · Blocked · [Full entry](../cycles/journal.md#model-investigations-layout-failure-five-nonlinear-head)
+
+Raw parent logits did not reproduce on T11.
+
+### Reward coverage of each complete training centerline · reproduce parent layout
+
+2026-12-17 · 07:19 UTC · Controlled inference · [Full entry](../cycles/journal.md#model-investigations-layout-five-nonlinear-head)
+
+Decode all ten committed heads with their original parameter layout.
+
 ## Related questions
 
 - [Does nonlinear feature mixing help?](nonlinear-head.md)
@@ -149,3 +161,4 @@ Protecting rejected foreground from negative sampling will shorten final longest
 - [What does CoFi remove before prompting?](cofi.md)
 - [Can protecting rejected foreground shorten missed stretches?](cofi-lung.md)
 - [Reward coverage of each complete training centerline](loss-five-nonlinear-head.md)
+- [Reward coverage of each complete training centerline](loss-five-nonlinear-head-layout.md)

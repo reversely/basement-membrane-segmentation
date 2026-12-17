@@ -200,6 +200,7 @@ def advance(cycle):
         pending += sorted(set(transfer_cycle.pending(cycle))-state['errors'].keys())
         pending += sorted(set(continuation_cycle.pending(cycle))-state['errors'].keys())
         pending += sorted(set(loss_cycle.pending(cycle))-state['errors'].keys())
+        pending += loss_cycle.waiting_decode(cycle)
         pending += sorted(set(prompt_cycle.pending(cycle))-state['errors'].keys())
         if not pending:
             blocked = {**state['errors'],**state.get('five',{}).get('errors',{}),

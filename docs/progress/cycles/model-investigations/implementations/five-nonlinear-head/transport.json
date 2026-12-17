@@ -1,0 +1,11 @@
+{
+  "name": "loss-five-nonlinear-head-layout",
+  "registration": "a1db3c458c67a30c9b7e23f2cc272793c2e7074a94bee9d18be3f11a918e8f6f",
+  "prior": {
+    "name": "loss-five-nonlinear-head",
+    "registration": "8753fb85865a653c3336a789657fb3b5b3a51ec79a192181adbdc8adc4705bdf",
+    "created": "2026-12-17T06:50:09.398651+00:00"
+  },
+  "proof": "fb7083a60658d6c74c57f9156dfa09186b7197ffc37ddc1efd2246f9b140c164",
+  "created": "2026-12-17T07:19:51.369828+00:00"
+}

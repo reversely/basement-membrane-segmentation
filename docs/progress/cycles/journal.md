@@ -1123,3 +1123,31 @@ Compare the weakest-quarter loss with a uniformly random quarter of annotated sk
 Match skeleton masks, selected pixel count, initialization, folds, features, batches, optimizer, convergence requirements, update budget, calibration and threshold protocol. Use existing drawings only.
 
 Reject the difficulty-selection explanation if weakest-quarter selection fails to improve equally weighted mean Dice over the random-quarter control while reducing mean omission length.
+
+<a id="model-investigations-layout-failure-five-nonlinear-head"></a>
+
+## 2026-12-17 · 07:14 UTC | Reward coverage of each complete training centerline · control mismatch
+
+Blocked · [loss-five-nonlinear-head-layout](../threads/loss-five-nonlinear-head-layout.md) · [loss-five-nonlinear-head](../threads/loss-five-nonlinear-head.md) · [match-five-nonlinear-head](../threads/match-five-nonlinear-head.md) · [five-nonlinear-head](../threads/five-nonlinear-head.md) · [Source](../experiments/loss-five-nonlinear-head-layout/transport.json)
+
+Raw parent logits did not reproduce on T11.
+
+original · 1 differing logits. Maximum absolute change 5.68434e-14.
+
+overlap · 0 differing logits. Maximum absolute change 0.
+
+Evaluation never opened. The isolated worker returned the same learned parameters in C order. The original first matrix was transposed.
+
+<a id="model-investigations-layout-five-nonlinear-head"></a>
+
+## 2026-12-17 · 07:19 UTC | Reward coverage of each complete training centerline · reproduce parent layout
+
+Controlled inference · [loss-five-nonlinear-head-layout](../threads/loss-five-nonlinear-head-layout.md) · [loss-five-nonlinear-head](../threads/loss-five-nonlinear-head.md) · [match-five-nonlinear-head](../threads/match-five-nonlinear-head.md) · [five-nonlinear-head](../threads/five-nonlinear-head.md) · [Source](../cycles/model-investigations/implementations/five-nonlinear-head/transport.json)
+
+Decode all ten committed heads with their original parameter layout.
+
+Both arms retain their own learned weights. Require byte-identical control checkpoints, exact thresholds and raw logits. Repeat all calibration and prediction.
+
+Pair unit-weight tanh with zero-weight tanh using identical clean inputs, folds, seeds, initialization, features, sampling, AdamW updates, grids, calibration and decision rules. Retain the fresh logistic refit with full-batch logistic loss and require L-BFGS convergence. Preserve both architectures.
+
+Reject if mean omission length fails to decrease against zero-weight tanh, faint reach or route preference worsens against that control, or mean validation Dice gain is not strictly positive against each of zero-weight tanh and the fresh logistic refit.

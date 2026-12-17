@@ -15,6 +15,38 @@ def identities(name):
     return sorted(PLANS.glob('*/implementations/*/'+name+'.json'))
 
 
+def test_real_scoped_checkpoints_reproduce_reference_layout_and_bytes():
+    import hashlib
+    import io
+    import numpy as np
+    from nomad_harness import head_models, loss_transport, matrix_trial
+    from nomad_harness.trial_control import PRIVATE
+    checked = 0
+    for path in identities('transport'):
+        recovery = read(path)
+        trial = recovery['prior']['name']
+        d = read(PUBLIC/trial/'design.json')
+        if d['factor']!='head' or not (PRIVATE/trial/'ledger.sqlite').is_file():
+            continue
+        old = matrix_trial.committed(d['source_trial'],{'fit'})
+        proof,fits = loss_transport.inspect(trial,read(PUBLIC/trial/'registration.json'))
+        assert len(proof['failed'])==d['limits']['max_attempts']
+        assert proof==read(PUBLIC/recovery['name']/'transport.json')
+        for (g,a),(directory,r) in fits.items():
+            target,ref = old['fit',g,r['variant']]
+            template = head_models.load(target/'state.npz')
+            wire = head_models.load(directory/'state.npz')
+            decoded = loss_transport.decode(wire,template)
+            assert all(x.tobytes()==wire[k].tobytes() and x.strides==template[k].strides
+                       for k,x in decoded.items())
+            data = io.BytesIO()
+            np.savez_compressed(data,**decoded)
+            assert (hashlib.sha256(data.getvalue()).hexdigest()==ref['fitted_state_hash'])==(a==d['control'])
+            checked += 1
+    if not checked:
+        pytest.skip('Requires the original isolated neural fits and blocked control')
+
+
 @pytest.mark.parametrize('path',identities('screening'),ids=lambda p:p.parent.name)
 def test_operator_eligibility_needs_a_retained_specific_proposal(path):
     folder = path.parent

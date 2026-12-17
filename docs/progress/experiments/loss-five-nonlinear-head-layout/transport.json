@@ -1,0 +1,220 @@
+{
+  "registration": "8753fb85865a653c3336a789657fb3b5b3a51ec79a192181adbdc8adc4705bdf",
+  "layouts": {
+    "T01": {
+      "penalty": {
+        "wire": "8a6ace30678a1629f2b5ceb01ffa38b2d74153c05e3f623bb5e6862eb292b2c2",
+        "receipt": "15c83369c6b1483c20157b016abb259fc4e6e2f859a99b86b61745d2ac03e4f8",
+        "template": "dd3520a919ea0e40b20e7a7514ac6f9ce7281837c1ed7c4fb081044ee10264db",
+        "changed": {
+          "first": {
+            "wire": [
+              64,
+              4
+            ],
+            "model": [
+              4,
+              1572
+            ]
+          }
+        }
+      },
+      "unchanged": {
+        "wire": "212c7b53f0085b1ce4ac449e860f846c52cf5a05ccac9c6ff01b1282aeb3f4fc",
+        "receipt": "1db6d11a1d6ac8953fb570e0bac608b43da9377e7bc220b6d16e79ea15fc5966",
+        "template": "dd3520a919ea0e40b20e7a7514ac6f9ce7281837c1ed7c4fb081044ee10264db",
+        "changed": {
+          "first": {
+            "wire": [
+              64,
+              4
+            ],
+            "model": [
+              4,
+              1572
+            ]
+          }
+        }
+      }
+    },
+    "T24": {
+      "penalty": {
+        "wire": "5557392ab636c7d754ad37649524df9c86c11fb4e6b5f35d0999abd92e07dfbf",
+        "receipt": "0597975b85e46f9e5a9d95aabeeced39224b574cf4efa01764c0fed9436ff101",
+        "template": "9aae728b45e045361684cd0d1920a0055a45958c3b9121ad58f8543679e07597",
+        "changed": {
+          "first": {
+            "wire": [
+              64,
+              4
+            ],
+            "model": [
+              4,
+              1572
+            ]
+          }
+        }
+      },
+      "unchanged": {
+        "wire": "c60a040f84b9564351484658300b01a841afcae593186a339e8328aaf28874a3",
+        "receipt": "493ea598ace4461fe417a1dcee78d29abf82f0b2a1db65750af59f311322d2df",
+        "template": "9aae728b45e045361684cd0d1920a0055a45958c3b9121ad58f8543679e07597",
+        "changed": {
+          "first": {
+            "wire": [
+              64,
+              4
+            ],
+            "model": [
+              4,
+              1572
+            ]
+          }
+        }
+      }
+    },
+    "T28": {
+      "penalty": {
+        "wire": "e63d332b72084e2516c36f242a6ba377dc749abd306bd01bdc2f5852a17ffbfc",
+        "receipt": "8bed4ee03c316c00b0d75a00b9b3b92775d80a13719928d4cc4670bd927702c3",
+        "template": "c0c6dc1bacafe859327e1b159b613339160490010aed32ec66aea692dddb6d0d",
+        "changed": {
+          "first": {
+            "wire": [
+              64,
+              4
+            ],
+            "model": [
+              4,
+              1572
+            ]
+          }
+        }
+      },
+      "unchanged": {
+        "wire": "caf25be94acbfc915c2974f1750e489e3e3baecb4aa038a611e7407195355f5b",
+        "receipt": "4acb8641b61c1fd1cdce1eae8a2f3f330bc1fe5853e31f55a032000cd5d34c31",
+        "template": "c0c6dc1bacafe859327e1b159b613339160490010aed32ec66aea692dddb6d0d",
+        "changed": {
+          "first": {
+            "wire": [
+              64,
+              4
+            ],
+            "model": [
+              4,
+              1572
+            ]
+          }
+        }
+      }
+    },
+    "T32": {
+      "penalty": {
+        "wire": "c074865bb99e4e8f67e0aae0f37d5b70271c8bb2aa9d9238b5866857a285abe0",
+        "receipt": "62519be491e33d3c7408487bbdc8e23b00d9ced31c4f4b782f787508acb505fd",
+        "template": "c76891f2a716ba5009ab056963a49e92d09043fff325b1e5429922e5f8930335",
+        "changed": {
+          "first": {
+            "wire": [
+              64,
+              4
+            ],
+            "model": [
+              4,
+              1572
+            ]
+          }
+        }
+      },
+      "unchanged": {
+        "wire": "87e7619b714716a8d22760d1aa639a5ba0231f11d17c6485c3c12030da72215a",
+        "receipt": "9235ad6906d2e3e5c935c15d30d199d6d36fafaa11c4fab7172454872f03df6a",
+        "template": "c76891f2a716ba5009ab056963a49e92d09043fff325b1e5429922e5f8930335",
+        "changed": {
+          "first": {
+            "wire": [
+              64,
+              4
+            ],
+            "model": [
+              4,
+              1572
+            ]
+          }
+        }
+      }
+    },
+    "T40": {
+      "penalty": {
+        "wire": "5e04dfb32024f066803dfdd77ce4885ee708973c7a2cced370755b52babe0f83",
+        "receipt": "3dc057fbcf866a8eda54fea5821fa8fedd6b6675075570bef76ccb3b9ef68df7",
+        "template": "8b96df391cf6c934107a625bfa169a91345c7599f6dfcc481eb2462b274ef2e1",
+        "changed": {
+          "first": {
+            "wire": [
+              64,
+              4
+            ],
+            "model": [
+              4,
+              1572
+            ]
+          }
+        }
+      },
+      "unchanged": {
+        "wire": "d0a6c14697de8022c0f00fd50372d2be84afae75a655dfab52c48657bd309c57",
+        "receipt": "c0d3d0a9e008f0bc345fc2434771fa142ea976890031580e37da2d83be09d293",
+        "template": "8b96df391cf6c934107a625bfa169a91345c7599f6dfcc481eb2462b274ef2e1",
+        "changed": {
+          "first": {
+            "wire": [
+              64,
+              4
+            ],
+            "model": [
+              4,
+              1572
+            ]
+          }
+        }
+      }
+    }
+  },
+  "field": "T11",
+  "fold": "T01",
+  "failed": [
+    {
+      "original": {
+        "differing": 1,
+        "max_absolute": 5.684341886080802e-14,
+        "reference": "b5eb2c1a09b5e21b5c4e75c9b7a0618c79d71694c1835ed973cc809f32f0ad81",
+        "attempt": "b7147c3a247024c66cf28d5a7d22fa8e4723d1bb86537646572e2860ed2caf8f"
+      },
+      "overlap": {
+        "differing": 0,
+        "max_absolute": 0.0,
+        "reference": "485082fa08937db490d7b5b8bb4fec59a5bd80d08d719563e306c0ac6f9d93c1",
+        "attempt": "485082fa08937db490d7b5b8bb4fec59a5bd80d08d719563e306c0ac6f9d93c1"
+      }
+    },
+    {
+      "original": {
+        "differing": 1,
+        "max_absolute": 5.684341886080802e-14,
+        "reference": "b5eb2c1a09b5e21b5c4e75c9b7a0618c79d71694c1835ed973cc809f32f0ad81",
+        "attempt": "b7147c3a247024c66cf28d5a7d22fa8e4723d1bb86537646572e2860ed2caf8f"
+      },
+      "overlap": {
+        "differing": 0,
+        "max_absolute": 0.0,
+        "reference": "485082fa08937db490d7b5b8bb4fec59a5bd80d08d719563e306c0ac6f9d93c1",
+        "attempt": "485082fa08937db490d7b5b8bb4fec59a5bd80d08d719563e306c0ac6f9d93c1"
+      }
+    }
+  ],
+  "stopped": "2026-12-17T07:14:29.726756+00:00",
+  "cpu_seconds": 1514.125,
+  "elapsed_seconds": 1423.3225307998946
+}

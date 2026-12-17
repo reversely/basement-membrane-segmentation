@@ -41,8 +41,9 @@ matrix separate from the sealed adaptive decisions.
 
 The [built-in API path](../RESEARCH_API.md) completed local and global
 brightness training, independent measurement and frozen contrast replay.
-Integrate that path into prospective scheduling. The two external fixed
-objective submissions now need complete five-region evaluations.
+Integrate that path into prospective scheduling. The weakest-quarter objective was rejected.
+Check the [skeleton comparison](../progress/threads/loss-five-nonlinear-head-layout.md)
+for the remaining five-region evaluation.
 Keep those results separate from prospective adaptive decisions.
 Diagnose the shell and file-edit
 failure in `agentcheck04` before another macOS attempt. Keep coding backend
