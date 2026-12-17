@@ -22,7 +22,7 @@ Each question follows a measured problem and a screened area review. The decisio
 | [Does weighting gray levels by local gradient reduce sensitivity to tissue coverage?](#gradient-histogram) | Requires evidence | Ordinary histograms give large homogeneous interiors a large vote. A better distribution match can therefore suppress useful intensity differences. Gradient information helped under density changes in other microscopy, but strong edges can also belong to other structures. |
 | [Give represented centreline locations equal training weight](#course-weighting) | Measured | Course changed Dice by +0.425 pp against the parent (+1.08% relative) and +0.635 pp against permuted. Mean longest missed length changed by -15.4 nm against the parent and -23.1 nm against permutation. |
 | [Measure how normal direction affects apparent edge spacing](#profile-direction) | Future protocol | The current profiles measure agreement with drawn sites. They provide no independent anatomical thickness reference. |
-| [Training proposal · overlap-course](#method-five-course-weighting) | Future protocol | Add one differentiable route-ranking loss to the existing aligned model. Sample endpoint pairs along training drawing skeletons. Within a bounded corridor compare the drawn path with the highest-scoring length-matched alternative crossing confirmed background. Penalize failure of the drawn path's soft-minimum foreground logit to exceed the alternative's by a fixed margin using softplus. Skip ambiguous crossings. This adapts connectivity and repulsion principles without changing inference. |
+| [Training proposal · overlap-course](#method-five-course-weighting) | Trigger absent | Defer · None. Defer the screened hard-alternative route-ranking loss. Persistent route failures justify the concern, but the completed comparison supplies no evidence that hard alternative selection addresses their cause or preserves faint reach. The screened connectivity precedents remain indirect. |
 
 <a id="representation"></a>
 
@@ -408,7 +408,7 @@ Aligned morphology gained mean Dice against archive, refit and permutations, but
 
 [Match training precision · overlap-course](../threads/match-five-course-weighting.md) · [Five regions · Recover long missed stretches](../threads/five-course-weighting.md)
 
-**Future protocol** · Add one differentiable route-ranking loss to the existing aligned model. Sample endpoint pairs along training drawing skeletons. Within a bounded corridor compare the drawn path with the highest-scoring length-matched alternative crossing confirmed background. Penalize failure of the drawn path's soft-minimum foreground logit to exceed the alternative's by a fixed margin using softplus. Skip ambiguous crossings. This adapts connectivity and repulsion principles without changing inference. A new protocol and data-availability check are required.
+**Trigger absent** · Defer · None. Defer the screened hard-alternative route-ranking loss. Persistent route failures justify the concern, but the completed comparison supplies no evidence that hard alternative selection addresses their cause or preserves faint reach. The screened connectivity precedents remain indirect.
 
 **Prediction** · Hard alternatives should improve equal-area P in the three recurrent regions, preserve faint reach and shorten omissions without sacrificing mean Dice.
 

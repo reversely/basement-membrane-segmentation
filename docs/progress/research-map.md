@@ -124,7 +124,7 @@ When does a better mask preserve the same course and the image evidence a reader
 | [Repeat-view stability](threads/repeats.md) | Inconclusive | Reach varied by pair. The original drawings do not independently mark the repeat images or supply true anatomical thickness. |
 | [Second draw · Recover long missed stretches](threads/course-weighting-repeat.md) | Supported | Course changed Dice by +0.161 pp against the parent (+0.41% relative) and +0.224 pp against permuted. Mean longest missed length changed by -23.0 nm against the parent and -6.9 nm against permutation. |
 | [Five regions · Recover long missed stretches](threads/five-course-weighting.md) | Supported | 44.20% Dice across all five studied regions. +0.618 pp against archived overlap (+1.42% relative). Precision +0.370 pp, recall +0.617 pp. Dice increased in 4 of five regions. |
-| [Match training precision · overlap-course](threads/match-five-course-weighting.md) | Registered | Aligned morphology gained mean Dice against archive, refit and permutations, but equal-area route preference declined in T01, T32 and T40 against both archive and refit. Retained evidence supports examining this discrepancy. No supplied abstract establishes precision matching as a calibration test. |
+| [Match training precision · overlap-course](threads/match-five-course-weighting.md) | Supported | Validation Dice 44.13%, +0.820 pp against the matched control (+1.89% relative). Held-out precision changed by +0.459 pp. This is a threshold diagnostic. |
 
 [Area review](literature/morphology/README.md) · 14 searches · 130 distinct IDs · 38 retained abstracts · [2 open proposals](literature/agenda.md#morphology)
 

@@ -36,7 +36,19 @@ def write(path, value):
     pending = path.with_suffix('.pending')
     pending.write_text(json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + '\n',
                        encoding='utf-8', newline='\n')
-    pending.replace(path)
+    # Windows readers can hold a handle without FILE_SHARE_DELETE while reading.
+    # Publish the same complete bytes atomically when that handle closes.
+    deadline = time.monotonic()+5
+    delay = 0.01
+    while True:
+        try:
+            pending.replace(path)
+            return
+        except PermissionError as error:
+            if getattr(error,'winerror',None) not in (5,32,33) or time.monotonic()>=deadline:
+                raise
+            time.sleep(delay)
+            delay = min(0.2,delay*2)
 
 
 class Valency:

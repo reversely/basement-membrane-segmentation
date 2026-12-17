@@ -1,15 +1,39 @@
 """Replay released investigator decisions and score receipts without starting another agent."""
 from copy import deepcopy
+from concurrent.futures import ThreadPoolExecutor
+import os
+import time
 
 import pytest
 
 from nomad_harness import score_review
 from nomad_harness.cycle import PLANS, digest, read
 from nomad_harness.trial_control import PUBLIC
+from nomad_harness.valency import write
 
 
 def decisions():
     return sorted(PLANS.glob('*/decisions/*.json'))
+
+
+@pytest.mark.skipif(os.name!='nt',reason='Windows file sharing semantics')
+def test_publish_preserves_a_complete_receipt_while_a_reader_holds_it(tmp_path):
+    first,last = decisions()[0],decisions()[-1]
+    prior,current = read(first),read(last)
+    output = tmp_path/'decision.json'
+    write(output,prior)
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        with output.open('rb') as held:
+            published = pool.submit(write,output,current)
+            deadline = time.monotonic()+2
+            while not output.with_suffix('.pending').exists() and time.monotonic()<deadline:
+                time.sleep(0.01)
+            time.sleep(0.06)
+            assert not published.done()
+            assert held.read()==output.read_bytes() and read(output)==prior
+        published.result(timeout=6)
+    assert read(output)==current
+    assert not output.with_suffix('.pending').exists()
 
 
 @pytest.mark.parametrize('path',decisions(),ids=lambda p:p.stem)

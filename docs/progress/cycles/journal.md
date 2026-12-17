@@ -749,3 +749,31 @@ Compare both heads under original thresholds, the proposed global recall-targete
 Boundary-localized calibration will recover missed membrane pixels more selectively than global calibration, improving tanh region 4 Dice and narrowing its recall deficit while retaining a positive equal-region Dice advantage over equally calibrated identity.
 
 Reject spatial calibration if tanh fails to improve equal-region and region 4 Dice over globally calibrated tanh, fails to narrow the original recall deficit, ties or loses against spatially calibrated identity, or fails to outperform the shuffled-mask control on equal-region Dice. Report precision, route preference, profile error and Q10 alongside recall. Treat deterioration in structural metrics as an unresolved cost.
+
+<a id="matched-result-five-course-weighting"></a>
+
+## 2026-12-17 · 06:28 UTC | Result · Match training precision · overlap-course
+
+Measured result · [five-course-weighting](../threads/five-course-weighting.md) · [match-five-course-weighting](../threads/match-five-course-weighting.md) · [Source](../experiments/match-five-course-weighting/results.json)
+
+Validation Dice 44.13%, +0.820 pp against the matched control (+1.89% relative). Held-out precision changed by +0.459 pp. This is a threshold diagnostic.
+
+Regional Dice against the matched control · T01 +0.390 pp, T24 +1.432 pp, T28 +1.015 pp, T32 +0.998 pp, T40 +0.266 pp
+
+<a id="matched-report-five-course-weighting"></a>
+
+## 2026-12-17 · 06:28 UTC | Interpret · Match training precision · overlap-course
+
+Investigator · [five-course-weighting](../threads/five-course-weighting.md) · [match-five-course-weighting](../threads/match-five-course-weighting.md) · [Source](../cycles/model-investigations/continuations/five-course-weighting/report.json)
+
+Training precision was matched to the fresh logistic refit separately in each fold. Targets were T01 0.607960, T24 0.536167, T28 0.529009, T32 0.594273 and T40 0.524254. Ref it residuals were zero, and absolute residuals for aligned and permuted arms were below 0.000000316. Validation precision nevertheless increased by 0.004594 against permutations and 0.004106 against refit, with recall gains of 0.009494 and 0.004340. Mean Dice gained 0.008203 and 0.005214 respectively, satisfying the fixed overlap support criterion against both controls. Dice also gained 0.005401 against archive but declined 0.000779 against the original aligned operating point. This sensitivity analysis cannot select a new benchmark winner.
+
+In T32 against refit, Dice rose 0.007311 and precision rose 0.007491 while recall fell 0.012337 and omissions worsened by 1.377 nm. In T40, Dice fell 0.000385 against refit despite omissions shortening by 18.549 nm.
+
+The overlap advantage survives training precision matching. Validation precision drift greatly exceeds training residuals, leaving operating-point attribution unresolved. A single target cannot establish improved ranking or isolate calibration. The original uniform route-recovery mechanism remains contradicted. Equal-area P declined 0.006562 against permutations and 0.016825 against both refit and archive. F declined against all three. Threshold changes left all equal-area diagnostics unchanged against the original aligned arm, preserving the previous regional route failures. These five reused regions provide no independent confirmation.
+
+None. Defer the screened hard-alternative route-ranking loss. Persistent route failures justify the concern, but the completed comparison supplies no evidence that hard alternative selection addresses their cause or preserves faint reach. The screened connectivity precedents remain indirect.
+
+The proposed uniform-alternative active control remains appropriate for isolating hard selection. Neither loss variant was evaluated here.
+
+The registered overlap rejection condition was not met. Uniform route recovery fails independently. The proposed loss's rejection criteria remain unevaluated.

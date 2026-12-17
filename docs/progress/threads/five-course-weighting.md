@@ -44,9 +44,9 @@ Does correctly aligned morphology information improve Dice at matched precision 
 
 [Screened literature and proposals](../literature/morphology/README.md) · [Screening decisions](../literature/morphology/screening.json)
 
-**Future protocol** · [Training proposal · overlap-course](../literature/agenda.md#method-five-course-weighting)
+**Trigger absent** · [Training proposal · overlap-course](../literature/agenda.md#method-five-course-weighting)
 
-Add one differentiable route-ranking loss to the existing aligned model. Sample endpoint pairs along training drawing skeletons. Within a bounded corridor compare the drawn path with the highest-scoring length-matched alternative crossing confirmed background. Penalize failure of the drawn path's soft-minimum foreground logit to exceed the alternative's by a fixed margin using softplus. Skip ambiguous crossings. This adapts connectivity and repulsion principles without changing inference. A new protocol and data-availability check are required.
+Defer · None. Defer the screened hard-alternative route-ranking loss. Persistent route failures justify the concern, but the completed comparison supplies no evidence that hard alternative selection addresses their cause or preserves faint reach. The screened connectivity precedents remain indirect.
 
 ## Worklog
 
@@ -79,6 +79,18 @@ overlap-archive/P · T01 -2.210 pp, T32 -3.571 pp, T40 -2.632 pp
 2026-12-17 · 06:06 UTC · Valency review · [Full entry](../cycles/journal.md#screen-five-course-weighting)
 
 Aligned morphology gained mean Dice against archive, refit and permutations, but equal-area route preference declined in T01, T32 and T40 against both archive and refit. Retained evidence supports examining this discrepancy. No supplied abstract establishes precision matching as a calibration test.
+
+### Result · Match training precision · overlap-course
+
+2026-12-17 · 06:28 UTC · Measured result · [Full entry](../cycles/journal.md#matched-result-five-course-weighting)
+
+Validation Dice 44.13%, +0.820 pp against the matched control (+1.89% relative). Held-out precision changed by +0.459 pp. This is a threshold diagnostic.
+
+### Interpret · Match training precision · overlap-course
+
+2026-12-17 · 06:28 UTC · Investigator · [Full entry](../cycles/journal.md#matched-report-five-course-weighting)
+
+Training precision was matched to the fresh logistic refit separately in each fold. Targets were T01 0.607960, T24 0.536167, T28 0.529009, T32 0.594273 and T40 0.524254. Ref it residuals were zero, and absolute residuals for aligned and permuted arms were below 0.000000316. Validation precision nevertheless increased by 0.004594 against permutations and 0.004106 against refit, with recall gains of 0.009494 and 0.004340. Mean Dice gained 0.008203 and 0.005214 respectively, satisfying the fixed overlap support criterion against both controls. Dice also gained 0.005401 against archive but declined 0.000779 against the original aligned operating point. This sensitivity analysis cannot select a new benchmark winner.
 
 ## Related questions
 

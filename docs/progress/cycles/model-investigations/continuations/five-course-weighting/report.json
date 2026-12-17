@@ -1,0 +1,25 @@
+{
+  "registration": "ecb71f30ef7b1a7d9881361f92bd11a23191482a50f3b7bbe93750f9b2e95dc9",
+  "outcome": "a0179256007b7220d13bdd514287690d11b4ce9a3192932ee1b39fa55941fb74",
+  "packet": "c6bb1687ea7b8664ed1d4032a5444f393b387e0bdc5fda5707e736eaf77647b9",
+  "prior": "72eef6d423efec20f6048a8dbe384910db5d870f43d8ce09ce5f1e45c4c6563a",
+  "review": {
+    "finding": "Training precision was matched to the fresh logistic refit separately in each fold. Targets were T01 0.607960, T24 0.536167, T28 0.529009, T32 0.594273 and T40 0.524254. Ref it residuals were zero, and absolute residuals for aligned and permuted arms were below 0.000000316. Validation precision nevertheless increased by 0.004594 against permutations and 0.004106 against refit, with recall gains of 0.009494 and 0.004340. Mean Dice gained 0.008203 and 0.005214 respectively, satisfying the fixed overlap support criterion against both controls. Dice also gained 0.005401 against archive but declined 0.000779 against the original aligned operating point. This sensitivity analysis cannot select a new benchmark winner.",
+    "counterexample": "In T32 against refit, Dice rose 0.007311 and precision rose 0.007491 while recall fell 0.012337 and omissions worsened by 1.377 nm. In T40, Dice fell 0.000385 against refit despite omissions shortening by 18.549 nm.",
+    "interpretation": "The overlap advantage survives training precision matching. Validation precision drift greatly exceeds training residuals, leaving operating-point attribution unresolved. A single target cannot establish improved ranking or isolate calibration. The original uniform route-recovery mechanism remains contradicted. Equal-area P declined 0.006562 against permutations and 0.016825 against both refit and archive. F declined against all three. Threshold changes left all equal-area diagnostics unchanged against the original aligned arm, preserving the previous regional route failures. These five reused regions provide no independent confirmation.",
+    "method": "defer",
+    "next_experiment": "None. Defer the screened hard-alternative route-ranking loss. Persistent route failures justify the concern, but the completed comparison supplies no evidence that hard alternative selection addresses their cause or preserves faint reach. The screened connectivity precedents remain indirect.",
+    "control": "The proposed uniform-alternative active control remains appropriate for isolating hard selection. Neither loss variant was evaluated here.",
+    "reject_if": "The registered overlap rejection condition was not met. Uniform route recovery fails independently. The proposed loss's rejection criteria remain unevaluated."
+  },
+  "response_digest": "10a51fddf08446191e4ef5600ab62d9ec20076657769bec7d9247246170031c4",
+  "turn": "7b40a80132e988aabf52aa7fe87bef4719e5f5f019681774d383818359502b84",
+  "usage": {
+    "input_tokens": 12972,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 480,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T06:28:27.325755+00:00"
+}
