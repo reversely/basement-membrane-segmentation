@@ -48,10 +48,12 @@ The [built-in API path](../RESEARCH_API.md) completed local and global
 brightness training, independent measurement and frozen contrast replay.
 Integrate that path into prospective scheduling. The weakest-quarter objective was rejected.
 The [skeleton comparison](../progress/threads/loss-five-nonlinear-head-layout.md)
-passed its five-region test. The investigator asks whether centerline
-supervision beats an equal number of training foreground positions per
-drawing. Preserve the frozen penalty, penalty normalization and matched
-zero-weight control.
+passed its five-region test. The [control review](../progress/cycles/model-investigations/specificity.md)
+reconstructs the prior scores and adjudication. The classifier investigator
+decides whether the matched training foreground comparison can answer the
+original question. Track its screening, literature, fit reservation and
+interpretation under `specificity`. Compare centerline minus foreground
+omission in nm separately from foreground minus centerline Dice.
 Keep those results separate from prospective adaptive decisions.
 Diagnose the shell and file-edit
 failure in `agentcheck04` before another macOS attempt. Keep coding backend

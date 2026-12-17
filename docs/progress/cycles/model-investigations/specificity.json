@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "scope": "fixed-exploratory",
+  "admit": "positive-all-controls-and-supported-objective",
+  "source": "skeleton-recall",
+  "intervention": "uniform-painted",
+  "arms": [
+    "foreground"
+  ],
+  "primary": "foreground",
+  "control": "centerline",
+  "reference": "archive",
+  "required": [
+    "archive",
+    "linear",
+    "unchanged",
+    "centerline"
+  ],
+  "grids": [
+    "original",
+    "overlap"
+  ],
+  "sample": {
+    "population": "training-painted",
+    "replacement": false,
+    "count": "one-per-thinned-site",
+    "order": "row-major",
+    "generator": "PCG64",
+    "seed": "field-plus-training-offset"
+  },
+  "max_fits": 5,
+  "limits": {
+    "max_cpu_hours": 14,
+    "max_seconds": 14400,
+    "max_gb": 12,
+    "max_attempts": 2,
+    "fit_seconds": 1800
+  },
+  "review": {
+    "turns": 6,
+    "attempts_per_review": 2,
+    "max_output_tokens": 2700,
+    "max_input_tokens": 19300,
+    "max_response_chars": 11000,
+    "turn_seconds": 180,
+    "output_tokens": 16000,
+    "input_tokens": 115800,
+    "max_seconds": 43200,
+    "searches": 2,
+    "hits_per_search": 6
+  }
+}

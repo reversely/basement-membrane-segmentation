@@ -24,11 +24,22 @@ interventions on the common benchmark. Both register before fitting. The
 queue stops when every transition finishes, time runs out or no authorized
 work remains. Review `errors`, `five.errors`, `matrix.errors`, `transfer.errors`,
 `continuations.errors`, `references.errors`, `implementation.errors`,
-`prompting.errors`, `refinements.errors`, `spatial.errors` and
+`prompting.errors`, `refinements.errors`, `spatial.errors`, `specificity.errors` and
 `publication_error` for a blocked branch. The Overview pane follows
 `best_fixed` in the [research feed](http://127.0.0.1:8765/api/research).
 Compare with the [published table](../progress/five-region.md) after
 the next publication event.
+
+The [site comparison](../progress/cycles/model-investigations/specificity.md)
+uses the same controller and investigator slot. Its allowance is two Valency
+queries, six turns including retries and five fits. The `sample` stage records
+one support set per training field and fold. All copies of a drawing must
+agree across eligible folds. The previous fit receipts verify the skeleton
+counts, original training rows and feature digests. The new trial records
+both the isolated worker output and decoded head before training-only
+calibration. Predictions on both grids must finish before any evaluation.
+The public report checks mean omission with equal region weights and shows
+the sensitivity to removing each region.
 
 The Trials pane shows the separate research allowance for follow-up
 questions. Its leases use the same single investigator slot. Inspect

@@ -164,11 +164,13 @@ def score_rounds(area):
     followups.extend((DOCS/'cycles').glob('*/references/*/review.json'))
     followups.extend((DOCS/'cycles').glob('*/references/*/followup/review.json'))
     followups.extend((DOCS/'cycles').glob('*/refinements/*/followup/review.json'))
+    followups.extend((DOCS/'cycles').glob('*/specificity/*/review.json'))
     for review in sorted(followups):
         record = read(review)
         folder = review.parent
         branch = folder.parent.name
         original = branch=='references'
+        control = branch=='specificity'
         transfer = folder.name=='followup'
         if transfer:
             root = folder.parents[2]
@@ -185,6 +187,10 @@ def score_rounds(area):
                 protocol = (root/'prompt-transfer.md').read_text(encoding='utf-8')
             proposal = read(folder.parent/'interpretation.json')
             v = record['review']
+        elif control:
+            q = read(folder/'screening.json')['question']
+            s = dict(area=q['area'],source='foreground-'+q['implementation'],candidate='foreground')
+            v = record['review']
         elif original:
             policy = read(folder.parent.parent/'references.json')
             s = dict(area=policy['area'],source=folder.name,candidate=folder.name)
@@ -196,8 +202,8 @@ def score_rounds(area):
         if not transfer:
             protocol = (folder.parent.parent/(branch+'.md')).read_text(encoding='utf-8')
             proposal = read(folder/'proposal.json')
-        name = s['source'] if original or transfer else 'match-'+s['source']
-        limits = v['limitation'] if original or transfer else v['limits']
+        name = s['source'] if original or transfer or control else 'match-'+s['source']
+        limits = v['limitation'] if original or transfer or control else v['limits']
         status = {k['id']:k for k in v['screening']}
         papers,searches = {},[]
         receipts = []
@@ -223,10 +229,11 @@ def score_rounds(area):
                                  evidence='abstract or excerpt',finding=info['reason'],limits=limits)
         rows = list(papers.values())
         if (set(papers)!=set(status) or len(status)!=len(v['screening']) or
+                (control and (record['searches']!=receipts or record['proposal']!=digest(proposal))) or
                 (transfer and (record['searches']!=receipts or record['interpretation']!=digest(proposal)))):
             raise ValueError('Unmatched follow-up literature screening')
         counts = Counter(p['status'] for p in rows)
-        question = 'question' if transfer else 'hypothesis' if original else 'discriminator'
+        question = 'question' if transfer or control else 'hypothesis' if original else 'discriminator'
         brief = dict(round=name,area=area,thread=name,created=proposal['completed'],
                      next_question=proposal['hypotheses'][question])
         yield dict(searches=searches,hits=sum(len(q['ids']) for q in searches),records=len(rows),
@@ -632,10 +639,12 @@ def _research(version):
     from .implementation_records import ranked
     from .prompt_records import ranked as native_ranked
     from .spatial_records import ranked as spatial_ranked
+    from .specificity_records import ranked as control_ranked
     scores = board(topics,comparison)['fixed_results']
     scores.extend(ranked(topics,comparison))
     scores.extend(native_ranked(topics,comparison))
     scores.extend(spatial_ranked(topics,comparison))
+    scores.extend(control_ranked(topics,comparison))
     scores.sort(key=lambda r:(-r['candidate']['dice'],r['trial'],r['arm']))
     return dict(config,entries=entries,comparison=comparison,review=review,cycles=cycles,
                 fixed_results=scores,best_fixed=next((r for r in scores if r['supported']),None))
