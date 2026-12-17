@@ -1,0 +1,282 @@
+{
+  "area": "orientation",
+  "date_utc": "2026-12-17",
+  "scope": "Can one exact transpose improve recognition of marked basal lamina through averaging? Could a single stronger view, calibration or orientation cues explain an apparent gain?",
+  "inspection": "Two Valency semantic searches. Returned metadata and abstracts reviewed, without full texts or other databases.",
+  "policy": "Include evidence bearing on geometric inference, control of aggregation or the strongest countermechanism. Retain indirect background, group versions of the same work and exclude proposals that require additional training or generated input.",
+  "counts": {
+    "queries": 2,
+    "records": 12,
+    "include": 5,
+    "background": 3,
+    "duplicate": 1,
+    "exclude": 3
+  },
+  "searches": [
+    {
+      "role": "benefit",
+      "server": "valency",
+      "tool": "semantic_search_papers",
+      "version": "0.12.6",
+      "request_id": "eb8bfa56c2c1487a9cf12b116e3485fc",
+      "arguments": {
+        "query": "Can test-time augmentation by rotation and reflection with prediction averaging improve membrane segmentation in electron microscopy and biomedical image segmentation?",
+        "limit": 6,
+        "include_abstract": true
+      },
+      "count": 6,
+      "confidence": "good_match",
+      "warnings": [],
+      "papers": [
+        {
+          "rank": 1,
+          "id": "10.1101/814962v1",
+          "source": "biorxiv",
+          "title": "Test-time augmentation for deep learning-based cell segmentation on microscopy images",
+          "authors": [
+            "Moshkov, N.",
+            "Mathe, B.",
+            "Kertesz-Farkas, A.",
+            "Hollandi, R.",
+            "Horvath, P."
+          ],
+          "first_available": "2019-10-23",
+          "url": "https://doi.org/10.1101/814962",
+          "relevance_score": 0.8413,
+          "decision": "duplicate",
+          "relevance": "Earlier version of the Moshkov microscopy study, matched by title, team and method.",
+          "limit": "Count the journal record 32193485 once."
+        },
+        {
+          "rank": 2,
+          "id": "32193485",
+          "source": "pubmed",
+          "title": "Test-time augmentation for deep learning-based cell segmentation on microscopy images.",
+          "authors": [
+            "Moshkov, Nikita",
+            "Mathe, Botond",
+            "Kertesz-Farkas, Attila",
+            "Hollandi, Reka",
+            "Horvath, Peter"
+          ],
+          "first_available": "2020-03-19",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32193485/",
+          "relevance_score": 0.8388,
+          "decision": "include",
+          "relevance": "Geometric test views and prediction merging improved single-cell segmentation in two model families.",
+          "limit": "Cell and nuclear morphology, U-Net and Mask R-CNN differ from a frozen encoder for thin TEM tissue. A single diagonal transpose was not isolated."
+        },
+        {
+          "rank": 3,
+          "id": "35988009",
+          "source": "pubmed",
+          "title": "Weighted average ensemble-based semantic segmentation in biological electron microscopy images.",
+          "authors": [
+            "Shaga Devan, Kavitha",
+            "Kestler, Hans A",
+            "Read, Clarissa",
+            "Walther, Paul"
+          ],
+          "first_available": "2022-08-20",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35988009/",
+          "relevance_score": 0.8138,
+          "decision": "include",
+          "relevance": "An ensemble of different segmenters improved results in seven biological EM datasets.",
+          "limit": "A weighted ensemble of different trained learners offers another explanation for gains. It does not identify a geometric effect."
+        },
+        {
+          "rank": 4,
+          "id": "1810.09735v1",
+          "source": "arxiv",
+          "title": "Convolutional Neural Network Pruning to Accelerate Membrane Segmentation in Electron Microscopy",
+          "authors": [
+            "Joris Roels",
+            "Jonas De Vylder",
+            "Jan Aelterman",
+            "Yvan Saeys",
+            "Wilfried Philips"
+          ],
+          "first_available": "2018-10-23",
+          "url": "https://arxiv.org/abs/1810.09735",
+          "relevance_score": 0.8105,
+          "decision": "background",
+          "relevance": "Membrane direction and width vary and dense EM inference incurs substantial compute.",
+          "limit": "The intervention was network pruning with retraining. It did not test geometric averaging."
+        },
+        {
+          "rank": 5,
+          "id": "2310.16783v2",
+          "source": "arxiv",
+          "title": "S$^3$-TTA: Scale-Style Selection for Test-Time Augmentation in Biomedical Image Segmentation",
+          "authors": [
+            "Kangxian Xie",
+            "Siyu Huang",
+            "Sebastian Andres Cajas Ordonez",
+            "Hanspeter Pfister",
+            "Donglai Wei"
+          ],
+          "first_available": "2023-10-25",
+          "url": "https://arxiv.org/abs/2310.16783",
+          "relevance_score": 0.809,
+          "decision": "include",
+          "relevance": "Some input transforms in biomedical segmentation harm predictions. A selection procedure can change which effects are observed.",
+          "limit": "Scale, style and joint learning all change. There is no warrant here for selecting a view from held performance."
+        },
+        {
+          "rank": 6,
+          "id": "2601.15779v1",
+          "source": "arxiv",
+          "title": "Diffusion Model-Based Data Augmentation for Enhanced Neuron Segmentation",
+          "authors": [
+            "Liuyun Jiang",
+            "Yanchao Zhang",
+            "Jinyue Guo",
+            "Yizhuo Lu",
+            "Ruining Zhou",
+            "Hua Han"
+          ],
+          "first_available": "2026-01-22",
+          "url": "https://arxiv.org/abs/2601.15779",
+          "relevance_score": 0.8061,
+          "decision": "exclude",
+          "relevance": "Addresses limited EM labels through additional generated training pairs.",
+          "limit": "Changes the observed sample set and supervision. The proposed inference comparison retains only the original observations."
+        }
+      ]
+    },
+    {
+      "role": "confound",
+      "server": "valency",
+      "tool": "semantic_search_papers",
+      "version": "0.12.6",
+      "request_id": "46c8f21fe3814b98b32a3dd019cef62f",
+      "arguments": {
+        "query": "When does test-time augmentation hurt semantic segmentation accuracy through orientation bias, incorrect equivariance or sensitivity of vision transformers to rotations and flips?",
+        "limit": 6,
+        "include_abstract": true
+      },
+      "count": 6,
+      "confidence": "ambiguous_match",
+      "warnings": [
+        "Multiple similar results - top match may not be definitive",
+        "83% of results lack DOI. Use filter_papers_with_doi to restrict to papers with DOI identifiers."
+      ],
+      "papers": [
+        {
+          "rank": 1,
+          "id": "2612.17013v1",
+          "source": "arxiv",
+          "title": "SAFE-TTA: Selective Agreement-Aware Fusion for Enhanced Test-Time Augmentation",
+          "authors": [
+            "Parsa Razmara",
+            "Seyedarmin Azizi",
+            "Erfan Baghaei Potraghloo",
+            "Tawsifur Rahman",
+            "Aliasghar Tarkhan"
+          ],
+          "first_available": "2026-12-10",
+          "url": "https://arxiv.org/abs/2612.17013",
+          "relevance_score": 0.8254,
+          "decision": "background",
+          "relevance": "Raises a risk of harmful individual test views being hidden by averaging.",
+          "limit": "Classification with damaged views and a trained mixer differs from lossless index transposition and frozen dense inference."
+        },
+        {
+          "rank": 2,
+          "id": "2611.21565v1",
+          "source": "arxiv",
+          "title": "When Do Histology Foundation Models Need Geometric Test-Time Augmentation?",
+          "authors": [
+            "Lars Chen",
+            "Valentino F. Foit",
+            "Dorry Segev",
+            "Michal Mankowski"
+          ],
+          "first_available": "2026-11-16",
+          "url": "https://arxiv.org/abs/2611.21565",
+          "relevance_score": 0.8252,
+          "decision": "include",
+          "relevance": "In histology the value of geometric averaging differed by frozen backbone and downstream task.",
+          "limit": "The authors used eight views, patch classification and slide tasks. This is a preprint with no evidence on pulmonary TEM."
+        },
+        {
+          "rank": 3,
+          "id": "2612.17735v1",
+          "source": "arxiv",
+          "title": "Left Is Not Right: Training Flips Decide the Side Cue, and Test-Time Flips Must Match It",
+          "authors": [
+            "Yufeng Wang",
+            "Yimeng He",
+            "Yifan Gao",
+            "Xiuzhen Huang",
+            "Debiao Li"
+          ],
+          "first_available": "2026-12-10",
+          "url": "https://arxiv.org/abs/2612.17735",
+          "relevance_score": 0.8218,
+          "decision": "include",
+          "relevance": "Mirroring can conflict with side-dependent cues even when the image transform itself is exact.",
+          "limit": "The target classes distinguish left and right. Basal lamina has one label. The study motivates checking the transformed arm separately."
+        },
+        {
+          "rank": 4,
+          "id": "2310.05341v5",
+          "source": "arxiv",
+          "title": "From Question to Exploration: Test-Time Adaptation in Semantic Segmentation?",
+          "authors": [
+            "Chang'an Yi",
+            "Haotian Chen",
+            "Yifan Zhang",
+            "Yonghui Xu",
+            "Yan Zhou",
+            "Lizhen Cui"
+          ],
+          "first_available": "2023-10-09",
+          "url": "https://arxiv.org/abs/2310.05341",
+          "relevance_score": 0.8213,
+          "decision": "exclude",
+          "relevance": "The shared acronym refers to test-time adaptation.",
+          "limit": "Changing normalization, teachers or prompts at inference would change the fixed model."
+        },
+        {
+          "rank": 5,
+          "id": "2412.01941v2",
+          "source": "arxiv",
+          "title": "Global Average Feature Augmentation for Robust Semantic Segmentation with Transformers",
+          "authors": [
+            "Alberto Gonzalo Rodriguez Salgado",
+            "Maying Shen",
+            "Philipp Harzig",
+            "Peter Mayer",
+            "Jose M. Alvarez"
+          ],
+          "first_available": "2024-12-02",
+          "url": "https://arxiv.org/abs/2412.01941",
+          "relevance_score": 0.8158,
+          "decision": "exclude",
+          "relevance": "Transformer robustness to corruption is the main subject.",
+          "limit": "Training-time feature perturbation on scene images differs from exact test-time transposition."
+        },
+        {
+          "rank": 6,
+          "id": "42740294",
+          "source": "pubmed",
+          "title": "A Systematic Study of Rotation Robustness in Remote Sensing Image Segmentation: RICM Versus Random Rotation Augmentation.",
+          "authors": [
+            "Huang, Zhanpeng",
+            "Wang, Haihui",
+            "Wang, Yuhang",
+            "Yu, Longbin",
+            "Cao, Xinzhi"
+          ],
+          "first_available": "2026-09-07",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42740294/",
+          "relevance_score": 0.8156,
+          "decision": "background",
+          "relevance": "Rotation consistency and accuracy can trade off under interventions on dense predictions.",
+          "limit": "Remote sensing and training changes limit transfer. No comparable frozen microscopy readout was tested."
+        }
+      ]
+    }
+  ]
+}

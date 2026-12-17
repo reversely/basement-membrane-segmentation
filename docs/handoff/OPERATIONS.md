@@ -67,6 +67,13 @@ common prediction digest and the evaluation receipt for each field
 and grid. Revisit the [research map](../progress/maps/directional-gaps.md)
 before interpreting a bounded mark as evidence of an anatomical gap.
 
+In the [field comparison](http://127.0.0.1:8765/research?area=representation&thread=five-directional-gaps#gapEvidence)
+choose T26, overlap and frozen averaging to inspect the two recovered
+pixels. Switch to intensity alone to see the shared recovery. T28
+explains why both corrections abstained. Select an overlay to open the
+native grid. Run `.\interplane.cmd submit check-ui` in the visible
+workspace to exercise both grids and each published arm.
+
 ## Validate reference and profile inputs
 
 Use the attached desk. The first command checks training exclusions,

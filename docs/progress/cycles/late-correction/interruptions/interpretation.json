@@ -1,0 +1,25 @@
+{
+  "response_digest": "84bd0823f9716a4d408d14b4d4eb12a7842f721ea85107980892e069a92b4202",
+  "turn": "e399e302101ea6df5bfba31fe1926d394bb40bfacc84f70b4a4c851596bd0352",
+  "usage": {
+    "input_tokens": 14482,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 524,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T20:22:44.168167+00:00",
+  "packet": "cec963f43c1676af4663e0d251664134c1c3df9cb2229a2aabe494e9347e42bb",
+  "outcome": "ddd436cce2229e223bbe9eecbfd59193bd81fa82988ae52b1f71d8811f1a7386",
+  "hypotheses": {
+    "finding": "Close the directional recovery claim under the signed decision. On the original grid, directional correction changed Dice by +0.00000728 against late averaging and +0.00002019 against intensity alone. Corresponding held recall differences at matched training recall were −0.00000430 and +0.00002368. On the overlapping grid, Dice differences were +0.00000471 and 0, with matched held recall differences of +0.00000052 and −0.00000667. Mean longest omission, every regional omission and every leave-one-region-out mean changed by 0 nm against both controls on both grids. Route preference and faint-site differences were zero throughout.",
+    "counterexample": "The forecast required strictly shorter omissions throughout. None shortened. Both corrections exceeded the original-grid training recall tolerance of 0.000001, reaching 0.000001082 in the focal region. Matched held recall also declined against late averaging on the original grid and intensity alone on overlap. Overlap Dice passed both comparisons. Despite 50 and 47 bounded focal-region misses, neither correction selected a pixel there on either grid.",
+    "mechanism": "Opposing endpoint tangents were expected to identify membrane continuation beyond native intensity. On overlap, two internal chain sites gained coverage against late averaging, both requiring raised logits. Neither gained against intensity alone. No chain sites gained on the original grid, no terminal or whole-chain sites gained anywhere, and no sites were lost. The strongest alternative is that native contrast already identifies the useful pixels, while sparse proposals and straight chords exclude curved continuations. The focal-region abstention leaves recoverability there unresolved.",
+    "limitation": "Recognition against nine reused drawings across five regions provides exploratory evidence only. Agreement with marked pixels cannot establish native edge support, anatomical continuity or false-bridge frequency. The experiment supplies no independent anatomical comparison. An absent intervention cannot establish efficacy or biological absence.",
+    "question": "Can curvature-adaptive paths recover marked internal gaps beyond contrast alone without increasing false bridges? Compare curvature-constrained paths with equal-budget contrast-only paths, straight directional chords and frozen late averaging on independent acquisitions. Freeze calibration and proposal budgets before evaluation. Measure proposal coverage, longest omission, matched held recall and independently adjudicated false bridges on both grids. Assess native transverse intensity profiles separately from blinded anatomical tracing, retaining abstentions and terminal and whole-chain misses.",
+    "queries": [
+      "Transmission electron microscopy membrane segmentation curvature constrained geodesic contour completion endpoint tangent alignment interrupted boundaries",
+      "Electron microscopy membrane segmentation intensity based ridge detection local contrast evidence contour completion false bridges between adjacent membranes"
+    ]
+  }
+}

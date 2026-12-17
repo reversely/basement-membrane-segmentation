@@ -1,0 +1,65 @@
+{
+  "response_digest": "9f29c0f85c03b96234e2ed8b6c3fdf33d99db44de1b1deedfdea20bf89272e4c",
+  "turn": "4af320df5cd02b1f2048e07c041324d930395adc071b7e594a9ca8fb9d3183ff",
+  "usage": {
+    "input_tokens": 10333,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 315,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T20:23:42.311903+00:00",
+  "trial": "five-directional-gaps",
+  "review": "96cf5ffbf86076b829d38bc7f41a658f2f537d9d9d680c6f7750db2a5c97089a",
+  "classification": {
+    "inputs": [
+      {
+        "section": "change",
+        "origin": "derived",
+        "evidence": "Generate a shared set of curved paths between frozen prediction endpoints using a fixed spatial corridor and curvature bound independent of drawings and image orientation."
+      },
+      {
+        "section": "change",
+        "origin": "acquired",
+        "evidence": "native transverse ridge contrast"
+      },
+      {
+        "section": "change",
+        "origin": "derived",
+        "evidence": "agreement between successive path tangents and local image orientations"
+      },
+      {
+        "section": "control",
+        "origin": "derived",
+        "evidence": "Freeze baseline predictions, endpoint eligibility, candidate lengths, overlap handling and per-image budgets."
+      },
+      {
+        "section": "control",
+        "origin": "acquired",
+        "evidence": "Evaluate paired held regions on both grids."
+      },
+      {
+        "section": "control",
+        "origin": "derived",
+        "evidence": "Include shuffled orientation fields as a specificity control."
+      },
+      {
+        "section": "prerequisites",
+        "origin": "acquired",
+        "evidence": "aligned clean images, drawings, frozen predictions, physical pixel scales and region assignments"
+      },
+      {
+        "section": "prerequisites",
+        "origin": "derived",
+        "evidence": "frozen predictions, physical pixel scales and region assignments"
+      },
+      {
+        "section": "prerequisites",
+        "origin": "derived",
+        "evidence": "verify that shared candidates reach marked internal misses and permit competing routes on both grids."
+      }
+    ],
+    "reason": "The curved paths are candidate model outputs constrained by observed prediction endpoints. They do not insert anatomy or fabricate image examples. Ranking uses acquired image information and derived orientation scores, with shuffled fields as an allowed control. The test depends on candidate coverage of annotated misses. Independent acquisitions and blinded adjudication are required only for subsequent biological claims."
+  },
+  "decision": "eligible"
+}

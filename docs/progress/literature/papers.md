@@ -1,6 +1,6 @@
 # Reviewed papers by area
 
-79 Valency searches returned 645 records and 459 distinct source IDs. The workers retained 136 distinct IDs for 154 readings across areas. These counts use source IDs, so two versions of a study need separate screening.
+81 Valency searches returned 657 records and 463 distinct source IDs. The workers retained 139 distinct IDs for 158 readings across areas. These counts use source IDs, so two versions of a study need separate screening.
 
 Dates refer to the first availability reported by Valency. Month and year precision are preserved. These readings cover the abstracts. Follow the linked titles for the primary sources.
 
@@ -10,7 +10,7 @@ Dates refer to the first availability reported by Valency. Month and year precis
 
 Does reading a middle transformer block help the same classifier follow membrane bends better than reading late or final tokens?
 
-Encoder alignment and structural adaptation improved other EM tasks (1810.09734v2, 2305.02569v1), making genuine feature degradation a credible alternative. Neither establishes frozen ranking preservation in lung TEM to serial block-face imaging. Tissue, acquisition direction, resolution, structures and training interventions differ. No external effect size transfers. Incomplete drawings leave unmarked positives unknown, biasing measured precision and average precision. The exposed face cannot provide independent confirmation.
+The abstracts establish no isolated directional advantage in lung TEM. Closed organelles, neuronal tissue and 3D tomograms differ in geometry, imaging and evaluation. No external effect size transfers. Nine reused incomplete drawings across five regions support an exploratory marked-pixel comparison only. Unmarked pixels cannot establish false bridges or anatomical absence.
 
 [Review](representation/README.md) · [Queries](representation/queries.json) · [All screening decisions](representation/screening.json)
 
@@ -25,6 +25,18 @@ Screened for the gate follow-up. Directly motivates membrane continuity enhancem
 **Transfer limit** · The strongest counterevidence is that shuffled gating consistently beat contrast gating, uniform fusion nearly tied it, and adjacent-depth fusion won Dice while losing profile fidelity. T44 consistently favored adjacent depth on Dice and T46 reversed. Increased recall also accompanied worse profile error against the middle block. Geometry could reinforce coherent unrelated texture or bridge genuine gaps. Neural EM results cannot establish lung-specific scales, acceptable displacement or effect sizes. Incomplete drawings cannot distinguish unmarked anatomy from false positives.
 
 [pubmed 19169423](../cycles/model-investigations/refinements/encoder-depth-repeat/followup/search-1.json) · [After two draws · Would membrane orientation and continuity cues improve profile fidelity at comparable recall? The next experiment should compare geometry-guided weighting with contrast, uniform and shuffled controls, retain adjacent-depth fusion, and measure profile error and field-level reversals alongside Dice. Independent adjudication of additional predictions would distinguish misplaced boundaries from incomplete annotation and determine whether to prioritize spatial selection or annotation coverage.](agenda.md#method-fusion-encoder-depth) · [Also reviewed in classifier](#classifier-19169423)
+
+<a id="representation-17116405"></a>
+
+### Sandberg, Kristian et al. · 2006-10-11 · electronic publication
+
+[Segmentation of thin structures in electron micrographs using orientation fields.](https://pubmed.ncbi.nlm.nih.gov/17116405/)
+
+Screened for the directional follow-up. Local orientation correlations provide a specific mechanism for following thin structures through variable contrast in 2D EM.
+
+**Transfer limit** · The abstracts establish no isolated directional advantage in lung TEM. Closed organelles, neuronal tissue and 3D tomograms differ in geometry, imaging and evaluation. No external effect size transfers. Nine reused incomplete drawings across five regions support an exploratory marked-pixel comparison only. Unmarked pixels cannot establish false bridges or anatomical absence.
+
+[pubmed 17116405](../cycles/late-correction/interruptions/followup/search-1.json) · [Can curvature-adaptive paths recover marked internal gaps beyond contrast alone without increasing false bridges? Compare curvature-constrained paths with equal-budget contrast-only paths, straight directional chords and frozen late averaging on independent acquisitions. Freeze calibration and proposal budgets before evaluation. Measure proposal coverage, longest omission, matched held recall and independently adjudicated false bridges on both grids. Assess native transverse intensity profiles separately from blinded anatomical tracing, retaining abstentions and terminal and whole-chain misses.](agenda.md#after-five-directional-gaps) · [Also reviewed in classifier](#classifier-17116405)
 
 <a id="representation-22003676"></a>
 
@@ -60,7 +72,31 @@ Screened for the aligned follow-up. Asymmetric ridge modeling provides a concret
 
 **Transfer limit** · The included abstracts concern predominantly three-dimensional EM or tomography. Their acquisition geometry, profile assumptions and validation targets differ from two-dimensional lung TEM. No reported effect size transfers. Existing clean images support controlled perturbations with known reference intensities and displacements. Incomplete drawings support sampling annotated stretches only. They cannot establish whole-field specificity, independent anatomical accuracy or performance at unmarked boundaries.
 
-[pubmed 23085430](../cycles/profile-localization/followup/search-2.json)
+[pubmed 23085430](../cycles/profile-localization/followup/search-2.json) · [Can curvature-adaptive paths recover marked internal gaps beyond contrast alone without increasing false bridges? Compare curvature-constrained paths with equal-budget contrast-only paths, straight directional chords and frozen late averaging on independent acquisitions. Freeze calibration and proposal budgets before evaluation. Measure proposal coverage, longest omission, matched held recall and independently adjudicated false bridges on both grids. Assess native transverse intensity profiles separately from blinded anatomical tracing, retaining abstentions and terminal and whole-chain misses.](agenda.md#after-five-directional-gaps)
+
+<a id="representation-25143802"></a>
+
+### Jones, Cory et al. · 2013 · journal issue
+
+[Neuron Segmentation in Electron Microscopy Images Using Partial Differential Equations.](https://pubmed.ncbi.nlm.nih.gov/25143802/)
+
+Screened for the directional follow-up. Reported neuronal membrane gap closure provides a competing explanation involving growth and thresholding.
+
+**Transfer limit** · The abstracts establish no isolated directional advantage in lung TEM. Closed organelles, neuronal tissue and 3D tomograms differ in geometry, imaging and evaluation. No external effect size transfers. Nine reused incomplete drawings across five regions support an exploratory marked-pixel comparison only. Unmarked pixels cannot establish false bridges or anatomical absence.
+
+[pubmed 25143802](../cycles/late-correction/interruptions/followup/search-1.json) · [Can curvature-adaptive paths recover marked internal gaps beyond contrast alone without increasing false bridges? Compare curvature-constrained paths with equal-budget contrast-only paths, straight directional chords and frozen late averaging on independent acquisitions. Freeze calibration and proposal budgets before evaluation. Measure proposal coverage, longest omission, matched held recall and independently adjudicated false bridges on both grids. Assess native transverse intensity profiles separately from blinded anatomical tracing, retaining abstentions and terminal and whole-chain misses.](agenda.md#after-five-directional-gaps)
+
+<a id="representation-24625523"></a>
+
+### Martinez-Sanchez, Antonio et al. · 2014-03-10 · electronic publication
+
+[Robust membrane detection based on tensor voting for electron tomography.](https://pubmed.ncbi.nlm.nih.gov/24625523/)
+
+Screened for the directional follow-up. Anisotropic structural voting explicitly addresses membrane gaps and motivates distributed orientation evidence.
+
+**Transfer limit** · The abstracts establish no isolated directional advantage in lung TEM. Closed organelles, neuronal tissue and 3D tomograms differ in geometry, imaging and evaluation. No external effect size transfers. Nine reused incomplete drawings across five regions support an exploratory marked-pixel comparison only. Unmarked pixels cannot establish false bridges or anatomical absence.
+
+[pubmed 24625523](../cycles/late-correction/interruptions/followup/search-2.json) · [Can curvature-adaptive paths recover marked internal gaps beyond contrast alone without increasing false bridges? Compare curvature-constrained paths with equal-budget contrast-only paths, straight directional chords and frozen late averaging on independent acquisitions. Freeze calibration and proposal budgets before evaluation. Measure proposal coverage, longest omission, matched held recall and independently adjudicated false bridges on both grids. Assess native transverse intensity profiles separately from blinded anatomical tracing, retaining abstentions and terminal and whole-chain misses.](agenda.md#after-five-directional-gaps)
 
 <a id="representation-25863868"></a>
 
@@ -73,6 +109,18 @@ Screened for the aligned follow-up. Provides an alternative boundary-localizatio
 **Transfer limit** · The included abstracts concern predominantly three-dimensional EM or tomography. Their acquisition geometry, profile assumptions and validation targets differ from two-dimensional lung TEM. No reported effect size transfers. Existing clean images support controlled perturbations with known reference intensities and displacements. Incomplete drawings support sampling annotated stretches only. They cannot establish whole-field specificity, independent anatomical accuracy or performance at unmarked boundaries.
 
 [pubmed 25863868](../cycles/profile-localization/followup/search-1.json)
+
+<a id="representation-26956730"></a>
+
+### Tasel, Serdar F et al. · 2016-03-05 · electronic publication
+
+[A validated active contour method driven by parabolic arc model for detection and segmentation of mitochondria.](https://pubmed.ncbi.nlm.nih.gov/26956730/)
+
+Screened for the directional follow-up. Parabolic membrane extraction motivates curved candidates, although mitochondrial segmentation bundles several processing stages.
+
+**Transfer limit** · The abstracts establish no isolated directional advantage in lung TEM. Closed organelles, neuronal tissue and 3D tomograms differ in geometry, imaging and evaluation. No external effect size transfers. Nine reused incomplete drawings across five regions support an exploratory marked-pixel comparison only. Unmarked pixels cannot establish false bridges or anatomical absence.
+
+[pubmed 26956730](../cycles/late-correction/interruptions/followup/search-1.json) · [Can curvature-adaptive paths recover marked internal gaps beyond contrast alone without increasing false bridges? Compare curvature-constrained paths with equal-budget contrast-only paths, straight directional chords and frozen late averaging on independent acquisitions. Freeze calibration and proposal budgets before evaluation. Measure proposal coverage, longest omission, matched held recall and independently adjudicated false bridges on both grids. Assess native transverse intensity profiles separately from blinded anatomical tracing, retaining abstentions and terminal and whole-chain misses.](agenda.md#after-five-directional-gaps)
 
 <a id="representation-1612-08036v2"></a>
 
@@ -488,7 +536,7 @@ Screened for the contour-tanh follow-up. Provides a concrete 2D orientation-corr
 
 **Transfer limit** · The abstracts establish plausible methods and evaluation concerns without demonstrating benefit in lung TEM. Neural membranes, fixation differences, tomographic context and correction costs limit transfer. No external effect size is adopted. Incomplete drawings cannot distinguish genuine missed continuations from correct gaps or unmarked structures. Repeated training on the same fields supplies no independent replication.
 
-[pubmed 17116405](../cycles/model-investigations/refinements/nonlinear-head-repeat/followup/search-1.json) · [After two draws · Would explicitly preserving weak structural continuity improve profile fidelity and review yield at matched recall? The next experiment should compare continuity-aware recovery with global calibration and shuffled spatial controls, using independently adjudicated faint structures and prespecified structural outcomes. Recovery under matched conditions would support a continuity mechanism. Disappearance of the deficit under fuller annotation would favor coverage bias.](agenda.md#method-contour-nonlinear-head)
+[pubmed 17116405](../cycles/model-investigations/refinements/nonlinear-head-repeat/followup/search-1.json) · [After two draws · Would explicitly preserving weak structural continuity improve profile fidelity and review yield at matched recall? The next experiment should compare continuity-aware recovery with global calibration and shuffled spatial controls, using independently adjudicated faint structures and prespecified structural outcomes. Recovery under matched conditions would support a continuity mechanism. Disappearance of the deficit under fuller annotation would favor coverage bias.](agenda.md#method-contour-nonlinear-head) · [Also reviewed in representation](#representation-17116405)
 
 <a id="classifier-23285599"></a>
 

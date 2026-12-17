@@ -1,0 +1,105 @@
+{
+  "server": "valency",
+  "started": "2026-12-17T20:22:48.201926+00:00",
+  "query": {
+    "id": "search-1",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Transmission electron microscopy membrane segmentation curvature constrained geodesic contour completion endpoint tangent alignment interrupted boundaries",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  "plan": "b9192d250a29abe0d54109e11e3538009e618c00de239b2b2f7f07533c41c830",
+  "response_digest": "6448381fcf6ec2bd26117b555c133bcd7b267a48c6a86a2123ee98d8419a59d0",
+  "papers": [
+    {
+      "id": "19169423",
+      "title": "ENHANCEMENT OF CELL BOUNDARIES IN TRANSMISSION ELECTRON MICROSCOPY IMAGES.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "19169423",
+      "first_author": "Tasdizen, Tolga",
+      "author_count": 4,
+      "first_available": {
+        "value": "2005",
+        "precision": "year",
+        "basis": "journal_issue"
+      }
+    },
+    {
+      "id": "26956730",
+      "title": "A validated active contour method driven by parabolic arc model for detection and segmentation of mitochondria.",
+      "doi": "10.1016/j.jsb.2016.03.002",
+      "source": "pubmed",
+      "base_id": "26956730",
+      "first_author": "Tasel, Serdar F",
+      "author_count": 4,
+      "first_available": {
+        "value": "2016-03-05",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "17116405",
+      "title": "Segmentation of thin structures in electron micrographs using orientation fields.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "17116405",
+      "first_author": "Sandberg, Kristian",
+      "author_count": 2,
+      "first_available": {
+        "value": "2006-10-11",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "23367135",
+      "title": "Active contour based segmentation for insulin granule cores in electron micrographs of beta islet cells.",
+      "doi": "10.1109/EMBC.2012.6347200",
+      "source": "pubmed",
+      "base_id": "23367135",
+      "first_author": "Nam, David",
+      "author_count": 5,
+      "first_available": {
+        "value": "2012",
+        "precision": "year",
+        "basis": "journal_issue"
+      }
+    },
+    {
+      "id": "25143802",
+      "title": "Neuron Segmentation in Electron Microscopy Images Using Partial Differential Equations.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "25143802",
+      "first_author": "Jones, Cory",
+      "author_count": 4,
+      "first_available": {
+        "value": "2013",
+        "precision": "year",
+        "basis": "journal_issue"
+      }
+    },
+    {
+      "id": "25134083",
+      "title": "Automatic segmentation of mitochondria in EM data using pairwise affinity factorization and graph-based contour searching.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "25134083",
+      "first_author": "Ghita, Ovidiu",
+      "author_count": 3,
+      "first_available": {
+        "value": "2014-10",
+        "precision": "month",
+        "basis": "journal_issue"
+      }
+    }
+  ]
+}

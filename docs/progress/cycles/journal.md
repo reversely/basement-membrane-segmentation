@@ -3086,3 +3086,69 @@ At four slots per field, late will gain more hits than it loses against W, impro
 Keep each W winner fixed. Compare late averaging with W, middle and final rankings.
 
 Reject if any of the four strict conditions fails even with favorable per-field ties. Support only if all pass under adverse ties. Otherwise record unresolved tie sensitivity. Missing evidence or a broken lock leaves the comparison unresolved.
+
+<a id="five-directional-gaps-result"></a>
+
+## 2026-12-17 · 20:21 UTC | Do opposing tips recover more marked membrane than intensity alone?
+
+Measured result · [five-directional-gaps](../threads/five-directional-gaps.md) · [five-split-depth](../threads/five-split-depth.md) · [late-gap-inventory](../threads/late-gap-inventory.md) · [Source](../experiments/five-directional-gaps/results.json)
+
+Original vs intensity · Dice +0.00202 pp, matched held recall +0.00237 pp, omission +0.00000 nm, T28 +0.00000 nm (+0.0040% relative Dice).
+
+Original vs late · Dice +0.00073 pp, matched held recall -0.00043 pp, omission +0.00000 nm, T28 +0.00000 nm (+0.0014% relative Dice).
+
+Overlap vs intensity · Dice +0.00000 pp, matched held recall -0.00067 pp, omission +0.00000 nm, T28 +0.00000 nm (+0.0000% relative Dice).
+
+Overlap vs late · Dice +0.00047 pp, matched held recall +0.00005 pp, omission +0.00000 nm, T28 +0.00000 nm (+0.0009% relative Dice).
+
+32 conditions failed. Marked omissions do not establish anatomical continuity.
+
+Failed conditions · original/T28/directional/training_recall, original/T28/intensity/training_recall, original/late/region_mean_nm, original/late/T28_nm, original/late/without_T01, original/late/without_T24, original/late/without_T28, original/late/without_T32, original/late/without_T40, original/late/matched_recall, original/intensity/region_mean_nm, original/intensity/T28_nm, original/intensity/without_T01, original/intensity/without_T24, original/intensity/without_T28, original/intensity/without_T32, original/intensity/without_T40, overlap/late/region_mean_nm, overlap/late/T28_nm, overlap/late/without_T01, overlap/late/without_T24, overlap/late/without_T28, overlap/late/without_T32, overlap/late/without_T40, overlap/intensity/region_mean_nm, overlap/intensity/T28_nm, overlap/intensity/without_T01, overlap/intensity/without_T24, overlap/intensity/without_T28, overlap/intensity/without_T32, overlap/intensity/without_T40, overlap/intensity/matched_recall
+
+18.8 minutes across 32 attempts. 5 training-only strengths.
+
+<a id="five-directional-gaps-interpretation"></a>
+
+## 2026-12-17 · 20:22 UTC | Do opposing tips recover more marked membrane than intensity alone?
+
+Interpretation · [five-directional-gaps](../threads/five-directional-gaps.md) · [five-split-depth](../threads/five-split-depth.md) · [late-gap-inventory](../threads/late-gap-inventory.md) · [Source](../cycles/late-correction/interruptions/interpretation.json)
+
+Close the directional recovery claim under the signed decision. On the original grid, directional correction changed Dice by +0.00000728 against late averaging and +0.00002019 against intensity alone. Corresponding held recall differences at matched training recall were −0.00000430 and +0.00002368. On the overlapping grid, Dice differences were +0.00000471 and 0, with matched held recall differences of +0.00000052 and −0.00000667. Mean longest omission, every regional omission and every leave-one-region-out mean changed by 0 nm against both controls on both grids. Route preference and faint-site differences were zero throughout.
+
+The forecast required strictly shorter omissions throughout. None shortened. Both corrections exceeded the original-grid training recall tolerance of 0.000001, reaching 0.000001082 in the focal region. Matched held recall also declined against late averaging on the original grid and intensity alone on overlap. Overlap Dice passed both comparisons. Despite 50 and 47 bounded focal-region misses, neither correction selected a pixel there on either grid.
+
+Opposing endpoint tangents were expected to identify membrane continuation beyond native intensity. On overlap, two internal chain sites gained coverage against late averaging, both requiring raised logits. Neither gained against intensity alone. No chain sites gained on the original grid, no terminal or whole-chain sites gained anywhere, and no sites were lost. The strongest alternative is that native contrast already identifies the useful pixels, while sparse proposals and straight chords exclude curved continuations. The focal-region abstention leaves recoverability there unresolved.
+
+Recognition against nine reused drawings across five regions provides exploratory evidence only. Agreement with marked pixels cannot establish native edge support, anatomical continuity or false-bridge frequency. The experiment supplies no independent anatomical comparison. An absent intervention cannot establish efficacy or biological absence.
+
+Can curvature-adaptive paths recover marked internal gaps beyond contrast alone without increasing false bridges? Compare curvature-constrained paths with equal-budget contrast-only paths, straight directional chords and frozen late averaging on independent acquisitions. Freeze calibration and proposal budgets before evaluation. Measure proposal coverage, longest omission, matched held recall and independently adjudicated false bridges on both grids. Assess native transverse intensity profiles separately from blinded anatomical tracing, retaining abstentions and terminal and whole-chain misses.
+
+<a id="five-directional-gaps-followup"></a>
+
+## 2026-12-17 · 20:23 UTC | Opposing endpoints and native contrast · propose
+
+Literature review · [five-directional-gaps](../threads/five-directional-gaps.md) · [five-split-depth](../threads/five-split-depth.md) · [late-gap-inventory](../threads/late-gap-inventory.md) · [Source](../cycles/late-correction/interruptions/followup/review.json)
+
+The prior directional claim remains closed. Every regional longest omission was unchanged on both grids. The only two newly covered chain sites against late averaging had no advantage against intensity alone. Focal abstention despite numerous bounded misses also implicates proposal coverage. The strongest alternative is that contrast and thresholding explain apparent recovery, consistent with the bundled gap-closing method in 25143802. Curved extraction (26956730), orientation correlation (17116405) and anisotropic voting (24625523) motivate testing whether orientation along a path adds information once curved routes are equally available to both arms. Ridge modeling (23085430) motivates a competitive local contrast score.
+
+The abstracts establish no isolated directional advantage in lung TEM. Closed organelles, neuronal tissue and 3D tomograms differ in geometry, imaging and evaluation. No external effect size transfers. Nine reused incomplete drawings across five regions support an exploratory marked-pixel comparison only. Unmarked pixels cannot establish false bridges or anatomical absence.
+
+Generate a shared set of curved paths between frozen prediction endpoints using a fixed spatial corridor and curvature bound independent of drawings and image orientation. Rank paths by native transverse ridge contrast alone or by the identical score plus agreement between successive path tangents and local image orientations. Keep candidate generation identical. This isolates distributed orientation scoring from the prior straight-chord intervention.
+
+Freeze baseline predictions, endpoint eligibility, candidate lengths, overlap handling and per-image budgets. Fit score weights and recall calibration using training regions only. Evaluate paired held regions on both grids. Include shuffled orientation fields as a specificity control. Report candidate coverage before ranking, abstentions, terminal and whole-chain misses, and unchanged cases. Retain frozen late averaging as a descriptive reference.
+
+At equal added-pixel budgets, orientation scoring will strictly reduce the regional mean longest contiguous marked internal omission in nanometres against contrast alone on both grids without lowering matched held recall.
+
+Reject the exploratory prediction if either grid has a five-region mean paired longest-omission difference of zero or greater against contrast alone, any leave-one-region-out mean difference of zero or greater, or lower matched held recall. Reject directional specificity if shuffled orientations match or exceed the omission improvement on either grid. Treat calibration error above 0.000001 as an invalid comparison.
+
+Verify access to aligned clean images, drawings, frozen predictions, physical pixel scales and region assignments. Before scoring, verify that shared candidates reach marked internal misses and permit competing routes on both grids. If absent, defer the ranking test and report proposal failure. Independent acquisitions and blinded anatomical adjudication of proposed connections are required before claiming generalization or unchanged false-bridge frequency.
+
+<a id="five-directional-gaps-inputs"></a>
+
+## 2026-12-17 · 20:23 UTC | Eligible for a feasibility check · Do opposing tips recover more marked membrane than intensity alone?
+
+Source decision · [five-directional-gaps](../threads/five-directional-gaps.md) · [Source](../cycles/late-correction/interruptions/followup/inputs.json)
+
+The curved paths are candidate model outputs constrained by observed prediction endpoints. They do not insert anatomy or fabricate image examples. Ranking uses acquired image information and derived orientation scores, with shuffled fields as an allowed control. The test depends on candidate coverage of annotated misses. Independent acquisitions and blinded adjudication are required only for subsequent biological claims.
+
+Use only supplied acquisitions, their annotations and verifiable products derived from those observations. Never create artificial training or test material, introduce competing anatomy, simulate an acquisition, supply missing labels or substitute another dataset. Ranking a score map, assigning weights, withholding observed data and shuffling an existing control are allowed. A virtual section must trace to acquired contours. Additional evidence needed only for a later biological claim is not a dependency of an exploratory measurement.

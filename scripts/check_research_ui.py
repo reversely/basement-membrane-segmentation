@@ -252,6 +252,47 @@ def inspect(url, output):
                     return bar?.value===step.done&&bar.max===step.total&&panel.innerText.includes(record.current.fold);
                 }""")
                 snapshot('evidence-'+name)
+                if page.evaluate("thread.registration?.design?.operator==='directional-gaps' && !!thread.outcome"):
+                    panel=page.locator('#gapEvidence')
+                    panel.scroll_into_view_if_needed()
+                    design=page.evaluate('thread.registration.design')
+                    assert panel.get_by_label('Field',exact=True).input_value()==design['target']
+                    assert panel.locator('table tr').count()==8
+                    if page.evaluate('data.images'):
+                        for grid in design['grids']:
+                            panel.get_by_label('Grid',exact=True).select_option(grid)
+                            for rival in design['controls']:
+                                panel.get_by_label('Compare with',exact=True).select_option(rival)
+                                expected=[grid+'-'+k for k in [rival,design['primary']]]
+                                page.wait_for_function("""arms => arms.every((arm,i)=>{
+                                  const img=document.querySelectorAll('#gapEvidence img')[i];
+                                  if(!img||img.dataset.arm!==arm||!img.complete||!img.naturalWidth)return false;
+                                  const args=new URL(img.src).searchParams;
+                                  const f=args.get('field'),g=args.get('arm').split('-')[0];
+                                  const score=thread.outcome.results.evaluations[f][g].scores[arm].whole;
+                                  return f===thread.registration.design.target && args.get('arm')===arm &&
+                                    img.closest('figure').innerText.includes(pct(score.dice));
+                                })""",arg=expected)
+                            snapshot('gap-comparison-'+grid)
+                        recovered=page.evaluate("""() => {
+                          const {primary,controls}=thread.registration.design;
+                          const key=primary+'-minus-'+controls[0];
+                          return Object.entries(thread.outcome.results.evaluations).flatMap(([field,grids])=>
+                            Object.entries(grids).map(([grid,row])=>[field,grid,row.sites.deployed[key].all.gained]))
+                            .sort((a,b)=>b[2]-a[2])[0];
+                        }""")
+                        field,grid,count=recovered
+                        panel.get_by_label('Grid',exact=True).select_option(grid)
+                        panel.get_by_label('Compare with',exact=True).select_option(design['controls'][0])
+                        panel.get_by_label('Field',exact=True).select_option(field)
+                        page.wait_for_function("""field => {
+                            const images=document.querySelectorAll('#gapEvidence img');
+                            return images.length===2 && Array.from(images).every(img=>img.complete &&
+                              img.naturalWidth===512 && new URL(img.src).searchParams.get('field')===field);
+                        }""",arg=field)
+                        total=panel.locator('table tr').last.locator('td').nth(1)
+                        assert int(total.inner_text().replace(',',''))==count
+                        snapshot('gap-comparison-recovery')
                 if page.locator('#nativeProfiles').count():
                     panel=page.locator('#nativeProfiles')
                     panel.scroll_into_view_if_needed()
@@ -323,9 +364,10 @@ def inspect(url, output):
                     .every(image=>image.complete && image.naturalWidth>0)""")
                 assert page.locator('a[download]').first.get_attribute('href').endswith('layer=mask')
             snapshot('masks')
-            profiles = page.evaluate("""() => Object.entries(data.native_images || {})
-                .filter(([, cards]) => Object.keys(cards).length)
-                .map(([id]) => [id, topics[id].area])""")
+            profiles = page.evaluate("""() => Object.values(topics)
+                .filter(t=>t.registration?.design?.operator==='directional-continuity' &&
+                    t.outcome && Object.keys(data.native_images?.[t.trial]||{}).length)
+                .map(t=>[t.id,t.area])""")
             if profiles:
                 page.goto(url+'/')
                 page.locator('#imageField').select_option('T26')

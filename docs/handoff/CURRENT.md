@@ -9,9 +9,10 @@ controls. The [eight source studies](../progress/maps/interplane-literature.md)
 support individual steps. Predicting unseen TEM morphology from unpaired
 serial data remains an open question.
 
-The highest measured comparison so far is **52.30% five-region Dice**
-from averaging the two frozen heads. This was a control. The
-[registered split](../progress/threads/five-split-depth.md) reached
+The two frozen heads averaged **52.30385% five-region Dice** as a
+control. The [directional correction](../progress/maps/directional-gaps-result.md)
+reached **52.30432%** and tied intensity alone. It failed its test.
+The [registered split](../progress/threads/five-split-depth.md) reached
 **51.77%**, beating the **48.81%** parent in all five regions. It lost
 to averaging and increased the mean longest omission by 131.43 nm. The
 parent retains the highest score among candidates that passed every
@@ -47,7 +48,7 @@ The controller reserved one scalar fit per excluded region, then queued
 the work at the three-run limit. Unchanged averaging and intensity alone
 are both required controls. The two interventions share the same number
 of selected pixels. A longer or equal mean omission length fails the
-claim even if Dice rises. No gain from the correction has been measured.
+claim even if Dice rises.
 
 The [recognition study](../progress/maps/reference-recognition.md) follows
 precision gains accompanied by losses in recall and route preference in
@@ -103,6 +104,15 @@ admitted a new [ranking comparison](../progress/threads/censored-tem-ranking.md)
 at 20:13 UTC. It entered the numeric queue at 20:14 with no training
 allowance. A low slot yield can result from poor ordering or an empty
 candidate pool. This study distinguishes the two.
+
+At 20:21:49 the [directional result](../progress/maps/directional-gaps-result.md)
+reported no shorter omission in any region on either grid. The two
+recovered chain pixels in T26 were also recovered by intensity alone.
+T28 abstained despite 47 bounded misses on overlap. All 32 jobs replayed.
+The controller started context ranking at 20:21:51. The
+[subsequent review](../progress/cycles/late-correction/interruptions/followup/review.json)
+requires evidence that competing curved paths can reach misses before
+testing how to rank them.
 
 The [prospective study](../progress/maps/live-study.md) began in the
 attached workspace at 15:22 UTC with the built-in backend. The controller

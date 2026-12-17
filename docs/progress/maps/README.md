@@ -27,6 +27,14 @@ separate what the archives establish from tests proposed for the next run.
 The [serial transfer result](serial-transfer-result.md) shows why most
 of the TEM detector's response disappeared at its original cutoff.
 
+The [straight-path result](directional-gaps-result.md) follows two
+recovered pixels back to the intensity control and explains the T28
+abstention. The [orientation proposal](orientation.md) tests a different
+question about recognition. Does transposing the same encoder window
+add useful information after restoring its axes? The
+[screening notes](../literature/orientation/README.md) include evidence
+for benefit and for harm.
+
 Three investigations follow the results on 17 December.
 
 - [Encoder depths and longer omissions](depth-readouts-result.md) checks

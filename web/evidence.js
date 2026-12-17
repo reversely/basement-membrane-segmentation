@@ -477,5 +477,69 @@ const evidenceViews=(()=>{
     refresh(false);
     return root;
   }
-  return {profiles,references,serial};
+  function gaps(t){
+    const {root,tools}=panel('gapEvidence','Where did the predicted course change?',
+      'Compare the same field at its training cutoffs. Open either image to see the original pixels. The table separates internal misses from chain ends and completely missed chains.');
+    const d=t.registration.design,r=t.outcome.results,names={late:'Frozen average',directional:'Opposing tips',intensity:'Intensity only'};
+    const cards=data.native_images?.[t.trial]||{};
+    const field=menu(tools,'Field',Object.keys(r.evaluations).sort().map(f=>[f,f]),params.get('field')||d.target);
+    const grid=menu(tools,'Grid',d.grids.map(g=>[g,g==='overlap'?'Overlap':'Original']),params.get('grid')||'overlap');
+    const rival=menu(tools,'Compare with',d.controls.map(a=>[a,names[a]]),params.get('control')||'late');
+    const images=el('div',null,'profile-images'),legend=key([['Agreement','#25e6a9'],['Missed drawing','#ffa22c'],['Outside drawing','#ea558a']]);
+    const wrap=el('div',null,'scroll'),note=el('p'),metrics=el('div',null,'metricRow');
+    root.append(metrics,images,legend,note,wrap,el('small',
+      'Counts refer to unique marked chain pixels. Requires a higher score counts gains that the changed cutoff alone would miss. The deployment images always use the original training calibration for that method.'));
+    const title={internal:'Internal',terminal:'End',whole:'Whole chain',coincident:'Coincident',ambiguous:'Shared type',
+                 originally_recovered:'Previously reached',all:'All traced'};
+    function render(){
+      const f=field.value,g=grid.value,c=rival.value,a=d.primary,row=r.evaluations[f][g];
+      const cardsForField=cards[f]?.arms,changes=row.sites.deployed[a+'-minus-'+c];
+      const deltaOmission=row.extra[g+'-'+a]-row.extra[g+'-'+c];
+      const deltaDice=row.scores[g+'-'+a].whole.dice-row.scores[g+'-'+c].whole.dice;
+      metrics.replaceChildren(metric('Dice change',(deltaDice>0?'+':'')+(100*deltaDice).toFixed(5)+' pp',tone(deltaDice)),
+        metric('Longest miss',(deltaOmission>0?'+':'')+nm(deltaOmission),tone(-deltaOmission)),
+        metric('Gained pixels',changes.all.gained.toLocaleString()),metric('Lost pixels',changes.all.lost.toLocaleString()));
+      images.replaceChildren();
+      for(const method of [c,a]){
+        const figure=el('figure'),label=g+'-'+method;
+        const score=row.scores[label].whole,card=cardsForField?.[label];
+        if(card&&card.threshold===row.thresholds[label]&&card.dice===score.dice){
+          const url='/api/trial-image?'+new URLSearchParams({trial:t.trial,field:f,arm:label});
+          const anchor=ref('',url),image=el('img');
+          image.alt=f+' · '+names[method]+' · '+g;
+          image.src=url+'&preview=1';image.dataset.arm=label;
+          image.onerror=()=>anchor.replaceWith(el('span','Local prediction could not be verified.'));
+          anchor.append(image);figure.append(anchor);
+        }else figure.append(el('small','Local image unavailable'));
+        const caption=el('figcaption');
+        caption.append(el('strong',names[method]+' · '+pct(score.dice)+' Dice'),
+          el('small','Precision '+pct(score.precision)+' · Recall '+pct(score.recall)),
+          el('small','Longest miss '+nm(row.extra[label])+' · Cutoff '+row.thresholds[label].toFixed(5)));
+        figure.append(caption);images.append(figure);
+      }
+      legend.hidden=!cardsForField;
+      const selected=r.proposals[f][g];
+      const decision=selected.status==='abstain'?'Both corrections abstained · '+selected.reason+'. ':
+        'Each correction selected '+selected.counts.directional.toLocaleString()+' pixels. '+
+        selected.shared_pixels.toLocaleString()+' were shared. ';
+      note.textContent=decision+'The original prediction had '+row.inventory.distinct_bounded_spans.toLocaleString()+
+        ' distinct bounded misses. Before matching the pixel budget, opposing tips offered '+
+        selected.available.directional.toLocaleString()+' pixels and intensity offered '+
+        selected.available.intensity.toLocaleString()+'.';
+      const table=el('table'),head=el('tr');
+      head.append(...['Original status','Sites','Gained','Lost','Requires a higher score'].map(s=>el('th',s)));
+      table.append(head);
+      for(const [k,name] of Object.entries(title)){
+        const v=changes[k],tr=el('tr');
+        tr.append(el('th',name),...[v.sites,v.gained,v.lost,v.gain_requires_raise].map(x=>el('td',x.toLocaleString())));
+        table.append(tr);
+      }
+      wrap.replaceChildren(table);
+    }
+    field.onchange=grid.onchange=rival.onchange=()=>{
+      persist({field:field.value,grid:grid.value,control:rival.value},root.id);render();
+    };
+    render();return root;
+  }
+  return {profiles,references,serial,gaps};
 })();

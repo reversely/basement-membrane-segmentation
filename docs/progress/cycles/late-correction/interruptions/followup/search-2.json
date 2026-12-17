@@ -1,0 +1,105 @@
+{
+  "server": "valency",
+  "started": "2026-12-17T20:22:52.325685+00:00",
+  "query": {
+    "id": "search-2",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Electron microscopy membrane segmentation intensity based ridge detection local contrast evidence contour completion false bridges between adjacent membranes",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  "plan": "b9192d250a29abe0d54109e11e3538009e618c00de239b2b2f7f07533c41c830",
+  "response_digest": "9dd34fd4c6d169c5d87a5b72400e635b169a93405f5395829a3238782d4beafa",
+  "papers": [
+    {
+      "id": "23085430",
+      "title": "A ridge-based framework for segmentation of 3D electron microscopy datasets.",
+      "doi": "10.1016/j.jsb.2012.10.002",
+      "source": "pubmed",
+      "base_id": "23085430",
+      "first_author": "Martinez-Sanchez, Antonio",
+      "author_count": 3,
+      "first_available": {
+        "value": "2012-10-17",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "21616152",
+      "title": "A differential structure approach to membrane segmentation in electron tomography.",
+      "doi": "10.1016/j.jsb.2011.05.010",
+      "source": "pubmed",
+      "base_id": "21616152",
+      "first_author": "Martinez-Sanchez, Antonio",
+      "author_count": 3,
+      "first_available": {
+        "value": "2011-05-17",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "24625523",
+      "title": "Robust membrane detection based on tensor voting for electron tomography.",
+      "doi": "10.1016/j.jsb.2014.02.015",
+      "source": "pubmed",
+      "base_id": "24625523",
+      "first_author": "Martinez-Sanchez, Antonio",
+      "author_count": 5,
+      "first_available": {
+        "value": "2014-03-10",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "17116405",
+      "title": "Segmentation of thin structures in electron micrographs using orientation fields.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "17116405",
+      "first_author": "Sandberg, Kristian",
+      "author_count": 2,
+      "first_available": {
+        "value": "2006-10-11",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "22003676",
+      "title": "Detection of neuron membranes in electron microscopy images using multi-scale context and radon-like features.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "22003676",
+      "first_author": "Seyedhosseini, Mojtaba",
+      "author_count": 7,
+      "first_available": {
+        "value": "2011",
+        "precision": "year",
+        "basis": "journal_issue"
+      }
+    },
+    {
+      "id": "19169423",
+      "title": "ENHANCEMENT OF CELL BOUNDARIES IN TRANSMISSION ELECTRON MICROSCOPY IMAGES.",
+      "doi": "",
+      "source": "pubmed",
+      "base_id": "19169423",
+      "first_author": "Tasdizen, Tolga",
+      "author_count": 4,
+      "first_available": {
+        "value": "2005",
+        "precision": "year",
+        "basis": "journal_issue"
+      }
+    }
+  ]
+}

@@ -83,6 +83,24 @@ Admit the controlled exploratory comparison. Endpoint direction adds a distinct 
 
 Opposing aligned tips will preferentially recover marked internal gaps beyond intensity alone, strictly shortening mean regional, T28 and every leave-one-region-out mean longest omission against both controls on both grids, while preserving overlap Dice and matched-training-recall held recall.
 
+### Do opposing tips recover more marked membrane than intensity alone?
+
+2026-12-17 · 20:21 UTC · Measured result · [Full entry](../cycles/journal.md#five-directional-gaps-result)
+
+Original vs intensity · Dice +0.00202 pp, matched held recall +0.00237 pp, omission +0.00000 nm, T28 +0.00000 nm (+0.0040% relative Dice).
+
+### Do opposing tips recover more marked membrane than intensity alone?
+
+2026-12-17 · 20:22 UTC · Interpretation · [Full entry](../cycles/journal.md#five-directional-gaps-interpretation)
+
+Close the directional recovery claim under the signed decision. On the original grid, directional correction changed Dice by +0.00000728 against late averaging and +0.00002019 against intensity alone. Corresponding held recall differences at matched training recall were −0.00000430 and +0.00002368. On the overlapping grid, Dice differences were +0.00000471 and 0, with matched held recall differences of +0.00000052 and −0.00000667. Mean longest omission, every regional omission and every leave-one-region-out mean changed by 0 nm against both controls on both grids. Route preference and faint-site differences were zero throughout.
+
+### Opposing endpoints and native contrast · propose
+
+2026-12-17 · 20:23 UTC · Literature review · [Full entry](../cycles/journal.md#five-directional-gaps-followup)
+
+The prior directional claim remains closed. Every regional longest omission was unchanged on both grids. The only two newly covered chain sites against late averaging had no advantage against intensity alone. Focal abstention despite numerous bounded misses also implicates proposal coverage. The strongest alternative is that contrast and thresholding explain apparent recovery, consistent with the bundled gap-closing method in 25143802. Curved extraction (26956730), orientation correlation (17116405) and anisotropic voting (24625523) motivate testing whether orientation along a path adds information once curved routes are equally available to both arms. Ridge modeling (23085430) motivates a competitive local contrast score.
+
 ## Related questions
 
 - [Can one head use two depths without losing T40?](five-split-depth.md)

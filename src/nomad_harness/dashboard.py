@@ -621,13 +621,15 @@ class Handler(BaseHTTPRequestHandler):
                 self.respond((directory/request.path[1:]).read_bytes(),
                              'text/javascript')
             elif request.path == '/api/research':
-                from .image_progress import DIRECTIONAL, directional_preview_fields, fixed_preview_fields
+                from .image_progress import (DIRECTIONAL, DIRECTIONAL_GAPS, directional_preview_fields,
+                                             directional_gap_preview_fields, fixed_preview_fields)
                 payload = live_trials(research(),commands=COMMANDS.read())
                 available = (PROJECT/'.nomad'/payload['comparison']['run']/'objects').is_dir()
                 fields = fixed_preview_fields(PROJECT,payload.get('best_fixed'))
-                native = {t['trial']:directional_preview_fields(PROJECT,t['trial'])
+                readers = {DIRECTIONAL:directional_preview_fields,DIRECTIONAL_GAPS:directional_gap_preview_fields}
+                native = {t['trial']:readers[op](PROJECT,t['trial'])
                           for a in payload['areas'] for t in a['threads'] if t.get('outcome')
-                          and t.get('registration',{}).get('design',{}).get('operator')==DIRECTIONAL}
+                          and (op:=t.get('registration',{}).get('design',{}).get('operator')) in readers}
                 self.respond(json.dumps(dict(payload,images=available,best_fixed_images=fields,
                                              native_images=native),allow_nan=False).encode(),
                              'application/json')

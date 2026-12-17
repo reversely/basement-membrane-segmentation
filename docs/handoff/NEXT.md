@@ -16,14 +16,15 @@ comparison needs its own allowance.
 - [Native flank evidence](../progress/cycles/flank-boundaries/protocol.md)
   requires lower held-row error, joint edge support and all-site coverage.
   Keep anatomical boundary accuracy unresolved.
-- [The late-average omission follow-up](../progress/maps/depth-readouts-result.md)
-  passed the [prerequisite review](../progress/cycles/omission-check/assessment.json).
-  The [registered comparison](../progress/cycles/late-correction/protocol.md)
-  tests tangent-guided recovery against unchanged late averaging and an
-  intensity-only correction with the same pixel budget. Review the
-  changes in marked coverage requiring a raised logit separately from
-  those explained by calibration alone. Check both grids and every
-  exclusion mean. A training recall residual above 0.000001 fails the test.
+- [Straight-path recovery](../progress/maps/directional-gaps-result.md)
+  failed every omission check. The [successor review](../progress/cycles/late-correction/interruptions/followup/review.json)
+  asks whether alternative curved routes can reach internal misses
+  before ordering them by contrast or directional evidence. Check the
+  shared candidate set on both grids first. Retain all abstentions.
+- The [orientation proposal](../progress/maps/orientation.md) tests
+  whether an exact transpose gives complementary recognition on the same
+  acquired tissue. Reproduce the score trigger, seek independent
+  admission and require the average to beat both individual views.
 
 The [difficulty review](../progress/cycles/difficulty-check/assessment.json)
 closed the 105-fit comparison as infeasible. Retain the bound alongside

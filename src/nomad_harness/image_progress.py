@@ -18,7 +18,9 @@ REFERENCE = 'reference-recognition'
 OVERLAP_OPERATORS = ('five-region','five-combinations','fixed-loss','refinement-transfer','site-control',
                      'objective-matrix','paired-draw','joint-readouts',REFERENCE)
 DIRECTIONAL = 'directional-continuity'
-FIELD_PREDICTION_OPERATORS = ('prompt-transfer','refinement','refinement-transfer','secondary-fusion',DIRECTIONAL,REFERENCE)
+DIRECTIONAL_GAPS = 'directional-gaps'
+FIELD_PREDICTION_OPERATORS = ('prompt-transfer','refinement','refinement-transfer','secondary-fusion',
+                              DIRECTIONAL,DIRECTIONAL_GAPS,REFERENCE)
 
 
 def read(path):
@@ -72,10 +74,37 @@ def _directional_key(design):
     return f"draw-{design['seed_offset']}-{design['primary']}"
 
 
+def _gap_arms(design):
+    """The two sampling grids have separate native score maps and deployment cutoffs."""
+    from interplane.interruption_assessment import ARMS, CANDIDATE, CONTROLS, GRIDS, key
+
+    if (design['operator']!=DIRECTIONAL_GAPS or design['branch']!='interruptions'
+            or design['search']!='all' or design['primary']!=CANDIDATE
+            or design['controls']!=list(CONTROLS) or design['arms']!=list(ARMS)
+            or design['grids']!=list(GRIDS)):
+        raise ValueError('Unexpected directional gap comparison')
+    return {key(a,g):(g,a) for g in GRIDS for a in ARMS}
+
+
 def released_case(design, record, arm=None):
     result = record['results']
     if design.get('operator')=='native-boundary':
         raise PermissionError('Boundary profiles have no overlap prediction')
+    if design.get('operator')==DIRECTIONAL_GAPS:
+        options = _gap_arms(design)
+        primary = 'overlap-'+design['primary']
+        candidate = primary if arm is None else arm
+        if not isinstance(candidate,str) or candidate not in options:
+            raise PermissionError('Arm is outside the published directional gap comparison')
+        summary = result['summary']
+        if (summary['candidate']!=primary or summary['inventory']!=design['result']
+                or summary['receipt']!=digest({k:v for k,v in summary.items() if k!='receipt'})
+                or summary['prediction_met']!=result['prediction_met']
+                or any(set(rows)!=set(MARKED) for rows in
+                       (summary['fields'],result['evaluations'],result['predictions'],result['proposals']))
+                or result['barrier']!=digest(result['predictions'])):
+            raise ValueError('Changed directional gap decision or prediction barrier')
+        return candidate,summary
     if design.get('operator')==DIRECTIONAL:
         key = _directional_key(design) if arm is None else arm
         options = _directional_arms(design)
@@ -112,6 +141,9 @@ def released_case(design, record, arm=None):
 def candidate_format(design, record, arm=None):
     candidate,_ = released_case(design,record,arm)
     operator, search = design.get('operator'), design.get('search')
+    if operator==DIRECTIONAL_GAPS:
+        _,method = _gap_arms(design)[candidate]
+        return method,candidate+'.npy'
     if operator==DIRECTIONAL:
         draw,method = _directional_arms(design)[candidate]
         prefix = '' if method in ('middle','adjacent') else draw['trial']+'-'
@@ -136,7 +168,18 @@ def candidate_format(design, record, arm=None):
 
 def candidate_fields(design, record, arm=None):
     result = record['results']
-    candidate,_ = released_case(design,record,arm)
+    candidate,case = released_case(design,record,arm)
+    if design.get('operator')==DIRECTIONAL_GAPS:
+        grid,method = _gap_arms(design)[candidate]
+        metrics = {}
+        for field,summary in case['fields'].items():
+            row = result['evaluations'][field][grid]
+            if (row['thresholds'][candidate]!=row['calibration'][method]['threshold']
+                    or summary['thresholds'][candidate]!=row['thresholds'][candidate]
+                    or summary['metrics'][candidate]['whole']!=row['scores'][candidate]['whole']):
+                raise ValueError('Different directional gap cutoff or measured score')
+            metrics[field] = row['scores'][candidate]['whole']
+        return metrics
     if design.get('operator')==REFERENCE:
         labels = {'overlap-'+a for a in design['arms']}
         for field,row in result['fields'].items():
@@ -206,8 +249,9 @@ def trial_previews(project):
         try:
             root, registration, record, identity = _release(project,name)
             design = registration['design']
-            if design.get('operator')==DIRECTIONAL:
-                for field,card in _directional_cards(root,registration,record,identity).items():
+            if design.get('operator') in (DIRECTIONAL,DIRECTIONAL_GAPS):
+                cards = _gap_cards if design['operator']==DIRECTIONAL_GAPS else _directional_cards
+                for field,card in cards(root,registration,record,identity).items():
                     if field not in previews or card['completed'] > previews[field]['completed']:
                         previews[field] = card
                 continue
@@ -239,7 +283,10 @@ def prediction_receipt(root, design, identity, field, candidate):
 
 
 def _receipt(root, design, identity, field, method, phase, rows):
-    fold = MARKED[field]['group']
+    return _fold_receipt(root,design,identity,MARKED[field]['group'],method,phase,rows)
+
+
+def _fold_receipt(root, design, identity, fold, method, phase, rows):
     matches = [row for row in rows if row[1:3]==(fold,method)]
     if len(matches)!=1:
         raise ValueError('Missing or ambiguous published prediction')
@@ -333,6 +380,106 @@ def directional_preview_fields(project, name):
         return _directional_cards(*_release(project,name))
     except (OSError, ValueError, KeyError, sqlite3.Error):
         return {}
+
+
+def _gap_products(root, registration, record, identity, fields, grids):
+    """Bind deployed measurements to the fit, native prediction and grid-specific evaluation."""
+    from interplane.interruption_assessment import _verify
+    from interplane.interruption_trial import require_seal
+
+    design, result = registration['design'],record['results']
+    summary = result['summary']
+    if design['proposal']!=root.name or set(registration['inputs'])!=set(GROUPS):
+        raise ValueError('Unexpected gap trial or fold assignment')
+    fits = score_rows(root,identity,'fit')
+    predictions = score_rows(root,identity)
+    evaluations = score_rows(root,identity,'evaluate')
+    trained = {}
+    for fold,split in registration['inputs'].items():
+        test = {f for f,m in MARKED.items() if m['group']==fold}
+        if set(split['test'])!=test or set(split['train'])!=set(MARKED)-test:
+            raise ValueError('Changed gap training or evaluation fields')
+        fit,_,_ = _fold_receipt(root,design,identity,fold,'correction','fit',fits)
+        trained[fold] = dict(fit=result['fits'][fold],policy=result['policies'][fold],
+                             proposals=result['training_proposals'][fold],
+                             calibration={g:summary['grids'][g]['calibration'][fold] for g in design['grids']})
+        policy = trained[fold]['policy']
+        if (fit['result']!=trained[fold] or policy['authorization']!=design['assessment']
+                or policy['inventory']!=design['result']
+                or policy['fold']!=fold or trained[fold]['fit']['fold']!=fold):
+            raise ValueError('Different gap calibration or authorization')
+    if require_seal(trained,result['predictions'])!=result['barrier']:
+        raise ValueError('Unverified gap prediction barrier')
+    directories = {}
+    for field in fields:
+        fold = MARKED[field]['group']
+        receipt,_,directory = _receipt(root,design,identity,field,field,'predict',predictions)
+        prediction = result['predictions'][field]
+        report = summary['fields'][field]
+        if receipt['result']!=prediction or prediction['proposals']!=result['proposals'][field]:
+            raise ValueError('Changed field prediction or gap proposals')
+        for grid in grids:
+            job = field+'-'+grid
+            evaluated,_,_ = _receipt(root,design,identity,field,job,'evaluate',evaluations)
+            row = result['evaluations'][field][grid]
+            _verify(row,field,grid)
+            trace = prediction['proposals'][grid]
+            if (evaluated['result']!=dict(barrier=result['barrier'],measurement=row)
+                    or evaluated['products']['details.json.gz']!=row['assessment']['details']
+                    or report['measurements'][grid]!=row['receipt']
+                    or row['inventory']['result']!=design['result']
+                    or row['calibration']!=trained[fold]['calibration'][grid]
+                    or row['products']!=prediction['products'][grid]
+                    or trace['product']!=job+'.json.gz' or trace['sha256']!=receipt['products'][trace['product']]):
+                raise ValueError('Different gap measurement, trace or fold calibration')
+            for method,products in row['products'].items():
+                label = grid+'-'+method
+                if (products['map']!=receipt['products'][label+'.npy']
+                        or products['proposals']!=receipt['products'][label+'.proposals.json']
+                        or report['thresholds'][label]!=row['thresholds'][label]
+                        or report['metrics'][label]['whole']!=row['scores'][label]['whole']):
+                    raise ValueError('Unbound gap product, threshold or measurement')
+        directories[field] = directory
+    return directories
+
+
+def _gap_cards(root, registration, record, identity):
+    design = registration['design']
+    primary,summary = released_case(design,record)
+    options = _gap_arms(design)
+    _gap_products(root,registration,record,identity,MARKED,design['grids'])
+    cards = {}
+    for field,report in summary['fields'].items():
+        arms = {}
+        for label,(grid,method) in options.items():
+            whole = report['metrics'][label]['whole']
+            arms[label] = dict(grid=grid,method=method,threshold=report['thresholds'][label],
+                               **{m:whole[m] for m in ('dice','precision','recall')})
+        cards[field] = dict(trial=root.name,candidate=primary,arm=primary,arms=arms,grid=arms[primary]['grid'],
+                            completed=record['completed'],dice=arms[primary]['dice'])
+    return cards
+
+
+def directional_gap_preview_fields(project, name):
+    """All six native grid/arm overlays, only after the signed comparison has been released."""
+    try:
+        return _gap_cards(*_release(project,name))
+    except (OSError, ValueError, KeyError, sqlite3.Error):
+        return {}
+
+
+def _gap_prediction(root, registration, record, identity, field, label):
+    design = registration['design']
+    grid,method = _gap_arms(design)[label]
+    directory = _gap_products(root,registration,record,identity,[field],[grid])[field]
+    row = record['results']['evaluations'][field][grid]
+    path = directory/(label+'.npy')
+    if path.is_symlink() or sha256(path)!=row['products'][method]['map']:
+        raise ValueError('Changed native gap score map')
+    score = np.load(path,mmap_mode='r',allow_pickle=False)
+    if score.dtype!=np.float32 or not np.isfinite(score).all() or np.ptp(score)==0:
+        raise ValueError('Expected a finite native gap prediction')
+    return score,row['calibration'][method]['threshold']
 
 
 def _directional_source(project, registration, draw, field, method):
@@ -457,7 +604,9 @@ def trial_overlay(project, name, field, preview, arm=None):
     metrics = candidate_fields(design,record,label)
     if field not in metrics:
         raise PermissionError('Field is outside the published comparison')
-    if design['operator']==DIRECTIONAL:
+    if design['operator']==DIRECTIONAL_GAPS:
+        score,threshold = _gap_prediction(root,registration,record,identity,field,label)
+    elif design['operator']==DIRECTIONAL:
         score = _directional_prediction(project,root,registration,record,identity,field,label)
         threshold = metrics[field]['threshold']
         if score.dtype!=np.float32 or not np.isfinite(score).all():

@@ -2,7 +2,7 @@
 
 [Research map](../research-map.md) · Encoder and learned features · [Open in the dashboard](http://127.0.0.1:8765/research?area=representation&thread=five-directional-gaps)
 
-**Registered** · Admit the controlled exploratory comparison. Endpoint direction adds a distinct test beyond depth mixing and native contrast. Late averaging reached 52.30% overlap Dice, gaining 3.497 percentage points over the middle head while increasing mean longest omission by 71.34 nm. T28 lost 396.44 nm on the original grid and 174.80 nm on overlap. T32 and T40 also lost extent on both grids. The audit resolved assignment provenance and confirmed registered inputs, training separation and bounded misses throughout, including 50/47 held T28 spans. Frozen late averaging and equal-budget intensity-only correction adequately control the comparison. Preserve the shared training-only increment, calibration and prediction lock.
+**Discard** · 32 conditions failed. Overlap vs late · Dice +0.00047 pp, matched held recall +0.00005 pp, omission +0.00000 nm, T28 +0.00000 nm (+0.0009% relative Dice).
 
 ## What would distinguish the explanations?
 
@@ -19,15 +19,68 @@ Compare paired results against unchanged late averaging and an otherwise identic
 
 [Evidence and literature](../maps/directional-gaps.md) · [Study protocol](../cycles/late-correction/protocol.md)
 
-[Trial protocol](../experiments/five-directional-gaps/protocol.md) · [Matched inputs](../experiments/five-directional-gaps/registration.json)
+## Paired results
+
+Fields are averaged within regions. Each region then has equal weight. Relative change divides the Dice difference by the parent mean. Wins count positive regional Dice differences. The repeated training draws use the same fields.
+
+| Comparison | Scope | Parent Dice | New Dice | Change | Relative | Precision Δ | Recall Δ | Wins |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Direction vs intensity | Five regions · Original | 50.69% | 50.69% | +0.002 pp | +0.004% | +0.002 pp | +0.002 pp | 1/5 |
+| Direction vs late | Five regions · Original | 50.69% | 50.69% | +0.001 pp | +0.001% | -0.001 pp | +0.003 pp | 2/5 |
+| Direction vs intensity | Five regions · Overlap | 52.30% | 52.30% | +0.00 pp | +0.00% | +0.00 pp | +0.00 pp | 0/5 |
+| Direction vs late | Five regions · Overlap | 52.30% | 52.30% | +0.000 pp | +0.001% | -0.000 pp | +0.002 pp | 2/5 |
+
+### Did the same change help review?
+
+| Comparison | Scope | Recovery Δ | Faint reach Δ | Route preference Δ | Ten-slot retrieval Δ |
+| --- | --- | --- | --- | --- | --- |
+| Direction vs intensity | Five regions · Original | +0.00 pp | +0.00 pp | +0.00 pp | +0.00 pp |
+| Direction vs late | Five regions · Original | +0.00 pp | +0.00 pp | +0.00 pp | +0.00 pp |
+| Direction vs intensity | Five regions · Overlap | +0.00 pp | +0.00 pp | +0.00 pp | +0.00 pp |
+| Direction vs late | Five regions · Overlap | +0.00 pp | +0.00 pp | +0.00 pp | +0.00 pp |
+
+[Trial protocol](../experiments/five-directional-gaps/protocol.md) · [Matched inputs](../experiments/five-directional-gaps/registration.json) · [Measurements](../experiments/five-directional-gaps/results.json)
 
 [Score-triggered screening and next intervention](../cycles/late-correction/interruptions/screening.json)
 
+## Observed outcomes
+
+Each omission difference must be negative. Ties fail. Keep the unchanged and equal-area controls separate.
+
+| Grid | Control | Region | Dice Δ | Omission Δ (nm) | Mean without region (nm) |
+| --- | --- | --- | --- | --- | --- |
+| original | intensity | T01 | +0.000 pp | +0.000 | +0.000 |
+| original | intensity | T24 | +0.010 pp | +0.000 | +0.000 |
+| original | intensity | T28 | +0.000 pp | +0.000 | +0.000 |
+| original | intensity | T32 | +0.000 pp | +0.000 | +0.000 |
+| original | intensity | T40 | +0.000 pp | +0.000 | +0.000 |
+| original | late | T01 | +0.000 pp | +0.000 | +0.000 |
+| original | late | T24 | +0.005 pp | +0.000 | +0.000 |
+| original | late | T28 | +0.000 pp | +0.000 | +0.000 |
+| original | late | T32 | -0.007 pp | +0.000 | +0.000 |
+| original | late | T40 | +0.005 pp | +0.000 | +0.000 |
+| overlap | intensity | T01 | +0.000 pp | +0.000 | +0.000 |
+| overlap | intensity | T24 | +0.000 pp | +0.000 | +0.000 |
+| overlap | intensity | T28 | +0.000 pp | +0.000 | +0.000 |
+| overlap | intensity | T32 | +0.000 pp | +0.000 | +0.000 |
+| overlap | intensity | T40 | +0.000 pp | +0.000 | +0.000 |
+| overlap | late | T01 | +0.000 pp | +0.000 | +0.000 |
+| overlap | late | T24 | +0.008 pp | +0.000 | +0.000 |
+| overlap | late | T28 | +0.000 pp | +0.000 | +0.000 |
+| overlap | late | T32 | -0.006 pp | +0.000 | +0.000 |
+| overlap | late | T40 | +0.000 pp | +0.000 | +0.000 |
+
+[Source records](../experiments/five-directional-gaps/results.json)
+
 ## Next decision
 
-Verify all measurements after the prediction lock.
+Eligible for a feasibility check · Generate a shared set of curved paths between frozen prediction endpoints using a fixed spatial corridor and curvature bound independent of drawings and image orientation. Rank paths by native transverse ridge contrast alone or by the identical score plus agreement between successive path tangents and local image orientations. Keep candidate generation identical. This isolates distributed orientation scoring from the prior straight-chord intervention.
 
 [Screened literature and proposals](../literature/representation/README.md) · [Screening decisions](../literature/representation/screening.json)
+
+**Future protocol** · [Can curvature-adaptive paths recover marked internal gaps beyond contrast alone without increasing false bridges? Compare curvature-constrained paths with equal-budget contrast-only paths, straight directional chords and frozen late averaging on independent acquisitions. Freeze calibration and proposal budgets before evaluation. Measure proposal coverage, longest omission, matched held recall and independently adjudicated false bridges on both grids. Assess native transverse intensity profiles separately from blinded anatomical tracing, retaining abstentions and terminal and whole-chain misses.](../literature/agenda.md#after-five-directional-gaps)
+
+Verify access to aligned clean images, drawings, frozen predictions, physical pixel scales and region assignments. Before scoring, verify that shared candidates reach marked internal misses and permit competing routes on both grids. If absent, defer the ranking test and report proposal failure. Independent acquisitions and blinded anatomical adjudication of proposed connections are required before claiming generalization or unchanged false-bridge frequency.
 
 ## Worklog
 
@@ -48,6 +101,30 @@ Admit the controlled exploratory comparison. Endpoint direction adds a distinct 
 2026-12-17 · 19:39 UTC · Registration · [Full entry](../cycles/journal.md#five-directional-gaps-registration)
 
 Opposing aligned tips will preferentially recover marked internal gaps beyond intensity alone, strictly shortening mean regional, T28 and every leave-one-region-out mean longest omission against both controls on both grids, while preserving overlap Dice and matched-training-recall held recall.
+
+### Do opposing tips recover more marked membrane than intensity alone?
+
+2026-12-17 · 20:21 UTC · Measured result · [Full entry](../cycles/journal.md#five-directional-gaps-result)
+
+Original vs intensity · Dice +0.00202 pp, matched held recall +0.00237 pp, omission +0.00000 nm, T28 +0.00000 nm (+0.0040% relative Dice).
+
+### Do opposing tips recover more marked membrane than intensity alone?
+
+2026-12-17 · 20:22 UTC · Interpretation · [Full entry](../cycles/journal.md#five-directional-gaps-interpretation)
+
+Close the directional recovery claim under the signed decision. On the original grid, directional correction changed Dice by +0.00000728 against late averaging and +0.00002019 against intensity alone. Corresponding held recall differences at matched training recall were −0.00000430 and +0.00002368. On the overlapping grid, Dice differences were +0.00000471 and 0, with matched held recall differences of +0.00000052 and −0.00000667. Mean longest omission, every regional omission and every leave-one-region-out mean changed by 0 nm against both controls on both grids. Route preference and faint-site differences were zero throughout.
+
+### Opposing endpoints and native contrast · propose
+
+2026-12-17 · 20:23 UTC · Literature review · [Full entry](../cycles/journal.md#five-directional-gaps-followup)
+
+The prior directional claim remains closed. Every regional longest omission was unchanged on both grids. The only two newly covered chain sites against late averaging had no advantage against intensity alone. Focal abstention despite numerous bounded misses also implicates proposal coverage. The strongest alternative is that contrast and thresholding explain apparent recovery, consistent with the bundled gap-closing method in 25143802. Curved extraction (26956730), orientation correlation (17116405) and anisotropic voting (24625523) motivate testing whether orientation along a path adds information once curved routes are equally available to both arms. Ridge modeling (23085430) motivates a competitive local contrast score.
+
+### Eligible for a feasibility check · Do opposing tips recover more marked membrane than intensity alone?
+
+2026-12-17 · 20:23 UTC · Source decision · [Full entry](../cycles/journal.md#five-directional-gaps-inputs)
+
+The curved paths are candidate model outputs constrained by observed prediction endpoints. They do not insert anatomy or fabricate image examples. Ranking uses acquired image information and derived orientation scores, with shuffled fields as an allowed control. The test depends on candidate coverage of annotated misses. Independent acquisitions and blinded adjudication are required only for subsequent biological claims.
 
 ## Related questions
 
