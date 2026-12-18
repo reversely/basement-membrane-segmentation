@@ -6,6 +6,17 @@ or **[proposed]** (an inference awaiting confirmation). Decisions are
 recorded with the user's wording in [DECISIONS.md](DECISIONS.md). Current
 implementation state is in [HANDOFF.md](../HANDOFF.md).
 
+## 0. The brief and the answer
+
+**[decided]** The brief asks for a proof of concept: automated segmentation of
+basement membranes in TEM and SBF-SEM of human lung, and quantification of
+thickness, continuity, local interruptions and irregularities, possibly
+revealing unrecognised patterns. The answer this project gives is **a harness
+researchers can use that reliably helps correct errors**: it finds recurring
+segmentation and measurement errors, uses the scarce SBF-SEM data to explain
+and correct them, and proves each correction against a control before it is
+applied. Image models read pixels; the agent works on their measurements.
+
 ## 1. What this is
 
 **[decided]** The aim is a harness in which agents autonomously run the loop a
