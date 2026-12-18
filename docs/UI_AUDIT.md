@@ -35,10 +35,10 @@ Controls built dynamically in JavaScript are inventoried during live inspection.
 
 - **Observed:** the dashboard server imports the old research map, trial
   records, desk, cycle records and grid inference. Those modules are in
-  `archive/src/nomad_harness`, and the run state they read was deleted from
-  `.nomad` on 2026-12-17. Data-backed dashboard views cannot render their
-  former content. Replacing their data sources with the bmseg ledger is part of
-  "adapt".
+  `archive/src/nomad_harness`. A [partial recovery](../HANDOFF.md#partial-recovery-of-the-december-17-local-runs)
+  restored trial, desk and cycle records under `.nomad/` on this machine.
+  The missing `lung01` and incomplete trial histories limit historical
+  coverage. Adapting the dashboard to the bmseg ledger remains planned.
 - **Observed:** the workspace's imported collections lived in
   `.nomad/microscopy/workspace.sqlite`, which was deleted. `microscopy/nomad_data.py`
   can re-import from the verified sources, which are now under
@@ -48,6 +48,16 @@ Controls built dynamically in JavaScript are inventoried during live inspection.
   must be re-pointed to full planes.
 - **Observed:** the presentation's data are static files
   (`web/presentation/data/pilot.json`, `study.json`).
+
+## Documentation check on December 17
+
+In Chrome, the [local documentation view](../HANDOFF.md#local-interface-for-documentation)
+showed all five dashboard panels for T26 and T05. The comparison link opened
+T05 alongside T17. The monitor listed `transfer01`, `inner01` and `overlap01`
+and loaded the `inner01` score table and masks. The research map, challenge,
+method and worklog loaded. The presentation advanced from Introduction to
+TEM. Microscopy opened the imported collection and the studio displayed
+the registered stack. This check covers display and navigation only.
 
 ## Inventory
 

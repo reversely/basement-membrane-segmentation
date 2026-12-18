@@ -69,7 +69,50 @@ Everything the earlier harness tracked is kept byte-for-byte under `archive/`
 at its original relative paths: `docs/`, `src/nomad_harness`, `src/interplane`,
 `artifacts/`,
 `studies/`, `scripts/` and `tests/`. Work that was uncommitted when the carve
-started is on the branch `archive/pre-carve-2026-12-17`. Local run state under
-`.nomad/` (trials, lung01, desk, story screenshots, evidence zips) was never
-tracked and was deleted on 2026-12-17 after the fitted heads were extracted; it
-cannot be recovered.
+started is on the branch `archive/pre-carve-2026-12-17`.
+
+### Local interface for documentation
+
+Open the [dashboard](http://127.0.0.1:8768/), [run monitor](http://127.0.0.1:8768/monitor?run=inner01),
+[presentation](http://127.0.0.1:8768/presentation/), [microscopy workspace](http://127.0.0.1:8766/)
+or [studio](http://127.0.0.1:8767/?workspace=reconstruction).
+On this machine, restart with `.\.nomad\interface-documentation\start.ps1`
+from the repository root. The local launcher, scores and screenshots are
+Git-ignored. They depend on the adjacent `bms-ui-reference` worktree at
+`1081c7f` and its Python environments.
+
+The original web files are unchanged. Directory junctions give the dashboard
+access to the recovered records. The documentation server on port 8768 also
+serves the missing best-candidate overlays. The nine maps in
+`.nomad/interface-documentation/reproduced/` were regenerated from the saved
+joint heads. Head hashes, thresholds and whole-field counts for drawn, predicted
+and intersecting pixels match the archived publication. The original trial
+ledger is still missing. Use these views as historical UI documentation only.
+
+### Partial recovery of the December 17 local runs
+
+The cleanup removed untracked run data after the fitted heads were extracted.
+A Windows shadow copy on this machine preserved state through about 03:05
+Toronto time on December 17. The restore under `.nomad/` totals 8,694 files
+(44.85 GB), including the separate Git fixture below. Each file was checked
+by SHA-256 against its source. The existing bmseg scores and ledger were left
+in place. The recovered files remain local and Git ignores them.
+
+- `inner01`, `overlap01` and `transfer01` have complete ledgers. All 208
+  committed jobs have their referenced objects.
+- `trials/` has 22 complete ledgers. The snapshot caught `cofi-lung`,
+  `foreground-five-nonlinear-head` and `fusion-encoder-depth-repeat` running,
+  and `loss-five-nonlinear-head` blocked. These are historical states. No jobs
+  were resumed. The two `contour-nonlinear-head` directories held only locks.
+  Checks covered 1,647 committed trial receipts and 3,069 output files.
+- Other recovered material includes `cycles/`, `desk/`, `observations/`,
+  `literature/`, the dashboard JSON snapshot and both CoFi checkpoints.
+  The synthetic `monitored02` fixture came separately from the checksum-verified
+  Git archive in `9573f24`. All 33 recovered SQLite databases passed
+  `PRAGMA integrity_check`.
+
+No copy of `lung01`, the original microscopy workspace, later trial work,
+story screenshots or evidence ZIPs was found. The 55 published results in
+[`archive/docs/progress/experiments/`](archive/docs/progress/experiments/)
+passed registration and result digest checks. Of those, 31 lack a recovered
+trial ledger and two have only a partial ledger. Replay has not been tested.

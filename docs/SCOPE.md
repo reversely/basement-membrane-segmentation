@@ -165,6 +165,10 @@ a class board:
 The class board shows each appearance class, its verdicts and its scored effect.
 The UI comes after the loop works inside the harness.
 
+**[decided]** Keep the earlier interface runnable locally for documentation.
+Use its original layout and controls. Distinguish recovered records from
+reproduced previews in the [handoff](../HANDOFF.md#local-interface-for-documentation).
+
 ## 9. Platform and portability
 
 - **[decided]** This repository is the development sandbox. The work will be
