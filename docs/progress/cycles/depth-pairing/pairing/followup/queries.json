@@ -1,0 +1,28 @@
+[
+  {
+    "id": "search-1",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Multiscale intermediate and deep feature fusion for electron microscopy membrane segmentation complementary boundary localization and faint contour recovery",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  {
+    "id": "search-2",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Logit averaging calibration and confidence suppression in segmentation ensembles precision recall tradeoffs fragmented thin structures and boundary continuity",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  }
+]

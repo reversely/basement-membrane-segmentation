@@ -1,0 +1,60 @@
+{
+  "response_digest": "71be72104dc1d05da1b9be0b9b3f8a50a6f0a1fb78b561612e76b818c654e0ff",
+  "turn": "dd085198157cd36f23253b022bfb16bc2121e4ad65cc38f1560e62a1849ded04",
+  "usage": {
+    "input_tokens": 10324,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 267,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T23:36:01.674815+00:00",
+  "trial": "five-verified-centering",
+  "review": "249ea495e049d19307264576ab02a84f3e2bf93a9bf46ba6a41e9c8c0466f486",
+  "classification": {
+    "inputs": [
+      {
+        "section": "change",
+        "origin": "acquired",
+        "evidence": "Using drawings alone, pair tiles with high versus low traced membrane length per area."
+      },
+      {
+        "section": "change",
+        "origin": "derived",
+        "evidence": "Freeze clean-image detector maps before intervention."
+      },
+      {
+        "section": "change",
+        "origin": "derived",
+        "evidence": "Construct two equal-size score pools containing the identical target and common remainder, exchanging only the paired context tiles."
+      },
+      {
+        "section": "control",
+        "origin": "derived",
+        "evidence": "Apply the frozen absolute cutoff to both pools."
+      },
+      {
+        "section": "control",
+        "origin": "derived",
+        "evidence": "Include equal-density tile exchanges matched for area and tile count."
+      },
+      {
+        "section": "prerequisites",
+        "origin": "acquired",
+        "evidence": "registered drawings"
+      },
+      {
+        "section": "prerequisites",
+        "origin": "derived",
+        "evidence": "recoverable frozen scores, original cutoff conventions"
+      },
+      {
+        "section": "prerequisites",
+        "origin": "derived",
+        "evidence": "sufficient disjoint tiles for both exchanges in each region"
+      }
+    ],
+    "reason": "The diagnostic requires recoverable detector scores and enough disjoint tiles selected from registered drawings. Exchanging observed scores creates derived comparison pools without fabricating images or anatomy. Independent fields and exhaustive labels are needed only for subsequent biological claims or cutoff selection, so they are excluded from the diagnostic’s dependencies."
+  },
+  "decision": "eligible"
+}

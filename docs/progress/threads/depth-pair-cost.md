@@ -136,6 +136,24 @@ Do not advance the spatial readout. The signed forecast failed seven criteria. E
 
 The defensible hypothesis is that native ridge orientation selectively validates proposed membrane continuations beyond information already encoded in contextual responses. Orientation correlation and differential ridge models motivate this distinction. The strongest external counterevidence is reported improvement from probability maps alone (1506.05849v1). Locally, the previous spatial model lost overlap Dice against matched pointwise mixing even at training-matched recall, with longer omissions against the mean. Its advantage over fixed smoothing therefore fails to establish useful learned spatial integration.
 
+### Does averaging two depths beat two heads at one depth?
+
+2026-12-18 · 00:08 UTC · Measured result · [Full entry](../cycles/journal.md#five-depth-pairing-result)
+
+Cross-depth pairing changed overlap Dice by +3.869 pp (+8.04% relative). The paired 95% interval was +3.629 pp to +4.109 pp. Withheld for original/matched_recall_vs_u, original/omission_nm_vs_u, original/T28_omission_nm_vs_u, original/omission_nm_vs_m, original/T28_omission_nm_vs_m, overlap/matched_recall_vs_u, overlap/omission_nm_vs_u, overlap/T28_omission_nm_vs_u, overlap/omission_nm_vs_m, overlap/T28_omission_nm_vs_m.
+
+### Does averaging two depths beat two heads at one depth?
+
+2026-12-18 · 00:09 UTC · Interpretation · [Full entry](../cycles/journal.md#five-depth-pairing-interpretation)
+
+Recognition improved, but advancement is withheld. Original/overlap Dice deltas were +0.03586/+0.03869 against balanced same-depth ensembles, +0.02595/+0.03431 against middle-depth ensembles, +0.04576/+0.04307 against final-depth ensembles, +0.02735/+0.03607 against middle singles and +0.04685/+0.04344 against final singles. Shared schedules yielded −0.00022/−0.00025. Against the two crossed orientations, deltas were +0.00015/+0.00030 and −0.00015/−0.00030. The five overlap paired effects were +0.03630, +0.03870, +0.04170, +0.03826 and +0.03849, with 95% Student interval [0.03629, 0.04109]. All five regions and every leave-one-region-out mean were positive on both grids.
+
+### Does averaging two depths beat two heads at one depth?
+
+2026-12-18 · 00:09 UTC · Literature review · [Full entry](../cycles/journal.md#five-depth-pairing-literature)
+
+Test whether unequal logit scales allow one depth to suppress faint segments supported by the other. Multiscale EM boundary detection motivates complementary information (1703.08493v2). Boundary ambiguity can distort confidence (42959760), while ensemble recovery depends on shared positive evidence (38978709). Calibration does not reliably improve sensitivity (2209.09563v1). These abstract-level claims motivate a hypothesis only.
+
 ## Related questions
 
 - [Can one head use two depths without losing T40?](five-split-depth.md)

@@ -80,6 +80,35 @@ function revealSection(){
   }
 }
 
+function reviewedSources(reviews){
+  const section=document.createElement('section');
+  section.className='reviewedSources';
+  const heading=document.createElement('h2');
+  heading.textContent='Evidence behind the next comparison';
+  section.append(heading);
+  for(const review of reviews){
+    const note=document.createElement('p');
+    const source=document.createElement('a');
+    source.href=repo+review.source;
+    source.textContent='Signed review';
+    note.append('Valency · '+review.screened+' screened · '+review.papers.length+' cited · ',source);
+    const finding=document.createElement('p'),limits=document.createElement('p');
+    finding.textContent=review.finding;
+    limits.textContent=review.limitation;
+    const list=document.createElement('ol');
+    for(const paper of review.papers){
+      const item=document.createElement('li'),link=document.createElement('a');
+      link.href=paper.url;
+      link.textContent=paper.title;
+      link.dataset.paper=paper.id;
+      item.append(link,document.createElement('br'),paper.reason);
+      list.append(item);
+    }
+    section.append(note,finding,limits,list);
+  }
+  return section;
+}
+
 async function load(){
   const active=$('documents').querySelector('a[href="'+location.pathname+'"]');
   if(active)active.setAttribute('aria-current','page');
@@ -89,6 +118,7 @@ async function load(){
   const article=$('brief');
   $('source').href=repo+data.source;
   article.innerHTML=readerFor(data).render(data.markdown);
+  if(data.reviews?.length)article.append(reviewedSources(data.reviews));
   if(data.figures){
     const figure=document.createElement('section');
     figure.className='studyFigures';

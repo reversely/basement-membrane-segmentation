@@ -1,0 +1,85 @@
+{
+  "response_digest": "1e26915c6ce4e2f5cf5ff1a3047a4f407b9152af7a3337b9df156c6882a2fb07",
+  "turn": "c337ba67fad9eec0151134a5b511f0a6e56e3e9c9233c361fe2d5117511a2140",
+  "usage": {
+    "input_tokens": 10345,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 363,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-18T00:10:16.240783+00:00",
+  "trial": "five-depth-pairing",
+  "review": "90568d38a85fe3d5507750154b81fbe4060fb6a4fc75abdfcbfc020c6beec404",
+  "classification": {
+    "inputs": [
+      {
+        "section": "change",
+        "origin": "acquired",
+        "evidence": "the same valid image pixels"
+      },
+      {
+        "section": "change",
+        "origin": "acquired",
+        "evidence": "omitted drawn segments"
+      },
+      {
+        "section": "change",
+        "origin": "derived",
+        "evidence": "Within each training fold, estimate each head's logit standard deviation over the same valid image pixels."
+      },
+      {
+        "section": "change",
+        "origin": "derived",
+        "evidence": "Divide each logit by its positive training standard deviation without centering, then average equally."
+      },
+      {
+        "section": "control",
+        "origin": "acquired",
+        "evidence": "supervision"
+      },
+      {
+        "section": "control",
+        "origin": "derived",
+        "evidence": "Cross raw and normalized fusion with both crossed orientations, middle-middle and final-final pairs."
+      },
+      {
+        "section": "control",
+        "origin": "derived",
+        "evidence": "Include a common positive rescaling of both logits as a ranking-invariant control."
+      },
+      {
+        "section": "control",
+        "origin": "derived",
+        "evidence": "Freeze the previously vulnerable region designation."
+      },
+      {
+        "section": "prerequisites",
+        "origin": "acquired",
+        "evidence": "Existing clean images and incomplete drawings"
+      },
+      {
+        "section": "prerequisites",
+        "origin": "acquired",
+        "evidence": "training-fold pixels, spatial calibration"
+      },
+      {
+        "section": "prerequisites",
+        "origin": "derived",
+        "evidence": "separate frozen head logits or reproducible checkpoints"
+      },
+      {
+        "section": "prerequisites",
+        "origin": "derived",
+        "evidence": "region assignments"
+      },
+      {
+        "section": "prerequisites",
+        "origin": "derived",
+        "evidence": "Verify nonzero scales and measurable relative scale differences before testing."
+      }
+    ],
+    "reason": "The exploratory intervention requires separate frozen head logits or reproducible checkpoints derived from the supplied observations. Aggregate results cannot recover the head-specific scales or disagreements. Independent annotated tissue is required only for subsequent confirmatory advancement and is therefore excluded from the exploratory input requirements."
+  },
+  "decision": "eligible"
+}

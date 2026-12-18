@@ -283,6 +283,63 @@ def inspect(url, output):
                     return bar?.value===step.done&&bar.max===step.total&&panel.innerText.includes(record.current.fold);
                 }""")
                 snapshot('evidence-'+name)
+                if page.evaluate("thread.registration?.design?.operator==='axis-budget'"):
+                    panel=page.locator('#allocationEvidence')
+                    if not page.evaluate('!!thread.outcome'):
+                        assert panel.get_attribute('data-state')=='locked'
+                        assert not panel.locator('select,img').count()
+                    else:
+                        assert panel.get_attribute('data-state')=='released'
+                        assert panel.locator('#allocationDecision').is_visible()
+                        for field,grid,budget in [('T38','overlap','1.0'),('T46','original','0.8')]:
+                            for key,value in [('Field',field),('Grid',grid),('Budget',budget)]:
+                                panel.locator('#allocation'+key).select_option(value)
+                            page.wait_for_function("""([f,g,b])=>{
+                                const p=document.querySelector('#allocationEvidence');
+                                const r=thread.outcome.results, d=thread.registration.design;
+                                const item=r.evaluations[f][g].budgets[b];
+                                if(p.dataset.state!=='released'||
+                                   !p.querySelector('#allocationStatus').textContent.includes(item.k.toLocaleString('en-US'))||
+                                   !p.querySelector('#allocationTies')||!p.querySelector('#allocationRegions'))return false;
+                                if(!data.images)return true;
+                                const images=p.querySelectorAll('#allocationImages img');
+                                return images.length===d.arms.length&&d.arms.every((a,i)=>{
+                                  const img=images[i],label=g+'-'+a+'-'+Math.round(Number(b)*100);
+                                  const url=new URL(img.src).searchParams;
+                                  return img.complete&&img.naturalWidth===512&&img.dataset.arm===label&&
+                                    url.get('arm')===label&&url.get('field')===f&&url.get('policy')==='deployed'&&
+                                    img.closest('figure').innerText.includes(pct(item.arms[a].whole.recall));
+                                });
+                            }""",arg=[field,grid,budget])
+                            panel.scroll_into_view_if_needed()
+                            snapshot('allocation-'+grid)
+                        page.reload()
+                        page.wait_for_selector('#allocationEvidence[data-state=released]')
+                        assert [panel.locator('#allocation'+k).input_value() for k in ('Field','Grid','Budget')]==[field,grid,budget]
+                if page.evaluate("thread.registration?.design?.operator==='depth-pairing'"):
+                    panel=page.locator('#pairingEvidence')
+                    if not page.evaluate('!!thread.outcome'):
+                        assert 'Locked until publication' in panel.inner_text()
+                        assert not panel.locator('select,img').count()
+                    else:
+                        for policy in ('deployed','matched'):
+                            panel.locator('#pairingPolicy').select_option(policy)
+                            page.wait_for_function("""policy=>{
+                                const p=document.querySelector('#pairingEvidence');
+                                const {pair,field,grid,control,candidate}=p.dataset;
+                                const arms=thread.outcome.results.observations[pair][field][grid].arms;
+                                if(p.dataset.policy!==policy)return false;
+                                return [control,candidate].every((a,i)=>{
+                                  const point=policy==='matched'?arms[a].matched:arms[a];
+                                  if(!p.querySelector('#pairingScores').textContent.includes(pct(point.whole.dice)))return false;
+                                  if(!data.images)return true;
+                                  const img=p.querySelectorAll('#pairingImages img')[i],label=pair+'-'+grid+'-'+a;
+                                  return img?.complete&&img.naturalWidth===512&&img.dataset.arm===label&&
+                                    img.dataset.policy===policy&&new URL(img.src).searchParams.get('field')===field;
+                                });
+                            }""",arg=policy)
+                            panel.scroll_into_view_if_needed()
+                            snapshot('pairing-'+policy)
                 if page.evaluate("thread.registration?.design?.operator==='flank-alignment'"):
                     panel=page.locator('#flankEvidence')
                     panel.locator('#flankStatus').wait_for()
@@ -573,6 +630,13 @@ def inspect(url, output):
                         snapshot('protocol-'+name)
                     else:
                         assert page.locator('#brief table').count()>0
+                        if doc.get('reviews'):
+                            expected=[(p['id'],p['url']) for r in doc['reviews'] for p in r['papers']]
+                            anchors=page.locator('#brief .reviewedSources a[data-paper]')
+                            assert anchors.count()==len(expected)
+                            for index,(paper,href) in enumerate(expected):
+                                assert anchors.nth(index).get_attribute('data-paper')==paper
+                                assert anchors.nth(index).get_attribute('href')==href
                         if review:
                             base=Path(__file__).resolve().parents[1]/'docs/progress'
                             spec=json.loads((base/'experiments'/review/'design.json').read_text(encoding='utf-8'))

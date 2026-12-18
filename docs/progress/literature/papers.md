@@ -1,6 +1,6 @@
 # Reviewed papers by area
 
-97 Valency searches returned 753 records and 518 distinct source IDs. The workers retained 165 distinct IDs for 188 readings across areas. These counts use source IDs, so two versions of a study need separate screening.
+101 Valency searches returned 777 records and 523 distinct source IDs. The workers retained 168 distinct IDs for 191 readings across areas. These counts use source IDs, so two versions of a study need separate screening.
 
 Dates refer to the first availability reported by Valency. Month and year precision are preserved. These readings cover the abstracts. Follow the linked titles for the primary sources.
 
@@ -10,7 +10,7 @@ Dates refer to the first availability reported by Valency. Month and year precis
 
 Does reading a middle transformer block help the same classifier follow membrane bends better than reading late or final tokens?
 
-The strongest counterevidence is that integrated region and gradient methods reportedly outperform conventional gradient-only boundary finding. Higher-order curvature dependencies could also produce apparent preference despite endpoint matching. A single contributing field sustained the sparsest original-grid region, and both grids reuse acquisitions. Drawing conventions may favor conspicuous edges. Medical segmentation, ophthalmic skeletons, natural photographs and brain-map nulls provide methodological motivation only. No external effect size transfers. Marked-site recovery cannot establish anatomical correctness or performance on genuinely unmarked boundaries.
+The strongest counterevidence is the previous simultaneous improvement in fixed-area retrieval and deterioration in matched coverage. Against middle ensembles, held recall fell 0.05593/0.04231 and mean omission grew 134.06/110.18 nm, reaching 405.82/155.87 nm in the vulnerable region. Genuine disagreement about segment presence could survive normalization. Shared schedules reproduced recognition gains, weakening a schedule-diversity explanation. Recursive EM networks, MRI regularization and deliberately high-recall ensembles establish neither scale imbalance nor transferable effect sizes here. Incomplete drawings cannot establish true background, anatomical continuity or calibrated probabilities.
 
 [Review](representation/README.md) · [Queries](representation/queries.json) · [All screening decisions](representation/screening.json)
 
@@ -300,7 +300,7 @@ Screened for the local follow-up. Multiple receptive fields provide a membrane-s
 
 **Transfer limit** · Volume retrieval, learned instance embeddings and recursive neuronal boundary networks establish neither the proposed mechanism nor its expected magnitude in lung TEM. Existing clean images and incomplete drawings support an exploratory paired recognition test on marked courses. They cannot establish native edge accuracy, specificity on unlabeled tissue, membrane width or independent generalization.
 
-[arxiv 1703.08493v2](../cycles/training-references/references/followup/search-2.json) · [Does retrieval add native edge evidence beyond complementary depths? On independent acquisition regions, compare frozen depth averaging with and without aligned retrieval and a shifted retrieval control at identical predicted area. Prespecify lower native edge error and shorter omission against both controls, using blinded independent boundary annotations and retaining route preference as a recognition endpoint.](agenda.md#after-five-local-references)
+[arxiv 1703.08493v2](../cycles/training-references/references/followup/search-2.json) · [Does retrieval add native edge evidence beyond complementary depths? On independent acquisition regions, compare frozen depth averaging with and without aligned retrieval and a shifted retrieval control at identical predicted area. Prespecify lower native edge error and shorter omission against both controls, using blinded independent boundary annotations and retaining route preference as a recognition endpoint.](agenda.md#after-five-local-references) · [Can training-only normalization of each head’s logit scale preserve complementary edge information while preventing omission? Compare normalized and raw cross-depth averaging against identically normalized same-depth ensembles on independent tissue, holding supervision, schedules and calibration fixed. Require improved recognition and native edge retrieval without longer omissions or lower matched recall on either grid.](agenda.md#after-five-depth-pairing)
 
 <a id="representation-29026194"></a>
 
@@ -480,7 +480,7 @@ Screened for the mean follow-up. Provides a testable rationale for ensemble gain
 
 **Transfer limit** · Channel asymmetry can persist without segmentation gains (2505.14105v3). Neither slice-channel attribution nor separately trained CT/MRI ensembles establishes spatial complementarity in frozen lung TEM views. Distance implementation matters (2509.05670v1), but surface-distance findings do not validate chain omissions. No external effect size transfers. Reused clean images and incomplete drawings support an exploratory ranking test only. Unmarked pixels cannot establish false positives, anatomical accuracy or boundary localization.
 
-[pubmed 38978709](../cycles/axis-exchange/orientation/followup/search-2.json) · [Does orientation averaging improve spatial ranking at matched prediction area? On independent tissue, freeze both heads and compare the mean with each individual view at identical per-field selected pixel counts across a prespecified range. Require reproducible regional gains in marked-pixel recall and shorter chain omissions against both controls. Disappearance of gains would favor operating-point recalibration.](agenda.md#after-five-axis-exchange)
+[pubmed 38978709](../cycles/axis-exchange/orientation/followup/search-2.json) · [Does orientation averaging improve spatial ranking at matched prediction area? On independent tissue, freeze both heads and compare the mean with each individual view at identical per-field selected pixel counts across a prespecified range. Require reproducible regional gains in marked-pixel recall and shorter chain omissions against both controls. Disappearance of gains would favor operating-point recalibration.](agenda.md#after-five-axis-exchange) · [Can training-only normalization of each head’s logit scale preserve complementary edge information while preventing omission? Compare normalized and raw cross-depth averaging against identically normalized same-depth ensembles on independent tissue, holding supervision, schedules and calibration fixed. Require improved recognition and native edge retrieval without longer omissions or lower matched recall on either grid.](agenda.md#after-five-depth-pairing)
 
 <a id="representation-2101-02877v1"></a>
 
@@ -552,7 +552,7 @@ Screened for the mean follow-up. Reported calibration-dependent sensitivity and 
 
 **Transfer limit** · Channel asymmetry can persist without segmentation gains (2505.14105v3). Neither slice-channel attribution nor separately trained CT/MRI ensembles establishes spatial complementarity in frozen lung TEM views. Distance implementation matters (2509.05670v1), but surface-distance findings do not validate chain omissions. No external effect size transfers. Reused clean images and incomplete drawings support an exploratory ranking test only. Unmarked pixels cannot establish false positives, anatomical accuracy or boundary localization.
 
-[arxiv 2209.09563v1](../cycles/axis-exchange/orientation/followup/search-2.json) · [Does orientation averaging improve spatial ranking at matched prediction area? On independent tissue, freeze both heads and compare the mean with each individual view at identical per-field selected pixel counts across a prespecified range. Require reproducible regional gains in marked-pixel recall and shorter chain omissions against both controls. Disappearance of gains would favor operating-point recalibration.](agenda.md#after-five-axis-exchange)
+[arxiv 2209.09563v1](../cycles/axis-exchange/orientation/followup/search-2.json) · [Does orientation averaging improve spatial ranking at matched prediction area? On independent tissue, freeze both heads and compare the mean with each individual view at identical per-field selected pixel counts across a prespecified range. Require reproducible regional gains in marked-pixel recall and shorter chain omissions against both controls. Disappearance of gains would favor operating-point recalibration.](agenda.md#after-five-axis-exchange) · [Can training-only normalization of each head’s logit scale preserve complementary edge information while preventing omission? Compare normalized and raw cross-depth averaging against identically normalized same-depth ensembles on independent tissue, holding supervision, schedules and calibration fixed. Require improved recognition and native edge retrieval without longer omissions or lower matched recall on either grid.](agenda.md#after-five-depth-pairing)
 
 <a id="representation-36747649"></a>
 
@@ -865,6 +865,18 @@ Screened for the block 6 and 9 follow-up. GobletNet uses attention to fuse raw a
 **Transfer limit** · At T32, gated 6 + 9 loses 0.0220 and 0.0413 Dice against gated 6 + 12 despite increased recall. T46 reverses direction between draws. The prior gate also retained structural advantages. Training-recall matching leaves validation recall differences. Reused images and uncertain unmarked anatomy limit generalization.
 
 [pubmed 39365717](../cycles/model-investigations/fusion-controls/encoder-depth-repeat/search-1.json)
+
+<a id="representation-42959760"></a>
+
+### Karani, Neerav et al. · Undated · date basis unavailable
+
+[Boundary-weighted logit consistency improves calibration of segmentation networks.](https://pubmed.ncbi.nlm.nih.gov/42959760/)
+
+Screened for the c-minus-balanced follow-up. Connects ambiguous boundaries with logit miscalibration through MRI consistency experiments.
+
+**Transfer limit** · The strongest counterevidence is the previous simultaneous improvement in fixed-area retrieval and deterioration in matched coverage. Against middle ensembles, held recall fell 0.05593/0.04231 and mean omission grew 134.06/110.18 nm, reaching 405.82/155.87 nm in the vulnerable region. Genuine disagreement about segment presence could survive normalization. Shared schedules reproduced recognition gains, weakening a schedule-diversity explanation. Recursive EM networks, MRI regularization and deliberately high-recall ensembles establish neither scale imbalance nor transferable effect sizes here. Incomplete drawings cannot establish true background, anatomical continuity or calibrated probabilities.
+
+[pubmed 42959760](../cycles/depth-pairing/pairing/followup/search-2.json) · [Can training-only normalization of each head’s logit scale preserve complementary edge information while preventing omission? Compare normalized and raw cross-depth averaging against identically normalized same-depth ensembles on independent tissue, holding supervision, schedules and calibration fixed. Require improved recognition and native edge retrieval without longer omissions or lower matched recall on either grid.](agenda.md#after-five-depth-pairing)
 
 ## Classifier and optimization
 
@@ -1610,7 +1622,7 @@ Carrara and colleagues used shifted overlap and compared gradient distributions 
 
 Why does local brightness scaling help native statistics but fail to add value beside a frozen encoder? Can the effects of acquisition appearance and digital sampling be separated?
 
-The prior contrast probe changed both branches. It establishes sensitivity, with mixed responses elsewhere, and cannot assign the cause to the encoder or acquisition. The eight selected abstracts supply controls and counterexamples. None estimates the effect of this intervention on lung TEM. Clipping, loss of gray levels and tissue composition remain competing explanations.
+The strongest counterevidence is that midrank beat centering on both grids and substantially recovered the deficient field. Equal-area recovery was identical across transformations, leaving weak local ranking plausible. The earlier aggregate gain reversed after removing one region. Joint prediction also lacked clear superiority over direct utility in the reported reference comparison. Outside tasks supply no transferable effect size. Existing drawings support a controlled sensitivity experiment only. Undrawn pixels have unknown class, and the two grids share acquisitions.
 
 [Review](robustness/README.md) · [Queries](robustness/queries.json) · [All screening decisions](robustness/screening.json)
 
@@ -1685,6 +1697,18 @@ Mahbod and colleagues compared 8-bit and 16-bit fluorescence images for learned 
 **Transfer limit** · This is evidence against assuming every loss of intensity resolution impairs segmentation. A nonuniform mapping of already 8-bit images can still suppress a faint local feature.
 
 [pubmed 34072131](robustness/rounds/encoder-intensities/searches/clipping-quantization.json)
+
+<a id="robustness-2111-13410v3"></a>
+
+### Zehui Liao et al. · 2021-11-26 · preprint posted
+
+[Modeling Annotator Preference and Stochastic Annotation Error for Medical Image Segmentation](https://arxiv.org/abs/2111.13410v3)
+
+Screened for the centered follow-up. Distinguishes systematic annotation preferences from stochastic errors, informing interpretation of incomplete drawings.
+
+**Transfer limit** · The strongest counterevidence is that midrank beat centering on both grids and substantially recovered the deficient field. Equal-area recovery was identical across transformations, leaving weak local ranking plausible. The earlier aggregate gain reversed after removing one region. Joint prediction also lacked clear superiority over direct utility in the reported reference comparison. Outside tasks supply no transferable effect size. Existing drawings support a controlled sensitivity experiment only. Undrawn pixels have unknown class, and the two grids share acquisitions.
+
+[arxiv 2111.13410v3](../cycles/verified-field-calibration/centering/followup/search-2.json) · [Does detector displacement persist conditional on tissue class? In independent regions, obtain blinded exhaustive annotations and repeat acquisitions of identical tissue under randomized imaging conditions. Compare frozen baseline, median subtraction and midrank at training-only cutoffs. Test whether foreground and background distributions shift together within paired acquisitions while independently varying tissue prevalence across fields. Require improved held-region Dice without recall or omission deterioration.](agenda.md#after-five-verified-centering)
 
 <a id="robustness-35753105"></a>
 
@@ -1817,6 +1841,18 @@ Ferreira and colleagues trained segmentation architectures on microscopy dataset
 **Transfer limit** · The endpoint is mean IoU on other microscopy tasks. A benefit after retraining does not predict a benefit from changing only inference resolution in lung TEM.
 
 [pubmed 42897196](robustness/searches/em-pitch.json) · [Separate encoder working pitch from loss of fine detail](agenda.md#encoder-pitch)
+
+<a id="robustness-2611-14279v1"></a>
+
+### Shaokai Wu et al. · 2026-11-10 · preprint posted
+
+[AutoThreshold: Joint Confusion-Profile Learning for Adaptive Mask Binarization](https://arxiv.org/abs/2611.14279v1)
+
+Screened for the centered follow-up. Explicitly connects foreground and background score mass to threshold-dependent confusion counts and competing decision policies.
+
+**Transfer limit** · The strongest counterevidence is that midrank beat centering on both grids and substantially recovered the deficient field. Equal-area recovery was identical across transformations, leaving weak local ranking plausible. The earlier aggregate gain reversed after removing one region. Joint prediction also lacked clear superiority over direct utility in the reported reference comparison. Outside tasks supply no transferable effect size. Existing drawings support a controlled sensitivity experiment only. Undrawn pixels have unknown class, and the two grids share acquisitions.
+
+[arxiv 2611.14279v1](../cycles/verified-field-calibration/centering/followup/search-2.json) · [Does detector displacement persist conditional on tissue class? In independent regions, obtain blinded exhaustive annotations and repeat acquisitions of identical tissue under randomized imaging conditions. Compare frozen baseline, median subtraction and midrank at training-only cutoffs. Test whether foreground and background distributions shift together within paired acquisitions while independently varying tissue prevalence across fields. Require improved held-region Dice without recall or omission deterioration.](agenda.md#after-five-verified-centering)
 
 <a id="robustness-40233733"></a>
 

@@ -1,0 +1,100 @@
+{
+  "server": "valency",
+  "started": "2026-12-18T00:09:08.392924+00:00",
+  "query": {
+    "id": "search-1",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Multiscale intermediate and deep feature fusion for electron microscopy membrane segmentation complementary boundary localization and faint contour recovery",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  "plan": "a0fbc48020b95f659ef6b022c5b798114eb2eb813c42e3a5cd83d846a8a2217e",
+  "response_digest": "af11c12056920108bfd0565c75082f2dcb48cad764c0cfc0f4843570a1c1a047",
+  "papers": [
+    {
+      "id": "10.1101/2023.01.24.525387v1",
+      "title": "Cell Instance Segmentation via Multi-Scale Non-local Correlation",
+      "doi": "10.1101/2023.01.24.525387",
+      "source": "biorxiv",
+      "base_id": "10.1101/2023.01.24.525387",
+      "first_author": "Duan, B.",
+      "author_count": 5,
+      "first_available": {
+        "value": "2023-01-25",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "1703.08493v2",
+      "title": "Multi-stage Multi-recursive-input Fully Convolutional Networks for Neuronal Boundary Detection",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "1703.08493",
+      "first_author": "Wei Shen",
+      "author_count": 5,
+      "first_available": {
+        "value": "2017-03-24",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "1612.05360v2",
+      "title": "FusionNet: A deep fully residual convolutional neural network for image segmentation in connectomics",
+      "doi": "10.3389/fcomp.2021.613981",
+      "source": "arxiv",
+      "base_id": "1612.05360",
+      "first_author": "Tran Minh Quan",
+      "author_count": 3,
+      "first_available": {
+        "value": "2016-12-16",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "36747649",
+      "title": "CELL INSTANCE SEGMENTATION VIA MULTI-SCALE NON-LOCAL CORRELATION.",
+      "doi": "10.1101/2023.01.24.525387",
+      "source": "pubmed",
+      "base_id": "36747649",
+      "first_author": "Duan, Bin",
+      "author_count": 5,
+      "first_available": {
+        "value": "2023-01-25",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "39365717",
+      "title": "GobletNet: Wavelet-Based High-Frequency Fusion Network for Semantic Segmentation of Electron Microscopy Images.",
+      "doi": "10.1109/TMI.2024.3474028",
+      "source": "pubmed",
+      "base_id": "39365717",
+      "first_author": "Zhou, Yanfeng",
+      "author_count": 5
+    },
+    {
+      "id": "41587252",
+      "title": "Neuron Segment Connectivity Prediction With Multimodal Features for Connectomics.",
+      "doi": "10.1109/TMI.2026.3658169",
+      "source": "pubmed",
+      "base_id": "41587252",
+      "first_author": "Chen, Qihua",
+      "author_count": 5,
+      "first_available": {
+        "value": "2026-05",
+        "precision": "month",
+        "basis": "journal_issue"
+      }
+    }
+  ]
+}

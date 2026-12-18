@@ -1,0 +1,100 @@
+{
+  "server": "valency",
+  "started": "2026-12-17T23:34:31.522676+00:00",
+  "query": {
+    "id": "search-1",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Electron microscopy basal lamina segmentation additive logit distribution shift across imaging conditions median centering threshold calibration paired acquisitions",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  "plan": "e3cd491f4e6e952196d0030856080b9b9159390b51ec872089a07db14f38a1d4",
+  "response_digest": "646ea5e6c7072acfbc15623bc91fdba7b4c247da1a4b325b51990c9765169aa8",
+  "papers": [
+    {
+      "id": "20675608",
+      "title": "Segmentation and thickness measurement of glomerular basement membranes from electron microscopy images.",
+      "doi": "10.1093/jmicro/dfq060",
+      "source": "pubmed",
+      "base_id": "20675608",
+      "first_author": "Wu, Hai-Shan",
+      "author_count": 2
+    },
+    {
+      "id": "19646774",
+      "title": "A semi-automatic algorithm for measurement of basement membrane thickness in kidneys in electron microscopy images.",
+      "doi": "10.1016/j.cmpb.2009.07.002",
+      "source": "pubmed",
+      "base_id": "19646774",
+      "first_author": "Wu, Hai-Shan",
+      "author_count": 3,
+      "first_available": {
+        "value": "2009-07-30",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "31019546",
+      "title": "Automatic Segmentation of Pathological Glomerular Basement Membrane in Transmission Electron Microscopy Images with Random Forest Stacks.",
+      "doi": "10.1155/2019/1684218",
+      "source": "pubmed",
+      "base_id": "31019546",
+      "first_author": "Cao, Lei",
+      "author_count": 4,
+      "first_available": {
+        "value": "2019-03-25",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    },
+    {
+      "id": "10.1101/2025.11.05.686793v2",
+      "title": "Deep Learning Enables Automated Segmentation and Quantification of Ultrastructure from Transmission Electron Microscopy Images",
+      "doi": "10.1101/2025.11.05.686793",
+      "source": "biorxiv",
+      "base_id": "10.1101/2025.11.05.686793",
+      "first_author": "Zou, A.",
+      "author_count": 14,
+      "first_available": {
+        "value": "2025-11-06",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "1810.09734v2",
+      "title": "Domain Adaptive Segmentation in Volume Electron Microscopy Imaging",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "1810.09734",
+      "first_author": "Joris Roels",
+      "author_count": 5,
+      "first_available": {
+        "value": "2018-10-23",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "42039458",
+      "title": "Deep Learning Enables Automated Segmentation and Quantification of Ultrastructure from Transmission Electron Microscopy Images.",
+      "doi": "10.1101/2025.11.05.686793",
+      "source": "pubmed",
+      "base_id": "42039458",
+      "first_author": "Zou, Anqi",
+      "author_count": 14,
+      "first_available": {
+        "value": "2026-04-17",
+        "precision": "day",
+        "basis": "electronic_publication"
+      }
+    }
+  ]
+}

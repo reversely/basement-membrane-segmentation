@@ -1,0 +1,95 @@
+{
+  "response_digest": "449dcc0e2300f1f0e3929cb8f0951a7120165b79ca96e8d9cf72cee33db67b27",
+  "turn": "2e634ff4f735157a0dd52d80f175e2e222cd052df7b12e7018828d13b7673f0f",
+  "usage": {
+    "input_tokens": 13661,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 969,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-18T00:09:42.286413+00:00",
+  "review": {
+    "action": "propose",
+    "screening": [
+      {
+        "id": "10.1101/2023.01.24.525387v1",
+        "status": "excluded",
+        "reason": "Duplicate preprint of the cell-instance correlation study."
+      },
+      {
+        "id": "1703.08493v2",
+        "status": "included",
+        "reason": "Direct EM evidence motivating complementary receptive fields for ambiguous thin boundaries."
+      },
+      {
+        "id": "1612.05360v2",
+        "status": "background",
+        "reason": "Residual skip connections address architectural depth without isolating paired prediction fusion."
+      },
+      {
+        "id": "36747649",
+        "status": "background",
+        "reason": "EM instance splitting and merging motivate structural evaluation, but embedding correlation differs from head averaging."
+      },
+      {
+        "id": "39365717",
+        "status": "background",
+        "reason": "EM frequency fusion supports investigating edge information but introduces additional inputs and learned attention."
+      },
+      {
+        "id": "41587252",
+        "status": "excluded",
+        "reason": "Incomplete abstract concerning downstream 3D neuron proofreading."
+      },
+      {
+        "id": "2307.08163v1",
+        "status": "excluded",
+        "reason": "Duplicate preprint of the boundary calibration study."
+      },
+      {
+        "id": "42959760",
+        "status": "included",
+        "reason": "Connects ambiguous boundaries with logit miscalibration through MRI consistency experiments."
+      },
+      {
+        "id": "2010.08648v1",
+        "status": "excluded",
+        "reason": "Duplicate preprint of the high-recall ensemble study."
+      },
+      {
+        "id": "38978709",
+        "status": "included",
+        "reason": "Provides a competing ensemble mechanism requiring consistent true-positive recovery across members."
+      },
+      {
+        "id": "2209.09563v1",
+        "status": "included",
+        "reason": "Reports that ensemble calibration improved sensitivity inconsistently, directly qualifying the coverage hypothesis."
+      },
+      {
+        "id": "2207.11211v2",
+        "status": "excluded",
+        "reason": "Parameter averaging in scene segmentation does not isolate prediction-scale effects."
+      }
+    ],
+    "sources": [
+      "1703.08493v2",
+      "42959760",
+      "38978709",
+      "2209.09563v1"
+    ],
+    "finding": "Test whether unequal logit scales allow one depth to suppress faint segments supported by the other. Multiscale EM boundary detection motivates complementary information (1703.08493v2). Boundary ambiguity can distort confidence (42959760), while ensemble recovery depends on shared positive evidence (38978709). Calibration does not reliably improve sensitivity (2209.09563v1). These abstract-level claims motivate a hypothesis only.",
+    "limitation": "The strongest counterevidence is the previous simultaneous improvement in fixed-area retrieval and deterioration in matched coverage. Against middle ensembles, held recall fell 0.05593/0.04231 and mean omission grew 134.06/110.18 nm, reaching 405.82/155.87 nm in the vulnerable region. Genuine disagreement about segment presence could survive normalization. Shared schedules reproduced recognition gains, weakening a schedule-diversity explanation. Recursive EM networks, MRI regularization and deliberately high-recall ensembles establish neither scale imbalance nor transferable effect sizes here. Incomplete drawings cannot establish true background, anatomical continuity or calibrated probabilities.",
+    "change": "Freeze the existing heads. Within each training fold, estimate each head's logit standard deviation over the same valid image pixels. Divide each logit by its positive training standard deviation without centering, then average equally. Compare the normalization-by-depth interaction in a paired factorial experiment. Record whether raw disagreements on omitted drawn segments favor the larger-scale head and whether normalization reverses those decisions.",
+    "prediction": "Normalization reduces cross-depth mean omission more than it reduces balanced same-depth omission, while retaining superior drawing Dice and fixed-area native-edge recovery. It restores matched coverage against middle-depth ensembles on both grids.",
+    "control": "Cross raw and normalized fusion with both crossed orientations, middle-middle and final-final pairs. Preserve weights, schedules, supervision, folds, image processing, area budgets and training-only threshold-selection rules. Include a common positive rescaling of both logits as a ranking-invariant control. Average orientations and schedules within region before equal-region aggregation. Freeze the previously vulnerable region designation.",
+    "reject_if": "On either grid, reject if the raw-minus-normalized mean omission reduction for crossed pairs minus that for balanced same-depth pairs is ≤0, or normalized crossed Dice or fixed-area edge recovery minus normalized balanced performance is ≤0. Also reject if normalized crossed matched recall is lower or mean omission higher than normalized middle-middle overall, or if vulnerable-region omission exceeds normalized middle-middle. Require every gate independently.",
+    "prerequisites": "Existing clean images and incomplete drawings support this distinct exploratory fusion intervention if separate frozen head logits or reproducible checkpoints, training-fold pixels, spatial calibration and region assignments are available. Aggregate prior results alone are insufficient. Verify nonzero scales and measurable relative scale differences before testing. Independent tissue with blinded, sufficiently complete contour annotations is required for confirmatory advancement. Reused drawings and schedule replicates cannot supply independent biological validation."
+  },
+  "interpretation": "a0fbc48020b95f659ef6b022c5b798114eb2eb813c42e3a5cd83d846a8a2217e",
+  "searches": [
+    "30bf12f130a6ea5c7cb4b07ff22cbce936b4cc30143ac7055265d562c2e5cd30",
+    "7cb81f16685608bc7b986e5abe0ee26100a6ecba7483b4d66563a566c2c896e4"
+  ]
+}

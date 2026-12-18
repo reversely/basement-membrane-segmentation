@@ -12,6 +12,7 @@ The leading candidate must improve on archived overlap and every registered matc
 
 | Candidate | Dice | vs archive | Relative | Precision | Recall | Regions improved | All controls beaten |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| [overlap-centered](threads/five-verified-centering.md) | 52.95% | +9.37 pp | +21.50% | 61.20% | 51.99% | 5/5 | No |
 | [overlap-mean](threads/five-axis-exchange.md) | 52.58% | +8.99 pp | +20.63% | 59.59% | 55.97% | 5/5 | No |
 | [overlap-spatial](threads/five-spatial-head.md) | 52.16% | +8.57 pp | +19.67% | 60.39% | 54.30% | 5/5 | No |
 | [overlap-split](threads/five-split-depth.md) | 51.77% | +8.19 pp | +18.78% | 57.33% | 54.83% | 5/5 | No |
@@ -58,6 +59,7 @@ Changes below use archived overlap on the same fields. Recovery measures coverag
 
 | Arm | Recovery | Faint reach | Route preference | Ten-slot retrieval | Placement error (nm) |
 | --- | --- | --- | --- | --- | --- |
+| overlap-centered | +15.08 pp | +11.47 pp | +5.18 pp | +5.71 pp | -4.60 |
 | overlap-mean | +15.91 pp | +10.01 pp | +6.61 pp | +18.60 pp | -4.98 |
 | overlap-spatial | +15.22 pp | +10.51 pp | +2.89 pp | +13.97 pp | -5.82 |
 | overlap-split | +13.07 pp | +7.76 pp | +5.59 pp | +4.67 pp | -4.81 |
@@ -1109,3 +1111,40 @@ The sole learned spatial primary will exceed every control in equal-region overl
 Positive omission changes mean longer missed stretches along the drawing. The microscope scale converts lengths to nanometres. These values do not measure membrane thickness.
 
 **Next question** · Defer · Freeze the contextual predictions. Test a learned gate that accepts proposed gap continuations according to alignment between the proposed tangent and native membrane ridge orientation. Restrict changes to a predetermined common set of candidate gaps. This isolates directional verification from unrestricted spatial expansion.
+
+## overlap-centered
+
+2026-12-17 23:33:24 UTC · Primary candidate · [Protocol](experiments/five-verified-centering/protocol.md) · [All scores](experiments/five-verified-centering/results.json)
+
+Median subtraction, the sole primary, will strictly outperform all three controls on region-balanced overlap Dice. Its gain over late will remain positive on the original grid and after each overlap region omission, without reducing overlap mean precision or recall or increasing mean longest omission.
+
+| Control | Control Dice | Dice gain | Relative | Precision change | Recall change | Wins |
+| --- | --- | --- | --- | --- | --- | --- |
+| overlap-late | 52.30% | +0.65 pp | +1.24% | +0.64 pp | -2.19 pp | 2 |
+| overlap-opposite | 50.36% | +2.59 pp | +5.15% | +1.73 pp | -4.42 pp | 4 |
+| overlap-midrank | 53.12% | -0.16 pp | -0.31% | +7.02 pp | -11.11 pp | 3 |
+| overlap-archive | 43.59% | +9.37 pp | +21.50% | +16.56 pp | +1.24 pp | 5 |
+
+| Region | Archive | Candidate | Dice change | Precision change | Recall change |
+| --- | --- | --- | --- | --- | --- |
+| T01 | 31.31% | 43.21% | +11.90 pp | +16.16 pp | +3.22 pp |
+| T24 | 57.92% | 68.09% | +10.17 pp | +7.37 pp | +12.82 pp |
+| T28 | 49.66% | 59.15% | +9.50 pp | +11.25 pp | +8.09 pp |
+| T32 | 33.29% | 42.98% | +9.69 pp | +16.69 pp | -12.51 pp |
+| T40 | 45.75% | 51.34% | +5.59 pp | +31.34 pp | -5.40 pp |
+
+| Field | Region | Archive | Candidate | Dice change | Precision | Recall | Longest omission change (nm) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| T05 | T01 | 19.10% | 28.67% | +9.57 pp | 23.20% | 37.54% | +190.4 |
+| T11 | T01 | 48.27% | 54.51% | +6.24 pp | 48.70% | 61.90% | -75.7 |
+| T17 | T01 | 26.55% | 46.45% | +19.90 pp | 54.31% | 40.58% | -777.5 |
+| T26 | T24 | 57.92% | 68.09% | +10.17 pp | 67.48% | 68.71% | -171.1 |
+| T28 | T28 | 49.66% | 59.15% | +9.50 pp | 78.87% | 47.32% | -924.2 |
+| T38 | T32 | 30.65% | 42.34% | +11.69 pp | 29.28% | 76.42% | +36.9 |
+| T39 | T32 | 35.93% | 43.62% | +7.68 pp | 49.87% | 38.76% | +69.2 |
+| T44 | T40 | 47.49% | 59.50% | +12.01 pp | 73.35% | 50.05% | -65.1 |
+| T46 | T40 | 44.01% | 43.19% | -0.82 pp | 82.70% | 29.23% | -268.2 |
+
+Positive omission changes mean longer missed stretches along the drawing. The microscope scale converts lengths to nanometres. These values do not measure membrane thickness.
+
+**Next question** · Eligible for a feasibility check · Freeze clean-image detector maps before intervention. Within each field, reserve a fixed drawn target and divide the disjoint remainder into equal-area tiles. Using drawings alone, pair tiles with high versus low traced membrane length per area. Construct two equal-size score pools containing the identical target and common remainder, exchanging only the paired context tiles. Recompute the previously frozen midrank cutoff on each pool and score only the unchanged target. Never rerun inference on mosaics.

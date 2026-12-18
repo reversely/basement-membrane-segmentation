@@ -596,6 +596,9 @@ class Handler(BaseHTTPRequestHandler):
             elif request.path.removeprefix('/api') in METHOD_PAGES and request.path.startswith('/api/'):
                 path = METHOD_PAGES[request.path.removeprefix('/api')]
                 payload = dict(markdown=(PROJECT/path).read_text(encoding='utf-8'),source=path,pages=METHOD_PAGES)
+                if request.path.startswith('/api/method/maps/'):
+                    from interplane.map_sources import citations
+                    payload['reviews'] = citations(Path(path).name)
                 if Path(path).name=='protocol.md':
                     figures = (PROJECT/path).with_name('figures.md')
                     if figures.is_file():
@@ -729,6 +732,7 @@ class Handler(BaseHTTPRequestHandler):
                          '/research': 'research.html', '/research.js': 'research.js','/evidence.js':'evidence.js',
                          '/research.css': 'research.css','/selection.js':'selection.js','/selection.css':'selection.css',
                          '/routes.js':'routes.js','/routes.css':'routes.css','/flank.js':'flank.js',
+                         '/pairing.js':'pairing.js','/allocation.js':'allocation.js',
                          '/overview.js': 'overview.js', '/overview.css': 'overview.css',
                          '/app.js': 'app.js', '/style.css': 'style.css',
                          '/instrument-sans.woff2': 'instrument-sans.woff2'}

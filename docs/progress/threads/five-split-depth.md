@@ -457,6 +457,54 @@ The controlled protocol tests a distinct question about field-wide cutoff transf
 
 Median subtraction, the sole primary, will strictly outperform all three controls on region-balanced overlap Dice. Its gain over late will remain positive on the original grid and after each overlap region omission, without reducing overlap mean precision or recall or increasing mean longest omission.
 
+### Does median centering transfer with verified training projections?
+
+2026-12-17 · 23:33 UTC · Measured result · [Full entry](../cycles/journal.md#five-verified-centering-result)
+
+Original vs archive · Dice 51.1099% · +10.069 pp (+24.535% relative) · Longest miss -213.13 nm.
+
+### Does median centering transfer with verified training projections?
+
+2026-12-17 · 23:34 UTC · Interpretation · [Full entry](../cycles/journal.md#five-verified-centering-interpretation)
+
+Close the forecast without retuning. Median subtraction produced small recognition gains over the frozen baseline but failed four prespecified requirements. Candidate minus control effects below give Dice, precision, recall and longest omission in nm, respectively.
+
+Overlap grid
+Frozen baseline +0.00651, +0.00643, −0.02190, +73.48
+Opposite shift +0.02593, +0.01728, −0.04422, +112.42
+Midrank −0.00165, +0.07022, −0.11111, +139.45
+
+Original grid
+Frozen baseline +0.00416, +0.00259, −0.02524, +49.41
+Opposite shift +0.01986, +0.01549, −0.05402, +112.00
+Midrank −0.00517, +0.07294, −0.11777, +173.04
+
+Separately, against the archive, overlap effects were +0.09369, +0.16562, +0.01244, −285.97. Original effects were +0.10069, +0.20001, −0.00524, −213.13.
+
+### Transfer a training cutoff between acquisitions · propose
+
+2026-12-17 · 23:35 UTC · Literature review · [Full entry](../cycles/journal.md#five-verified-centering-followup)
+
+Hypothesis: changing surrounding membrane representation alone can suppress recognition of an unchanged drawn membrane through a field-wide percentile cutoff. Joint score mass determines threshold-dependent confusion counts (2611.14279v1). Systematic drawing preferences can distort apparent class proportions (2111.13410v3). Neither abstract establishes this mechanism in lung TEM.
+
+### Does averaging two depths beat two heads at one depth?
+
+2026-12-18 · 00:08 UTC · Measured result · [Full entry](../cycles/journal.md#five-depth-pairing-result)
+
+Cross-depth pairing changed overlap Dice by +3.869 pp (+8.04% relative). The paired 95% interval was +3.629 pp to +4.109 pp. Withheld for original/matched_recall_vs_u, original/omission_nm_vs_u, original/T28_omission_nm_vs_u, original/omission_nm_vs_m, original/T28_omission_nm_vs_m, overlap/matched_recall_vs_u, overlap/omission_nm_vs_u, overlap/T28_omission_nm_vs_u, overlap/omission_nm_vs_m, overlap/T28_omission_nm_vs_m.
+
+### Does averaging two depths beat two heads at one depth?
+
+2026-12-18 · 00:09 UTC · Interpretation · [Full entry](../cycles/journal.md#five-depth-pairing-interpretation)
+
+Recognition improved, but advancement is withheld. Original/overlap Dice deltas were +0.03586/+0.03869 against balanced same-depth ensembles, +0.02595/+0.03431 against middle-depth ensembles, +0.04576/+0.04307 against final-depth ensembles, +0.02735/+0.03607 against middle singles and +0.04685/+0.04344 against final singles. Shared schedules yielded −0.00022/−0.00025. Against the two crossed orientations, deltas were +0.00015/+0.00030 and −0.00015/−0.00030. The five overlap paired effects were +0.03630, +0.03870, +0.04170, +0.03826 and +0.03849, with 95% Student interval [0.03629, 0.04109]. All five regions and every leave-one-region-out mean were positive on both grids.
+
+### Does averaging two depths beat two heads at one depth?
+
+2026-12-18 · 00:09 UTC · Literature review · [Full entry](../cycles/journal.md#five-depth-pairing-literature)
+
+Test whether unequal logit scales allow one depth to suppress faint segments supported by the other. Multiscale EM boundary detection motivates complementary information (1703.08493v2). Boundary ambiguity can distort confidence (42959760), while ensemble recovery depends on shared positive evidence (38978709). Calibration does not reliably improve sensitivity (2209.09563v1). These abstract-level claims motivate a hypothesis only.
+
 ## Related questions
 
 - [Can centerline supervision improve the joint classifier?](centerline-joint-t28-0.md)

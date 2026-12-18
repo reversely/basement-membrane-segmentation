@@ -4266,3 +4266,195 @@ Median subtraction, the sole primary, will strictly outperform all three control
 Compare the original response, adding the median and a tied midrank on the whole field.
 
 Any control tying or beating centered overlap Dice, any nonpositive required gain over late, or any safeguard violation closes the forecast without tuning. Retain every loss and explicitly report T38 precision and T46 recall. A raw replay mismatch requires stopping for source diagnosis.
+
+<a id="five-verified-centering-result"></a>
+
+## 2026-12-17 · 23:33 UTC | Does median centering transfer with verified training projections?
+
+Measured result · [five-verified-centering](../threads/five-verified-centering.md) · [five-split-depth](../threads/five-split-depth.md) · [spatial-head-cost](../threads/spatial-head-cost.md) · [five-spatial-head](../threads/five-spatial-head.md) · [five-field-centering](../threads/five-field-centering.md) · [Source](../experiments/five-verified-centering/results.json)
+
+Original vs archive · Dice 51.1099% · +10.069 pp (+24.535% relative) · Longest miss -213.13 nm.
+
+Original vs midrank · Dice 51.1099% · -0.517 pp (-1.002% relative) · Longest miss +173.04 nm.
+
+Original vs opposite · Dice 51.1099% · +1.986 pp (+4.043% relative) · Longest miss +112.00 nm.
+
+Original vs late · Dice 51.1099% · +0.416 pp (+0.820% relative) · Longest miss +49.41 nm.
+
+Overlap vs archive · Dice 52.9547% · +9.369 pp (+21.496% relative) · Longest miss -285.97 nm.
+
+Overlap vs midrank · Dice 52.9547% · -0.165 pp (-0.310% relative) · Longest miss +139.45 nm.
+
+Overlap vs opposite · Dice 52.9547% · +2.593 pp (+5.148% relative) · Longest miss +112.42 nm.
+
+Overlap vs late · Dice 52.9547% · +0.651 pp (+1.244% relative) · Longest miss +73.48 nm.
+
+T38 · precision changed by +3.834 pp on overlap.
+
+T46 · recall changed by +7.267 pp on overlap.
+
+Failed · better_midrank, every_exclusion, recall, omission.
+
+14.6 minutes across 67 attempts. No new fits.
+
+<a id="five-verified-centering-interpretation"></a>
+
+## 2026-12-17 · 23:34 UTC | Does median centering transfer with verified training projections?
+
+Interpretation · [five-verified-centering](../threads/five-verified-centering.md) · [five-split-depth](../threads/five-split-depth.md) · [spatial-head-cost](../threads/spatial-head-cost.md) · [five-spatial-head](../threads/five-spatial-head.md) · [five-field-centering](../threads/five-field-centering.md) · [Source](../cycles/verified-field-calibration/centering/interpretation.json)
+
+Close the forecast without retuning. Median subtraction produced small recognition gains over the frozen baseline but failed four prespecified requirements. Candidate minus control effects below give Dice, precision, recall and longest omission in nm, respectively.
+
+Overlap grid
+Frozen baseline +0.00651, +0.00643, −0.02190, +73.48
+Opposite shift +0.02593, +0.01728, −0.04422, +112.42
+Midrank −0.00165, +0.07022, −0.11111, +139.45
+
+Original grid
+Frozen baseline +0.00416, +0.00259, −0.02524, +49.41
+Opposite shift +0.01986, +0.01549, −0.05402, +112.00
+Midrank −0.00517, +0.07294, −0.11777, +173.04
+
+Separately, against the archive, overlap effects were +0.09369, +0.16562, +0.01244, −285.97. Original effects were +0.10069, +0.20001, −0.00524, −213.13.
+
+Midrank exceeded centered Dice on both grids. Removing the most favorable region reversed the overlap gain against baseline to −0.00333. Three of five regions lost overlap Dice. In one, recall fell 0.13245 and omission increased 395.37 nm. Aggregate recall and omission safeguards both failed. The prespecified excess-selection field gained precision by 0.03834 on overlap and 0.03745 on original. The deficient-selection field gained recall by 0.07267 and 0.06708 respectively, yet its overlap recall remained 0.29225 versus 0.58452 with midrank.
+
+Subtracting the field median changes the effective cutoff and may compensate for additive detector drift. Genuine differences in basal lamina prevalence or annotation coverage could instead shift the marginal distribution and make centering suppress valid tissue. Midrank performance weakens the displacement hypothesis. Poor within-field ranking remains plausible.
+
+Equal-area skeleton recovery was identical across all four frozen-map transformations at fractions 0.01, 0.02 and 0.04 despite merged levels. Rounding changed no cutoff decisions. Against baseline, native image error, route preference, displacement and other placement measures were unchanged. Recognition changes establish neither improved native edge evidence nor anatomical accuracy. Nine retrospectively selected fields and two grids of the same acquisitions provide no independent replication.
+
+Does detector displacement persist conditional on tissue class? In independent regions, obtain blinded exhaustive annotations and repeat acquisitions of identical tissue under randomized imaging conditions. Compare frozen baseline, median subtraction and midrank at training-only cutoffs. Test whether foreground and background distributions shift together within paired acquisitions while independently varying tissue prevalence across fields. Require improved held-region Dice without recall or omission deterioration.
+
+<a id="five-verified-centering-followup"></a>
+
+## 2026-12-17 · 23:35 UTC | Transfer a training cutoff between acquisitions · propose
+
+Literature review · [five-verified-centering](../threads/five-verified-centering.md) · [five-split-depth](../threads/five-split-depth.md) · [spatial-head-cost](../threads/spatial-head-cost.md) · [five-spatial-head](../threads/five-spatial-head.md) · [five-field-centering](../threads/five-field-centering.md) · [Source](../cycles/verified-field-calibration/centering/followup/review.json)
+
+Hypothesis: changing surrounding membrane representation alone can suppress recognition of an unchanged drawn membrane through a field-wide percentile cutoff. Joint score mass determines threshold-dependent confusion counts (2611.14279v1). Systematic drawing preferences can distort apparent class proportions (2111.13410v3). Neither abstract establishes this mechanism in lung TEM.
+
+The strongest counterevidence is that midrank beat centering on both grids and substantially recovered the deficient field. Equal-area recovery was identical across transformations, leaving weak local ranking plausible. The earlier aggregate gain reversed after removing one region. Joint prediction also lacked clear superiority over direct utility in the reported reference comparison. Outside tasks supply no transferable effect size. Existing drawings support a controlled sensitivity experiment only. Undrawn pixels have unknown class, and the two grids share acquisitions.
+
+Freeze clean-image detector maps before intervention. Within each field, reserve a fixed drawn target and divide the disjoint remainder into equal-area tiles. Using drawings alone, pair tiles with high versus low traced membrane length per area. Construct two equal-size score pools containing the identical target and common remainder, exchanging only the paired context tiles. Recompute the previously frozen midrank cutoff on each pool and score only the unchanged target. Never rerun inference on mosaics.
+
+Apply the frozen absolute cutoff to both pools. Target decisions must be identical. Include equal-density tile exchanges matched for area and tile count. Freeze target selection, pairing, tie handling and the existing recognition tolerance before inspecting scores. Average paired effects within regions, then weight regions equally.
+
+Greater surrounding traced density raises the effective raw cutoff and reduces target skeleton recall, with longer contiguous omissions. This tests dependence on context composition independently of changes in target evidence.
+
+Reject the directional hypothesis if, on either grid, the region-mean high-minus-low raw cutoff is nonpositive, target recall is nonnegative, or longest omission is nonpositive, or if the recall loss does not exceed the mean absolute recall change under matched equal-density exchanges. Any absolute-cutoff target change invalidates the experiment.
+
+Require recoverable frozen scores, original cutoff conventions, registered drawings and sufficient disjoint tiles for both exchanges in each region. Defer if these are unavailable. Establishing true prevalence effects or selecting a replacement cutoff requires independent fields with blinded exhaustive labels and measured acquisition conditions. No retuning or anatomical accuracy claim follows from this diagnostic.
+
+<a id="five-verified-centering-inputs"></a>
+
+## 2026-12-17 · 23:36 UTC | Eligible for a feasibility check · Does median centering transfer with verified training projections?
+
+Source decision · [five-verified-centering](../threads/five-verified-centering.md) · [Source](../cycles/verified-field-calibration/centering/followup/inputs.json)
+
+The diagnostic requires recoverable detector scores and enough disjoint tiles selected from registered drawings. Exchanging observed scores creates derived comparison pools without fabricating images or anatomy. Independent fields and exhaustive labels are needed only for subsequent biological claims or cutoff selection, so they are excluded from the diagnostic’s dependencies.
+
+Use only supplied acquisitions, their annotations and verifiable products derived from those observations. Never create artificial training or test material, introduce competing anatomy, simulate an acquisition, supply missing labels or substitute another dataset. Ranking a score map, assigning weights, withholding observed data and shuffling an existing control are allowed. A virtual section must trace to acquired contours. Additional evidence needed only for a later biological claim is not a dependency of an exploratory measurement.
+
+<a id="five-depth-pairing-result"></a>
+
+## 2026-12-18 · 00:08 UTC | Does averaging two depths beat two heads at one depth?
+
+Measured result · [five-depth-pairing](../threads/five-depth-pairing.md) · [five-split-depth](../threads/five-split-depth.md) · [depth-pair-cost](../threads/depth-pair-cost.md) · [Source](../experiments/five-depth-pairing/results.json)
+
+Cross-depth pairing changed overlap Dice by +3.869 pp (+8.04% relative). The paired 95% interval was +3.629 pp to +4.109 pp. Withheld for original/matched_recall_vs_u, original/omission_nm_vs_u, original/T28_omission_nm_vs_u, original/omission_nm_vs_m, original/T28_omission_nm_vs_m, overlap/matched_recall_vs_u, overlap/omission_nm_vs_u, overlap/T28_omission_nm_vs_u, overlap/omission_nm_vs_m, overlap/T28_omission_nm_vs_m.
+
+The two crossed cells were scored separately. U uses two middle heads. The interval describes five schedule pairs on the same acquisitions. No individual seed enters the leaderboard.
+
+Grid · Pair or region · Two middle · Two final · Crossed · Balanced Δ · Matched recall Δ vs U
+
+Original · p1 · 47.98% · 46.07% · 50.44% · +3.419 pp · -5.714 pp
+
+Original · p2 · 47.64% · 45.62% · 50.20% · +3.572 pp · -6.002 pp
+
+Original · p3 · 47.79% · 45.61% · 50.60% · +3.899 pp · -5.268 pp
+
+Original · p4 · 47.94% · 45.95% · 50.38% · +3.435 pp · -5.727 pp
+
+Original · p5 · 47.87% · 46.07% · 50.57% · +3.601 pp · -5.255 pp
+
+Original · T01 · 38.68% · 34.29% · 41.84% · +5.358 pp · -16.608 pp
+
+Original · T24 · 64.13% · 60.86% · 65.72% · +3.229 pp · -0.510 pp
+
+Original · T28 · 59.04% · 52.85% · 57.31% · +1.360 pp · -7.422 pp
+
+Original · T32 · 36.73% · 35.60% · 43.15% · +6.988 pp · -1.317 pp
+
+Original · T40 · 40.64% · 45.71% · 44.17% · +0.993 pp · -2.107 pp
+
+Original · Mean · 47.84% · 45.86% · 50.44% · +3.586 pp · -5.593 pp
+
+Overlap · p1 · 48.66% · 47.94% · 51.93% · +3.630 pp · -4.133 pp
+
+Overlap · p2 · 48.20% · 47.43% · 51.68% · +3.870 pp · -4.573 pp
+
+Overlap · p3 · 48.70% · 47.59% · 52.32% · +4.170 pp · -3.988 pp
+
+Overlap · p4 · 48.68% · 47.54% · 51.93% · +3.826 pp · -4.496 pp
+
+Overlap · p5 · 48.71% · 48.05% · 52.23% · +3.849 pp · -3.967 pp
+
+Overlap · T01 · 39.65% · 35.79% · 43.90% · +6.179 pp · -14.564 pp
+
+Overlap · T24 · 64.10% · 62.75% · 66.82% · +3.395 pp · +0.401 pp
+
+Overlap · T28 · 59.91% · 56.23% · 59.61% · +1.542 pp · -5.708 pp
+
+Overlap · T32 · 37.99% · 37.21% · 43.39% · +5.784 pp · -0.270 pp
+
+Overlap · T40 · 41.28% · 46.57% · 46.37% · +2.445 pp · -1.015 pp
+
+Overlap · Mean · 48.59% · 47.71% · 52.02% · +3.869 pp · -4.231 pp
+
+260 attempts · 18369.0 CPU seconds · 17384.3 elapsed seconds · 15,335,015,379 local bytes.
+
+<a id="five-depth-pairing-interpretation"></a>
+
+## 2026-12-18 · 00:09 UTC | Does averaging two depths beat two heads at one depth?
+
+Interpretation · [five-depth-pairing](../threads/five-depth-pairing.md) · [five-split-depth](../threads/five-split-depth.md) · [depth-pair-cost](../threads/depth-pair-cost.md) · [Source](../cycles/depth-pairing/pairing/interpretation.json)
+
+Recognition improved, but advancement is withheld. Original/overlap Dice deltas were +0.03586/+0.03869 against balanced same-depth ensembles, +0.02595/+0.03431 against middle-depth ensembles, +0.04576/+0.04307 against final-depth ensembles, +0.02735/+0.03607 against middle singles and +0.04685/+0.04344 against final singles. Shared schedules yielded −0.00022/−0.00025. Against the two crossed orientations, deltas were +0.00015/+0.00030 and −0.00015/−0.00030. The five overlap paired effects were +0.03630, +0.03870, +0.04170, +0.03826 and +0.03849, with 95% Student interval [0.03629, 0.04109]. All five regions and every leave-one-region-out mean were positive on both grids.
+
+The recognition forecast passed. The anticipated preservation of coverage failed every morphology criterion. After training-recall matching, held recall fell 0.05593/0.04231 against middle ensembles. Mean omission increased 134.06/110.18 nm against middle ensembles and 137.81/112.55 nm against middle singles. In the prespecified vulnerable region, increases reached 405.82/155.87 and 427.95/183.49 nm respectively. Another region lost matched Dice by 0.02463/0.01868 against balanced ensembles. Its weakest field gained precision by 0.21969/0.17892 while losing recall by 0.03557/0.01748.
+
+Complementary depth representations could improve discrimination of native edges. Against balanced ensembles, fixed-area recovery increased 0.06374/0.06165, faint reach 0.05537/0.05071 and route preference 0.02527/0.01679. Reported paired image error decreased 0.59489/0.61851 and displacement decreased 1.37/1.04 nm. The strongest alternative is selective suppression of ambiguous segments through logit averaging and calibration. Precision gained 0.07844/0.07086 versus recall gains of only 0.00512/0.01302. Matched omission increased 58.13/32.96 nm. Shared schedules reproduced the recognition benefit.
+
+Five schedule pairs quantify optimization variability conditional on nine reused drawings. Native edge agreement cannot establish anatomical continuity, membrane width or chemical identity. All decision comparisons were available. Individual single-head effects were unavailable separately.
+
+Can training-only normalization of each head’s logit scale preserve complementary edge information while preventing omission? Compare normalized and raw cross-depth averaging against identically normalized same-depth ensembles on independent tissue, holding supervision, schedules and calibration fixed. Require improved recognition and native edge retrieval without longer omissions or lower matched recall on either grid.
+
+<a id="five-depth-pairing-literature"></a>
+
+## 2026-12-18 · 00:09 UTC | Does averaging two depths beat two heads at one depth?
+
+Literature review · [five-depth-pairing](../threads/five-depth-pairing.md) · [five-split-depth](../threads/five-split-depth.md) · [depth-pair-cost](../threads/depth-pair-cost.md) · [Source](../cycles/depth-pairing/pairing/followup/review.json)
+
+Test whether unequal logit scales allow one depth to suppress faint segments supported by the other. Multiscale EM boundary detection motivates complementary information (1703.08493v2). Boundary ambiguity can distort confidence (42959760), while ensemble recovery depends on shared positive evidence (38978709). Calibration does not reliably improve sensitivity (2209.09563v1). These abstract-level claims motivate a hypothesis only.
+
+The strongest counterevidence is the previous simultaneous improvement in fixed-area retrieval and deterioration in matched coverage. Against middle ensembles, held recall fell 0.05593/0.04231 and mean omission grew 134.06/110.18 nm, reaching 405.82/155.87 nm in the vulnerable region. Genuine disagreement about segment presence could survive normalization. Shared schedules reproduced recognition gains, weakening a schedule-diversity explanation. Recursive EM networks, MRI regularization and deliberately high-recall ensembles establish neither scale imbalance nor transferable effect sizes here. Incomplete drawings cannot establish true background, anatomical continuity or calibrated probabilities.
+
+Freeze the existing heads. Within each training fold, estimate each head's logit standard deviation over the same valid image pixels. Divide each logit by its positive training standard deviation without centering, then average equally. Compare the normalization-by-depth interaction in a paired factorial experiment. Record whether raw disagreements on omitted drawn segments favor the larger-scale head and whether normalization reverses those decisions.
+
+Cross raw and normalized fusion with both crossed orientations, middle-middle and final-final pairs. Preserve weights, schedules, supervision, folds, image processing, area budgets and training-only threshold-selection rules. Include a common positive rescaling of both logits as a ranking-invariant control. Average orientations and schedules within region before equal-region aggregation. Freeze the previously vulnerable region designation.
+
+Normalization reduces cross-depth mean omission more than it reduces balanced same-depth omission, while retaining superior drawing Dice and fixed-area native-edge recovery. It restores matched coverage against middle-depth ensembles on both grids.
+
+On either grid, reject if the raw-minus-normalized mean omission reduction for crossed pairs minus that for balanced same-depth pairs is ≤0, or normalized crossed Dice or fixed-area edge recovery minus normalized balanced performance is ≤0. Also reject if normalized crossed matched recall is lower or mean omission higher than normalized middle-middle overall, or if vulnerable-region omission exceeds normalized middle-middle. Require every gate independently.
+
+Existing clean images and incomplete drawings support this distinct exploratory fusion intervention if separate frozen head logits or reproducible checkpoints, training-fold pixels, spatial calibration and region assignments are available. Aggregate prior results alone are insufficient. Verify nonzero scales and measurable relative scale differences before testing. Independent tissue with blinded, sufficiently complete contour annotations is required for confirmatory advancement. Reused drawings and schedule replicates cannot supply independent biological validation.
+
+<a id="five-depth-pairing-inputs"></a>
+
+## 2026-12-18 · 00:10 UTC | Eligible for a feasibility check · Does averaging two depths beat two heads at one depth?
+
+Source decision · [five-depth-pairing](../threads/five-depth-pairing.md) · [Source](../cycles/depth-pairing/pairing/followup/inputs.json)
+
+The exploratory intervention requires separate frozen head logits or reproducible checkpoints derived from the supplied observations. Aggregate results cannot recover the head-specific scales or disagreements. Independent annotated tissue is required only for subsequent confirmatory advancement and is therefore excluded from the exploratory input requirements.
+
+Use only supplied acquisitions, their annotations and verifiable products derived from those observations. Never create artificial training or test material, introduce competing anatomy, simulate an acquisition, supply missing labels or substitute another dataset. Ranking a score map, assigning weights, withholding observed data and shuffling an existing control are allowed. A virtual section must trace to acquired contours. Additional evidence needed only for a later biological claim is not a dependency of an exploratory measurement.

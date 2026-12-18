@@ -1,0 +1,105 @@
+{
+  "server": "valency",
+  "started": "2026-12-17T23:34:37.196244+00:00",
+  "query": {
+    "id": "search-2",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Biomedical image segmentation foreground prevalence variation incomplete boundary annotations confounding distribution normalization precision recall threshold transfer",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  "plan": "e3cd491f4e6e952196d0030856080b9b9159390b51ec872089a07db14f38a1d4",
+  "response_digest": "e9616087e50292e124fa4256cfb7cc511c70653ec5e60de37f7cdc9877c0d55d",
+  "papers": [
+    {
+      "id": "2611.14279v1",
+      "title": "AutoThreshold: Joint Confusion-Profile Learning for Adaptive Mask Binarization",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2611.14279",
+      "first_author": "Shaokai Wu",
+      "author_count": 8,
+      "first_available": {
+        "value": "2026-11-10",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2609.12892v2",
+      "title": "Beyond Accuracy: Uncertainty-Guided Boundary Refinement for Reliable Biomedical Image Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2609.12892",
+      "first_author": "Anima Kujur",
+      "author_count": 1,
+      "first_available": {
+        "value": "2026-09-11",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2507.12105v1",
+      "title": "Out-of-distribution data supervision towards biomedical semantic segmentation",
+      "doi": "10.1117/12.3052988",
+      "source": "arxiv",
+      "base_id": "2507.12105",
+      "first_author": "Yiquan Gao",
+      "author_count": 2,
+      "first_available": {
+        "value": "2025-07-16",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2111.13410v3",
+      "title": "Modeling Annotator Preference and Stochastic Annotation Error for Medical Image Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2111.13410",
+      "first_author": "Zehui Liao",
+      "author_count": 4,
+      "first_available": {
+        "value": "2021-11-26",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2611.02305v1",
+      "title": "Peripheral prototypical contrastive loss for supervised medical image segmentation",
+      "doi": "10.1109/ISBI61048.2026.11515600",
+      "source": "arxiv",
+      "base_id": "2611.02305",
+      "first_author": "Takuro Shimaya",
+      "author_count": 3,
+      "first_available": {
+        "value": "2026-11-01",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2111.00533v1",
+      "title": "Incorporating Boundary Uncertainty into loss functions for biomedical image segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2111.00533",
+      "first_author": "Michael Yeung",
+      "author_count": 5,
+      "first_available": {
+        "value": "2021-10-31",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    }
+  ]
+}

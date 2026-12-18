@@ -135,6 +135,36 @@ The controlled protocol tests a distinct question about field-wide cutoff transf
 
 Median subtraction, the sole primary, will strictly outperform all three controls on region-balanced overlap Dice. Its gain over late will remain positive on the original grid and after each overlap region omission, without reducing overlap mean precision or recall or increasing mean longest omission.
 
+### Does median centering transfer with verified training projections?
+
+2026-12-17 · 23:33 UTC · Measured result · [Full entry](../cycles/journal.md#five-verified-centering-result)
+
+Original vs archive · Dice 51.1099% · +10.069 pp (+24.535% relative) · Longest miss -213.13 nm.
+
+### Does median centering transfer with verified training projections?
+
+2026-12-17 · 23:34 UTC · Interpretation · [Full entry](../cycles/journal.md#five-verified-centering-interpretation)
+
+Close the forecast without retuning. Median subtraction produced small recognition gains over the frozen baseline but failed four prespecified requirements. Candidate minus control effects below give Dice, precision, recall and longest omission in nm, respectively.
+
+Overlap grid
+Frozen baseline +0.00651, +0.00643, −0.02190, +73.48
+Opposite shift +0.02593, +0.01728, −0.04422, +112.42
+Midrank −0.00165, +0.07022, −0.11111, +139.45
+
+Original grid
+Frozen baseline +0.00416, +0.00259, −0.02524, +49.41
+Opposite shift +0.01986, +0.01549, −0.05402, +112.00
+Midrank −0.00517, +0.07294, −0.11777, +173.04
+
+Separately, against the archive, overlap effects were +0.09369, +0.16562, +0.01244, −285.97. Original effects were +0.10069, +0.20001, −0.00524, −213.13.
+
+### Transfer a training cutoff between acquisitions · propose
+
+2026-12-17 · 23:35 UTC · Literature review · [Full entry](../cycles/journal.md#five-verified-centering-followup)
+
+Hypothesis: changing surrounding membrane representation alone can suppress recognition of an unchanged drawn membrane through a field-wide percentile cutoff. Joint score mass determines threshold-dependent confusion counts (2611.14279v1). Systematic drawing preferences can distort apparent class proportions (2111.13410v3). Neither abstract establishes this mechanism in lung TEM.
+
 ## Related questions
 
 - [Can one head use two depths without losing T40?](five-split-depth.md)

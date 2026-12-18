@@ -559,6 +559,21 @@ function evidenceQuestion(summary){
     row.append(metric('Shifted · region mean',pct(r.shifted.value)),metric('Aligned · region mean',pct(r.aligned.value)),
       metric('Change',delta(r.delta.value),tone(r.delta.value)),
       metric('Hits · aligned / final',p.aligned_hits+' / '+p.final_hits));
+  }else if(result&&design?.operator==='axis-budget'){
+    const cell=result.summary.grids.overlap['1.0'],diff=cell.controls.acquired.delta;
+    row.append(metric('Overlap · recall',delta(diff.recall),tone(diff.recall)),
+      metric('Mean longest miss',diff.omission_nm.toFixed(1)+' nm',tone(-diff.omission_nm)),
+      metric('Regions improving on both',cell.joint_regions.length+' / '+Object.keys(cell.controls.acquired.regions).length));
+    summary.append(el('small','Mean versus acquired at equal area · change from the original view'));
+  }else if(result&&design?.operator==='route-dependence'){
+    const groups=Object.values(result.dependence.groups);
+    for(const g of ['original','overlap']){
+      const before=groups.reduce((n,v)=>n+v[g].unequal,0);
+      const after=groups.reduce((n,v)=>n+v[g].residual,0);
+      row.append(metric((g==='original'?'Original':'Overlap')+' · remaining',after+' / '+before),
+        metric('Smallest region',Math.min(...groups.map(v=>v[g].residual))));
+    }
+    summary.append(el('small','Unequal comparisons after removing the largest connected group from each field'));
   }else if(result&&design?.operator==='route-census'){
     const v=result.summary.grids.overlap;
     row.append(metric('Overlap · matched bends',v.competing.toLocaleString()),
@@ -628,6 +643,10 @@ function findings(){
     main.append(window.selectionEvidence(thread));
   if(thread.registration?.design?.operator==='flank-alignment')
     main.append(window.flankEvidence(thread));
+  if(thread.registration?.design?.operator==='axis-budget')
+    main.append(window.allocationEvidence(thread));
+  if(thread.registration?.design?.operator==='depth-pairing')
+    main.append(window.pairingEvidence(thread));
   if(['spatial-head','field-centering'].includes(thread.registration?.design?.operator))
     main.append(evidenceViews.readout(thread));
   if(thread.registration?.design?.operator==='route-census'&&data.images)

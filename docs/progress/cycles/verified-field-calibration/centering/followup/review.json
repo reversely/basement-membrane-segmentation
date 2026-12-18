@@ -1,0 +1,93 @@
+{
+  "response_digest": "d13fff9222ffd1c6d2cd4fbbc64df901d3c3afcbfc39ad9e85fa3d7932683958",
+  "turn": "fb49e8d5bc2e54b1c43340595a4f6e91928fa7dcc9cf6d8076037d912ae1bcdc",
+  "usage": {
+    "input_tokens": 14091,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 926,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T23:35:07.853370+00:00",
+  "review": {
+    "action": "propose",
+    "screening": [
+      {
+        "id": "20675608",
+        "status": "background",
+        "reason": "Renal EM geometry and competing edges are relevant context. The truncated abstract provides no cutoff-transfer experiment."
+      },
+      {
+        "id": "19646774",
+        "status": "excluded",
+        "reason": "Manual centerline initialization and thickness estimation address a different decision problem."
+      },
+      {
+        "id": "31019546",
+        "status": "background",
+        "reason": "Renal TEM grayscale heterogeneity motivates caution, but the truncated abstract describes classifier integration without isolating prevalence."
+      },
+      {
+        "id": "10.1101/2025.11.05.686793v2",
+        "status": "excluded",
+        "reason": "Duplicate TEAMKidney report with a truncated abstract. Count the publication once."
+      },
+      {
+        "id": "1810.09734v2",
+        "status": "background",
+        "reason": "Mitochondrial EM domain adaptation changes learned features and cannot establish frozen cutoff behavior."
+      },
+      {
+        "id": "42039458",
+        "status": "background",
+        "reason": "Cross-platform kidney TEM segmentation provides context. The truncated report does not separate prevalence from acquisition variation."
+      },
+      {
+        "id": "2611.14279v1",
+        "status": "included",
+        "reason": "Explicitly connects foreground and background score mass to threshold-dependent confusion counts and competing decision policies."
+      },
+      {
+        "id": "2609.12892v2",
+        "status": "excluded",
+        "reason": "Blood-smear boundary refinement changes spatial predictions and reports no prevalence-controlled cutoff result."
+      },
+      {
+        "id": "2507.12105v1",
+        "status": "excluded",
+        "reason": "Training-data interventions do not isolate the behavior of frozen field-wide cutoffs."
+      },
+      {
+        "id": "2111.13410v3",
+        "status": "included",
+        "reason": "Distinguishes systematic annotation preferences from stochastic errors, informing interpretation of incomplete drawings."
+      },
+      {
+        "id": "2611.02305v1",
+        "status": "excluded",
+        "reason": "Boundary contrastive training addresses noisy supervision without testing marginal score normalization."
+      },
+      {
+        "id": "2111.00533v1",
+        "status": "background",
+        "reason": "Localized boundary uncertainty is relevant to scoring tolerance but cannot account for entire undrawn structures."
+      }
+    ],
+    "sources": [
+      "2611.14279v1",
+      "2111.13410v3"
+    ],
+    "finding": "Hypothesis: changing surrounding membrane representation alone can suppress recognition of an unchanged drawn membrane through a field-wide percentile cutoff. Joint score mass determines threshold-dependent confusion counts (2611.14279v1). Systematic drawing preferences can distort apparent class proportions (2111.13410v3). Neither abstract establishes this mechanism in lung TEM.",
+    "limitation": "The strongest counterevidence is that midrank beat centering on both grids and substantially recovered the deficient field. Equal-area recovery was identical across transformations, leaving weak local ranking plausible. The earlier aggregate gain reversed after removing one region. Joint prediction also lacked clear superiority over direct utility in the reported reference comparison. Outside tasks supply no transferable effect size. Existing drawings support a controlled sensitivity experiment only. Undrawn pixels have unknown class, and the two grids share acquisitions.",
+    "change": "Freeze clean-image detector maps before intervention. Within each field, reserve a fixed drawn target and divide the disjoint remainder into equal-area tiles. Using drawings alone, pair tiles with high versus low traced membrane length per area. Construct two equal-size score pools containing the identical target and common remainder, exchanging only the paired context tiles. Recompute the previously frozen midrank cutoff on each pool and score only the unchanged target. Never rerun inference on mosaics.",
+    "prediction": "Greater surrounding traced density raises the effective raw cutoff and reduces target skeleton recall, with longer contiguous omissions. This tests dependence on context composition independently of changes in target evidence.",
+    "control": "Apply the frozen absolute cutoff to both pools. Target decisions must be identical. Include equal-density tile exchanges matched for area and tile count. Freeze target selection, pairing, tie handling and the existing recognition tolerance before inspecting scores. Average paired effects within regions, then weight regions equally.",
+    "reject_if": "Reject the directional hypothesis if, on either grid, the region-mean high-minus-low raw cutoff is nonpositive, target recall is nonnegative, or longest omission is nonpositive, or if the recall loss does not exceed the mean absolute recall change under matched equal-density exchanges. Any absolute-cutoff target change invalidates the experiment.",
+    "prerequisites": "Require recoverable frozen scores, original cutoff conventions, registered drawings and sufficient disjoint tiles for both exchanges in each region. Defer if these are unavailable. Establishing true prevalence effects or selecting a replacement cutoff requires independent fields with blinded exhaustive labels and measured acquisition conditions. No retuning or anatomical accuracy claim follows from this diagnostic."
+  },
+  "interpretation": "e3cd491f4e6e952196d0030856080b9b9159390b51ec872089a07db14f38a1d4",
+  "searches": [
+    "72907837d4e9c315074f9d209f13d4786aa8c05b9eea330afaff66e494a27555",
+    "b4ae369699705e3ff863def18cac950477e0bbca73d58d629d852507a5d77e41"
+  ]
+}

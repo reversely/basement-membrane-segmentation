@@ -657,9 +657,17 @@ def _prediction_path(project, name, root, design, record, identity, field, label
     return score_path
 
 
-def trial_overlay(project, name, field, preview, arm=None, policy='deployed'):
-    root, registration, record, identity = _release(project,name)
+def _selection(project, name, field, arm, policy, root, registration, record, identity):
     design = registration['design']
+    if design['operator']=='axis-budget':
+        from interplane import allocation_preview
+        return allocation_preview.selection(root,registration,record,identity,field,arm,policy)
+    if design['operator']=='depth-pairing':
+        from interplane import pairing_preview
+        score,threshold,metrics = pairing_preview.prediction(root,registration,record,identity,field,arm,policy)
+        if not np.isfinite(threshold):
+            raise ValueError('Invalid paired threshold')
+        return score>=threshold,metrics
     label,_ = released_case(design,record,arm)
     if policy!='deployed' and (design['operator'],policy) not in ((ORIENTATION,'shared'),(SPATIAL,'matched')):
         raise PermissionError('Cutoff policy outside this published comparison')
@@ -684,13 +692,21 @@ def trial_overlay(project, name, field, preview, arm=None, policy='deployed'):
             entry = record['results']['fields'][field][policy][grid][method]
             threshold = entry['threshold']
             metrics = {field:entry['whole']}
+    if not np.isfinite(threshold):
+        raise ValueError('Invalid comparison threshold')
+    return score>=threshold,metrics
+
+
+def trial_overlay(project, name, field, preview, arm=None, policy='deployed'):
+    release = _release(project,name)
+    design = release[1]['design']
+    selected,metrics = _selection(project,name,field,arm,policy,*release)
     if not re.fullmatch(r'[A-Za-z0-9_-]{1,64}',design['study']):
         raise ValueError('Invalid comparison source run')
     config = read(project/'.nomad'/design['study']/'config.json')
     image, truth, _ = study_field(field,Path(config['data_root']))
-    if score.shape!=truth.shape or not np.isfinite(threshold):
-        raise ValueError('Invalid comparison score map')
-    selected = score>=threshold
+    if selected.shape!=truth.shape or selected.dtype!=bool:
+        raise ValueError('Invalid comparison mask')
     actual = (int(truth.sum()),int(selected.sum()),int((selected & truth).sum()))
     if actual!=tuple(metrics[field][key] for key in ('painted','predicted','intersection')):
         raise ValueError('Prediction differs from published measurement')

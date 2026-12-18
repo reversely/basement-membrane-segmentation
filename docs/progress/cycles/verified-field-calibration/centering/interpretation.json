@@ -1,0 +1,25 @@
+{
+  "response_digest": "b8ca95b7b74afc71b32a6bb33316de54e7429158ff0629f85f281508a358b951",
+  "turn": "c9ba4b2b29e29eeec9cb346a3bcf5b06a6ddc77f1da9896a5f1220123326a085",
+  "usage": {
+    "input_tokens": 16990,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 674,
+    "reasoning_output_tokens": 0
+  },
+  "completed": "2026-12-17T23:34:31.477325+00:00",
+  "packet": "a24e369f252082c69f84fef3ca38d9c336367ac9e753644366ee6e85c36bc11d",
+  "outcome": "6de90f28d83771ee4c96513accdd7f2129006f24b8ee09b40008602142fafa98",
+  "hypotheses": {
+    "finding": "Close the forecast without retuning. Median subtraction produced small recognition gains over the frozen baseline but failed four prespecified requirements. Candidate minus control effects below give Dice, precision, recall and longest omission in nm, respectively.\n\nOverlap grid\nFrozen baseline +0.00651, +0.00643, −0.02190, +73.48\nOpposite shift +0.02593, +0.01728, −0.04422, +112.42\nMidrank −0.00165, +0.07022, −0.11111, +139.45\n\nOriginal grid\nFrozen baseline +0.00416, +0.00259, −0.02524, +49.41\nOpposite shift +0.01986, +0.01549, −0.05402, +112.00\nMidrank −0.00517, +0.07294, −0.11777, +173.04\n\nSeparately, against the archive, overlap effects were +0.09369, +0.16562, +0.01244, −285.97. Original effects were +0.10069, +0.20001, −0.00524, −213.13.",
+    "counterexample": "Midrank exceeded centered Dice on both grids. Removing the most favorable region reversed the overlap gain against baseline to −0.00333. Three of five regions lost overlap Dice. In one, recall fell 0.13245 and omission increased 395.37 nm. Aggregate recall and omission safeguards both failed. The prespecified excess-selection field gained precision by 0.03834 on overlap and 0.03745 on original. The deficient-selection field gained recall by 0.07267 and 0.06708 respectively, yet its overlap recall remained 0.29225 versus 0.58452 with midrank.",
+    "mechanism": "Subtracting the field median changes the effective cutoff and may compensate for additive detector drift. Genuine differences in basal lamina prevalence or annotation coverage could instead shift the marginal distribution and make centering suppress valid tissue. Midrank performance weakens the displacement hypothesis. Poor within-field ranking remains plausible.",
+    "limitation": "Equal-area skeleton recovery was identical across all four frozen-map transformations at fractions 0.01, 0.02 and 0.04 despite merged levels. Rounding changed no cutoff decisions. Against baseline, native image error, route preference, displacement and other placement measures were unchanged. Recognition changes establish neither improved native edge evidence nor anatomical accuracy. Nine retrospectively selected fields and two grids of the same acquisitions provide no independent replication.",
+    "question": "Does detector displacement persist conditional on tissue class? In independent regions, obtain blinded exhaustive annotations and repeat acquisitions of identical tissue under randomized imaging conditions. Compare frozen baseline, median subtraction and midrank at training-only cutoffs. Test whether foreground and background distributions shift together within paired acquisitions while independently varying tissue prevalence across fields. Require improved held-region Dice without recall or omission deterioration.",
+    "queries": [
+      "Electron microscopy basal lamina segmentation additive logit distribution shift across imaging conditions median centering threshold calibration paired acquisitions",
+      "Biomedical image segmentation foreground prevalence variation incomplete boundary annotations confounding distribution normalization precision recall threshold transfer"
+    ]
+  }
+}

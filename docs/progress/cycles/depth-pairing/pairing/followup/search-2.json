@@ -1,0 +1,100 @@
+{
+  "server": "valency",
+  "started": "2026-12-18T00:09:12.512460+00:00",
+  "query": {
+    "id": "search-2",
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Logit averaging calibration and confidence suppression in segmentation ensembles precision recall tradeoffs fragmented thin structures and boundary continuity",
+      "sources": [
+        "pubmed",
+        "arxiv",
+        "biorxiv"
+      ],
+      "limit": 6
+    }
+  },
+  "plan": "a0fbc48020b95f659ef6b022c5b798114eb2eb813c42e3a5cd83d846a8a2217e",
+  "response_digest": "201c6c7da679bf908b80502d9dbce16a571e5caeb3ac7695beafc488872542f8",
+  "papers": [
+    {
+      "id": "2307.08163v1",
+      "title": "Boundary-weighted logit consistency improves calibration of segmentation networks",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2307.08163",
+      "first_author": "Neerav Karani",
+      "author_count": 3,
+      "first_available": {
+        "value": "2023-07-16",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "42959760",
+      "title": "Boundary-weighted logit consistency improves calibration of segmentation networks.",
+      "doi": "10.1007/978-3-031-43898-1_36",
+      "source": "pubmed",
+      "base_id": "42959760",
+      "first_author": "Karani, Neerav",
+      "author_count": 3
+    },
+    {
+      "id": "2010.08648v1",
+      "title": "Ensembling Low Precision Models for Binary Biomedical Image Segmentation",
+      "doi": "10.1109/WACV48630.2021.00037",
+      "source": "arxiv",
+      "base_id": "2010.08648",
+      "first_author": "Tianyu Ma",
+      "author_count": 8,
+      "first_available": {
+        "value": "2020-10-16",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "38978709",
+      "title": "Ensembling Low Precision Models for Binary Biomedical Image Segmentation.",
+      "doi": "10.1109/wacv48630.2021.00037",
+      "source": "pubmed",
+      "base_id": "38978709",
+      "first_author": "Ma, Tianyu",
+      "author_count": 8,
+      "first_available": {
+        "value": "2021-01",
+        "precision": "month",
+        "basis": "journal_issue"
+      }
+    },
+    {
+      "id": "2209.09563v1",
+      "title": "Calibrating Ensembles for Scalable Uncertainty Quantification in Deep Learning-based Medical Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2209.09563",
+      "first_author": "Thomas Buddenkotte",
+      "author_count": 9,
+      "first_available": {
+        "value": "2022-09-20",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    },
+    {
+      "id": "2207.11211v2",
+      "title": "Improving Predictive Performance and Calibration by Weight Fusion in Semantic Segmentation",
+      "doi": "",
+      "source": "arxiv",
+      "base_id": "2207.11211",
+      "first_author": "Timo Samann",
+      "author_count": 5,
+      "first_available": {
+        "value": "2022-07-22",
+        "precision": "day",
+        "basis": "preprint_posted"
+      }
+    }
+  ]
+}

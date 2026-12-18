@@ -1,0 +1,2122 @@
+{
+ "params": {
+  "half_nm": 250,
+  "step_nm": 2,
+  "site_spacing_nm": 300,
+  "min_chain_nm": 1000,
+  "center_nm": 60,
+  "second_within_nm": 150,
+  "second_min_sep_nm": 25,
+  "second_ratio": 0.4,
+  "faint_contrast": 0.5,
+  "wide_fwhm_nm": 80,
+  "broaden_ratio": 1.4,
+  "narrow_ratio": 0.7,
+  "smooth_nm": 6,
+  "k_counterparts": 3,
+  "min_station_gap": 12,
+  "strip_half_nm": 150,
+  "max_loops": 3,
+  "plane_step_nm": 70
+ },
+ "tem_counts": {
+  "single": 16,
+  "double": 60,
+  "wide": 34,
+  "faint": 219
+ },
+ "sbf_counts_ref": {
+  "single": 8,
+  "double": 243,
+  "wide": 4,
+  "faint": 29
+ },
+ "elapsed_s": 3.3,
+ "cases": [
+  {
+   "cls": "faint",
+   "chosen": [
+    157,
+    18,
+    118
+   ],
+   "steps": [
+    {
+     "station": 157,
+     "faces": [
+      {
+       "face": "25",
+       "outcome": "broadens",
+       "seq": 3,
+       "cls": "faint",
+       "fwhm_nm": 52.0,
+       "contrast": 0.402
+      },
+      {
+       "face": "26",
+       "outcome": "persists",
+       "seq": 4,
+       "cls": "double",
+       "fwhm_nm": 26.0,
+       "contrast": 0.82
+      },
+      {
+       "face": "27",
+       "outcome": "persists",
+       "seq": 5,
+       "cls": "double",
+       "fwhm_nm": 36.0,
+       "contrast": 1.182
+      },
+      {
+       "face": "28",
+       "outcome": "reference",
+       "seq": 6,
+       "cls": "faint",
+       "fwhm_nm": 26.0,
+       "contrast": 0.343
+      },
+      {
+       "face": "29",
+       "outcome": "persists",
+       "seq": 7,
+       "cls": "double",
+       "fwhm_nm": 28.0,
+       "contrast": 1.194
+      },
+      {
+       "face": "30",
+       "outcome": "broadens",
+       "seq": 8,
+       "cls": "double",
+       "fwhm_nm": 100.0,
+       "contrast": 1.716
+      },
+      {
+       "face": "31",
+       "outcome": "narrows",
+       "seq": 9,
+       "cls": "double",
+       "fwhm_nm": 18.0,
+       "contrast": 0.585
+      }
+     ],
+     "inclination_deg": 49.1
+    },
+    {
+     "station": 18,
+     "faces": [
+      {
+       "face": "25",
+       "outcome": "broadens",
+       "seq": 10,
+       "cls": "double",
+       "fwhm_nm": 38.0,
+       "contrast": 1.13
+      },
+      {
+       "face": "26",
+       "outcome": "broadens",
+       "seq": 11,
+       "cls": "double",
+       "fwhm_nm": 18.0,
+       "contrast": 1.018
+      },
+      {
+       "face": "27",
+       "outcome": "broadens",
+       "seq": 12,
+       "cls": "double",
+       "fwhm_nm": 58.0,
+       "contrast": 1.921
+      },
+      {
+       "face": "28",
+       "outcome": "reference",
+       "seq": 13,
+       "cls": "faint",
+       "fwhm_nm": 12.0,
+       "contrast": 0.216
+      },
+      {
+       "face": "29",
+       "outcome": "broadens",
+       "seq": 14,
+       "cls": "double",
+       "fwhm_nm": 72.0,
+       "contrast": 1.164
+      },
+      {
+       "face": "30",
+       "outcome": "broadens",
+       "seq": 15,
+       "cls": "double",
+       "fwhm_nm": 38.0,
+       "contrast": 1.535
+      },
+      {
+       "face": "31",
+       "outcome": "broadens",
+       "seq": 16,
+       "cls": "double",
+       "fwhm_nm": 50.0,
+       "contrast": 1.499
+      }
+     ],
+     "inclination_deg": 65.2
+    },
+    {
+     "station": 118,
+     "faces": [
+      {
+       "face": "25",
+       "outcome": "broadens",
+       "seq": 17,
+       "cls": "double",
+       "fwhm_nm": 100.0,
+       "contrast": 1.489
+      },
+      {
+       "face": "26",
+       "outcome": "broadens",
+       "seq": 18,
+       "cls": "double",
+       "fwhm_nm": 42.0,
+       "contrast": 1.465
+      },
+      {
+       "face": "27",
+       "outcome": "broadens",
+       "seq": 19,
+       "cls": "double",
+       "fwhm_nm": 62.0,
+       "contrast": 2.077
+      },
+      {
+       "face": "28",
+       "outcome": "reference",
+       "seq": 20,
+       "cls": "faint",
+       "fwhm_nm": 20.0,
+       "contrast": 0.5
+      },
+      {
+       "face": "29",
+       "outcome": "broadens",
+       "seq": 21,
+       "cls": "double",
+       "fwhm_nm": 34.0,
+       "contrast": 1.567
+      },
+      {
+       "face": "30",
+       "outcome": "persists",
+       "seq": 22,
+       "cls": "double",
+       "fwhm_nm": 28.0,
+       "contrast": 0.806
+      },
+      {
+       "face": "31",
+       "outcome": "broadens",
+       "seq": 23,
+       "cls": "double",
+       "fwhm_nm": 64.0,
+       "contrast": 1.89
+      }
+     ],
+     "inclination_deg": 51.3
+    }
+   ],
+   "verdict": {
+    "cls": "faint",
+    "outcome": "broadens",
+    "action": "keep_course_flag_width",
+    "inclination_deg": 51.3,
+    "support": "13/18 plane steps",
+    "reason": "Across 3 counterparts, 'broadens' was the most frequent change through depth; median inclination 51 deg assuming 70 nm planes."
+   },
+   "scores": {
+    "pipeline": 0.4592,
+    "control_one_band": 0.4592,
+    "rule": 0.4592
+   },
+   "width": {
+    "median_fwhm_nm": 32.0,
+    "corrected_median_nm": 20.0
+   },
+   "events": [
+    {
+     "seq": 0,
+     "stage": "observe",
+     "op": "catalogue_tem",
+     "args": {
+      "fields": [
+       "T05",
+       "T11",
+       "T17",
+       "T26",
+       "T28",
+       "T38",
+       "T39",
+       "T44",
+       "T46"
+      ],
+      "cls": "faint"
+     },
+     "result": {
+      "sites": 329,
+      "of_class": 219,
+      "counts": {
+       "single": 16,
+       "double": 60,
+       "wide": 34,
+       "faint": 219
+      }
+     },
+     "hash": "638c1552cd8f24af"
+    },
+    {
+     "seq": 1,
+     "stage": "triage",
+     "op": "choose_exemplar",
+     "args": {
+      "rule": "median descriptor of class"
+     },
+     "result": {
+      "field": "T05",
+      "y": 896.0,
+      "x": 1176.0,
+      "fwhm_nm": 30.0,
+      "contrast": 0.13
+     },
+     "hash": "ce51b62a64abb4be"
+    },
+    {
+     "seq": 2,
+     "stage": "handoff",
+     "op": "find_counterparts",
+     "args": {
+      "face": "S28",
+      "cls": "faint",
+      "k": 3
+     },
+     "result": {
+      "stations": [
+       157,
+       18,
+       118
+      ],
+      "eligible": 29
+     },
+     "hash": "a93d4f13453dcc77"
+    },
+    {
+     "seq": 3,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 157,
+      "face": "S25"
+     },
+     "result": {
+      "cls": "faint",
+      "fwhm_nm": 52.0,
+      "outcome": "broadens",
+      "lateral_nm": 16.9
+     },
+     "hash": "ea78c18d86ea61f2"
+    },
+    {
+     "seq": 4,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 157,
+      "face": "S26"
+     },
+     "result": {
+      "cls": "double",
+      "fwhm_nm": 26.0,
+      "outcome": "persists",
+      "lateral_nm": 36.2
+     },
+     "hash": "f056dc7b3bac28e5"
+    },
+    {
+     "seq": 5,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 157,
+      "face": "S27"
+     },
+     "result": {
+      "cls": "double",
+      "fwhm_nm": 36.0,
+      "outcome": "persists",
+      "lateral_nm": 148.4
+     },
+     "hash": "fa4140fad4b32128"
+    },
+    {
+     "seq": 6,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 157,
+      "face": "S28"
+     },
+     "result": {
+      "cls": "faint",
+      "fwhm_nm": 26.0,
+      "outcome": "reference",
+      "lateral_nm": 0.0
+     },
+     "hash": "fcaf5b2054e9a6b6"
+    },
+    {
+     "seq": 7,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 157,
+      "face": "S29"
+     },
+     "result": {
+      "cls": "double",
+      "fwhm_nm": 28.0,
+      "outcome": "persists",
+      "lateral_nm": 56.8
+     },
+     "hash": "5019be8b7a0cd394"
+    },
+    {
+     "seq": 8,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 157,
+      "face": "S30"
+     },
+     "result": {
+      "cls": "double",
+      "fwhm_nm": 100.0,
+      "outcome": "broadens",
+      "lateral_nm": 90.8
+     },
+     "hash": "15da07fd196bb0b6"
+    },
+    {
+     "seq": 9,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 157,
+      "face": "S31"
+     },
+     "result": {
+      "cls": "double",
+      "fwhm_nm": 18.0,
+      "outcome": "narrows",
+      "lateral_nm": 76.6
+     },
+     "hash": "68db7aeb99e4fc23"
+    },
+    {
+     "seq": 10,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 18,
+      "face": "S25"
+     },
+     "result": {
+      "cls": "double",
+      "fwhm_nm": 38.0,
+      "outcome": "broadens",
+      "lateral_nm": 83.6
+     },
+     "hash": "9810e792f1432ccd"
+    },
+    {
+     "seq": 11,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 18,
+      "face": "S26"
+     },
+     "result": {
+      "cls": "double",
+      "fwhm_nm": 18.0,
+      "outcome": "broadens",
+      "lateral_nm": 38.7
+     },
+     "hash": "8254d527a4a07d47"
+    },
+    {
+     "seq": 12,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 18,
+      "face": "S27"
+     },
+     "result": {
+      "cls": "double",
+      "fwhm_nm": 58.0,
+      "outcome": "broadens",
+      "lateral_nm": 189.1
+     },
+     "hash": "94c413f16305191a"
+    },
+    {
+     "seq": 13,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 18,
+      "face": "S28"
+     },
+     "result": {
+      "cls": "faint",
+      "fwhm_nm": 12.0,
+      "outcome": "reference",
+      "lateral_nm": 0.0
+     },
+     "hash": "f0731cc0b0ca2711"
+    },
+    {
+     "seq": 14,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 18,
+      "face": "S29"
+     },
+     "result": {
+      "cls": "double",
+      "fwhm_nm": 72.0,
+      "outcome": "broadens",
+      "lateral_nm": 67.0
+     },
+     "hash": "a4bf72228149054d"
+    },
+    {
+     "seq": 15,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 18,
+      "face": "S30"
+     },
+     "result": {
+      "cls": "double",
+      "fwhm_nm": 38.0,
+      "outcome": "broadens",
+      "lateral_nm": 165.2
+     },
+     "hash": "22a0fdd33b1affcb"
+    },
+    {
+     "seq": 16,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 18,
+      "face": "S31"
+     },
+     "result": {
+      "cls": "double",
+      "fwhm_nm": 50.0,
+      "outcome": "broadens",
+      "lateral_nm": 116.4
+     },
+     "hash": "136e2d540204f925"
+    },
+    {
+     "seq": 17,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 118,
+      "face": "S25"
+     },
+     "result": {
+      "cls": "double",
+      "fwhm_nm": 100.0,
+      "outcome": "broadens",
+      "lateral_nm": 131.2
+     },
+     "hash": "feea7e4450401c84"
+    },
+    {
+     "seq": 18,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 118,
+      "face": "S26"
+     },
+     "result": {
+      "cls": "double",
+      "fwhm_nm": 42.0,
+      "outcome": "broadens",
+      "lateral_nm": 87.3
+     },
+     "hash": "8ce3b900580da485"
+    },
+    {
+     "seq": 19,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 118,
+      "face": "S27"
+     },
+     "result": {
+      "cls": "double",
+      "fwhm_nm": 62.0,
+      "outcome": "broadens",
+      "lateral_nm": 177.0
+     },
+     "hash": "3f2e4b068c6fc452"
+    },
+    {
+     "seq": 20,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 118,
+      "face": "S28"
+     },
+     "result": {
+      "cls": "faint",
+      "fwhm_nm": 20.0,
+      "outcome": "reference",
+      "lateral_nm": 0.0
+     },
+     "hash": "cc8d4631b6ce4239"
+    },
+    {
+     "seq": 21,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 118,
+      "face": "S29"
+     },
+     "result": {
+      "cls": "double",
+      "fwhm_nm": 34.0,
+      "outcome": "broadens",
+      "lateral_nm": 84.5
+     },
+     "hash": "f6bc622875bf6564"
+    },
+    {
+     "seq": 22,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 118,
+      "face": "S30"
+     },
+     "result": {
+      "cls": "double",
+      "fwhm_nm": 28.0,
+      "outcome": "persists",
+      "lateral_nm": 34.3
+     },
+     "hash": "a231f265535a6409"
+    },
+    {
+     "seq": 23,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 118,
+      "face": "S31"
+     },
+     "result": {
+      "cls": "double",
+      "fwhm_nm": 64.0,
+      "outcome": "broadens",
+      "lateral_nm": 53.2
+     },
+     "hash": "40c76d058611bee8"
+    },
+    {
+     "seq": 24,
+     "stage": "verdict",
+     "op": "record_verdict",
+     "args": {
+      "evidence": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23
+      ]
+     },
+     "result": {
+      "cls": "faint",
+      "outcome": "broadens",
+      "action": "keep_course_flag_width",
+      "inclination_deg": 51.3,
+      "support": "13/18 plane steps",
+      "reason": "Across 3 counterparts, 'broadens' was the most frequent change through depth; median inclination 51 deg assuming 70 nm planes."
+     },
+     "hash": "21f5271bdb33bc02"
+    },
+    {
+     "seq": 25,
+     "stage": "apply",
+     "op": "apply_rule",
+     "args": {
+      "action": "keep_course_flag_width",
+      "sites": 219
+     },
+     "result": {
+      "local_dice": {
+       "pipeline": 0.4592,
+       "control_one_band": 0.4592,
+       "rule": 0.4592
+      },
+      "width": {
+       "median_fwhm_nm": 32.0,
+       "corrected_median_nm": 20.0
+      }
+     },
+     "hash": "0434dfc6b4ef8153"
+    }
+   ],
+   "used": {
+    "catalogue_tem": 1,
+    "choose_exemplar": 1,
+    "find_counterparts": 1,
+    "step_plane": 21,
+    "record_verdict": 1,
+    "apply_rule": 1
+   },
+   "budget": {
+    "step_plane": 21,
+    "find_counterparts": 1
+   },
+   "exemplar": {
+    "field": "T05",
+    "y": 896.0,
+    "x": 1176.0,
+    "cls": "faint",
+    "fwhm_nm": 30.0,
+    "contrast": 0.13
+   }
+  },
+  {
+   "cls": "double",
+   "chosen": [
+    233,
+    194,
+    91
+   ],
+   "steps": [
+    {
+     "station": 233,
+     "faces": [
+      {
+       "face": "25",
+       "outcome": "persists",
+       "seq": 3,
+       "cls": "double",
+       "fwhm_nm": 48.0,
+       "contrast": 1.606
+      },
+      {
+       "face": "26",
+       "outcome": "persists",
+       "seq": 4,
+       "cls": "double",
+       "fwhm_nm": 50.0,
+       "contrast": 0.951
+      },
+      {
+       "face": "27",
+       "outcome": "persists",
+       "seq": 5,
+       "cls": "double",
+       "fwhm_nm": 64.0,
+       "contrast": 1.916
+      },
+      {
+       "face": "28",
+       "outcome": "reference",
+       "seq": 6,
+       "cls": "double",
+       "fwhm_nm": 58.0,
+       "contrast": 0.741
+      },
+      {
+       "face": "29",
+       "outcome": "narrows",
+       "seq": 7,
+       "cls": "double",
+       "fwhm_nm": 30.0,
+       "contrast": 1.441
+      },
+      {
+       "face": "30",
+       "outcome": "narrows",
+       "seq": 8,
+       "cls": "double",
+       "fwhm_nm": 16.0,
+       "contrast": 0.584
+      },
+      {
+       "face": "31",
+       "outcome": "persists",
+       "seq": 9,
+       "cls": "double",
+       "fwhm_nm": 72.0,
+       "contrast": 1.03
+      }
+     ],
+     "inclination_deg": 51.0
+    },
+    {
+     "station": 194,
+     "faces": [
+      {
+       "face": "25",
+       "outcome": "persists",
+       "seq": 10,
+       "cls": "double",
+       "fwhm_nm": 64.0,
+       "contrast": 1.203
+      },
+      {
+       "face": "26",
+       "outcome": "persists",
+       "seq": 11,
+       "cls": "double",
+       "fwhm_nm": 38.0,
+       "contrast": 1.645
+      },
+      {
+       "face": "27",
+       "outcome": "persists",
+       "seq": 12,
+       "cls": "double",
+       "fwhm_nm": 62.0,
+       "contrast": 1.529
+      },
+      {
+       "face": "28",
+       "outcome": "reference",
+       "seq": 13,
+       "cls": "double",
+       "fwhm_nm": 54.0,
+       "contrast": 0.971
+      },
+      {
+       "face": "29",
+       "outcome": "persists",
+       "seq": 14,
+       "cls": "double",
+       "fwhm_nm": 40.0,
+       "contrast": 1.027
+      },
+      {
+       "face": "30",
+       "outcome": "narrows",
+       "seq": 15,
+       "cls": "double",
+       "fwhm_nm": 20.0,
+       "contrast": 1.105
+      },
+      {
+       "face": "31",
+       "outcome": "narrows",
+       "seq": 16,
+       "cls": "double",
+       "fwhm_nm": 30.0,
+       "contrast": 1.288
+      }
+     ],
+     "inclination_deg": 55.8
+    },
+    {
+     "station": 91,
+     "faces": [
+      {
+       "face": "25",
+       "outcome": "narrows",
+       "seq": 17,
+       "cls": "double",
+       "fwhm_nm": 22.0,
+       "contrast": 0.623
+      },
+      {
+       "face": "26",
+       "outcome": "broadens",
+       "seq": 18,
+       "cls": "double",
+       "fwhm_nm": 78.0,
+       "contrast": 1.719
+      },
+      {
+       "face": "27",
+       "outcome": "broadens",
+       "seq": 19,
+       "cls": "double",
+       "fwhm_nm": 62.0,
+       "contrast": 1.882
+      },
+      {
+       "face": "28",
+       "outcome": "reference",
+       "seq": 20,
+       "cls": "double",
+       "fwhm_nm": 44.0,
+       "contrast": 0.877
+      },
+      {
+       "face": "29",
+       "outcome": "broadens",
+       "seq": 21,
+       "cls": "double",
+       "fwhm_nm": 94.0,
+       "contrast": 1.883
+      },
+      {
+       "face": "30",
+       "outcome": "persists",
+       "seq": 22,
+       "cls": "double",
+       "fwhm_nm": 44.0,
+       "contrast": 1.21
+      },
+      {
+       "face": "31",
+       "outcome": "narrows",
+       "seq": 23,
+       "cls": "double",
+       "fwhm_nm": 20.0,
+       "contrast": 0.92
+      }
+     ],
+     "inclination_deg": 54.2
+    }
+   ],
+   "verdict": {
+    "cls": "double",
+    "outcome": "persists",
+    "action": "trace_continuous",
+    "inclination_deg": 54.2,
+    "support": "9/18 plane steps",
+    "reason": "Across 3 counterparts, 'persists' was the most frequent change through depth; median inclination 54 deg assuming 70 nm planes."
+   },
+   "scores": {
+    "pipeline": 0.5654,
+    "control_one_band": 0.3033,
+    "rule": 0.3033
+   },
+   "width": null,
+   "events": [
+    {
+     "seq": 0,
+     "stage": "observe",
+     "op": "catalogue_tem",
+     "args": {
+      "fields": [
+       "T05",
+       "T11",
+       "T17",
+       "T26",
+       "T28",
+       "T38",
+       "T39",
+       "T44",
+       "T46"
+      ],
+      "cls": "double"
+     },
+     "result": {
+      "sites": 329,
+      "of_class": 60,
+      "counts": {
+       "single": 16,
+       "double": 60,
+       "wide": 34,
+       "faint": 219
+      }
+     },
+     "hash": "de897fef5ce93371"
+    },
+    {
+     "seq": 1,
+     "stage": "triage",
+     "op": "choose_exemplar",
+     "args": {
+      "rule": "median descriptor of class"
+     },
+     "result": {
+      "field": "T05",
+      "y": 1017.0,
+      "x": 985.0,
+      "fwhm_nm": 60.0,
+      "contrast": 0.704
+     },
+     "hash": "10e1c5f811a15f5b"
+    },
+    {
+     "seq": 2,
+     "stage": "handoff",
+     "op": "find_counterparts",
+     "args": {
+      "face": "S28",
+      "cls": "double",
+      "k": 3
+     },
+     "result": {
+      "stations": [
+       233,
+       194,
+       91
+      ],
+      "eligible": 243
+     },
+     "hash": "6ff43ff7b2669d4c"
+    },
+    {
+     "seq": 3,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 233,
+      "face": "S25"
+     },
+     "result": {
+      "cls": "double",
+      "fwhm_nm": 48.0,
+      "outcome": "persists",
+      "lateral_nm": 152.9
+     },
+     "hash": "d8bf7babec631f86"
+    },
+    {
+     "seq": 4,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 233,
+      "face": "S26"
+     },
+     "result": {
+      "cls": "double",
+      "fwhm_nm": 50.0,
+      "outcome": "persists",
+      "lateral_nm": 109.6
+     },
+     "hash": "e8437d6cc29e058b"
+    },
+    {
+     "seq": 5,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 233,
+      "face": "S27"
+     },
+     "result": {
+      "cls": "double",
+      "fwhm_nm": 64.0,
+      "outcome": "persists",
+      "lateral_nm": 191.4
+     },
+     "hash": "225fe63cd475320a"
+    },
+    {
+     "seq": 6,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 233,
+      "face": "S28"
+     },
+     "result": {
+      "cls": "double",
+      "fwhm_nm": 58.0,
+      "outcome": "reference",
+      "lateral_nm": 0.0
+     },
+     "hash": "418407328b2f02bc"
+    },
+    {
+     "seq": 7,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 233,
+      "face": "S29"
+     },
+     "result": {
+      "cls": "double",
+      "fwhm_nm": 30.0,
+      "outcome": "narrows",
+      "lateral_nm": 83.2
+     },
+     "hash": "579ddb23c053a2ca"
+    },
+    {
+     "seq": 8,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 233,
+      "face": "S30"
+     },
+     "result": {
+      "cls": "double",
+      "fwhm_nm": 16.0,
+      "outcome": "narrows",
+      "lateral_nm": 12.3
+     },
+     "hash": "d1bd26db4015be1c"
+    },
+    {
+     "seq": 9,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 233,
+      "face": "S31"
+     },
+     "result": {
+      "cls": "double",
+      "fwhm_nm": 72.0,
+      "outcome": "persists",
+      "lateral_nm": 76.7
+     },
+     "hash": "cbc4e4bce68e2134"
+    },
+    {
+     "seq": 10,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 194,
+      "face": "S25"
+     },
+     "result": {
+      "cls": "double",
+      "fwhm_nm": 64.0,
+      "outcome": "persists",
+      "lateral_nm": 60.9
+     },
+     "hash": "a305fded9c693285"
+    },
+    {
+     "seq": 11,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 194,
+      "face": "S26"
+     },
+     "result": {
+      "cls": "double",
+      "fwhm_nm": 38.0,
+      "outcome": "persists",
+      "lateral_nm": 56.7
+     },
+     "hash": "7be19d24c5040310"
+    },
+    {
+     "seq": 12,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 194,
+      "face": "S27"
+     },
+     "result": {
+      "cls": "double",
+      "fwhm_nm": 62.0,
+      "outcome": "persists",
+      "lateral_nm": 122.2
+     },
+     "hash": "129935a8a88da36d"
+    },
+    {
+     "seq": 13,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 194,
+      "face": "S28"
+     },
+     "result": {
+      "cls": "double",
+      "fwhm_nm": 54.0,
+      "outcome": "reference",
+      "lateral_nm": 0.0
+     },
+     "hash": "073f52cd0a1a327a"
+    },
+    {
+     "seq": 14,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 194,
+      "face": "S29"
+     },
+     "result": {
+      "cls": "double",
+      "fwhm_nm": 40.0,
+      "outcome": "persists",
+      "lateral_nm": 93.1
+     },
+     "hash": "40e53764ff0d27a3"
+    },
+    {
+     "seq": 15,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 194,
+      "face": "S30"
+     },
+     "result": {
+      "cls": "double",
+      "fwhm_nm": 20.0,
+      "outcome": "narrows",
+      "lateral_nm": 125.9
+     },
+     "hash": "204f7533ba4d4eab"
+    },
+    {
+     "seq": 16,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 194,
+      "face": "S31"
+     },
+     "result": {
+      "cls": "double",
+      "fwhm_nm": 30.0,
+      "outcome": "narrows",
+      "lateral_nm": 150.3
+     },
+     "hash": "20a8f91f2a7d41b4"
+    },
+    {
+     "seq": 17,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 91,
+      "face": "S25"
+     },
+     "result": {
+      "cls": "double",
+      "fwhm_nm": 22.0,
+      "outcome": "narrows",
+      "lateral_nm": 51.1
+     },
+     "hash": "87c5d4d2a61da30a"
+    },
+    {
+     "seq": 18,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 91,
+      "face": "S26"
+     },
+     "result": {
+      "cls": "double",
+      "fwhm_nm": 78.0,
+      "outcome": "broadens",
+      "lateral_nm": 31.7
+     },
+     "hash": "4416c8fed0e79ff0"
+    },
+    {
+     "seq": 19,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 91,
+      "face": "S27"
+     },
+     "result": {
+      "cls": "double",
+      "fwhm_nm": 62.0,
+      "outcome": "broadens",
+      "lateral_nm": 137.5
+     },
+     "hash": "8c24ac00b2522c02"
+    },
+    {
+     "seq": 20,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 91,
+      "face": "S28"
+     },
+     "result": {
+      "cls": "double",
+      "fwhm_nm": 44.0,
+      "outcome": "reference",
+      "lateral_nm": 0.0
+     },
+     "hash": "14d429b3117ac61a"
+    },
+    {
+     "seq": 21,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 91,
+      "face": "S29"
+     },
+     "result": {
+      "cls": "double",
+      "fwhm_nm": 94.0,
+      "outcome": "broadens",
+      "lateral_nm": 56.5
+     },
+     "hash": "739418ac125d42a9"
+    },
+    {
+     "seq": 22,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 91,
+      "face": "S30"
+     },
+     "result": {
+      "cls": "double",
+      "fwhm_nm": 44.0,
+      "outcome": "persists",
+      "lateral_nm": 168.0
+     },
+     "hash": "53e7cb7ab64a8c02"
+    },
+    {
+     "seq": 23,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 91,
+      "face": "S31"
+     },
+     "result": {
+      "cls": "double",
+      "fwhm_nm": 20.0,
+      "outcome": "narrows",
+      "lateral_nm": 125.7
+     },
+     "hash": "76ce73a20cb35956"
+    },
+    {
+     "seq": 24,
+     "stage": "verdict",
+     "op": "record_verdict",
+     "args": {
+      "evidence": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23
+      ]
+     },
+     "result": {
+      "cls": "double",
+      "outcome": "persists",
+      "action": "trace_continuous",
+      "inclination_deg": 54.2,
+      "support": "9/18 plane steps",
+      "reason": "Across 3 counterparts, 'persists' was the most frequent change through depth; median inclination 54 deg assuming 70 nm planes."
+     },
+     "hash": "e34deb769c7f840c"
+    },
+    {
+     "seq": 25,
+     "stage": "apply",
+     "op": "apply_rule",
+     "args": {
+      "action": "trace_continuous",
+      "sites": 60
+     },
+     "result": {
+      "local_dice": {
+       "pipeline": 0.5654,
+       "control_one_band": 0.3033,
+       "rule": 0.3033
+      },
+      "width": null
+     },
+     "hash": "2d6edaa01b400386"
+    }
+   ],
+   "used": {
+    "catalogue_tem": 1,
+    "choose_exemplar": 1,
+    "find_counterparts": 1,
+    "step_plane": 21,
+    "record_verdict": 1,
+    "apply_rule": 1
+   },
+   "budget": {
+    "step_plane": 21,
+    "find_counterparts": 1
+   },
+   "exemplar": {
+    "field": "T05",
+    "y": 1017.0,
+    "x": 985.0,
+    "cls": "double",
+    "fwhm_nm": 60.0,
+    "contrast": 0.704
+   }
+  },
+  {
+   "cls": "wide",
+   "chosen": [
+    74,
+    2,
+    21
+   ],
+   "steps": [
+    {
+     "station": 74,
+     "faces": [
+      {
+       "face": "25",
+       "outcome": "splits",
+       "seq": 3,
+       "cls": "double",
+       "fwhm_nm": 50.0,
+       "contrast": 0.881
+      },
+      {
+       "face": "26",
+       "outcome": "splits",
+       "seq": 4,
+       "cls": "double",
+       "fwhm_nm": 42.0,
+       "contrast": 1.298
+      },
+      {
+       "face": "27",
+       "outcome": "splits",
+       "seq": 5,
+       "cls": "double",
+       "fwhm_nm": 68.0,
+       "contrast": 1.646
+      },
+      {
+       "face": "28",
+       "outcome": "reference",
+       "seq": 6,
+       "cls": "wide",
+       "fwhm_nm": 100.0,
+       "contrast": 1.776
+      },
+      {
+       "face": "29",
+       "outcome": "fades",
+       "seq": 7,
+       "cls": "faint",
+       "fwhm_nm": 22.0,
+       "contrast": 0.474
+      },
+      {
+       "face": "30",
+       "outcome": "splits",
+       "seq": 8,
+       "cls": "double",
+       "fwhm_nm": 88.0,
+       "contrast": 1.673
+      },
+      {
+       "face": "31",
+       "outcome": "splits",
+       "seq": 9,
+       "cls": "double",
+       "fwhm_nm": 28.0,
+       "contrast": 1.307
+      }
+     ],
+     "inclination_deg": 60.0
+    },
+    {
+     "station": 2,
+     "faces": [
+      {
+       "face": "25",
+       "outcome": "splits",
+       "seq": 10,
+       "cls": "double",
+       "fwhm_nm": 168.0,
+       "contrast": 1.828
+      },
+      {
+       "face": "26",
+       "outcome": "splits",
+       "seq": 11,
+       "cls": "double",
+       "fwhm_nm": 140.0,
+       "contrast": 1.545
+      },
+      {
+       "face": "27",
+       "outcome": "fades",
+       "seq": 12,
+       "cls": "faint",
+       "fwhm_nm": 18.0,
+       "contrast": 0.383
+      },
+      {
+       "face": "28",
+       "outcome": "reference",
+       "seq": 13,
+       "cls": "wide",
+       "fwhm_nm": 92.0,
+       "contrast": 1.796
+      },
+      {
+       "face": "29",
+       "outcome": "splits",
+       "seq": 14,
+       "cls": "double",
+       "fwhm_nm": 56.0,
+       "contrast": 1.388
+      },
+      {
+       "face": "30",
+       "outcome": "splits",
+       "seq": 15,
+       "cls": "double",
+       "fwhm_nm": 28.0,
+       "contrast": 0.577
+      },
+      {
+       "face": "31",
+       "outcome": "splits",
+       "seq": 16,
+       "cls": "double",
+       "fwhm_nm": 52.0,
+       "contrast": 1.571
+      }
+     ],
+     "inclination_deg": 64.8
+    },
+    {
+     "station": 21,
+     "faces": [
+      {
+       "face": "25",
+       "outcome": "splits",
+       "seq": 17,
+       "cls": "double",
+       "fwhm_nm": 34.0,
+       "contrast": 0.891
+      },
+      {
+       "face": "26",
+       "outcome": "splits",
+       "seq": 18,
+       "cls": "double",
+       "fwhm_nm": 16.0,
+       "contrast": 0.547
+      },
+      {
+       "face": "27",
+       "outcome": "splits",
+       "seq": 19,
+       "cls": "double",
+       "fwhm_nm": 210.0,
+       "contrast": 1.827
+      },
+      {
+       "face": "28",
+       "outcome": "reference",
+       "seq": 20,
+       "cls": "wide",
+       "fwhm_nm": 164.0,
+       "contrast": 2.35
+      },
+      {
+       "face": "29",
+       "outcome": "splits",
+       "seq": 21,
+       "cls": "double",
+       "fwhm_nm": 182.0,
+       "contrast": 1.57
+      },
+      {
+       "face": "30",
+       "outcome": "splits",
+       "seq": 22,
+       "cls": "double",
+       "fwhm_nm": 78.0,
+       "contrast": 1.85
+      },
+      {
+       "face": "31",
+       "outcome": "splits",
+       "seq": 23,
+       "cls": "double",
+       "fwhm_nm": 34.0,
+       "contrast": 0.56
+      }
+     ],
+     "inclination_deg": 65.1
+    }
+   ],
+   "verdict": {
+    "cls": "wide",
+    "outcome": "splits",
+    "action": "separate_bands",
+    "inclination_deg": 64.8,
+    "support": "16/18 plane steps",
+    "reason": "Across 3 counterparts, 'splits' was the most frequent change through depth; median inclination 65 deg assuming 70 nm planes."
+   },
+   "scores": {
+    "pipeline": 0.3407,
+    "control_one_band": 0.181,
+    "rule": 0.181
+   },
+   "width": null,
+   "events": [
+    {
+     "seq": 0,
+     "stage": "observe",
+     "op": "catalogue_tem",
+     "args": {
+      "fields": [
+       "T05",
+       "T11",
+       "T17",
+       "T26",
+       "T28",
+       "T38",
+       "T39",
+       "T44",
+       "T46"
+      ],
+      "cls": "wide"
+     },
+     "result": {
+      "sites": 329,
+      "of_class": 34,
+      "counts": {
+       "single": 16,
+       "double": 60,
+       "wide": 34,
+       "faint": 219
+      }
+     },
+     "hash": "8ac5fd64fbad3c71"
+    },
+    {
+     "seq": 1,
+     "stage": "triage",
+     "op": "choose_exemplar",
+     "args": {
+      "rule": "median descriptor of class"
+     },
+     "result": {
+      "field": "T05",
+      "y": 1011.0,
+      "x": 1001.0,
+      "fwhm_nm": 136.0,
+      "contrast": 0.714
+     },
+     "hash": "ff819b4dd7394530"
+    },
+    {
+     "seq": 2,
+     "stage": "handoff",
+     "op": "find_counterparts",
+     "args": {
+      "face": "S28",
+      "cls": "wide",
+      "k": 3
+     },
+     "result": {
+      "stations": [
+       74,
+       2,
+       21
+      ],
+      "eligible": 4
+     },
+     "hash": "5dd9857fb6ed8f57"
+    },
+    {
+     "seq": 3,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 74,
+      "face": "S25"
+     },
+     "result": {
+      "cls": "double",
+      "fwhm_nm": 50.0,
+      "outcome": "splits",
+      "lateral_nm": 26.1
+     },
+     "hash": "28d5bdbb3e2cf446"
+    },
+    {
+     "seq": 4,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 74,
+      "face": "S26"
+     },
+     "result": {
+      "cls": "double",
+      "fwhm_nm": 42.0,
+      "outcome": "splits",
+      "lateral_nm": 39.3
+     },
+     "hash": "6bd5c17734e388ba"
+    },
+    {
+     "seq": 5,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 74,
+      "face": "S27"
+     },
+     "result": {
+      "cls": "double",
+      "fwhm_nm": 68.0,
+      "outcome": "splits",
+      "lateral_nm": 165.0
+     },
+     "hash": "3fff15210bde2017"
+    },
+    {
+     "seq": 6,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 74,
+      "face": "S28"
+     },
+     "result": {
+      "cls": "wide",
+      "fwhm_nm": 100.0,
+      "outcome": "reference",
+      "lateral_nm": 0.0
+     },
+     "hash": "90a42821e2959b1e"
+    },
+    {
+     "seq": 7,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 74,
+      "face": "S29"
+     },
+     "result": {
+      "cls": "faint",
+      "fwhm_nm": 22.0,
+      "outcome": "fades",
+      "lateral_nm": 80.1
+     },
+     "hash": "80290aa9458f3efc"
+    },
+    {
+     "seq": 8,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 74,
+      "face": "S30"
+     },
+     "result": {
+      "cls": "double",
+      "fwhm_nm": 88.0,
+      "outcome": "splits",
+      "lateral_nm": 130.3
+     },
+     "hash": "42809f7edba23c83"
+    },
+    {
+     "seq": 9,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 74,
+      "face": "S31"
+     },
+     "result": {
+      "cls": "double",
+      "fwhm_nm": 28.0,
+      "outcome": "splits",
+      "lateral_nm": 98.1
+     },
+     "hash": "c31caf7c71e35109"
+    },
+    {
+     "seq": 10,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 2,
+      "face": "S25"
+     },
+     "result": {
+      "cls": "double",
+      "fwhm_nm": 168.0,
+      "outcome": "splits",
+      "lateral_nm": 33.2
+     },
+     "hash": "6fe140b4940168fe"
+    },
+    {
+     "seq": 11,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 2,
+      "face": "S26"
+     },
+     "result": {
+      "cls": "double",
+      "fwhm_nm": 140.0,
+      "outcome": "splits",
+      "lateral_nm": 64.2
+     },
+     "hash": "f95e05c1a4051591"
+    },
+    {
+     "seq": 12,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 2,
+      "face": "S27"
+     },
+     "result": {
+      "cls": "faint",
+      "fwhm_nm": 18.0,
+      "outcome": "fades",
+      "lateral_nm": 165.1
+     },
+     "hash": "3cf8362b2794fb81"
+    },
+    {
+     "seq": 13,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 2,
+      "face": "S28"
+     },
+     "result": {
+      "cls": "wide",
+      "fwhm_nm": 92.0,
+      "outcome": "reference",
+      "lateral_nm": 0.0
+     },
+     "hash": "3ac7ea4e21494646"
+    },
+    {
+     "seq": 14,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 2,
+      "face": "S29"
+     },
+     "result": {
+      "cls": "double",
+      "fwhm_nm": 56.0,
+      "outcome": "splits",
+      "lateral_nm": 38.0
+     },
+     "hash": "c6054d675bf4b3e3"
+    },
+    {
+     "seq": 15,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 2,
+      "face": "S30"
+     },
+     "result": {
+      "cls": "double",
+      "fwhm_nm": 28.0,
+      "outcome": "splits",
+      "lateral_nm": 154.2
+     },
+     "hash": "571952ec75ff133b"
+    },
+    {
+     "seq": 16,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 2,
+      "face": "S31"
+     },
+     "result": {
+      "cls": "double",
+      "fwhm_nm": 52.0,
+      "outcome": "splits",
+      "lateral_nm": 124.1
+     },
+     "hash": "a042aaaa55ff1e6b"
+    },
+    {
+     "seq": 17,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 21,
+      "face": "S25"
+     },
+     "result": {
+      "cls": "double",
+      "fwhm_nm": 34.0,
+      "outcome": "splits",
+      "lateral_nm": 83.2
+     },
+     "hash": "8f910103c63015dc"
+    },
+    {
+     "seq": 18,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 21,
+      "face": "S26"
+     },
+     "result": {
+      "cls": "double",
+      "fwhm_nm": 16.0,
+      "outcome": "splits",
+      "lateral_nm": 37.4
+     },
+     "hash": "c829a4b83a9b2be3"
+    },
+    {
+     "seq": 19,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 21,
+      "face": "S27"
+     },
+     "result": {
+      "cls": "double",
+      "fwhm_nm": 210.0,
+      "outcome": "splits",
+      "lateral_nm": 189.2
+     },
+     "hash": "fc067d5c7bb99f84"
+    },
+    {
+     "seq": 20,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 21,
+      "face": "S28"
+     },
+     "result": {
+      "cls": "wide",
+      "fwhm_nm": 164.0,
+      "outcome": "reference",
+      "lateral_nm": 0.0
+     },
+     "hash": "8144c8262a9a7659"
+    },
+    {
+     "seq": 21,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 21,
+      "face": "S29"
+     },
+     "result": {
+      "cls": "double",
+      "fwhm_nm": 182.0,
+      "outcome": "splits",
+      "lateral_nm": 65.3
+     },
+     "hash": "f687b533f2020f64"
+    },
+    {
+     "seq": 22,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 21,
+      "face": "S30"
+     },
+     "result": {
+      "cls": "double",
+      "fwhm_nm": 78.0,
+      "outcome": "splits",
+      "lateral_nm": 167.2
+     },
+     "hash": "172c082dac55f184"
+    },
+    {
+     "seq": 23,
+     "stage": "step",
+     "op": "step_plane",
+     "args": {
+      "station": 21,
+      "face": "S31"
+     },
+     "result": {
+      "cls": "double",
+      "fwhm_nm": 34.0,
+      "outcome": "splits",
+      "lateral_nm": 107.0
+     },
+     "hash": "88be7594f0d96549"
+    },
+    {
+     "seq": 24,
+     "stage": "verdict",
+     "op": "record_verdict",
+     "args": {
+      "evidence": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23
+      ]
+     },
+     "result": {
+      "cls": "wide",
+      "outcome": "splits",
+      "action": "separate_bands",
+      "inclination_deg": 64.8,
+      "support": "16/18 plane steps",
+      "reason": "Across 3 counterparts, 'splits' was the most frequent change through depth; median inclination 65 deg assuming 70 nm planes."
+     },
+     "hash": "f2a9adfbb7874ac8"
+    },
+    {
+     "seq": 25,
+     "stage": "apply",
+     "op": "apply_rule",
+     "args": {
+      "action": "separate_bands",
+      "sites": 34
+     },
+     "result": {
+      "local_dice": {
+       "pipeline": 0.3407,
+       "control_one_band": 0.181,
+       "rule": 0.181
+      },
+      "width": null
+     },
+     "hash": "7711a679f3f27f77"
+    }
+   ],
+   "used": {
+    "catalogue_tem": 1,
+    "choose_exemplar": 1,
+    "find_counterparts": 1,
+    "step_plane": 21,
+    "record_verdict": 1,
+    "apply_rule": 1
+   },
+   "budget": {
+    "step_plane": 21,
+    "find_counterparts": 1
+   },
+   "exemplar": {
+    "field": "T05",
+    "y": 1011.0,
+    "x": 1001.0,
+    "cls": "wide",
+    "fwhm_nm": 136.0,
+    "contrast": 0.714
+   }
+  }
+ ]
+}
