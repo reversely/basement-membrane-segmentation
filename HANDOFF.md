@@ -36,7 +36,9 @@ contract in [docs/CONTRACT.md](docs/CONTRACT.md) and the user's decisions in
    against the reference.
 6. **MCP server:** dispatch is unit-tested; a live Claude Code session through
    `.mcp.json` has not been exercised.
-7. **UI:** three panes plus a class board, after the loop works.
+7. **UI:** the presentation, research dashboard, microscopy workspace and studio are
+   restored from `archive/` (a8df67a) and are under a control-by-control audit
+   ([docs/UI_AUDIT.md](docs/UI_AUDIT.md)). They will be adapted to the loop, not rebuilt.
 8. **CI:** the rewritten workflow has not run on GitHub yet.
 
 ## Commands
@@ -62,9 +64,10 @@ longer needed, since `tokens/` supersedes it.
 
 ## History
 
-Everything the earlier harness tracked is kept byte-for-byte under `archive/`,
+Everything the earlier harness tracked is kept byte-for-byte under `archive/`
+(the interfaces `web/` and `microscopy/` have since been restored to active use),
 at its original relative paths: `docs/`, `src/nomad_harness`, `src/interplane`,
-`microscopy/`, `web/` (including `presentation/story.js`), `artifacts/`,
+`artifacts/`,
 `studies/`, `scripts/` and `tests/`. Work that was uncommitted when the carve
 started is on the branch `archive/pre-carve-2026-12-17`. Local run state under
 `.nomad/` (trials, lung01, desk, story screenshots, evidence zips) was never
