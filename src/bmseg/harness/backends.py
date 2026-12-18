@@ -22,13 +22,17 @@ from .contract import HarnessError, NotAvailable
 VIEW_MAX = 1024
 
 
-def png(rgb: np.ndarray) -> bytes:
-    """Encode an H x W x 3 uint8 array as PNG (no external imaging dependency)."""
-    h, w, _ = rgb.shape
-    raw = b''.join(b'\x00' + rgb[i].tobytes() for i in range(h))
+def png(pixels: np.ndarray) -> bytes:
+    """Encode uint8 gray (H x W), RGB (H x W x 3) or RGBA (H x W x 4) as PNG, losslessly."""
+    pixels = np.ascontiguousarray(pixels, dtype=np.uint8)
+    h, w = pixels.shape[:2]
+    channels = 1 if pixels.ndim == 2 else pixels.shape[2]
+    colour = {1: 0, 3: 2, 4: 6}[channels]
+    rows = pixels.reshape(h, w * channels)
+    raw = np.hstack((np.zeros((h, 1), np.uint8), rows)).tobytes()
     def chunk(tag, data):
         return struct.pack('>I', len(data)) + tag + data + struct.pack('>I', zlib.crc32(tag + data) & 0xffffffff)
-    return (b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, 2, 0, 0, 0))
+    return (b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, colour, 0, 0, 0))
             + chunk(b'IDAT', zlib.compress(raw, 6)) + chunk(b'IEND', b''))
 
 

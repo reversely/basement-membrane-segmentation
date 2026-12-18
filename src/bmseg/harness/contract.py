@@ -17,7 +17,7 @@ CASE_VERBS = {'fields', 'view', 'triage', 'open_case', 'classify', 'counterparts
               'vocabulary', 'feed'}
 ROLE_VERBS = {
     MODEL: CASE_VERBS | {'request'},
-    RESEARCHER: CASE_VERBS | {'answer', 'approve', 'decline', 'accept_term', 'close_finding', 'findings'},
+    RESEARCHER: CASE_VERBS | {'answer', 'approve', 'decline', 'accept_term', 'close_finding', 'findings', 'inbox'},
 }
 # state -> verbs that may move a case forward from it
 NEXT = {
@@ -367,6 +367,11 @@ class Harness:
     def cases(self, state=None):
         self._allowed('cases')
         return [c for c in self.ledger.all('case') if state is None or c['state'] == state]
+
+    def inbox(self):
+        self._allowed('inbox')
+        return dict(consultations=[q for q in self.ledger.all('consultation') if q['answer'] is None],
+                    requests=[r for r in self.ledger.all('request') if r['decision'] is None])
 
     def findings(self):
         self._allowed('findings')
