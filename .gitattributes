@@ -1,26 +1,26 @@
-docs/NOMAD_Phase_*.md text eol=lf
-docs/reference/nomad_design_checks.py text eol=lf
-docs/reference/nomad_inputs.json text eol=lf
-docs/agent_log.md text eol=lf
+archive/docs/NOMAD_Phase_*.md text eol=lf
+archive/docs/reference/nomad_design_checks.py text eol=lf
+archive/docs/reference/nomad_inputs.json text eol=lf
+archive/docs/agent_log.md text eol=lf
 third_party/dinov2/** text eol=lf
 third_party/markdown-it/** text eol=lf
 third_party/katex/** text eol=lf
 third_party/mermaid/** text eol=lf
 # Minified vendor bundles include significant whitespace in string literals.
 third_party/*/*.min.js binary !eol
-interplane text eol=lf
-interplane.cmd text eol=crlf
+archive/interplane text eol=lf
+archive/interplane.cmd text eol=crlf
 /uv.lock text eol=lf
 *.py text eol=lf
 # Published byte hashes include the original final CRLF on these operators.
 # No conversion on checkout, staging or cross-platform replay.
-src/nomad_harness/confirmation.py -text !eol whitespace=cr-at-eol
-src/nomad_harness/controls.py -text !eol whitespace=cr-at-eol
-src/nomad_harness/mechanisms.py -text !eol whitespace=cr-at-eol
-src/nomad_harness/proposals.py -text !eol whitespace=cr-at-eol
-src/nomad_harness/repeats.py -text !eol whitespace=cr-at-eol
-src/nomad_harness/review.py -text !eol whitespace=cr-at-eol
-src/nomad_harness/sampling.py -text !eol whitespace=cr-at-eol
+archive/src/nomad_harness/confirmation.py -text !eol whitespace=cr-at-eol
+archive/src/nomad_harness/controls.py -text !eol whitespace=cr-at-eol
+archive/src/nomad_harness/mechanisms.py -text !eol whitespace=cr-at-eol
+archive/src/nomad_harness/proposals.py -text !eol whitespace=cr-at-eol
+archive/src/nomad_harness/repeats.py -text !eol whitespace=cr-at-eol
+archive/src/nomad_harness/review.py -text !eol whitespace=cr-at-eol
+archive/src/nomad_harness/sampling.py -text !eol whitespace=cr-at-eol
 # The microscopy archive records the exact bytes of its selection and scoring operators.
 microscopy/conditional.py -text !eol whitespace=cr-at-eol
 microscopy/interplane_inputs.py -text !eol whitespace=cr-at-eol
