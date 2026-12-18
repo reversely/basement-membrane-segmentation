@@ -1,0 +1,31 @@
+name: Verify
+"on":
+  push:
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  checks:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Check handoff structure
+        run: python scripts/check_docs.py
+      - name: Install the verified dependency installer
+        run: >-
+          python -m pip install --only-binary=:all: --require-hashes
+          --no-deps --force-reinstall -r scripts/verify-installer.txt
+      - name: Verify with the locked encoder and test dependencies
+        env:
+          PYTHONPATH: src
+        run: python scripts/verify_release.py --ci

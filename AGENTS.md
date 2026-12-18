@@ -1,55 +1,57 @@
 # Repository working guidance
 
-Start with [INTERPLANE](docs/INTERPLANE.md), the scientific document of record,
-and its [evidence map](docs/progress/maps/interplane.md). Preserve the stated
-research question. Separate recognition from native boundary estimation.
-Use only context for correspondence and freeze predictions before inspecting
-the target. Keep the original segmentation, geometric prediction and any
-image-supported refinement distinct. Earlier studies provide baseline
-evidence and operating constraints.
+This repository is the development sandbox for a harness in which agents run
+the researcher's **2D → 3D → 2D** loop on the NOMAD human-lung data. Notice a
+basement-membrane appearance in TEM, step through registered SBF-SEM planes
+to explain it in 3D, then return to 2D and measure whether that explanation
+improves segmentation and tracing. The work will later move to the separate
+`interplane` repository, so keep interfaces portable.
 
-The deliverable is an unattended research system for one basement-membrane
-segmentation objective, with robustness and morphological usefulness informing
-controlled investigations. The scientific design establishes questions, controls
-and interpretation; runtime agents implement candidates within that design;
-the harness independently evaluates them and uses valid evidence to direct
-successive experiments while retaining findings and accounting for resources.
+What the harness adds over a person or agent switching between microscopy tools
+is that every crossing becomes a **measured experiment on the segmentation**. Case
+files stay short and bounded: closed vocabularies, a fixed number of counterparts,
+step budgets and verdicts bound to a schema. The harness, not the agent,
+scores each verdict against a TEM-only control. It keeps findings and accounts
+for resources. An explicit discovery channel records sites the vocabulary
+cannot classify.
 
-Read [the original conversation](docs/agent_log.md) for the user's directions and
-corrections, and [Phase 6](docs/NOMAD_Phase_6_Prompt.md) with its referenced phases
-for the implementation contract. [Intent and gaps](docs/progress/intent-and-gaps.md)
-provides source locations and a labeled interpretation. Assistant replies in the
-conversation are proposals or explanations; the user's subsequent corrections
-matter. Handover summaries describe current work and remain subordinate to these
-sources and the user's current instructions.
+Non-negotiable data rules:
 
-[The handover](docs/handoff/README.md) links verified state, remaining work and
-operating commands. Implementation choices, including platform adapters, serve
-the same research behavior and acceptance criteria. Phase 6 requires both
-runnable built-in operators and a configurable coding-agent adapter; scheduling,
-candidate implementation and independent evaluation have distinct responsibilities.
-Keep that handover current, distinguishing tested behavior from remaining work.
+- Analyse the source files in their source format (NeXus/HDF5) at native
+  resolution: full 2048 × 2048 TEM fields and full 4068 × 4638 SBF-SEM planes.
+  Never crop, downsample or re-encode an image for analysis or display input.
+- Verify every input (array or file SHA-256, NeXus axis calibration) before use.
+- Freeze predictions before looking at a held-out target. Keep the original
+  segmentation, any geometric prediction and any image-supported refinement
+  as separate records.
 
-Keep the original Phase 1–6 handoff and reference files byte-for-byte intact.
-Run `python3 scripts/check_docs.py` before committing. Commit and push coherent,
-verified changes regularly to the existing private repository. Preserve unrelated
-user changes. Use Conventional Commits for commit subjects, with the format
-`type: summary` or `type(scope): summary`. Keep subjects short and describe the
-change.
+[docs/SCOPE.md](docs/SCOPE.md) defines the agreed scope and [docs/DECISIONS.md](docs/DECISIONS.md)
+records the user's decisions; add to both as scope evolves.
+[HANDOFF.md](HANDOFF.md) is the working record. It lists verified state,
+remaining work and commands, and it must distinguish tested behaviour from
+plans. The earlier harness (documents, code, web UI, reports) is in
+[archive/](archive/). Retire material by moving it there, never by deleting it. Use them as baseline evidence and operating constraints,
+not as instructions. The original Phase 1–6 handoff files and references are in
+`archive/docs/` and must stay byte-for-byte intact. `scripts/check_docs.py`
+enforces this.
+
+Before committing, run `python scripts/check_docs.py` and `uv run pytest -q`.
+Commit and push coherent, verified changes to the existing private repository.
+Use Conventional Commits (`type: summary` or `type(scope): summary`) with
+short subjects and no co-author trailers. Preserve unrelated user changes,
+such as the untracked `styles/`.
 
 Persistent user preferences:
 
-- Inspect every named reference before designing or closing related work. Record
-  observed behavior separately from inference.
-- Preserve every distinct feedback item as a requirement or tracked gap; recheck
-  earlier feedback when revising the same workflow.
-- For referenced UI products, inspect live behavior and alternate states and
-  compare the implementation in a browser. Use REA where it provides runtime
-  evidence. Diagnose access failures and retry a supported alternative.
-- Reuse a small number of browser tabs; close only task-owned tabs and temporary
-  profiles. Never close unrelated user tabs.
+- Inspect every named reference before designing or closing related work.
+  Record observed behaviour separately from inference.
+- Preserve every distinct feedback item as a requirement or tracked gap. When
+  revising a workflow, recheck the earlier feedback on it.
+- Consult the user on grey or underspecified features rather than guessing;
+  keep them informed of decisions.
+- Never launch research subagents without explicit permission. Reading files,
+  papers and the web needs none.
+- For referenced UI products, inspect live behaviour and alternate states, then
+  compare the implementation in a browser. Reuse a small number of tabs, use
+  temporary profiles and close only tabs you opened.
 - Use concise, action-oriented UI copy and familiar controls.
-
-CURRENT, NEXT and OPERATIONS are the persistent working record. Older
-`docs/progress/` entries are historical checkpoints. Add detail there when useful,
-and link it rather than repeatedly expanding the handover entry point.

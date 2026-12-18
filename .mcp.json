@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "bmseg": {
+      "command": "uv",
+      "args": ["run", "--locked", "python", "-m", "bmseg", "mcp"],
+      "env": {"PYTHONPATH": "src", "PYTHONUTF8": "1"}
+    }
+  }
+}
